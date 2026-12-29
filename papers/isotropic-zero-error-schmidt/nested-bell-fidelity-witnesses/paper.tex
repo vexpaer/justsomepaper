@@ -1,0 +1,125 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Sharp Nested Bell-Fidelity Witnesses at Every Schmidt Rank}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+We compute the exact Schmidt-number-constrained support function of a nonnegative combination of a Bell projector on one block and the joint Bell projector on two blocks, in arbitrary dimensions and at every rank. The answer reduces to a two-dimensional eigenvalue, including an explicit sharp curved branch and a rigidity identity for the other Bell marginal. For a product across the two blocks the curved branch cannot be attained away from a pure first block. As an application, a full four-qubit fidelity box has Schmidt number exactly six even though the global Bell-fidelity test gives only five. This gives rigorous heterogeneous upper obstructions to rank-five preparation; it does not settle the equal four-copy rank-five endpoint.
+\end{abstract}
+
+Let $a,d$ be the local dimensions of two blocks, with the bipartition regrouped as Alice versus Bob. Write $\Phi_a,\Phi_d$ for their normalized maximally entangled projectors, and for a normalized state $\rho$ put
+\[
+ q=\Tr\rho(\Phi_a\otimes I),\qquad
+ p=\Tr\rho(I\otimes\Phi_d),\qquad
+ b=\Tr\rho(\Phi_a\otimes\Phi_d).
+\]
+For a product across the blocks, $b=qp$. No product assumption is used in the following support-function theorem.
+
+\begin{theorem}
+Let $1\le k\le ad$, $k=a\ell+r$ with $0\le r<a$, and $\delta=r/a$.
+For $u,v\ge0$, the maximum of $uq+vb$ over all states of Schmidt number at most $k$ is
+\[
+ \Lambda(u,v)=
+ \begin{cases}
+ u+v\ell/d,&r=0,\\
+ \delta(u+v/d),&\ell=0,\\
+ \lambda_{\max}\begin{pmatrix}
+ u+v\ell/d&v\sqrt{\ell\delta}/d\\
+ v\sqrt{\ell\delta}/d&\delta(u+v/d)
+ \end{pmatrix},&\ell r>0 .
+ \end{cases}
+\]
+Assume $\ell\ge1$, $0<\delta<1$ and set $q_0=(\ell+\delta^2)/(\ell+\delta)$.
+For every $q_0\le q\le1$, the exact largest joint Bell fidelity at that first marginal is
+\[
+ B(q)=\frac{1}{d}
+ \left(\sqrt{\frac{\ell(q-\delta)}{1-\delta}}+
+       \sqrt{\frac{\delta(1-q)}{1-\delta}}\right)^2.
+\]
+Every state attaining this boundary satisfies
+\[
+ p=b+\frac{1-q}{d}.
+\]
+In particular a block product with $q_0\le q<1$ and $\SN\le k$ must have $b<B(q)$. For $q>q_0$, $B(q)< k/(ad)$.
+\end{theorem}
+
+\begin{proof}
+Identify a normalized pure vector with its coefficient matrix $X\in M_{ad}$, so $\|X\|_F=1$ and its Schmidt rank is $\operatorname{rank}X$.
+Let $Y=a^{-1/2}\Tr_a X$; then $q=\|Y\|_F^2$ and $b=|\Tr Y|^2/d$. The adjoint of this contraction takes $Z\in M_d$ to $I_a\otimes Z/\sqrt a$.
+On the Hilbert--Schmidt matrix space $M_d$ put $K=uI+v\Pi$, with $\Pi$ the orthogonal projection onto $I_d/\sqrt d$. For $u,v>0$,
+\[
+ \max_{\operatorname{rank}X\le k,\ \|X\|_F=1}\langle Y,KY\rangle
+ =\max_{\|Z\|_F=1}\max_{\operatorname{rank}X\le k,\ \|X\|_F=1}
+ \big|\langle X,I_a\otimes K^{1/2}Z/\sqrt a\rangle\big|^2.
+\]
+This is ordinary norm duality; maxima commute over compact sets. By the singular-value variational principle (the Schmidt-overlap norm, e.g. \cite{jk}), the inner maximum is the sum of the $k$ largest squared singular values. The singular values of $I_a\otimes W/\sqrt a$ repeat each singular value of $W=K^{1/2}Z$ exactly $a$ times. Thus the inner maximum is $s^T D_k s$, where $s$ is the vector of decreasing singular values of $W$ and
+$D_k=\operatorname{diag}(\underbrace{1,\ldots,1}_{\ell},\delta,0,\ldots,0)$, omitting the partial entry for $r=0$.
+
+The constraint on $W$ is
+\[
+ \langle W,K^{-1}W\rangle
+ =\frac1u\left(\|W\|_F^2-\frac{v}{d(u+v)}|\Tr W|^2\right)=1.
+\]
+For given singular values, $|\Tr W|\le\sum_i s_i$ with equality for positive diagonal $W$. Therefore the optimal quotient is the maximum of
+\[
+ \frac{s^TD_ks}{s^T Gs},\qquad
+ G=\frac1u\left(I-\frac{v}{d(u+v)}\mathbf1\mathbf1^T\right).
+\]
+There is no loss by allowing all real $s$ in the quotient: replacing entries by absolute values cannot increase the denominator, and sorting leaves the denominator fixed and increases the numerator. This is a generalized eigenvalue problem. Since $G^{-1}=uI+(v/d)\mathbf1\mathbf1^T$, its top eigenvalue is that of
+\[
+ D_k^{1/2}G^{-1}D_k^{1/2}=uD_k+(v/d)\sqrt w\sqrt w^{\,T},
+\]
+where $w$ is the diagonal of $D_k$ and the square root is entrywise.
+On the $\ell$ full slots, the orthogonal complement to the all-ones vector has eigenvalue $u$ (when it exists); zero slots have eigenvalue zero. The all-ones direction on full slots and the partial slot give precisely the displayed $2\times2$ matrix; its top eigenvalue is at least $u$. The empty-group cases yield the scalars stated above. Limits handle $u=0$ or $v=0$. Linearity and convex decomposition extend the result to mixed states.
+
+For $\ell r>0$, write $x^2+y^2=1$, $x,y\ge0$. For an eigenvector $(x,y)$ of the two-dimensional block, its Rayleigh quotient equals $uq+vb$ at
+\[
+ q=x^2+\delta y^2,\qquad b=(\sqrt\ell x+\sqrt\delta y)^2/d.
+\]
+These moments are realized by a rank-$k$ diagonal coefficient matrix: on $a\ell$ entries (the $a$ selected-block coordinates for each of $\ell$ remaining-block coordinates) set $X_{ii}=x/\sqrt{a\ell}$; on $r$ entries in one additional remaining-block coordinate set $X_{ii}=y/\sqrt r$; set all others zero. This also gives
+\[
+ p=(\ell x^2+y^2+2\sqrt{\ell\delta}xy)/d
+   = b+(1-q)/d.
+\]
+For $q\in(q_0,1)$, take $x=\sqrt{(q-\delta)/(1-\delta)}$, $y=\sqrt{(1-q)/(1-\delta)}$. Put $t=y/(\sqrt{\ell\delta}x)\in(0,1/\ell)$. Choosing $v=d$ and $u=(\delta-\ell+t^{-1}-\ell\delta t)/(1-\delta)>0$ makes $(x,y)$ a top eigenvector (positive entries). Hence no larger $b$ at this $q$ is possible by the support bound, and the diagonal construction attains $B(q)$. Continuity or the endpoint scalar support bounds handle $q=q_0$ and $q=1$.
+
+It remains to justify the equality statement for arbitrary maximizing matrices, rather than only the constructed diagonal seed. For $u,v>0$ the top quotient is $\lambda>u$ and the maximizing singular vector obeys
+\[
+ (\lambda/u-w_i)s_i
+ =\frac{\lambda v}{u d(u+v)}\sum_j s_j .
+\]
+Thus it is positive, constant within each of the full, partial, and zero-weight groups, and strictly ordered between distinct groups. Equality in the trace inequality forces $W$ to be positive semidefinite up to a common phase: from a singular-value decomposition the trace is a positive weighted sum of diagonal entries of a unitary, each of modulus at most one, and all singular values are positive. For the inner maximum set $A=I_a\otimes W/\sqrt a$ and let $P_X$ project onto the range of $X$. Then $|\langle X,A\rangle|=|\langle X,P_XA\rangle|\le\|P_XA\|_F$, with equality exactly when $X$ is proportional to $P_XA$. Maximizing $\Tr(P_XAA^*)$ by the Ky Fan principle forces $P_X$ to contain the eigenspaces strictly above the cut and to be supported on those at or above it. Consequently equality forces $X$, up to normalization and phase, to be a best rank-$k$ truncated singular matrix of $I_a\otimes W$. Since $W$ is positive and the full group is strictly above the partial group, its truncation keeps the entire $a\ell$ dimensional full eigenspace and an arbitrary $r$ dimensional orthogonal subspace in the $a$ dimensional partial eigenspace, deleting all lower ones. This is the equality case of the singular-value variational principle (with possible ties only at the cut). Conjugating the remaining block and the selected block within that partial subspace puts $X$ into the constructed form without changing $q,p,b$. The positive two-dimensional top eigenvector is unique. Consequently every pure maximizer has the same three moments, and every mixed maximizer has them too.
+
+At $q=q_0$, attaining $b=k/(ad)$ forces every pure component to be a normalized rank-$k$ projection, by equality in the Bell trace bound. For a projector $P$ the matrix $T=\Tr_a P$ satisfies $0\le T\le aI$, $\Tr T=k$, and $q=\Tr T^2/(ak)\le(a^2\ell+r^2)/(ak)=q_0$. The convex quadratic is maximized only at spectra with $\ell$ eigenvalues $a$, one eigenvalue $r$ and all others zero. Equality for the eigenvalue $a$ forces $P$ to act as identity on each corresponding full block: the sum of $a$ nonnegative diagonal entries of $I-P$ there is zero. Similarly zero eigenvalues force annihilation on the zero blocks. The remaining partial block is a rank-$r$ projector. Thus at $q_0$ the same form and moment relation follow; convexity handles a mixture because all components must individually have $q=q_0$. At $q=1$ every vector in the support factors through the pure first Bell vector, so $p=b$, as claimed.
+
+Finally at $q\in[q_0,1)$ the curved value satisfies $dB(q)>q$: indeed $db-q=(\ell-1)x^2+2\sqrt{\ell\delta}xy>0$ since $x,y>0$. If a block product attained it, then $b=qp=q[b+(1-q)/d]$ would imply $b=q/d$, a contradiction. The strict decrease of $B$ after $q_0$ follows either from the unique positive support direction above or Cauchy--Schwarz on $(\sqrt\ell,\sqrt\delta)$, with equality only at $q_0$.
+\end{proof}
+
+\begin{corollary}[An exact four-copy heterogeneous region]
+For qubit isotropic factors $\rho(F_i)$, all products with
+\[
+ F_1\in[.98,.993],\qquad F_2,F_3,F_4\in[.67,.68]
+\]
+have Schmidt number exactly six, even though $16\prod_i F_i<5$.
+\end{corollary}
+\begin{proof}
+For $a=2,d=8,k=5$ use $(u,v)=(75,56)$ in the support formula: the symmetric block is $\left(\begin{smallmatrix}89&7\\7&41\end{smallmatrix}\right)$, whose top eigenvalue is $90$ (the other is $40$). Thus $75 F_1+56\prod_i F_i\le90$ is necessary for $\SN\le5$. The left side is increasing in all four positive fidelities and at the lower corner is $90.00587344$. Yet the joint fidelity at the upper corner is $.993(.68)^3=.312230976<5/16$.
+For the upper bound, the first qubit isotropic factor has Schmidt number at most two. The established three-copy rank-three preparation works at equal fidelity $.7202937$ \cite{wang}; local depolarization independently reduces the three remaining fidelities to the indicated interval, so they have Schmidt number at most three. Tensoring the two preparations gives at most six. Both bounds are exact.
+\end{proof}
+
+\paragraph{Scope and priority.} The nested positive Bell-projector support function is in the family of Schmidt-number witnesses and $S(k)$-norms \cite{jk}; partial-trace norm and rank inequalities have been studied by Costa Rico and Wolf \cite{crw}. The parent paper proves a different sharp support function for arbitrary positive Bell-moment weights at rank deficiency one, and the three-copy lower construction used here. Here the two nested observables admit an explicit all-rank calculation and exposed-boundary product obstruction. It is not a full heterogeneous classification or a proof that equal four-copy rank-five Bell saturation fails. AI-assisted research; not Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{jk} N. Johnston and D. W. Kribs, A family of norms with applications in quantum information theory, J. Math. Phys. 51 (2010), 082202. Related duality: \url{https://arxiv.org/abs/1304.2328}.
+\bibitem{crw} P. Costa Rico and M. M. Wolf, Partial trace relations beyond normal matrices, J. Math. Phys. 67 (2026), 082203, \url{https://arxiv.org/abs/2507.18278}.
+\bibitem{wang} X. Wang, Exact zero-error entanglement cost of isotropic states, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt}.
+\end{thebibliography}
+\end{document}

@@ -55,3 +55,6 @@ O/90 retained, provisional, same project (23/24/18/14/6/5). [New rigorous struct
 
 ## Reassessment after v1.11.0 (2026-12-30)
 O/90 retained provisionally (23/24/18/14/6/5). [New complete local-Gram classification](cluster-geometry/) and analytic circulation spheres for all cluster sizes at their upper transition, including sharp odd phase energy and strict even-size parity loss, strengthen the structural component of the existing all-angle theorem. No new O count or score inflation: the unrestricted exact cardinalities and t=2 one-line gap still remain open. No external review or Lean.
+
+## Reassessment after v1.12.0 (2026-12-30)
+O/90 retained provisionally (23/24/18/14/6/5), same project. [Global realization theorem](global-triple-realization/) converts the full individual local triple classification into exact asymptotically extremal families. Mixed-type families and the unrestricted exact integer cardinality remain open. No new O count, score increase, Lean or external review.

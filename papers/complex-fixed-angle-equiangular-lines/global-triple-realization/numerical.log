@@ -1,0 +1,2 @@
+Constant core Schur reconstructions: 191 smallest successful margin 0.00028274505622349205 largest required h 8388608 max kernel residual 8.911980147598377e-16
+Full finite h=16 exact-target numerical Gram rank checks: 4

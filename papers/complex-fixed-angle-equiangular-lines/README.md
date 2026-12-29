@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.11.0 · 2026-12-30**
+**Ximing Wang · South China University of Technology · v1.12.0 · 2026-12-30**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -38,3 +38,6 @@ The [new continuation](centroid-rigidity/) proves spherical concentration of all
 
 ## v1.11.0: exact cluster geometry and circulation spheres
 The [new continuation](cluster-geometry/) classifies every admissible three-point limiting Gram, with a distinct isosceles branch only for 2<t≤2√2 except its coincidence at t=5/2. For every cluster size k≥3 near the upper transition t=2(k−1), the entire labeled local-Gram space is an analytic sphere of skew circulations. Odd k has exact sharp imaginary-energy maximum 2kε−kε²/(k−1) via regular tournaments; even k has an explicit second-order parity gap. This is local geometry, not global realization or the remaining unrestricted integer cardinality. 64,060 exact supporting checks, 5,837,552 total across twelve manuscripts.
+
+## v1.12.0: global realization of every three-point limiting cluster
+The [new continuation](global-triple-realization/) gives a two-sided Hadamard realization criterion and proves global realizability of every individual admissible three-point shape in its asymptotically optimal range, including the full nonuniform isosceles branch. Exact overlap and rank at most 2q+4 for 6q lines along a Sylvester subsequence. 95,689 new exact supporting checks; 5,933,241 total across thirteen manuscripts. Arbitrary mixed-type families and exact unrestricted finite-dimensional cardinalities remain open.

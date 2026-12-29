@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Global Realization of Every Three-Point Limiting Cluster at a Fixed Complex Angle}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The previously classified three-point cluster Grams include an isosceles type with a nonuniform positive kernel. We show that every admissible three-point type actually occurs as the limiting residual Gram of asymptotically optimal equiangular line families at its fixed complex angle. The construction uses a single real Hadamard core and a $45^\circ$ cross rotation; its symmetrized entrywise square is exactly constant, removing the obstruction from the nonuniform kernel without multi-mode balancing. This closes the local-to-global realization question for the individual triple types, not the exact unrestricted finite-dimensional cardinality problem.
+\end{abstract}
+
+\section{A general two-sided Hadamard criterion}
+The parent normalization is squared norm $1+t$ and off-diagonal modulus one, with $t=1/\alpha-1$ for the line angle parameter $\alpha$. Let $A=R+iY$ be a $k\times k$ Hermitian cluster Gram satisfying
+\[
+ A_{uu}=t,\quad |1+A_{uv}|=1\ (u\ne v),\quad
+ A p=0,\ p>0,\quad A|_{p^\perp}\succ0,
+\]
+where $R$ is real symmetric and $Y$ real skew. Assume a real $k\times k$ cross matrix $C$ satisfies $Cp=C^Tp=0$ and
+\[
+ C\bar A^{-1}C^T=A
+\tag{1}
+\]
+on $p^\perp$. All inverses of singular cluster matrices in (1) are on that subspace. Let $D=C^{\circ2}$ be the entrywise square (not the matrix square), put $S=(D+D^T)/4$, $F=(D-D^T)/4$, and let $P$ be a real $k\times(k-1)$ matrix with orthonormal columns spanning $\mathbf1^\perp$. 
+
+\begin{theorem}[Hadamard realization criterion]\label{crit}
+If
+\[
+ \mathcal M=
+ \begin{pmatrix}
+ P^T(R-S)P & P^T(iY+F)\\
+ (P^T(iY+F))^* & R+S
+ \end{pmatrix}\succ0,
+\tag{2}
+\]
+then there is an unbounded sequence of exact equiangular families with $2kq$ vectors, rank at most $(q-1)(k-1)+2k$, and local limiting residual clusters $A$ and $\bar A$ in equal numbers. In particular their limiting coefficient is at least $2k/(k-1)$.
+\end{theorem}
+\begin{proof}
+Choose normalized real Sylvester Hadamard matrices of order $h\to\infty$ and delete their first row and column to obtain the $(h-1)\times(h-1)$ core $H_0$, where $q=h-1$,
+\[
+H_0\mathbf1=H_0^T\mathbf1=-\mathbf1,\quad H_0H_0^T=hI-J_q .
+\]
+There are two sides, each of $q$ clusters of $k$ labels. Their diagonal blocks are
+\[
+ G_{++}=I_q\otimes A+J_q\otimes J_k,\qquad
+ G_{--}=I_q\otimes \bar A+J_q\otimes J_k .
+\]
+The cross block is
+\[
+ G_{+-}=J_q\otimes E_h+iH_0\otimes C/\sqrt h,
+ \qquad (E_h)_{uv}=\sqrt{1-C_{uv}^2/h}.
+\]
+Set $G_{-+}=G_{+-}^*$. All diagonal entries have value $1+t$, and all off-diagonal entries have modulus one, including cross entries since each entry of $H_0$ equals $\pm1$. The core constant direction and its orthogonal subspace reduce $G$.
+
+On the nonconstant core sector, each diagonal cluster is positive definite on $p^\perp$, and (1) together with the restricted Hadamard isometry makes the normalized cross block unitary. The whole sector is positive semidefinite with rank $(q-1)(k-1)$, and both $p$-directions on each core mode are killed. On the constant core direction, the diagonal blocks are $A+qJ_k$ and $\bar A+qJ_k$, and the cross block is $qE_h-iC/\sqrt h$. Taylor expansion gives
+\[
+ q E_h=qJ_k-D/2+O(h^{-1}).
+\]
+After the unitary symmetric/antisymmetric change of side coordinates, the diagonal blocks are $R+2qJ_k-S+o(1)$ and $R+S+o(1)$, with off-diagonal $iY+F+o(1)$. On the symmetric constant label direction, the diagonal coefficient goes to positive infinity. Its off-diagonal couplings are bounded, so the Schur complement there tends to (2). Strict positivity of (2) proves the constant core sector positive definite for all sufficiently large $h$, of rank $2k$. This proves the rank bound and positive semidefiniteness of $G$.
+
+Moreover $G-J_{2qk}$ has uniformly bounded norm: the diagonal residual term is bounded, the Hadamard imaginary cross term is bounded, and $q(E_h-J_k)$ is bounded. Thus its top eigenvalue is $2qk+O(1)$ and its oriented normalized top eigenvector differs from the normalized all-ones vector by $O(1/(2qk))$ in Euclidean norm, by the rank-one spectral gap (or by projecting the eigenvalue equation onto the orthogonal complement). The projection coefficients of the represented vectors onto their top Gram direction are therefore $1+o(1)$ uniformly. Removing that common component leaves each within-side cluster Gram converging to $A$ or $\bar A$. Cross-cluster residual overlaps vanish uniformly. This proves the asserted global realization, not just the local admissibility of $A$.
+\end{proof}
+
+\section{A $45^\circ$ cross rotation for triples}
+Every three-point admissible local Gram in the nondegenerate ranges of the previous classification can be written
+\[
+ A=X(I+i\kappa J)X^T,\quad R=XX^T,\quad Y=\kappa XJX^T,\quad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\]
+with $X$ a real $3\times2$ rank-two matrix whose rows have squared norm $t$, $X^Tp=0$ for $p>0$, and $|\kappa|<1$. Write $K=XJX^T$, $\rho=\sqrt{1-\kappa^2}$, and choose
+\[
+ C=\frac{\rho}{\sqrt2}X(I+J)X^T.
+\tag{3}
+\]
+This is typically not symmetric; using the adjoint block correctly is important. In label coordinates the real rotation commutes with $J$ and
+$(I+i\kappa J)(I-i\kappa J)=\rho^2 I$. The injective-coordinate identity $X^T\bar A^{-1}X=(I-i\kappa J)^{-1}$ yields (1).
+
+The equal row norm identity $R_{uv}^2+K_{uv}^2=t^2$ shows that the symmetrized square of (3) is exactly constant:
+\[
+ S=\gamma J_3,\qquad \gamma=\rho^2t^2/4>0,\qquad
+ F=\frac{\rho^2}{2}(R\circ K).
+\tag{4}
+\]
+Here $J_3=\mathbf1\mathbf1^T$ is the all-ones matrix, distinct from the skew $2\times2$ matrix $J$. This constant-square identity is independent of whether the kernel is uniform.
+
+In the planar configurations, after an orthogonal choice of axes, let
+\[
+ X=[a\ b],\quad
+ a=\sqrt t(-z,1,-z)^T,\quad b=\sqrt t(-\sqrt{1-z^2},0,\sqrt{1-z^2})^T.
+\]
+The equilateral type corresponds to $z=1/2$, while the isosceles type has the parameter $0<z\le1/\sqrt2$ and the earlier formulas for $t,\kappa^2$. Define double-angle column vectors
+\[
+ c=2\sqrt t(1-z)a+t(2z-1)\mathbf1,\qquad
+ d=-2z\sqrt t\,b.
+\]
+Their entries are $t\cos(2\theta_u)$ and $t\sin(2\theta_u)$ for the planar directions of the rows, so $R\circ K=(cd^T-dc^T)/2$. It follows that
+\[
+ F=-uK+v(b\mathbf1^T-\mathbf1 b^T),\quad
+ u=\rho^2zt(1-z),\quad v=\rho^2zt^{3/2}(2z-1)/2.
+\tag{5}
+\]
+Since $P^TX$ is invertible (the real kernel of $X^T$ is spanned by $p$, with $p^T\mathbf1>0$), and $V=[X\ \sqrt\gamma\mathbf1]$ is invertible, the diagonal blocks of (2) are respectively $(P^TX)(P^TX)^T$ and $VV^T$. Congruence in these coordinates reduces (2) to identity diagonal blocks and cross
+\[
+ [(i\kappa-u)J\mid v e_2/\sqrt\gamma].
+\]
+Its squared operator norm is exactly
+\[
+ \kappa^2+u^2+v^2/\gamma
+ =\kappa^2+\rho^4z^2t^2(1-z)^2+\rho^2z^2t(2z-1)^2 .
+\]
+Thus (2) is strictly positive if and only if
+\[
+ \rho^2 z^2t^2(1-z)^2+z^2t(2z-1)^2<1.
+\tag{6}
+\]
+
+\begin{theorem}[Global realization of all three-point types]\label{all}
+Every admissible labeled three-point cluster from the previous complete classification, up to relabeling and conjugation, occurs globally in an asymptotically extremal family in its range $1\le t<2$ or $2<t\le4$. In particular the nonuniform isosceles type is realized throughout its entire existence range $2<t\le2\sqrt2$, not merely as a locally admissible matrix. In the open nondegenerate ranges the construction uses $6q$ vectors in rank at most $2q+4$.
+\end{theorem}
+\begin{proof}
+For the equilateral type $z=1/2$, $\kappa^2=(4-t)/(3t)$, so (6) is
+$t(t-1)/12<1$, which holds for $1<t<4$. The degenerate endpoints $t=1$ and $t=4$ have unique triple shapes and are already realized by the parent's cube-root and simplex endpoint constructions. The $t=2$ transition has different optimal cluster size and is not asserted here.
+
+For the isosceles type,
+\[
+ t=2+\frac{4z^2}{1+2z},\quad
+ \kappa^2=\frac{z(1-2z^2)}{1+z(1-2z^2)},\quad
+ \rho^2t=\frac{2}{(1-z)(1+2z)} .
+\]
+The left side of (6) is consequently
+\[
+ \frac{2z^2t(1-z)}{1+2z}+z^2t(2z-1)^2 .
+\]
+For $0\le z\le1/2$, use $t\le5/2$, $z^2/(1+2z)\le1/8$ and $z(1-2z)\le1/8$. The expression is at most $5/8+5/128<1$. For $1/2\le z\le1/\sqrt2$, use $z^2(1-z)/(1+2z)\le1/8$, $t\le2\sqrt2$ and $2z-1\le\sqrt2-1$. The expression is at most
+\[
+ \sqrt2/2+\sqrt2(\sqrt2-1)^2=7\sqrt2/2-4<1 .
+\]
+The strict criterion therefore holds throughout the full allowed isosceles range, including its real endpoint. Theorem \ref{crit} gives the exact equiangular families with limiting coefficient three, meeting the parent's upper coefficient for these fixed angles. For triples, reflection of the planar angles interchanges the two endpoint labels and conjugates the cluster Gram, so the conjugate-side clusters are the same type, and can be relabeled to match a chosen ordering. This proves realization of every individual local type; arbitrary mixtures of different types at the same angle are not established.
+\end{proof}
+
+The real nonuniform type at $t=2\sqrt2$ thus gives a particularly simple example where the global vectors are complex but every limiting intracluster Gram is real, positive-rank two, and has nonconstant positive kernel. This is not a real equiangular-line construction.
+
+\paragraph{Audit and scope.}
+The classical Hadamard-core and rank-one Gram projection ingredients are credited to the earlier parent framework and existing complex equiangular construction literature (Balla, arXiv:2110.15842; Jedwab and Wiebe, complex equiangular lines from mutually unbiased bases). The new ingredient is the fixed $45^\circ$ real cross rotation plus the exact constant square balancing and closed positivity criterion for all local triple shapes. The targeted literature search did not find the same fixed-angle, nonuniform-kernel realization; priority provisional. The companion verifier independently checks the algebraic identities and uniform rational radical inequalities; finite numerical Gram reconstructions are supplemental. AI-assisted research and drafting are disclosed; no external peer review. No claim of exact unrestricted finite-dimensional cardinality, all mixed-type families, or Lean verification.
+\end{document}

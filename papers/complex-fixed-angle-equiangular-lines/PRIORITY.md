@@ -48,3 +48,6 @@ Targeted searches for Balla's complex fixed angle, cosine one-third extremizers,
 
 ## v1.11.0 (2026-12-30)
 The [cluster geometry continuation](cluster-geometry/) classifies all three-point admissible residual Grams and proves the exact local circulation-sphere manifold near every upper fixed-angle transition, with sharp odd phase energy and explicit even parity gap. Targeted searches located the Balla projection and FHSZ local-limit antecedents, not equivalent fixed-angle local-Gram geometry. Regular tournaments and classical Perron/implicit-function tools are credited. This is a local classification, not an unrestricted global realization theorem or integer-cardinality solution. Provisional priority only.
+
+## v1.12.0 (2026-12-30)
+[Global triple realization](global-triple-realization/) resolves the individual local-to-global realization question for all admissible optimal three-point shapes; classical Hadamard and prior local geometry tools credited. Targeted searches found no equivalent nonuniform fixed-angle realization. Mixed types, general cluster sizes and exact unrestricted integer cardinalities remain open; priority provisional.

@@ -371,13 +371,17 @@ theorem phi_target_gt_21692 (f : ℝ) (hf_pos : 0 < f) (hf4 : f ^ 4 = 5 / 16) :
     push Not at hle
     have h4 : f ^ 4 ≤ l ^ 4 := pow_le_pow_left₀ (le_of_lt hf_pos) hle 4
     have hl4 : l ^ 4 < 5 / 16 := by dsimp [l]; norm_num
-    linarith [hf4, h4, hl4]
+    exact lt_irrefl (5 / 16 : ℝ) (calc (5 / 16 : ℝ) = f ^ 4 := hf4.symm
+      _ ≤ l ^ 4 := h4
+      _ < 5 / 16 := hl4)
   have hf_lt : f < u := by
     by_contra hle
     push Not at hle
     have h4 : u ^ 4 ≤ f ^ 4 := pow_le_pow_left₀ (by dsimp [u]; norm_num) hle 4
     have hu4 : 5 / 16 < u ^ 4 := by dsimp [u]; norm_num
-    linarith [hf4, h4, hu4]
+    exact lt_irrefl (5 / 16 : ℝ) (calc (5 / 16 : ℝ) < u ^ 4 := hu4
+      _ ≤ f ^ 4 := h4
+      _ = 5 / 16 := hf4)
   have h1u_pos : 0 < 1 - u := by linarith
   have h1f_gt : 1 - u < 1 - f := by linarith
   have h1f_lt : 1 - f < 1 - l := by linarith
@@ -618,7 +622,8 @@ private lemma bitBias_eq_two_mul_card_sub_five (S : Finset (Fin 4 → Bool)) (hS
         intro x hx
         have hxf : x i = false := (Finset.mem_filter.mp hx).2
         simp [hxf]
-      rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul, mul_one]
+      rw [Finset.sum_congr rfl this, Finset.sum_const]
+      simp [nsmul_eq_mul]
     have h2 : (∑ x ∈ S.filter (fun x => ¬ (x i = false)), if x i then (-1 : ℤ) else 1) =
         - ((S.filter (fun x => ¬ (x i = false))).card : ℤ) := by
       have : ∀ x ∈ S.filter (fun x => ¬ (x i = false)), (if x i then (-1 : ℤ) else 1) = -1 := by
@@ -627,8 +632,8 @@ private lemma bitBias_eq_two_mul_card_sub_five (S : Finset (Fin 4 → Bool)) (hS
           have := (Finset.mem_filter.mp hx).2
           cases h : x i <;> simp_all
         simp [hxt]
-      rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul]
-      ring
+      rw [Finset.sum_congr rfl this, Finset.sum_const]
+      simp [nsmul_eq_mul]
     rw [h1, h2]
     ring
   rw [hsum]
@@ -639,11 +644,12 @@ private lemma bitBias_sq_trichotomy (S : Finset (Fin 4 → Bool)) (hS : S.card =
     ((bitBias S i) ^ 2 = 9 ∧ ∃ c : Bool, 4 ≤ (S.filter (fun x => x i = c)).card) ∨
     ((bitBias S i) ^ 2 = 25 ∧ ∃ c : Bool, ∀ x ∈ S, x i = c) := by
   have hb := bitBias_eq_two_mul_card_sub_five S hS i
-  set k := (S.filter (fun x => x i = false)).card
+  set k := (S.filter (fun x => x i = false)).card with hk_def
   have hk_le : k ≤ 5 := by
     calc k ≤ S.card := Finset.card_filter_le _ _
       _ = 5 := hS
-  have hpart := card_filter_false_add_not S i
+  have hpart : k + (S.filter (fun x => ¬ (x i = false))).card = 5 := by
+    rw [hk_def, card_filter_false_add_not S i, hS]
   have htrue_eq : (S.filter (fun x => x i = true)).card = 5 - k := by
     have hfilt : S.filter (fun x => x i = true) = S.filter (fun x => ¬ (x i = false)) := by
       ext x

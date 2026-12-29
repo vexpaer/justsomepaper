@@ -65,7 +65,7 @@ theorem kronOp_conjTranspose {nA nB : Type*}
     (A : Matrix nA nA ℂ) (B : Matrix nB nB ℂ) :
     (kronOp A B)ᴴ = kronOp Aᴴ Bᴴ := by
   ext p q
-  simp [kronOp, Matrix.conjTranspose_apply, mul_comm]
+  simp [kronOp, Matrix.conjTranspose_apply]
 
 theorem kronOp_mulVec_vecOfMat {nA nB : Type*} [Fintype nA] [Fintype nB]
     (A : Matrix nA nA ℂ) (B : Matrix nB nB ℂ) (X : Matrix nA nB ℂ) :
@@ -99,10 +99,14 @@ theorem hasSchmidtRankLe_mono {nA nB : Type*} {k₁ k₂ : ℕ} (hk : k₁ ≤ k
     HasSchmidtRankLe k₂ X := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hk
   rcases hX with ⟨U, V, rfl⟩
-  refine ⟨fun i j => if hj : j.1 < k₁ then U i ⟨j.1, hj⟩ else 0,
-          fun j l => if hj : j.1 < k₁ then V ⟨j.1, hj⟩ l else 0, ?_⟩
+  let U' : Matrix nA (Fin (k₁ + r)) ℂ :=
+    fun i j => if hj : j.1 < k₁ then U i ⟨j.1, hj⟩ else 0
+  let V' : Matrix (Fin (k₁ + r)) nB ℂ :=
+    fun j l => if hj : j.1 < k₁ then V ⟨j.1, hj⟩ l else 0
+  refine ⟨U', V', ?_⟩
   ext i l
-  simp only [Matrix.mul_apply]
+  symm
+  simp only [Matrix.mul_apply, U', V']
   rw [Fin.sum_univ_add]
   have h1 : ∑ j : Fin k₁,
       (if hj : (Fin.castAdd r j).1 < k₁ then U i ⟨(Fin.castAdd r j).1, hj⟩ else 0) *
@@ -148,15 +152,23 @@ theorem isSchmidtNumberLe_convex {nA nB : Type*} {k : ℕ}
     Fin.addCases (fun a => p * w₁ a) (fun b => q * w₂ b),
     Fin.addCases X₁ X₂, ?_, ?_, ?_⟩
   · intro j
-    refine Fin.addCases (fun a => mul_nonneg hp (hw₁ a)) (fun b => mul_nonneg hq (hw₂ b)) j
+    refine Fin.addCases ?_ ?_ j
+    · intro a
+      simpa [Fin.addCases_left] using mul_nonneg hp (hw₁ a)
+    · intro b
+      simpa [Fin.addCases_right] using mul_nonneg hq (hw₂ b)
   · intro j
-    refine Fin.addCases (fun a => hr₁ a) (fun b => hr₂ b) j
+    refine Fin.addCases ?_ ?_ j
+    · intro a
+      simpa [Fin.addCases_left] using hr₁ a
+    · intro b
+      simpa [Fin.addCases_right] using hr₂ b
   · rw [Fin.sum_univ_add, Finset.smul_sum, Finset.smul_sum]
     congr 1
     · refine Finset.sum_congr rfl fun a _ => ?_
-      simp [Fin.addCases_left, smul_smul]
+      simp only [Fin.addCases_left, Complex.ofReal_mul, smul_smul]
     · refine Finset.sum_congr rfl fun b _ => ?_
-      simp [Fin.addCases_right, smul_smul]
+      simp only [Fin.addCases_right, Complex.ofReal_mul, smul_smul]
 
 /-- Separable / LOCC Kraus channels never increase the Schmidt number of a
 bipartite state. -/

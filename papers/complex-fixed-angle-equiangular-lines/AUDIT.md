@@ -62,3 +62,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.14.0 paired Walsh flat modes
 [Audit](paired-walsh-flat-mode-realization/AUDIT.md): paired shear involutions, flat plane squares, parity-product bound and kernel repair; tetrahedral orthogonal-compression no-go. 731,238 exact supporting checks, two finite full Gram rank/modulus checks and one k=5 constant sector. Cumulative 6,692,510. Not Lean.
+
+## v1.15.0 near-complete regular-deletion audit
+[Audit](regular-deletion-cluster-realization/AUDIT.md): exact weighted degeneracy, fourth-moment selector, swap cancellation and projected Schur positivity. 7,411 exact assertions, including 780 scalar rational sufficient-order certificates, and 26 distinct numerical checks (10 strict finite successes; some smaller orders failed). Cumulative 6,699,921. No Lean.

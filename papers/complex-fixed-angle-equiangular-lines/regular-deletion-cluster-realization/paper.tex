@@ -1,0 +1,156 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\one}{\mathbf1}
+\title{Global Realization of Near-Complete Real Clusters with Arbitrary Fixed Regular Deletions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove an infinite-order family of nonuniform-kernel real cluster realizations in asymptotically optimal complex fixed-angle line systems. Delete the edges of any fixed nonempty regular graph on $a$ vertices from a complete graph on $a+b$ vertices. For every sufficiently large $b$ along a specified power-of-four subsequence, the resulting real residual Gram occurs globally at its own fixed angle. The new mechanism combines an exact degeneracy of the kernel-weighted mode spectrum with a Hadamard column-sum fourth-moment selection and a swap of the low-vertex modes into zero-column-sum modes. This retains exact second-moment kernel cancellation and yields a strictly positive finite constant-core certificate. The result covers every fixed deleted matching and every fixed regular deletion graph, not only a few small cluster types.
+\end{abstract}
+\section{Setup and the weighted criterion}
+In the parent's normalization a real admissible $k$-point cluster has diagonal $t$, off-diagonal entries $0$ or $-2$, rank $k-1$ and a strictly positive kernel vector. Its global realization means exact equiangular families with $1+t$ squared norms and unit-modulus distinct overlaps, whose common-component-removed local limiting Gram equals the specified cluster, with optimal limiting ratio $2k/(k-1)$ when $2(k-2)<t\le2(k-1)$.
+
+We use the weighted Walsh theorem of the preceding continuation (v1.13.0): if $A=XX^T$, $X^T\operatorname{diag}(p)X$ is diagonal for a positive kernel vector $p$ (normalization of $p$ immaterial), and a column permutation $\pi$ gives $D_0=\sum_i(x_i\circ x_i)(x_{\pi(i)}\circ x_{\pi(i)})^T$ with
+\[
+ \begin{pmatrix}A&-D_0/2\\-D_0^T/2&A\end{pmatrix}
+ \succ0\quad\hbox{on }\one_{2k}^{\perp},\tag{1}
+\]
+then there is a global realization with $2Lqk$ lines in dimension at most $L(q-1)(k-1)+2Lk$. Here $L$ is a fixed finite power of two and $q$ tends to infinity along a Hadamard subsequence. The theorem uses independent real Walsh channels whose entrywise products give a macro-constant square term $D_0$ and small errors. Orthogonality for the $p$-weighted inner product kills the nonconstant square error on all local kernel directions, and a small same-side skew phase lifts the remaining fourth-moment error. Thus (1) is a sufficient \emph{exact} criterion, not a relaxation or numerical optimizer. We recall this since the only new difficulty here is arranging strict positivity when $A$ has a nonuniform kernel and order tending to infinity.
+
+Our new result is as follows.
+\begin{theorem}\label{main}
+Fix a simple $d$-regular graph $F$ on $a\ge2$ vertices with $d\ge1$. Let $G_b$ be the complete graph on $k=a+b$ vertices with the edges of $F$ deleted from its first $a$ vertices. Put $t_b=2\rho(G_b)$ and $A_b=t_b I-2M(G_b)$, where $M$ is adjacency. There exists a fixed power-of-two integer $b_0$ (depending only on $a$) such that, for every sufficiently large $b=b_0 4^j$, the real Gram $A_b$ occurs as a local limiting cluster in asymptotically optimal complex equiangular families at angle $\alpha_b=(1+t_b)^{-1}$. This includes every fixed deleted matching and every fixed deleted regular subgraph, disconnected or connected.
+\end{theorem}
+
+\section{A Hadamard column-sum selector}
+A normalized real Hadamard matrix of order $m$ means a real orthogonal matrix with entries $\pm m^{-1/2}$. We need a nonstandard moment of its column sums, with many zero-sum columns after tensor extension.
+
+\begin{lemma}\label{moment}
+For every integer $a\ge2$ there is such a matrix $H_0$ of some power-of-two order $b_0$, with at least one zero column sum, for which
+\[
+ F_0=\frac1{b_0}\sum_j ((H_0^T\one)_j)^4,
+ \qquad |F_0-a^2|<a .
+\tag{2}
+\]
+Consequently for $H=H_0\otimes R_{4^j}$, where $R_{4^j}=((J_4-2I)/2)^{\otimes j}$, the column sums $s=H^T\one$ satisfy
+\[
+ \sum_j s_j^2=b,\quad\sum_j s_j^4=bF_0,\quad
+ \max_j|s_j|=O_a(1),
+\]
+and there are at least $4^j$ zero sums.
+\end{lemma}
+\begin{proof}
+For a normalized Sylvester Walsh matrix $W_m$ and a sign function $f\in\{\pm1\}^m$, put
+$\mathcal F(f)=m^{-1}\sum_j(W_m^Tf)_j^4$.
+Changing one sign changes this quantity by at most eight: along the line segment the transformed vector $u$ satisfies $\|u\|_2\le\sqrt m$, and the absolute derivative with respect to the changing sign coordinate is bounded by $4m^{-3/2}\sum|u_j|^3\le4$. The segment has length two.
+
+For $a\ge9$ choose a power-of-four $m$ with $2m\ge a^2$. Starting with the all-one sign function, whose moment is $m$, change signs one by one until reaching the bent sign function $f(x,y)=(-1)^{x\cdot y}$ on two equal binary coordinate spaces. Its normalized Walsh magnitudes are identically one by summing first over $y$, so its moment is one. The sequence $2\mathcal F(f)$ starts at $2m$ and ends at two and changes by at most sixteen per step. Some value differs from $a^2$ by at most eight, strictly less than $a$. Take
+$H_0=W_2\otimes(\operatorname{diag}(f)W_m)$.
+Its column sums are $(\sqrt2,0)\otimes W_m^Tf$, giving exactly $F_0=2\mathcal F(f)$, including a half of zero sums.
+
+The small cases $a=2,3,4,6,8$ use untouched Walsh matrices of orders $4,8,16,32,64$ with $F_0$ equal to the order. For $a=5,7$ take $m=32$ and the above tensor with respectively three and one initial signs negated; direct Walsh moment evaluation gives $F_0=911/32,1583/32$, respectively, both satisfying (2). These two explicit values are reproduced by the companion exact verifier. Finally the normalized regular Hadamard $R_{4^j}$ has all row and column sums one. Tensoring repeats the fixed column-sum list and its zeros without changing its normalized fourth moment.
+\end{proof}
+
+\section{The kernel-weighted degeneracy}
+For the graph in Theorem~\ref{main}, write $a$ for the low-vertex group, $b$ for the unchanged clique, and use $F$ also for the $a\times a$ adjacency matrix of the deleted graph. The normalized group-constant quotient of $A_b$ is
+\[
+ \begin{pmatrix}x&-2\sqrt{ab}\\-2\sqrt{ab}&y\end{pmatrix},
+ \quad x=t-2a+2+2d,\quad y=t-2b+2,\quad xy=4ab .
+\]
+It has positive $x,y$, zero lower eigenvalue and kernel proportional in label coordinates to $p=(p_l\one_a,\one_b)$, where $p_l=2b/x$.
+By Perron--Frobenius and the average degree bound,
+\[
+ 2(a+b-1)-2ad/(a+b)\le t<2(a+b-1),
+\]
+so for fixed $a,d$ as $b\to\infty$ we have $t=2b+2a-2+O(1/b)$,
+$x=2b+2d+O(1/b)$, $y=2a+O(1/b)$ and $p_l=1+O(1/b)$.
+In particular $2(k-2)<t<2(k-1)$ for all sufficiently large $b$.
+
+On the low-group contrasts the residual operator is $(t+2)I+2F$ restricted to $\one_a^\perp$, positive with eigenvalues at least $t+2-2d$. Take its real spectral factor $X_L$ on these $a-1$ orthogonal modes, padded by zeros on the high group. Because $p_l$ is constant there, these columns are orthogonal for the $p$-weighted inner product. Their squared row sum on every low label equals $T_l=t-x/a$.
+
+The remaining $b$ modes will be balanced by $H$ of Lemma~\ref{moment}. Write $s=H^T\one_b$, $q=\sqrt{t+2}$, $u=(q+\sqrt y)/b$ and factor
+\[
+ Z_L=\sqrt{x/(ab)}\,\one_a s^T,\qquad
+ Z_H=qH-u\one_b s^T,\qquad
+ Z=\begin{pmatrix}Z_L\\Z_H\end{pmatrix}.
+\]
+Indeed $\|s\|^2=b$, $Hs=\one_b$, $q-bu=-\sqrt y$, and $xy=4ab$. Therefore $Z_LZ_L^T=(x/a)J_a$,
+$Z_LZ_H^T=-2J_{a,b}$ and $Z_HZ_H^T=(t+2)I_b-2J_b$.
+Together $X=(X_L\mid Z)$ factors $A_b$ exactly.
+
+The crucial degeneracy is
+\[
+ Z^T\operatorname{diag}(p)Z=(t+2)I_b .
+\tag{3}
+\]
+Indeed $Z_H^TZ_H=(t+2)I_b-2ss^T$, while
+$p_l Z_L^TZ_L=(p_l x/b)ss^T=2ss^T$. Cross terms with $X_L$ vanish because its low-group columns sum to zero. Thus all $b$ quotient/high modes share precisely the same kernel-weighted eigenvalue; choosing $H$ freely within them is permitted by the weighted Walsh criterion. No approximation to the weighted diagonalization is made.
+
+\section{The swapped-mode test}
+Let $m=a-1$. For $b$ large, select $m$ of the columns of $Z$ with $s_j=0$ and swap each with a distinct column of $X_L$ when pairing the two sides in (1). Pair the remaining columns with themselves. The resulting permutation is an involution and $D_0$ is symmetric.
+
+We prove the required positivity with quantitative orders for fixed $a,d,H_0$. Put $\zeta=x/(ab)$ and $\ell_j=\zeta s_j^2$, the low-label squared entries of $Z$.
+The high-label squared matrix has the exact decomposition
+\[
+ V=Z_H^{\circ2}=\one_b v^T+E,quad
+ v_j=q^2/b+u^2s_j^2,\qquad E=-2qu H\operatorname{diag}(s).
+\tag{4}
+\]
+Here $\|E\|=O(1)$, each $v_j=2+O(1/b)$, and on the selected zero-sum columns $E_j=0$ and $v_j=q^2/b=:v_0$. The low-mode squared matrix has row sums $T_l$, so the \emph{entire} swapped contribution to the low--high block of $D_0$ is the constant $v_0T_l J_{a,b}$; no nonconstant term of order $b$ is produced.
+
+Let $I$ be the unselected high columns. Using (4) and the fact that the low squared entries of selected columns vanish, the block structure of $D_0$ is
+\begin{align*}
+ (D_0)_{LL}&=\left(\sum_j\ell_j^2\right)J_a,\\
+ (D_0)_{LH}&=v_0 T_l J_{a,b}+\one_a(V\ell)^T,\\
+ (D_0)_{HH}&=V_I V_I^T
+ =c_bJ_b+\one_b g^T+g\one_b^T+E_I E_I^T,
+\end{align*}
+where $c_b=\|v_I\|^2=4b+O(1)$, $g=E_Iv_I$ has norm $O(\sqrt b)$, and $\|E_I E_I^T\|=O(1)$.
+The low--high constant coefficient simplifies to
+\[
+ v_0T_l+v^T\ell=v_0t+u^2\zeta bF_0=4b+O(1).
+\]
+Its nonconstant rank-one error contains $E\ell$ of norm $O(\sqrt b)$. The low--low coefficient is $\zeta^2 bF_0=4bF_0/a^2+O(1)$ by (2).
+
+Embed $J_a$ in the low square of a $k\times k$ matrix as $\mathcal J_a$, and let $P_0$ be orthogonal projection onto $\one_k^\perp$. The preceding identities give
+\[
+ D_0=c_b J_k+\left(4b(F_0/a^2-1)+O(1)\right)\mathcal J_a+R_b,
+ \quad \|R_b\|=O(b),\qquad \|P_0R_bP_0\|=O(\sqrt b).
+\tag{5}
+\]
+For clarity, the $O(b)$ high--high cross term becomes $O(\sqrt b)$ on compression because the high indicator vector, embedded in $k$ labels, has projected norm $\sqrt{ab/(a+b)}\le\sqrt a$. The other nonconstant errors already have norm $O(\sqrt b)$ (the low group is fixed), and differences of constant block coefficients from $c_b$ cost at most $O(\sqrt b)$ on the off-diagonal block. This proves (5) without assuming entrywise errors imply an operator-norm estimate.
+
+The least nonzero eigenvalue of $A_b$ is $2b+O(1)$ in the sense that it is bounded below by $2b-O(1)$: the low contrasts have lower bound $t+2-2d$, high contrasts equal $t+2$, and its quotient nonzero eigenvalue is $x+y$. The kernel $p$ differs from $\one_k$ by $O(1/b)$ in Euclidean norm before normalization, hence on $\one_k^\perp$ the lower bound $2b-O(1)$ persists. By (5),
+\[
+ \|P_0D_0P_0\|
+ \le 4b\frac{|F_0-a^2|}{a}+O(\sqrt b).
+\]
+The strict inequality (2) now gives a positive gap of order $b$ for both $A_b-D_0/2$ and $A_b+D_0/2$ on $\one_k^\perp$. The second is positive on the whole space: on the normalized constant direction its quadratic form is $c_b k/2+O(b)=2b^2+O(b)$, and its coupling to the other directions is $O(b)$ by (5) and the bound $\|A_b\|=O(b)$. The Schur loss on $\one_k^\perp$ is therefore $O(1)$, dominated by the order-$b$ gap. In symmetric and antisymmetric side coordinates, these two positive operators give exactly (1). For each sufficiently large $b$ in the stated subsequence one now fixes $A_b$ and applies the weighted Walsh theorem, sending its separate Hadamard core order to infinity. The order of limits is essential: this is global realization at each fixed angle, not a single varying-angle asymptotic. This completes the proof of Theorem~\ref{main}.
+
+\section{An exact finite-order sufficiency test}
+The theorem is asymptotic in the clique order $b$, but the certificate can also be bounded by rational arithmetic. Here are explicit inequalities used by the accompanying verifier. Bound $t$ between its average-degree lower bound and $2(k-1)$, hence bound $x,y,q^2$, and use $u^2\le2(q^2+y)/b^2$. With $C\ge\max|s_j|$ set $e\ge2C\sqrt{q^2u^2}$; then $\|E\|\le e$. Let
+\[
+ c=\|v_I\|^2=(b-m)v_0^2+2v_0u^2 b+u^4 bF_0,\quad
+ l=\zeta^2 bF_0,\quad z=v_0t+u^2\zeta bF_0.
+\]
+Use upper/lower rational interval bounds $c_-,c_+,l_-,l_+,z_-,z_+$ computed from the positive scalar bounds above. Put $\Delta=\max|l-c|$ and $\xi=\max|z-c|$ bounded by interval endpoints, $g_*=e\sqrt{c_+}$ and $l_*=e\sqrt{l_+}$ (these square roots may be rounded upward). Then the remainder in (5) before projection has norm at most
+\[
+ R=2\sqrt{ab}\,\xi+2\sqrt a\,l_*+2\sqrt b\,g_*+e^2;
+\]
+on $\one^\perp$ its norm is at most $R_0=2a\xi+2\sqrt a(l_*+g_*)+e^2$.
+Let $\lambda_-$ be a lower bound on the least nonzero eigenvalue of $A$ times $1-a(1-p_l)^2/b$, and $\lambda_+$ an upper bound on $\|A\|$. The extra factor in $\lambda_-$ bounds the squared cosine between $p$ and the constant vector, so is valid on $\one^\perp$. Sufficient strict conditions are
+\[
+ \mu=\lambda_--(a\Delta+R_0)/2>0,\qquad
+ L=c_-k/2-(a\Delta+R)/2>0,\qquad
+ \mu L>\left(\lambda_++(a\Delta+R)/2\right)^2 .
+\]
+These are the same two positivity tests with a conservative scalar Schur complement. The accompanying \texttt{finite\_bound.py} obtains exact positive certificates for individual orders for every $2\le a\le40$ and $1\le d<a$ using just rational arithmetic, with no need to construct the large matrices. Infeasible regular-degree parameters in this sweep are only scalar checks, not claimed graph instances. The bounds are deliberately conservative and do not determine minimum feasible cluster orders.
+
+\paragraph{Scope and evidence.}
+Classical bent functions, Walsh/Hadamard matrices, the Perron quotient, and Jiang--Tidor--Yao--Zhang--Zhao's real fixed-angle and Balla's complex fixed-angle questions are credited. The earlier parent construction already treats particular circulant local Grams; the present advance is a whole nonuniform real family where the defect graph can be any fixed regular graph. The new ingredients are the weighted degeneracy (3), fourth-moment selection and zero-column swap test. Targeted searches identified classical Boolean moments and graph-spectral equiangular constructions, not this specific nonuniform complex local-to-global statement. Provisional priority only. The supplementary verifier uses exact Walsh fourth moments, exact sign-flip tests, and independent finite numerical constant-sector examples; the proof itself is analytic and does not rely on finite optimizer success. Smaller arbitrary cluster sizes, the general nonregular deletion case, nonuniform complex circulations, and unrestricted exact finite-dimensional cardinality remain open. AI-assisted research and drafting, no new Lean or external peer review.
+\end{document}

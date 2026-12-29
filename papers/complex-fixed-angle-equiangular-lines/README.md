@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.14.0 · 2026-12-30**
+**Ximing Wang · South China University of Technology · v1.15.0 · 2026-12-30**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -47,3 +47,6 @@ The [new continuation](weighted-four-point-realization/) handles nonuniform real
 
 ## v1.14.0: paired Walsh flat-mode realization
 The [new continuation](paired-walsh-flat-mode-realization/) globally realizes all admissible finite abelian translation-invariant complex clusters, including every circulant cluster and the exact four-cycle phase endpoint. It allows matched skew-mode pairs with different types and proves a single-core real-cross obstruction near the tetrahedron. 731,238 new exact checks, 6,692,510 cumulative across fifteen manuscripts. Arbitrary nonuniform complex clusters and unrestricted exact integer cardinalities remain open.
+
+## v1.15.0: arbitrary fixed regular deletions
+The [new continuation](regular-deletion-cluster-realization/) proves global realizability at its own fixed angle of every real cluster obtained by deleting any fixed regular graph from a sufficiently large complete graph along explicit power-of-four clique orders. Kernel-weighted quotient degeneracy, a Hadamard column-sum fourth-moment selector, and zero-column swaps certify the entire infinite-order family, including every fixed deleted matching. 7,411 exact assertions, 780 explicit rational sufficient-order certificates, 6,699,921 cumulative across sixteen manuscripts. Unrestricted exact integer cardinality remains open.

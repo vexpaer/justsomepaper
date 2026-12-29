@@ -64,3 +64,6 @@ O/90 retained provisionally (23/24/18/14/6/5), same project. [Weighted Walsh and
 
 ## Reassessment after v1.14.0 (2026-12-30)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Paired Walsh flat-mode realization](paired-walsh-flat-mode-realization/) broadens structural reach to every admissible abelian translation-invariant cluster and matched skew-mode pairs, plus the tetrahedral single-core no-go. No separate O count, additional score, Lean or external review. General nonuniform complex and integer problems remain open.
+
+## Reassessment after v1.15.0 (2026-12-30)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Regular-deletion clusters](regular-deletion-cluster-realization/) provide an infinite-order nonuniform real family with arbitrary fixed regular defects and rigorous sufficient size certificates. A structural extension, no separate O count, points inflation, Lean or external review; unrestricted integer cardinalities remain open.

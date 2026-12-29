@@ -57,3 +57,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.14.0 (2026-12-30)
 [Paired Walsh flat-mode realization](paired-walsh-flat-mode-realization/) extends the earlier real weighted Walsh method to all finite abelian translation-invariant complex clusters and matched flat-mode pairs. The tetrahedral single-core obstruction is new within this construction framework. Classical Walsh/Hadamard and character theory credited; targeted searches found no equivalent local-to-global theorem, priority provisional.
+
+## v1.15.0 (2026-12-30)
+[Regular-deletion realization](regular-deletion-cluster-realization/) extends small nonuniform real local examples to any fixed regular defect in an expanding complete graph. Classical Boolean moments, normalized Hadamard theory, spectral graph methods and previous parent weighted criterion credited. Specific kernel-weighted degeneracy and moment-swapped local-to-global argument are scoped contributions; targeted searches found no equivalent theorem, priority remains provisional.

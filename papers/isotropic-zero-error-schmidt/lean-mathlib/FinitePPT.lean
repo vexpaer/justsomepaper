@@ -50,7 +50,7 @@ theorem beta_le_one_iff {r m : ℝ} (hm : 1 < m) :
     constructor
     · intro _; exact h
     · intro h'; nlinarith
-  · push_neg at h
+  · push Not at h
     rw [beta_eq_of_ge hm (le_of_lt h), div_le_one hm1]
     constructor
     · intro h'; linarith
@@ -179,7 +179,7 @@ theorem isotropic_ppt_sector_high {d f m : ℝ} (hd : 2 ≤ d) (hm : 2 ≤ m)
       field_simp [ne_of_gt hd0, ne_of_gt hdp, ne_of_gt hdm, ne_of_gt hm_sub]
       ring
     have hnonneg : 0 ≤ 2 * (d * f - m) / (d * (d + 1) * (m - 1)) :=
-      div_nonneg (by linarith) (by nlinarith)
+      div_nonneg (by linarith) (by positivity)
     linarith
   · field_simp [ne_of_gt hm_sub]
     linarith

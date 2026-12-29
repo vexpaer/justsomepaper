@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.4.0 · 2026-12-29**
+**Ximing Wang · South China University of Technology · v1.5.0 · 2026-12-29**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -17,3 +17,6 @@ The universal sharp maximum leading coefficient is four, attained only at α=1/3
 [Paper PDF](paper.pdf) · [TeX source](paper.tex) · [Priority and scope](PRIORITY.md) · [Proof audit](AUDIT.md) · [O.W.L. assessment](RATING.md)
 
 Run `python3 verify.py` for 143,863 exact rational/integer supporting checks in v1.0.0. For v1.1.0 see [addendum replay and audit](large-cosine-exact/AUDIT.md): 57,307 additional exact checks and 722 successful numerical constructions (78 failures retained). For v1.2.0 see [boundary audit](boundary-exact/AUDIT.md): 3,065,103 additional exact checks. For v1.3.0 see [real bounded-length audit](real-bounded-exact/AUDIT.md): 50,327 additional exact checks. For v1.4.0 see [complex bounded-length transition audit](complex-bounded-two/AUDIT.md): 1,289,282 additional exact checks. The proof is analytic, not a finite enumeration. **Lean: not formalized.** Mathematical priority is provisional; no external acceptance or peer review is claimed. AI-assisted research and drafting are disclosed in the manuscript. No additional license grant is asserted for the manuscript or Python artifact.
+
+## v1.5.0: complex cap three
+The [new manuscript](complex-bounded-three/) proves the eventual upper 4r−3, attained in all sufficiently large skew-conference-admitting dimensions (infinitely many Paley orders). Exact all-dimension cardinality remains open. At equal squared norm 3, eventual upper 4r−6. Every exact-cap upper-bound extremal sequence has one small-gap vector and approximate skew-conference rigidity; cap 3−(2+ε)/(r−1) cannot attain the bound eventually. 87,644 new exact supporting checks, 4,693,526 total across six manuscripts.

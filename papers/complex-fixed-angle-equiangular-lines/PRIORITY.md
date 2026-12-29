@@ -30,3 +30,6 @@ For every fixed K>1, the exact eventual real bounded-length nonunit maximum is r
 
 ## 2026-12-29, v1.4.0 complex bounded-length transition
 At fixed squared-norm cap K=2 the complex nonunit problem has eventual exact maximum 3r−3, even with arbitrary unequal lengths and tiny positive gaps. It is the complex analogue of the bounded-length direction in the 2025 Balla–Kučerák–Shu slides, not the general unbounded-length or lower-cosine problem. New targeted searches did not identify an equivalent result; provisional priority. [Audit](complex-bounded-two/AUDIT.md).
+
+## 2026-12-29, v1.5.0 complex cap three
+Eventual upper 4r−3 for arbitrary nonunit squared norms ≤3; equality infinitely often via classical skew conference matrices and a new small-gap anchor construction. Extremal rigidity and near-cap threshold; equal norm 3 upper 4r−6. No exact all-dimension assertion. Paley conference construction explicitly credited, targeted priority search of Balla/BKS and conference literature found no equivalent cap-three upper/embedding; provisional. [Audit](complex-bounded-three/AUDIT.md).

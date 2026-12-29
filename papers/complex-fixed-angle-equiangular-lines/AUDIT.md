@@ -32,3 +32,6 @@ See [real bounded-length exactness](real-bounded-exact/AUDIT.md). The exact real
 
 ## v1.4.0 separate internal proof audit
 See [complex bounded-length transition](complex-bounded-two/AUDIT.md). Exact 3r−3 at K=2 for arbitrary nonunit variable lengths, with 1,289,282 additional checks.
+
+## v1.5.0 separate internal proof audit
+See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sharp upper and exact on infinitely many dimensions; no integer precision claim elsewhere. Complementary PSD identity, finite-exception trace budget, rank and tiny-gap arguments, exact Paley construction. 87,644 supporting checks.

@@ -34,3 +34,6 @@ O/90 retained, provisional, same project. The sharp real bounded-length coeffici
 
 ## Reassessment after v1.4.0 (2026-12-29)
 O/90 retained, provisional, same project. Exact 3r−3 at the first complex bounded-length transition K=2 now holds without a norm gap. The singular-weight centroid argument resolves the additional obstruction not present for equal lengths. No new O count or score inflation. Larger-cap complex integer precision and smaller fixed cosines remain unresolved. [Audit](complex-bounded-two/AUDIT.md).
+
+## Reassessment after v1.5.0 (2026-12-29)
+O/90 retained, provisional, same project. The complex squared-norm cap three has a sharp eventual upper bound 4r−3, exact on infinitely many conference dimensions, and rigidity for exact-bound extremal sequences. Fixed cosine 1/3 now has stronger finite upper 4r−6, not its exact maximum. These extend the weighted proof framework without counting classical Paley matrices as novel. No new O count or score increase, no Lean. [Audit](complex-bounded-three/AUDIT.md).

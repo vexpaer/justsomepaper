@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{A Sharp Eventual Upper Bound at Complex Squared-Length Cap Three}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M(r,3)$ count the largest family in $\mathbb C^r$ of vectors of nonunit squared norms at most three and unit-modulus distinct inner products. We prove $M(r,3)\le4r-3$ for all sufficiently large $r$, and equality whenever a skew conference matrix of order $2r-2$ exists in these dimensions. In particular the upper bound is attained for infinitely many $r$ by the classical Paley construction. Every unbounded sequence attaining this exact upper bound has one small-gap vector, with its squared-norm excess asymptotic to $1/(r-1)$, and an almost antipodal pairing of the other vectors. In contrast, at equal squared norm three the eventual upper bound is $4r-6$. The main tools are an exact complementary positive-semidefinite identity, a finite-exception extraction with a trace budget, and a real-frame rank argument. We do not determine the exact cardinality in dimensions without the conference construction.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+Let $d=r-1$. For all sufficiently large $r$,
+\[
+ M(r,3)\le4d+1=4r-3.
+\]
+If there exists a real skew conference matrix of order $2d$ (zero diagonal, off-diagonal entries $\pm1$, and $CC^{T}=(2d-1)I$), then $M(r,3)\ge4d+1$ for $d\ge2$. Consequently equality holds for all sufficiently large such $d$, including $2d=q+1$ for every prime power $q\equiv3\pmod4$ beyond a fixed threshold. The lower bound uses only squared norms strictly above one.
+For equal squared norms three, the corresponding eventual upper bound is $4d-2=4r-6$.
+\end{theorem}
+The bounded-length question is related to the real question posed by Balla, Ku\v{c}er\'ak and Shu~\cite{bks}, and to the complex fixed-angle question of Balla~\cite{balla}. Our previous manuscripts~\cite{prev,boundary} give leading-order coefficients and exact results at lower norm caps. Here the norm cap three is squared norm, not length.
+\section{Conference construction}
+Let $C$ be such a conference matrix, $J=C/\sqrt{2d-1}$. Since $J^T=-J$ and $J^2=-I$, the Hermitian matrix $I+iJ$ is positive semidefinite of rank $d$ and has all diagonal entries one. Realize it as the Gram of vectors $e_1,\ldots,e_{2d}$ in $\mathbb C^d$. Add a unit $u$ orthogonal to their span and put $g=1-1/d$:
+\[
+ v_0=g^{-1/2}u,\qquad v_{i,\pm}=\sqrt g\,u\pm\sqrt{1+g}\,e_i.
+\]
+The squared norms are $1/g$ and $1+2g$, both in $(1,3]$. The inner product with $v_0$ has modulus one, and inside each pair the inner product is $g-(1+g)=-1$. Between distinct pairs the squared modulus is
+$g^2+(1+g)^2/(2d-1)=1$. This gives $4d+1$ vectors. For completeness, index the Paley matrix by $\{\infty\}\cup\mathbb F_q$, put $C_{\infty,x}=1$, $C_{x,\infty}=-1$, and $C_{x,y}=\chi(x-y)$ where $\chi$ is the quadratic character with $\chi(0)=0$. Since $\chi(-1)=-1$ it is skew. The identity $\sum_z\chi(x-z)\chi(y-z)=-1$ for $x\ne y$ follows by the substitution $(x-z)/(y-z)$, a bijection onto $\mathbb F_q\setminus\{1\}$ off the pole. Row sums of the finite block are zero, and row squared norms are $q$. Thus $CC^T=qI$, the classical Paley construction~\cite{paley}.
+\section{Weighted reduction and complementary contraction}
+Suppose by contradiction there are families with $d\to\infty$ and $n\ge4d+2$ (we shall also use the estimates when $n\ge4d-1$). All asymptotic constants are absolute. At most one squared norm is below one. If present, of squared norm $a<1$, align all others to have common projection $1/\sqrt a$ on its direction. Their residual real Gram has strictly negative distinct entries, because $|1/a+b|=1$ gives $\Re b<0$. A PSD real Gram with strictly negative off-diagonal entries has nullity at most one, by subtracting it from a sufficiently large scalar identity and applying Perron--Frobenius. Hence $n\le2d+2$, impossible. So all squared norms are $a_i=1+t_i$, $0<t_i\le2$.
+Set
+\[
+ w_i=(t_i(t_i+2))^{-1},\quad W=\sum w_i,\quad S=\sum w_it_i,\quad
+ A=\sum w_i v_i v_i^*.
+\]
+Its trace is $W+S$ and squared trace $W(W+1)$. Let $\lambda$ be the largest eigenvalue and $u$ its unit eigenvector, rephase $u^*v_i=c_i=\sqrt{f_i}\ge0$, and put $z_i=v_i-c_i u$, $h_i=\|z_i\|^2$, $b_{ij}=z_i^*z_j$, $e_i=f_i-1$.
+
+The weighted matrix projection inequality~\cite{prev} follows by projecting $yv_i^*$ onto the span of $v_jv_j^*$, where $y=\sqrt\lambda u$. The Hilbert--Schmidt Gram is $\operatorname{diag}(1/w_i)+\mathbf1\mathbf1^T$ with inverse $\operatorname{diag}(w_i)-ww^T/(W+1)$. The weighted squared coefficient sum is $\lambda^2(1+|x_i|^2/w_i)$ for the normalized top weighted Gram eigenvector $x$ and the rank-one subtraction is $\lambda^4 |x_i|^2/(w_i(W+1))$. Using $f_i=\lambda|x_i|^2/w_i$ gives
+\[
+ a_i\ge\lambda-f_i(\lambda^2/(W+1)-1),\qquad
+ \lambda^2\ge(W+1)(W+1-(W+S)/\lambda).
+\]
+The second follows by summing the first with weights. Since $S\le2W$, $\lambda\ge W(W+1)/(W+S)$ and $\lambda^2\le W(W+1)$, these imply $\lambda=W+O(1)$.
+Write $\ell=\lambda-W$, $P=\lambda^2/(W+1)-1=W+O(1)$, $L=\lambda(W+1-\lambda)/(W+1)=1-\ell+O(1/W)$. Then
+\[
+ e_i=(L-t_i)/P+\eta_i,\quad\eta_i\ge0,\quad \sum_iw_i e_i=\ell.
+\]
+The residual covariance trace and squared trace are $R=S-\ell$ and $Q=W(W+1)-\lambda^2$. Its rank is at most $d$, so
+\[
+ R^2\le dQ\le d(W+1)R/\lambda.
+\]
+The second inequality is exactly the summed projection inequality. As $W\ge n/8$, we get $S\le d+O(1)$; also $S\ge n/4$ and $n\ge4d-O(1)$, so $S=d+O(1)$ and $Q=S+O(1)$. Put $\gamma=S/W\in[0,2]$. Expanding $Q$ gives
+\[
+ \ell=(1-\gamma)/2+O(1/W),\quad
+ \sum w_i\eta_i=O(1/W),\quad \max|e_i|=O(1/W).
+\]
+These estimates hold uniformly even if $t_i$ tends to zero; the middle follows by substitution in $\ell-(WL-S)/P$, and $w_i\ge1/8$. Define $\delta_i=(2-t_i)/(4(2+t_i))$. Then $S=n/4+\sum\delta_i$, so $\sum(2-t_i)=O(1)$. The eigenvalues of the residual covariance (zero-padded to $d$) have squared deviations from one summing to $Q-2R+d=O(1)$. In particular its operator norm, and that of the unweighted residual frame, is bounded.
+
+Let $H$ be the real Gram of $\xi_i=\sqrt{2w_i}c_i z_i$, let $V_{ij}=\sqrt{w_iw_j}|b_{ij}|^2$ and $U_i=\sqrt{w_i}$, $(U_f)_i=\sqrt{w_i}f_i$. Then $V\succeq0$ by the projector Gram identity, and expansion of the overlap equations gives the exact identity
+\[
+ H+V=I+UU^T-U_fU_f^T.
+\]
+On the diagonal this uses $2w_if_ih_i+w_ih_i^2=1+w_i-w_if_i^2$. Also $HU=0$, by $\sum w_ic_i z_i=0$. On $U^\perp$, the identity implies $H\le I$, hence $0\le H\le I$ on the whole space, with rank at most $2d$.
+Now $\tr H=2S+2\sum w_i(t_i-1)e_i-2\sum w_ie_i^2$. Since $\sum w_it_i(2-t_i)=O(1)$, substituting the formula for $e_i$ yields
+\[
+ \tr H=2S+\gamma^2-2\gamma-1+O(1/W).
+\]
+For example the linear weighted sum equals
+$((1+\gamma)/2)(\gamma-1)-2\gamma+\gamma+O(1/W)$, and $\sum w_i e_i^2=O(1/W)$.
+Thus for $n=4d+c$ with bounded integer $c$ (the same estimate proves boundedness of $c$),
+\begin{equation}\label{eq:budget}
+ G+2\sum\delta_i=2-c/2-(\gamma-1)^2+o(1),
+ \qquad G=2d-\tr H\ge0 .
+\end{equation}
+
+\section{A finite-exception pairing}
+Set $D_i=(1-w_i h_i^2)/2=1/(2+t_i)+O(1/W)$ and define the nonnegative symmetric zero-diagonal matrix
+\[
+ C_{ij}=\frac{\sqrt{w_iw_j}|b_{ij}|^2}{2\sqrt{D_iD_j}}\quad(i\ne j).
+\]
+(The symbol $C$ in the construction is unrelated.) By Cauchy--Schwarz its entries are at most $a=1+O(1/W)$, with $a\ge1$, and more precisely $C_{ij}\le\tfrac12\sqrt{(t_i+O(1/W))(t_j+O(1/W))}$. The formula for $H$ reads
+\[
+ H=2D^{1/2}(I-C)D^{1/2}+UU^T-U_fU_f^T.
+\]
+The rank-two perturbation has at most one positive eigenvalue, so $C$ has at most one eigenvalue greater than one and eigenvalue one of multiplicity at least $n-2d-2=n/2-O(1)$. Also its operator norm is bounded: with $q_i=\sqrt{w_iD_i}$,
+\[
+ (Cq)_i/q_i=\frac{W+1-\lambda f_i-w_ih_i^2}{1-w_ih_i^2}=O(1).
+\]
+Indeed $\sum_j w_j|b_{ij}|^2=W+1-\lambda f_i$ by the top projection, and the denominator is bounded below. The positive-vector bound for nonnegative matrices applies.
+
+Here are useful bounded-defect estimates. Let $p_1$ be the multiplicity of eigenvalue one, $q_1$ the number of negative eigenvalues and $s_1$ the positive eigenvalue sum. Trace zero gives the same negative magnitude sum. Nonnegativity of $\tr C^3$, the single bounded outlier and Jensen give $s_1^3/q_1^2\le s_1+O(1)$, so $s_1\le q_1+O(1)$ and $p_1,q_1=n/2+O(1)$. For negative magnitudes $x$, the identity $x^3-3x+2=(x-1)^2(x+2)$ gives $\sum(x-1)^2=O(1)$. The other eigenvalues outside the unit and negative lists number $O(1)$. Hence $\tr C^2=n+O(1)$ and $\tr C^4=n+O(1)$ by expanding the negative powers around one. Write $u_i'=(C^2)_{ii}$. By Cauchy--Schwarz,
+\[
+ \sum (u_i'-1)^2=O(1),\qquad\sum_{i\ne j}(C^2)_{ij}^2=O(1).
+\]
+The latter dominates $\sum_i\sum_{j\ne k} C_{ij}^2 C_{ik}^2$ because entries are nonnegative. Therefore $\sum C_{ij}^4\ge n-O(1)$, and $\sum C_{ij}^2(a^2-C_{ij}^2)=O(1)$. In particular for any matching of edges whose entries uniformly tend to one, the sum of their deficits $(1-C_{ij})_+$ is bounded. Together with $\sum(2-t_i)=O(1)$ this implies bounded total squared residual centroid norm: $\|z_i+z_j\|^2\le4-|b_{ij}|^2+O(1/W)$ and each such pair has $4-|b_{ij}|^2\le O((2-t_i)+(2-t_j)+(1-C_{ij})_++1/W)$.
+
+Pass to a subsequence with a fixed finite set of $j$ tiny indices, $t_i\to0$ there; on all regular indices $t_i\ge\varepsilon_0>0$. This is possible by the bounded sum of deficits: only boundedly many $t_i\le1$, whose limits can be selected. A regular row of $C$ restricted to regular columns has bounded sum by the positive-vector estimate, since $q_i$ are uniformly bounded above and below there. Entries between regular and tiny indices tend uniformly to zero by the entry cap. The rank-two term in $H$ has row Euclidean norm $O(W^{-1/2})$ for regular rows.
+
+\begin{lemma}\label{lem:extract}
+After passage to a subsequence, the regular indices split into uniformly near-one matching edges, and a bounded set $B_0$ of $b$ exceptional indices. The limit of $C$ on $B_0$ consists of nonnegative finite connected contraction blocks, none a two-vertex edge of weight exactly one. If $q_0$ is the sum of their ranks for $I-C_*$, then $q_0\ge b/2$, strictly for $b>0$.
+\end{lemma}
+\begin{proof}
+A pointed limit at a regular vertex is constructed by sorting its regular neighbours in decreasing weight, then selecting subsequences for every finite list of neighbours of every retained vertex, including their collisions and limiting weights. Retain the positive limiting edges, repeat at increasing radius. Row sums are bounded, so the squared tail after the $K$ largest entries is $O(1/K)$. This gives local row $\ell^2$ convergence of $C$ and $H$ (the finitely many tiny entries vanish). On each connected limit $C_*$ is a symmetric nonnegative contraction: the upper quadratic form bound follows on finite supports from $H\ge0$ and the positive diagonal normalization, and the negative bound follows by replacing test vectors by their absolute values. The limit Gram is $H_*=2D_*^{1/2}(I-C_*)D_*^{1/2}$, with diagonal $2/(2+t_i)=1/2+2\delta_i$. The eigenvalue one of a connected nonnegative contraction, if present, is simple: replacing an eigenvector by its absolute value preserves its quadratic form and hence produces an eigenvector strictly positive on the connected component; a linear combination of two independent eigenvectors vanishing at a coordinate contradicts this fact. In particular the kernel of $H_*$ has dimension at most one, since $D_*$ has bounded positive inverse.
+
+Let $P_H$ denote the support projection of $H$. The sum of diagonal entries of $P_H-H$ is at most $G$. On any finite set of extracted vertices this trace budget passes to the limit with the support projection of $H_*$. Indeed $\min(x/\eta,1)\le\mathbf1_{x>0}$ on $[0,1]$, and the diagonal expectations of continuous functions of $H$ converge by polynomial approximation. Polynomial moments converge by the row $\ell^2$ tail estimate, finite-support approximation at each multiplication, and the uniform operator norm bound. First take the subsequential limit and then $\eta\downarrow0$; the same argument applies to any finite number of disjoint rooted components. An infinite component is impossible, since on $k$ vertices the support-projection trace is at least $k-1$, whereas the Gram trace is at most $2k/(2+\varepsilon_0)$.
+
+A finite component of size $b'$ with support rank $q'$ costs $q'-b'/2-2\sum\delta_i$ in the trace budget. Except a perfect weight-one pair, $q'-b'/2\ge b'/6$ and is at least $1/2$: for singletons $q'=1$, for nonperfect pairs $q'=2$, for larger components $q'\ge b'-1$. Thus $G+2\sum\delta_i$ bounds the total excess rank and hence total number of exceptional vertices extracted. If a remaining vertex has maximum regular edge bounded away from one, extract its component along a further subsequence; it is not a perfect pair. Completed finite components have all outside entries tending uniformly to zero, by the sorted-neighbour construction. This can occur only finitely many times by the budget. All remaining vertices now have incident edges tending to one uniformly. Two such edges at a vertex are impossible by the contraction bound on every finite principal limit, as their three-vertex submatrix has norm at least $\sqrt2$. These edges pair mutually and uniquely. Their endpoints have $t_i\to2$ uniformly by the entry cap. This proves the lemma.
+\end{proof}
+\section{Real rank of differences and exceptional vectors}
+For each ordinary pair write
+\[
+ a_i=(v_{i,+}+v_{i,-})/2=c_i'u+s_i,\qquad
+ b_i'=(v_{i,+}-v_{i,-})/2=k_i u+x_i
+\]
+with real $c_i'\to1$, $k_i=O(1/W)$, and $s_i,x_i\perp u$. There are $m=(n-j-b)/2$ such pairs. We have $\|x_i\|^2\to2$ uniformly, $\max\|s_i\|\to0$, and $Y=\sum\|s_i\|^2=O(1)$ by the bounded pair deficits. The frame operator for $x_i$ is bounded by that for $z_i$.
+For different pairs, denote the four inner products by $A_{ij}=a_i^*a_j$, $B_{ij}=a_i^*b_j'$, $E_{ij}=(b_i')^*a_j$, $F_{ij}=(b_i')^*b_j'$. Expansion of the four unit-modulus signed equations gives
+\[
+ |A_{ij}|^2+|B_{ij}|^2+|E_{ij}|^2+|F_{ij}|^2=1,quad
+ \Re(\overline A F+\overline B E)=\Re(\overline A B+\overline E F)=0 .
+\]
+All $A_{ij}\to1$ uniformly; the other entries tend uniformly to zero. Matrices $B,E$ have bounded Frobenius norm by the bounded frames, centroid energy and $\|c'k^T\|_F=O(n/W)$, and $\Im A$ likewise by the centroid energy. The first parity equation implies $\sum_{i\ne j}(\Re F_{ij})^2=o(1)$, since each product term has one uniformly vanishing factor, another with bounded square sum. After removing the negligible $kk^T$ term, the real Gram of $x_i$ is $2I+o(1)$ in operator norm. Thus its real span has dimension $m$.
+
+For each fixed regular exceptional index $w$, set $E_i=a_i^*v_w$ and $F_i=(b_i')^*v_w$. We have $E_i\to1$, $F_i\to0$ uniformly by $|E_i\pm F_i|=1$. As $\sum |\Im E_i|^2=O(1)$, $\Re(\overline E_iF_i)=0$ implies $\sum (\Re F_i)^2=o(1)$; removing the top term $k_ic_w$ leaves $\sum(\Re x_i^*z_w)^2=o(1)$. The real Gram on the $b$ exceptional vectors tends, after positive diagonal rescaling, to $H_*$ in Lemma~\ref{lem:extract}, so $q_0$ of them have a coercive real Gram. The vanishing cross projections and the ordinary pair coercivity show that the real span of these chosen vectors together with the ordinary differences has dimension $m+q_0$.
+
+The tiny vectors $\xi_t=\sqrt{2w_t}c_t z_t$ have vanishing real projection onto this span. To see it, their $V$ rows have squared norm $O(w_t h_t^2)=o(1)$ by bounded weighted covariance and $|b_{ti}|^2\le h_t h_i$. For the rank-two term, its entry to a regular column $i$, divided by $\sqrt{2w_i}c_i$, equals $\sqrt{w_t/2}(1/c_i-f_t c_i)$. Its difference between each matched pair has squared sum $o(1)$: $\sum |e_{i,+}-e_{i,-}|=O(1/W)$ follows directly from the formula for $e_i$, bounded total length deficits, and $\sum\eta_i=O(1/W)$; hence the squared sum is $O(1/W^2)$, even after multiplication by $w_t\le W$ it tends to zero. To the finitely many exceptional regular columns the rank-two entries are $O(W^{-1/2})$. The displayed formula for $H$ now proves the asserted projections, using the uniform lower bound of the real Gram of the chosen spanning vectors.
+
+For the tiny indices, $w_i t_i\to1/2$, and their total weight fraction tends (after subsequence) to $\beta=1-\gamma/2$, since $W_{\mathrm{reg}}=n/8+O(1)$ and $S=n/4+O(1)$. Here and below $\gamma$ in limiting expressions means its subsequential limit. The formula for $e_i$ gives
+\begin{equation}\label{eq:tiny}
+ \sum_{t\;\mathrm{tiny}}\|\xi_t\|^2=j-(1+\gamma)(1-\gamma/2)+o(1)
+\end{equation}
+if $j>0$. Since $H\le I$, the frame operator of the $\xi_t$ is at most identity (the nonzero eigenvalues agree with their Gram eigenvalues). Their vanishing projections onto the $(m+q_0)$-dimensional real span therefore imply
+\begin{equation}\label{eq:dimension}
+ 2d\ge m+q_0\ge(n-j)/2,\qquad
+ \sum_{t\;\mathrm{tiny}}\|\xi_t\|^2\le 2d-m-q_0+o(1).
+\end{equation}
+
+\section{The upper bound and rigidity at equality}
+For $n\ge4d+2$, inequality~\eqref{eq:budget} and $\delta_t\to1/4$ on tiny indices imply $j\le2$. If $j\le1$, the integer dimension bound~\eqref{eq:dimension} is impossible. If $j=2$, the budget forces $c=2$, $\gamma=1$, and all remaining length deficits sum to zero. But then $m+q_0\ge2d$ whereas the tiny-vector trace is $1+o(1)$ by~\eqref{eq:tiny}, again impossible. This proves the claimed eventual upper bound.
+
+For equal squared norms three and $n\ge4d-1$, there are no tiny indices and $\gamma=2$. The same extraction applies. Set $c_i'$ and $k_i$ as above. The sum of all $e_i$ is $-4+o(1)$, so $\sum (c_i')^2=m-2+o(1)$ (finitely many exceptional terms and $\sum k_i^2=o(1)$ do not affect this). Each midpoint has squared norm at least one by its pair's equal lengths and overlap. Thus $Y\ge2+o(1)$. The second parity identity above gives $\|\Re B\|_F=o(1)$, including the diagonal since equal pair lengths give $\Re B_{ii}=0$. Also $\|c'k^T\|_F=o(1)$ by the same pair-difference estimate used for tiny rows. Hence $\sum_{i,l}(\Re s_i^* x_l)^2=o(1)$.
+For each exceptional $w$, the equations $|E_i|^2+|F_i|^2=1$ give $1-\Re E_i=(|F_i|^2+(\Im E_i)^2)/(1+\Re E_i)$. The square sum tends to zero as both terms vanish uniformly and their squared moduli have bounded sums. Subtract the negligible top deviation $c_i'c_w-1$ to obtain $\sum_i(\Re s_i^*z_w)^2=o(1)$. If $m+q_0=2d$, these uniformly coercive real basis vectors would force $Y=o(1)$, a contradiction. Hence $m+q_0\le2d-1$, proving $n\le4d-2$.
+
+For sharpness structure, suppose $n=4d+1$ along an unbounded sequence. The conclusions below after extraction hold along a further subsequence of every subsequence, so they imply the asserted asymptotic statements after relabeling. We must have $j\ge1$ by~\eqref{eq:dimension}; the budget gives $j\le3$. If $j=2$, the integer bound is $m+q_0\ge2d$; if $j=3$, it is $m+q_0\ge2d-1$. Both are contradicted by~\eqref{eq:tiny}, because $(1+\gamma)(1-\gamma/2)\le9/8$ on $[0,2]$. Thus $j=1$, $m+q_0=2d$, and strict excess rank for nonperfect components forces $b=0,m=2d$. The tiny trace must vanish, giving $\gamma(\gamma-1)=0$. If $\gamma=0$, then $\sum (c_i')^2=m+o(1)$ (since $n/W=o(1)$), and $\sum (c_i')^4=m+o(1)$. Expanding and summing $|A_{ij}|^2$ for distinct pairs gives at least $m^2-m+o(m)$: the cross linear term is bounded below by $-2\sum (c_i')^2\|s_i\|^2=-O(1)$. Thus $\sum_{i\ne j}|F_{ij}|^2=o(m)$ by the signed identities. But complex rank at most $d$ forces $\sum_{i,l}|x_i^*x_l|^2\ge(\sum_i\|x_i\|^2)^2/d=8m+o(m)$, diagonals contributing $4m+o(m)$. Removing the negligible $kk^T$ term contradicts the previous bound. Hence $\gamma=1$ and $W/d\to1$, $w_0/W\to1/2$, so $d t_0\to1$ at the unique tiny index.
+
+The midpoint residual energy now satisfies $Y=o(1)$: the second parity equation gives the same proof as in the equal-length case, with diagonal $\Re B_{ii}=(t_{i,+}-t_{i,-})/4$ having squared sum $o(1)$ by uniform normal lengths and bounded total deficit. The ordinary real basis is full. The sum $\sum (c_i')^2=m-2+o(1)$ still holds, by substituting $\gamma=1$, $W/d\to1$ and $\sum\eta_i=O(1/W)$ into the normal $e_i$ sum. Pair norms and overlap give $\|a_i\|^2\ge(t_{i,+}+t_{i,-})/4$, so the normal total deficit $\sum (2-t_i)\ge8-o(1)$. The trace budget with $j=1$ and $\gamma=1$ gives $\sum_{\rm normal}\delta_i\le1/2+o(1)$; normal $t_i\to2$ uniformly, hence $\sum_{\rm normal}(2-t_i)\to8$.
+
+The ordinary real difference Gram is $2I+o(1)$ even in Frobenius norm: off-diagonal was proved above, and diagonal deviations have bounded absolute sum and vanish uniformly by the pair-length and centroid identities. Polar fitting of the square real difference matrix thus gives an orthonormal real basis $e_i$ in the residual space with $\sum\|x_i-\sqrt2e_i\|^2=o(1)$. Its imaginary overlap matrix $J_{ij}=\Im(e_i^*e_j)$ is skew orthogonal. Moreover, if $g=1-1/d$, the $\ell^2$ norm of the deviations $(c_i')^2-g$ is $o(d^{-1/2})$ from the uniform $e_i$ formula and $\sum\eta_i=O(1/W)$. The signed modulus identity, $Y=o(1)$, and $\|c'k^T\|_F=o(1)$ therefore give
+\[
+ \left(\sum_{i\ne l}\left(J_{il}^2-\frac1{2d-1}\right)^2\right)^{1/2}=o(1).
+\]
+Indeed the squared $A$ entries differ from $(c_i')^2(c_l')^2$ by $o(1)$ in Frobenius norm, $B,E$ have Frobenius norm tending to zero, and $F$ differs from $2iJ$ on the off-diagonal by $o(1)$ in Frobenius norm by the polar approximation and bounded frame operators. Finally $(1-g^2)/4$ differs from $1/(2d-1)$ by $O(d^{-2})$. This is an asymptotic rigidity statement, not an exact conference equivalence for every extremizer. As a quantitative transition corollary, for any fixed $\varepsilon>0$, a varying upper squared-norm cap $3-(2+\varepsilon)/d$ cannot admit $4d+1$ vectors in arbitrarily large dimensions: their $4d$ normal vectors would have total deficit at least $8+4\varepsilon$, contrary to the proved limit. The conference construction attains $4d+1$ at cap $3-2/d$ in sufficiently large conference dimensions (the anchor also satisfies that cap).
+
+\paragraph{Scope and acknowledgments.} The eventual upper bound is sharp infinitely often, and in every sufficiently large dimension admitting the stated construction. Smaller cosine exact cardinalities, all other dimensions at cap three and larger caps remain open here. The Paley conference matrices are classical; the use of one additional short-gap vector, the weighted complementary contraction, finite-exception budget, and extremal rank argument are the contributions. AI-assisted mathematical research and checks were used. No Lean or peer-review assertion.
+\begin{thebibliography}{9}
+\bibitem{balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620, \href{https://arxiv.org/abs/2110.15842}{arXiv:2110.15842}.
+\bibitem{bks} I. Balla, F. Ku\v{c}er\'ak and X. Shu, Graph Laplacians and equioverlapping vectors, SampTA 2025, \href{https://igorballa.com/Talks/laplacians_equioverlapping.pdf}{slide 13}.
+\bibitem{paley} R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933), 311--320.
+\bibitem{prev} X. Wang, The asymptotic number of complex equiangular lines at every fixed Hermitian angle, \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.0.0}{v1.0.0}.
+\bibitem{boundary} X. Wang, Exact eventual cardinality at the complex bounded-length transition, \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.4.0}{v1.4.0}.
+\end{thebibliography}
+\end{document}

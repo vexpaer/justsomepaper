@@ -109,9 +109,10 @@ theorem two_projection_identities {n : Type*} [Fintype n] [DecidableEq n]
       have h4m : (4 : Matrix n n ℂ) = (4 : ℂ) • (1 : Matrix n n ℂ) := by
         ext i j; simp [Matrix.ofNat_apply, Matrix.one_apply]
       have h22 : (2 : Matrix n n ℂ) * 2 = 4 := by norm_num
+      have hYP2 : YP * (2 : Matrix n n ℂ) = 2 * YP := by rw [h2m]; simp
       calc
         (2 - YP) * (2 - YQ) = 4 - 2 * YP - 2 * YQ + YP * YQ := by
-              rw [sub_mul, mul_sub, mul_sub, h22]; abel
+              rw [sub_mul, mul_sub, mul_sub, h22, hYP2]; abel
         _ = (4 : ℂ) • (1 : Matrix n n ℂ) - (2 : ℂ) • YP - (2 : ℂ) • YQ + YP * YQ := by
               rw [h4m, h2m]; simp
     rw [hexp, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_sub,
@@ -172,7 +173,7 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_two]
     simp only [canonP, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
-    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> push_cast
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX]
     · linear_combination (1 / 4 : ℂ) * ha2C -
         (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
     · ring
@@ -183,7 +184,6 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     rw [Matrix.trace, Fin.sum_univ_two]
     simp only [Matrix.diag_apply, canonP, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
     simp [canonY, canonX]
-    push_cast
     ring
   have hPtherm : (canonPt ρ)ᴴ = canonPt ρ := by
     ext i j
@@ -194,7 +194,7 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_two]
     simp only [canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
-    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> push_cast
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX]
     · linear_combination (1 / 4 : ℂ) * ha2C -
         (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
     · ring
@@ -205,7 +205,6 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     rw [Matrix.trace, Fin.sum_univ_two]
     simp only [Matrix.diag_apply, canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
     simp [canonY, canonX]
-    push_cast
     ring
   have hSum : canonP ρ + canonPt ρ = canonY ρ := by
     ext i j
@@ -219,14 +218,12 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     rw [Matrix.trace, Fin.sum_univ_two]
     simp only [Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two]
     simp [canonY]
-    push_cast
     ring
   have hTrX : Matrix.trace (canonX ρ * canonX τ) =
       ((2 * (Real.sqrt (1 - ρ ^ 2) * Real.sqrt (1 - τ ^ 2)) : ℝ) : ℂ) := by
     rw [Matrix.trace, Fin.sum_univ_two]
     simp only [Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two]
     simp [canonX]
-    push_cast
     linear_combination
       -2 * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) * ((Real.sqrt (1 - τ ^ 2) : ℝ) : ℂ) * Complex.I_sq
   have hTrXneg : Matrix.trace (canonX ρ * (-canonX τ)) =

@@ -25,3 +25,6 @@ See [large-cosine exact continuation](large-cosine-exact/AUDIT.md). Exact suppor
 
 ## v1.2.0 separate internal proof audit
 See [boundary exactness audit](boundary-exact/AUDIT.md). The unrestricted eventual 3r−3 bound at cosine 1/2 is now proved, with 3,065,103 new supporting checks. The original and v1.1.0 manuscripts are preserved as historical versions.
+
+## v1.3.0 separate internal proof audit
+See [real bounded-length exactness](real-bounded-exact/AUDIT.md). The exact real bounded-length cardinality and equality classification are obtained for every fixed K>1; 50,327 additional support checks. No new Lean claim.

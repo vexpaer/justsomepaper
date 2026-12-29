@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{Exact Eventual Cardinality of Real Equioverlapping Families of Bounded Length}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed upper squared-norm bound $K>1$, we determine the exact largest cardinality, for all sufficiently large dimensions $r$, of a real equioverlapping family with nonunit norms and pairwise absolute overlaps one. The answer is $r+1$ for $K<3$ and $2r-2$ for $K\ge3$. If every squared norm exceeds one, the first answer is $r$ and the second is unchanged. We also classify the large-dimensional extremizers above the transition, including unequal-length pairs. The question of bounded-length equioverlapping vectors was raised by Balla--Ku\v{c}er\'ak--Shu (2025). The proof combines weighted matrix projection, a bounded-degree signed-graph reduction without a lower norm gap, weighted spectral nonconcentration, and an exact rank-one perturbation argument. In the earlier manuscript only the leading coefficient was obtained.
+\end{abstract}
+
+\begin{theorem}\label{main}
+For $K>1$, let $M(r,K)$ be the maximum cardinality of vectors in $\mathbb R^r$ with squared norms at most $K$, none equal to one, satisfying $|v_i^Tv_j|=1$ for distinct indices. Let $M_+(r,K)$ additionally require all squared norms to exceed one. For all sufficiently large $r$ (depending on $K$),
+\[
+ M(r,K)=\begin{cases}r+1&1<K<3,\\2r-2&K\ge3,\end{cases}
+ \qquad
+ M_+(r,K)=\begin{cases}r&1<K<3,\\2r-2&K\ge3.\end{cases}
+\]
+For $K\ge3$, every extremizer, up to orthogonal transformations and individual signs, has the form
+\[
+ u+\sqrt{t_j}z_j,\qquad u-\frac2{\sqrt{t_j}}z_j,
+ \qquad j=1,\ldots,r-1,
+\]
+where $u,z_1,\ldots,z_{r-1}$ are orthonormal and $t_j,4/t_j\le K-1$. In particular the squared norm is three for every member at $K=3$. For $1<K<3$, every large-dimensional extremizer with a short vector consists, up to individual signs, of $r$ long vectors with Gram $J+\operatorname{diag}(t_i)$, $t_i\in(0,K-1]$, and their unique short vector having every overlap $+1$.
+\end{theorem}
+The result gives the integer precision of the real bounded-length theorem of \cite{Wang}, in the direction publicly asked about in the 2025 Balla--Ku\v{c}er\'ak--Shu presentation \cite{BKS}. We do not address the unrestricted (unbounded-length) equioverlapping question.
+
+\section{Uniform signs and bounded degree}
+Put $a_i=\|v_i\|^2$. First consider the long vectors, with $1<a_i\le K$. Write $n$ for their number, $t_i=a_i-1$, $w_i=(a_i^2-1)^{-1}$ and $W=\sum_iw_i$. In this section assume $n$ tends to infinity with fixed $K$, so $W\ge n/(K^2-1)\to\infty$. The weighted projector Gram is $\operatorname{diag}(1/w_i)+J$. Its inverse is $\operatorname{diag}(w_i)-(w_iw_j)_{ij}/(W+1)$. The matrix-projection calculation of Balla \cite{Balla} in the variable-length scaling of \cite{Wang} gives the following estimates for the largest eigenvalue $\lambda$ of $\sum_i w_i v_i v_i^T$ and a unit top eigenvector $u$:
+\[
+ \lambda=W+O_K(1),\qquad
+ f_i=(u^Tv_i)^2\ge1-O_K(W^{-1}).
+\]
+For clarity, the trace and squared trace moment of this matrix are $\sum_i a_iw_i\le KW$ and $W(W+1)$. For a unit top eigenvector $x$ of $(\sqrt{w_iw_j}v_i^Tv_j)_{ij}$, use $y=\sum_j\sqrt{w_j}x_jv_j$, so $\|y\|^2=\lambda$. Project $yv_i^T$ onto the span of the projectors $v_jv_j^T$. Its inner products with these projectors are $\lambda x_j(v_i^Tv_j)/\sqrt{w_j}$. In the inverse Gram the diagonal contribution is $\lambda^2(1+|x_i|^2/w_i)$ and the rank-one subtraction is $\lambda^4|x_i|^2/[w_i(W+1)]$. As $f_i=\lambda|x_i|^2/w_i$, this gives
+\[
+ a_i\ge\lambda-f_i(\lambda^2/(W+1)-1),\quad
+ \lambda^2\ge(W+1)\left(W+1-\frac{\sum_i a_i w_i}{\lambda}\right).
+\]
+The first moment bound implies $\lambda\ge(W+1)/K$, so the second inequality proves $\lambda=W+O_K(1)$. The positive denominator in the first inequality is $W+O_K(1)$, giving the stated per-index estimate. Importantly, no individual $t_i$ is assumed bounded away from zero.
+
+Orient every vector with $c_i=u^Tv_i=\sqrt{f_i}\ge0$. Set $z_i=v_i-c_i u$ and $b_{ij}=z_i^Tz_j$. The exact residual identity
+\[
+ \sum_jw_j b_{ij}^2=W+1-\lambda f_i=O_K(1)
+\]
+holds because the squared weighted row norm before removing the top component is $W+1$. Its right side is nonnegative; the upper bound uses the individual lower bound on $f_i$. If an oriented off-diagonal overlap is $-1$, then $b_{ij}=-1-c_ic_j\le-2+O_K(W^{-1})$. There are only $O_K(1)$ such neighbours of any vertex, by the residual identity and $w_j\ge1/(K^2-1)$. Also on every such edge,
+\[
+ (t_i+O_K(W^{-1}))(t_j+O_K(W^{-1}))\ge b_{ij}^2\ge 4-o(1).
+\]
+This follows from $\|z_i\|^2=a_i-f_i\le t_i+O_K(W^{-1})$ and Cauchy--Schwarz. Since $0<t_i\le K-1$, every vertex incident to an edge has $t_i$ bounded below by a positive constant depending only on $K$ for all sufficiently large $n$. For example an incident vertex must have $t_i\ge1/[2K]$ for large enough $n$. No uniform lower bound is needed for isolated vertices.
+
+For $K<3$ a negative overlap is impossible for large $n$, since $b_{ij}^2\le(K-1+o(1))^2<4$. The long Gram then equals $J+\operatorname{diag}(t_i)$ and has rank $n$. Hence $n\le r$ unless $n$ is bounded in terms of $K$, which is harmless for sufficiently large $r$. This proves the upper bound for $M_+$ in this regime. At most one vector can have squared norm below one by Cauchy--Schwarz, so $M\le r+1$.
+
+\section{Exact rank for $K\ge3$}
+Let $A$ be the adjacency matrix of the graph of oriented negative overlaps, and set
+\[
+ L=\operatorname{diag}(t_i)-2A,\qquad G=L+J.
+\]
+Here $G$ is the actual Gram, positive semidefinite of rank at most $r$. Hence $L$ has at most one negative eigenvalue by the rank-one perturbation. The matrix $L$ is a direct sum over connected components.
+
+If $L$ is positive semidefinite, each singular connected component has nullity exactly one and has a strictly positive kernel vector. To see this, on any component let $D=\operatorname{diag}(t_i)>0$, so $L=D^{1/2}(I-B)D^{1/2}$ with $B=2D^{-1/2}AD^{-1/2}$ nonnegative and symmetric. Singularity with positive semidefiniteness means that $1$ is the largest eigenvalue of $B$ and Perron--Frobenius gives the assertion. Isolated vertices are not singular. Thus if there are $s$ singular components, $s\le n/2$, $\rank L=n-s$. For $s>0$, some kernel vector has nonzero coordinate sum, so $\rank G=n-s+1$ (the kernel of a sum of two positive semidefinite matrices is the intersection of their kernels). It follows that $r\ge n/2+1$, hence $n\le2r-2$. For $s=0$ the rank is $n$.
+
+We claim that the case in which $L$ has a negative eigenvalue cannot occur in any sequence with $r\to\infty$ and $n\ge2r-2$. There is exactly one component $C$ on which $L$ is not positive semidefinite. No other component can be singular: if a singular component has a kernel vector $h$ of positive coordinate sum and $x$ is a negative direction supported on $C$, then $x-(\sum_i x_i)/(\sum_i h_i)h$ belongs to $\mathbf1^\perp$ and has strictly negative $L$-quadratic form, contrary to $G\succeq0$.
+
+Write $m=|C|$. If $m$ stays bounded, then $\rank L\ge n-m$, so $\rank G\ge n-m-1$, contradicting $n\ge2r-2$ for large $r$. Otherwise pass to a subsequence with $m\to\infty$. On $C$ the matrix $B_C=2D_C^{-1/2}A_CD_C^{-1/2}$ has exactly one eigenvalue exceeding $1$ by Sylvester's law of inertia. Its weighted graph is connected, has uniformly bounded degree by the preceding section, and its nonzero edge weights have uniform positive lower and upper bounds: $2/(K-1)\le (B_C)_{ij}\le4K$ for large $n$. These bounds apply because $m\ge2$ and all vertices of $C$ are incident to edges. The weighted spectral nonconcentration theorem of Fraczyk--Hayes--Sudan--Zhao \cite[Theorem 1.2]{FHSZ} applies with $x=1$: for any fixed $\epsilon>0$ the fraction of eigenvalues exactly $1$ is at most $\epsilon$ for all sufficiently large $m$, since only one eigenvalue exceeds $1$. Thus
+\[
+ \operatorname{nullity}(L_C)=\operatorname{mult}_{B_C}(1)=o(m).
+\]
+All other components are positive definite. The rank inequality for addition of $J$ gives $r\ge\rank G\ge n-o(m)-1=n-o(n)$, again contradicting $n\ge2r-2$. This proves the claim. In particular, for all sufficiently large $r$, any long family with $n\ge2r-2$ must be in the positive semidefinite case, and $n\le2r-2$. The threshold for this conclusion can depend on $K$.
+
+\section{Equality and the possible short vector}
+For $K\ge3$ equality $n=2r-2$ among long vectors for sufficiently large $r$ therefore requires $s=n/2=r-1$. Every connected component is a singular pair, since each has at least two vertices. Such a block of $L$ is
+\[
+ \begin{pmatrix}t_j&-2\\-2&t'_j\end{pmatrix},\qquad t_jt'_j=4.
+\]
+The corresponding pair Gram after adding $J$ is represented by $u+\sqrt{t_j}z_j$, $u-\sqrt{t'_j}z_j$, with $u,z_1,\ldots,z_{r-1}$ orthonormal. Different pairs overlap one. This representation has exactly the original Gram, hence is orthogonally equivalent in $\mathbb R^r$. This proves the claimed long equality classification and gives the upper bound $2r-2$ for all long families.
+
+Could a short vector $v$ with $\|v\|^2<1$ be adjoined when there are already $2r-2$ long vectors? Orient the long vectors in the equality representation and write $c=u^Tv$, $d_j=z_j^Tv$. Since $|c+\sqrt{t_j}d_j|=|c-\sqrt{t'_j}d_j|=1$, if the signed real overlaps agree then $d_j=0$, $|c|=1$, impossible for the short vector. Otherwise they have opposite signs, so $|d_j|=2/(\sqrt{t_j}+\sqrt{t'_j})\ge1/\sqrt{K-1}$. Consequently $\|v\|^2\ge\sum_j d_j^2\ge(r-1)/(K-1)$, impossible for $r\ge K$. Thus no short vector can increase the maximum. Any total family of size $2r-2$ with a short vector would have $2r-3$ long vectors. To establish the full equality classification, apply the same negative-component exclusion with $n\ge2r-3$ instead of $n\ge2r-2$ (the contradiction uses only $n\ge2r-O(1)$). If $2r-3$ long vectors and $L\succeq0$, necessarily $s\ge n-r+1=r-2$ for large $r$, so $s=r-2$ and the components use all but at most one vertex as pairs. More explicitly, at most one singular component has order three, or one nonsingular singleton is present; all remaining $s-1$ or more singular components are pairs. A positive semidefinite residual Gram $L$ can be factored with a rank-one common center $u$ orthogonal to every residual component, because adding $J$ gives exactly $G$. The new representation fits in $\mathbb R^r$ since its rank is $n-s+1=r$. Each singular pair therefore imposes the same lower bound $1/(K-1)$ on the squared projection of the short vector along an orthonormal residual direction. There are at least $r-3$ such pairs. For $r-3\ge K-1$ no short vector exists. Thus all extremizers at $K\ge3$ are long and the stated pair classification is complete.
+
+Finally, the lower constructions are explicit. For $K\ge3$, take all $t_j=t'_j=2$ in the displayed equality family. For $1<K<3$, select any $0<t<K-1$, and factor the positive definite Gram $J_r+tI_r$ in dimension $r$. Its unit top direction $u$ has common projection $c=\sqrt{1+t/r}>1$ onto each of the $r$ vectors. Adjoin $u/c$, whose norm is below one and whose overlap with every long vector is one. This gives $r+1$ vectors. For completeness, the low-$K$ equality statement follows from the inverse Gram. Once the $r$ long vectors have been oriented with all overlaps $+1$, they span $\mathbb R^r$. A vector having signed overlaps $s_i\in\{\pm1\}$ with them has squared norm $s^T(J+D)^{-1}s$, with $D=\operatorname{diag}(t_i)$. Put $U=\sum_i1/t_i$ and let $b$ be the smaller of the two total weights $\sum_{s_i=+1}1/t_i$ and $\sum_{s_i=-1}1/t_i$. Sherman--Morrison gives
+\[
+ s^T(J+D)^{-1}s=\frac{U+4b(U-b)}{1+U}.
+\]
+If both signs occur, $b\ge1/(K-1)$ and $U-b\ge U/2\ge r/[2(K-1)]$; the expression then exceeds one for large $r$. Hence the short vector, up to sign, has all overlaps $+1$. Its squared norm is exactly $U/(1+U)<1$ and it is unique since the long vectors span. This completes the proof.
+
+\paragraph{Scope and verification.} This is an eventual cardinality theorem for each fixed squared norm bound, not a uniform bound when $K$ grows with dimension. No lower norm gap and no equal-length assumption were imposed. The spectral nonconcentration input is prior; the weighted sign and inertia reduction and exact equality analysis are the contribution. AI assistance was used in mathematical exploration and drafting. No formal Lean verification, external peer review, or globally certified priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620, \href{https://arxiv.org/abs/2110.15842}{arXiv:2110.15842}.
+\bibitem{BKS} I. Balla, F. Ku\v{c}er\'ak and X. Shu, Graph Laplacians and equioverlapping vectors, SampTA (2025), \href{https://igorballa.com/Talks/laplacians_equioverlapping.pdf}{slides}, p. 13.
+\bibitem{FHSZ} M. Fraczyk, B. Hayes, M. Sudan and Y. Zhao, Spectral non-concentration near the top for unimodular random graphs, \href{https://arxiv.org/abs/2401.07165}{arXiv:2401.07165}, Theorem 1.2.
+\bibitem{Wang} X. Wang, The asymptotic number of complex equiangular lines at every fixed Hermitian angle, (2026), \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.0.0}{v1.0.0}.
+\end{thebibliography}
+\end{document}

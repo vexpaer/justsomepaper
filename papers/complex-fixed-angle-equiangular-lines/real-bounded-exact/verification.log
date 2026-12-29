@@ -1,0 +1,3 @@
+Graph cases: 2500 PSD grams: 1838 PSD with negative L: 839
+{'rank one inertia': 2500, 'block inertia': 2500, 'at most one negative': 1838, 'PSD component nullity': 3006, 'PSD exact rank': 999, 'negative excludes other singular components': 839, 'pair overlap': 36890, 'singular positive pair': 465, 'short inverse Gram': 1200, 'short all same sign': 90}
+Total exact supporting checks: 50327

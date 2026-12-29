@@ -27,3 +27,6 @@ O/90 retained, provisional. This is the same project, not a second O count. The 
 
 ## Reassessment after v1.2.0 (2026-12-29)
 O/90 retained, provisional, same project. Exact eventual integer result now includes the boundary cosine 1/2. The bounded-defect and finite-exception coercivity argument strengthens theoretical reach without assuming an exact dependent triple. All-angle leading result and sharp bounded-length result remain unchanged. The narrower remaining exact question is for 0<α<1/2. No automatic score increase, no new O count, and no external validation. See [boundary audit](boundary-exact/AUDIT.md).
+
+## Reassessment after v1.3.0 (2026-12-29)
+O/90 retained, provisional, same project. The sharp real bounded-length coefficient is now exact to the integer, for arbitrary unequal lengths and no norm gap, with full eventual extremizer characterization. The original public bounded-length question is answered more strongly; the spectral input is prior and no new O count or automatic score increase is warranted. Smaller exact complex cosines and Zauner remain open. [Audit](real-bounded-exact/AUDIT.md).

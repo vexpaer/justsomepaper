@@ -23,3 +23,6 @@ The exact eventual fixed-Hermitian-angle question is now resolved for the interv
 
 ## 2026-12-29, v1.2.0 boundary continuation
 The exact eventual cardinality at cosine 1/2 is now 3r−3 in full generality, without a dependent-triple assumption. Bounded defects and uniform killed-coordinate coercivity establish the upper bound rather than assuming that extremal configurations contain exact trines. This resolves the exact question in the closed interval [1/2,1); smaller cosines and Zauner remain open. See [targeted priority and proof audit](boundary-exact/AUDIT.md); priority remains provisional.
+
+## 2026-12-29, v1.3.0 real bounded-length continuation
+For every fixed K>1, the exact eventual real bounded-length nonunit maximum is r+1 for K<3, 2r−2 for K≥3, with equality families classified. This strengthens the Balla–Kučerák–Shu bounded-length question; not the unrelated unrestricted length problem. Weighted spectral nonconcentration by FHSZ is credited. Targeted prior-art review (including Balla–Bucić's equal-length theorem) found no equivalent bounded unequal-length theorem; priority remains provisional. [Audit](real-bounded-exact/AUDIT.md).

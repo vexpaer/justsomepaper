@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\title{Sharp Extension Bound for Two-Centre Complex Equiangular Configurations}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+At fixed complex cosine $1/3$, the known Hadamard-based construction leaves a one-line gap to the general eventual upper bound. We show that every partial configuration containing one complete $h$-pair star and even a single pair from its compatible second star has maximum extension exactly $4h+1$ in dimension $h+2$, for all sufficiently large Hadamard orders $h$. The second star may have arbitrarily many deleted pairs. The proof uses an exact near-orthogonality identity whose defect vanishes on both coordinate axes, yielding a small total centroid error; a positive antipodal defect then forces a contradiction. This is sharp under the indicated structural assumption, not a determination of the unrestricted maximum.
+\end{abstract}
+
+\begin{theorem}
+Let $H$ be a real Hadamard matrix of order $h$, and $a,w,e_1,\dots,e_h$ a complex orthonormal basis. Put $g=\sqrt{1-4/h}$, $s=2/\sqrt h$, $b=ga+sw$, and let $f_j=\sum_i H_{ij}e_i/\sqrt h$ be the flat real orthonormal basis. In squared-norm-three normalization consider
+\[
+ a\pm\sqrt2 e_i\quad(1\le i\le h),\qquad
+ b\pm\mathrm i\sqrt2 f_j\quad(j\in J)
+\]
+for any nonempty subset $J\subseteq\{1,\ldots,h\}$. For all sufficiently large $h$, uniformly in $J$ and $H$, any equioverlapping extension (all distinct inner products of modulus one) has at most $4h+1$ vectors. This number is attained.
+\end{theorem}
+
+\begin{proof}
+The displayed vectors have squared norm three; intra-star overlaps are $\pm1$, and cross overlaps are $g\pm2\mathrm i H_{ij}/\sqrt h$, of modulus one. The extension attaining $4h+1$ consists of the entire second star and one extra vector
+\[
+ a+\left(-\frac1{g\sqrt h}+\mathrm i\sqrt{2-\frac1{g^2h}}\right)w .
+\]
+Its overlaps with the first star are one; the overlap with the centre $b$ has squared modulus $g^2+2s^2-2gs/(g\sqrt h)=1$, and the second-star differences are orthogonal to it.
+
+For the contrary upper-bound claim take a sequence $h\to\infty$ with an extension of size $n=4h+2$ (discard excess added vectors if necessary). Write $q=h-|J|$, so there are exactly $2q+2$ extra vectors. All implied constants below are absolute, including for $q$ depending on $h$.
+
+\paragraph{A bounded transverse variance.}
+We record the uniform real-frame bound for the entire family, rather than assuming its alignment with the centres. Put $w_0=1/8$, $W=n/8$, $A=\sum_i w_0 v_iv_i^*$, and let $u$ be its top unit eigenvector with eigenvalue $\lambda$. Rephase for this paragraph $v_i=c_i u+z_i$, with $c_i\ge0$, $f_i=c_i^2$, $z_i\perp u$. We have $\Tr A=3W$, $\Tr A^2=W(W+1)$, so $\lambda\ge (W+1)/3$. The Hilbert--Schmidt Gram of the $v_jv_j^*$ is $8I+\mathbf1\mathbf1^T$. Projecting $\sqrt\lambda u v_i^*$ onto their span, with the explicit inverse of this Gram, gives squared projected norm
+$\lambda(\lambda+f_i)-\lambda^3 f_i/(W+1)\le3\lambda$.
+Indeed the squared coefficients sum with weights $w_0$ is $\lambda(\lambda+f_i)$, and the squared weighted sum is $\lambda^3 f_i$.
+Summing the resulting inequalities $3\ge\lambda-f_i(\lambda^2/(W+1)-1)$ with weights $w_0$ gives
+$\lambda^2\ge(W+1)(W+1-3W/\lambda)$.
+Since also $\lambda^2\le W(W+1)$, it follows that $\lambda=W+O(1)$ and each $f_i\ge1-O(1/W)\ge1/2$ for large $h$.
+
+The real Gram $G$ of $\xi_i=\sqrt{2w_0}c_i z_i$ satisfies
+\[
+ G+V=I+UU^T-U_fU_f^T,
+ \quad V_{ij}=w_0|z_i^*z_j|^2,\quad
+ U_i=\sqrt{w_0},\quad (U_f)_i=\sqrt{w_0}f_i .
+\]
+Here $V\succeq0$ by the projector Gram identity, $GU=0$ by the top eigenvector equation, and the identity follows by expanding the fixed moduli (also on the diagonal). Restricting to $U^\perp$ proves $0\le G\le I$. Applying this real-frame bound to $y$ and $\mathrm i y$ yields
+$\sum_i|y^*z_i|^2\le16\|y\|^2$ for $y\perp u$. The first complete star has frame operator $2h aa^*+4\sum_i e_ie_i^*$, so $2h\|\operatorname{proj}_{u^\perp}a\|^2\le16$. Consequently $|u^*w|^2\le8/h$, using $w\perp a$. With the top eigenvalue of the unweighted frame operator $8\lambda=n+O(1)$, this proves
+\begin{equation}\label{variance}
+ \sum_i |w^*v_i|^2=O(1).
+\end{equation}
+
+\paragraph{Exact single-vector reduction.}
+Return to the original star phases. Each extra vector can be rephased to
+$v=\alpha a+\zeta w+\mathrm i\sum_i l_i e_i$, with real $\alpha>0,l_i$ and complex $\zeta$. Indeed the two overlaps with each signed first-star pair give $\alpha^2+2|e_i^*v|^2=1$ and the real parity equation; summing them gives $\alpha^2\ge(h-6)/(h-2)>0$. Put $L^2=\sum_i l_i^2$, so $\alpha^2=1-2L^2/h$. Let $\eta=b^*v=g\alpha+s\zeta$. Since $|\zeta|\le\sqrt3$ and $\alpha\to1$ uniformly, $\Rea\eta>0$ for large $h$. The two overlaps with the signed second-star pair indexed by $j\in J$ are $\eta\pm\sqrt2\sum_i l_i H_{ij}/\sqrt h$. Equal unit moduli force the added term to vanish, and $|\eta|=1$. Here nonemptiness of $J$ is essential. Thus $l$ lies in the $q$-dimensional real span $E$ of the missing flat columns.
+
+Use $|\zeta|^2=2-L^2+2L^2/h$ and $|g\alpha+s\zeta|=1$ to solve the real part:
+\[
+ \Rea\zeta=\frac{3h L^2-2h-8L^2}{2g\alpha h^{3/2}},\qquad
+ (\Ima\zeta)^2=\frac{h(2-L^2)(4h+L^2-18)}{4(h-2L^2)(h-4)}.
+\]
+In particular $L^2\le2$. Write $y=\operatorname{sgn}(\Ima\zeta)\sqrt{2-L^2}$ (zero if this is zero) and $t=(l,y)\in E\oplus\mathbb R$, a real vector of norm $\sqrt2$. Put $\epsilon=1/h$. Then the centre coefficients are smooth functions of $\epsilon$ and $y\in[-\sqrt2,\sqrt2]$:
+\[
+ \alpha=\sqrt{1-2\epsilon(2-y^2)},\qquad
+ \Rea\zeta=\sqrt\epsilon\,A_\epsilon(y),\qquad
+ \Ima\zeta=y B_\epsilon(y)
+\]
+where $A_\epsilon,B_\epsilon$ follow from the displayed formulas, are even in $y$, and have uniformly bounded derivatives of every fixed order as $\epsilon\downarrow0$; $B_0=1$. By \eqref{variance} and $B_\epsilon$ bounded away from zero, for the extra vectors
+\begin{equation}\label{Y}
+ \sum_i y_i^2=O(1).
+\end{equation}
+
+\paragraph{A product-small cross defect.}
+Let $C(y,z)=\alpha(y)\alpha(z)+\overline{\zeta(y)}\zeta(z)-yz$, with real part $R$ and imaginary part $I$. The inner product of two extra vectors is $t_i\cdot t_j+C(y_i,y_j)$. We have $C(y,y)=1$, $R=1+O(\epsilon)$, $I=O(\sqrt\epsilon)$, uniformly. When $y=0$, the centre part is $b$ ($L^2=2$, $\alpha=g$, $\zeta=s$); hence $|C(0,z)|=1$ because $|b^*v|=1$. Likewise $|C(y,0)|=1$. The real-valued function $K(y,z)=|C(y,z)|^2-1$ is smooth at $\epsilon=0$ (the imaginary part has factor $\sqrt\epsilon$); $K=0$ identically at $\epsilon=0$, and vanishes on both axes for every $\epsilon$. Its mixed derivative is uniformly $O(\epsilon)$. Integrating that derivative over the rectangle from $(0,0)$ to $(y,z)$ gives
+\[
+ |K(y,z)|\le C_0\epsilon |yz|.
+\]
+The overlap equation is $D^2+2RD+K=0$, with $D=t_i\cdot t_j$. Since the roots are uniformly near zero and minus two, either
+\begin{equation}\label{cross}
+ |D|\le C_1\epsilon|y_i y_j|,\qquad\text{or}\qquad D=-2+O(\epsilon).
+\end{equation}
+Here the improved product error for the zero root is crucial.
+
+Edges of the minus-two type form a matching: two neighbours of the same vertex would both be $O(\sqrt\epsilon)$ from its antipode and have mutual inner product near $+2$, impossible by \eqref{cross}. For every matched pair take difference $d_i=(t_+-t_-)/2$ and centroid $m_i=(t_++t_-)/2$. For a singleton use its full vector as a difference. Put $Y_i=y_+^2+y_-^2$ on a pair and $Y_i=y^2$ on a singleton. By \eqref{cross}, the Gram of the differences has diagonal $2+O(\epsilon)$ and off-diagonal entries bounded by $C_2\epsilon\sqrt{Y_iY_j}$. Its operator distance to $2I$ is $O(\epsilon)$ by \eqref{Y} and Cauchy--Schwarz. Thus differences are linearly independent in $E\oplus\mathbb R$ of dimension $q+1$. Counting $2q+2$ extra vectors, if there were $p_0$ pairs and $s_0$ singletons, $2p_0+s_0=2q+2$ and $p_0+s_0\le q+1$; necessarily there are $q+1$ pairs and no singletons. The differences form a uniformly well-conditioned real basis. Furthermore $m_i\cdot d_i=0$, while for distinct pairs $|m_i\cdot d_j|\le C_3\epsilon\sqrt{Y_iY_j}$. It follows by the frame lower bound that
+\begin{equation}\label{centroid}
+ \sum_i\|m_i\|^2=O(\epsilon^2)(\sum_iY_i)^2=O(\epsilon^2),\qquad
+ \sum_i y_{i,+}^2=2+o(1).
+\end{equation}
+The second statement holds because the difference frame is $2I+O(\epsilon)$ on the full real space, and the centroids have vanishing total squared length.
+
+\paragraph{The antipodal defect.}
+For exact antipodes $t$ and $-t$, write $u_0=L^2/2\in[0,1]$, so $y^2=2(1-u_0)$. Their inner product has real part $3-2(L^2+(\Ima\zeta)^2)=-1+2(y^2-(\Ima\zeta)^2)$ and imaginary part $-2\Rea\zeta\Ima\zeta$. The exact formulas above yield
+\[
+ |\langle v(t),v(-t)\rangle|^2-1
+ =2\epsilon y^2(18u_0^2-3u_0+1)+O(\epsilon^2 y^2).
+\]
+Indeed $(\Rea\zeta)^2=\epsilon(3u_0-1)^2+O(\epsilon^2)$ and
+$(\Ima\zeta)^2=y^2[1+\epsilon(9u_0-1)/2+O(\epsilon^2)]$.
+The quadratic has minimum $7/8$; the defect is at least $(7/4)\epsilon y^2+O(\epsilon^2 y^2)$.
+
+For an actual pair $t_i,t'_i=-t_i+2m_i$, its dot product differs from $-2$ by $2\|m_i\|^2$. Its final coordinate differs from $-y_i$ by $\Delta_i$ with $|\Delta_i|\le2\|m_i\|$. To control the centre terms uniformly, $R(y,y)=1$, $\partial_z R(y,y)=0$ (symmetry and constant diagonal), and $\partial_z^2R=O(\epsilon)$; also $I(y,y)=0$, $\partial_z I=O(\sqrt\epsilon)$. By the mean-value theorem the change in $R$ and in $I^2$ on replacing $-y_i$ by $-y_i+\Delta_i$ is at most $C_4\epsilon(|y_i|+|\Delta_i|)|\Delta_i|$. Hence the difference between the actual squared overlap and its exact-antipode comparison is
+\[
+ O(\|m_i\|^2)+O(\epsilon(|y_i|+\|m_i\|)\|m_i\|).
+\]
+Summing over pairs and using \eqref{Y}--\eqref{centroid}, the total error is $O(\epsilon^2)$. But the sum of exact-antipode defects is at least $(7/4)\epsilon(2+o(1))+O(\epsilon^2)>0$, while all the actual defects are zero. This contradiction proves the upper bound independently of the size of $J\ne\varnothing$.
+\end{proof}
+
+\paragraph{Scope.}
+This theorem shows that even deleting all but one pair of the second Hadamard star does not allow an extension beyond $4r-7$ in dimension $r=h+2$. It strengthens maximality of the explicit $4r-7$ construction and rules out the entire specified partial-star completion strategy for the $4r-6$ target. It does not imply that an arbitrary large fixed-angle configuration contains the exact first star or a compatible second pair; the general one-line gap remains open. The real-frame identity is the earlier cap-three argument of \cite{cap}; the new ingredient is the axis-vanishing product defect and summed antipodal obstruction. AI assistance disclosed; not Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620, \url{https://arxiv.org/abs/2110.15842}.
+\bibitem{cap} X. Wang, Sharp Cardinality at the Complex Squared-Length Cap Three, \url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.5.0}.
+\bibitem{moving} X. Wang, The Sharp Moving Cap at Three for Complex Equioverlapping Families, \url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.6.0}.
+\end{thebibliography}
+\end{document}

@@ -29,3 +29,6 @@ The [quantitative continuation](logarithmic-moving-cap/) proves loss at least c_
 
 ## v1.8.0: square-root moving-cap loss
 The [new continuation](square-root-moving-cap/) strengthens the gap to Ωε(√(r−1)) via real-frame leverage truncation and one-sided centroid absorption. 5,508 new exact supporting checks; 4,953,816 total across nine manuscripts. No matching rate or optimal constant is asserted.
+
+## v1.9.0: sharp extension of arbitrary nonempty partial second stars
+The [new continuation](two-centre-partial-star/) proves exact extension maximum 4r−7 on sufficiently large Hadamard dimensions if the family contains the complete first star and even one prescribed compatible second-star pair. The rest of the second star may be deleted and replaced arbitrarily. The product-small cross defect and summed transverse variance remove any restriction on the number of deletions. This is not a solution of the unrestricted one-line gap. 61,482 new supporting checks; 5,015,298 total across ten manuscripts.

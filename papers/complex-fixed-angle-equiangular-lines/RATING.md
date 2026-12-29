@@ -46,3 +46,6 @@ O/90 retained, provisional, same project. The inverse-dimension moving-cap loss 
 
 ## Reassessment after v1.8.0 (2026-12-29)
 O/90 retained, provisional, same project. The moving-cap loss improves from logarithmic to square-root; no additional O count or score increase. Exact fixed-angle cardinality and optimal moving-cap rate remain open.
+
+## Reassessment after v1.9.0 (2026-12-29)
+O/90 retained, provisional, same project. Exact extension maximum 4r−7 now holds after arbitrary deletion of second-star pairs so long as one compatible pair survives, by a product-small cross defect and summed antipodal obstruction. This materially strengthens the earlier construction maximality but does not imply the unrestricted 4r−6 exclusion. No new O count or score increase (23/24/18/14/6/5), no Lean/external review. [Audit](two-centre-partial-star/AUDIT.md).

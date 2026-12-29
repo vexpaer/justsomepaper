@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Exact positive Bell-marginal witnesses by grid downsets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Exact positive Bell-marginal witnesses by grid downsets\\
+\large A strict three-moment obstruction to rank five below Bell saturation}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary tensor-block dimensions and Schmidt rank, we identify the exact support function of the nonnegative joint and complementary-block Bell moments as a finite maximum of Perron eigenvalues indexed by grid downsets. This extends the parent manuscript's two-block reduction to any number of complementary blocks; the Kronecker-sum majorization of Costa Rico and Wolf gives an alternative proof. In two blocks, the downsets are Ferrers diagrams. The resulting three-moment witnesses are strictly stronger than the collection of all nonnegative two-moment witnesses: we exhibit rational certificates for this strict separation at rank five, and an open four-qubit heterogeneous product region of exact Schmidt number six despite joint Bell lower bound five. We do not resolve the equal-fidelity four-copy rank-five cutoff.
+\end{abstract}
+
+\section{Sharp support function for complementary-block moments}
+Let $d_1,\ldots,d_m\ge2$, $D=\prod_i d_i$, and $1\le k\le D$.
+Use normalized maximally entangled projectors $P_i$ on the corresponding
+Alice--Bob pairs. Write $B=\bigotimes_iP_i$ and $Q_i=I_i\otimes\bigotimes_{j\ne i}P_j$,
+with tensor factors placed in their natural order. For a state $\rho$ across the
+full Alice--Bob cut define $b=\Tr(\rho B)$ and $f_i=\Tr(\rho Q_i)$.
+A pure state represented by its $D\times D$ coefficient matrix $X$ with
+$\|X\|_F=1$ has Schmidt rank $\operatorname{rank}X$ and moments
+\[
+ b=\frac{|\tr X|^2}{D},\qquad f_i=\frac{\|\tr_{\ne i}X\|_F^2}{D/d_i}.
+\]
+These identities follow by contracting the coefficient matrix with the
+normalized Bell vector on each traced-out pair.
+
+Put $G=\prod_i\{1,\ldots,d_i\}$, ordered coordinatewise.
+For $S\subseteq G$ of size $k$ and nonnegative weights $w_0,w_1,\ldots,w_m$,
+define a real symmetric matrix indexed by $s,t\in S$ by
+\[
+ H_S(s,t)=\frac{w_0}{D}+\sum_{i=1}^m\frac{w_i}{D/d_i}\,\mathbf1_{s_i=t_i}.
+\]
+A downset contains every grid point coordinatewise below any point it contains.
+\begin{theorem}\label{thm:exact}
+For every $k$ and nonnegative $w_i$,
+\[
+ \max_{\SN(\rho)\le k}\left(w_0b+\sum_iw_if_i\right)
+ =\max_{\substack{S\subseteq G,\ |S|=k\\ S\ \text{downset}}}\lambda_{\max}(H_S).
+\]
+In particular, the nonnegative support function of the full Schmidt-number
+moment body equals that of the convex hull of moment vectors of normalized nonnegative diagonal
+coefficient matrices on these downsets.
+\end{theorem}
+\begin{proof}
+It suffices to maximize over pure matrices of rank at most $k$, since mixed
+states of Schmidt number at most $k$ are their convex hull. Write
+$J(X)=w_0b+\sum_iw_if_i$ for the objective. We generalize the
+two-block positive-matrix reduction of the parent manuscript \cite{parent}.
+If $A=(XX^*)^{1/2}$ and $D'=(X^*X)^{1/2}$, the block matrix with entries
+$A,X,X^*,D'$ is positive by a singular-value decomposition.
+For each partial trace and the full trace the resulting block matrix is
+still positive. If the resulting diagonal blocks are $A',D''$ and the
+off-diagonal block is $X'$, block positivity gives
+$X'=(A')^{1/2}K(D'')^{1/2}$ for a contraction $K$ (extend by continuity
+in the singular case). Hence
+\[
+ \|X'\|_F^2=\tr(A'KD''K^*)\le\|A'\|_F\|D''\|_F
+ \le(\|A'\|_F^2+\|D''\|_F^2)/2.
+\]
+With the nonnegative weights, $J(X)\le(J(A)+J(D'))/2$; both have the same
+rank and Frobenius norm as $X$. We may therefore maximize on positive $X$.
+
+For positive $X$, set
+\[
+ C=\frac{w_0}{D}(\tr X)I_D+
+   \sum_i\frac{w_i}{D/d_i} I_{\ne i}\otimes\tr_{\ne i}X.
+\]
+This is positive and product-diagonal, since all the summands act on
+disjoint factors apart from the identity. It satisfies $\tr(CX)=J(X)$.
+The singular-value trace inequality and Cauchy--Schwarz show
+$\tr(CX)\le(\sum_{j=1}^k\lambda_j(C)^2)^{1/2}$, attained among the
+normalized rank-at-most-$k$ matrices by the normalized truncation $X'$ of $C$.
+On the other hand $\tr(CX')$ is the inner product of the two tuples of
+weighted partial traces and scalar traces of $X$ and $X'$; thus
+$\tr(CX')\le\sqrt{J(X)J(X')}$. If $J(X)>0$, the two inequalities give
+$J(X')\ge J(X)$. The zero case is trivial. This proves the positive
+diagonal reduction. Alternatively, applying Costa Rico--Wolf's Kronecker-sum
+majorization \cite[Lemma 1]{CRW} to the adjoint of the weighted partial-trace
+map gives the same reduction via the norm of the top $k$ singular values.
+
+Order each local spectrum decreasingly. The diagonal entries of $C$ are
+nonnegative and nonincreasing in every grid coordinate; its $k$ largest
+can therefore be selected as a downset (break ties by a linear extension
+of the coordinate order). Conversely, every normalized nonnegative diagonal
+$X'$ on such a downset is admissible. If its diagonal is $x\in\mathbb R_+^S$,
+direct expansion gives $J(X')=x^TH_Sx$. Since $H_S$ is entrywise
+nonnegative, replacing a top eigenvector by its absolute value does not
+decrease its Rayleigh quotient. This proves the formula, also when some
+weights vanish.
+\end{proof}
+
+For two blocks of dimensions $a,d$, write $q$ for the first-block Bell
+moment, $p$ for the second-block Bell moment, and $b$ for the joint moment.
+The theorem gives
+\[
+ \max_{\SN\le k}(u q+t p+v b)=
+ \max_{S\text{ Ferrers},\,|S|=k}
+ \lambda_{\max}\left[\frac{u}{a}\mathbf1_{j=j'}
+   +\frac{t}{d}\mathbf1_{i=i'}+\frac{v}{ad}\right]_{(i,j),(i',j')\in S}.
+\tag{1}
+\]
+It applies to each nonnegative choice of $u,t,v$ and all ranks, not just
+the joint Bell endpoint. It characterizes the coordinatewise downward
+closure of the convex moment body, since separating a point from a
+closed convex set minus the positive orthant requires a nonnegative normal.
+It does not characterize directions with negative coefficients, and the
+downward closure need not be the actual product-moment body.
+
+\section{A strict three-moment obstruction at four qubit copies}
+Group the first two qubit Bell pairs into dimension $a=4$ and the remaining
+two into dimension $d=4$. Let $k=5$. With $(u,t,v)=(1,1,2)$, the possible
+Ferrers row lengths, up to transpose, are $(4,1),(3,2),(3,1,1)$.
+The characteristic polynomials of their matrices in (1) are respectively
+\[
+\begin{split}
+ &(\lambda-1/4)^2(\lambda-5/8)(\lambda^2-2\lambda+1/4),\\
+ &\lambda(\lambda-1/2)(\lambda^3-21\lambda^2/8+27\lambda/16-1/4),\\
+ &(\lambda-7/4)(\lambda-3/4)(\lambda-1/4)^2(\lambda-1/8).
+\end{split}
+\]
+For the middle polynomial, $H_{(3,2)}< (7/4)I$ by Sylvester's criterion:
+the leading principal minors of $(7/4)I-H$ are positive (in row-major order,
+they are $9/8,9/8,27/32,81/128,105/2048$).
+Thus the exact support is $1+\sqrt3/2$ from $(4,1)$. In particular,
+\[
+ \SN(\rho)\le5\quad\Longrightarrow\quad q+p+2b\le1+\frac{\sqrt3}{2}
+ <\frac{1867}{1000}.
+\tag{2}
+\]
+The strict rational upper bound follows by squaring $867/1000>\sqrt3/2$.
+
+Take the grouped product target
+\[
+ q_0=\frac{13}{40},\qquad p_0=\frac{187}{200},\qquad
+ b_0=q_0p_0=\frac{2431}{8000}.
+\]
+It has joint Bell lower bound $\lceil16b_0\rceil=5$ but violates (2).
+Moreover it satisfies \emph{every} nonnegative witness involving only two
+of the three moments. To verify this, take the diagonal on the $(4,1)$
+shape with entries $(x,y,y,y,z)$ (the entry $z$ is in column one of row two),
+normalized by $\sqrt{N}$, $N=x^2+3y^2+z^2$. Its moments are
+\[
+ q=\frac{(x+z)^2+3y^2}{4N},\quad
+ p=\frac{(x+3y)^2+z^2}{4N},\quad
+ b=\frac{(x+3y+z)^2}{16N}.
+\]
+For each coordinate pair the following rank-five example dominates the target
+in that pair, which proves the assertion for all nonnegative weights at once.
+\[
+\begin{array}{c|c|ccc}
+ \text{pair}&(x,y,z)&q&p&b\\\hline
+ (q,p)&(6,5,3)&13/40&15/16&3/10\\
+ (q,b)&(1,1,1)&7/20&17/20&5/16\\
+ (p,b)&(13,13,8)&237/740&173/185&45/148
+\end{array}
+\]
+This comparison concerns the three specified grouped moments only; it does
+not assert that every witness from different partitions or signed weights fails.
+
+\begin{corollary}\label{cor:box}
+For four qubit isotropic factors with Bell fidelities
+\[
+ F_1\in[.51000,.51001],\quad F_2\in[.6371,.6372],\quad
+ F_3,F_4\in[.96693,.96695],
+\]
+the product state has exactly Schmidt number six, whereas its global
+Bell lower bound is five. All three grouped two-moment nonnegative tests
+above continue to pass.
+\end{corollary}
+\begin{proof}
+With $q=F_1F_2$, $p=F_3F_4$, $b=qp$, rational interval multiplication gives
+$.3249\le q\le q_0$, $.9349\le p\le p_0$, and
+$q+p+2qp\ge 93364901/50000000>1867/1000$. Also $4<16qp<5$.
+Thus (2) excludes rank five and the table applies coordinatewise.
+For an upper bound, pair factors 1 and 3, and factors 2 and 4. The known
+exact two-qubit-product criteria from the parent manuscript \cite{parent}
+give rank at most two if both fidelities exceed $1/2$ and their product
+is at most $1/2$, and rank at most three if
+$(F-1/2)^2+(G-1/2)^2\le1/4$ (for $F,G\ge1/2$).
+Here $F_1F_3\le986308339/2000000000<1/2$ and
+$(F_2-1/2)^2+(F_4-1/2)^2\le94746457/400000000<1/4$.
+Tensoring the two preparation ensembles gives rank at most $2\cdot3=6$.
+\end{proof}
+
+\section{A second strict test in dimensions two and four}
+For $(a,d,k)=(2,4,5)$, $(u,t,v)=(1,1,1)$ and
+$(q,p,b)=(407/600,91/100,37037/60000)$,
+the target satisfies $q+p+b=132337/60000>4411/2000$.
+The only Ferrers shapes are $(4,1)$ and $(3,2)$.
+For each, $(4411/2000)I-H_S$ has positive leading principal minors,
+as checked in the exact replay. Hence rank five is impossible.
+For the $(4,1)$ shape now use the same $N$, with $q$ denominator $2N$
+and $b$ denominator $8N$. Pairwise domination certificates are
+\[
+\begin{array}{c|c|ccc}
+(q,p)&(14,10,7)&741/1090&397/436&2601/4360\\
+(q,b)&(1,1,1)&7/10&17/20&5/8\\
+(p,b)&(19,19,14)&543/820&1493/1640&405/656
+\end{array}
+\]
+The three-qubit product with fidelities $q,\sqrt p,\sqrt p$ has exactly
+Schmidt number six: the first two fidelities satisfy the known rank-three
+quarter-disk criterion (use $\sqrt p<.954$) and the third factor has rank at
+most two. Its global Bell lower bound is five.
+
+\section{Scope}
+The parent manuscript already established the two-block reduction for an equal-weight partial-trace objective plus a nonnegative trace term. Its argument extends to arbitrary nonnegative coefficients and to complementary moments on many blocks, as shown above. Costa Rico and Wolf's independently published majorization provides a second route. Neither the earlier two-block reduction nor the majorization is claimed as new here. The strict three-moment separations and exact heterogeneous regions are the main additions.
+The pairwise separation is global over arbitrary complex rank-$k$ matrices,
+not restricted to diagonal states; the diagonal form is a consequence of
+Theorem~\ref{thm:exact}. The result supplements the earlier nested-Bell
+and Bell-saturation criteria in \cite{parent}. It does not close the
+equal-fidelity four-copy rank-five threshold, the complete signed support
+problem, or arbitrary overlapping-subset Bell moments. This analytic
+supplement is not Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{CRW} P. Costa Rico and M. M. Wolf, \emph{Partial trace relations beyond normal matrices},
+arXiv:2507.18278v1 (2025), Lemma 1. \url{https://arxiv.org/abs/2507.18278}.
+\bibitem{parent} X. Wang, \emph{Exact zero-error entanglement cost of isotropic states},
+JustSomePaper, parent manuscript and prior supplements. \url{https://github.com/vexpaer/justsomepaper/tree/378778f07a03a9004251e3c9604b084de753f730/papers/isotropic-zero-error-schmidt}.
+\end{thebibliography}
+\end{document}

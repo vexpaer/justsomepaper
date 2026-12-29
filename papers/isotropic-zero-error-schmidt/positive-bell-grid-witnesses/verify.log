@@ -1,0 +1,4 @@
+all supports and Ferrers shapes: (4, 4) 5 PASS
+all supports and Ferrers shapes: (2, 4) 2 PASS
+exact rational/algebraic checks: 37108
+ALL CHECKS PASSED

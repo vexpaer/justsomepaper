@@ -62,3 +62,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 29 — Complete two-factor Bell-saturation criterion
 
 [Paper and exact tests](two-factor-bell-saturation/). For any pair of dimensions and any integer Schmidt rank k on the joint Bell slice ad·qp=k, saturation is equivalent to domination by a convex mixture of k-cell Ferrers marginals. Ky Fan support reduction plus cyclic balancing gives necessity and actual preparation sufficiency. Qubit–qudit criterion simplifies to an explicit trapezoid (for odd k≤d: q≤k/(k+1); for even k≤d: q≤1 on q≥1/2). In four qubit copies at joint 5/16, F1>5/6 is therefore impossible at rank five; grouped sufficiency is not independent-three-qubit sufficiency. 820,860 exact checks; O/91 unchanged, no new Lean.
+
+## December 29 — Exact positive Bell-marginal grid witnesses
+
+[Proof and exact replay](positive-bell-grid-witnesses/). General complementary-block nonnegative support is an exact finite grid-downset Perron formula, extending the earlier two-block reduction with explicit attribution to Costa Rico–Wolf. At grouped dimensions 4×4, rank five implies q+p+2b≤1+√3/2; rational targets pass every two-coordinate nonnegative witness for these three grouped moments yet violate the full witness. Exact SN six throughout F1∈[.51000,.51001], F2∈[.6371,.6372], F3,F4∈[.96693,.96695], and at a further three-copy point, despite joint Bell lower bound five. 37,108 exact checks. Equal four-copy rank-five cutoff still open; O/91 unchanged, no new Lean.

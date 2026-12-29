@@ -20,3 +20,6 @@ Complete leading asymptotic coefficient of the fixed-angle Hermitian line cardin
 
 ## 2026-12-29, v1.1.0 addendum
 The exact eventual fixed-Hermitian-angle question is now resolved for the interval 1/2<α<1 (N=2r−1, all sufficiently large r). The boundary α=1/2 has improved eventual bounds 3r−3≤N≤3r−1 and a sharp dependent-triple case. The exact remaining angle ranges and Zauner are not resolved. The explicit bounded-length complex problem has exact eventual maximum 2r for 1<K<2. Consult the [new targeted priority search and audit](large-cosine-exact/AUDIT.md); no matching exact formula was located, but priority remains provisional.
+
+## 2026-12-29, v1.2.0 boundary continuation
+The exact eventual cardinality at cosine 1/2 is now 3r−3 in full generality, without a dependent-triple assumption. Bounded defects and uniform killed-coordinate coercivity establish the upper bound rather than assuming that extremal configurations contain exact trines. This resolves the exact question in the closed interval [1/2,1); smaller cosines and Zauner remain open. See [targeted priority and proof audit](boundary-exact/AUDIT.md); priority remains provisional.

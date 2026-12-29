@@ -1,0 +1,2 @@
+{'projection polynomial': 6721, 'residual difference': 6721, 'cross-edge coercivity': 6561, 'strong-edge closure': 10000, 'graph admissibility': 300, 'Dirichlet comparison': 4500, 'survivor count': 300, 'trine lower Gram': 3030000}
+Total exact supporting checks: 3065103

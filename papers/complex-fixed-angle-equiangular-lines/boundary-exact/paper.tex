@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{Exact Eventual Cardinality at Hermitian Cosine One Half}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the maximum number of complex equiangular lines in $\mathbb C^r$ with common Hermitian cosine $1/2$ equals $3r-3$ for all sufficiently large $r$. This settles the boundary left open by our preceding exact formula for cosines greater than $1/2$. The proof combines matrix projection with a bounded-defect decomposition into approximate trines and a uniform Dirichlet coercivity argument. In particular no exactly dependent triple need exist in the input configuration. Together the two results give the exact eventual cardinality for every fixed cosine in $[1/2,1)$; smaller cosines remain open at integer precision.
+\end{abstract}
+
+\begin{theorem}
+For all sufficiently large integers $r$, $N^\mathbb C_{1/2}(r)=3(r-1)$.
+\end{theorem}
+For the lower bound take orthonormal $u,z_1,\dots,z_{r-1}$ and the $3(r-1)$ vectors $u+\omega^j z_i$, where $\omega=e^{2\pi i/3}$ and $j=0,1,2$, and normalize by $\sqrt2$. Within a triple $|1+\omega|=|1+\omega^2|=1$ and between triples the unnormalized overlap is one. We prove the upper bound by contradiction along an unbounded sequence of $r$ with $n>3(r-1)$ lines.
+
+\section{Projection and bounded total defect}
+Rescale to vectors $v_i$ of squared norm two and off-diagonal overlap modulus one. Put $W=n/3$ and let $\lambda$ be the largest eigenvalue of $VV^*/3$, with $V$ the column matrix. Its trace is $2W$ and squared trace moment is $W(W+1)$. The projection bound of Balla \cite{Balla}, in the scaling used in \cite{Wang}, gives
+\[
+\lambda=W+O(1),\qquad
+f_i=|u^*v_i|^2\ge \frac{\lambda-2}{\lambda^2/(W+1)-1},\qquad
+p(\lambda)=\lambda^3-(W+1)^2\lambda+2W(W+1)\ge0,
+\]
+where $u$ is a unit top eigenvector. For completeness, the Hilbert--Schmidt Gram of $v_jv_j^*$ is $3I+J$ with inverse $I/3-J/[9(W+1)]$. Project $yv_i^*$ onto their span, with $y=Vx/\sqrt3$ for a unit eigenvector $x$ of $V^*V/3$. The inner products are $\sqrt3\lambda x_j(v_i^*v_j)$ up to consistent conjugation. Their squared norm is $3\lambda^2(1+3|x_i|^2)$, and the squared modulus of their sum is $27\lambda^4|x_i|^2$. Dividing the projection bound by $\lambda$ gives $2\ge \lambda-f_i(\lambda^2/(W+1)-1)$, since $f_i=3\lambda|x_i|^2$. Summing yields $p(\lambda)\ge0$. The trace bound $\lambda\ge (W+1)/2$ then implies $W(W+1)-\lambda^2=O(W)$ and hence $\lambda=W+O(1)$.
+
+The residual covariance on $u^\perp$ has rank at most $d=r-1$, trace $2W-\lambda$ and squared trace moment $W(W+1)-\lambda^2$ in the same scaling. By Cauchy--Schwarz,
+\[
+(2W-\lambda)^2\le d[W(W+1)-\lambda^2].
+\]
+Here $d<W$. The difference $(2W-\lambda)^2-W[W(W+1)-\lambda^2]$ vanishes at $\lambda=W$ and is strictly increasing throughout $\lambda=W+O(1)$ for large $W$ (its derivative is $2(W+1)\lambda-4W$). Thus $\lambda<W$. Since $p(W)=W$ and $p'(s)=2W^2+O(W)$ for $s=W+O(1)$, the inequality $p(\lambda)\ge0$ yields $\lambda=W-O(W^{-1})$. Substituting in the projection estimate yields
+\[
+f_i\ge1-O(n^{-2}),\qquad
+\sum_i f_i=3\lambda=n-O(n^{-1}).
+\]
+Writing $e_i=f_i-1$, these imply $\|e\|_1=O(n^{-1})$ and $\|e\|_2\le\|e\|_1$. Indeed the negative part has total at most $O(n^{-1})$ and the sum is nonpositive. All constants here and below are absolute.
+
+Rephase the vectors so $c_i=u^*v_i=\sqrt{f_i}$, put $z_i=v_i-c_i u$, and let $b_{ij}=z_i^*z_j$. Define the real positive semidefinite Gram $H$ and symmetric nonnegative matrix $C$ by
+\[
+H_{ij}=\operatorname{Re}(c_i c_j b_{ij}),\qquad
+C_{ii}=0,\quad C_{ij}=\tfrac12|b_{ij}|^2\quad(i\ne j).
+\]
+Then $\rank H\le2d$, $H_{ii}=1-e_i^2$, and $H_{ij}=-C_{ij}-(e_i+e_j+e_i e_j)/2$ for $i\ne j$. Thus
+\[
+H=I-C+E,\qquad \|E\|_F=O(n^{-1/2}),\quad \tr H=n-O(n^{-2}).
+\]
+For the Frobenius estimate use $\|\mathbf1 e^T\|_F=\sqrt n\|e\|_2$ and the diagonal correction of norm at most $\|e\|_2+\|e\|_2^2/2$. In particular $\|E\|_{\rm op}=o(1)$.
+
+The exact residual identity $\sum_j|b_{ij}|^2=n+3-3\lambda f_i$ follows by removing the top component from the row squared norm of $V^*V$. Consequently
+\[
+\sum_j C_{ij}=\tfrac12[n+3-3\lambda f_i-(2-f_i)^2]\le1+O(n^{-1}).
+\]
+Indeed the right side decreases as a function of $f_i\in[1-O(n^{-2}),2]$ for large $n$, and at the lower endpoint equals $1+O(n^{-1})$. Cauchy--Schwarz also gives $C_{ij}\le(2-f_i)(2-f_j)/2\le1/2+O(n^{-2})$.
+
+Choose $\varepsilon=K/n$ with a fixed sufficiently large constant $K$ so all rows have sum at most $1+\varepsilon$ and all entries at most $a=1/2+\varepsilon$. By these bounds $\|I-C\|_F=O(\sqrt n)$. Expanding the squared Frobenius norm using $E$ gives $\tr H^2=n+\sum_{ij} C_{ij}^2+O(1)$. On the other hand $\tr H^2\ge (\tr H)^2/(2d)\ge 3n/2-o(1)$. Thus $\sum_{ij}C_{ij}^2\ge n/2-O(1)$. In particular both nonnegative total defects
+\[
+D_1=\sum_i(1+\varepsilon-\textstyle\sum_j C_{ij}),\qquad
+D_2=\sum_{ij}C_{ij}(a-C_{ij})
+\]
+are bounded by an absolute constant: use $\sum C^2\le a\sum C$, $\sum C\le n(1+\varepsilon)$, and $a=1/2+O(1/n)$.
+
+\section{A bounded exceptional set}
+Make a graph on the $n$ vertices with an edge if $C_{ij}>2/5$. Its maximum degree is at most two because $3(2/5)>1+\varepsilon$ for large $n$. Call an edge strong if $C_{ij}>19/40$. If a vertex has two strong neighbors, those neighbors are joined in the graph: normalize the $z_i$ to unit length, which is possible since $\|z_i\|^2=1+O(n^{-1})$. Strong overlaps then have squared modulus $>0.95-o(1)$. For unit vectors $x,y,z$ with $|x^*y|^2,|x^*z|^2\ge q>1/2$, aligning their components along $x$ and applying Cauchy--Schwarz to the residuals gives $|y^*z|\ge2q-1$. Hence the neighbor overlap squared is at least $(0.9-o(1))^2>0.8$ even after rescaling, for sufficiently large $n$. That vertex therefore lies in a triangle component of the graph.
+
+Let $B$ be all vertices outside triangle components, and let $T$ be the union of the triangle components. Every vertex in $B$ has at most one strong neighbor. If its row sum is at most $0.9$, it contributes at least $0.1$ to $D_1$. Otherwise the sum of its entries not strong is at least $0.9-a>0.35$ for large $n$, and each such entry is at most $19/40$ so contributes its mass times at least $a-19/40\ge1/40$ to $D_2$. (Including zero entries changes nothing.) The bounded total defects imply $|B|=O(1)$. This argument makes no claim that the triangle components are exact trines.
+
+\section{Dirichlet coercivity and the integer bound}
+Write $n=3m+b$, where $m$ is the number of triangle components and $b=|B|$. Pass to a subsequence with fixed $b$ and, after labeling $B$ by $1,\ldots,b$, such that the principal matrices $C_{BB}$ converge to a matrix $Q$. This is possible by boundedness and finite-dimensional compactness. The limit $Q$ is symmetric, nonnegative, zero-diagonal, with row sums at most one and entries at most $1/2$.
+
+In each connected component of the positive-edge graph of $Q$ with all row sums exactly one, delete one vertex. Such a component has at least three vertices, because the diagonal is zero and entries are at most one half. Thus at most $k\le b/3$ vertices are deleted from $B$. For vectors $x$ on $B$ vanishing at these deleted vertices, the quadratic form
+\[
+L_Q(x)=\sum_{i<j\in B}Q_{ij}(x_i-x_j)^2+\tfrac1{10}\sum_{i\in B}(1-\textstyle\sum_{j\in B}Q_{ij})x_i^2
+\]
+is positive definite on the surviving coordinate space (if that space is zero, the assertion is vacuous). A null vector is constant on each connected component; it vanishes if that component has a strict row deficit or a deleted vertex. Thus there is a fixed lower coercivity constant $\gamma>0$ in this finite-dimensional space. By convergence the form obtained by replacing $Q$ with $C_{BB}$ and $1$ with $1+\varepsilon$ is bounded below by $(\gamma/2)\|x\|^2$ for all sufficiently large members of the subsequence.
+
+Delete one vertex arbitrarily from each triangle in $T$. Consider a vector $h=(x,y)$, on $B$ and $T$ respectively, zero at all deleted vertices. For $M=(1+\varepsilon)I-C$, the exact identity
+\[
+h^TMh=\sum_{i<j}C_{ij}(h_i-h_j)^2+
+\sum_i(1+\varepsilon-\textstyle\sum_jC_{ij})h_i^2
+\]
+has only nonnegative terms. Retain the $B$--$B$ edge terms. For $B$--$T$ edges use
+\[
+(x_i-y_j)^2\ge \tfrac1{10}x_i^2-\tfrac19 y_j^2
+\]
+(which follows by completing a square). Every surviving $T$ vertex has an edge of weight $>2/5$ to its deleted triangle vertex; retain these edges, and discard other $T$--$T$ edges. The negative $y$ term from the cross edges is bounded below by $-(1+\varepsilon)\|y\|^2/9$. The row deficits in $B$ plus the retained positive cross-edge contributions bound below $\tfrac1{10}\sum_{i\in B}(1+\varepsilon-\sum_{j\in B}C_{ij})x_i^2$, since the full row deficits are nonnegative. Therefore
+\[
+h^TMh\ge (\gamma/2)\|x\|^2+
+[2/5-(1+\varepsilon)/9]\|y\|^2.
+\]
+The right side has a uniform strictly positive coercivity constant along this subsequence, independent of $m$. Since $H=M+E-\varepsilon I$ and $\|E\|_{\rm op}+\varepsilon=o(1)$, its principal submatrix on the surviving coordinates is positive definite for all sufficiently large members of the subsequence.
+
+The number of surviving coordinates is $n-m-k\ge n-m-b/3=2n/3$. This forces $\rank H\ge2n/3>2d$, a contradiction. Thus there is no unbounded sequence of dimensions with $n>3(r-1)$, proving the eventual upper bound and completing the theorem.
+
+\paragraph{Scope and verification.} The proof supplies eventual exact cardinality without giving an optimized explicit threshold dimension. It does not classify all equality configurations, prove the smaller-cosine exact problem, or settle Zauner's conjecture. This work was AI-assisted. The supporting replay checks finite algebraic and graph inequalities; the proof is analytic, not computational enumeration. No Lean verification, external peer review, or globally certified priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620, \href{https://arxiv.org/abs/2110.15842}{arXiv:2110.15842}, concluding item 7.
+\bibitem{JTYZZ} Z. Jiang, J. Tidor, Y. Yao, S. Zhang, Y. Zhao, Equiangular lines with a fixed angle, Ann. Math. 194 (2021), 729--743.
+\bibitem{Wang} X. Wang, Exact Eventual Cardinality of Complex Equiangular Lines at Large Hermitian Cosines (2026), \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.1.0}{v1.1.0 addendum}.
+\end{thebibliography}
+\end{document}

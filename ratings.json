@@ -10469,7 +10469,7 @@
         "method_innovation": 5
       },
       "total": 90,
-      "basis": "All fixed complex Hermitian angles: complete leading cardinality/dimension coefficient; matching exact-modulus construction all cluster orders, weighted spectral atom bound allowing dense weights, asymptotic extremizer clusters and sharp bounded-length real/complex growth. Dec29 addendum proves exact eventual 2r−1 for every fixed 1/2<α<1, exact bounded-length 2r for 1<K<2 (2r−1 if all squared norms >1), and improved boundary 3r−1 upper plus dependent-triple classification. Other exact cosines and Zauner remain open. Independent internal analytic proof pass plus exact supporting checks; prior-art review provisional and no Lean.",
+      "basis": "All fixed complex Hermitian angles: complete leading cardinality/dimension coefficient; matching exact-modulus construction all cluster orders, weighted spectral atom bound allowing dense weights, asymptotic extremizer clusters and sharp bounded-length real/complex growth. Dec29 addendum proves exact eventual 2r−1 for every fixed 1/2<α<1, exact bounded-length 2r for 1<K<2 (2r−1 if all squared norms >1), and unrestricted exact eventual 3r−3 at α=1/2 via bounded defects and Dirichlet coercivity (v1.2.0). Smaller exact cosines and Zauner remain open. Independent internal analytic proof pass plus exact supporting checks; prior-art review provisional and no Lean.",
       "gate_checks": {
         "A": true,
         "E": true,
@@ -10488,10 +10488,10 @@
         "papers/complex-fixed-angle-equiangular-lines/RATING.md"
       ],
       "assessment_date": "2026-12-29",
-      "assessment_scope": "Original leading-order theorem across all fixed angles and sharp bounded-length theorem. Internal proof audit and targeted priority review, not external peer review or Lean.",
+      "assessment_scope": "Leading-order theorem across all fixed angles, sharp bounded-length theorem, and exact eventual integer cardinality for every fixed cosine in [1/2,1). Internal proof audit and targeted priority review, not external peer review or Lean.",
       "review": {
         "type": "independent_internal_scope_proof_and_evidence_review",
-        "problem_significance": "Explicit recognized complex analogue of real fixed-angle problem. Scores only leading-order answer, not exact finite integer formula.",
+        "problem_significance": "Explicit recognized complex analogue of real fixed-angle problem. Exact eventual answer on [1/2,1); leading-order answer elsewhere.",
         "breakthrough_significance": "Matches previous nonsharp linear upper with complete explicit all-angle coefficient and exact lower constructions.",
         "independent_impact": "Applies weighted multiplicity to varied lengths and PSD phaseless rank; structural classification of asymptotic optimizers.",
         "priority_status": "provisional"

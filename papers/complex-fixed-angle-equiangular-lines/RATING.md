@@ -24,3 +24,6 @@ This assessment uses a separate mathematical audit and literature check after th
 
 ## Reassessment after v1.1.0 (2026-12-29)
 O/90 retained, provisional. This is the same project, not a second O count. The addendum establishes the exact eventual integer cardinality for a whole cosine interval, improves the boundary and gives exact bounded-length cardinality. This reinforces the original O eligibility through a stronger match to the public exact question, and demonstrates an independent reusable Fourier contraction construction; the original component scores are retained conservatively rather than increased automatically. Remaining angles at integer precision and the unrestricted boundary are open. See [addendum assessment and audit](large-cosine-exact/AUDIT.md).
+
+## Reassessment after v1.2.0 (2026-12-29)
+O/90 retained, provisional, same project. Exact eventual integer result now includes the boundary cosine 1/2. The bounded-defect and finite-exception coercivity argument strengthens theoretical reach without assuming an exact dependent triple. All-angle leading result and sharp bounded-length result remain unchanged. The narrower remaining exact question is for 0<α<1/2. No automatic score increase, no new O count, and no external validation. See [boundary audit](boundary-exact/AUDIT.md).

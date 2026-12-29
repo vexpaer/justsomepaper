@@ -22,3 +22,6 @@ The separate `numerical.py` uses the actual independently indexed Walsh construc
 
 ## v1.1.0 separate internal proof audit
 See [large-cosine exact continuation](large-cosine-exact/AUDIT.md). Exact supporting arithmetic count is 57,307 additional; numerical fixed-point results are explicitly separated from proof. The original v1.0.0 proof and checks are preserved above.
+
+## v1.2.0 separate internal proof audit
+See [boundary exactness audit](boundary-exact/AUDIT.md). The unrestricted eventual 3r−3 bound at cosine 1/2 is now proved, with 3,065,103 new supporting checks. The original and v1.1.0 manuscripts are preserved as historical versions.

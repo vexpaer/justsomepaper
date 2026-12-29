@@ -22,3 +22,6 @@ See [scope and references](rank-ten-ternary-layers/PRIORITY.md) and [manuscript]
 
 ## December 29 R26
 Targeted search for rank-fifteen v5=2 divisibility found no equivalent two masks; prior rank-14 and earlier distortion arguments credited. [Audit](rank-fifteen-quinary-two/AUDIT.md). Priority provisional.
+
+## December 29 uniform quinary continuation
+The [new proof](rank-fifteen-unbounded-quinary/AUDIT.md) closes the two R26 rank-fifteen masks at all finite quinary heights. The affine-tail method from earlier project, common-uniform distortion comparison and prior support results are credited; no new independent global record or general conjecture claim. No equivalent located in targeted search; priority provisional.

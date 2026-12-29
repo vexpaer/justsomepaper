@@ -93,3 +93,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## December 29 — Rank fifteen at quinary height two
 
 [PDF](rank-fifteen-quinary-two/paper.pdf) · [TeX](rank-fifteen-quinary-two/paper.tex) · [Exact certificates and audit](rank-fifteen-quinary-two/). Gemini2 R26 independently replayed: rank≤15 and v5=2, v3=3 forces13 and v3=4 forces11; exact strict maxima .975725367/.976964842, all other heights arbitrary. Full-distribution FOSD and uniform omitted moment justify masks; original exact JSON reproduced bytewise, 12/12 masks, 156/156 stages and independent count-DP exact equality12/12. v5≥3 remains outside the proof; no global record or Lean. A/74 retained.
+
+## December 29 — Rank fifteen, unbounded quinary height
+
+[PDF](rank-fifteen-unbounded-quinary/paper.pdf) · [TeX](rank-fifteen-unbounded-quinary/paper.tex) · [Exact certificates and audit](rank-fifteen-unbounded-quinary/). Joint Gemini2 R26/dot continuation: for rank≤15 and every finite quinary height, v3=3 forces13 and v3=4 forces11. Full affine tail at U≥64 and exact rational caps close 4+8 infinite-envelope masks with maxima .997573893/.980946078. 12 extra height-one masks pass; prior 45|Q excludes height zero. Earlier v5=2 restrictions strictly generalized; no global period record or Lean. A/74 unchanged.

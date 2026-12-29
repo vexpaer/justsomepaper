@@ -61,3 +61,5 @@ Rank 13 v3=3 now forces 25,11,13 and 49 or17; rank12 v3=4 forces 13 and 49 or17 
 [PDF](rank-fifteen-ternary-layer/paper.pdf) · [TeX](rank-fifteen-ternary-layer/paper.tex) · [Exact verification](rank-fifteen-ternary-layer/). Gemini2 R22–23 independently replayed and strengthened: rank15 v3=3 forces 11 and (49 or17), arbitrary finite v5; v5=1 also 13. Rank14 v3=3 forces 11 and13, further 49 or17 and49 or19 when v5≥2; rank14 v3=4 forces11, plus rank13/12 fifth-layer restrictions. 21 masks, 172/172 original and 172/172 independent DP checks, improved near-threshold ceiling .998782588. No new global period record, general conjecture or Lean, parent A/74 retained.
 
 December 29 G2-02 R26: rank-fifteen quinary-height-two prime-support implications, exact certificate replay and independent DP. Parent A/74 retained; no O claim, general conjecture still open, no Lean.
+
+December 29 R26 continuation: exact unrestricted-quinary-height rank-fifteen third/fourth ternary-layer masks, integer enumeration and independent rational count-DP. Parent A/74 unchanged; no separate O, external review or Lean.

@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Rank-Fifteen Prime Divisibility with No Upper Quinary Height Bound}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The two prime-support constraints previously verified at quinary height
+exactly two hold uniformly for all finite quinary heights.
+We obtain this strengthening by evaluating the affine contribution from
+the entire infinite tail of earlier prime factors before maximizing the
+fixed ternary allocation, and using rational caps adapted to the two
+support masks. All twelve rational upper-loss inequalities for the infinite envelope hold strictly, and the height-one checks close the remaining case.
+\end{abstract}
+\small
+\begin{theorem}
+Let $Q$ be the least common multiple of the pairwise distinct odd moduli
+greater than one of a finite covering of $\mathbb Z$.
+If $\omega(Q)\le15$, then
+\[
+ v_3(Q)=3\Longrightarrow13\mid Q,\qquad
+ v_3(Q)=4\Longrightarrow11\mid Q.
+\]
+There is no restriction on any finite prime height.
+\end{theorem}
+\begin{proof}
+We use the inherited joint ternary--quinary distortion comparison and
+smallest-support dominance from \cite{joint,prior}. In particular the
+smallest fifteen odd primes omitting the intended prime dominate the
+coverage loss at all ranks at most fifteen, with arbitrary heights of
+the remaining primes enlarged to infinity. The ternary height $h$ has
+branch-size pairs $(l_0,l_1)$ equal to $(5,9),(6,8)$ at $h=3$, and
+$(14,27),(15,26),(17,24),(18,23)$ at $h=4$.
+These follow by allocating the remaining ternary removals to the two
+first-level branches. For each pair take the unshifted case
+$m_0=l_0/(l_0+l_1)$, $b_*=0$, and the shifted case
+$m_0=15l_0/(15l_0+11l_1)$, $b_*=1$;
+$m_1=1-m_0$, $u_{b,0}=m_b$,
+$u_{b,d}=\min(m_b,m_b3^{h-1-d}/l_b)$ for $1\le d<h$, $u_{b,h}=0$.
+Use the inherited infinite quinary threshold envelope $r_b/5^e$:
+$r_0=r_1=4/3$ if unshifted, and $r_0=4/3,r_1=20/11$ if shifted.
+It dominates every finite $v_5\ge2$. The known $45\mid Q$ theorem \cite{fortyfive} ensures $v_5(Q)\ge1$. At height one, the same two branch choices apply: the four remaining pure-quinary leaves give coefficient $r_0=5/4$ (both branches in the unshifted case), and avoiding the digit of modulus 15 leaves at least three leaves in the shifted branch, giving $r_1=5/3$ there. Only depth $e=1$ is retained. These coefficients are smaller than the infinite envelopes; equivalently, direct height-one replay uses these finite thresholds and has zero omitted quinary tail.
+The initial loss is at most
+\[
+ \mathbf1_{\mathrm{unshifted}}\tfrac4{15}m_0+
+ \max_b\frac{r_bm_b}{20}
+ +\sum_{d=1}^{h-1}\max_b\frac{r_bu_{b,d}}4 .
+\]
+For height one the same loss expression uses $0$ in place of $r_b/20$ and $r_b/5$ in place of $r_b/4$, the exact finite threshold sums. No new distortion inequality is required.
+
+For each succeeding prime $p$ use rational cap $1\le c\le p$ and
+$\sigma=1/(p-1)$. The stage loss is the integral of
+$f(z)=(1-c+c\sigma z)_+$.
+Under the common-uniform comparison of \cite{joint,prior}, let
+$k_b=1+t_b$ be the artificial quinary count plus one,
+$k_*=\min(k_0,k_1)$, and $U$ the independent product of preceding
+non-quinary factors $1+T_j$. Here $\Pr(T_j\ge e)=c_jp_j^{-e}$.
+On each branch $b$ interval with $d$ active ternary depths the loss
+argument is
+\[
+ Z_b=k_bU+(k_b-k_*)Ud+a_{b,d}+(k_*U-1)j_{b,d},
+\]
+where $a_{b,d}$ and $j_{b,d}$ count bits assigned to branch $b$
+among the first $d$ entries of the fixed allocation $A$ and the
+adaptive allocation $D$ respectively. The maximum over $D$ lies
+inside expectation, while the maximum over $A$ lies outside it.
+The exact untruncated loss is monotone under replacing a prime with
+a smaller allowed prime because the coefficient of $U$ is
+$k_b+(k_b-k_*)d+k_*j_{b,d}\ge1$, and the current $\sigma$ increases.
+Adding nonnegative stages accounts for shorter supports.
+
+\paragraph{Exact affine tail.}
+Retain every state $U<64$; no moment-based pruning of these states.
+Their probabilities are exact rational convolution products.
+The discarded mass and first moment are
+\[
+ p_t=1-\sum_{u<64}\Pr(U=u),\qquad
+ m_t=\prod_{j<p}(1+c_j\sigma_j)-\sum_{u<64}u\Pr(U=u).
+\]
+The omitted states never return because every factor is at least one.
+All our caps satisfy $64c\sigma\ge c-1$, and $Z_b\ge U$;
+thus for $U\ge64$ every positive part is affine (including at equality).
+For a fixed quinary count pair and fixed $A$ put
+\[
+ M_d=\max_b u_{b,d},\qquad
+ s=\sum_bm_bk_b+\sum_b(k_b-k_*)\sum_{d=0}^{h-1}u_{b,d}
+       +k_*\sum_{d=0}^{h-1}M_d,
+ \quad j_A=\sum_d u_{A_d,d}-\sum_d M_d .
+\]
+Since $k_*U-1\ge0$, the maximizing adaptive bit of each depth selects
+the branch with larger $u_{b,d}$. The exact integrated tail contribution
+is therefore $(1-c)p_t+c\sigma(sm_t+j_Ap_t)$.
+It is essential to add this term to the retained-state objective for
+the \emph{same} fixed $A$ before maximizing; separate outer maxima
+would unnecessarily overestimate the loss.
+We compute the finite quinary joint count by truncating at depth $K=10$,
+with omitted first moments $r_b/(4\cdot5^{10})$.
+If a quinary tail increases $U_b$ and $U_*$, the increment in $Z_b$ is
+at most $(h+1)\Delta U_b$ because $d-j_{b,d}\ge0$.
+Thus a uniform error of at most
+$c\sigma(h+1)\prod_{j<p}(1+c_j\sigma_j)\sum_b m_b r_b/(4\cdot5^{10})$
+is added after maximizing. This bounds the infinite distribution,
+not just a truncated approximation.
+
+\paragraph{Caps and exact verification.}
+The default caps, in order after $3,5$, are
+\[
+ (3/2,53/32,3/2,7/4,15/8,35/16,37/16,5/2,21/8,11/4,23/8,3,25/8).
+\]
+In the shifted $(5,9)$ case at $h=3$ instead take
+\[
+ (1.500,1.667,1.600,1.500,1.571,1.750,1.667,1.800,
+ 1.739,1.980,2.091,2.476,2.231),
+\]
+and for every shifted case at $h=4$ use
+\[
+ (1.500,1.500,1.600,1.500,1.571,1.647,1.667,1.800,
+ 1.818,2.000,2.091,2.261,2.290).
+\]
+Each terminating decimal is exact. The following are rational upper
+ceilings for the full stage sum plus initial loss:
+\begin{center}
+\begin{tabular}{cccrr}
+\toprule
+$h$ & omitted & $(l_0,l_1)$ & unshifted & shifted\\
+\midrule
+3&13&(5,9)&.985192712&.986743763\\
+3&13&(6,8)&.962090162&.997573893\\
+4&11&(14,27)&.976459463&.980946078\\
+4&11&(15,26)&.969782397&.965785503\\
+4&11&(17,24)&.956428264&.941537854\\
+4&11&(18,23)&.949751197&.938550637\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact integer-denominator verifier enumerates the two allocations
+within each retained state and includes the exact affine tail for each
+fixed allocation. The independent fraction DP uses cumulative counts
+of the first $d$ adaptive bits to calculate the inner maximum, as in
+\cite{joint}; its recursion is
+$F_d(z)=w_d(z)+\max(F_{d-1}(z),F_{d-1}(z-1))$,
+with infeasible states excluded, $w_d$ the two branch interval losses
+and $F_0(0)=0$. Both use rational probability and moment convolution.
+The supplied checks compare exact fraction hashes, rather than
+relying on matching rounded decimals. All twelve bounds are strictly
+below one, contradicting a covering in either missing-prime mask. The direct height-one certificate, with the same caps and branch masses, also has all twelve rational bounds strictly below one (see the separate height-one replay). This covers all possible quinary heights by the known divisibility by $45$.
+\end{proof}
+\paragraph{Scope.}
+Joint continuation of Gemini2 R26 and independent dot proof/replay.
+The affine tail mechanism is credited to the earlier comparison;
+the new result is uniform rank-fifteen divisibility for both omitted
+primes without an upper quinary height bound. The general odd
+distinct covering conjecture and global period bounds are not claimed.
+AI assistance disclosed. No Lean or external peer review.
+\begin{thebibliography}{9}
+\bibitem{fortyfive} On the moduli of distinct covering systems (2026), \url{https://arxiv.org/abs/2611.15110}.
+\bibitem{joint} X. Wang, Uniform Quinary Height Divisibility (2026),
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-selfridge-unbounded-height-divisibility/uniform-quinary-height-divisibility}{fixed prior comparison}.
+\bibitem{prior} X. Wang, Rank-Fifteen Prime Divisibility at Quinary Height Two (2026),
+\href{https://github.com/vexpaer/justsomepaper/tree/7e43f9b1cc23c8d0c53db543911696a29f36f983/papers/erdos-selfridge-unbounded-height-divisibility/rank-fifteen-quinary-two}{previous R26 result}.
+\end{thebibliography}
+\end{document}

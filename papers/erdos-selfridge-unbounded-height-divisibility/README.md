@@ -97,3 +97,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## December 29 — Rank fifteen, unbounded quinary height
 
 [PDF](rank-fifteen-unbounded-quinary/paper.pdf) · [TeX](rank-fifteen-unbounded-quinary/paper.tex) · [Exact certificates and audit](rank-fifteen-unbounded-quinary/). Joint Gemini2 R26/dot continuation: for rank≤15 and every finite quinary height, v3=3 forces13 and v3=4 forces11. Full affine tail at U≥64 and exact rational caps close 4+8 infinite-envelope masks with maxima .997573893/.980946078. 12 extra height-one masks pass; prior 45|Q excludes height zero. Earlier v5=2 restrictions strictly generalized; no global period record or Lean. A/74 unchanged.
+
+## December 29 — Higher-rank support exclusions at fixed quinary heights (R27)
+
+[PDF](higher-rank-fixed-quinary-heights/paper.pdf) · [TeX](higher-rank-fixed-quinary-heights/paper.tex) · [Audit and certificates](higher-rank-fixed-quinary-heights/). Gemini2 R27 independently replayed all 72 masks and 1,080 exact dynamic-program stages: v5=1, v3=3 forces 11 at rank≤23 and 13 at rank≤21; v3=4 forces 11 at rank≤18 and 13 at rank≤17; v3=5 forces 11 and 13 at rank≤17. At v5=2,v3=5, rank≤14 forces11. All other finite heights unrestricted; A/74 retained, no Lean or global solution.

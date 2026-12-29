@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Global Realization of Flat-Mode Complex Clusters via Paired Walsh Matrices}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove global realization for every locally admissible complex circulant cluster, more generally for all finite abelian translation-invariant cluster Grams and every orthogonal flat real one- or two-dimensional mode decomposition with commuting real and imaginary parts. Paired Walsh matrices over a binary extension field preserve each skew plane exactly while removing its entire nonconstant second-moment contribution on the kernel. A small macro-phase repair handles the remaining fourth-order error. The result also permits different cluster types with matched normalized skew spectra. In particular every four-cycle local Gram, including the sharp high-phase four-point endpoint of the previous phase-energy classification, occurs in asymptotically optimal families. We prove a complementary no-go result: the earlier single-core real-cross construction cannot realize any sufficiently near-simplex four-point cluster. This does not settle the unrestricted finite-dimensional cardinality or arbitrary nonuniform complex clusters.
+\end{abstract}
+
+\section{Admissibility and flat modes}
+We normalize the squared norm of each global vector to $1+t$, and the absolute off-diagonal overlap to one. A $k\times k$ admissible cluster Gram $A=R+iY$ has $A\succeq0$, $A_{uu}=t$, $|1+A_{uv}|=1$ for $u\ne v$, $\ker A=\mathbb C\one$. Call it flat-mode if $\one^\perp$ has a real orthogonal decomposition into subspaces of dimension $e_j\in\{1,2\}$ with orthonormal basis matrices $Q_j$, such that
+\[
+ R|_j=r_j I_{e_j},\qquad Y|_j=\begin{cases}0,&e_j=1,\\y_jJ,&e_j=2,\end{cases}
+ \qquad (Q_jQ_j^T)_{uu}=e_j/k ,
+\]
+where $J=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ and $r_j>|y_j|$ (take $y_j=0$ for a line).
+All operators preserve the listed subspaces. The flatness condition is independent of basis choice within a mode. We allow a second such cluster $A'$ at the same $t$ with the same dimensions after a pairing of the modes, and assume
+$y_j/r_j=-y'_j/r'_j$ for each plane after orientations are chosen. Thus the second cluster may be $\bar A$, but need not be. This is a matched-spectrum, not an arbitrary mixing assertion.
+
+\begin{theorem}\label{main}
+For $k\ge3$ and a matched pair $A,A'$ of flat-mode locally admissible cluster Grams, there are exact equiangular families of $2Lqk$ vectors in rank at most $L(q-1)(k-1)+2Lk$, for some fixed $L$ and arbitrarily large $q$ along a Hadamard subsequence. After removing their common top Gram component, the within-cluster limits are $A,A'$ in equal numbers. In the parent's optimal $k$-cluster range the limiting ratio $2k/(k-1)$ is optimal.
+\end{theorem}
+\section{Paired Walsh system}
+Let $F=\mathbb F_{2^m}$ and $L=|F|^2$. On macro labels $a=(a_1,a_2)$ and $b=(b_1,b_2)$ in $F^2$, for a linear map $M$ on $F^2$ set
+\[
+ U_M(a,b)=L^{-1/2}(-1)^{\Tr_{F/\mathbb F_2}(a_1(Mb)_1+a_2(Mb)_2)}.
+\]
+Choose nonzero $s_j$ linearly independent over $\mathbb F_2$ for all modes, and similarly independent $d_j$ for the planes. For a line take $M_j^0=s_j I$; for a plane use the pair
+\[
+ M_j^0=s_j I,\qquad M_j^1=\begin{pmatrix}s_j&d_j\\0&s_j\end{pmatrix}.
+\]
+Both are invertible, hence the Walsh matrices $U=U_{M^0},V=U_{M^1}$ are orthogonal. Moreover $U^TV$ is the permutation induced by $(M^0)^{-1}M^1$, a shear involution in characteristic two. Therefore $U^TV=V^TU$ and
+\[
+ W_j=\frac{U\otimes I_2+V\otimes J}{\sqrt2}
+\]
+is real orthogonal. It commutes with $I_L\otimes J$. There is no requirement that the two sign matrices be independent in a probabilistic sense.
+
+For any nonempty subset of the individual channels, the binary sum of their maps is $\bigl(\begin{smallmatrix}s&d\\0&s\end{smallmatrix}\bigr)$. If $s\ne0$ its binary rank is $2m$; otherwise at least one complete paired mode occurred and independence gives $d\ne0$, hence rank $m$. The empty sum gives the constant sign character. If a binary bilinear form on a space of dimension $2m$ has rank $r$, its unnormalized character matrix has norm $L2^{-r/2}$: rows with the same character form blocks of size $L/2^r$, and distinct characters are orthogonal. Consequently every nonempty parity product of channel signs has norm at most $L^{3/4}$. This is the only Walsh estimate used below.
+
+\section{The cross block and kernel cancellation}
+For a line set $C_j^0=\sqrt{r_jr'_j}\,Q_jQ_j'^T$. For a plane put $\kappa_j=y_j/r_j$ and
+\[
+ C_j^0=\sqrt{r_jr'_j(1-\kappa_j^2)/2}\,Q_jQ_j'^T,\qquad
+ C_j^1=\sqrt{r_jr'_j(1-\kappa_j^2)/2}\,Q_jJQ_j'^T .
+\]
+Let $B$ be the full real $Lk\times Lk$ matrix with each macro block
+$B_{ab}=\sum_{j,\ell} U_{M_j^\ell}(a,b) C_j^\ell$ (one channel per line and two per plane).
+On the complement of local kernels,
+\[
+ B (I_L\otimes A')^{-1} B^T=I_L\otimes A.
+\tag{1}
+\]
+Indeed on each matched plane $W_j$ is orthogonal and commutes with the common skew-plane complex structure, and $(I+i\kappa J)(I-i\kappa J)=(1-\kappa^2)I$. The real line calculation is scalar. The inverse is restricted to the local kernel complement. The matrix $B$ annihilates all local kernels on both sides.
+
+Define $D_0=\sum_{j,\ell}(C_j^\ell)^{\circ2}$, with entrywise powers. This is $\gamma J_k$ for a strictly positive scalar $\gamma$: for two planar rows $x,z$ the identity
+$(xz^T)^2+(xJz^T)^2=\|x\|^2\|z\|^2$ gives a constant contribution by flatness. Line contributions are constant by the same condition. Explicitly
+\[
+ \gamma=\frac1{k^2}\left(\sum_{e_j=1}r_jr'_j+
+ 2\sum_{e_j=2}r_jr'_j(1-\kappa_j^2)\right)>0.
+\]
+For distinct individual channels $a,b$ write $C_a,C_b$ for their label matrices. Then
+\[
+ (C_a\circ C_b)\one=0,\qquad (C_a\circ C_b)^T\one=0.
+\tag{2}
+\]
+For distinct modes this is orthogonality of their bases; for the two channels in one plane it is the vanishing diagonal of a skew matrix (both $C_aC_b^T$ and $C_a^TC_b$ are skew). Thus the off-diagonal square products vanish exactly on the kernel, even for a matched pair of different label bases.
+
+Let $\eta=L^{-1/4}$. The parity-product estimate of the preceding section gives
+\[
+ B^{\circ2}=(J_L/L)\otimes D_0+E_2,\quad \|E_2\|=O(\eta),\qquad
+ B^{\circ4}=(J_L/L^2)\otimes D_4+E_4,\quad \|E_4\|=O(\eta/L).
+\tag{3}
+\]
+Here all constants depend only on the fixed clusters, and $D_4$ is a bounded label matrix obtained from even multiplicities. Equation (2) implies $E_2$ kills every local kernel direction on both sides, regardless of the Walsh signs. All entries of $B$ are $O(L^{-1/2})$.
+
+\section{Global positive Gram}
+We include the full repair so that (1)--(3) yield a genuine global realization. Let $h$ be a large order of a normalized real Sylvester Hadamard matrix, and $q=h-1$. Delete its constant row and column to get $H_0$, satisfying $H_0\one=H_0^T\one=-\one$ and $H_0H_0^T=hI-J_q$. There are two sides indexed by macro, core and label. Reorder factors as core, macro, label. Start with diagonal side blocks
+$I_q\otimes I_L\otimes A+J_q\otimes J_{Lk}$ and its $A'$ counterpart, and the cross block
+\[
+ J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h
+\tag{4}
+\]
+where the square root is entrywise and the reverse block is its adjoint. All diagonal entries equal $1+t$; all other entries have modulus one. The nonconstant core sector is positive by (1) with exactly $L(q-1)(k-1)$ rank, because its cross is a full normalized isometry. Corrections independent of core indices do not change it.
+
+On the constant core, the cross block is
+\[
+ qJ_{Lk}-\frac{q}{2h}B^{\circ2}-\frac{q}{8h^2}B^{\circ4}-iB/\sqrt h+
+ O(1/(L^2h^2)).
+\tag{5}
+\]
+The bound follows from the entrywise Taylor remainder and the row sums of absolute values. Define $V$ to be the direct sum on the two sides of $\one_L^\perp\otimes\mathbb C\one_k$.
+Without the fourth-moment term, the imaginary term, and the Taylor remainder, the limiting constant-core matrix kills $V$. On $V^\perp$ it has a uniformly positive eigenvalue gap for large $L,h$: on local label contrasts the eigenvalue gaps of $A,A'$ are strictly positive, and the macro-and-label constant sector has the large positive all-one direction and side-difference eigenvalue tending to $k\gamma/2$. Equation (2) ensures exact absence of square-term coupling to $V$. The $E_2$ perturbation on the other directions has norm $O(\eta)$; the large positive scalar Schur complement has bounded coupling. The $D_4$ macro-constant term kills $V$, and the remaining fourth-moment error there, including coupling out of $V$, is $O(\eta/(Lh))$. The imaginary term kills $V$. The resulting small error on $V$ need not be positive.
+
+On each side take a fixed nonzero real skew $K$ with $K\one=0$ (possible for $k\ge3$), and a symmetric Sylvester sign matrix $\Sigma$ of order $L$ with diagonal replaced by zero. Independently of core indices use the inter-macro same-side block
+$\exp(i\theta\Sigma_{ab}K_{uv})$ entrywise instead of $J_k$, with
+$\theta^2=c\eta/(Lh^2)$. Diagonal macro blocks are unchanged.
+This preserves modulus and Hermitian symmetry. The imaginary linear term $iq\theta\Sigma\otimes K$ kills $V$ and has norm $O(\sqrt{c\eta})$. The real quadratic term is
+$-q\theta^2(J_L-I_L)\otimes K^{\circ2}/2$;
+on the normalized local kernel of $V$ its compression is the positive scalar
+$q\theta^2\one^TK^{\circ2}\one/(2k)$.
+Its coupling out of $V$ has norm $O(q\theta^2)$, while its whole norm is $O(qL\theta^2)=o_h(1)$. Higher Taylor terms are bounded by
+$O(q\sqrt L\theta^3+qL\theta^4)=o_h(\eta/(Lh))$ for fixed $L,c$.
+Choose first $c$ sufficiently large to dominate the error in (5), then $L$ sufficiently large to preserve the positive gap on $V^\perp$, finally $h$ sufficiently large. The Schur loss from coupling out of $V$ is quadratic in $O(\eta/(Lh))$ and therefore negligible. This proves positivity of the constant sector, with rank at most $2Lk$.
+Together with the nonconstant sector this gives the claimed rank.
+
+The full Gram minus the all-ones matrix is bounded in operator norm for fixed $L$ as $h\to\infty$. This follows from the invariant core decomposition, the bounded label blocks, (3)--(5) and the bounded phase repair. Its top eigenvalue is $2Lqk+O(1)$; its unit eigenvector, with positive overlap with the constant vector, differs from $\one/\sqrt{2Lqk}$ by $O(1/(2Lqk))$ in Euclidean norm. Removing the represented common component thus subtracts $1+o(1)$ entrywise, uniformly, proving the local limits in Theorem~\ref{main}.
+
+\section{All finite abelian translation-invariant clusters}
+\begin{corollary}
+Every locally admissible rank $k-1$ Hermitian translation-invariant Gram on a finite abelian group of order $k$ is realized globally with its conjugate. In particular this holds for every circulant Gram satisfying the admissibility conditions, at every admissible angle, not only near a transition.
+\end{corollary}
+Indeed the character basis diagonalizes every translation-invariant operator. Each nontrivial real character gives a flat real line, and every pair of nonreal conjugate characters gives a real plane with projection diagonal $2/k$ (normalized cosine and sine). On a plane the real part is scalar and the real skew part is a multiple of $J$. The positive eigenvalues on $\one^\perp$ give $r>|y|$. Thus Theorem~\ref{main} applies with $A'=\bar A$. This includes the full four-point cyclic family with oriented cycle edge overlap $-\sqrt{1-y^2}+iy$, opposite edges $-1$, and $t=4+2\sqrt{1-y^2}$ for $0\le y<1$. Its imaginary energy is $8y^2=8(6-t)-2(6-t)^2$, precisely the sharp upper phase endpoint near $t=6$ in the previous result. No assertion is made for the nonuniform-kernel single-triangle branch or arbitrary circulation directions.
+
+\section{Why one real cross core is insufficient near the tetrahedron}
+\begin{theorem}
+For any sufficiently near-simplex admissible four-point $A$ (including the simplex), the previous single-core criterion with real cross $C$ annihilating the local kernels, $C\bar A^{-1}C^T=A$ on the local kernel complement, cannot give a positive constant sector. This is a no-go for that construction, not an obstruction to the global line families themselves.
+\end{theorem}
+\begin{proof}
+At $t=6$, $A=8P$ with $P=I-J_4/4$. Let $H$ have rows $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$. Then $H^TH=4I_3$, $HH^T=4P$. Any real normalized cross kills the constant kernel and is $C=2HOH^T$ for $O\in O(3)$. The square $D=C^{\circ2}$ has constant row and column sums. Its compression to the contrast basis $H/2$ is $32M$ where, indexing rows and columns by the complementary coordinate to a pair, $M_{(ij),(ab)}=O_{ia}O_{jb}+O_{ib}O_{ja}$. Direct expansion uses $H_{ui}H_{uj}=H_{u\ell}$ for the remaining coordinate $\ell$.
+Equivalently $M$ is the compression of orthogonal conjugation $S\mapsto OSO^T$ on traceless symmetric $3\times3$ matrices to the three-dimensional off-diagonal subspace, using its normalized off-diagonal basis. The ambient dimension is five; that subspace and its orthogonal image intersect in dimension at least one. Hence $\|M\|=1$. On the two sides' joint contrast space the limiting constant sector is
+$\bigl(\begin{smallmatrix}8I&-16M\\-16M^T&8I\end{smallmatrix}\bigr)$,
+with minimum eigenvalue $-8$. The all-ones term of the core vanishes on that space. For an arbitrary sequence of admissible $A$ tending to the simplex, the restricted inverse is uniformly bounded and (1) in the single-core form gives uniformly bounded $C$; normalized real isometries have a converging subsequence, whose limit is a valid simplex $C$. The same negative quadratic form persists by continuity on the fixed contrast space. Even the finite core sectors therefore fail for sufficiently large $h$ at each such limiting $A$. This proves a uniform neighborhood obstruction to the earlier construction's limiting positivity condition.
+\end{proof}
+
+\paragraph{Scope and audit.}
+The fixed-angle problem and projection framework are credited to Balla (arXiv:2110.15842), the real fixed-angle literature to Jiang--Tidor--Yao--Zhang--Zhao, and Hadamard constructions to classical work including Jedwab--Wiebe. The present paired Walsh and plane-square cancellation extend the earlier real weighted Walsh and triple constructions. Focused searches found standard Hadamard/equiangular and character-table constructions but not the stated local-to-global realization theorem; priority remains provisional. The companion exact integer tests validate sign-character ranks and involutions, realification and square identities; finite numerical Gram checks are supplementary. This is a structural extension within the existing fixed-angle project, not a separate O-rated breakthrough, unrestricted exact finite cardinality, Lean verification, or external peer review. AI-assisted research and drafting.
+\end{document}

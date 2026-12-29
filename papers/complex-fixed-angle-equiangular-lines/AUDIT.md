@@ -59,3 +59,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.13.0 weighted Walsh and four-point phase audit
 [Audit](weighted-four-point-realization/AUDIT.md): exact weighted kernel cancellation, fourth-moment Schur repair, diamond quotient and paw cubic-field reflection certificates; Hodge circulation quartic extrema and analytic stationarity. 28,031 new exact supporting checks; 25 Schur reconstructions and two full Gram rank/modulus checks. Cumulative 5,961,272. Not Lean.
+
+## v1.14.0 paired Walsh flat modes
+[Audit](paired-walsh-flat-mode-realization/AUDIT.md): paired shear involutions, flat plane squares, parity-product bound and kernel repair; tetrahedral orthogonal-compression no-go. 731,238 exact supporting checks, two finite full Gram rank/modulus checks and one k=5 constant sector. Cumulative 6,692,510. Not Lean.

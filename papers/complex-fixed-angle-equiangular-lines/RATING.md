@@ -61,3 +61,6 @@ O/90 retained provisionally (23/24/18/14/6/5), same project. [Global realization
 
 ## Reassessment after v1.13.0 (2026-12-30)
 O/90 retained provisionally (23/24/18/14/6/5), same project. [Weighted Walsh and phase extrema](weighted-four-point-realization/) give all real four-point global types and the sharp local energy interval; general complex four-point, mixed-type and exact unrestricted integer problems remain open. No new O count, additional score, Lean or external review.
+
+## Reassessment after v1.14.0 (2026-12-30)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Paired Walsh flat-mode realization](paired-walsh-flat-mode-realization/) broadens structural reach to every admissible abelian translation-invariant cluster and matched skew-mode pairs, plus the tetrahedral single-core no-go. No separate O count, additional score, Lean or external review. General nonuniform complex and integer problems remain open.

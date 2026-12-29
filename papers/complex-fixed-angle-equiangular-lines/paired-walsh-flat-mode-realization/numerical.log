@@ -1,0 +1,5 @@
+k=3 L=16 h=16 theta=0.001/h, min constant eigenvalue=5.85933721e-08, t=3.80089420
+full rank (1440, 514, 544)
+k=4 L=16 h=16 theta=0.001/h, min constant eigenvalue=5.85935605e-08, t=5.87874543
+full rank (1920, 770, 800)
+PASS k=5 constant core 64 64 0.6693330196979608 0.0005467109509937836 7.802255143688253

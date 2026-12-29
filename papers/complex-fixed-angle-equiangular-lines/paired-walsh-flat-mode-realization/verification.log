@@ -1,0 +1,2 @@
+PASS: 681,238 exact integer assertions/entries (Walsh ranks, involutions, realification, parity products, and component squares)
+PASS: 50,000 exact tetrahedral compression and spectral-bound entries; total 731,238

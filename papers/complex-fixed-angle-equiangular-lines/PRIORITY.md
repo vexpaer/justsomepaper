@@ -54,3 +54,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.13.0 (2026-12-30)
 [Weighted four-point realization](weighted-four-point-realization/) proves a new weighted kernel cancellation criterion and global realizability of every real four-point type, plus exact local energy extremes near the upper transition. Targeted literature check found prior fixed-angle projection and tight-frame constructions, not the stated nonuniform realization or exact energy interval. Priority provisional, not exhaustive.
+
+## v1.14.0 (2026-12-30)
+[Paired Walsh flat-mode realization](paired-walsh-flat-mode-realization/) extends the earlier real weighted Walsh method to all finite abelian translation-invariant complex clusters and matched flat-mode pairs. The tetrahedral single-core obstruction is new within this construction framework. Classical Walsh/Hadamard and character theory credited; targeted searches found no equivalent local-to-global theorem, priority provisional.

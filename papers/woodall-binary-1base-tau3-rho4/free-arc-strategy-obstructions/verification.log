@@ -1,0 +1,4 @@
+Free arc witness: 10 cuts; 256 color assignments; shortest improvement = 3
+Simple witness: 30 vertices; 42 arcs; dicuts correspond bijectively by strong internal cycles
+Macro packing: 82 cuts; 410 color-cut tests; 4 failed ceilings; d = 5
+Macro packing: 87 cuts; 696 color-cut tests; 6 failed ceilings; d = 8

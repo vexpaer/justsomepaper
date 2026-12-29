@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Two Strategy Obstructions for Woodall Dijoin Packing}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+A six-vertex multigraph with minimum dicut size four and a valid minimum-cut coloring requires at least three free-arc color changes to decrease its nonminimum-cut deficit. A directed-cycle replacement yields an equivalent simple-digraph witness. Two explicit weighted bipartite digraphs admit optimal dijoin packings despite failure of a core-reservation strategy and its associated ceiling conditions. These are scoped limitations on candidate proof strategies, not counterexamples to Woodall's conjecture.
+\end{abstract}
+\paragraph{Definitions.}
+A dicut is the set of arcs leaving a nonempty proper vertex set with no entering arc. We restrict to weakly connected digraphs admitting a dicut. Write $k=\tau(D)$ for its minimum size. A coloring by $k$ colors is minimum-cut-valid if each minimum dicut meets each color. A free arc belongs to no minimum dicut. Let $\Delta$ be the sum, over nonminimum dicuts, of the number of missing colors (cuts indexed by source sets).
+\begin{theorem}
+There is a simple digraph with $\tau=4$, and a minimum-cut-valid coloring of deficit one, for which the shortest free-arc sequence strictly decreasing $\Delta$ has length three.
+\end{theorem}
+\begin{proof}
+Start with the ordered arc list
+\[
+(02,04,05,05,13,14,14,15,24,25,34,35)
+\]
+on vertices $0,\ldots,5$, colored $(2,3,0,1,0,2,3,1,0,2,1,0)$. The notation $uv$ means an arc $u\to v$, with repeated entries distinct. Enumerating the 62 nonempty proper vertex sets gives ten source sets with no entering arcs, minimum cut size four and four free arcs. The supplied arithmetic-free checker explicitly verifies validity, deficit one, and every one of the $4^4=256$ assignments to free arcs; no assignment at Hamming distance at most two lowers the deficit. The changes at zero-based arc indices $8,10,11$ to colors $1,0,3$ attain zero. Hamming distance equals the minimum number of free-arc single-color moves to a given assignment, since every intermediate assignment preserves minimum-cut validity.
+
+For a simple witness replace every vertex by a directed cycle on five vertices. Assign each original arc a distinct intercluster arc between the corresponding cycles (at most two copies per ordered pair require distinct endpoints only). No dicut can split a cluster, since a proper nonempty subset of a directed cycle has an entering arc. Thus all dicuts are precisely the lifts of macro source sets, and no internal cycle arc participates in a dicut. The original arc colors transfer unchanged; internal arcs may be colored arbitrarily. Deficits, minimum-cut validity and the shortest improving free-arc length are identical: changing an internal arc never affects any deficit. This gives a simple 30-vertex, 42-arc witness.
+\end{proof}
+
+\paragraph{Exact descent identity.}
+For a genuine recoloring of a free arc from color $i$ to $j\ne i$, the deficit increases by the number of nonminimum dicuts containing that arc in which color $i$ occurred exactly once, less the number containing that arc in which color $j$ was absent. Summing along a sequence telescopes. The witness rules out any theorem asserting that every such positive-deficit coloring admits a free-arc improvement of length at most two; it does not rule out longer or minimum-cut-preserving exchanges.
+
+\begin{theorem}
+Two weighted bipartite digraphs have minimum dicut sizes five and eight, respectively, and equally many disjoint dijoins, while their untouched-core capacities are strictly smaller than these sizes and every maximal missing-edge biclique fails the ceiling criterion below.
+\end{theorem}
+\begin{proof}
+Use $U,V=\{0,\ldots,4\}$ with all arcs from $U$ to $V$ except a missing set $M$. In the first example take $M=(\{0,1\}^2\cup\{1,2\}^2)$; in the second add $(3,3),(3,4),(4,3)$. List the remaining arcs lexicographically. Their capacities are respectively
+\begin{align*}
+ &(1,1,23,1,24,1,1,23,1,1,1,1,1,23,24,23,1,1),\\
+ &(16,2,2,18,2,16,2,2,16,18,2,2,2,2,2).
+\end{align*}
+The untouched core consists of arcs joining vertices not incident to any missing edge. It has total capacity four in the first example and zero in the second, so no reservation of $d=5$ or $8$ distinct core copies is possible.
+
+For each maximal missing rectangle $Y\times X\subseteq M$, the ceiling criterion is that at least one of
+\[
+\sum_{u\in Y}\left\lceil\deg(u)/d\right\rceil\le4-|X|,
+\qquad
+\sum_{v\in X}\left\lceil\deg(v)/d\right\rceil\le4-|Y|
+\]
+hold. Exact enumeration gives respectively four and six rectangles, all failing both inequalities. The attached JSON contains nonnegative integer counts of each arc in each color, summing exactly to its capacity. The checker independently enumerates every proper source set on ten vertices, not merely cuts assumed minimal: there are 82 and 87, respectively, and their capacities have minima five and eight. Each of the 410 and 696 color-cut pairs has a positive count. Therefore every color class is a dijoin and the packing is optimal by the minimum-cut bound.
+\end{proof}
+\paragraph{General sufficient certificate.}
+In any such weakly connected bipartite graph, reserve disjoint sets of arc copies, one per color, hitting all inclusion-minimal nonstar dicuts. Suppose each vertex either has at least $d$ incident residual copies or is already hit by every reserved color. An equitable $d$-edge-coloring of the residual bipartite multigraph, with incidence counts differing by at most one at each vertex, supplies every missing star. For completeness, split each residual vertex into clones of degree $d$ plus at most one smaller clone, independently on both sides; K\"{o}nig's bipartite edge-coloring theorem gives a proper $d$-coloring of the split graph, which recombines to an equitable coloring. All inclusion-minimal dicuts are stars or cuts complementary to maximal missing rectangles: if a source set has complement $Y$ among left vertices and intersection $X$ among right vertices, the absence of entering arcs is exactly $Y\times X\subseteq M$; enlarging a nonempty rectangle to a maximal one shrinks its cut. If either set is empty, the cut contains a star. Weak connectivity prevents an empty proper cut. This proves the sufficient certificate, without asserting that all graphs have such a reservation.
+
+The two witnesses also lift to simple digraphs by replacing vertices with strong directed cycles of length large enough to supply distinct intercluster endpoint pairs for all copies. The macro cuts and their capacities are preserved. No claim is made that such clusters meet additional size, edge-connectivity or internal bipartiteness restrictions.
+
+\paragraph{Scope and attribution.}
+Gemini2 G2-03 R11 and G2-05 R454: explicit strategy witnesses independently reconstructed, with all free assignments and all source-set dicuts checked; dot simple-digraph lift and correction of the micro-lift scope. AI assistance disclosed. The general Woodall conjecture remains open. These finite examples delimit methods, not proof of a general theorem or a priority claim to the parent conjecture. No Lean verification.
+\end{document}

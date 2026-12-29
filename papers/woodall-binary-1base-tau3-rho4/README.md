@@ -234,3 +234,7 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 29 — Cube lift and fixed matroid obstruction
 
 [PDF](cube-lift-matroid-obstruction/paper.pdf) · [TeX](cube-lift-matroid-obstruction/paper.tex) · [Audit and verification](cube-lift-matroid-obstruction/). Gemini2 G2-01 R9 independently reconstructed: every k≥3, a simple cube lift with k disjoint dijoins, explicit rank-four 66/70-base deletion minor, all eight single deletions identified with a dual contraction; all higher lifts of the specified H14 graph cannot realize its K4ext minor even up to isomorphism. 573,370 H14 comparisons and 69,628 full cube source-subset checks at k3,4. The analytic cyclic-slot extension covers every k≥5. General Woodall open; E/89 retained, no Lean.
+
+## December 29 — Free-arc and core-reservation strategy obstructions
+
+[PDF](free-arc-strategy-obstructions/paper.pdf) · [TeX](free-arc-strategy-obstructions/paper.tex) · [Verification](free-arc-strategy-obstructions/). Gemini2 joint R11/R454 independently reconstructed: an exact minimum-cut-valid coloring requires three free-arc changes, with a simple 30-vertex lift; two failed-core, failed-ceiling weighted macro examples still attain 5 and 8 disjoint dijoins. All 256 free assignments and 1,106 macro color-cut checks verified. No general Woodall solution or Lean, E/89 retained.

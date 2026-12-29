@@ -868,7 +868,9 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
   have hI3 : Complex.I ^ 3 = -Complex.I := by
     calc Complex.I ^ 3 = Complex.I ^ 2 * Complex.I := by ring
       _ = -Complex.I := by rw [Complex.I_sq]; ring
-  have hval3 : ((3 : Fin 4) : ℕ) = 3 := rfl
+  have hI4 : Complex.I ^ 4 = 1 := by
+    calc Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
+      _ = 1 := by rw [Complex.I_sq]; ring
   by_cases ha0 : a.1 = 0 <;> by_cases ha1 : a.1 = 1 <;>
     by_cases hb0 : b.1 = 0 <;> by_cases hb1 : b.1 = 1 <;>
     by_cases ha'0 : a'.1 = 0 <;> by_cases ha'1 : a'.1 = 1 <;>
@@ -880,8 +882,7 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
       star_zero, Finset.sum_const_zero]
   all_goals
     rw [Fin.sum_univ_four]
-    simp [phase4, hval3, Complex.star_def, hI2, hI3]
-    ring_nf <;> (try rw [hI2]) <;> (try rw [hsq]) <;> ring
+    simp [phase4, hI2, hI3] <;> ring_nf <;> (try rw [hI4]) <;> (try rw [hsq]) <;> ring
 
 /-- 7. Constructive 1-way LOCC preparation of `isoState d 0` from `bellProj k`
 for all `2 ≤ d` and `1 ≤ k ≤ d`. -/

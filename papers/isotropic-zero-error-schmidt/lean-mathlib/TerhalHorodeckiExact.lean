@@ -817,6 +817,14 @@ private lemma pairUnitary_isometry {d : ℕ} (hd : 2 ≤ d) (ζ : ℂ)
             simp [Matrix.conjTranspose_apply, pairUnitary, hr10, hr11, hx]
           · intro hx; exact absurd (Finset.mem_univ r₁) hx
 
+/-- Non-deprecated helper for rewriting a true `if`-condition without rewriting equalities. -/
+private lemma ite_true_of {α : Type*} {P : Prop} [Decidable P] (h : P) (a b : α) :
+    (if P then a else b) = a := by simp [h]
+
+/-- Non-deprecated helper for rewriting a false `if`-condition without rewriting equalities. -/
+private lemma ite_false_of {α : Type*} {P : Prop} [Decidable P] (h : ¬P) (a b : α) :
+    (if P then a else b) = b := by simp [h]
+
 /-- Helper: 4-phase average of the anti-correlated pair product state. -/
 private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin d) :
     (∑ c : Fin 4,
@@ -991,8 +999,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
       rw [hmOff_eq, Nat.cast_mul, Nat.cast_sub (by omega), Nat.cast_one]
     by_cases hpq : p = q ∧ p.1 ≠ p.2
     · rcases hpq with ⟨rfl, hpne⟩
-      have hcond : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hpne⟩
-      simp only [hcond, ↓reduceIte]
+      rw [ite_true_of ⟨rfl, hpne⟩]
       let s0 : idxOff := ⟨p, hpne⟩
       rw [Finset.sum_eq_single s0]
       · simp [s0, hmOffR]
@@ -1127,9 +1134,8 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
     dsimp only [ρPair]
     by_cases hp12 : p.1 = p.2
     · by_cases hq12 : q.1 = q.2
-      · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
-        by_cases hpq1 : p.1 = q.1
-        · simp only [hdiag, hpq1, ↓reduceIte]
+      · by_cases hpq1 : p.1 = q.1
+        · rw [ite_true_of ⟨hp12, hq12⟩, ite_true_of hpq1]
           have hsimp : ∀ π : Equiv.Perm (Fin d),
               (if (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 then (1 : ℂ)
                else if (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 then 1
@@ -1149,7 +1155,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
           push_cast
           have hd_ne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd_pos.ne'
           field_simp [hd_ne]; ring
-        · simp only [hdiag, hpq1, ↓reduceIte]
+        · rw [ite_true_of ⟨hp12, hq12⟩, ite_false_of hpq1]
           have hsimp : ∀ π : Equiv.Perm (Fin d),
               (if (π.symm p.1).1 = 0 ∧ (π.symm p.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 then (1 : ℂ)
                else if (π.symm p.1).1 = 1 ∧ (π.symm p.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 then 1
@@ -1196,9 +1202,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
             exact_mod_cast hR
           push_cast
           field_simp [hd_ne]; ring
-      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
-        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => h.2 hp12
-        simp only [hnd, hno, ↓reduceIte]
+      · rw [ite_false_of (fun h => hq12 h.2), ite_false_of (fun h => h.2 hp12)]
         have hzero : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.2).1 = 1 then 1
@@ -1218,9 +1222,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
         simp
     · by_cases hpq : p = q
       · subst hpq
-        have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
-        have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
-        simp only [hnd, ho, ↓reduceIte]
+        rw [ite_false_of (fun h => hp12 h.1), ite_true_of ⟨rfl, hp12⟩]
         have hsimp : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 then 1
@@ -1266,9 +1268,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
           exact_mod_cast hR
         push_cast
         field_simp [hd_ne]; ring
-      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
-        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-        simp only [hnd, hno, ↓reduceIte]
+      · rw [ite_false_of (fun h => hp12 h.1), ite_false_of (fun h => hpq h.1)]
         have hzero : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.2).1 = 1 then 1
@@ -1316,32 +1316,29 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
     dsimp only [ρPair, σOff]
     by_cases hp12 : p.1 = p.2
     · by_cases hq12 : q.1 = q.2
-      · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
-        by_cases hpq : p = q
+      · by_cases hpq : p = q
         · subst hpq
-          have hno : ¬(p = p ∧ p.1 ≠ p.2) := fun h => h.2 hp12
-          simp only [hdiag, hno, hp12, ↓reduceIte, star_one]
+          rw [ite_true_of ⟨hp12, hp12⟩, ite_true_of rfl, ite_false_of (fun h => h.2 hp12),
+            ite_true_of rfl, ite_true_of hp12]
+          simp only [star_one]
           push_cast; field_simp [hd_ne, hdp1, hd2m1]; ring
         · have hpq1 : p.1 ≠ q.1 := fun h =>
             hpq (Prod.ext h (hp12.symm.trans (h.trans hq12)))
-          have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-          simp only [hdiag, hpq1, hno, hpq, ↓reduceIte]
-          simp only [hp12, hq12, ↓reduceIte, star_one]
+          rw [ite_true_of ⟨hp12, hq12⟩, ite_false_of hpq1, ite_false_of (fun h => hpq h.1),
+            ite_false_of hpq, ite_true_of hp12, ite_true_of hq12]
+          simp only [star_one]
           push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
       · have hpq : p ≠ q := fun h => hq12 (h ▸ hp12)
-        have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
-        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-        simp only [hnd, hno, hpq, ↓reduceIte]
-        simp [hp12, hq12]
+        rw [ite_false_of (fun h => hq12 h.2), ite_false_of (fun h => hpq h.1),
+          ite_false_of (fun h => hpq h.1), ite_false_of hpq, ite_true_of hp12, ite_false_of hq12]
+        simp
     · by_cases hpq : p = q
       · subst hpq
-        have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
-        have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
-        simp only [hnd, ho, hp12, ↓reduceIte]
+        rw [ite_false_of (fun h => hp12 h.1), ite_true_of ⟨rfl, hp12⟩, ite_true_of ⟨rfl, hp12⟩,
+          ite_true_of rfl, ite_false_of hp12]
         push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
-      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
-        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-        simp only [hnd, hno, hpq, hp12, ↓reduceIte]
+      · rw [ite_false_of (fun h => hp12 h.1), ite_false_of (fun h => hpq h.1),
+          ite_false_of (fun h => hpq h.1), ite_false_of hpq, ite_false_of hp12]
         simp
   rwa [heq] at hconv
 
@@ -1456,16 +1453,18 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
       Real.mul_self_sqrt (div_nonneg zero_le_one hkR_pos.le)]
   by_cases hdiag : p.1 = p.2 ∧ q.1 = q.2
   · by_cases hpq1 : p.1 = q.1
-    · simp only [hdiag, hpq1, ↓reduceIte]
+    · rw [ite_true_of hdiag, ite_true_of hpq1]
       have hterm : ∀ π : Equiv.Perm (Fin d),
           (if p.1 = p.2 ∧ (π.symm p.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
             star (if q.1 = q.2 ∧ (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
           if (π.symm q.1).1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 := fun π => by
-        rw [← hpq1]
-        simp only [hdiag.1, hdiag.2, true_and]
-        split_ifs
-        · exact hsq
-        · simp
+        by_cases hlt : (π.symm q.1).1 < k
+        · have hlt' : (π.symm p.1).1 < k := by rwa [hpq1]
+          rw [ite_true_of ⟨hdiag.1, hlt'⟩, ite_true_of ⟨hdiag.2, hlt⟩, ite_true_of hlt]
+          exact hsq
+        · have hlt' : ¬(π.symm p.1).1 < k := by rwa [hpq1]
+          rw [ite_false_of (fun h => hlt' h.2), ite_false_of (fun h => hlt h.2), ite_false_of hlt]
+          simp
       simp_rw [hterm]
       rw [perm_avg_single hd_pos (fun a : Fin d => if a.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0)]
       have hsumk : ∑ a : Fin d, (if a.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0) = 1 := by
@@ -1476,13 +1475,20 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
         have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
         push_cast; field_simp [hk_ne]
       rw [hsumk, mul_one]
-    · simp only [hdiag, hpq1, ↓reduceIte]
+    · rw [ite_true_of hdiag, ite_false_of hpq1]
       have hterm : ∀ π : Equiv.Perm (Fin d),
           (if p.1 = p.2 ∧ (π.symm p.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
             star (if q.1 = q.2 ∧ (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
           if (π.symm p.1).1 < k ∧ (π.symm q.1).1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 := fun π => by
-        simp only [hdiag.1, hdiag.2, true_and]
-        by_cases hp : (π.symm p.1).1 < k <;> by_cases hq : (π.symm q.1).1 < k <;> simp [hp, hq, hsq]
+        by_cases hp : (π.symm p.1).1 < k
+        · by_cases hq : (π.symm q.1).1 < k
+          · rw [ite_true_of ⟨hdiag.1, hp⟩, ite_true_of ⟨hdiag.2, hq⟩, ite_true_of ⟨hp, hq⟩]
+            exact hsq
+          · rw [ite_true_of ⟨hdiag.1, hp⟩, ite_false_of (fun h => hq h.2),
+              ite_false_of (fun h => hq h.2)]
+            simp
+        · rw [ite_false_of (fun h => hp h.2), ite_false_of (fun h => hp h.1)]
+          simp
       simp_rw [hterm]
       rw [perm_avg_pair hd
         (fun a b : Fin d => if a.1 < k ∧ b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0)
@@ -1816,30 +1822,29 @@ theorem isoState_grid_eq_convex {d k : ℕ} (hd : 2 ≤ d) :
   dsimp only [rhoDFT, rhoSub]
   by_cases hp12 : p.1 = p.2
   · by_cases hq12 : q.1 = q.2
-    · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
-      by_cases hpq : p = q
+    · by_cases hpq : p = q
       · subst hpq
-        simp only [hdiag, hp12, ↓reduceIte, star_one]
+        rw [ite_true_of ⟨hp12, hp12⟩, ite_true_of ⟨hp12, hp12⟩, ite_true_of rfl, ite_true_of rfl,
+          ite_true_of hp12]
+        simp only [star_one]
         push_cast; field_simp [hd_ne, hdp1, hd2m1]; ring
       · have hpq1 : p.1 ≠ q.1 := fun h =>
           hpq (Prod.ext h (hp12.symm.trans (h.trans hq12)))
-        simp only [hdiag, hpq1, hpq, ↓reduceIte]
-        simp only [hp12, hq12, ↓reduceIte, star_one]
+        rw [ite_true_of ⟨hp12, hq12⟩, ite_true_of ⟨hp12, hq12⟩, ite_false_of hpq1,
+          ite_false_of hpq, ite_true_of hp12, ite_true_of hq12]
+        simp only [star_one]
         push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
     · have hpq : p ≠ q := fun h => hq12 (h ▸ hp12)
-      have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
-      have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-      simp only [hnd, hno, hpq, ↓reduceIte]
-      simp [hp12, hq12]
+      rw [ite_false_of (fun h => hq12 h.2), ite_false_of (fun h => hpq h.1),
+        ite_false_of (fun h => hq12 h.2), ite_false_of hpq, ite_true_of hp12, ite_false_of hq12]
+      simp
   · by_cases hpq : p = q
     · subst hpq
-      have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
-      have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
-      simp only [hnd, ho, hp12, ↓reduceIte]
+      rw [ite_false_of (fun h => hp12 h.1), ite_true_of ⟨rfl, hp12⟩,
+        ite_false_of (fun h => hp12 h.1), ite_true_of rfl, ite_false_of hp12]
       push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
-    · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
-      have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
-      simp only [hnd, hno, hpq, hp12, ↓reduceIte]
+    · rw [ite_false_of (fun h => hp12 h.1), ite_false_of (fun h => hpq h.1),
+        ite_false_of (fun h => hp12 h.1), ite_false_of hpq, ite_false_of hp12]
       simp
 
 /-- 11. Constructive 1-way LOCC preparation of grid isotropic states `isoState d (k / d)`

@@ -47,3 +47,6 @@ Gemini1 R406/R408 independently audited and repaired: direct nonempty source–s
 ## Residue-adaptive staircase rounding (R425–426) — December 27, 2026
 
 See [scope and references](residue-adaptive-staircase-rounding/PRIORITY.md) and [manuscript](residue-adaptive-staircase-rounding/paper.pdf). Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, τ≥4 threshold 3d+1, τ=2 exact quadratic cutoff; 519,213 arithmetic checks, output-sensitive construction. E/89 retained. Priority remains provisional, scoped to the explicitly proved results.
+
+## December 29 — Cube lift and H14 obstruction
+Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framework is prior, and sparse paving abstract matroids are not claimed novel. Novel scope: the all-k explicit cube lift, packing, deletion minor and eight deletion isomorphisms; all-k obstruction to the fixed H14 lift family, not all realizations. No equivalent located in targeted search; priority provisional. [Audit](cube-lift-matroid-obstruction/AUDIT.md).

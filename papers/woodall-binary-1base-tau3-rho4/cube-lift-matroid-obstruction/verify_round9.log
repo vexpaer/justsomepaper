@@ -1,0 +1,24 @@
+================================================================================
+Woodall W-1976 Round 9 (G2-01, model: unknown)
+All-k>=3 Unconditional D_k(H_14) Obstruction & New k=4 Family D_k(Q_3)
+================================================================================
+[PASS] Theorem 1 (ALL k >= 3 unconditional D_k(H_14) obstruction, incl. k=3,4):
+       Strict monotonicity verified (m=1..10); 4/4 CHs have UNIQUE zero-slack blocker U_i;
+       18 valid pairs in {1..10}, max cover=2, min blocks=6 > 4 (0.091s)
+[PASS] Q_3: hypotheses (H1)-(H3) verified (connected 3-regular, p=4, all 4 blocks pass H3)
+[PASS] D_k(Q_3) k=3 (m=1): 12s/16t/48a simple, min_dc=4, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.006s)
+[PASS] D_k(Q_3) k=4 (m=2): 16s/20t/80a simple, min_dc=5, EXHAUSTIVE (4094 reduced sets) (3-INST CERT ONLY), bases=66/70, all 8 dels == (S_8^(4)/1)^* (0.013s)
+[PASS] D_k(Q_3) k=5 (m=3): 20s/24t/120a simple, min_dc=6, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.008s)
+[PASS] D_k(Q_3) k=6 (m=4): 24s/28t/168a simple, min_dc=7, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.009s)
+[PASS] D_k(Q_3) k=7 (m=5): 28s/32t/224a simple, min_dc=8, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.016s)
+[PASS] D_k(Q_3) k=8 (m=6): 32s/36t/288a simple, min_dc=9, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.017s)
+[PASS] D_k(Q_3) k=9 (m=7): 36s/40t/360a simple, min_dc=10, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.011s)
+[PASS] D_k(Q_3) k=10 (m=8): 40s/44t/440a simple, min_dc=11, EXHAUSTIVE (4094 reduced sets), bases=66/70 (0.012s)
+[PASS] D_k(Q_3) k=15 (m=13): 60s/64t/960a simple, min_dc=16, THEOREM-STEP (all-k>=5 invariant), bases=66/70 (0.004s)
+[PASS] D_k(Q_3) k=25 (m=23): 100s/104t/2600a simple, min_dc=26, THEOREM-STEP (all-k>=5 invariant), bases=66/70 (0.001s)
+[PASS] D_k(Q_3) k=50 (m=48): 200s/204t/10200a simple, min_dc=51, THEOREM-STEP (all-k>=5 invariant), bases=66/70 (0.004s)
+[PASS] D_k(Q_3) k=100 (m=98): 400s/404t/40400a simple, min_dc=101, THEOREM-STEP (all-k>=5 invariant), bases=66/70 (0.012s)
+[PASS] Negative controls: color merge (3/4 at sink 0 in D_4(Q_3)) and (H3)-violation both caught
+================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 0.203s
+================================================================================

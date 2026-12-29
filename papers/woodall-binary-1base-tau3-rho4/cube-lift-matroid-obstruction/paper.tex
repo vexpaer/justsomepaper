@@ -1,0 +1,188 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Cube Lifts and an Obstruction to a Fixed Nonbinary Matroid Realization}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct, for every $k\ge3$, a simple sink-regular $(k,k+1)$-bipartite digraph with a $k$-dijoin packing whose $1$-base matroid has a specified eight-element rank-four deletion minor. Every single-element deletion of that minor has the same isomorphism type as the dual of a particular rank-three contraction. We also rule out a prescribed family of lifts of a different cubic graph as realizations of its original seven-element minor, for every $k\ge3$. These do not resolve general Woodall.
+\end{abstract}
+\small
+\section{Lift construction and discrepancy}
+Use the $1$-base polytope of Abdi--Cornu\'ejols--Zlatin (ACZ) \cite{acz}:
+in a sink-regular unweighted $(k,k+1)$-bipartite graph of min-dicut $k$,
+the bases are active-source sets $B$ of size $\rho=|T|-|S|$
+satisfying $|B\cap U|\ge1+\operatorname{disc}(U)$ for every nonempty proper
+ideal $U$ (no entering arcs), where discrepancy is sinks minus sources.
+All sources here are active. For a simple connected cubic graph $H$ on $2p$ vertices,
+partition vertices into $p$ pairs $P_j$ and its $3p$ edges into $p$ triples $T_j$.
+Write $m=k-2$. Construct $D_k(H)$ with old sources the vertices,
+$m$ extra sources $z_{j,q}$ per block $j$ ($0\le q<m$), one old sink
+per edge in $T_j$ with neighbors its endpoints and all $z_{j,q}$,
+and $m$ new sinks $w_{j,r}$ with neighbors $P_j$ and all $z_{j,q}$.
+This is simple, has $kp$ sources of degree $k+1$, $(k+1)p$ sinks of degree
+$k$, and discrepancy $p$.
+
+If an ideal has old-source set $A$ and $c_j$ extra sources from block $j$,
+its discrepancy is maximized by including every sink whose neighbors
+are included. For $c_j<m$, no block sinks are eligible and its contribution
+apart from $A$ is $-c_j$; for $c_j=m$ it is
+$e_j(A)+m\mathbf1_{P_j\subseteq A}-m$ with $e_j(A)=|T_j\cap E(H[A])|$.
+For candidate bases $B$ entirely on old sources and $\emptyset\ne A\ne V(H)$,
+the exact criterion is therefore
+\begin{equation}\label{crit}
+ |B\cap A|> f_m(A):=-|A|+\sum_j\max(0,e_j(A)+m\mathbf1_{P_j\subseteq A}-m).
+\end{equation}
+If $A=\emptyset$, a nonempty ideal has negative discrepancy.
+If $A=V(H)$ but some extra sources are missing, at least one block loses
+its contribution $3$, and discrepancy is at most $p-3$;
+if all sources are present and the ideal is proper then a sink is missing,
+giving discrepancy at most $p-1$. Thus these endpoints impose no further
+constraints. Deletion of all extra sources gives precisely the bases passing
+\eqref{crit} provided at least one exists. This criterion uses $\tau=k$ when
+invoking the ACZ matroid.
+
+\section{Cube packing and deletion minor}
+\begin{theorem}
+For every $k\ge3$, the above construction on the cube $Q_3$, with pairs
+$01,23,45,67$ and triples the stars at $0,3,5,6$, satisfies $\tau=\nu=k$.
+After deleting extra sources the $1$-base matroid has rank four on
+$0,\ldots,7$, with exactly four nonbases
+$0123,0145,2367,4567$ (among size-four sets).
+Each of its eight single-element deletions is isomorphic to $(S/1)^*$,
+where $S$ is the rank-four sparse paving matroid on $0,\ldots,7$
+whose four nonbases are $0145,0246,0123,0356$.
+\end{theorem}
+\begin{proof}
+Number cube vertices by three-bit words. List edges $(u,u\oplus2^b)$
+in increasing $u$, then increasing $b$, retaining $u<u\oplus2^b$.
+Each edge lies in exactly one of the four stated stars.
+For $k=3$ the following triples are the incoming arc colors in endpoint/example
+order (old sink endpoints ascending, then its extra source; new sinks
+in pair order, its endpoints ascending, then the extra source):
+\[
+\begin{array}{rrrrrrrr}
+102&120&012&201&102&012&102&012\\
+201&210&120&201&201&120&021&120
+\end{array}
+\]
+The replay checks all $2^{12}-2$ nontrivial source sets and each sink
+omission: every maximal ideal's outgoing arcs have all colors.
+An ideal omitting an eligible sink has all $k$ colors on the incoming
+arcs to that sink, so the maximal-ideal tests suffice. Every source also
+sees every color.
+
+For larger $k$, write the new-sink color row at $k=3$ as $(a,b,c)$
+in each block. The old extra-source colors on the three edges in the
+block form a permutation of $a,b,c$ (check the displayed rows and stars).
+Use the cyclic list $L=(a,3,4,\ldots,k-1,b,c)$ of length $k$.
+On old rows with original extra color $a,b,c$ respectively, use extra-source
+colors $(L_q)_{q<m}$, $(L_{q+1})_{q<m}$, and $(c,3,\ldots,k-1)$.
+Retain their old endpoint colors. At $w_{j,r}$ use colors
+$L_r,L_{r+1}$ on its two old neighbors, and
+$L_{(r+2+q)\bmod k}$ on $z_{j,q}$.
+Every sink then receives each color once. Each old source sees every
+old color as at $k=3$ and all new colors along its pair's new sinks.
+Each extra source $z_{j,q}$ sees all colors: the $m$ consecutive new-sink
+slots omit precisely $q,q+1$, which its $a,b$ old rows supply.
+
+In a maximal ideal with $0<c_j<m$ for some block, no sink in that
+block is included, so any selected extra source alone hits all colors.
+It remains to treat $c_j\in\{0,m\}$.
+For $k=4$ all $4094$ nontrivial reduced source sets are checked exactly
+by the independent replay; no uniform $k=4$ extension lemma for arbitrary
+$H$ is needed. For $k\ge5$, old colors on old rows are preserved
+whenever the respective arc crossed at $k=3$. For new sinks,
+when no extra source is included, the colors of any selected old neighbor
+include its old $k=3$ color. When all extra sources are included and the
+pair is not fully included, all new sinks cross; colors from $z_{j,0}$
+and $z_{j,m-1}$ alone cover the whole cyclic list since their two
+omitted slot sets $\{0,1\},\{m-1,m\}$ are disjoint.
+If the pair is fully included alongside all extras, all new sinks in
+that block lie inside the maximal ideal. This proves retention of the
+old colors by the $k=3$ check on the collapsed source sets.
+For new colors, the preceding full-extra nonfull-pair case works.
+Also a zero-extra block with a selected old neighbor supplies all
+new colors through $L_r$ or $L_{r+1}$ over $r$.
+Otherwise $A$ is exactly the union of pairs of full-extra blocks $J$.
+The nontriviality of the reduced source set gives $0<|J|<p$.
+Connected cubic $H$ implies $|E(H[A])|<3|J|$. Among the $3|J|$
+old rows of the full-extra blocks, at least one must therefore cross,
+and its extra colors include every new color. This proves the packing.
+A sink cut has size $k$, so $\tau=\nu=k$.
+
+For the matroid, \eqref{crit} stabilizes for $m\ge3$ because
+$e_j\le3$. The finite exact check of $m=1,2,3$ suffices for all $k$:
+enumerate $254$ proper nonempty sets $A$ and $70$ four-sets $B$;
+the only failures are the displayed four. In particular bases exist.
+After any deletion exactly two nonbases remain, with intersection size
+two, the same as the complements of the two nonbases of $S$ containing $1$.
+Two unordered four-subset pairs of a seven-set with equal intersection
+size are equivalent under relabeling. This proves the claimed
+isomorphisms without identifying deletion with dual contraction.
+\end{proof}
+
+\section{An obstruction surviving all higher lifts}
+\begin{theorem}
+Let $H_{14}$ be the cubic graph with edges $e(7+i)$ for
+$e=1,\ldots,6$ and $i$ in respectively
+$02,12,23,01,03,13$, together with
+$0\,11,0\,12,0\,13,11\,1,11\,6,12\,2,12\,5,13\,3,13\,4$.
+For every $k\ge3$ and every pair/triple partition as above,
+no valid min-dicut-$k$ lift $D_k(H_{14})$ has
+$M_1(D_k(H_{14}))/\{11,12,13\}\setminus(\{7,8,9,10\}\cup Z)$
+isomorphic to the rank-four seven-element matroid with nonbases
+$0145,0246,0123,0356$, where $Z$ is the extra-source set.
+\end{theorem}
+\begin{proof}
+At $m=0$ the corresponding discrepancy function is
+$f_0(A)=|E(H_{14}[A])|-|A|$.
+For $m\ge1$ each summand in \eqref{crit} is at most $e_j$,
+with equality iff $e_j=0$ or $P_j\subseteq A$.
+Thus $f_m\le f_0$. For a four-set on $0,\ldots,6$ the candidate
+old seven-element minor basis is checked by adjoining $C=\{11,12,13\}$
+in \eqref{crit}. The independent exhaustive $16382\times35$ test
+at $m=0$ finds exactly the stated four nonbases, each having a unique
+zero-slack blocking set, respectively
+\[
+ \{2,3,6,8,9,10\},\quad\{1,3,5,7,9,10\},\quad
+ \{4,5,6,7,8,10\},\quad\{1,2,4,7,8,9\}.
+\]
+All other four-sets remain bases under the lift, ensuring the contraction
+and deletion have rank four. Even up to relabeling, if the resulting
+minor has four nonbases they must be precisely these four, by monotonicity.
+Their unique blockers force equality $f_m=f_0$ on all four sets.
+Hence every edge internal to any blocker has its block pair contained
+in that blocker.
+
+The first twelve edges of $H_{14}$ (subdivision of the edges of $K_4$)
+each lie in exactly two of the blocking sets. A pair capable of covering
+such an edge is consequently inside their intersection. The six
+intersections give exactly eighteen allowable pairs. The independent
+finite check enumerates all $\binom{14}{2}$ pairs: each allowable pair
+meets $\{7,8,9,10\}$ and can cover at most two of the twelve edges.
+At least six disjoint vertex pairs would be needed to cover them all,
+but only four vertices in that set are available. This contradiction
+rules out the stated lift architecture. It does not rule out arbitrary
+other graph realizations of the seven-element matroid.
+\end{proof}
+\paragraph{Audit and scope.}
+This is a scoped realization/construction result and a family-specific
+obstruction; not a proof of general Woodall nor a claim of novelty of
+the abstract sparse paving matroids or the ACZ framework.
+The original G2-01 Round 9 certificate and an independent replay are
+provided, and the all-$k$ extension above is analytic.
+AI assistance by Gemini2 and dot was used. No Lean or external
+peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, M. Zlatin,
+On packing dijoins in digraphs and weighted digraphs,
+\url{https://mzlatin.github.io/dijoins.pdf}, Theorem 4.8.
+\bibitem{woodall} Woodall conjecture, \url{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Other/WoodallConjecture/}.
+\end{thebibliography}
+\end{document}

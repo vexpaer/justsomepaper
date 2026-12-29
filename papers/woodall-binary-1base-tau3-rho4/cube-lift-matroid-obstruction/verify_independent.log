@@ -1,0 +1,10 @@
+H14: 573,370 strict subset/basis comparisons; exactly 4 unique zero-slack blockers, 12 edges each in 2 blockers, 18 pairs.
+Cube k=3: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=4: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=5: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=6: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=7: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=8: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=9: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Cube k=10: complete exact reduced basis/cut checks, including full source subsets for k=3,4.
+Eight deletion isomorphisms to actual dual contraction verified by two-block intersection.

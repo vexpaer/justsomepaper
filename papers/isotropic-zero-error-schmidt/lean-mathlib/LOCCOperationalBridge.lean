@@ -438,7 +438,7 @@ theorem oneWayLOCC_prepares_schmidt_pure {dA dB k : ℕ} (hk : 0 < k)
             simp only [Matrix.mul_assoc]
       _ = UA * Dlam * UBᵀ := by rw [hcyc.2.1 a, Matrix.mul_one]
   simp_rw [hterm]
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_smul_cast ℂ, smul_smul]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
   have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
   have hcoeff : (k : ℂ) * ((1 / (k : ℝ) : ℝ) : ℂ) = 1 := by
     push_cast
@@ -626,8 +626,10 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
       let X' : Matrix ι ι ℂ := U'' * V'
       have hdecomp : U * V = Emat + X' := by
         ext i j
-        rw [Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_succ]
-        dsimp only [Emat, X', U'', V', w]
+        rw [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_succ]
+        dsimp only [Emat, X']
+        rw [Matrix.mul_apply]
+        dsimp only [U'', V', w]
         simp only [mul_add, Finset.mul_sum, sub_mul]
         have hes : e i * ((s : ℝ) : ℂ) = u0 i := by
           dsimp only [e]
@@ -656,9 +658,9 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
         rw [Matrix.mul_apply, Matrix.zero_apply]
         have hterm : ∀ i : ι, Ematᴴ a i * X' i b =
             star (e i) * star (w a) * ∑ r : Fin k, U'' i r * V' r b := fun i => by
-          rw [Matrix.conjTranspose_apply, Matrix.mul_apply]
+          rw [Matrix.conjTranspose_apply]
           dsimp only [Emat, X']
-          rw [star_mul, mul_comm (star (w a)) (star (e i))]
+          rw [Matrix.mul_apply, star_mul, mul_comm (star (w a)) (star (e i))]
         simp_rw [hterm]
         have hswap :
             ∑ i : ι, star (e i) * star (w a) * ∑ r : Fin k, U'' i r * V' r b =
@@ -668,7 +670,7 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun r _ => by ring
         rw [hswap]
-        simp [horth_U]
+        simp_rw [horth_U, zero_mul, Finset.sum_const_zero, mul_zero]
       have horth_X'_adj : X'ᴴ * Emat = 0 := by
         have h := congr_arg Matrix.conjTranspose horth_X'
         simpa [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose] using h
@@ -917,12 +919,15 @@ theorem bipartiteTensor_isSchmidtNumberLe_mul {nA₁ nB₁ nA₂ nB₂ : Type*}
     fun idx => ?_, ?_⟩
   · rcases hr₁ (em idx).1 with ⟨U₁, V₁, hX₁⟩
     rcases hr₂ (em idx).2 with ⟨U₂, V₂, hX₂⟩
-    refine ⟨fun a r => U₁ a.1 (ek r).1 * U₂ a.2 (ek r).2,
-      fun r b => V₁ (ek r).1 b.1 * V₂ (ek r).2 b.2, ?_⟩
+    let U12 : Matrix (nA₁ × nA₂) (Fin (k₁ * k₂)) ℂ :=
+      fun a r => U₁ a.1 (ek r).1 * U₂ a.2 (ek r).2
+    let V12 : Matrix (Fin (k₁ * k₂)) (nB₁ × nB₂) ℂ :=
+      fun r b => V₁ (ek r).1 b.1 * V₂ (ek r).2 b.2
+    refine ⟨U12, V12, ?_⟩
     ext a b
     dsimp only
-    rw [hX₁, hX₂]
-    simp only [Matrix.mul_apply]
+    rw [hX₁, hX₂, Matrix.mul_apply, Matrix.mul_apply, Matrix.mul_apply]
+    dsimp only [U12, V12]
     symm
     rw [Fintype.sum_equiv ek _ (fun q : Fin k₁ × Fin k₂ =>
         (U₁ a.1 q.1 * U₂ a.2 q.2) * (V₁ q.1 b.1 * V₂ q.2 b.2)) (fun _ => rfl)]
@@ -1028,6 +1033,10 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
       dsimp only [ρ]
       simp_rw [hbell_eq]
       let ep := Equiv.prodCongr e.symm e.symm
+      change ∑ p : Fin (d₁ * d₂) × Fin (d₁ * d₂),
+          ∑ r : Fin (d₁ * d₂) × Fin (d₁ * d₂),
+            bipartiteTensor (bellProj d₁) (bellProj d₂) (ep p) (ep r) *
+            bipartiteTensor (isoState d₁ F₁) (isoState d₂ F₂) (ep r) (ep p) = _
       rw [Fintype.sum_equiv ep _ (fun p =>
           ∑ r : Fin (d₁ * d₂) × Fin (d₁ * d₂),
             bipartiteTensor (bellProj d₁) (bellProj d₂) p (ep r) *

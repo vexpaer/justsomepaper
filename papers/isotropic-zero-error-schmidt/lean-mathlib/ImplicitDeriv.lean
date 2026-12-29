@@ -66,7 +66,7 @@ theorem hasDerivAt_exactCoherenceCost (d : ℕ) (r : ℝ)
   have hlogb :
       HasDerivAt (exactCoherenceCost d)
         ((((d : ℝ) - 1) / (1 + ((d : ℝ) - 1) * r)) / Real.log 2) r := by
-    simpa only [exactCoherenceCost, Real.logb] using hlog.div_const (Real.log 2)
+    convert hlog.div_const (Real.log 2) using 1
   have hderiv_eq :
       (((d : ℝ) - 1) / (1 + ((d : ℝ) - 1) * r)) / Real.log 2 =
         ((d : ℝ) - 1) / ((1 + ((d : ℝ) - 1) * r) * Real.log 2) := by
@@ -101,7 +101,9 @@ theorem hasDerivAt_sum_logb {ι : Type*} (s : Finset ι)
     have hs_der :=
       ih (fun i hi => hpos i (Finset.mem_cons_of_mem hi))
         (fun i hi => hderiv i (Finset.mem_cons_of_mem hi))
-    simpa only [Finset.sum_cons] using ha_logb.add hs_der
+    convert ha_logb.add hs_der using 1
+    ext x
+    simp [Finset.sum_cons]
 
 theorem hasDerivAt_fidelity_of_implicit_linear (g : ℝ → ℝ) (a b c t₀ : ℝ)
     (hb : b ≠ 0) (hlin : ∀ t : ℝ, a * t + b * g t = c) :
@@ -113,7 +115,8 @@ theorem hasDerivAt_fidelity_of_implicit_linear (g : ℝ → ℝ) (a b c t₀ : �
     linarith
   rw [hg]
   have hnum : HasDerivAt (fun t : ℝ => c - a * t) (-a) t₀ := by
-    simpa using (hasDerivAt_const t₀ c).sub ((hasDerivAt_id t₀).const_mul a)
+    convert (hasDerivAt_const t₀ c).sub ((hasDerivAt_id t₀).const_mul a) using 1
+    ring
   exact hnum.div_const b
 
 theorem hasDerivAt_linear_constraint_sum {m : ℕ}
@@ -127,7 +130,9 @@ theorem hasDerivAt_linear_constraint_sum {m : ℕ}
     induction s using Finset.cons_induction with
     | empty => simpa using hasDerivAt_const t₀ (0 : ℝ)
     | cons a s _ ih =>
-      simpa only [Finset.sum_cons] using (hderiv a).add ih
+      convert (hderiv a).add ih using 1
+      ext t
+      simp [Finset.sum_cons]
   have h1 : HasDerivAt (fun t => ∑ j : Fin m, w j t) (∑ j : Fin m, w' j) t₀ :=
     hadd Finset.univ
   have h2 : HasDerivAt (fun t => ∑ j : Fin m, w j t) 0 t₀ := by
@@ -147,7 +152,9 @@ theorem hasDerivAt_moment_constraint_sum {m : ℕ}
     induction s using Finset.cons_induction with
     | empty => simpa using hasDerivAt_const t₀ (0 : ℝ)
     | cons a s _ ih =>
-      simpa only [Finset.sum_cons] using ((hderiv a).mul_const (φ a)).add ih
+      convert ((hderiv a).mul_const (φ a)).add ih using 1
+      ext t
+      simp [Finset.sum_cons]
   have h1 : HasDerivAt (fun t => ∑ j : Fin m, w j t * φ j) (∑ j : Fin m, w' j * φ j) t₀ :=
     hadd Finset.univ
   have h2 : HasDerivAt (fun t => ∑ j : Fin m, w j t * φ j) 0 t₀ := by

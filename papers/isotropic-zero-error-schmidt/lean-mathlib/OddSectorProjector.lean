@@ -1,8 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Odd-Sector Projector Geometry and Restricted Four-Copy Rank-Five Obstructions
@@ -89,22 +85,10 @@ theorem rankThree_odd_rearrangement_cs (m : ℕ) (a : Fin m → ℝ) (a1 a2 s : 
   have hlin : b ≤ (1 + 2 * s) * (∑ i : Fin m, a i) + a1 + a2 := by
     dsimp [b] at hb_rearr ⊢
     linarith
-  have hcs_m : (∑ i : Fin m, a i) ^ 2 ≤ (m : ℝ) * ∑ i : Fin m, (a i) ^ 2 := by
-    have h := Finset.sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin m))) (f := a)
-    simpa [Fintype.card_fin] using h
   have hcs :
       ((1 + 2 * s) * (∑ i : Fin m, a i) + a1 + a2) ^ 2 ≤
         ((m : ℝ) * (1 + 2 * s) ^ 2 + 2) * b := by
     dsimp [b]
-    have h1 :
-        (((m : ℝ) * (1 + 2 * s) ^ 2 + 2) * ((∑ i : Fin m, (a i) ^ 2) + a1 ^ 2 + a2 ^ 2)) -
-          ((1 + 2 * s) * (∑ i : Fin m, a i) + a1 + a2) ^ 2 =
-        (1 + 2 * s) ^ 2 * ((m : ℝ) * (∑ i : Fin m, (a i) ^ 2) - (∑ i : Fin m, a i) ^ 2) +
-        (2 * (∑ i : Fin m, (a i) ^ 2) +
-          ((m : ℝ) * (1 + 2 * s) ^ 2) * (a1 ^ 2 + a2 ^ 2) -
-          2 * (1 + 2 * s) * (∑ i : Fin m, a i) * (a1 + a2)) +
-        (a1 - a2) ^ 2 := by ring
-    -- Apply Cauchy--Schwarz on Fin (m + 2) directly via sum of squares
     have hcs_full :
         (∑ j : Fin (m + 2),
           (if hj : j.val < m then (1 + 2 * s) else 1) *
@@ -132,7 +116,6 @@ theorem rankThree_odd_rearrangement_cs (m : ℕ) (a : Fin m → ℝ) (a1 a2 s : 
         refine Finset.sum_congr rfl (fun i _ => ?_)
         simp [i.isLt]
       rw [hsum_eq]
-      ring
     have h_w :
         (∑ j : Fin (m + 2), (if hj : j.val < m then (1 + 2 * s) else 1) ^ 2) =
         (m : ℝ) * (1 + 2 * s) ^ 2 + 2 := by
@@ -143,9 +126,7 @@ theorem rankThree_odd_rearrangement_cs (m : ℕ) (a : Fin m → ℝ) (a1 a2 s : 
       have hsum_eq :
           (∑ i : Fin m, (if hj : (i : ℕ) < m then 1 + 2 * s else 1) ^ 2) =
           (m : ℝ) * (1 + 2 * s) ^ 2 := by
-        have : ∀ i : Fin m, (if hj : (i : ℕ) < m then 1 + 2 * s else 1) ^ 2 = (1 + 2 * s) ^ 2 :=
-          fun i => by simp [i.isLt]
-        simp [this]
+        simp
       rw [hsum_eq]
       ring
     have h_v :
@@ -275,7 +256,7 @@ For all $\alpha, \beta \ge 0$ and $(b, A_3)$ in the three-qubit rank-3/5 region
 $\alpha b - \beta A_3 \le 11\alpha - \beta$ if $\beta \le 3\alpha$, and
 $\alpha b - \beta A_3 \le 2\alpha + \frac{4\alpha\beta}{\beta - \alpha}$ if $\beta > 3\alpha$. -/
 theorem threeQubit_support_upper (α β b A3 : ℝ)
-    (hα : 0 ≤ α) (hβ : 0 ≤ β) (hb0 : 0 ≤ b) (hb11 : b ≤ 11)
+    (hα : 0 ≤ α) (hβ : 0 ≤ β) (_hb0 : 0 ≤ b) (hb11 : b ≤ 11)
     (hA3_nonneg : 0 ≤ A3) (hA3_min : A3Min3 b ≤ A3) :
     (β ≤ 3 * α → α * b - β * A3 ≤ 11 * α - β) ∧
     (3 * α < β → α * b - β * A3 ≤ 2 * α + 4 * α * β / (β - α)) := by
@@ -283,7 +264,7 @@ theorem threeQubit_support_upper (α β b A3 : ℝ)
   · intro hle
     by_cases hb6 : b ≤ 6
     · nlinarith
-    · push_neg at hb6
+    · push Not at hb6
       have hbr : A3Min3 b = (Real.sqrt (b - 2) - 2) ^ 2 :=
         threeQubit_A3_min_branches.2 b (by linarith) hb11
       set t := Real.sqrt (b - 2)
@@ -310,15 +291,12 @@ theorem threeQubit_support_upper (α β b A3 : ℝ)
     have hden : 0 < β - α := by linarith
     by_cases hb6 : b ≤ 6
     · have h1 : α * b - β * A3 ≤ 6 * α := by nlinarith
-      have h2 : 6 * α ≤ 2 * α + 4 * α * β / (β - α) := by
-        rw [le_iff_sub_nonneg]
-        have heq : 2 * α + 4 * α * β / (β - α) - 6 * α = 4 * α ^ 2 / (β - α) := by
-          field_simp
-          ring
-        rw [heq]
-        positivity
+      have hdiff : 2 * α + 4 * α * β / (β - α) - 6 * α = 4 * α ^ 2 / (β - α) := by
+        field_simp
+        ring
+      have hdiff_nonneg : 0 ≤ 4 * α ^ 2 / (β - α) := by positivity
       linarith
-    · push_neg at hb6
+    · push Not at hb6
       have hbr : A3Min3 b = (Real.sqrt (b - 2) - 2) ^ 2 :=
         threeQubit_A3_min_branches.2 b (by linarith) hb11
       set t := Real.sqrt (b - 2)
@@ -334,7 +312,7 @@ theorem threeQubit_support_upper (α β b A3 : ℝ)
 /-- **Corollary 1 (exact three-qubit support function, boundary attainment)**:
 For all $\alpha, \beta \ge 0$, the upper bound of `threeQubit_support_upper` is
 attained on the exact boundary $A_3 = A_3^{\min}(b)$ with $6 \le b \le 11$. -/
-theorem threeQubit_support_attained (α β : ℝ) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
+theorem threeQubit_support_attained (α β : ℝ) (hα : 0 ≤ α) (_hβ : 0 ≤ β) :
     (β ≤ 3 * α → ∃ b A3 : ℝ, 6 ≤ b ∧ b ≤ 11 ∧ 0 ≤ A3 ∧ A3 = A3Min3 b ∧
       α * b - β * A3 = 11 * α - β) ∧
     (3 * α < β → ∃ b A3 : ℝ, 6 ≤ b ∧ b ≤ 11 ∧ 0 ≤ A3 ∧ A3 = A3Min3 b ∧
@@ -390,16 +368,16 @@ theorem phi_target_gt_21692 (f : ℝ) (hf_pos : 0 < f) (hf4 : f ^ 4 = 5 / 16) :
   have hu_lt1 : u < 1 := by dsimp [u]; norm_num
   have hl_lt : l < f := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have h4 : f ^ 4 ≤ l ^ 4 := pow_le_pow_left₀ (le_of_lt hf_pos) hle 4
     have hl4 : l ^ 4 < 5 / 16 := by dsimp [l]; norm_num
-    linarith
+    linarith [hf4, h4, hl4]
   have hf_lt : f < u := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have h4 : u ^ 4 ≤ f ^ 4 := pow_le_pow_left₀ (by dsimp [u]; norm_num) hle 4
     have hu4 : 5 / 16 < u ^ 4 := by dsimp [u]; norm_num
-    linarith
+    linarith [hf4, h4, hu4]
   have h1u_pos : 0 < 1 - u := by linarith
   have h1f_gt : 1 - u < 1 - f := by linarith
   have h1f_lt : 1 - f < 1 - l := by linarith
@@ -518,9 +496,9 @@ theorem dual_bound_two_classical {k d1 d2 : ℕ}
     (∑ i : Fin k, ∑ j : Fin k, H2 i j * (∑ r : Fin d2, v2 i r * v2 j r)) ≤
       (∑ i : Fin k, (y i * h i + z i * U i)) +
       (∑ i : Fin k, ∑ j : Fin k, (p i j * V i j - q i j * L i j) / 2) := by
-  let G1 : Matrix (Fin k) (Fin k) ℝ := Matrix.of (fun i j => ∑ r : Fin d1, v1 i r * v1 j r)
-  let G2 : Matrix (Fin k) (Fin k) ℝ := Matrix.of (fun i j => ∑ r : Fin d2, v2 i r * v2 j r)
-  have gram_sum : ∀ {d : ℕ} (v : Fin k → Fin d → ℝ) (A : Matrix (Fin k) (Fin k) ℝ),
+  let G1 : Fin k → Fin k → ℝ := fun i j => ∑ r : Fin d1, v1 i r * v1 j r
+  let G2 : Fin k → Fin k → ℝ := fun i j => ∑ r : Fin d2, v2 i r * v2 j r
+  have gram_sum : ∀ {d : ℕ} (v : Fin k → Fin d → ℝ) (A : Fin k → Fin k → ℝ),
       ∑ r : Fin d, ∑ i : Fin k, ∑ j : Fin k, v i r * A i j * v j r =
         ∑ i : Fin k, ∑ j : Fin k, A i j * (∑ r : Fin d, v i r * v j r) := by
     intro d v A
@@ -544,24 +522,24 @@ theorem dual_bound_two_classical {k d1 d2 : ℕ}
       0 ≤ (∑ i : Fin k, (y i + z i) * G1 i i) +
         (∑ i : Fin k, ∑ j : Fin k, ((p i j - q i j) / 2) * G1 i j) -
         (∑ i : Fin k, ∑ j : Fin k, H1 i j * G1 i j) := by
-    have h := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin d1)))
+    have hsum1 := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin d1)))
       (fun r _ => hpsd1 (fun i => v1 i r))
-    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at h
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum1
     rw [diag_sum v1 (fun i => y i + z i),
-      gram_sum v1 (Matrix.of (fun i j => (p i j - q i j) / 2)),
-      gram_sum v1 H1] at h
-    exact h
+      gram_sum v1 (fun i j => (p i j - q i j) / 2),
+      gram_sum v1 (fun i j => H1 i j)] at hsum1
+    exact hsum1
   have h2 :
       0 ≤ (∑ i : Fin k, y i * G2 i i) +
         (∑ i : Fin k, ∑ j : Fin k, ((p i j - q i j) / 2) * G2 i j) -
         (∑ i : Fin k, ∑ j : Fin k, H2 i j * G2 i j) := by
-    have h := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin d2)))
+    have hsum2 := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin d2)))
       (fun r _ => hpsd2 (fun i => v2 i r))
-    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at h
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum2
     rw [diag_sum v2 y,
-      gram_sum v2 (Matrix.of (fun i j => (p i j - q i j) / 2)),
-      gram_sum v2 H2] at h
-    exact h
+      gram_sum v2 (fun i j => (p i j - q i j) / 2),
+      gram_sum v2 (fun i j => H2 i j)] at hsum2
+    exact hsum2
   have hdiag_bound :
       (∑ i : Fin k, (y i + z i) * G1 i i) + (∑ i : Fin k, y i * G2 i i) ≤
         ∑ i : Fin k, (y i * h i + z i * U i) := by
@@ -570,6 +548,9 @@ theorem dual_bound_two_classical {k d1 d2 : ℕ}
     have hhi : G1 i i + G2 i i = h i := hsum_diag i
     have hUi : G1 i i ≤ U i := hU i
     have hzi : 0 ≤ z i := hz i
+    have hrew : (y i + z i) * G1 i i + y i * G2 i i = y i * (G1 i i + G2 i i) + z i * G1 i i := by
+      ring
+    rw [hrew, hhi]
     nlinarith
   have hoff_bound :
       (∑ i : Fin k, ∑ j : Fin k, ((p i j - q i j) / 2) * G1 i j) +
@@ -586,6 +567,10 @@ theorem dual_bound_two_classical {k d1 d2 : ℕ}
       have hVij : G1 i j + G2 i j ≤ V i j := hV i j hij
       have hpij : 0 ≤ p i j := hp i j
       have hqij : 0 ≤ q i j := hq i j
+      have hrew :
+          ((p i j - q i j) / 2) * G1 i j + ((p i j - q i j) / 2) * G2 i j =
+            (p i j * (G1 i j + G2 i j) - q i j * (G1 i j + G2 i j)) / 2 := by ring
+      rw [hrew]
       nlinarith
   dsimp [G1, G2] at h1 h2 hdiag_bound hoff_bound
   linarith
@@ -611,11 +596,17 @@ private lemma hypercube4_card_fix3 :
       (Finset.univ.filter (fun x : Fin 4 → Bool => x i = c1 ∧ x j = c2 ∧ x k = c3)).card = 2 := by
   decide
 
+private lemma card_filter_false_add_not (S : Finset (Fin 4 → Bool)) (i : Fin 4) :
+    (S.filter (fun x => x i = false)).card + (S.filter (fun x => ¬ (x i = false))).card =
+      S.card := by
+  have h := Finset.sum_filter_add_sum_filter_not S (fun x => x i = false) (fun _ => (1 : ℕ))
+  simpa using h
+
 private lemma bitBias_eq_two_mul_card_sub_five (S : Finset (Fin 4 → Bool)) (hS : S.card = 5)
     (i : Fin 4) :
     bitBias S i = 2 * ((S.filter (fun x => x i = false)).card : ℤ) - 5 := by
   unfold bitBias
-  have hpart := Finset.filter_card_add_filter_neg_card_eq_card (s := S) (p := fun x => x i = false)
+  have hpart := card_filter_false_add_not S i
   have hsum :
       (∑ x ∈ S, if x i then (-1 : ℤ) else 1) =
         ((S.filter (fun x => x i = false)).card : ℤ) -
@@ -652,7 +643,7 @@ private lemma bitBias_sq_trichotomy (S : Finset (Fin 4 → Bool)) (hS : S.card =
   have hk_le : k ≤ 5 := by
     calc k ≤ S.card := Finset.card_filter_le _ _
       _ = 5 := hS
-  have hpart := Finset.filter_card_add_filter_neg_card_eq_card (s := S) (p := fun x => x i = false)
+  have hpart := card_filter_false_add_not S i
   have htrue_eq : (S.filter (fun x => x i = true)).card = 5 - k := by
     have hfilt : S.filter (fun x => x i = true) = S.filter (fun x => ¬ (x i = false)) := by
       ext x
@@ -691,7 +682,6 @@ theorem hypercube4_subset5_A1_le_36 (S : Finset (Fin 4 → Bool)) (hS : S.card =
   · rcases hex25 with ⟨i0, hi0_25⟩
     have ⟨c0, hc0⟩ : ∃ c0 : Bool, ∀ x ∈ S, x i0 = c0 := by
       rcases bitBias_sq_trichotomy S hS i0 with h | ⟨h, _⟩ | ⟨_, hc⟩ <;> omega
-    -- No j ≠ i0 can have (bitBias S j)^2 = 25
     have hno_other25 : ∀ j : Fin 4, j ≠ i0 → (bitBias S j) ^ 2 ≠ 25 := by
       intro j hji hj25
       have ⟨cj, hcj⟩ : ∃ cj : Bool, ∀ x ∈ S, x j = cj := by
@@ -702,7 +692,6 @@ theorem hypercube4_subset5_A1_le_36 (S : Finset (Fin 4 → Bool)) (hS : S.card =
       have hcard := Finset.card_le_card hsub
       rw [hS, hypercube4_card_fix2 i0 j hji.symm c0 cj] at hcard
       omega
-    -- No two distinct j1, j2 ≠ i0 can both have (bitBias S j)^2 = 9
     have hno_two9 : ∀ j1 j2 : Fin 4, j1 ≠ i0 → j2 ≠ i0 → j1 ≠ j2 →
         ¬ ((bitBias S j1) ^ 2 = 9 ∧ (bitBias S j2) ^ 2 = 9) := by
       intro j1 j2 hj1 hj2 h12 ⟨h91, h92⟩
@@ -710,8 +699,8 @@ theorem hypercube4_subset5_A1_le_36 (S : Finset (Fin 4 → Bool)) (hS : S.card =
         rcases bitBias_sq_trichotomy S hS j1 with h | ⟨_, hc⟩ | ⟨h, _⟩ <;> omega
       have ⟨c2, hc2⟩ : ∃ c2 : Bool, 4 ≤ (S.filter (fun x => x j2 = c2)).card := by
         rcases bitBias_sq_trichotomy S hS j2 with h | ⟨_, hc⟩ | ⟨h, _⟩ <;> omega
-      let A := S.filter (fun x => x j1 = c1)
-      let B := S.filter (fun x => x j2 = c2)
+      set A := S.filter (fun x => x j1 = c1)
+      set B := S.filter (fun x => x j2 = c2)
       have hunion : (A ∪ B).card ≤ 5 := by
         calc (A ∪ B).card ≤ S.card := Finset.card_le_card (Finset.union_subset
                 (Finset.filter_subset _ _) (Finset.filter_subset _ _))
@@ -729,7 +718,6 @@ theorem hypercube4_subset5_A1_le_36 (S : Finset (Fin 4 → Bool)) (hS : S.card =
       have hcard := Finset.card_le_card hsub
       rw [hypercube4_card_fix3 i0 j1 j2 hj1.symm hj2.symm h12 c0 c1 c2] at hcard
       omega
-    -- Every index j has square in {1, 9, 25}; sum over Fin 4 is at most 25 + 9 + 1 + 1 = 36
     have hval : ∀ j : Fin 4,
         (bitBias S j) ^ 2 = 1 ∨ (bitBias S j) ^ 2 = 9 ∨ (bitBias S j) ^ 2 = 25 := by
       intro j
@@ -764,7 +752,7 @@ theorem hypercube4_subset5_A1_le_36 (S : Finset (Fin 4 → Bool)) (hS : S.card =
       have t02 := hno_two9 0 2 (by decide) (by decide) (by decide)
       have t12 := hno_two9 1 2 (by decide) (by decide) (by decide)
       omega
-  · push_neg at hex25
+  · push Not at hex25
     have hle9 : ∀ i : Fin 4, (bitBias S i) ^ 2 ≤ 9 := by
       intro i
       have hne := hex25 i

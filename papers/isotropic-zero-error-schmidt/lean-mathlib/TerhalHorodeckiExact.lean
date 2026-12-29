@@ -102,8 +102,13 @@ theorem perm_avg_single {d : ℕ} (hd : 0 < d) (g : Fin d → ℂ) (i : Fin d) :
       ∑ π : Equiv.Perm (Fin d), g (π.symm j) = ∑ π : Equiv.Perm (Fin d), g (π.symm i) := by
     intro j
     let σ : Equiv.Perm (Fin d) := Equiv.swap i j
-    refine Fintype.sum_equiv (Equiv.mulRight σ) _ _ fun π => ?_
-    simp [σ]
+    refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun π => ?_
+    have hact : (σ * π).symm i = π.symm j := by
+      apply (σ * π).injective
+      rw [Equiv.apply_symm_apply, Equiv.Perm.mul_apply, Equiv.apply_symm_apply]
+      exact (Equiv.swap_apply_right i j).symm
+    change g (π.symm j) = g ((σ * π).symm i)
+    rw [hact]
   have hsum : (d : ℂ) * ∑ π : Equiv.Perm (Fin d), g (π.symm i) =
       (Fintype.card (Equiv.Perm (Fin d)) : ℂ) * ∑ a : Fin d, g a := by
     calc
@@ -129,7 +134,8 @@ theorem perm_avg_single {d : ℕ} (hd : 0 < d) (g : Fin d → ℂ) (i : Fin d) :
     (d : ℂ) * ((Fintype.card (Equiv.Perm (Fin d)) : ℂ) *
         ((Fintype.card (Equiv.Perm (Fin d)) : ℂ)⁻¹ * ∑ π : Equiv.Perm (Fin d), g (π.symm i)))
         = (d : ℂ) * ∑ π : Equiv.Perm (Fin d), g (π.symm i) := by
-          rw [← mul_assoc, mul_inv_cancel₀ hcard_ne, one_mul]
+          rw [← mul_assoc (Fintype.card (Equiv.Perm (Fin d)) : ℂ), mul_inv_cancel₀ hcard_ne,
+            one_mul]
     _ = (Fintype.card (Equiv.Perm (Fin d)) : ℂ) * ∑ a : Fin d, g a := hsum
     _ = (d : ℂ) * ((Fintype.card (Equiv.Perm (Fin d)) : ℂ) * ((d : ℂ)⁻¹ * ∑ a : Fin d, g a)) := by
           rw [mul_left_comm (d : ℂ), ← mul_assoc (d : ℂ), mul_inv_cancel₀ hd_ne, one_mul]
@@ -146,8 +152,17 @@ theorem perm_avg_pair {d : ℕ} (hd : 2 ≤ d) (f : Fin d → Fin d → ℂ)
       ∑ π : Equiv.Perm (Fin d), f (π.symm i) (π.symm j) := by
     intro i' j' hij'
     rcases perm_two_transitive hij hij' with ⟨τ, hτi, hτj⟩
-    refine Fintype.sum_equiv (Equiv.mulRight τ) _ _ fun π => ?_
-    simp [hτi, hτj]
+    refine Fintype.sum_equiv (Equiv.mulLeft τ.symm) _ _ fun π => ?_
+    have hi' : (τ.symm * π).symm i = π.symm i' := by
+      apply (τ.symm * π).injective
+      rw [Equiv.apply_symm_apply, Equiv.Perm.mul_apply, Equiv.apply_symm_apply, ← hτi,
+        Equiv.symm_apply_apply]
+    have hj' : (τ.symm * π).symm j = π.symm j' := by
+      apply (τ.symm * π).injective
+      rw [Equiv.apply_symm_apply, Equiv.Perm.mul_apply, Equiv.apply_symm_apply, ← hτj,
+        Equiv.symm_apply_apply]
+    change f (π.symm i') (π.symm j') = f ((τ.symm * π).symm i) ((τ.symm * π).symm j)
+    rw [hi', hj']
   have hcount :
       ∑ a : Fin d, ∑ b : Fin d, (if a ≠ b then (1 : ℂ) else 0) =
       (d : ℂ) * ((d : ℂ) - 1) := by
@@ -191,11 +206,12 @@ theorem perm_avg_pair {d : ℕ} (hd : 2 ≤ d) (f : Fin d → Fin d → ℂ)
             ∑ π : Equiv.Perm (Fin d), if a ≠ b then f (π.symm a) (π.symm b) else 0 := by
             refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
             split_ifs <;> simp
+      _ = ∑ a : Fin d, ∑ π : Equiv.Perm (Fin d),
+            ∑ b : Fin d, if a ≠ b then f (π.symm a) (π.symm b) else 0 :=
+            Finset.sum_congr rfl fun _ _ => Finset.sum_comm
       _ = ∑ π : Equiv.Perm (Fin d),
-            ∑ a : Fin d, ∑ b : Fin d, if a ≠ b then f (π.symm a) (π.symm b) else 0 := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [Finset.sum_comm]
+            ∑ a : Fin d, ∑ b : Fin d, if a ≠ b then f (π.symm a) (π.symm b) else 0 :=
+            Finset.sum_comm
       _ = ∑ _π : Equiv.Perm (Fin d),
             ∑ a : Fin d, ∑ b : Fin d, if a ≠ b then f a b else 0 := by
             refine Finset.sum_congr rfl fun π _ => ?_
@@ -224,7 +240,8 @@ theorem perm_avg_pair {d : ℕ} (hd : 2 ≤ d) (f : Fin d → Fin d → ℂ)
           ∑ π : Equiv.Perm (Fin d), f (π.symm i) (π.symm j)))
         = ((d : ℂ) * ((d : ℂ) - 1)) *
             ∑ π : Equiv.Perm (Fin d), f (π.symm i) (π.symm j) := by
-          rw [← mul_assoc, mul_inv_cancel₀ hcard_ne, one_mul]
+          rw [← mul_assoc (Fintype.card (Equiv.Perm (Fin d)) : ℂ), mul_inv_cancel₀ hcard_ne,
+            one_mul]
     _ = (Fintype.card (Equiv.Perm (Fin d)) : ℂ) *
           ∑ a : Fin d, ∑ b : Fin d, if a ≠ b then f a b else 0 := hsum
     _ = ((d : ℂ) * ((d : ℂ) - 1)) * ((Fintype.card (Equiv.Perm (Fin d)) : ℂ) *
@@ -284,7 +301,7 @@ theorem phase4_quad_sum {d : ℕ} (i j i' j' : Fin d) :
       intro a f lam
       have hpoint : ∀ s : Fin d → Fin 4, f (shiftCoord a s) = lam * f s := by
         intro s
-        dsimp only [f, lam, shiftCoord]
+        dsimp only [f, lam, shiftCoord, Equiv.coe_fn_mk]
         have hp : ∀ x : Fin d,
             phase4 (Function.update s a (s a + 1) x) =
               (if x = a then Complex.I else 1) * phase4 (s x) := fun x => by
@@ -521,7 +538,7 @@ theorem dftSeed_properties {d k : ℕ} (hk : 0 < k) (hk_le : k ≤ d) :
             (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * star (omega d ^ (r₂.1 * b.1)))
             = (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * ((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ)) *
               (star (omega d ^ (r₂.1 * b.1)) * omega d ^ (r₁.1 * b.1)) := by ring
-        _ = _ := by rw [hsqrt_sq]
+        _ = _ := by rw [hsqrt_sq, Complex.star_def]
     simp_rw [hterm]
     rw [← Finset.mul_sum, dft_orthogonality hk_le r₂ r₁]
     by_cases h12 : r₁ = r₂
@@ -561,7 +578,7 @@ theorem dftSeed_properties {d k : ℕ} (hk : 0 < k) (hk_le : k ≤ d) :
     have hksq : Real.sqrt (k : ℝ) ≠ 0 := (Real.sqrt_pos.mpr hkR_pos).ne'
     have hmul : (k : ℝ) * (1 / Real.sqrt (k : ℝ)) = Real.sqrt (k : ℝ) := by
       field_simp [hksq]
-      exact (Real.mul_self_sqrt hkR_pos.le).symm
+      exact (Real.sq_sqrt hkR_pos.le).symm
     calc
       (k : ℝ) * (1 / Real.sqrt (k : ℝ) / (d : ℝ))
           = ((k : ℝ) * (1 / Real.sqrt (k : ℝ))) / (d : ℝ) := by ring
@@ -851,17 +868,19 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
     calc
       Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
       _ = 1 := by rw [Complex.I_sq]; ring
+  have hval3 : ((3 : Fin 4) : ℕ) = 3 := rfl
   by_cases ha0 : a.1 = 0 <;> by_cases ha1 : a.1 = 1 <;>
     by_cases hb0 : b.1 = 0 <;> by_cases hb1 : b.1 = 1 <;>
     by_cases ha'0 : a'.1 = 0 <;> by_cases ha'1 : a'.1 = 1 <;>
     by_cases hb'0 : b'.1 = 0 <;> by_cases hb'1 : b'.1 = 1 <;>
     (try omega) <;>
     simp only [ha0, ha1, hb0, hb1, ha'0, ha'1, hb'0, hb'1, pairUnitary,
+      Nat.one_ne_zero, Nat.zero_ne_one,
       ↓reduceIte, and_true, and_false, true_and, false_and, mul_zero, zero_mul,
       star_zero, Finset.sum_const_zero]
   all_goals
     rw [Fin.sum_univ_four]
-    simp only [phase4, Fin.val_zero, Fin.val_one, Fin.val_two,
+    simp only [phase4, Fin.val_zero, Fin.val_one, Fin.val_two, hval3,
       pow_zero, pow_succ, star_mul, star_one,
       Complex.star_def, Complex.conj_ofReal, Complex.conj_I]
     try ring_nf
@@ -890,10 +909,11 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
             Fintype.card {p : Fin d × Fin d // p.1 = p.2} = Fintype.card (Fin d × Fin d)
         omega
       have hdiag : Fintype.card {p : Fin d × Fin d // p.1 = p.2} = d := by
-        rw [← Fintype.card_fin d]
-        refine Fintype.card_congr ⟨fun x => x.1.1, fun i => ⟨(i, i), rfl⟩, ?_, ?_⟩
-        · intro ⟨⟨a, b⟩, h⟩; dsimp only at h ⊢; subst h; rfl
-        · intro i; rfl
+        trans Fintype.card (Fin d)
+        · refine Fintype.card_congr ⟨fun x => x.1.1, fun i => ⟨(i, i), rfl⟩, ?_, ?_⟩
+          · intro ⟨⟨a, b⟩, h⟩; dsimp only at h ⊢; subst h; rfl
+          · intro i; rfl
+        · exact Fintype.card_fin d
       rw [hdiag, Fintype.card_prod, Fintype.card_fin] at hdisj
       exact hdisj
     have hdd : d * (d - 1) + d = d * d := by
@@ -1487,8 +1507,7 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
           · rw [ite_true_of ⟨hdiag.1, hp⟩, ite_false_of (fun h => hq h.2),
               ite_false_of (fun h => hq h.2)]
             simp
-        · rw [ite_false_of (fun h => hp h.2), ite_false_of (fun h => hp h.1)]
-          simp
+        · rw [ite_false_of (fun h => hp h.2), zero_mul, ite_false_of (fun h => hp h.1)]
       simp_rw [hterm]
       rw [perm_avg_pair hd
         (fun a b : Fin d => if a.1 < k ∧ b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0)
@@ -1522,7 +1541,9 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
                 · intro h; exact absurd (Finset.mem_univ a) h
               rw [← hdiag_term, ← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl fun b _ => ?_
-              by_cases hab : a = b <;> simp [hab]
+              by_cases hab : a = b
+              · rw [ite_false_of (not_not.mpr hab), ite_true_of hab, zero_add]
+              · rw [ite_true_of hab, ite_false_of hab, add_zero]
             rw [hsum_all] at hsplit
             linear_combination hsplit
           · simp only [ha, false_and, ↓reduceIte, ite_self, Finset.sum_const_zero]

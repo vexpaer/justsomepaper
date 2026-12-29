@@ -110,3 +110,8 @@
 ## 2026-12-29 supplement: exact five- and six-copy rank-five endpoints
 
 - [Proof and exact replay](rank-five-exact-five-six/README.md) close the two finite Bell-saturation questions, improving the parent guaranteed range from n≥7 to n≥5. The earlier exact Bell bound, rank-three/five/seven all-length construction, Pauli/twirl methods and previous Gram-factor brackets are credited. The new integer frames yield actual orthogonal rank-five projectors with positive algebraic mixtures at the exact endpoints and an exact local unequal-product criterion. Targeted literature searches for five/six-copy isotropic rank-five Bell saturation found general Schmidt witnesses and the parent E9 summary, but no matching preparation; priority remains provisional and the four-copy case remains open. No new Lean, release or external submission.
+
+
+## 2026-12-29 supplement: sharper four-copy rank-five bracket
+
+- [Proof and exact replay](rank-five-four-copy-sharper/README.md) improve the four-copy lower fidelity from 0.7473 to 0.747363 and the certified unequal neighborhood to radius 10^-11. This is an explicit finite preparation, not a full cutoff solution. Prior Bell and twirl bounds and the preceding Gram-factor construction are credited; fresh targeted searches identified general Schmidt-number witnesses but no matching four-copy certificate. Priority remains provisional; no new Lean or external submission.

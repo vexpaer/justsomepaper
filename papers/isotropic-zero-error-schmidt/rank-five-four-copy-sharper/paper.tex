@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\title{A sharper unrestricted rank-five certificate for four isotropic qubit copies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We narrow the remaining four-copy Schmidt-number-five cutoff to
+$0.747363\le F_{4,5}\le 5^{1/4}/2$, with gap less than $0.000311391$.
+Five integral Gram factors give an exact rational preparation; their permutation hull contains an explicit unequal-fidelity box of radius $10^{-11}$. The optimal cutoff remains open, and no new Lean verification is claimed.
+\end{abstract}
+For the isotropic qubit state $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$, let $F_{4,5}$ denote the supremum of $F$ for which $\SN(\rho(F)^{\otimes4})\le5$. The preceding Gram-factor supplement certified $0.7473$, and the subsequent projector supplement settled the corresponding five- and six-copy cutoffs exactly.
+\begin{theorem}
+Put $f=747363/10^6$. For every $|F_i-f|\le10^{-11}$,
+\[
+\SN\!\left(\bigotimes_{i=1}^4\rho(F_i)\right)=5.
+\]
+In particular $f\le F_{4,5}\le5^{1/4}/2$ with interval width less than $311391/10^9$. Throughout the box the associated binary-coherence product has factor width greater than five.
+\end{theorem}
+\begin{proof}
+The accompanying five integral matrices $X$ of size $16\times5$ have full column rank (exact Gram inversion). Write $P=XX^\mathsf T$ and $D=\tr P^2$. The normalized vectorized coefficient $P/\sqrt D$ has Schmidt rank five. Under independent sitewise isotropic twirls its Walsh-mask moment is
+\[
+R_U=D^{-1}\sum_{S\subseteq U}(-1)^{|U\setminus S|}\tr[(\tr_S P)^2].
+\]
+This follows from the local reflection on operator space $A\mapsto(\tr A)I-A$ with eigenvalues $+1$ on the identity Pauli and $-1$ on traceless Paulis. The verifier computes each moment twice, once by partial trace and independently by summing all squared Pauli amplitudes.
+
+Average over site permutations and form the five columns with rows $j$ equal to the average of $R_U$ over $|U|=j$. Exact rational inversion against $(2f-1)^j$ yields strictly positive weights
+\[
+(.00301806539\ldots,.10169010494\ldots,.01633564644\ldots,
+ .13545191605\ldots,.74350426718\ldots).
+\]
+The target Walsh moments uniquely determine the product twirl probabilities. This proves the preparation at equal $f$.
+
+Keeping all 108 permutation columns within their respective orbits and splitting weights uniformly gives exact full-mask moments $b_U=(2f-1)^{|U|}$. The enclosed verifier chooses 16 columns forming an invertible matrix $C$. Exact rational inversion gives $\|C^{-1}\|_\infty<1140816$ and the smallest split weight exceeds $0.0002515$. For the perturbed moments $b'_U=\prod_{i\in U}(2F_i-1)$, the telescoping product bound gives $\|b'-b\|_\infty\le8\cdot10^{-11}$. Retaining the other weights, add $C^{-1}(b'-b)$ to the selected weights. Its infinity norm is less than $0.000091266$, so all weights remain positive and the zeroth moment keeps their sum one. This establishes the exact preparation throughout the box.
+
+The normalized joint Bell overlap of a Schmidt-rank-$k$ vector is at most $k/16$ by trace Cauchy--Schwarz. Since $\prod_i 2F_i>4$ everywhere in the box, the Schmidt number is exactly five. The same witness for rank five gives the upper bound at equal $F$; direct rational exponentiation verifies the reported interval width. The factor-width inequality follows from the prior exact five-sparse cutoff and monotonicity of factor width under local dephasing, as in the previous Gram-factor supplement.
+\end{proof}
+\section*{Scope and reproducibility}
+The integral factors were obtained by numerical column generation and then rounded; all acceptance tests are exact integer or rational operations. The data are in \texttt{factors.json} and the dependency-free replay is \texttt{python3 verify.py}. The earlier four-copy rank-five bracket and Bell, isotropic-twirl, Pauli and factor-width methods are credited in the parent paper. This finite achievable point does not prove an optimality claim. There is no new Lean proof. AI-assisted exploration and drafting were used.
+\end{document}

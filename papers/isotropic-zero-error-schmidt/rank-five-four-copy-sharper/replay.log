@@ -1,0 +1,4 @@
+F= 747363/1000000 weights 0.003018065391456317 0.10169010493521832 0.016335646441093424 0.13545191604730555 0.7435042671849263
+permutation columns 108 pivots 16 min split 0.0002515054492880264 inverse infinity norm 1140815.6498166092 rho 1/100000000000
+Exact verification passed.
+Independent Pauli-only reconstruction: all 16 unequal box corners exact.

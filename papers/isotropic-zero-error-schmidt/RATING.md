@@ -57,3 +57,8 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after exact five- and six-copy rank-five thresholds
 
 **O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [The new theorem](rank-five-exact-five-six/README.md) determines two previously unresolved unrestricted finite cutoffs and extends the exact rank-five range to n≥5; verified algebraic mixtures and a local unequal-product criterion are substantive improvements. The advance is within the established finite-resource program, not a separate regularized-law breakthrough. No component score or parent O gate is raised; prior mathematical-priority and external-validation caveats remain. The four-copy cutoff is still open; no new Lean verification.
+
+
+## 2026-12-29 reassessment after sharper four-copy rank-five bracket
+
+**O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). The [new exact certificate](rank-five-four-copy-sharper/README.md) raises the four-copy lower bound to 0.747363 and certifies a wider unequal-fidelity box. The endpoint itself is still open; this is a finite improvement within the original program, not an independent breakthrough, so the six component scores and gate remain unchanged. Priority and external-validation caveats remain; no new Lean.

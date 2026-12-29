@@ -882,7 +882,7 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
       star_zero, Finset.sum_const_zero]
   all_goals
     rw [Fin.sum_univ_four]
-    simp [phase4, hI2, hI3] <;> ring_nf <;> (try rw [hI4]) <;> (try rw [hsq]) <;> ring
+    simp [phase4, hI2, hI3] <;> ring_nf <;> (try rw [hI4]) <;> (try rw [hI2]) <;> (try rw [hsq]) <;> ring
 
 /-- 7. Constructive 1-way LOCC preparation of `isoState d 0` from `bellProj k`
 for all `2 ≤ d` and `1 ≤ k ≤ d`. -/

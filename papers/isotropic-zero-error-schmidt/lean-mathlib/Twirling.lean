@@ -86,8 +86,7 @@ theorem kronConj_bellProj_inv {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)
           (∑ r : Fin d × Fin d, kronConj U p r * bellVec d r) *
           star (∑ s : Fin d × Fin d, kronConj U q s * bellVec d s) := by
           simp only [star_sum, star_mul, Finset.mul_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => by ring
+          refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun r _ => by ring
     _ = ((1 / (d : ℝ) : ℝ) : ℂ) * bellVec d p * star (bellVec d q) := by
           rw [hp, hq]
     _ = bellProj d p q := rfl
@@ -108,7 +107,6 @@ theorem bellProj_fidelity_invariant {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)
     Matrix.trace (bellProj d * (kronConj U * ρ * (kronConj U)ᴴ)) =
       Matrix.trace (bellProj d * ρ) := by
   have hinv := kronConj_bellProj_inv Uᴴ (by simpa [Matrix.conjTranspose_conjTranspose] using hL)
-  rw [Matrix.conjTranspose_conjTranspose] at hinv
   have hcomm : (kronConj U)ᴴ * bellProj d * kronConj U = bellProj d := by
     simpa [kronConj_conjTranspose] using hinv
   calc
@@ -179,7 +177,7 @@ theorem twirl_preserves_psd {m d : ℕ}
     calc
       star x ⬝ᵥ (kronConj (U a) * ρ * (kronConj (U a))ᴴ).mulVec x
           = star x ⬝ᵥ (kronConj (U a)).mulVec (ρ.mulVec ((kronConj (U a))ᴴ.mulVec x)) := by
-            rw [Matrix.mul_assoc, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+            rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
       _ = (star x ᵥ* kronConj (U a)) ⬝ᵥ ρ.mulVec ((kronConj (U a))ᴴ.mulVec x) := by
             rw [dotProduct_mulVec]
       _ = star ((kronConj (U a))ᴴ.mulVec x) ⬝ᵥ ρ.mulVec ((kronConj (U a))ᴴ.mulVec x) := by

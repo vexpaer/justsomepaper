@@ -53,3 +53,6 @@ The [new continuation](regular-deletion-cluster-realization/) proves global real
 
 ## v1.16.0: arbitrary fixed defects, without regularity
 The [new continuation](arbitrary-defect-cluster-realization/) proves global realization at each fixed angle for every simple fixed defect graph deleted from a sufficiently large complete graph. A weighted Schur factorization preserves exact quotient degeneracy with nonuniform Perron weights, and the rational threshold works uniformly over all graphs of a given defect size. 42,760 new exact checks, 39 uniform finite-order certificates, 6,742,681 cumulative across seventeen manuscripts. No unrestricted exact integer cardinality claim.
+
+## v1.17.0: sharp minimum phase energy at every cluster size
+The [new continuation](minimum-phase-energy/) determines the exact minimum imaginary Gram energy and all equality cases for k≥5 near the upper transition: the projected single-edge fan. Combined with prior k=3/4 results, this completes the local minimum-energy classification. The k=5 localization uses an exact rational interval certificate (16,950 and 216,360 nodes in two independent replays); k≥6 is analytic. 24,464 new exact arithmetic checks, 6,767,145 cumulative across eighteen manuscripts, interval nodes counted separately. General even-size maximum and global realization of every complex shape remain open.

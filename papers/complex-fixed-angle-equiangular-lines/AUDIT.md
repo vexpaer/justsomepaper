@@ -68,3 +68,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.16.0 arbitrary-defect audit
 [Audit](arbitrary-defect-cluster-realization/AUDIT.md): exact Schur complement for every defect, weighted quotient degeneracy, uniform strict positivity and rational size certificate. 42,760 exact assertions, 39 uniform finite-order certificates, 16 numerical checks (6 strict successes, all failures retained). 6,742,681 cumulative. No Lean.
+
+## v1.17.0 sharp minimum phase energy
+[Audit](minimum-phase-energy/AUDIT.md): projected-edge fan quartic inequality, analytic for k≥6 and exact rational interval localization for k=5; two independent interval traversals (233,310 nodes total). Equivariant exact scalar inverse gives the equality cases. 24,464 arithmetic assertions, 6,767,145 cumulative, no Lean.

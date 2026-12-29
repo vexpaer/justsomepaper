@@ -70,3 +70,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Regular-deletion c
 
 ## Reassessment after v1.16.0 (2026-12-30)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Arbitrary-defect realization](arbitrary-defect-cluster-realization/) removes regularity and supplies a uniform rational threshold for all fixed simple graphs. Structural extension, no new O count, extra points, Lean or external review. General nonuniform complex and unrestricted integer problems remain open.
+
+## Reassessment after v1.17.0 (2026-12-30)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Minimum phase energy](minimum-phase-energy/) completes the local minimum-energy problem for every fixed cluster size near upper transition. Five-point case computer-assisted with two exact rational certificates. General even-size maximum, global realization of all complex shapes, and unrestricted exact integer cardinalities remain open. No separate O count, extra points, Lean or external review.

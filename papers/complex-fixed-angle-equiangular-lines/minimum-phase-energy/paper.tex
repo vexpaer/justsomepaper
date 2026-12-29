@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Sharp Minimum Phase Energy of Large Fixed-Angle Limiting Clusters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed cluster size $k\ge5$ sufficiently near the upper fixed-angle transition, we determine the exact minimum imaginary Gram energy and all its local equality cases. The extremal skew circulation is the projection of a single edge onto the cycle space of the complete graph: one large directed edge, balanced by equal two-edge return paths through every other vertex. The proof solves a penalized fourth-moment extremum on the cycle-space sphere with a strict quadratic gap (the five-point localization uses a finite exact rational interval certificate), and transfers its unique symmetry types to the exact nonlinear Perron equations. This complements the previous four-point triangle minimum and the odd-size maximum, rather than resolving the unrestricted finite-dimensional cardinality or global realization of every local shape.
+\end{abstract}
+\section{Statement}
+For $k\ge3$, let $\mathcal S_{k,t}$ consist of Hermitian residual Grams $Z$ with $Z\succeq0$, $Z_{ii}=t$, $|1+Z_{ij}|=1$ for $i\ne j$, and a strictly positive real kernel vector, with $\operatorname{rank}_{\mathbb R}\Re Z=k-1$. Use $t_0=2(k-1)$, $t=t_0-\varepsilon$, and $m=k-2$.
+\begin{theorem}\label{main}
+For every fixed $k\ge5$ and all sufficiently small $\varepsilon>0$, the minimum of $\|\Im Z\|_F^2$ over $\mathcal S_{k,t}$ equals
+\[
+ 2a(2-a)+4m b(2-b),\qquad
+ d=t-2(m-1),\quad a=t-2mb^2/d,
+\]
+where $b$ is the unique solution near $2$ of
+\[
+ a(2-a)=4m^2 b^3(2-b)/d^2.\tag{1}
+\]
+Here the real weights $a,b$ lie in $(1,2)$, and every equality case, up to relabeling and conjugation, has off-diagonal real weights $-\Re Z_{12}=a$, $-\Re Z_{1j}=-\Re Z_{2j}=b$ for $j\ge3$, and $-\Re Z_{ij}=2$ among the remaining vertices. Its imaginary entries are $Y_{12}=x$, $Y_{1j}=-y$, $Y_{2j}=y$ for $j\ge3$ and zero on other pairs, where $x=\sqrt{a(2-a)}$ and $y=\sqrt{b(2-b)}$.
+\end{theorem}
+We use the analytic local manifold of v1.11.0. For each fixed $k$, all sufficiently near-transition Grams are uniquely parametrized by skew circulations $B^T=-B$, $B\one=0$, $\|B\|_F^2=2k$. Uniformly with two derivatives their energies are
+\[
+ \|\Im Z\|_F^2=2k\left(\varepsilon-c(B)\varepsilon^2+O_k(\varepsilon^3)\right),
+ \quad c(B)=\frac1{8k}\sum_{ij}B_{ij}^4-
+ \frac1{8k^2}\sum_i\left(\sum_jB_{ij}^2-2\right)^2.
+\]
+The exact parametrization is equivariant under vertex permutations and conjugation. Thus maximizing the leading coefficient, with nondegenerate equality cases that stay stationary in the exact function, will determine the exact energy minimum.
+\section{A sharp penalized fourth moment on cycle space}
+Orient each edge of $K_k$ arbitrarily, let $D$ be its signed incidence matrix, and identify $B$ with its upper-triangular edge vector $\sqrt k\,w$. Then $w\in\ker D$, $\|w\|_2=1$. For any edge vector define $b_i(w)=\sum_{e\ni i}w_e^2$. Put
+\[
+ Q(w)=2\sum_e w_e^4-\frac1k\sum_i b_i(w)^2,
+ \qquad c(B)=\frac{k}{8}Q(w)+\frac1{2k}.
+\]
+Write $\rho=m/k$. The circulation projection $P=I-D^TD/k$ follows from $DD^T=kI-J_k$, and has diagonal $\rho$. Consequently $|w_e|^2\le\rho$ for every unit circulation. Fix an edge $e=12$, and put $u=Pe_e/\sqrt\rho$. Its central entry has square $\rho$; its $2m$ incident small entries, oriented to return the central flow, have equal square $1/(mk)$; its other entries vanish. The two distinguished row squared sums are $(k-1)/k$ and each remaining row's sum is $2/(mk)$. Directly,
+\[
+ Q_*:=Q(u)=2\left(\rho^2+\frac{2}{mk^2}\right)
+ -\frac1k\left(\frac{2(k-1)^2}{k^2}+\frac{4}{mk^2}\right).\tag{2}
+\]
+\begin{theorem}\label{quartic}
+For $k\ge5$, the maximum of $Q$ on the unit circulation sphere equals $Q_*$. The only maximizers are $\pm Pe_e/\sqrt\rho$ as $e$ ranges over edges. Each is a strict nondegenerate maximum.
+\end{theorem}
+\begin{proof}
+Consider a maximizer $w$ with $Q(w)\ge Q_*$, and choose an edge $e$ of maximal squared coordinate $s=w_e^2$. Reverse the overall sign if needed. Since $\sum w_e^4\le s$, $s\ge Q_*/2$. Decompose
+\[
+ w=\sqrt{1-z}\,u+v,\quad v\perp u,\quad v_e=0,\quad
+ \|v\|^2=z=1-s/\rho.
+\]
+The equality $v_e=0$ follows because $u=Pe_e/\sqrt\rho$ on the circulation space. All entries off $e$ in the support of $u$ have common squared magnitude $1/(mk)$. This yields $\sum u_f^3v_f=0$ and
+\[
+ \sum u_f^2v_f^2\le \frac z{mk},\qquad
+ \left|\sum u_f v_f^3\right|\le\frac{z^{3/2}}k,
+ \qquad \sum v_f^4\le\rho z^2.
+\]
+For the cubic bound, use $\max |v_f|\le\sqrt{\rho z}$ and $1/\sqrt{mk}$ for each relevant $|u_f|$. The last two estimates use the same projection diagonal for the circulation $v$.
+
+For the row penalty put $d_i=\sum_{f\ni i}u_fv_f$ and $b(w)=(1-z)b(u)+2\sqrt{1-z}\,d+b(v)$. We have $\langle b(u),d\rangle=0$: writing it as $\sum_f(b_i(u)+b_j(u))u_fv_f$, the weight is constant over the small fan edges, while the central edge has $v_e=0$ and all other $u_f=0$. Also $\langle b(u),b(v)\rangle\ge0$. Hence $\|b(w)\|^2\ge(1-z)^2\|b(u)\|^2$ by expanding around $(1-z)b(u)$, with the remaining squared norm nonnegative. Combining the estimates gives
+\[
+ Q(w)-Q_*\le z\left[-(2-z)Q_*+
+ \frac{12(1-z)}{mk}+\frac8k\sqrt{z(1-z)}+2\rho z\right].\tag{3}
+\]
+
+For $k\ge8$ one has $Q_*\ge15/16$ and $Q_*\ge5\rho/4$. At $k=8$ these follow from $Q_*=181/192$. For $k\ge9$ use $Q_*\ge2\rho^2-2/k$, which is at least $15/16$, and
+$2\rho^2-2/k-5\rho/4=3/4-15/(2k)+8/k^2>0$ (its minimum over $k\ge9$ is at $9$). Thus $z\le3/8$. The bracket in (3) is at most
+\[
+ -\frac{13}{8}\frac{15}{16}+\frac14+\frac12+\frac34=-\frac3{128}<0.
+\]
+These rational estimates suffice without any large-$k$ limit.
+
+For $k=7$, sharpen the localization by $\|b(w)\|^2\ge2s^2$ (both endpoints of the maximal edge have row sums at least $s$), so that $Q(w)\le2s-2s^2/k$. Here $Q_*=202/245$, $\rho=5/7$. At $z_0=77/200$ one computes
+\[
+ Q_*-\big(2\rho(1-z_0)-2\rho^2(1-z_0)^2/7\big)=289/274400>0.
+\]
+Since $2s-2s^2/k$ increases in $s\in[0,\rho]$, any maximizer has $z<z_0$. The bracket of (3) is increasing for $0\le z\le z_0<1/2$: the linear slope $Q_*-12/(mk)+2\rho$ is positive and the square-root term increases there. Bound $\sqrt{z_0(1-z_0)}<487/1000$ by squaring. The bracket is then at most $-173/12250<0$. Thus (3) forces $z=0$ for $k\ge7$.
+
+For $k=6$, use a sharper two-edge localization. The two-coordinate principal submatrix of the circulation projection has diagonal $\rho=2/3$ and off-diagonal magnitude at most $1/6$ (distinct edges meet at at most one vertex). Its largest eigenvalue is at most $5/6$, so the two largest squared edge coordinates sum to at most $5/6$. Also $\sum b_i(w)^2\ge4/k$ by Cauchy--Schwarz, giving $Q(w)\le2\sum_f w_f^4-1/9$. If $s\le1/3$ then $\sum w_f^4\le1/3$. If $1/3\le s\le5/12$ then the decreasing triple $(s,s,1-2s)$ majorizes the squared-coordinate list (pad with zeros), so the fourth moment is at most $2s^2+(1-2s)^2\le3/8$. If $5/12\le s\le31/60$ then the decreasing triple $(s,5/6-s,1/6)$ majorizes the list, by the two-edge bound. The sum of its squares increases with $s$ on this interval. Hence in the three cases $Q(w)\le5/9$, $Q(w)\le23/36$, and $Q(w)\le611/900$ respectively. Each is strictly below $Q_*=49/72$. Any maximizer therefore has $s>31/60$, i.e. $z<9/40$.
+
+Improve the cubic estimate for this size: at each distinguished vertex the four small incident entries of $v$, oriented outward, sum to zero. For any four reals $h_i$ with zero sum,
+\[
+ \left|\sum h_i^3\right|
+ =3|(h_1+h_2)(h_1+h_3)(h_1+h_4)|
+ \le \frac1{\sqrt3}\left(\sum h_i^2\right)^{3/2},
+\]
+using the sum-of-squares identity for the three pair sums and AM--GM. The two sets of four small edges are disjoint. Thus $|\sum u_fv_f^3|\le z^{3/2}/\sqrt{72}<z^{3/2}/8$ for $z>0$. In (3) replace the cubic coefficient $8/k$ by $1$. The resulting bracket increases for $0\le z\le9/40<1/2$ since its linear slope is positive. With $\sqrt{(9/40)(31/40)}<418/1000$, its upper bound there is $-7379/72000<0$. Again $z=0$ for $k=6$.
+
+For $k=5$ we use a finite rational localization certificate, independently replayable as described below: every unit circulation with $s\le1/2$ has $Q(w)<38/75=Q_*$. Thus $s>1/2$ implies $z<1/6$ for a maximizer. We now prove strict local loss in this entire remaining cap. Write $H=\sum_{f\text{ small fan}}v_f^2/z\in[0,1]$ when $z>0$. In the six small fan entries, each distinguished vertex has three outward entries of $v$ summing to zero. For three reals of sum zero,
+$|\sum h_i^3|\le(\sum h_i^2)^{3/2}/\sqrt6$; this follows by Lagrange multipliers for the constrained unit sphere (a stationary cubic has at most two distinct coordinates, and the nonzero extremum is proportional to $(2,-1,-1)$).
+Therefore the cubic contribution after dividing by $z$ in (3) is bounded by $(8/\sqrt{90})H^{3/2}\sqrt{z(1-z)}\le(17/20)\sqrt{z(1-z)}$. The quadratic contribution is $(4/5)(1-z)H$. The earlier row-penalty estimate can be strengthened by retaining
+$2(1-z)\langle b(u), b(v)\rangle=2(1-z)z[(14/15)H+(4/15)(1-H)]$ exactly: fan endpoint row weights are $4/5$, other row weights $2/15$, and $v_e=0$. Together the quadratic and row terms after division by $z$ are at most $(32/75)(1-z)$. Consequently for $0<z\le1/6$,
+\[
+ \frac{Q(w)-Q_*}{z}\le -(2-z)\frac{38}{75}+\frac{32}{75}(1-z)
+ +\frac{17}{20}\sqrt{z(1-z)}+\frac65z.
+\]
+The upper bound increases on this interval and is strictly less than $-3377/60000$ at its right end, using $\sqrt5/6<373/1000$. Hence $z=0$ at every maximizer, completing the classification for every $k\ge5$. 
+
+For any edge projection $u$ the corresponding local estimates are valid for all nearby unit circulations whether or not they maximize $Q$, because it did not require $e$ to be maximal except for the localization. In particular it bounds the loss below by a strictly positive constant times $z$, which is comparable to the squared tangent distance from $u$. Since the function is a polynomial on a smooth sphere, its Hessian is negative definite there. This proves the nondegeneracy assertion and all equality cases.
+\end{proof}
+\section{Exact five-point localization certificate}
+We give the full bounds and the finite certificate algorithm so this small dimension need not be inferred from a numerical optimizer. Fix the largest edge as $01$ by relabeling, and choose the next two largest edges in order among the nine others. There are $9\cdot8=72$ ordered triples. By overall negation make the first coordinate nonnegative; the other two signs give four possibilities. For each signed triple let $X=(x,y,z)$ denote its three nonnegative coordinate magnitudes (only in this section), $S_i=X_i^2$ in decreasing order, and $U$ be the inverse of its $3\times3$ principal projection submatrix, conjugated by the diagonal of signs. This principal submatrix is positive definite (checked exactly by rational elimination). The minimum squared norm of a circulation interpolating the three signed values is $X^T U X$, so a feasible unit vector has
+\[
+ 0\le z\le y\le x\le1/\sqrt2,\quad X^TU X\le1,\quad
+ S_1+S_2+S_3\le1 .
+\]
+Here the cap $1/\sqrt2$ is precisely the localization to be excluded. Every remaining squared edge coordinate is at most $S_3$. Thus
+\[
+ Q(w)\le2[S_1^2+S_2^2+S_3(1-S_1-S_2)]
+ - \frac15\min\left\{\sum_i B_i^2:B_i\ge\sum_{j\text{ incident }i} S_j,\ \sum_i B_i=2\right\}.\tag{4}
+\]
+The minimum in (4) is the elementary water-filling bound: $B_i=\max(l_i,h)$ with $l_i$ the specified row lower bounds and $h$ chosen to make the sum two. This follows from convexity (or the first-order inequalities). 
+
+The exhaustive rational verifier \texttt{five\_cert.py} starts with the box $[0,3/4]^3$, intersects squared-coordinate upper bounds with $1/2$, prunes infeasible order, norm and ellipsoid conditions and uses (4) with interval bounds. In detail for a box of nonnegative magnitudes $[L_i,H_i]$, use squared endpoints $s_i=L_i^2$, $t_i=\min(H_i^2,1/2)$. Lower-bound $X^TU X$ by diagonal contributions $U_{ii}s_i$ plus off-diagonal terms $2U_{ij}L_iL_j$ for $U_{ij}\ge0$, $2U_{ij}H_iH_j$ otherwise. An upper bound on the square-bracketed fourth moment in (4) is
+\[
+ t_3+\sum_{i=1}^2\max\{s_i^2-t_3s_i,\ t_i^2-t_3t_i\}
+\]
+because $S_1+S_2\le1$ and the resulting functions of each $S_i$ are convex. Water-fill using $s_i$ instead of $S_i$ for lower row bounds. Delete the box if twice that upper bound minus one fifth of the penalty lower bound is strictly less than $38/75$. Otherwise split a longest coordinate interval at its rational midpoint into closed children. All arithmetic is exact; no feasible point is excluded by a non-strict bound. 
+
+The first replay deduplicates the ordered triples by the sorted vertex-incidence rows (which is precisely a vertex permutation preserving edge order; four signs exhaust any orientation changes). It processes all eight types times four signs, terminating with all boxes deleted after 16,950 nodes, maximum depth 21. The companion \texttt{five\_independent.py} uses every one of the 288 ordered signed cases, rational Gaussian inversion, cyclic-coordinate splitting, a different looser fourth-moment bound and independent dual lower bounds for the row penalty. It too terminates with every box deleted. This finite certificate proves the strict localization; it is not an approximate mesh test, as every closed box covering the entire continuous domain is either rigorously excluded or recursively split. The analytical remaining-cap argument proves the maximum and all its equality cases, not merely a numerical enclosure.
+
+\section{Transfer to the exact energy}
+Write $B_*=\sqrt k\,u$ as a skew matrix. It is invariant under every permutation of the $m$ non-distinguished labels. The subspace of skew circulations invariant under this symmetric group is one-dimensional: entries between two of the $m$ labels vanish by their transposition; entries from each of vertices 1 and 2 to the remaining labels are constant; zero row sums determine both from the entry $12$. Hence the invariant tangent space of the circulation sphere at $B_*$ is zero. By equivariance, every exact phase-scale function has gradient zero at $B_*$. This argument applies also to the opposite sign and any relabeling.
+
+The exact rescaled energy-deficit function $[\varepsilon-\|\Im Z\|_F^2/(2k)]/\varepsilon^2$ converges in $C^2$ to $c(B)$. By compactness, its maximizers must lie near the finite set of maximizers of $c(B)$ for all sufficiently small $\varepsilon$. Negative-definite Hessians persist in coordinate neighborhoods, where the exact stationary point is the unique maximum. Consequently every exact minimizer of the imaginary energy occurs at a fan direction, with exactly the symmetries stated in Theorem~\ref{main}.
+
+To calculate its energy, write $p_1=p_2=p_h$ and $p_j=p_l$ for $j\ge3$ in this paragraph only, with both positive. The equality of the first two Perron weights follows from swapping the endpoints and conjugating (this fixes $B_*$). Set $r=p_h/p_l$. The only possible imaginary entries are $Y_{12}=x$, $Y_{1j}=-y$, $Y_{2j}=y$, and the kernel equation gives $xr=my$. Real branch weights $a=1+\sqrt{1-x^2}$, $b=1+\sqrt{1-y^2}$ satisfy the quotient equations
+\[
+ (t-a)r=mb,\qquad d=2br.
+\]
+Eliminating $r$ yields $a=t-2mb^2/d$, $x=2mby/d$. With $y^2=b(2-b)$ and $x^2=a(2-a)$ this is exactly (1). At $\varepsilon=0$, $t=2(m+1)$, $d=4$, $a=b=2$. The derivative in $b$ of the left side of (1) minus its right side, treating $t$ as fixed and $a=t-2mb^2/d$, at this point equals $4m+2m^2>0$. Thus the scalar implicit-function theorem proves local uniqueness. The analytic manifold and nonzero fan direction ensure $x,y$ are positive for small positive $\varepsilon$ (up to conjugation), with $a,b\in(1,2)$. Summing their squared directed entries proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The result is an exact local minimum-energy theorem, not a global realization of these nonuniform complex Grams. The previous v1.13.0 proves the four-point minimum is a triangle, while size three has the unique equilateral near-transition type. Together these give the exact local minimum at every fixed cluster size $k\ge3$ near its upper transition. The five-point localization is computer-assisted by rational interval subdivision; no Lean proof is claimed. Odd-size maximum remains as previously proved and the sharp even-size maximum for general even $k$ remains open. Balla's matrix-projection question, the real fixed-angle theorem, classical incidence projections, and the earlier local circulation manifold are credited. Targeted searches found no equivalent penalized quartic or exact near-transition fan theorem in the sources examined; priority provisional. AI-assisted research and drafting, no Lean or external peer review.
+\end{document}

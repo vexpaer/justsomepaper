@@ -63,3 +63,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.16.0 (2026-12-30)
 [Arbitrary-defect realization](arbitrary-defect-cluster-realization/) removes regularity from the prior theorem. Classical Schur complements, Perron theory and prior weighted Walsh/moment swaps credited. Fresh targeted searches found no equivalent local-to-global statement among examined sources; provisional priority only.
+
+## v1.17.0 (2026-12-30)
+[Minimum phase energy](minimum-phase-energy/) solves the penalized fourth moment on the complete-graph circulation sphere for k≥5; k=5 computer-assisted exact rational interval localization. Transfers its equality cases to exact local phase minima, completing the minima together with prior k=3/4. Classical cycle-space projection, prior analytic manifold and Balla/JTYZZ background credited; targeted fresh search found no equivalent fan theorem. Priority provisional.

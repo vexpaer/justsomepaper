@@ -43,3 +43,6 @@ O/90 retained, provisional, same project. The inverse-dimension cap transition i
 
 ## Reassessment after v1.7.0 (2026-12-29)
 O/90 retained, provisional, same project. The inverse-dimension moving-cap loss has a logarithmic lower bound rather than only divergence. No new O count or automatic score increase. The exact fixed-cosine 1/3 and matching loss rate remain open. [Audit](logarithmic-moving-cap/AUDIT.md).
+
+## Reassessment after v1.8.0 (2026-12-29)
+O/90 retained, provisional, same project. The moving-cap loss improves from logarithmic to square-root; no additional O count or score increase. Exact fixed-angle cardinality and optimal moving-cap rate remain open.

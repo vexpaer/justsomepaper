@@ -41,3 +41,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.7.0 quantitative continuation
 [Audit](logarithmic-moving-cap/AUDIT.md): weighted uniform frame estimate, quantitative spectral moments, logarithmic cutoff controls maximum centroid energy times codimension even with an unbounded number of omitted pairs, tiny-block trace and a one-sided deficit inequality. 27,360 exact checks and six symbolic identities; not Lean.
+
+## v1.8.0 quantitative continuation
+[Audit](square-root-moving-cap/AUDIT.md): new leverage truncation relative to the original real difference span, then one-sided deficit absorption. 5,508 new exact supporting checks, 4,953,816 total across nine manuscripts. Not formalized.

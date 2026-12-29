@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.7.0 · 2026-12-29**
+**Ximing Wang · South China University of Technology · v1.8.0 · 2026-12-29**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -26,3 +26,6 @@ The [continuation](near-cap-transition/) proves divergence of the additive cardi
 
 ## v1.7.0: logarithmic moving-cap loss
 The [quantitative continuation](logarithmic-moving-cap/) proves loss at least c_epsilon log(r−1) at cap 3−(2+epsilon)/(r−1), for every fixed epsilon > 0 and sufficiently large r. No matching rate or explicit optimal constant. 27,360 exact checks, 4,948,308 total across eight manuscripts.
+
+## v1.8.0: square-root moving-cap loss
+The [new continuation](square-root-moving-cap/) strengthens the gap to Ωε(√(r−1)) via real-frame leverage truncation and one-sided centroid absorption. 5,508 new exact supporting checks; 4,953,816 total across nine manuscripts. No matching rate or optimal constant is asserted.

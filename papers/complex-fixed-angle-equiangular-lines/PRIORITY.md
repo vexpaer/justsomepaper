@@ -39,3 +39,6 @@ Targeted searches of Balla’s complex fixed-angle question, the Balla–Kučer�
 
 ## v1.7.0 (2026-12-29)
 Targeted searches of complex fixed-angle and equioverlapping moving-cap bounds located no equivalent logarithmic loss result. Reuses v1.5/v1.6 and adds quantitative spectral moments with logarithmic-scale pair selection. No global priority certification or external peer review. [Audit](logarithmic-moving-cap/AUDIT.md).
+
+## v1.8.0 (2026-12-29)
+Fresh searches for the complex moving cap and square-root loss found no equivalent result in examined sources. This improves v1.7, not a separate open-conjecture resolution. Priority remains provisional.

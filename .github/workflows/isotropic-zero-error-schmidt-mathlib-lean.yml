@@ -79,7 +79,7 @@ jobs:
               sys.exit(1)
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           count = 0
-          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\\])", audit):
+          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit):
               count += 1
               if m.group(3) is not None:
                   bad = {a.strip() for a in m.group(3).split(',') if a.strip()} - allowed

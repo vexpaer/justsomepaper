@@ -167,10 +167,7 @@ theorem zero_local_rank_le_one_inner_bound
                   · simp; ring
                   · intro k _ hki; simp [hki.symm]
                   · intro hi; exact absurd (Finset.mem_univ i) hi
-                · rw [sq, Finset.sum_mul, Finset.mul_sum]
-                  refine Finset.sum_congr rfl (fun i _ => ?_)
-                  rw [Finset.mul_sum, Finset.mul_sum]
-                  refine Finset.sum_congr rfl (fun k _ => by ring)
+                · simp only [Fin.sum_univ_three]; ring
       have hz_le : normSq3 z ≤ normSq3 v := by
         have hvu := dot3_sq_le v u
         rw [hu, mul_one] at hvu
@@ -240,7 +237,7 @@ theorem aligned_left_proj_frobenius_sq
               rw [Finset.sum_add_distrib, ← Finset.mul_sum]
         _ = 3 * (1 - r ^ 2) + r ^ 2 * 1 := by
               have hu' : ∑ i : Fin 3, (u i) ^ 2 = 1 := hu
-              rw [hu']; simp
+              rw [hu']; simp; ring
         _ = 3 - 2 * r ^ 2 := by ring
     have hw_sq : normSq3 w = (1 - r ^ 2) + r ^ 2 * (dot3 aHat u) ^ 2 := by
       unfold normSq3 dot3
@@ -277,10 +274,7 @@ theorem aligned_left_proj_frobenius_sq
                 · simp; ring
                 · intro k _ hki; simp [hki.symm]
                 · intro hi; exact absurd (Finset.mem_univ i) hi
-              · rw [sq, Finset.sum_mul, Finset.mul_sum]
-                refine Finset.sum_congr rfl (fun i _ => ?_)
-                rw [Finset.mul_sum, Finset.mul_sum]
-                refine Finset.sum_congr rfl (fun k _ => by ring)
+              · simp only [Fin.sum_univ_three]; ring
         _ = (1 - r ^ 2) + r ^ 2 * (∑ i : Fin 3, aHat i * u i) ^ 2 := by
               have ha' : ∑ i : Fin 3, (aHat i) ^ 2 = 1 := ha
               rw [ha', mul_one]
@@ -289,7 +283,7 @@ theorem aligned_left_proj_frobenius_sq
       calc
         ∑ i : Fin 3, ∑ j : Fin 3, (S' i j) ^ 2
             = ∑ i : Fin 3, ∑ j : Fin 3,
-                ((S i j) ^ 2 - 2 * (aHat i * S i j) * w j + (aHat i) ^ 2 * (w j) ^ 2) := by
+                ((S i j) ^ 2 - 2 * ((aHat i * S i j) * w j) + (aHat i) ^ 2 * (w j) ^ 2) := by
               refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by
                 dsimp [S', w]; ring))
         _ = (∑ i : Fin 3, ∑ j : Fin 3, (S i j) ^ 2) -
@@ -474,7 +468,7 @@ theorem joint_bloch_quadratic_bound
       rw [h4bP]
       have hT0 : 0 ≤ frobSq3 T := frobSq3_nonneg T
       dsimp [y, bQ]
-      nlinarith
+      nlinarith only [hcs, hx2_le, hT0]
   · -- a ≠ 0
     push Not at ha0
     have hna_pos : 0 < Real.sqrt (normSq3 a) := Real.sqrt_pos.mpr (normSq3_pos_of_ne_zero ha0)
@@ -526,7 +520,7 @@ theorem joint_bloch_quadratic_bound
       rw [h4bP]
       have hT0 : 0 ≤ frobSq3 T := frobSq3_nonneg T
       dsimp [y, bQ]
-      nlinarith
+      nlinarith only [hcs, hx2_le, hT0]
     · -- Both a ≠ 0 and b ≠ 0: pick whichever side attains max(|aHat·u|, |bHat·v|)
       push Not at hb0
       have hnb_pos : 0 < Real.sqrt (normSq3 b) := Real.sqrt_pos.mpr (normSq3_pos_of_ne_zero hb0)
@@ -576,15 +570,14 @@ theorem joint_bloch_quadratic_bound
             _ ≤ 1 * |dot3 aHat u| := by nlinarith [abs_nonneg (dot3 aHat u)]
             _ = |dot3 aHat u| := one_mul _
         have hx2_le : x ^ 2 / 4 ≤ r ^ 2 * (dot3 aHat u) ^ 2 := by
-          have hsq_le : (dot3 a u + dot3 b v) ^ 2 ≤ (dot3 aHat u) ^ 2 := by
-            have := sq_le_sq.mpr (by rwa [abs_of_nonneg (abs_nonneg _)])
-            simpa [sq_abs] using this
+          have hsq_le : (dot3 a u + dot3 b v) ^ 2 ≤ (dot3 aHat u) ^ 2 :=
+            sq_le_sq.mpr hsum_abs
           dsimp [x]
-          nlinarith [sq_nonneg r]
+          nlinarith only [hsq_le, sq_nonneg r]
         rw [h4bP]
         have hT0 : 0 ≤ frobSq3 T := frobSq3_nonneg T
         dsimp [y, bQ]
-        nlinarith
+        nlinarith only [hcs, hx2_le, hT0]
       · -- Side b attains m = |bHat · v|
         have hright := aligned_right_proj_frobenius_sq T S bHat v r hbHat_norm hv hTb_hat hSTS
         set S'' : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -599,19 +592,18 @@ theorem joint_bloch_quadratic_bound
                   rw [hdot_a, hdot_b, abs_mul, abs_mul, abs_of_nonneg hna_nonneg,
                     abs_of_nonneg hnb_nonneg]
             _ ≤ (Real.sqrt (normSq3 a) + Real.sqrt (normSq3 b)) * |dot3 bHat v| := by
-                  nlinarith
-            _ ≤ 1 * |dot3 bHat v| := by nlinarith [abs_nonneg (dot3 bHat v)]
+                  nlinarith only [hge, hna_nonneg]
+            _ ≤ 1 * |dot3 bHat v| := by nlinarith only [hsumNorm, abs_nonneg (dot3 bHat v)]
             _ = |dot3 bHat v| := one_mul _
         have hx2_le : x ^ 2 / 4 ≤ r ^ 2 * (dot3 bHat v) ^ 2 := by
-          have hsq_le : (dot3 a u + dot3 b v) ^ 2 ≤ (dot3 bHat v) ^ 2 := by
-            have := sq_le_sq.mpr (by rwa [abs_of_nonneg (abs_nonneg _)])
-            simpa [sq_abs] using this
+          have hsq_le : (dot3 a u + dot3 b v) ^ 2 ≤ (dot3 bHat v) ^ 2 :=
+            sq_le_sq.mpr hsum_abs
           dsimp [x]
-          nlinarith [sq_nonneg r]
+          nlinarith only [hsq_le, sq_nonneg r]
         rw [h4bP]
         have hT0 : 0 ≤ frobSq3 T := frobSq3_nonneg T
         dsimp [y, bQ]
-        nlinarith
+        nlinarith only [hcs, hx2_le, hT0]
 
 /-- Theorem 1 (Eq. 1 — linearized affine consequence, including the singular boundary `b_P = 4`):
 If `b_P ≤ 4`, `y² ≤ (4 - b_P)(2 - b_Q/2 - x²/4)`, and `b_Q/2 + x²/4 ≤ 2`, then for ALL `k, l ∈ ℝ`:
@@ -687,13 +679,14 @@ def walshH (j : Fin 3) (i l : Fin 4) : ℝ :=
     witnessCoeff ⟨popcount4 z + j.val, by
       fin_cases z <;> fin_cases j <;> decide⟩ * walshSign z (xor4 i l)
 
+private def swapBits4 (x : Fin 4) : Fin 4 :=
+  ⟨((x.val &&& 1) <<< 1) ||| ((x.val >>> 1) &&& 1), by
+    fin_cases x <;> decide⟩
+
 /-- The 8-element dihedral symmetry group `S₂ ⋉ (ℤ/2)²` acting on the 4 joint classical
 outcomes `{0, 1, 2, 3}` (site exchange + individual classical bit flips). -/
 def dihedralSym (g : Fin 8) (x : Fin 4) : Fin 4 :=
-  let swapped : Fin 4 :=
-    if g.val < 4 then x
-    else ⟨((x.val &&& 1) <<< 1) ||| ((x.val >>> 1) &&& 1), by
-      fin_cases x <;> decide⟩
+  let swapped : Fin 4 := if g.val < 4 then x else swapBits4 x
   let mask : Fin 4 := ⟨g.val % 4, Nat.mod_lt _ (by decide)⟩
   xor4 swapped mask
 
@@ -701,9 +694,7 @@ def dihedralSym (g : Fin 8) (x : Fin 4) : Fin 4 :=
 def dihedralSymInv (g : Fin 8) (x : Fin 4) : Fin 4 :=
   let mask : Fin 4 := ⟨g.val % 4, Nat.mod_lt _ (by decide)⟩
   let unmasked : Fin 4 := xor4 x mask
-  if g.val < 4 then unmasked
-  else ⟨((unmasked.val &&& 1) <<< 1) ||| ((unmasked.val >>> 1) &&& 1), by
-    fin_cases unmasked <;> decide⟩
+  if g.val < 4 then unmasked else swapBits4 unmasked
 
 private lemma dihedralSym_left_inv (g : Fin 8) (x : Fin 4) :
     dihedralSymInv g (dihedralSym g x) = x := by
@@ -719,6 +710,33 @@ private def dihedralEquiv (g : Fin 8) : Fin 4 ≃ Fin 4 where
   left_inv := dihedralSym_left_inv g
   right_inv := dihedralSym_right_inv g
 
+private def witnessCoeffInt : Fin 5 → ℤ
+  | 0 => 0
+  | 1 => 479
+  | 2 => 342
+  | 3 => -14
+  | 4 => -808
+
+private def walshSignInt (z d : Fin 4) : ℤ :=
+  let b0 := (z.val &&& d.val) &&& 1
+  let b1 := ((z.val &&& d.val) >>> 1) &&& 1
+  if (b0 + b1) % 2 = 0 then 1 else -1
+
+private def walshHInt (j : Fin 3) (i l : Fin 4) : ℤ :=
+  ∑ z : Fin 4,
+    witnessCoeffInt ⟨popcount4 z + j.val, by
+      fin_cases z <;> fin_cases j <;> decide⟩ * walshSignInt z (xor4 i l)
+
+private lemma walshH_eq_cast (j : Fin 3) (i l : Fin 4) :
+    walshH j i l = (walshHInt j i l : ℝ) := by
+  unfold walshH walshHInt
+  push_cast
+  refine Finset.sum_congr rfl (fun z _ => ?_)
+  congr 1
+  · fin_cases z <;> fin_cases j <;> rfl
+  · unfold walshSign walshSignInt
+    split_ifs <;> norm_num
+
 /-- Walsh matrices `H₀, H₁, H₂` are symmetric and invariant under all 8 symmetries of
 `S₂ ⋉ (ℤ/2)²` (site exchange and individual classical bit flips). -/
 theorem walshH_symm_and_dihedral_invariance :
@@ -727,11 +745,11 @@ theorem walshH_symm_and_dihedral_invariance :
       walshH j (dihedralSym g i) (dihedralSym g l) = walshH j i l) := by
   constructor
   · intro j i l
-    fin_cases j <;> fin_cases i <;> fin_cases l <;>
-      simp [walshH, Fin.sum_univ_four, witnessCoeff, popcount4, walshSign, xor4]
+    rw [walshH_eq_cast, walshH_eq_cast]
+    exact congrArg (Int.cast : ℤ → ℝ) (by revert j i l; decide)
   · intro j g i l
-    fin_cases j <;> fin_cases g <;> fin_cases i <;> fin_cases l <;>
-      simp [walshH, Fin.sum_univ_four, witnessCoeff, popcount4, walshSign, xor4, dihedralSym]
+    rw [walshH_eq_cast, walshH_eq_cast]
+    exact congrArg (Int.cast : ℤ → ℝ) (by revert j g i l; decide)
 
 /-- The 9 canonical rank-5 four-block orbit representatives. -/
 def isCanonicalOrbit (a : Fin 4 → ℕ) : Prop :=
@@ -788,15 +806,15 @@ theorem twoSite_nine_orbits_complete (a : Fin 4 → ℕ)
     ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) | ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) | ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) |
     ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) | ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) | ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩) |
     ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩
-  · left; subst h0 h1 h2 h3; rfl
-  · right; left; subst h0 h1 h2 h3; rfl
-  · right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; right; right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; right; right; right; right; left; subst h0 h1 h2 h3; rfl
-  · right; right; right; right; right; right; right; right; subst h0 h1 h2 h3; rfl
+  · left; rw [h0, h1, h2, h3]
+  · right; left; rw [h0, h1, h2, h3]
+  · right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; right; right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; right; right; right; right; left; rw [h0, h1, h2, h3]
+  · right; right; right; right; right; right; right; right; rw [h0, h1, h2, h3]
 
 /-- Gram matrix inner-product nonnegativity: If `M` is PSD (`wᵀ M w ≥ 0` for all `w`) and
 `G_{ij} = ∑_t v_{i,t} v_{j,t}` is a Gram matrix, then `⟨M, G⟩ ≥ 0`. -/
@@ -848,12 +866,12 @@ private lemma quadForm3_nonneg (a00 a01 a02 a11 a12 a22 x0 x1 x2 : ℝ)
   have hnonneg : 0 ≤ a00 * d2 * (a00 * x0 ^ 2 + a11 * x1 ^ 2 + a22 * x2 ^ 2 +
       2 * a01 * x0 * x1 + 2 * a02 * x0 * x2 + 2 * a12 * x1 * x2) := by
     rw [hid]
-    have hs1 := sq_nonneg (a00 * x0 + a01 * x1 + a02 * x2)
-    have hs2 := sq_nonneg (d2 * x1 + (a00 * a12 - a01 * a02) * x2)
-    have hs3 := sq_nonneg x2
-    have hd2 : 0 < d2 := h2
-    have hd3 : 0 < d3 := h3
-    nlinarith
+    have ht1 : 0 ≤ d2 * (a00 * x0 + a01 * x1 + a02 * x2) ^ 2 :=
+      mul_nonneg (le_of_lt h2) (sq_nonneg _)
+    have ht2 : 0 ≤ (d2 * x1 + (a00 * a12 - a01 * a02) * x2) ^ 2 := sq_nonneg _
+    have ht3 : 0 ≤ a00 * d3 * x2 ^ 2 :=
+      mul_nonneg (mul_nonneg (le_of_lt h0) (le_of_lt h3)) (sq_nonneg _)
+    linarith
   have hprod : 0 < a00 * d2 := mul_pos h0 h2
   nlinarith
 

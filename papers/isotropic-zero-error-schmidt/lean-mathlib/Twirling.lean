@@ -102,7 +102,7 @@ theorem kronConj_isoState_inv {d : ℕ} (F : ℝ) (U : Matrix (Fin d) (Fin d) �
     Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, hK, hP]
 
 theorem bellProj_fidelity_invariant {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)
-    (hL : Uᴴ * U = 1) (hR : U * Uᴴ = 1)
+    (hL : Uᴴ * U = 1) (_hR : U * Uᴴ = 1)
     (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :
     Matrix.trace (bellProj d * (kronConj U * ρ * (kronConj U)ᴴ)) =
       Matrix.trace (bellProj d * ρ) := by

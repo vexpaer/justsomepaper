@@ -3,6 +3,7 @@ import FourCopyNearBell
 import RankFiveFourToSix
 import BellOverlap
 import Twirling
+import KrausChannel
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -96,3 +97,14 @@ import Twirling
 #print axioms IsotropicZeroErrorSchmidt.Twirling.bellProj_fidelity_invariant
 #print axioms IsotropicZeroErrorSchmidt.Twirling.twirl_preserves_trace_and_fidelity
 #print axioms IsotropicZeroErrorSchmidt.Twirling.twirl_preserves_psd
+
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_preserves_hermitian
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_preserves_trace
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_preserves_psd
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_id
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_comp
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_dual_pairing
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.krausMap_unital_preserves_one
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.trace_mul_pureState
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.probSimplex_isCompact
+#print axioms IsotropicZeroErrorSchmidt.KrausChannel.probSimplex_linear_exists_max

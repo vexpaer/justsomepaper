@@ -100,10 +100,11 @@ theorem sqrt_parity_threshold_lt_iff {o e : ℝ} (ho : 0 ≤ o) (he : 0 ≤ e) :
   have hno : 0 ≤ Real.sqrt (2 * o) := Real.sqrt_nonneg _
   have hne : 0 ≤ Real.sqrt e := Real.sqrt_nonneg _
   have hprod : 2 * Real.sqrt (2 * o) * Real.sqrt e = Real.sqrt (8 * o * e) := by
-    rw [show 8 * o * e = (2 * o) * e * 2 ^ 2 by ring,
-      Real.sqrt_mul (by nlinarith), Real.sqrt_mul (by linarith),
-      Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
-    ring
+    rw [mul_assoc, ← Real.sqrt_mul (by linarith : (0 : ℝ) ≤ 2 * o),
+      show (2 : ℝ) * Real.sqrt (2 * o * e) = Real.sqrt (2 ^ 2) * Real.sqrt (2 * o * e) by
+        rw [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)],
+      ← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2 ^ 2)]
+    congr 1; ring
   constructor
   · intro hlt
     have hsum_sq : (Real.sqrt (2 * o) + Real.sqrt e) ^ 2 < 1 := by nlinarith
@@ -128,10 +129,11 @@ theorem sqrt_parity_threshold_le_iff {o e : ℝ} (ho : 0 ≤ o) (he : 0 ≤ e) :
   have hno : 0 ≤ Real.sqrt (2 * o) := Real.sqrt_nonneg _
   have hne : 0 ≤ Real.sqrt e := Real.sqrt_nonneg _
   have hprod : 2 * Real.sqrt (2 * o) * Real.sqrt e = Real.sqrt (8 * o * e) := by
-    rw [show 8 * o * e = (2 * o) * e * 2 ^ 2 by ring,
-      Real.sqrt_mul (by nlinarith), Real.sqrt_mul (by linarith),
-      Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
-    ring
+    rw [mul_assoc, ← Real.sqrt_mul (by linarith : (0 : ℝ) ≤ 2 * o),
+      show (2 : ℝ) * Real.sqrt (2 * o * e) = Real.sqrt (2 ^ 2) * Real.sqrt (2 * o * e) by
+        rw [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)],
+      ← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2 ^ 2)]
+    congr 1; ring
   constructor
   · intro hle
     have hsum_sq : (Real.sqrt (2 * o) + Real.sqrt e) ^ 2 ≤ 1 := by nlinarith

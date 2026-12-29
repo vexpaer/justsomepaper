@@ -1,0 +1,42 @@
+3 classical sites: 504 patterns, 19 orbits
+  00000122 10584001/500
+  00000221 8612001/500
+  00001112 21168009/1000
+  00010112 2235126/125
+  00010121 8612003/500
+  00010220 4668001/500
+  00011012 9488003/500
+  00011111 21195757/1000
+  00011120 7516003/500
+  00012002 7516001/500
+  00012011 9488003/500
+  00012020 9488001/500
+  00012110 1961126/125
+  00021110 15032009/1000
+  00022001 8392001/500
+  00111101 9416319/500
+  00111200 8392003/500
+  01101002 756126/125
+  01101011 7516007/500
+maximum exact upper 21195757/1000
+2 classical sites: 48 patterns, 8 orbits
+  0014 10584031/500
+  0023 21430873/1000
+  0113 4744049/250
+  0122 21671649/1000
+  0131 19162013/1000
+  0140 9488031/500
+  0221 9964117/500
+  0230 2101668/125
+maximum exact upper 21671649/1000
+odd n 3 rank-three sparse projectors: 10 exact checks of full sector formulas
+odd n 5 rank-three sparse projectors: 10 exact checks of full sector formulas
+odd n 7 rank-three sparse projectors: 10 exact checks of full sector formulas
+odd n 9 rank-three sparse projectors: 10 exact checks of full sector formulas
+odd n 11 rank-three sparse projectors: 10 exact checks of full sector formulas
+odd n 3 zero-Bloch spin-flip family: 5 full exact checks
+odd n 5 zero-Bloch spin-flip family: 5 full exact checks
+odd n 7 zero-Bloch spin-flip family: 5 full exact checks
+odd n 9 zero-Bloch spin-flip family: 5 full exact checks
+odd n 11 zero-Bloch spin-flip family: 5 full exact checks
+target > 21692, class bounds < 21196 or < 21672. All 6794 exact assertions PASS.

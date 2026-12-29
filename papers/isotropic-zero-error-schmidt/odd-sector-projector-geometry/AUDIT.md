@@ -1,0 +1,7 @@
+# Scope and exact audit
+
+- Rank-three projector region is fully analytic for every odd n≥3, and complementary rank follows by Pauli-trace negation. Fixed flat spectrum is an essential assumption, unlike general-state sector-length work of Wyderka–Gühne (arXiv:1905.06928). Targeted searches found no equivalent fixed-spectrum odd-sector frontier; priority remains provisional.
+- Prior parent Bell projector reduction and independent numerical separating direction credited. Abylkairov PC-91289 addresses a different, rank-three four-copy endpoint; no external theorem or code is ascribed to the author.
+- cq3dual.json and cq2dual.json contain integer numerators /1000 of dual certificates. They were generated with independent numerical optimization; validity follows solely from rational positive Schur pivots and strict bounds in verify.py. No direct numerical optimality claim for these two classes.
+- Exact rational sparse construction checks for odd n=3,5,7,9,11 and every listed sample; full rank-three region follows from proof, not sampling. 504 three-classical rank patterns (19 orbits), 48 two-classical zero-block patterns (8 orbits). 4,368 five-point cube vertices. 6,794 exact assertions passed.
+- Important unresolved case: two classical sites with all four outcomes nonzero (rank pattern 1,1,1,2), or more general nonclassical rank-five projectors. Numerical relaxed Gram problem remains insufficient. No blanket exclusion of the equal four-copy rank-five endpoint, no full cutoff, no Lean verified.

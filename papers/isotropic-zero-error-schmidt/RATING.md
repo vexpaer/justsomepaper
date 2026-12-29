@@ -94,3 +94,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-29 reassessment after positive Bell grid witnesses
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New supplement](positive-bell-grid-witnesses/) extends positive complementary-moment support to any block count and proves strict three-moment obstructions with exact SN-six heterogeneous regions. The earlier two-block reduction and Costa Rico–Wolf majorization are credited, not counted as new breakthroughs. The equal four-copy rank-five cutoff remains open; prior O gate and review caveats unchanged, no new Lean or external review.
+
+## 2026-12-29 reassessment after exact odd-sector projector geometry
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [New analytic and exact-certificate supplement](odd-sector-projector-geometry/AUDIT.md) completely characterizes the one-body/odd-sector region on all odd qubit counts at flat rank three and complementary rank. Three restricted classes of four-copy rank-five endpoint projectors are strictly excluded, with quantitative necessary coherence and ensemble-weight constraints. Material theoretical strengthening, but not a complete unrestricted endpoint or independent O admission. General sector-length prior results and the separate external rank-three four-copy endpoint are credited; no new Lean or expert review. The original O gate remains provisional without score inflation.

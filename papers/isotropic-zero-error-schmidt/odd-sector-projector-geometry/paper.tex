@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.73in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact Odd-Sector Geometry of Rank-Three Projectors and Restricted Four-Copy Rank-Five Obstructions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+For rank-three projectors on any odd number $n\ge3$ of qubits, we characterize exactly the attainable joint values of the one-body Pauli sector length and the sum of odd sector lengths. The result is sharp for all allowed values and extends to the complementary rank. For three qubits it determines the entire sector-length region at this fixed flat spectrum. Applied to the four-copy rank-five Bell-saturation problem, it excludes all projectors supported on a pure local qubit. Two additional exact, rationally certified obstructions exclude projectors classical on three local qubits, and projectors classical on two with an empty joint classical outcome. A quantitative lower bound on nonclassical coherence in any putative Bell-endpoint decomposition follows. The unrestricted four-copy endpoint remains open.
+\end{abstract}
+
+\section{Conventions and exact projector geometry}
+For a rank-$k$ orthogonal projector $P$ on $n$ qubits, write
+\[
+ A_j(P)=\sum_{\mathrm{wt}(W)=j}|\operatorname{Tr}(PW)|^2,
+ \qquad O(P)=\sum_{j\ \mathrm{odd}} A_j(P).
+\]
+Here $W$ ranges over Hermitian Pauli strings with no phase labels, and $A_0=k^2$, $\sum_j A_j=2^n k$. Sector lengths are invariant under local unitaries; our normalization is for the unnormalized projector, not a density operator. General sector-length constraints for two and three qubits were studied by Wyderka and G\"uhne \cite{wg}; below the additional fixed flat-spectrum hypothesis is essential.
+
+\begin{theorem}[Exact region]
+Let $n\ge3$ be odd, $D=2^n$, $m=n-2$. For rank-three projectors $P$, the attainable pairs $(b,o)=(A_1(P),O(P))$ are exactly
+\[
+ \boxed{\quad o=\frac D2+D s^2,\qquad 0\le b\le m(1+2s)^2+2,\quad 0\le s\le1.\quad}
+\]
+The same holds for rank-$D-3$ projectors, with unchanged positive-weight sector lengths.
+\end{theorem}
+\begin{proof}
+Let $T=(iY)^{\otimes n}K$, with $K$ complex conjugation in the computational basis. This antiunitary has $T^2=-I$. Set $\widetilde P=TPT^{-1}$ and $X=P-\widetilde P$. The compression between $\operatorname{ran} P$ and its antiunitary image is a complex skew-symmetric $3\times3$ matrix with singular values $\rho,\rho,0$, where $0\le\rho\le1$. Indeed, writing its three upper-triangular entries as a complex three-vector gives squared singular values $\|v\|^2,\|v\|^2,0$ by direct multiplication. Principal-angle two-plane decomposition of the two orthogonal projections therefore gives the nonzero eigenvalues of $X$ (with zero entries allowed)
+\[
+ 1,s,s,-s,-s,-1,\qquad s=\sqrt{1-\rho^2}.
+\]
+For completeness, a pair of rank-one projectors onto unit vectors of overlap $\rho$ has difference with eigenvalues $\pm\sqrt{1-\rho^2}$ on their span; applying this to the principal pairs gives the asserted spectrum, with coincident directions contributing zeros.
+
+Spin flip negates each odd Pauli string and fixes each even one, whence
+\[
+ \|X\|_F^2=\frac4D O(P)=2+4s^2.
+\]
+Choose single-qubit bases so that the one-body Pauli vectors of $P$ point along the positive $Z$ direction, with lengths $a_1\ge\cdots\ge a_n\ge0$ after relabeling. Put
+\[
+ L=\frac2D\sum_i a_i Z_i,\qquad b=\sum_i a_i^2.
+\]
+The Pauli expansion gives $\operatorname{Tr}(XL)=\|L\|_F^2=4b/D$. With $S=\sum_i a_i$, the three largest eigenvalues of $L$ are $(2/D)S,(2/D)(S-2a_n),(2/D)(S-2a_{n-1})$: the cheapest one- and two-bit flips give this order, including ties. They are nonnegative for $n\ge3$, and the three smallest are their negatives. The Hermitian trace rearrangement inequality and Cauchy--Schwarz yield
+\begin{align*}
+ b&\le (1+2s)\sum_{i=1}^{n-2}a_i+a_{n-1}+a_n\\
+ &\le \sqrt{m(1+2s)^2+2}\sqrt b.
+\end{align*}
+This proves necessity, also at $b=0$.
+
+To attain the upper endpoint, let $c=\sqrt{(1+s)/2}$, $d=\sqrt{(1-s)/2}$ and span the three mutually orthogonal vectors
+\[
+ |0^m\rangle|00\rangle,\quad
+ (c|0^m\rangle+d|1^m\rangle)|01\rangle,\quad
+ (c|0^m\rangle-d|1^m\rangle)|10\rangle .
+\]
+Every one of the first $m$ qubits has one-body vector length $1+2s$ (for $m=1$ the opposite transverse terms cancel), and the last two lengths equal one. As $m$ is odd, the spin-flip overlap matrix has a single skew pair of magnitude $2cd=\rho$ and one zero direction. Thus $b=m(1+2s)^2+2$ at the specified $o$.
+
+To attain $b=0$ at that same $o$, choose three distinct computational complement pairs indexed by $x,y,z$ and write $g_w^\pm=(|w\rangle\pm|\bar w\rangle)/\sqrt2$. Use orthonormal vectors
+\[
+ g_z^+,\quad g_x^+,\quad \rho T g_x^+ + i s g_y^-.
+\]
+Again the spin-flip compression has singular values $\rho,\rho,0$. All three local Pauli vectors vanish: each individual GHZ vector has maximally mixed one-site reductions, the mixed last vector has both constituents in the minus eigenspace of $X^{\otimes n}_{\mathrm{Pauli}}$, so local $Y,Z$ have zero expectation, while local $X$ has real matrix elements and the relative imaginary phase kills the cross term. (The symbol $X^{\otimes n}_{\mathrm{Pauli}}$ here means the tensor product of the Pauli $X$, not the projector difference.)
+
+These endpoint examples can be joined while preserving $s$. To see this explicitly, any two frames of the indicated form can be written as $\{u,\rho Tu+s v,w\}$ with $u,Tu,v,Tv,w,Tw$ orthonormal when $s>0$, up to a phase on a frame vector; at $s=0$ omit $v,Tv$. For the upper-endpoint construction choose $u$ in the $01$ line, $w$ in the $00$ line, and subtract the $Tu$ component of the $10$ vector to obtain $v$ after normalization; the overlap facts above show orthogonality to the remaining paired vectors. For the zero-endpoint construction the same form is displayed already. Every such paired frame extends by choosing further $T$-pairs in its orthogonal complement. The unitary sending one extended paired basis to the other commutes with $T$. It is connected to the identity through unitaries commuting with $T$: pair its conjugate eigenvalues and interpolate their opposite arguments; on the $-1$ eigenspace choose orthonormal $T$-pairs and arguments $\pm\pi$. The $+1$ subspace needs no interpolation. Thus along this continuous path the overlap spectrum and $o$ remain fixed, while $b$ takes every value between its endpoints. Finally $I-P$ negates each nonidentity Pauli trace, proving the complementary-rank statement.
+\end{proof}
+
+\begin{corollary}
+For $0\le b\le9n-16$, the exact lower and upper values of $O(P)-b$ are
+\[
+ \frac D2+D\left(\max\left\{0,\frac{\sqrt{\max(0,(b-2)/m)}-1}{2}\right\}\right)^2-b,
+ \qquad \frac{3D}{2}-b.
+\]
+Every intermediate value occurs. In particular on three qubits the entire $(A_1,A_2,A_3)$ region for ranks three and five is determined by Theorem 1 and the purity sum, and on $6\le b\le11$,
+\[
+ A_3^{\min}=(\sqrt{b-2}-2)^2.
+\]
+For $0\le b\le3$ the lower branch is $4-b$; the square-root branch applies throughout $3\le b\le11$.
+\end{corollary}
+For three qubits and $\alpha,\beta\ge0$,
+\[
+ \max_{\operatorname{rank}P=3\text{ or }5}
+ \bigl(\alpha A_1(P)-\beta A_3(P)\bigr)
+ =
+ \begin{cases}
+ 11\alpha-\beta,&\beta\le3\alpha,\\
+ 2\alpha+4\alpha\beta/(\beta-\alpha),&\beta>3\alpha .
+ \end{cases}
+\]
+Indeed $b\le6$ contributes at most $6\alpha$; for $b\ge6$ set $t=\sqrt{b-2}\in[2,3]$ and maximize the concave or monotone quadratic $\alpha(t^2+2)-\beta(t-2)^2$. The construction attains the boundary for every $t$ in that interval.
+
+\section{Restricted signed four-copy witnesses}
+The parent paper reduces Bell saturation to convex mixtures of rank-five orthogonal projectors on four qubits, by equality in the Hilbert--Schmidt rank bound. At the equal-fidelity Bell endpoint $f=5^{1/4}/2$, such a mixture must have mean sector lengths $A_j=80\binom4j f^{4-j}(1-f)^j$. Define the signed functional
+\[
+ \Phi(P)=479 A_1(P)+342 A_2(P)-14 A_3(P)-808 A_4(P).
+\]
+The target mean is strictly larger than $21692$ by exact rational bounds $0.74767439<f<0.74767440$. This direction was selected by the parent's earlier numerical projector search, not by a claim of an unrestricted certified witness.
+
+\begin{theorem}[Three restricted classes]
+The following upper bounds hold for four-qubit rank-five projectors:
+\begin{enumerate}
+ \item If a local factor is pure (the projector is $|v\rangle\langle v|\otimes R$), then $\Phi\le21168$, with equality possible.
+ \item If the projector is block-diagonal in product bases on any three local factors, then $\Phi<21196$.
+ \item If the projector is block-diagonal on any two local factors and one joint classical outcome has zero projector block, then $\Phi<21672$.
+\end{enumerate}
+Here the basis and selected factors may depend on the projector.
+\end{theorem}
+\begin{proof}
+For (1), let $B_j=A_j(R)$ on the three unpinned qubits. The tensor product formula gives
+\[
+ \Phi=11975+821 B_1+328 B_2-822 B_3
+ =16895+493 B_1-1150 B_3 .
+\]
+The exact support formula with $\alpha=493,\beta=1150<3\alpha$ proves the claim, attained by the $s=1$ construction at complementary rank five.
+
+For (2) and (3), let $l$ denote the number of classical sites (three or two). In a product basis $P=\bigoplus_{x\in\{0,1\}^l}P_x$ and $a_x=\operatorname{rank}P_x$. Write $c_0=0,c_1=479,c_2=342,c_3=-14,c_4=-808$. Introduce the integer symmetric matrices
+\[
+ H_j(x,y)=\sum_{z\in\{0,1\}^l}c_{|z|+j}(-1)^{z\cdot(x+y)}.
+\]
+For each active-sector weight $j$, let $G_j$ be the real Gram matrix of Pauli trace vectors of the blocks. Walsh orthogonality yields the exact identity
+\[
+ \Phi=a^\top H_0a+\sum_{j\ge1}\langle H_j,G_j\rangle .
+\]
+
+When $l=3$, a block is a zero, rank-one or identity qubit projector; its weight-one vector vanishes except at rank one, where its norm is one. Thus $G_1\succeq0$ with unit diagonal on precisely those indices. For every orbit of the rank pattern, the accompanying rational vector $y$ satisfies
+\[
+ \operatorname{diag}(y)-H_1|_{a=1}\succ0,
+ \qquad a^\top H_0a+\sum y_i<21196 .
+\]
+There are 504 rank patterns of sum five and 19 orbits under classical bit flips and coordinate permutations. Positive definiteness is verified by exact Schur pivots; the maximum certified upper value is $21195.757$. For (3), each remaining block is two-qubit. At rank $r_i\in\{1,2,3\}$, the squared vector norms satisfy
+\[
+ (G_1)_{ii}+(G_2)_{ii}=h_i=4r_i-r_i^2,
+ \qquad (G_1)_{ii}\le U_i=
+ \begin{cases}2&r_i=1,3,\\4&r_i=2.\end{cases}
+\]
+For a rank-two projector the two local Bloch lengths $u,v$ obey $u+v\le2$ by the top-two eigenvalue sum of $Z\otimes I+I\otimes Z$, so $u^2+v^2\le4$; rank one and its complement give the other bound. Rank zero or four gives zero nonidentity vector. For each pair of active blocks, the overlap of two projectors is between $\max(0,r_i+r_j-4)$ and $\min(r_i,r_j)$. Hence
+\[
+ L_{ij}=4\max(0,r_i+r_j-4)-r_ir_j
+ \le(G_1+G_2)_{ij}\le
+ 4\min(r_i,r_j)-r_ir_j=V_{ij}.
+\]
+Use matrices restricted to active blocks, and rational dual vectors $y$, $z\ge0$, $p,q\ge0$ with symmetric $M_{ij}=(p_{ij}-q_{ij})/2$ off diagonal and $M_{ii}=0$. If
+\[
+ \operatorname{diag}(y+z)+M-H_1\succ0,\qquad
+ \operatorname{diag}(y)+M-H_2\succ0,
+\]
+then positivity of $G_1,G_2$ gives the upper bound
+\[
+ a^\top H_0 a+y\cdot h+z\cdot U+
+ \sum_{i<j}(p_{ij}V_{ij}-q_{ij} L_{ij}).
+\]
+The attached certificate enumerates all 48 patterns with a zero block, in eight orbits, with verified strict upper bounds at most $21671.649$. All entries are terminating decimals represented by integers divided by 1000; the exact verifier uses only rational arithmetic. Numerical solver convergence is not an assumption of the inequalities. This proves (3).
+\end{proof}
+The only omitted rank pattern when exactly two sites are classical is $(1,1,1,2)$ up to permutations; it is not excluded by the certificate. It is also possible that a projector cannot be simultaneously diagonalized on even two local sites. Neither situation is settled here.
+
+\section{A quantitative necessary coherence condition}
+For a local product pinching $\mathcal E$ on three sites, put $B=\mathcal E(P)$, $R=P-B$ and $\delta=\|R\|_F^2$. Define $\Phi'$ by shifting all nonidentity coefficients by $808$, hence a nonnegative quadratic form with maximum coefficient $1287$. Since $0\le B\le I$ and $\operatorname{Tr}B=5$, within its blocks it is a convex combination of commuting rank-five projectors (the eigenvalue hypersimplex). By convexity, Theorem 2(2) and orthogonality of complementary Pauli coefficient sets for $B,R$,
+\[
+ \Phi(P)+808\cdot55=\Phi'(P)=\Phi'(B)+\Phi'(R)
+ \le21196+808\cdot55+16\cdot1287\delta.
+\]
+Thus any putative endpoint decomposition must have mean $\delta>496/20592$ for \emph{every} choice of the three-site pinching on each component, including component-dependent minimizing choices. If axes are aligned with the three local Bloch vectors the discarded weight-one coefficients vanish, improving the mean bound to $496/18400$.
+
+For another consequence, $A_1(P)\le36$: diagonalize the one-body marginals and maximize the convex squared biases over the trace-five diagonal hypersimplex. Its 4368 vertices are five-element subsets of the four-cube; the exact verifier computes their maximum. Hence $\Phi(P)\le342\cdot55+137\cdot36=23742$ on all rank-five projectors. Any hypothetical ensemble must put strictly more than $496/(23742-21196)>19.4\%$ of its weight outside the three-classical-site class, and more than $20/(23742-21672)>0.9\%$ outside the union of all three restricted classes. These assertions concern projector ensembles at the exact Bell endpoint, not arbitrary approximate rank-five states. No universal upper bound on the unrestricted endpoint or its neighboring fidelity interval is inferred.
+
+\paragraph{Verification and scope.}
+The exact verifier independently calculates all Pauli sector values for sparse rational witnesses at odd $n=3,5,7,9,11$, checks the zero-Bloch family and the full rational dual certificates, and verifies the algebraic endpoint bracket. There are 6,794 exact assertions. The proof is analytic for every odd $n$ and does not extrapolate from these finite checks. The rank-five conditions are strict restricted-class results; the parent four-copy endpoint remains open. AI-assisted research; no Lean verification or external review.
+
+\begin{thebibliography}{9}
+\bibitem{wg} N. Wyderka and O. G\"uhne, Characterizing quantum states via sector lengths, J. Phys. A 53, 345302 (2020), \url{https://arxiv.org/abs/1905.06928}.
+\bibitem{parent} X. Wang, Isotropic zero-error Schmidt number, prior projector stability, rank-five finite-resource results and positive Bell-grid witnesses, \url{https://github.com/vexpaer/justsomepaper/tree/287d92b5896359fe0f76cfeab60b605afe73ebf5/papers/isotropic-zero-error-schmidt}.
+\bibitem{other} Y. Sultan Abylkairov, distinct four-copy rank-three endpoint, Physics Commons PC-91289, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12347}.
+\end{thebibliography}
+\end{document}

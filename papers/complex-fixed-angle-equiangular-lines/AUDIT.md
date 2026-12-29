@@ -65,3 +65,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.15.0 near-complete regular-deletion audit
 [Audit](regular-deletion-cluster-realization/AUDIT.md): exact weighted degeneracy, fourth-moment selector, swap cancellation and projected Schur positivity. 7,411 exact assertions, including 780 scalar rational sufficient-order certificates, and 26 distinct numerical checks (10 strict finite successes; some smaller orders failed). Cumulative 6,699,921. No Lean.
+
+## v1.16.0 arbitrary-defect audit
+[Audit](arbitrary-defect-cluster-realization/AUDIT.md): exact Schur complement for every defect, weighted quotient degeneracy, uniform strict positivity and rational size certificate. 42,760 exact assertions, 39 uniform finite-order certificates, 16 numerical checks (6 strict successes, all failures retained). 6,742,681 cumulative. No Lean.

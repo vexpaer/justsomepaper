@@ -1,0 +1,9 @@
+# Independent algebraic and scope audit
+
+- Verify the Perron equation T=2(b+S), Bp=T1; positive p is normalized to one on the unchanged clique.
+- The upper left Schur complement is exactly C=B-(T/S)J, PSD of rank a-1 and Cp=0; its diagonal is t-2b/S regardless of regularity.
+- Factor C, rotate its factor columns for weighted diagonalization. The new Z factor is explicit; direct multiplication gives the three Gram blocks and Z^T P Z = TI. Crucially the low row values are constant only for Z; the full low Perron vector need not be constant. All cross terms vanish by Y^Tp=0.
+- Swap the a-1 low columns into zero-sum Hadamard columns. Recheck D_LL and D_LH exactly including the exchanged contribution; off-diagonal constant equals v0 t plus u^2 zeta b F0. Project indicator vectors before estimating the rank-two high error. Symmetric and antisymmetric side matrices give the correct global positivity condition. Weyl perturbation uses the second-smallest eigenvalue, not the zero kernel eigenvalue; normalized kernel angle bound supplies the compressed lower bound. Strict coefficient from F0 ensures positive Schur margin.
+- All threshold bounds use worst-case e and maximum degree for arbitrary simple defects. The certificate is sufficient, not minimal, and no enumeration of all graphs of order 40 is claimed.
+- Exact replay: 42,760 assertions, 1,498 rational surrogate graphs (b is rational here, only scalar algebra tested), 39 uniform integer-order rational certificates. Supplementary integer-order numeric replays: 16 actual nonregular graphs at specified orders, 6 strictly positive; 10 failures retained. The proof is independent of optimizer output.
+- Verified local-to-global implication reuses the prior weighted Walsh theorem; no new proof of unrestricted arbitrary small clusters, nonuniform complex circulation, or exact finite integer cardinality. No separate O admission.

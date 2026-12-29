@@ -1,0 +1,114 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Arbitrary Fixed Defects in Globally Realizable Near-Complete Equiangular Clusters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The preceding regular-deletion construction extends to every fixed simple defect graph, without a regularity hypothesis. A weighted Schur factorization shows that the entire large quotient sector has exactly degenerate weighted eigenvalues even when the Perron weights of deleted-edge vertices differ. A Hadamard fourth-moment selector and a zero-column exchange then give strict constant-sector positivity, with a rational sufficient-size certificate uniform over all defect graphs of the same order. This proves global realization of the corresponding real limiting clusters in asymptotically optimal complex fixed-angle families, at each individual angle, along an infinite sequence of clique orders.
+\end{abstract}
+\section{Statement and input}
+Use the parent normalization: a local limiting residual Gram has diagonal $t$, off-diagonal entries $0$ or $-2$ in the real case, and the common angle is $\alpha=(1+t)^{-1}$. A global realization of a $k$-point cluster means exact equiangular families with this local limiting Gram and limiting number of lines per dimension $2k/(k-1)$ in the range $2(k-2)<t\le2(k-1)$.
+\begin{theorem}
+Fix any simple graph $F$ on $a\ge2$ labels, not necessarily regular. Let $G_b$ be the complete graph on $k=a+b$ vertices with precisely the edges of $F$ deleted on the first $a$ labels. Put $t=2\rho(G_b)$ and $A=tI-2M(G_b)$, where $M$ is adjacency. There is a power of two $b_0=b_0(a)$ such that for all sufficiently large $b=b_0 4^j$, the real Gram $A$ is globally realized at its own fixed angle $\alpha=(1+t)^{-1}$. The sufficient threshold on $b$ may be chosen uniformly over every $F$ of order $a$.
+\end{theorem}
+We use two results from the preceding continuations. The weighted Walsh criterion (v1.13.0) states: if $A=XX^T$ has positive kernel $p$ and $X^T\operatorname{diag}(p)X$ is diagonal, and a permutation $\pi$ of the factor columns yields a square-product matrix
+\[
+ D=\sum_i (x_i\circ x_i)(x_{\pi(i)}\circ x_{\pi(i)})^T
+\]
+such that $\begin{pmatrix}A&-D/2\\-D^T/2&A\end{pmatrix}$ is positive definite on $\one_{2k}^{\perp}$, then global realization follows (in fixed core order $L$, with $2Lqk$ lines and dimension at most $L(q-1)(k-1)+2Lk$, as the independent Hadamard order $q\to\infty$). The fourth-moment selector (v1.15.0) supplies a normalized real Hadamard $H_0$ of power-of-two order $b_0$, having a zero column sum and normalized fourth moment $F_0$ of its column sums satisfying $|F_0-a^2|<a$. Tensoring $H_0$ with $((J_4-2I)/2)^{\otimes j}$ yields a normalized Hadamard $H$ of order $b=b_0 4^j$; its column sums $s=H^T\one_b$ have $\sum s_i^2=b$, $\sum s_i^4=bF_0$, bounded absolute values and at least $4^j$ zeros. These are prior inputs, including the sign-flip proof and small-order constructions of the selector.
+\section{The exact Schur factor, without regularity}
+Write $T=t+2$, let $F$ also denote the $a$ by $a$ adjacency matrix of the defect, and put $B=TI_a+2F$. In block form,
+\[
+ A=\begin{pmatrix}B-2J_a&-2J_{a,b}\\-2J_{b,a}&TI_b-2J_b\end{pmatrix}.
+\]
+Since $G_b$ is connected for $b>0$, Perron--Frobenius yields $A\succeq0$ of rank $k-1$ and a positive null vector $(p,\one_b)$, the last $b$ entries being equal by symmetry. Put $S=\one_a^Tp$. The equations are
+\[
+ T=2(b+S),\qquad Bp=T\one_a.\tag{1}
+\]
+In particular, $0<p_i\le1$, and $p_i\ge1-2\Delta/T$, where $\Delta$ is the maximum defect degree. With $e=|E(F)|$, averaging degrees gives
+\[
+ 2k-4e/k\le T\le2k,qquad a-2e/k\le S\le a.\tag{2}
+\]
+All constants in the subsequent estimates are uniform for fixed $a$. For large $b$, $S=a+O(b^{-1})$, $T=2b+2a+O(b^{-1})$ and $2(k-2)<t\le2(k-1)$.
+
+The lower-right block is positive definite, with eigenvalues $T$ and $2S$. Its Schur complement is
+\[
+ C=B-2J_a-(2b/S)J_a=B-(T/S)J_a.\tag{3}
+\]
+It is positive semidefinite of rank $a-1$ and $Cp=0$. Take any factor $Y$ with $YY^T=C$, and rotate its columns orthogonally to diagonalize $Y^T\operatorname{diag}(p)Y$. It has $Y^Tp=0$ and its row squared norms are the common value $t-2b/S$, because the defect has zero diagonal. Pad these columns by zeros on the last $b$ labels.
+
+For the remaining $b$ columns set
+\[
+ q=\sqrt T,\quad u=(q+\sqrt{2S})/b,\quad
+ Z_L=\sqrt{2/S}\,\one_a s^T,\quad Z_H=qH-u\one_b s^T.
+\]
+Since $Hs=\one_b$, $\|s\|^2=b$ and $q-bu=-\sqrt{2S}$, the exact products are
+\[
+ Z_LZ_L^T=(2b/S)J_a,\quad Z_LZ_H^T=-2J_{a,b},\quad
+ Z_HZ_H^T=TI_b-2J_b.
+\]
+Consequently the concatenation $X=(\binom{Y}{0}\mid\binom{Z_L}{Z_H})$ factors $A$. Crucially, with $P=\operatorname{diag}(p,\one_b)$,
+\[
+ Z_H^TZ_H=TI_b-2ss^T,\quad
+ Z_L^T\operatorname{diag}(p)Z_L=2ss^T,
+ \qquad Z^TPZ=TI_b.\tag{4}
+\]
+The cross product of the two column groups vanishes for the $P$-inner product by $Y^Tp=0$. Thus the weighted degeneracy is exact for \emph{every} defect, even with distinct low-label Perron weights. The unweighted spectrum of the defect need not have a constant eigenvector. Replacing that assumption by (3) is the essential new step.
+\section{Uniform strict positivity}
+Let $m=a-1$. Exchange the $m$ columns of the padded $Y$ factor with distinct zero-sum columns of $Z$, and pair all remaining columns with themselves. The resulting involution yields a symmetric $D$. Write $\zeta=2/S$, $\ell_j=\zeta s_j^2$ and $V=Z_H^{\circ2}$. Exactly,
+\[
+ V=\one_b v^T+E,\quad v_j=T/b+u^2s_j^2,\quad
+ E=-2qu H\operatorname{diag}(s).
+\]
+Thus $\|E\|=O(1)$, $v_j=2+O(1/b)$, and on exchanged zero-sum columns the squared high part is $(T/b)\one_b$, with no low part. Let $I$ denote the unexchanged high columns and $v_0=T/b$. The swapped contribution uses only the common row sum $t-2b/S$ of the squared $Y$ factor. Hence
+\begin{align*}
+ D_{LL}&=(\zeta^2 b F_0)J_a,\\
+ D_{LH}&=zJ_{a,b}+\one_a(E\ell)^T,
+ & z&=v_0t+u^2\zeta bF_0,\\
+ D_{HH}&=cJ_b+\one_bg^T+g\one_b^T+E_IE_I^T,
+ &c&=\|v_I\|^2,\quad g=E_Iv_I .
+\end{align*}
+Here $c=4b+O(1)$, $z=4b+O(1)$, $\|E\ell\|,\|g\|=O(\sqrt b)$, and $\zeta^2 b F_0=4bF_0/a^2+O(1)$. Let $Q$ be the orthogonal projection onto $\one_k^\perp$, and $\mathcal J_a$ the low embedded all-one square. Therefore
+\[
+ D=cJ_k+\left(4b(F_0/a^2-1)+O(1)\right)\mathcal J_a+R,
+ \quad \|R\|=O(b),\quad\|QRQ\|=O(\sqrt b).
+\]
+For the compressed estimate use $\|Q\one_H\|=\|Q\one_L\|=\sqrt{ab/k}\le\sqrt a$, with $\one_H,\one_L$ the group indicator vectors. This bounds the two constant-coefficient differences and the high rank-two cross term; the remaining terms already have norm $O(\sqrt b)$ or less.
+
+The second-smallest eigenvalue of $A=T I_k-2J_k+2\operatorname{diag}(F,0)$ is at least $T-2\Delta$ by Weyl perturbation. The positive kernel differs from the constant vector by $O(1/b)$ in unnormalized Euclidean norm, so $A$ restricted to $\one_k^\perp$ has lower bound $2b-O(1)$. In contrast,
+\[
+ \|QDQ\|\le 4b|F_0-a^2|/a+O(\sqrt b).
+\]
+The selector gives strict order-$b$ gaps for $A-D/2$ and $A+D/2$ compressed to $\one_k^\perp$. The latter matrix is positive on the entire space: its constant-direction quadratic form is $ck/2+O(b)=2b^2+O(b)$, and its coupling to the orthogonal complement is $O(b)$. The resulting Schur loss is $O(1)$, dominated by the order-$b$ gap. Symmetric and antisymmetric side coordinates now give exactly the weighted Walsh criterion. For each such $b$ fix the Gram and angle, then send the separate core order to infinity.
+
+\section{Uniform rational threshold}
+The same calculation yields a sufficient-size test independent of the actual defect. Use $T_-=2k-2a(a-1)/k$, $T_+=2k$, $S_-=a-a(a-1)/k$, $S_+=a$, and $\Delta\le a-1$. Bound $v_0=T/b$, $\zeta=2/S$ and $u^2\le2(T+2S)/b^2$ by these positive intervals. The exact expressions
+\[
+ c=(b-m)v_0^2+2v_0u^2 b+u^4bF_0,\quad
+ l=\zeta^2bF_0,\quad z=v_0t+u^2\zeta bF_0
+\]
+give interval bounds $c_\pm,l_\pm,z_\pm$. Write $d$ for an upper bound on $|l-c|$, $f$ for an upper bound on $|z-c|$, and $e_0\ge2\max_j|s_j|\sqrt{Tu^2}$. Set
+\[
+ g_*=e_0\sqrt{c_+},\quad h_*=e_0\sqrt{l_+},\quad
+ R_0=2af+2\sqrt a(g_*+h_*)+e_0^2,
+\quad R_1=2\sqrt{ab}f+2\sqrt a h_*+2\sqrt b g_*+e_0^2 .
+\]
+Square roots may be rounded upward rationally. An admissible lower eigenvalue bound on the compressed $A$ is
+\[
+ \lambda_-=(T_--2(a-1))\left(1-\frac ab\left(\frac{2(a-1)}{T_-}\right)^2\right)
+\]
+because the constant-orthogonal component of the normalized kernel has squared norm at most $a(2\Delta/T)^2/b$. An upper bound on $\|A\|$ is $\lambda_+=T_++2(a-1)$. Sufficient tests are
+\[
+ \mu=\lambda_--(ad+R_0)/2>0,\quad
+ L=c_- k/2-(ad+R_1)/2>0,\quad
+ \mu L>(\lambda_++(ad+R_1)/2)^2 .
+\]
+They are rational, conservative, and hold eventually by the preceding estimates. The companion verifier certifies specific orders for $2\le a\le40$ and all defect graphs simultaneously, not by numerical eigensolver or sampling. It also checks Schur identities on exact rational surrogate parameters and replays actual finite nonregular graphs numerically. Neither these tests nor the result assert minimal clique sizes.
+
+\paragraph{Scope and priority.}
+Classical Perron--Frobenius theory, Schur complements, Hadamard and bent-function methods, Jiang--Tidor--Yao--Zhang--Zhao's real fixed-angle theorem, Balla's complex fixed-angle question, and the preceding weighted criterion and regular-deletion proof are credited. This is an extension of the prior project, not a separate resolution of the unrestricted finite-cardinality problem. Fresh targeted literature searches found no matching arbitrary fixed-defect local-realization statement among sources examined; priority remains provisional. Arbitrary cluster graphs at small order, nonuniform complex circulations, and unrestricted exact finite cardinalities are still open. AI-assisted research and drafting; no Lean verification or external peer review.
+\end{document}

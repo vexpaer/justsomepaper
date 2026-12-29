@@ -60,3 +60,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.15.0 (2026-12-30)
 [Regular-deletion realization](regular-deletion-cluster-realization/) extends small nonuniform real local examples to any fixed regular defect in an expanding complete graph. Classical Boolean moments, normalized Hadamard theory, spectral graph methods and previous parent weighted criterion credited. Specific kernel-weighted degeneracy and moment-swapped local-to-global argument are scoped contributions; targeted searches found no equivalent theorem, priority remains provisional.
+
+## v1.16.0 (2026-12-30)
+[Arbitrary-defect realization](arbitrary-defect-cluster-realization/) removes regularity from the prior theorem. Classical Schur complements, Perron theory and prior weighted Walsh/moment swaps credited. Fresh targeted searches found no equivalent local-to-global statement among examined sources; provisional priority only.

@@ -67,3 +67,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Paired Walsh flat-
 
 ## Reassessment after v1.15.0 (2026-12-30)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Regular-deletion clusters](regular-deletion-cluster-realization/) provide an infinite-order nonuniform real family with arbitrary fixed regular defects and rigorous sufficient size certificates. A structural extension, no separate O count, points inflation, Lean or external review; unrestricted integer cardinalities remain open.
+
+## Reassessment after v1.16.0 (2026-12-30)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Arbitrary-defect realization](arbitrary-defect-cluster-realization/) removes regularity and supplies a uniform rational threshold for all fixed simple graphs. Structural extension, no new O count, extra points, Lean or external review. General nonuniform complex and unrestricted integer problems remain open.

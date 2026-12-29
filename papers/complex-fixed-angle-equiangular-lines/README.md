@@ -50,3 +50,6 @@ The [new continuation](paired-walsh-flat-mode-realization/) globally realizes al
 
 ## v1.15.0: arbitrary fixed regular deletions
 The [new continuation](regular-deletion-cluster-realization/) proves global realizability at its own fixed angle of every real cluster obtained by deleting any fixed regular graph from a sufficiently large complete graph along explicit power-of-four clique orders. Kernel-weighted quotient degeneracy, a Hadamard column-sum fourth-moment selector, and zero-column swaps certify the entire infinite-order family, including every fixed deleted matching. 7,411 exact assertions, 780 explicit rational sufficient-order certificates, 6,699,921 cumulative across sixteen manuscripts. Unrestricted exact integer cardinality remains open.
+
+## v1.16.0: arbitrary fixed defects, without regularity
+The [new continuation](arbitrary-defect-cluster-realization/) proves global realization at each fixed angle for every simple fixed defect graph deleted from a sufficiently large complete graph. A weighted Schur factorization preserves exact quotient degeneracy with nonuniform Perron weights, and the rational threshold works uniformly over all graphs of a given defect size. 42,760 new exact checks, 39 uniform finite-order certificates, 6,742,681 cumulative across seventeen manuscripts. No unrestricted exact integer cardinality claim.

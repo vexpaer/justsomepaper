@@ -10469,7 +10469,7 @@
         "method_innovation": 5
       },
       "total": 90,
-      "basis": "All fixed complex Hermitian angles: complete leading cardinality/dimension coefficient; matching exact-modulus construction all cluster orders, weighted spectral atom bound allowing dense weights, asymptotic extremizer clusters and sharp bounded-length real/complex growth. Balla 2025 exact eventual question remains open at integer precision; no Zauner resolution. Independent internal analytic proof pass plus exact supporting checks; prior-art review provisional and no Lean.",
+      "basis": "All fixed complex Hermitian angles: complete leading cardinality/dimension coefficient; matching exact-modulus construction all cluster orders, weighted spectral atom bound allowing dense weights, asymptotic extremizer clusters and sharp bounded-length real/complex growth. Dec29 addendum proves exact eventual 2r−1 for every fixed 1/2<α<1, exact bounded-length 2r for 1<K<2 (2r−1 if all squared norms >1), and improved boundary 3r−1 upper plus dependent-triple classification. Other exact cosines and Zauner remain open. Independent internal analytic proof pass plus exact supporting checks; prior-art review provisional and no Lean.",
       "gate_checks": {
         "A": true,
         "E": true,

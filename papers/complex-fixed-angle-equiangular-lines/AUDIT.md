@@ -18,3 +18,7 @@ A separate proof pass reconstructed the argument from the original definitions a
 
 ## Optional numerical mode sanity check
 The separate `numerical.py` uses the actual independently indexed Walsh construction at composite order k=6 and h=4096. It reports a failed small choice M=8,N=128,t=9 (minimum aggregate eigenvalue −0.05867), and two successful larger choices M=8,N=256 (minimum aggregate eigenvalue 1.593745 at t=9 and 1.462138 at t=10). These are floating-point checks of the reduced sectors, not exact finite certificates, and the theorem uses the analytic estimates rather than them.
+
+
+## v1.1.0 separate internal proof audit
+See [large-cosine exact continuation](large-cosine-exact/AUDIT.md). Exact supporting arithmetic count is 57,307 additional; numerical fixed-point results are explicitly separated from proof. The original v1.0.0 proof and checks are preserved above.

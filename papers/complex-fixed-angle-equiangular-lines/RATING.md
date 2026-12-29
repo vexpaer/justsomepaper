@@ -20,3 +20,7 @@
 - A and E gates pass; O gate **provisional pass**, conditional on mathematical validity and priority. No claim of peer review or global novelty. See [proof audit](AUDIT.md) and [nearest prior work](PRIORITY.md). No Lean claim. The internal O.W.L. rating is not an external award.
 
 This assessment uses a separate mathematical audit and literature check after the initial derivation. It is not external expert review. Any verified earlier equivalent result or proof gap requires reassessment.
+
+
+## Reassessment after v1.1.0 (2026-12-29)
+O/90 retained, provisional. This is the same project, not a second O count. The addendum establishes the exact eventual integer cardinality for a whole cosine interval, improves the boundary and gives exact bounded-length cardinality. This reinforces the original O eligibility through a stronger match to the public exact question, and demonstrates an independent reusable Fourier contraction construction; the original component scores are retained conservatively rather than increased automatically. Remaining angles at integer precision and the unrestricted boundary are open. See [addendum assessment and audit](large-cosine-exact/AUDIT.md).

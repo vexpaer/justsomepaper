@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\title{Exact Eventual Cardinality of Complex Equiangular Lines at Large Hermitian Cosines}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $1/2<\alpha<1$, the largest number of complex lines in $\C^r$ with pairwise common Hermitian cosine $\alpha$ is exactly $2r-1$ for all sufficiently large $r$. This strengthens the leading asymptotic coefficient in our preceding work and settles the exact eventual fixed-angle question posed by Balla for this interval. The upper bound follows directly from a uniform row bound for a nonnegative matrix associated with the matrix-projection argument. The lower bound works in every sufficiently large dimension, not merely a sequence of Hadamard orders: a circulant skew complex structure with small entries and small nonconstant Fourier coefficients of its entrywise square gives a contracting fixed-point construction of an exact-modulus Gram matrix. At the boundary $\alpha=1/2$ we improve the eventual upper bound to $3r-1$ and prove the sharp bound $3r-3$ whenever the configuration contains a linearly dependent triple and has more than nine lines. The full boundary problem and the exact cardinality at smaller cosines remain open. We also obtain the exact eventual maximum $2r$ for complex equioverlapping vectors with nonunit squared norms bounded above by any fixed $1<K<2$, or $2r-1$ if all squared norms exceed one.
+\end{abstract}
+\section{Statements}
+Let $N_\alpha^\C(r)$ be the largest size of a set of lines represented by unit vectors with $|\langle v_i,v_j\rangle|=\alpha$ for distinct indices. Balla \cite{Balla}, concluding item 7, asks about the exact large-dimensional analogue of the real fixed-angle theorem of Jiang, Tidor, Yao, Zhang and Zhao \cite{JTYZZ}. The following is a partial resolution in the angle parameter but an exact cardinality theorem within its stated interval.
+\begin{theorem}\label{exact}
+For every fixed $1/2<\alpha<1$, there is $r_0(\alpha)$ such that
+\[
+N_\alpha^\C(r)=2r-1\qquad(r\ge r_0(\alpha)).
+\]
+In fact, for every fixed $0<\alpha<1$, the lower bound $N_\alpha^\C(r)\ge 2r-1$ holds for all sufficiently large $r$.
+\end{theorem}
+We write $K=1/\alpha=1+t$ and rescale the vectors to squared norm $K$ and distinct overlap moduli one. Our earlier full-angle asymptotic manuscript \cite{Wang} gives the leading coefficient in the entire interval. We use the same projection identity, but avoid a spectral limit in the large-cosine case. Existing large complex line constructions at dimension-dependent angles, for example \cite{JW}, do not imply the theorem.
+\section{Upper bound}
+Put $w=(K^2-1)^{-1}$, $W=nw$, and let $\lambda$ be the largest eigenvalue of $A=w V^*V$ for the matrix of rescaled vectors. The trace identities are $\tr A=KW$ and $\tr A^2=W(W+1)$. We recall the projection estimate with all scalings.
+\begin{lemma}\label{proj}
+For a unit top eigenvector $u$ of $wVV^*$, orient each $v_i$ so that $c_i=u^*v_i\ge0$. Then
+\[
+\lambda=W+O_K(1),\qquad f_i:=c_i^2\ge f_*:=\frac{\lambda-K}{\lambda^2/(W+1)-1}=1+O_K(W^{-1}).
+\]
+Here and below $n$ tends to infinity with $K$ fixed.
+\end{lemma}
+\begin{proof}
+Let $x$ be a unit top eigenvector of $A$, and $y=\sqrt w Vx$. The Hilbert--Schmidt Gram of $v_jv_j^*$ is $w^{-1}I+J$, with inverse $wI-w^2J/(W+1)$. Projecting $yv_i^*$ onto their span and comparing squared Frobenius norms gives
+\[
+K\ge\lambda\left(1+\frac{|x_i|^2}{w}\left[1-\frac{\lambda^2}{W+1}\right]\right).
+\]
+Indeed the inner products of $yv_i^*$ with those projectors are $\lambda x_j(v_i^*v_j)/\sqrt w$, up to consistent conjugation; the squared moduli sum to $(\lambda^2/w)(1+(K^2-1)|x_i|^2)$, while the squared modulus of their sum is $\lambda^4 |x_i|^2/w^3$. Summing the displayed inequality after multiplication by $w$ yields
+$\lambda^2\ge(W+1)(W+1-KW/\lambda)$.
+Also $\lambda\ge(W+1)/K$ from the trace moments. Thus $W(W+1)-\lambda^2=O_K(W)$, proving the first assertion. Since $f_i=\lambda|x_i|^2/w$, rearrangement gives the second; the denominator is positive for large $n$.
+\end{proof}
+Set $z_i=v_i-c_i u$. Then $\sum_j c_jz_j=0$, and the exact identities
+\[
+\|z_i\|^2=K-f_i,\qquad
+w\sum_j|z_i^*z_j|^2=W+1-\lambda f_i
+\]
+follow from the top eigendirection equation. Let $H=w\operatorname{Re}((c_i c_j z_i^*z_j)_{ij})$. This is real positive semidefinite of rank at most $2(r-1)$. As in \cite{Wang}, expanding $|c_ic_j+z_i^*z_j|^2=1$ gives
+\[
+\begin{gathered}H=D-N+F,\qquad D_{ii}=\tfrac12(1-w(K-f_i)^2),\\
+N_{ij}=\tfrac w2|z_i^*z_j|^2\ (i\ne j),\quad N_{ii}=0,\qquad F=\tfrac w2(\one\one^T-ff^T).\end{gathered}
+\]
+Unlike an entrywise uniform approximation to $f_i$, only its lower bound is needed here. From the lemma,
+\[
+D_{ii}\ge\frac{1}{t+2}-O_K(W^{-1}).
+\]
+Moreover, the exact row sum of $N$ is
+\[
+2\sum_jN_{ij}=W+1-\lambda f_i-w(K-f_i)^2.
+\]
+The right side decreases on $[f_*,K]$ for large $n$, since its derivative is $-\lambda+2w(K-f_i)<0$. We have
+\[
+\lambda f_*=(W+1)\frac{1-K/\lambda}{1-(W+1)/\lambda^2}
+=W+2-K+O_K(W^{-1}).
+\]
+Therefore uniformly in $i$,
+\[
+\sum_j N_{ij}\le\frac12(t-wt^2)+O_K(W^{-1})
+=\frac{t(t+1)}{2(t+2)}+O_K(W^{-1}).
+\]
+For the nonnegative symmetric $C=D^{-1/2}ND^{-1/2}$, its row sums and spectral norm are at most $t(t+1)/2+O_K(W^{-1})$. When $0<t<1$, this is strictly less than one for large $n$. Hence $D-N$ is positive definite. Adding the positive rank-one term of $F$ and subtracting its negative rank-one term can create at most one zero eigenvalue. Indeed $H\one=0$ from $\sum_jc_jz_j=0$, so $\rank H=n-1$. We get $n\le2r-1$. This proves the eventual upper bound, since any bounded $n$ is also below $2r-1$ for large $r$.
+\section{Exact-modulus lower bound in every large dimension}
+We work on the cyclic group $\mathbb Z/n$ for odd $n$, and use the Fourier convention $\widehat a(k)=\sum_d a(d)e^{-2\pi i kd/n}$. All arrays below are first rows of circulant matrices under a consistent convention; their product is convolution, and the Fourier coefficients give the eigenvalues (reversing the convention merely permutes them).
+\begin{lemma}\label{flat}
+For every sufficiently large odd $n$, there is a real odd array $j$, $j(0)=0$, with
+\[
+\widehat j(0)=0,\quad \widehat j(k)=i\sigma_k\ (k\ne0),\quad
+\sigma_k\in\{-1,1\},\quad \sigma_{-k}=-\sigma_k,
+\]
+and
+\[
+\mu:=\max_d|j(d)|=O(\sqrt{\log n/n}),\quad
+\max_{k\ne0}|\widehat{j^2}(k)|=O(\sqrt{\log n/n}),\quad
+\sum_d j(d)^2=1-1/n.
+\]
+The square in $j^2$ is entrywise.
+\end{lemma}
+\begin{proof}
+Choose the $(n-1)/2$ independent signs for the positive representatives uniformly at random and put $\sigma_0=0$. Fourier inversion pairs conjugates, giving a real odd $j$; Parseval gives its exact squared norm. Each $j(d)$ is a sum of independent centered variables with magnitudes at most $2/n$. Hoeffding's inequality and a union bound show the first uniform estimate with probability tending to one for a large fixed constant.
+For the second, the convolution identity is
+\[
+\widehat{j^2}(k)=-\frac1n\sum_{s\in\mathbb Z/n}\sigma_s\sigma_{k-s}.
+\]
+For $k\ne0$ its expectation is $-1/n$: a nonzero product has nonzero expectation only if $s=k-s$ (unique since $n$ is odd), as $s=-(k-s)$ would imply $k=0$. Changing one independent sign changes at most four summands, each by at most two, so the total change is at most $8/n$. The bounded differences inequality and another union bound yield the claimed uniform estimate with probability tending to one. In particular a simultaneous choice exists for every large odd $n$. No primality or Hadamard order assumption is used.
+\end{proof}
+Fix such a $j$ and start with $a_0(0)=K$, $a_0(d)=1$ for $d\ne0$. For a real even $a$ with $a(0)=K$, put $b=a*j$. This is real odd. Define
+\[
+T(a)(0)=K,\qquad T(a)(d)=\sqrt{1-b(d)^2}\quad(d\ne0).
+\]
+Use the Euclidean norm on rows. Convolution with $j$ has norm one, since its Fourier multipliers have moduli one except at zero. Also $a_0*j=tj$. On the closed ball $\|a-a_0\|_2\le R=2t^2\mu$ in the affine space of real even rows with fixed diagonal, we have
+\[
+\|b\|_\infty\le(t+2t^2)\mu.
+\]
+For large $n$ this is less than $1/2$. The derivative of $\sqrt{1-x^2}$ on this interval is bounded in magnitude by $L=2(t+2t^2)\mu=o(1)$. Hence $T$ is $L$-Lipschitz in Euclidean norm there. Also
+\[
+\|T(a_0)-a_0\|_2\le t^2\|j^2\|_2\le t^2\mu=R/2,
+\]
+using $1-\sqrt{1-x^2}\le x^2$ and Parseval. Thus for large $n$, $L<1/2$ and $T$ maps this complete ball into itself. Banach's theorem gives a real even fixed point $a$. Writing $a_1=T(a_0)$, the stronger estimate $\|a-a_1\|_2\le LR=O_t(\mu^2)$ will ensure positive Fourier eigenvalues.
+Indeed entrywise Taylor expansion gives
+\[
+a_1=a_0-\frac{t^2}{2}j^2+e,\qquad
+\sum_d|e(d)|\le C_t\sum_d |j(d)|^4=O_t(\mu^2).
+\]
+This includes $d=0$, where $j(0)=0$. By Lemma \ref{flat}, uniformly at nonzero frequencies, $\widehat a_1(k)=t+O_t(\sqrt{\log n/n})$; also $\widehat a_1(0)=n+t-t^2(1-1/n)/2+O_t(\mu^2)$. Finally, for every frequency,
+\[
+|\widehat a(k)-\widehat a_1(k)|\le \sqrt n\|a-a_1\|_2
+=O_t(\log n/\sqrt n)=o(1).
+\]
+It follows that every $\widehat a(k)>0$ for large $n$.
+Now take the Hermitian circulant Gram with row $g=a+ib$, $b=a*j$. Its diagonal is $K$, and all off-diagonal moduli are exactly one by the fixed-point identity. Its Fourier eigenvalues are
+\[
+\widehat g(0)=\widehat a(0)>0,\qquad
+\widehat g(k)=\widehat a(k)(1-\sigma_k)\quad(k\ne0).
+\]
+Thus it is positive semidefinite of exact rank $(n+1)/2$. Factoring it and normalizing its columns produces $n$ lines with cosine $1/K$. Taking $n=2r-1$ proves the claimed lower bound for every sufficiently large $r$ and completes Theorem \ref{exact}. The construction is exact (the fixed point is a real limit), not a claim based on rounding a numerical Gram.
+
+\section{Variable lengths: an exact complex bounded-norm theorem}
+This exact complex bound strengthens the bounded-length growth question of Balla--Ku\v{c}er\'{a}k--Shu~\cite{BKS} in the complex analogue studied in \cite{Wang}.
+\begin{theorem}
+Fix $1<K<2$. Among complex vectors in $\C^r$ with $|v_i^*v_j|=1$ for distinct indices, squared norms at most $K$, and no squared norm equal to one, the maximum cardinality for all sufficiently large $r$ is $2r$. If all squared norms are required to exceed one, the exact eventual maximum is $2r-1$.
+\end{theorem}
+\begin{proof}
+First suppose all $a_i=\|v_i\|^2>1$. The tiny norm gap $a_i-1$ need not be bounded away from zero. Set $w_i=(a_i^2-1)^{-1}$, $W=\sum_iw_i$, and $A=\operatorname{diag}(\sqrt w)V^*V\operatorname{diag}(\sqrt w)$. Its trace is at most $KW$ and its squared trace moment is $W(W+1)$. The weighted form of the projection calculation in Lemma \ref{proj} uses the projector Gram $\operatorname{diag}(w_i^{-1})+J$, whose inverse is $\operatorname{diag}(w_i)-(w_iw_j)_{ij}/(W+1)$. It gives
+\[
+ a_i\ge\lambda-f_i(\lambda^2/(W+1)-1),\qquad
+ \lambda^2\ge (W+1)\left(W+1-\frac{\sum_iw_i a_i}{\lambda}\right).
+\]
+Indeed with $y=V\operatorname{diag}(\sqrt w)x$, the weighted squared overlap sum is $\lambda^2(1+|x_i|^2/w_i)$ and the squared weighted inner product sum is $\lambda^4|x_i|^2/w_i$; its coefficient in the inverse Gram is $1/(W+1)$. Divide by $\lambda$, and use $f_i=\lambda|x_i|^2/w_i$. As before $\lambda=W+O_K(1)$ and
+\[
+f_i\ge f_{*,i}=\frac{\lambda-a_i}{\lambda^2/(W+1)-1}
+=1+O_K(W^{-1}),\qquad
+\lambda f_{*,i}=W+2-a_i+O_K(W^{-1})
+\]
+uniformly in $i$. For $z_i=v_i-c_i u$, the weighted row bound is $\sum_jw_j|z_i^*z_j|^2=W+1-\lambda f_i$, and the weighted real residual Gram has the same decomposition $D-N+F$ with $D_i=(1-w_i(a_i-f_i)^2)/2$, $N_{ij}=\sqrt{w_iw_j}|z_i^*z_j|^2/2$ for $i\ne j$, $N_{ii}=0$, and $F=(UU^T-PP^T)/2$, $U_i=\sqrt{w_i}$, $P_i=\sqrt{w_i}f_i$.
+
+Write $t_i=a_i-1\in(0,K-1]$. Uniformly,
+\[
+ w_i(a_i-f_{*,i})^2=w_i t_i^2+O_K(W^{-1})=\frac{t_i}{t_i+2}+O_K(W^{-1}),
+\]
+because $w_i t_i\le1/2$ and $w_i\le W$. This is why no lower norm gap is needed. In particular all $D_i$ are bounded below by a fixed positive constant. Let $C=D^{-1/2}ND^{-1/2}$ and test it on the positive vector $q_i=\sqrt{w_iD_i}$. Its weighted row ratio is
+\[
+ \frac{(Cq)_i}{q_i}=
+ \frac{W+1-\lambda f_i-w_i(a_i-f_i)^2}{1-w_i(a_i-f_i)^2}.
+\]
+On $[f_{*,i},a_i]$ the numerator decreases for large $W$ (since $w_i(a_i-f_{*,i})=O_K(1)$) and the positive denominator increases. Bounding the numerator at $f_{*,i}$ and the denominator from below there gives
+\[
+\rho(C)\le\max_i\frac{t_i-t_i/(t_i+2)+O_K(W^{-1})}
+{1-t_i/(t_i+2)+O_K(W^{-1})}
+\le \frac{(K-1)K}{2}+O_K(W^{-1})<1.
+\]
+The first inequality follows from similarity by $\operatorname{diag}(q)$ and the nonnegative maximum-row-sum bound. Thus $D-N$ is positive definite and, as before, the real residual Gram has nullity at most one and rank at most $2(r-1)$. So $n\le2r-1$ when every squared norm exceeds one, for all sufficiently large $r$ (bounded $W$ also bounds $n$). The earlier circulant construction of $2r-1$ vectors all with squared norm $K$ attains this.
+
+At most one vector can have squared norm below one, by Cauchy--Schwarz. Deleting it leaves the previous upper bound, so $n\le2r$. To attain this, choose the constructed $n'=2r-1$ vectors with squared norm $K$ and Gram $G$. Its constant frequency has eigenvalue
+$\widehat g(0)=n'+t-t^2/2+o(1)>n'$.
+Consequently the vectors admit a common unit projection direction with all components equal to $c=\sqrt{\widehat g(0)/n'}>1$: take the normalized image of the constant eigenvector. Adjoin the vector $u/c$ in this direction. It has squared norm strictly below one and inner product modulus exactly one with each original vector. This establishes the exact maximum $2r$ without increasing dimension.
+\end{proof}
+
+\section{The boundary $\alpha=1/2$}
+\begin{theorem}\label{boundary}
+For large $r$, $3r-3\le N_{1/2}^\C(r)\le3r-1$. Moreover any family with $n>9$ containing a linearly dependent triple has $n\le3(r-1)$. If equality holds in this last bound, up to unitary equivalence and phases it is the union of $r-1$ trines $u+\omega^j z_i$ with a shared unit vector $u$, mutually orthonormal unit $z_i\perp u$, and $j=0,1,2$, before normalizing by $\sqrt2$.
+\end{theorem}
+\begin{proof}
+For $K=2$, $W=n/3$, Lemma \ref{proj}'s summed inequality reads
+$p(\lambda)=\lambda^3-(W+1)^2\lambda+2W(W+1)\ge0$.
+Take $s=2+\sqrt{(W-2)^2-1}=W-\delta$ where
+$\delta=1/(W-2+\sqrt{(W-2)^2-1})$. Then
+$p(s)=(6W-14)\delta-4<0$ for $W\ge6$ because $\delta<1/(2W-5)$. Both $s$ and $\lambda$ are $W+O(1)$ so $p$ is strictly increasing on their connecting interval for large $W$. Hence $\lambda>s$. Residual trace Cauchy--Schwarz gives
+\[
+r-1\ge\frac{(2W-\lambda)^2}{W(W+1)-\lambda^2}>W-1.
+\]
+The strict inequality follows on expanding the difference between the numerator and $(W-1)$ times the denominator: it equals $W[(\lambda-2)^2-(W-2)^2+1]>0$. (The denominator is positive because at least two different lines occur.) Therefore $n<3r$, giving the integer upper bound. The construction $u+\omega^jz_i$ gives the lower bound.
+
+For a dependent triple, its $3\times3$ Gram has diagonal two, unit off-diagonal moduli, and determinant $2+2\operatorname{Re}(g_{12}g_{23}g_{31})=0$. Hence after rephasing its off-diagonal entries can all be $-1$. Equivalently, after further phase choices and a unitary isometry, the triple is $u+\omega^j z$, $j=0,1,2$, with $u,z$ orthonormal. For any external vector $v$, put $c=u^*v$, $d=z^*v$. The three conditions $|c+\omega^{-j}d|^2=1$ imply $|c|^2+|d|^2=1$ and $\overline c d=0$ by Fourier inversion. Thus $v$ has projection of norm one in either $\C u$ or $\C z$, and a unit residual perpendicular to their span. If both classes of outside vectors are nonempty, every residual across classes must have inner product of modulus one (the projected parts are orthogonal). Equality in Cauchy--Schwarz makes all residuals collinear. In each class, after orienting the projected part, the residual phase differences must be among $\pm2\pi/3$; hence at most three vectors per class. Together with the original triple this gives at most nine lines.
+
+If $n>9$, only one class occurs. Reorient the original triple so that all $n$ vectors have a common unit component, say $u$, and unit residuals $y_i\perp u$. Their real residual Gram is $I-C$ with $C_{ii}=0$, $C_{ij}=|y_i^*y_j|^2/2\in[0,1/2]$. Since $I-C\succeq0$, each nonnegative connected block has largest eigenvalue at most one; its eigenvalue one, if present, is simple by Perron--Frobenius and its order must be at least three by the row cap. Thus the real residual rank is at least $2n/3$ and at most $2(r-1)$. In equality all blocks have three vertices and row cap is saturated: for a three-vertex block, comparison with $(J_3-I_3)/2$ and strict Perron monotonicity forces every entry to be $1/2$. The corresponding residuals are collinear and form a trine; different blocks are orthogonal because $|y_i^*y_j|^2=0$. This proves the classification.
+\end{proof}
+The exact value at the boundary without the dependent-triple hypothesis is not settled here. In particular nothing in this argument proves that all large extremizers contain an exact dependent triple; asymptotic near-trines do not suffice.
+\paragraph{Verification and attribution.} This work was AI-assisted. The analytic proofs are separate from the supplied computational replay, which checks finite integer sign identities and numerically illustrates the fixed point. No formal Lean verification, external peer review or globally certified priority is claimed.
+\begin{thebibliography}{9}
+\bibitem{Balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620; \href{https://arxiv.org/abs/2110.15842}{arXiv:2110.15842}.
+\bibitem{JTYZZ} Z. Jiang, J. Tidor, Y. Yao, S. Zhang, Y. Zhao, Equiangular lines with a fixed angle, Ann. Math. 194 (2021), 729--743.
+\bibitem{JW} J. Jedwab, A. Wiebe, Large sets of complex and real equiangular lines, J. Combin. Theory Ser. A 134 (2015), 98--102; \href{https://arxiv.org/abs/1501.05395}{arXiv:1501.05395}.
+\bibitem{BKS} Balla--Ku\v{c}er\'{a}k--Shu, Graph Laplacians and equioverlapping vectors, SampTA 2025, \href{https://igorballa.com/Talks/laplacians_equioverlapping.pdf}{slides}, p. 13.
+\bibitem{Wang} X. Wang, The asymptotic number of complex equiangular lines at every fixed Hermitian angle, v1.0.0 (2026), \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.0.0}{repository release}.
+\end{thebibliography}
+\end{document}

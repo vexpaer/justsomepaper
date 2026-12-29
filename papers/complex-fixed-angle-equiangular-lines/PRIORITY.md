@@ -51,3 +51,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.12.0 (2026-12-30)
 [Global triple realization](global-triple-realization/) resolves the individual local-to-global realization question for all admissible optimal three-point shapes; classical Hadamard and prior local geometry tools credited. Targeted searches found no equivalent nonuniform fixed-angle realization. Mixed types, general cluster sizes and exact unrestricted integer cardinalities remain open; priority provisional.
+
+## v1.13.0 (2026-12-30)
+[Weighted four-point realization](weighted-four-point-realization/) proves a new weighted kernel cancellation criterion and global realizability of every real four-point type, plus exact local energy extremes near the upper transition. Targeted literature check found prior fixed-angle projection and tight-frame constructions, not the stated nonuniform realization or exact energy interval. Priority provisional, not exhaustive.

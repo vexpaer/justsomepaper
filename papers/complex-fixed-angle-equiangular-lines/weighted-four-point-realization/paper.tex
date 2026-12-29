@@ -1,0 +1,124 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Weighted Walsh Realization of Nonuniform Four-Point Clusters and Sharp Four-Point Phase Energies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend the fixed-angle local-to-global realization theorem beyond three-point clusters. A weighted Walsh construction handles distinct real cluster Grams with nonuniform positive kernels: the weighted diagonalization cancels the entire second-moment error on the kernel directions, and a small skew correction repairs the fourth moment. Together with an explicit single-core reflection certificate, this realizes every real four-point admissible cluster (the paw, diamond and simplex). Independently we determine the exact maximum and minimum imaginary Gram energy throughout a neighborhood of the upper four-point transition: the directed four-cycle and the single directed triangle attain the two endpoints. These are structural results for asymptotically optimal families and local Grams, not the unresolved unrestricted integer cardinality.
+\end{abstract}
+\section{Weighted Walsh realization criterion}
+Use the parent normalization: squared norms $1+t$, off-diagonal overlap moduli one. A real admissible $k\ge3$-point cluster Gram $A$ is positive semidefinite, has diagonal $t$, off-diagonal entries zero or $-2$, and rank $d=k-1$ with positive unit kernel vector $p$. Let $A'$ be another such Gram, with unit kernel $p'$. Write $A=XX^T$, $A'=X'X'^T$, choosing real $k\times d$ factors so that $X^T\operatorname{diag}(p)X$ and $X'^T\operatorname{diag}(p')X'$ are diagonal (orthogonal changes of coordinates suffice). Permutations of these columns are allowed. Denote column $i$ of each factor by $x_i,x'_i$. Put
+\[
+ D_0=\sum_{i=1}^d (x_i\circ x_i)(x'_i\circ x'_i)^T,
+ \qquad H=\begin{pmatrix}A&-D_0/2\\-D_0^T/2&A'\end{pmatrix}.
+\]
+Here $\circ$ denotes entrywise product.
+\begin{theorem}\label{weighted}
+If $H$ is strictly positive on $\mathbf1_{2k}^{\perp}$, there are exact equiangular families of $2Lqk$ vectors of rank at most $L(q-1)d+2Lk$, where $L$ is fixed and $q\to\infty$ along a Hadamard subsequence. Their limiting residual clusters are $A,A'$ in equal proportions. In the parent optimal $k$-cluster range the asymptotic ratio is optimal.
+\end{theorem}
+\begin{proof}
+Take $L$ to be a sufficiently large power of two, and choose $d$ linearly independent elements $s_i$ of $\mathbb F_L$ over $\mathbb F_2$. Let $U_i(a,b)=L^{-1/2}(-1)^{\operatorname{Tr}(s_i ab)}$ for $a,b\in\mathbb F_L$. Each is real orthogonal. Define the $k\times k$ blocks
+\[
+ B_{ab}=\sum_{i=1}^d U_i(a,b)x_ix_i'^T .
+\]
+On the label subspace orthogonal to the kernels, the full cross matrix $B$ is a normalized isometry between $I_L\otimes A$ and $I_L\otimes A'$: factor it as $(I_L\otimes X)\,\mathcal U\,(I_L\otimes X')^T$, where $\mathcal U$ is the direct sum of the $U_i$ after reindexing. It kills the local kernels on either side, and all entries are $O_k(L^{-1/2})$.
+
+Put $\eta=L^{-1/2}$. Entrywise products of $m$ factors $U_i$ are constant $L^{-m/2}$ if every multiplicity is even. Otherwise they are $L^{-m/2}$ times a nontrivial Walsh matrix of norm $\sqrt L$, by independence of the $s_i$. In particular
+\[
+ B^{\circ2}= (J_L/L)\otimes D_0+E_2,\quad \|E_2\|=O_k(\eta),\qquad
+ B^{\circ4}= (J_L/L^2)\otimes D_4+E_4,\quad \|E_4\|=O_k(\eta/L),
+\]
+for a bounded label matrix $D_4$ obtained from the even-multiplicity terms. Crucially, the diagonal weighted Gram condition implies $p^T(x_i\circ x_j)=0$ for $i\ne j$, and similarly on the primed side. Thus $E_2$ annihilates all local kernel directions on the right and on the left; this is exact, not a norm approximation. Indeed every nonconstant square term has two different channel indices.
+
+Choose a normalized real Hadamard core $H_0$ of order $q=h-1$, obtained by deleting the all-one first row and column of a Hadamard matrix of order $h$. Then $H_0\mathbf1=H_0^T\mathbf1=-\mathbf1$ and $H_0H_0^T=hI-J_q$. There are two sides, each indexed by $(a,j,u)$ with macro index $a$, core index $j$ and label $u$. Same-side diagonal cluster blocks are $J_k+A$ or $J_k+A'$. Distinct core indices with identical macro index use $J_k$. For distinct macro indices we will use a small correction independent of core indices; for now use $J_k$. The cross block entries are those of
+\[
+ J_q\otimes \sqrt{1-B^{\circ2}/h}+i\,H_0\otimes B/\sqrt h
+\]
+with the square root entrywise and with factors reindexed by macro, core and label. Each cross overlap has modulus one. The adjoint gives the other block. Diagonal entries are $1+t$. All corrections below will preserve these properties. Core constants and their orthogonal complement are invariant; on nonconstant core modes, same-side blocks are $I_L\otimes A$, $I_L\otimes A'$, while the normalized cross is unitary on the nonkernel labels. This sector is positive semidefinite with rank $L(q-1)d$.
+
+On the constant-core sector, before corrections the same-side blocks are $I_L\otimes A+qJ_{Lk}$ and its primed counterpart; the cross is
+\[
+ qJ_{Lk}-\frac q{2h} B^{\circ2}
+       -\frac q{8h^2} B^{\circ4}-i B/\sqrt h+O_k(1/(L^2h^2))
+\]
+in operator norm (the Taylor remainder bound follows by the uniform entry bound and summing rows). Let $V$ be the direct sum on the two sides of the spaces $\mathbf1_L^\perp\otimes\mathbb Rp$ and $\mathbf1_L^\perp\otimes\mathbb Rp'$. On $V^\perp$, the leading operator is strictly positive uniformly in $h$ sufficiently large: macro-nonconstant nonkernel directions have the fixed positive eigenvalue gaps of $A,A'$, and the macro-constant all-label sector has matrix $qLJ_{2k}+H$ up to $o_h(1)$ with an $O_k(\eta)$ perturbation. Positivity follows by the hypothesized compressed matrix and the divergent scalar Schur complement on the all-one direction. The leading operator kills $V$ and has no coupling from $V$ to $V^\perp$. In particular the second moment has no error coupling to $V$ by the exact weighted cancellation. The fourth-moment nonconstant error is $O_k(\eta/(Lh))$ after the core factor; its macro-constant term kills $V$. The imaginary cross kills $V$ exactly.
+
+Here is the repair of this remaining small kernel error. Choose fixed nonzero real skew matrices $Kp=0$, $K'p'=0$; these exist for $d\ge2$. (The application below has $d=3$.) Let $\Sigma$ be a symmetric Sylvester Hadamard matrix of order $L$ with diagonal replaced by zero. For distinct macro indices $a,b$ on the same side replace $J_k$ by the label block with entries
+\[
+ \exp(i\theta\Sigma_{ab}K_{uv}),\qquad
+ \theta^2=c\eta/(Lh^2),
+\]
+and use $K'$ on the other side. Skew symmetry and the symmetric signs ensure Hermitian blocks; all entries have modulus one. The modification is independent of core indices and hence leaves the nonconstant-core sector untouched. After the core factor, its imaginary linear term is $iq\theta\Sigma\otimes K$, of norm $O_k(\sqrt{c\eta})$, killing $V$ exactly. Its real quadratic term is
+\[
+ -q\theta^2(J_L-I_L)\otimes K^{\circ2}/2 .
+\]
+On the local kernel component of $V$, this compresses to the positive scalar $q\theta^2 p^T K^{\circ2}p/2$. The scalar coefficient $p^T K^{\circ2}p$ is strictly positive because $p>0$ and $K\ne0$. The same holds on the other side. The coupling of this term out of $V$ has norm $O_k(q\theta^2)$ because the macro indices in $V$ are orthogonal to constants. On all of $V^\perp$, the real quadratic correction is $O_k(qL\theta^2)=o_h(1)$. The odd cubic and higher Taylor terms have operator norm $O_k(q\sqrt L\theta^3+qL\theta^4)=o_h(\eta/(Lh))$ for fixed $L,c$ (use the odd/even sine/cosine decomposition and $\|\Sigma\|\le\sqrt L+1$).
+ 
+Choose $c$ large enough that the positive compressed quadratic correction exceeds twice the fourth-moment error bound on $V$, then $L$ large enough that the fixed small perturbations on $V^\perp$ preserve its strictly positive gap, and finally $h$ sufficiently large. The coupling $V\to V^\perp$ is $O_{k,c}(\eta/(Lh))$; its Schur-complement loss is quadratic in this norm and negligible compared with the positive $V$ gap. This proves positivity of the full constant-core sector; its rank is at most $2Lk$. The core decomposition gives the desired total rank.
+
+Finally the full Gram minus the all-ones matrix is uniformly bounded in operator norm as $h\to\infty$ for fixed $L$. Its top eigenvalue is $2Lqk+O(1)$ and a positively oriented top unit eigenvector is at Euclidean distance $O(1/(Lqk))$ from the normalized all-one vector. Thus the common top-direction coefficients converge uniformly to one, the within-cluster residual limits are $A,A'$, and the rank ratio tends to $2k/d$. This proves genuine global realization.
+\end{proof}
+
+\section{All real four-point types}
+For $k=4$ the optimal cluster angle range is $4<t\le6$. A real admissible cluster is $A=tI-2M$, for a connected simple graph adjacency $M$ of order four with $\rho(M)=t/2>2$. There are exactly three such graphs up to permutation: the paw (triangle with one pendant vertex), the diamond ($K_4$ minus one edge), and the tetrahedron $K_4$. Indeed at most three edges in a connected graph give a tree (spectral radius at most $\sqrt3$); with four edges only the paw or the cycle occurs, and the cycle has radius two. Five and six edges give the diamond and complete graph. The latter is the known endpoint.
+
+\begin{theorem}\label{real4}
+Every real admissible four-point limiting cluster occurs in a globally asymptotically optimal fixed-angle family.
+\end{theorem}
+\begin{proof}
+For the diamond, label the two degree-three vertices first. Put $t=1+\sqrt{17}$, $b=4/t$. Its positive kernel is proportional to $(1,1,b,b)$. An explicit factor of $A$ has columns
+\[
+ x_H=\sqrt{(t+2)/2}(1,-1,0,0)^T,\quad
+ x_L=\sqrt{t/2}(0,0,1,-1)^T,\quad
+ x_C=\sqrt{\sqrt{17}/(1+b^2)}(b,b,-1,-1)^T .
+\]
+These are pairwise orthogonal also for the weight $\operatorname{diag}(p)$. Pair the columns on the opposite side in order $(x_C,x_L,x_H)$. Then $D_0$ is symmetric, constant on the two twin groups, with entries
+$D_{HH}=t+6$, $D_{HL}=t+4$, $D_{LL}=t/2+4$ (use $t^2=2t+16$).
+In symmetric/antisymmetric side coordinates the test in Theorem~\ref{weighted} reduces to strict positivity of $A-D_0/2$ on $\mathbf1_4^\perp$ and of $A+D_0/2$ everywhere. Both twin-difference directions have eigenvalues $t+2,t$. In the orthonormal twin-constant basis, $A$ has matrix $\bigl(\begin{smallmatrix}t-2&-4\\-4&t\end{smallmatrix}\bigr)$. For $A-D_0/2$ its contrast direction has quadratic form $5t/4+2>0$. The other matrix has quotient $\bigl(\begin{smallmatrix}2t+4&t\\t&3t/2+4\end{smallmatrix}\bigr)\succ0$. This checks the criterion exactly.
+
+For the paw, index vertices $(0,1,2,3)$ with edges $01,02,12,03$. Its $t$ is the largest root of $t^3-2t^2-12t+8=0$ in $(4.34017,4.34018)$. Set $v=(0,-1,2,-1)^T$, $w=Av$, $C=A-2ww^T/(v^TAv)$. This is the real reflected cross block of the preceding single-core realization theorem (a conjugated orthogonal reflection on the factor space), so it kills the kernel on both sides and $CA^+C^T=A$. Since $C=C^T$, its single-core criterion is $A-S>0$ on $\mathbf1^\perp$ and $A+S>0$ on the full space, where $S=C^{\circ2}/2$. We supply exact Sylvester certificates. With $P$ having columns $e_i-e_3$ for $i=0,1,2$, the leading principal minors of $P^T(A-S)P$ and $A+S$ are the following rational functions reduced in the cubic field:
+\[
+\begin{array}{c|l|l}
+ &\text{numerator}&\text{denominator}\\\hline
+1&-8t^2+192t+496&18t^2+48t+32\\
+2&11808t^2+23424t-42624&648t^2+1872t-608\\
+3&10528t^2+20864t-31360&324t^2+936t-304\\\hline
+1&t^2+2t&2\\
+2&1264t^2+3024t-2080&18t^2+48t+32\\
+3&207360t^2+485120t-379904&648t^2+1872t-608\\
+4&6240256t^2+14606336t-11497472&2592t^2+7488t-2432
+\end{array}
+\]
+All numerators and denominators are strictly positive already by $4<t<5$. The symbolic verifier reconstructs the determinants and reduces the identities modulo the cubic. This establishes the needed criterion, completing all three real types.
+\end{proof}
+
+\section{Exact four-point phase extremes near $t=6$}
+Use the preceding circulation-sphere parameterization with $k=4$, $t=6-\varepsilon$. For sufficiently small positive $\varepsilon$, its normalized skew circulations $B$ have $B\mathbf1=0$, $\|B\|_F^2=8$. Identify this sphere with unit vectors $u\in\mathbf1_4^\perp$ by $B_{ij}=\epsilon_{ij\ell m}(u_m-u_\ell)$ for the two complementary indices $\ell<m$, where $\epsilon$ is the alternating sign. Direct expansion gives
+\[
+ \sum B_{ij}^4=8\sum u_i^4+6,\quad
+ b_i=3-4u_i^2,\quad c(B)=\tfrac18\sum u_i^4+\tfrac7{32}.
+\]
+The latter is the second-order phase coefficient in the parent's expansion of $\sigma=\|\operatorname{Im}Z\|_F^2/8$, namely $\sigma=\varepsilon-c(B)\varepsilon^2+O(\varepsilon^3)$ with $C^2$ convergence after rescaling.
+\begin{theorem}
+For all sufficiently small $\varepsilon>0$, the exact attainable imaginary energy interval of the four-point local Grams at $t=6-\varepsilon$ is
+\[
+ \left[6\bigl(1-(a-1)^2\bigr),\;8\varepsilon-2\varepsilon^2\right],
+ \qquad a=\frac12(t-12/t).
+\]
+The minimum is attained precisely by a directed triangle on three vertices (up to labels and conjugation), and the maximum precisely by a directed four-cycle.
+\end{theorem}
+\begin{proof}
+The minimum of $\sum u_i^4$ is $1/4$, attained exactly at two $+1/2$ and two $-1/2$ coordinates. Its maximum is $7/12$, attained exactly when one coordinate has absolute value $\sqrt3/2$ and the other three equal its negative one-third. To see the maximum, Lagrange multipliers give a single cubic $4z^3-\lambda z-\mu=0$ for the coordinates. If there are two values, the multiplicities are $1,3$ or $2,2$, with fourth sums $7/12$ or $1/4$. If three distinct roots are used, they sum to zero and have multiplicities $2,1,1$; hence the doubled root is zero and the others opposite, giving $1/2$. These exhaust the stationary points. The extrema are strict nondegenerate on the sphere: at the two-two minimum the constrained Hessian is $2I$ on the tangent space, and at the one-three maximum the tangent variations vanish at the exceptional coordinate and the Hessian is $-4I/3$.
+
+The directions are exactly four-cycle and triangle circulations respectively. They remain stationary for the exact phase scale at small $\varepsilon$. At the four-cycle, the real weights have constant row sum, hence the kernel is uniform. The phase-square derivatives vanish in sum on the sphere (the nonzero magnitudes are equal, while the zero entries contribute zero). Differentiating the uniform Perron eigenvalue at fixed scale gives zero, and scalar inversion preserves stationarity. For the triangle, the cyclic permutation of its three vertices fixes the circulation direction and preserves the scale function. Its tangent action is a rotation with no fixed nonzero vector (the fixed subspace in $\mathbf1^\perp$ is the axis itself); hence the gradient vanishes. The exact rescaled analytic coefficient converges in $C^2$ to $c(B)$. Compactness and the nondegenerate Hessians, with these exact stationary directions, imply that every global extremizer for sufficiently small $\varepsilon$ is one of the listed directions. 
+
+For the four-cycle, uniform real row sum gives $t=4+2\sqrt{1-y^2}$ with the cycle edge imaginary magnitude $y$. Thus $y^2=\varepsilon-\varepsilon^2/4$ and the energy is $8y^2$. For the triangle the positive kernel is constant on its three vertices and separately on the fourth. The quotient Perron equation gives $t(t-2a)=12$, where $a=1+\sqrt{1-y^2}$, and the energy is $6y^2$. The analytic sphere is connected so all intermediate values occur. This proves sharpness and the asserted equality cases.
+\end{proof}
+
+\paragraph{Scope and evidence.}
+The original fixed-angle question and matrix-projection framework are credited to Balla (arXiv:2110.15842), with real fixed-angle antecedents Jiang--Tidor--Yao--Zhang--Zhao (Annals 2021), and earlier parent Walsh/constant-core and cluster-sphere results (v1.0.0, v1.11.0, v1.12.0). The new additions are weighted cancellation for nonuniform kernels, exact nonuniform four-point realizations and sharp four-point local energies. Classical Hadamard and Walsh matrices, Schur complements and implicit functions are standard ingredients. No general complex four-point realization, arbitrary mixed cluster distribution, or unrestricted exact integer cardinality is claimed. The companion exact symbolic and rational verifier and finite numerical construction checks supplement the analytic proofs. AI-assisted research and drafting; no new Lean or external peer review.
+\end{document}

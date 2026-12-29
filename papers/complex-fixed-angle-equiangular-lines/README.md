@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.12.0 · 2026-12-30**
+**Ximing Wang · South China University of Technology · v1.13.0 · 2026-12-30**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -41,3 +41,6 @@ The [new continuation](cluster-geometry/) classifies every admissible three-poin
 
 ## v1.12.0: global realization of every three-point limiting cluster
 The [new continuation](global-triple-realization/) gives a two-sided Hadamard realization criterion and proves global realizability of every individual admissible three-point shape in its asymptotically optimal range, including the full nonuniform isosceles branch. Exact overlap and rank at most 2q+4 for 6q lines along a Sylvester subsequence. 95,689 new exact supporting checks; 5,933,241 total across thirteen manuscripts. Arbitrary mixed-type families and exact unrestricted finite-dimensional cardinalities remain open.
+
+## v1.13.0: weighted Walsh realization and sharp four-point energies
+The [new continuation](weighted-four-point-realization/) handles nonuniform real kernels by exact weighted second-moment cancellation and fourth-moment Schur repair. Every real admissible four-point shape (paw, diamond, simplex) is globally realized. For all sufficiently small ε=6−t>0 the exact local phase-energy interval is [6(1−(a−1)²), 8ε−2ε²], a=(t−12/t)/2, with triangle and four-cycle equality cases. 28,031 new exact checks; 5,961,272 cumulative across fourteen manuscripts. General complex four-point realizability, mixed-type and unrestricted integer cardinalities remain open.

@@ -56,3 +56,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.12.0 global triple realization
 [Audit](global-triple-realization/AUDIT.md): exact half-rank nonconstant sector, constant-sector Schur criterion, 45-degree real cross rotation and strict scalar positivity in both isosceles ranges. 95,689 exact supporting checks, 191 reduced numerical reconstructions and four full finite Gram checks; 5,933,241 cumulative. Not Lean.
+
+## v1.13.0 weighted Walsh and four-point phase audit
+[Audit](weighted-four-point-realization/AUDIT.md): exact weighted kernel cancellation, fourth-moment Schur repair, diamond quotient and paw cubic-field reflection certificates; Hodge circulation quartic extrema and analytic stationarity. 28,031 new exact supporting checks; 25 Schur reconstructions and two full Gram rank/modulus checks. Cumulative 5,961,272. Not Lean.

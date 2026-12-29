@@ -58,3 +58,6 @@ O/90 retained provisionally (23/24/18/14/6/5). [New complete local-Gram classifi
 
 ## Reassessment after v1.12.0 (2026-12-30)
 O/90 retained provisionally (23/24/18/14/6/5), same project. [Global realization theorem](global-triple-realization/) converts the full individual local triple classification into exact asymptotically extremal families. Mixed-type families and the unrestricted exact integer cardinality remain open. No new O count, score increase, Lean or external review.
+
+## Reassessment after v1.13.0 (2026-12-30)
+O/90 retained provisionally (23/24/18/14/6/5), same project. [Weighted Walsh and phase extrema](weighted-four-point-realization/) give all real four-point global types and the sharp local energy interval; general complex four-point, mixed-type and exact unrestricted integer problems remain open. No new O count, additional score, Lean or external review.

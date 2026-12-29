@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Centroid rigidity near the complex angle one-third bound}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\proj}{proj}
+\title{Centroid rigidity near the complex angle one-third bound}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For families of complex equiangular lines at Hermitian cosine $1/3$
+whose cardinality is within a bounded additive distance of $4r-6$,
+we prove a spherical centroid rigidity theorem. In squared-norm-three
+normalization almost all vectors can be paired so that their midpoint
+residuals lie, to vanishing total squared error, on a shrinking sphere
+in a bounded-dimensional real subspace. The imaginary difference Gram
+has a corresponding spherical kernel. At the putative maximal size
+$4r-6$ this forces asymptotically balanced two-centre structure with
+no exceptional vectors. We also give a sharp obstruction under a different exact full-star
+condition. The unrestricted endpoint remains open.
+\end{abstract}
+
+\begin{theorem}\label{thm:rig}
+Fix an integer $K\ge2$. Let $d=r-1\to\infty$ and let $\{v_j\}_{j=1}^n
+\subset\mathbb C^{d+1}$ satisfy $\|v_j\|^2=3$, $|v_j^*v_l|=1$ for
+$j\ne l$, and $n\ge4d-K$.
+After passing to a subsequence and rephasing the vectors, there is a unit
+$u$ and a partition into $m=(n-b)/2=2d-O_K(1)$ pairs
+$v_{i,+},v_{i,-}$ and $b=O_K(1)$ exceptional vectors such that the
+following holds. Write $a_i=(v_{i,+}+v_{i,-})/2$,
+$b_i'=(v_{i,+}-v_{i,-})/2$. There exist real-orthonormal
+$e_i\in u^\perp$ and unit real vectors $g_i$ in a subspace
+$L\subset u^\perp\cap\operatorname{span}_{\mathbb R}\{e_i\}^{\perp_{\mathbb R}}$
+of real dimension $1\le\dim L\le\lfloor K/2\rfloor$ such that
+\begin{align*}
+ &\sum_i\|a_i-u-d^{-1/2}g_i\|^2+
+   \sum_i\|b_i'-\sqrt2 e_i\|^2=o(1),\\
+ &d^{-1}\left\|\sum_i g_i\right\|=o(1),\qquad
+ \sum_i |v_{i,+}^*v_{i,-}+1|^2=o(1).
+\end{align*}
+Moreover, with $J_{ij}=\Ima(e_i^*e_j)$,
+\[
+ \sum_{i\ne j}\left(J_{ij}^2-
+       \frac{1-\Rea(g_i^*g_j)}{2d}\right)^2=o(1).
+\tag{1}
+\]
+All errors are along the sequence. Passing to subsequences is only needed
+to select the bounded exceptional structure; the conclusions hold
+subsequentially along every sequence with the displayed cardinality.
+\end{theorem}
+
+\begin{proof}
+Use the squared-cap-three weighted reduction and finite-exception pairing
+lemma of \cite{cap}; we recall the parts used here.
+With equal norm three, $w_j=1/8$, $W=n/8$, $S=2W$, let $u$ be the top
+eigenvector of $\sum_jw_jv_jv_j^*$. Rephase
+$v_j=c_j u+z_j$ with $c_j\ge0$, $z_j\perp u$. The estimates there
+are uniform for $n\ge4d-O(1)$:
+\[
+ c_j^2=1+e'_j,\quad
+ e'_j=\frac{L'-2}{P}+\eta_j,\quad
+ \eta_j\ge0,\quad \sum_j\eta_j=O_K(d^{-1}),
+\]
+where $P=W+O(1)$ and $L'=3/2+O_K(d^{-1})$.
+In particular
+\[
+ e'_j\ge-d^{-1}+O_K(d^{-2}),\quad
+ \max_j|e'_j|=O_K(d^{-1}),\quad
+ \sum_j e'_j=-4+o(1).
+\tag{2}
+\]
+The residual frame operator is bounded uniformly. The finite-exception
+lemma extracts ordinary matching pairs with uniformly almost antipodal
+residuals, and $b$ exceptional indices. The exceptional limiting real
+Gram has rank $q_0\ge b/2$, strictly if $b>0$.
+For their midpoints and half-differences write
+$a_i=c_i'u+s_i$, $b_i'=k_i u+x_i$. The same reduction gives
+\[
+ \max_i\|s_i\|=o(1),\quad Y=\sum_i\|s_i\|^2=O_K(1),\quad
+ (\Rea x_i^*x_j)_{ij}=2I_m+o(1)
+\tag{3}
+\]
+in Frobenius norm, and real projections of the $s_i$ onto the
+difference span have total squared norm $o(1)$.
+For completeness the latter follows from the signed overlap equations
+for distinct ordinary pairs. Write $A_{ij}=a_i^*a_j$, $B_{ij}=a_i^*b_j'$,
+$E_{ij}=(b_i')^*a_j$, $F_{ij}=(b_i')^*b_j'$. Then
+\[
+ |A|^2+|B|^2+|E|^2+|F|^2=1,\quad
+ \Rea(\bar A F+\bar B E)=\Rea(\bar A B+\bar E F)=0.
+\]
+Uniform $A\to1$, $B,E,F\to0$ off the diagonal, bounded squared
+Frobenius sums of $B,E,\Ima A$, and the bounded frames imply the
+off-diagonal real parts of $F,B$ tend to zero in Frobenius norm.
+The diagonal real part of $B$ vanishes by equality of the two lengths.
+From (2), $\sum_i |k_i|=O_K(d^{-1})$, so removing the top coordinate
+has negligible Frobenius cost. The diagonal deviations of the difference
+Gram are uniformly small with bounded absolute sum, proving (3).
+As explained in \cite{cap}, for each of the selected $q_0$ exceptional
+residual vectors the sum of squared real projections onto the ordinary
+differences tends to zero. The projections of the ordinary centroids onto
+each such exceptional residual also have squared sum tending to zero:
+apply $|a_i^*v_w|^2+|(b_i')^*v_w|^2=1$ and the uniform smallness of
+$\Ima(a_i^*v_w)$ and $(b_i')^*v_w$, whose squared sums are bounded.
+The real parts $1-\Rea(a_i^*v_w)$ thus have squared sum $o(1)$; the top
+coordinate contribution $c_i'c_w-1$ has squared sum $O_K(d^{-1})$.
+
+Let $E_0$ be the real span of all ordinary differences and the $q_0$
+selected exceptional residuals. Their joint real Gram is uniformly
+coercive by the preceding block estimates, so
+\[
+ \dim E_0=m+q_0,\qquad
+ \sum_i\|\proj_{E_0}s_i\|^2=o(1).
+\tag{4}
+\]
+Define $L=E_0^{\perp_{\mathbb R}}\cap u^\perp$. By (2),
+$c_i'^2=(c_{i,+}^2+c_{i,-}^2)/2-k_i^2$ and
+$\sum_i(c_i')^2=m-2+o(1)$; the finitely many exceptional terms
+do not affect this estimate. The midpoint of two norm-three vectors
+with unit-modulus overlap has squared norm at least one.
+Hence $Y\ge2+o(1)$. Together with (4) this excludes $\dim L=0$.
+Also $m+q_0\ge n/2\ge2d-K/2$,
+so $1\le\dim L\le\lfloor K/2\rfloor$.
+
+\medskip
+\noindent\textbf{Spherical concentration.}
+Put $y_i=\proj_L s_i$, $r_i=s_i-y_i$, $z_i'=\|y_i\|$.
+Then $\sum\|r_i\|^2=o(1)$, $\max\|s_i\|=o(1)$ and
+$Y_L=\sum (z_i')^2\ge2+o(1)$. Write $g_i=y_i/z_i'$ if $z_i'>0$
+and choose arbitrary unit $g_i\in L$ otherwise.
+For distinct pairs the first signed equality yields $|A_{ij}|\le1$.
+The uniform lower bound on $c_i'c_j'$ from (2) is
+$1-d^{-1}-O_K(d^{-2})$.
+Thus
+\[
+ \Rea(s_i^*s_j)\le d^{-1}+O_K(d^{-2})\qquad(i\ne j).
+\tag{5}
+\]
+Fix $0<\delta<1$. Partition the unit sphere in $L$ into finitely
+many sets of diameter at most $\sqrt{2\delta}$, with number depending
+only on $K,\delta$. For a bin $T$ let
+$Y_T=\sum_{i\in T}(z_i')^2$, $L_T=\sum_{i\in T}z_i'$.
+For $i,j\in T$, $\Rea(g_i^*g_j)\ge1-\delta$.
+Multiply (5) by $z_i'z_j'$ and sum over the distinct ordered
+pairs of $T$. The off-diagonal sum involving $r_i,r_j$ is bounded
+below by $-\sum_{i\in T}(z_i')^2\|r_i\|^2$, since the full Gram
+quadratic form is nonnegative. Also
+$\sum_i(z_i')^4=o(1)$ by (3). Consequently
+\[
+ (1-\delta)Y_T^2\le L_T^2/d+o(1).
+\]
+The $O_K(d^{-2})$ term is $o(1)$ since
+$L_T^2\le m Y_L=O_K(d)$.
+With a fixed finite number of bins, summing their square-root
+inequalities shows $L_{\rm all}/\sqrt d\ge\sqrt{1-\delta}Y_L-o(1)$.
+Cauchy--Schwarz gives $L_{\rm all}^2\le mY_L$. Along any subsequence
+where $Y_L$ converges, we get $(1-\delta)\lim Y_L\le2$.
+Since $\delta$ was arbitrary and $Y_L\ge2+o(1)$, this proves
+$Y_L\to2$. The same summed inequality and Cauchy--Schwarz then
+give $L_{\rm all}/\sqrt d\to2$.
+Therefore
+\[
+ \sum_i(z_i'-d^{-1/2})^2
+ =Y_L+m/d-2L_{\rm all}/\sqrt d=o(1),
+ \quad \sum_i\|s_i-d^{-1/2}g_i\|^2=o(1).
+\tag{6}
+\]
+Here no assumption on exceptional tails of the centroid distribution
+was needed; the weighted quadratic inequality controls them.
+
+The top eigenvector equation gives
+$2\sum_i(c_i's_i+k_i x_i)+\sum_w c_wz_w=0$,
+where $w$ ranges over the bounded exceptional set.
+The bounds (2)--(3) imply $\|\sum_i s_i\|=O_K(1)$.
+Equation (6), followed by Cauchy--Schwarz on the error, implies
+$\|\sum_i g_i\|/d=o(1)$.
+Since $\sum_i(c_i'-1)^2=O_K(d^{-1})$, it also gives the asserted
+midpoint approximation. The polar fit in the real difference span
+from (3) supplies real-orthonormal $e_i$ with
+$\sum_i\|x_i-\sqrt2 e_i\|^2=o(1)$.
+The top difference terms are negligible. Finally
+$Y=Y_L+o(1)\to2$, so $\sum_i(\|a_i\|^2-1)=o(1)$.
+But $|v_{i,+}^*v_{i,-}+1|^2=4(\|a_i\|^2-1)$,
+which proves the third assertion.
+
+\medskip
+\noindent\textbf{Imaginary difference kernel.}
+Equation (2) gives
+$c_i'c_j'=1-d^{-1}+o(1)$ in the sense that the matrix of errors
+has Frobenius norm $o(1)$: more explicitly,
+$\sum_i(c_i'-\sqrt{1-d^{-1}})^2=O_K(d^{-2})$.
+The Gram approximation (6), with bounded column Frobenius norms,
+then yields
+\[
+ A_{ij}=1-d^{-1}+d^{-1}g_i^*g_j+R_{ij},\quad \|R\|_F=o(1).
+\]
+All matrices have bounded entries, so
+$|A_{ij}|^2=1-2d^{-1}(1-\Rea g_i^*g_j)+R'_{ij}$
+with $\|R'\|_F=o(1)$ (the omitted squared correction is $O(d^{-2})$
+per entry).
+Off the diagonal, $B,E$ vanish uniformly with bounded squared
+Frobenius sums; therefore the matrices of their entrywise squared moduli
+have Frobenius norm $o(1)$. Using the signed equality and the polar fit,
+$F_{ij}=2e_i^*e_j+R''_{ij}$ with $\|R''\|_F=o(1)$.
+Here the bounded frame operators of $x_i$ and the real-orthonormal
+$e_i$ justify the Gram error in Frobenius norm; their complex frame
+operators are bounded by using the real frames on $z$ and $iz$.
+For distinct $i,j$, $e_i^*e_j$ is pure imaginary.
+Substitution gives (1).
+\end{proof}
+
+\begin{corollary}[Rigidity at the putative endpoint]
+If $n=4d-2$, then on every such sequence there are no exceptional
+vectors for all sufficiently large members after relabeling.
+There are $m=2d-1$ pairs and a real unit vector $w\perp u$ and signs
+$\sigma_i\in\{\pm1\}$ such that
+\[
+ \sum_i\|a_i-(u+\sigma_i w/\sqrt d)\|^2=o(1),\qquad
+ \#\{i:\sigma_i=1\}/d,\ \#\{i:\sigma_i=-1\}/d\to1,
+\]
+and $J_{ij}^2$ is within squared total error $o(1)$ of $0$
+on equal-sign distinct pairs and $1/d$ on opposite-sign pairs.
+\end{corollary}
+\begin{proof}
+If $b>0$, then $m+q_0>n/2=2d-1$, an impossibility by (4) and $Y\ge2+o(1)$.
+So $b=0$, $\dim L=1$, and $g_i=\sigma_i w$. The conclusions follow
+from the theorem and its zero-mean conclusion. If exceptions occurred
+on an unbounded subsequence, the same extraction would give the same
+contradiction; the assertion is asymptotic existence of a suitable pairing.
+\end{proof}
+
+
+\begin{theorem}[Exact full-star obstruction]\label{thm:star}
+In squared-norm-three normalization let $d=r-1\ge12$ and suppose a
+family contains a full unit-centre star $a\pm\sqrt2 f_j$
+($1\le j\le d$), where $a,f_1,\dots,f_d$ are a complex orthonormal
+basis. Then its total size is at most $4d-4=4r-8$.
+This conditioned bound is attained whenever there is a real
+Hadamard matrix of order $d-2$.
+\end{theorem}
+\begin{proof}
+For any extra vector write $t=|a^*v|^2$. The two signed overlaps with
+each original pair imply $t+2|f_j^*v|^2=1$ and
+$\Rea(\overline{a^*v}f_j^*v)=0$. Summing over $j$ and using
+$\|v\|^2=3$ gives $t=(d-6)/(d-2)>0$. After rephasing,
+\[
+ v=\sqrt{t}\,a+\mathrm i\sqrt{2/(d-2)}\sum_j s_j f_j,
+ \qquad s_j\in\{\pm1\}.
+\]
+Distinct sign vectors have real overlap
+$3-4\operatorname{dist}(s,s')/(d-2)$, where $\operatorname{dist}$
+is Hamming distance. Hence their distance is $(d-2)/2$ or $d-2$.
+If the former is not an integer, it simply cannot occur.
+Edges of distance $d-2$ form a matching: any two neighbours of the
+same vertex would have distance at most four, which is strictly less
+than $(d-2)/2$ for $d\ge12$.
+All overlaps between different pairs and singletons are $+1$, and
+within a pair they are $-1$.
+
+If a negative pair exists, its midpoint has squared norm one and its
+half-difference has squared norm two. All such midpoints have mutual
+inner product one and therefore coincide; call the common midpoint $b$.
+By the sign representation, the first negative pair agrees in exactly
+two sign positions and differs in every other one. Thus the midpoint
+has nonzero residual sign coordinates only in those two positions.
+All negative half-differences vanish there. Any singleton $v$ has
+$v^*b=1$ by averaging its overlaps with a negative pair. In the two
+agreed sign positions the equality forces the singleton's signs to
+agree with $b$, since $1=t+4/(d-2)$; its residual $v-b$ likewise
+vanishes in those two positions. Residuals of distinct singletons
+are mutually orthogonal of squared norm two, and orthogonal to
+all negative half-differences, which are themselves mutually
+orthogonal. All these vectors have purely imaginary real coordinates
+in the remaining $d-2$ basis slots. Thus if there are $p$ negative
+pairs and $s$ singletons, $p+s\le d-2$, and the extra count
+$2p+s\le2d-4$. If no negative pair exists, the extra real Gram
+has diagonal three and off-diagonal one, hence full real rank.
+All extra vectors lie in the real span of $a,\mathrm i f_1,\ldots,
+\mathrm i f_d$, so their number is at most $d+1\le2d-4$.
+
+If a Hadamard matrix of order $d-2$ exists, take all the added
+sign vectors $(1,1,\pm h_j)$, for its distinct rows $h_j$.
+Their distances are exactly the required two values and all overlaps
+with the original star have modulus one by construction.
+There are $2d-4$ added vectors.
+\end{proof}
+
+\paragraph{Scope.}
+This gives a necessary structural description of any family approaching
+the established eventual bound, independently of whether it contains an
+exact star. The full-star obstruction rules out a complete $(r-1)$-pair exact
+star in any putative maximizer. Neither statement settles the unrestricted one-line gap $4r-7$ versus $4r-6$.
+The exact lower bound on Hadamard dimensions and the exact partial-star
+extension theorem from \cite{star} are unchanged. The original matrix
+projection method is due to Balla \cite{balla}. AI-assisted exploration
+and exact arithmetic checks were used. No Lean or external peer-review assertion is made.
+\begin{thebibliography}{9}
+\bibitem{cap} X. Wang, \emph{A sharp eventual upper bound at complex
+squared-length cap three} (2026), \url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.5.0}, Sections 2--5.
+\bibitem{star} X. Wang, \emph{Two-centre partial-star extension} (2026),
+\url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.9.0}.
+\bibitem{balla} I. Balla, \emph{Equiangular lines via matrix projection},
+Adv. Math. 482 (2025), 110620, \url{https://arxiv.org/abs/2110.15842}.
+\end{thebibliography}
+\end{document}

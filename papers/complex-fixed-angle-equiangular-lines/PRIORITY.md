@@ -42,3 +42,6 @@ Targeted searches of complex fixed-angle and equioverlapping moving-cap bounds l
 
 ## v1.8.0 (2026-12-29)
 Fresh searches for the complex moving cap and square-root loss found no equivalent result in examined sources. This improves v1.7, not a separate open-conjecture resolution. Priority remains provisional.
+
+## v1.10.0 (2026-12-29)
+Targeted searches for Balla's complex fixed angle, cosine one-third extremizers, spherical midpoint/antipodal pairing and full-star Hadamard constructions located no matching rigidity or exact conditioned obstruction among examined work. Classical Hadamard constructions and earlier v1.5 spectral projection and finite-exception pairing are credited. The unrestricted exact maximum remains open; provisional priority only. [Audit](centroid-rigidity/AUDIT.md).

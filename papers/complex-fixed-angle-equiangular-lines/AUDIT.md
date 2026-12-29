@@ -44,3 +44,9 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.8.0 quantitative continuation
 [Audit](square-root-moving-cap/AUDIT.md): new leverage truncation relative to the original real difference span, then one-sided deficit absorption. 5,508 new exact supporting checks, 4,953,816 total across nine manuscripts. Not formalized.
+
+## v1.9.0 exact partial-star extension
+[Audit](two-centre-partial-star/AUDIT.md): axis-vanishing product defect and bounded transverse energy give sharp 4r−7 under complete first star plus at least one compatible second pair. 61,482 exact checks.
+
+## v1.10.0 unconditioned centroid rigidity
+[Audit](centroid-rigidity/AUDIT.md): bounded-defect finite-exception pairing, real projection, weighted spherical-bin quadratic concentration (without assuming uniform scaled centroids), and two-centre imaginary Gram kernel. Sharp full (r−1)-star bound 4r−8. General exact 4r−6 case open. 758,194 new supporting checks; 5,773,492 cumulative. No new Lean.

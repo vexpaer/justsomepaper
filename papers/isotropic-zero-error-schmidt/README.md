@@ -49,3 +49,8 @@ The newest factor-width proof combines analytic bounds with exact rational finit
 ## December 29 — Four-copy independent heterogeneous preparation surfaces
 
 [Paper and exact certificates](rank-five-four-copy-heterogeneous-surfaces/). Three nondistinguished fidelities independently vary about .74735/.74736/.7473632 by .0028/.0015/.0005, with fourth fidelity at most (2f)^4/(2∏ other 2Fi). Schmidt number exactly five above Bell product 4. Equal lower .7473632; Bell endpoint still open. No new Lean.
+
+
+## December 29 — External four-copy rank-three endpoint update
+
+Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-endpoint exclusion and bracket 0.658036656 ≤ F* < 0.6580366801, accepted by Physics Commons as AI-checked Grade A on 2026-12-29 ([PC-91289 solution #12347](https://github.com/OpenRSI-Foundation/physics-commons/issues/12347)). The official entry credits Ximing Wang as proposer, the earlier lower bound, and the prior projector-reduction/stability scheme. An independent internal replay of the frozen [external verification package](https://github.com/sultan11th/physics-commons-research/tree/fba62a7e4884c8b930919c933d942ce79ccce4cc/pc-91289) passed all five numbered checks and controls on 2026-12-29. External expert review is pending; this result is not claimed as Wang's own theorem. The precise cutoff inside the new interval remains open.

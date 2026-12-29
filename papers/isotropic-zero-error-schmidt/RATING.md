@@ -75,3 +75,10 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after four-copy heterogeneous preparations
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). Three independently varying coordinates with product-capped fourth and sharper equal rank-five lower bound .7473632. This extends the finite-resource theorem, not a separate O breakthrough or optimal four-copy resolution. [Audit](rank-five-four-copy-heterogeneous-surfaces/AUDIT.md). No new Lean or external review.
+
+
+## 2026-12-29 external rank-three endpoint follow-up
+
+Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-endpoint exclusion and bracket 0.658036656 ≤ F* < 0.6580366801, accepted by Physics Commons as AI-checked Grade A on 2026-12-29 ([PC-91289 solution #12347](https://github.com/OpenRSI-Foundation/physics-commons/issues/12347)). The official entry credits Ximing Wang as proposer, the earlier lower bound, and the prior projector-reduction/stability scheme. An independent internal replay of the frozen [external verification package](https://github.com/sultan11th/physics-commons-research/tree/fba62a7e4884c8b930919c933d942ce79ccce4cc/pc-91289) passed all five numbered checks and controls on 2026-12-29. External expert review is pending; this result is not claimed as Wang's own theorem. The precise cutoff inside the new interval remains open.
+
+The parent O/91 (provisional) remains unchanged: its original exact regularized zero-error and finite-resource results were not contingent on the unresolved rank-three endpoint; the earlier partial lower bound is now superseded by the external result. No credit for the external endpoint proof is added.

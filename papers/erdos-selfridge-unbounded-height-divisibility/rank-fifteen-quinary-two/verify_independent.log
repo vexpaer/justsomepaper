@@ -1,0 +1,13 @@
+31a h3_(5+9) 0 independent exact DP equality 0.9373500935016976
+31a h3_(5+9) 1 independent exact DP equality 0.9757253667519692
+31a h3_(6+8) 0 independent exact DP equality 0.9171011413232453
+31a h3_(6+8) 1 independent exact DP equality 0.9435973173477088
+31b h4_(14+27) 0 independent exact DP equality 0.9287619124834499
+31b h4_(14+27) 1 independent exact DP equality 0.9769648415492611
+31b h4_(15+26) 0 independent exact DP equality 0.9230286883862726
+31b h4_(15+26) 1 independent exact DP equality 0.962667033721897
+31b h4_(17+24) 0 independent exact DP equality 0.9115622401919182
+31b h4_(17+24) 1 independent exact DP equality 0.9410991922916359
+31b h4_(18+23) 0 independent exact DP equality 0.905829016094741
+31b h4_(18+23) 1 independent exact DP equality 0.9391943582437414
+12/12 exact independent DP masks PASS

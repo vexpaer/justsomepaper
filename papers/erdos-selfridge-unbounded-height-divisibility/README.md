@@ -89,3 +89,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## December 28 — Rank fifteen, fourth and fifth ternary-layer constraints
 
 [PDF](rank-fifteen-ternary-layer/paper.pdf) · [TeX](rank-fifteen-ternary-layer/paper.tex) · [Exact verification](rank-fifteen-ternary-layer/). Gemini2 R22–23 independently replayed and strengthened: rank15 v3=3 forces 11 and (49 or17), arbitrary finite v5; v5=1 also 13. Rank14 v3=3 forces 11 and13, further 49 or17 and49 or19 when v5≥2; rank14 v3=4 forces11, plus rank13/12 fifth-layer restrictions. 21 masks, 172/172 original and 172/172 independent DP checks, improved near-threshold ceiling .998782588. No new global period record, general conjecture or Lean, parent A/74 retained.
+
+## December 29 — Rank fifteen at quinary height two
+
+[PDF](rank-fifteen-quinary-two/paper.pdf) · [TeX](rank-fifteen-quinary-two/paper.tex) · [Exact certificates and audit](rank-fifteen-quinary-two/). Gemini2 R26 independently replayed: rank≤15 and v5=2, v3=3 forces13 and v3=4 forces11; exact strict maxima .975725367/.976964842, all other heights arbitrary. Full-distribution FOSD and uniform omitted moment justify masks; original exact JSON reproduced bytewise, 12/12 masks, 156/156 stages and independent count-DP exact equality12/12. v5≥3 remains outside the proof; no global record or Lean. A/74 retained.

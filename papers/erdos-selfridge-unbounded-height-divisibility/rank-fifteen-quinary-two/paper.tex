@@ -1,0 +1,156 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Rank-Fifteen Prime Divisibility at Quinary Height Two}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the odd distinct covering problem we improve two previously
+unsettled prime-support masks at quinary height exactly two.
+The exact finite certificates use the previously established
+joint ternary--quinary comparison, with a proof that the full
+stage expectation is monotone under ordered prime replacement,
+independently of its truncated computational upper bound.
+\end{abstract}
+\begin{theorem}
+Let $Q$ be the least common multiple of distinct odd moduli $d>1$
+of a finite covering of $\mathbb Z$. If $\omega(Q)\le15$ and
+$v_5(Q)=2$, then
+\[
+ v_3(Q)=3\ \Longrightarrow\ 13\mid Q,\qquad
+ v_3(Q)=4\ \Longrightarrow\ 11\mid Q.
+\]
+Other prime heights may be arbitrary finite integers.
+\end{theorem}
+\begin{proof}
+Use the inherited ternary--quinary comparison \cite{joint,rank15},
+including the two ternary branch sizes $(l_0,l_1)$ and mass cases
+$(b_*,m_0)=(0,l_0/L_h)$ or $(1,15l_0/(15l_0+11l_1))$,
+where $h=v_3(Q)$, $L_h=(3^h+1)/2$. The ordered branch-size pairs
+are $(5,9),(6,8)$ for $h=3$ and
+$(14,27),(15,26),(17,24),(18,23)$ for $h=4$;
+$m_1=1-m_0$ and
+$u_{b,0}=m_b$, $u_{b,d}=\min(m_b,m_b3^{h-1-d}/l_b)$ for $1\le d<h$.
+When the distinguished branch is shifted, its quinary threshold
+coefficient is $r_b=20/11$; for every other branch, or the entire
+unshifted case, $r_b=4/3$. Retain exactly the depths $e=1,2$
+with thresholds $r_b5^{-e}$, rather than bounding all heights by infinity.
+The sum of these thresholds is $s_{b,\mathrm{all}}=6r_b/25$
+and the second depth alone has $s_{b,\mathrm{tail}}=r_b/25$.
+The inherited first-stage loss is bounded by
+\[
+ L_{35}=\mathbf1_{\mathrm{unshifted}}\frac4{15}m_0+
+ \max_b(m_b s_{b,\mathrm{tail}})
+ +\sum_{d=1}^{h-1}\max_b(u_{b,d}s_{b,\mathrm{all}}).
+\]
+As previously, $7\mid Q$ is forced in the stated rank range.
+
+For each remaining prime $p_i$ choose a fixed cap $1\le c_i\le p_i$,
+put $\sigma_i=\sum_{e=1}^{v_{p_i}(Q)}p_i^{-e}$, and
+$f_i(z)=(1-c_i+c_i\sigma_i z)_+$.
+The common-uniform comparison bounds each stage by the integrated loss
+with argument
+\[
+ Z_b=U_b+(U_b-U_*)|I_b|+
+        a_b+(U_*-1)d_b ,
+\quad 0\le a_b,d_b\le |I_b|\le h.
+\]
+Here $I_b$ is the set of active ternary depths on the current interval,
+$a_b,d_b$ count assigned bits of the fixed vector $A$ and adaptive
+vector $D$ respectively, $U_b=(1+t_b)U$ and $U_*=(1+t_*)U$ with
+$t_*=\min(t_0,t_1)$. The counts $t_b$ are the common-uniform
+quinary counts using the two thresholds. The random $U\ge1$
+is the independent product of preceding non-quinary factors,
+each $1+T_j$ with
+$\Pr(T_j\ge e)=c_jp_j^{-e}$ up to its permitted height.
+One maximizes over $D$ inside the expectation and $A$ outside it.
+
+\paragraph{Untruncated order and truncation.}
+For fixed counts and both vectors the coefficient of $U$ in $Z_b$ is
+\[
+ 1+t_b+(t_b-t_*)|I_b|+(1+t_*)d_b\ge1.
+\]
+This is a pointwise positive slope. Thus positive part, integration,
+adaptive maximum, expectation under the common-uniform coupling,
+and fixed-vector maximum all preserve monotonicity.
+Replacing a prime by a larger one with the same permitted cap
+decreases every corresponding threshold, and hence its factor
+is stochastically no larger; the current $\sigma_i$ also decreases.
+Increasing permitted heights can only increase the exact upper-loss
+functional. This argument concerns the full distribution, not
+arbitrary comparisons of truncated computation results.
+For smaller support rank the missing stages may be padded with
+nonnegative upper-loss terms after bounding each remaining prime
+by its position in the smallest rank-fifteen support mask.
+
+With $a_b,d_b\le |I_b|$, the same argument satisfies
+\[
+ Z_b=U_b(1+|I_b|)-U_*(|I_b|-d_b)+a_b-d_b
+ \le (h+1)U_b
+\]
+because $U_*\ge1$.
+Therefore $f_i(Z_b)\le c_i\sigma_i(h+1)U_b$;
+this omitted-state bound holds uniformly in both vectors.
+One can retain only the first five depths of preceding
+non-quinary factors and the 35 product states of largest first-moment
+contribution, with no rescaling. Exact total moment is
+$M_i=\prod_{j<i}(1+c_j\sigma_j)$, and the retained moment
+$M_i'$ is computed exactly. For the missing states a valid upper bound,
+uniform in $A$, is
+\[
+ c_i\sigma_i(h+1)\mathbb E[\max(1+t_0,1+t_1)](M_i-M_i').
+\]
+There is no omitted quinary tail because the height equals two.
+Taking this bound after maximizing the retained-state contributions
+is valid because it is independent of the maximizing vector.
+Each stage is computed with the other heights increased to infinity.
+
+\paragraph{Certificates.}
+For each missing prime take the smallest fifteen odd primes
+with that omission, and use the cap vector on the thirteen positions
+after $3,5$:
+\[
+ (3/2,53/32,3/2,7/4,15/8,35/16,37/16,5/2,21/8,11/4,23/8,3,25/8).
+\]
+The complete rational certificate includes all branch partitions and
+both mass cases, and each stage's retained moment, omitted moment,
+integrated positive-part value and tail. The original product-state
+enumeration and an independent cumulative-count DP agree as exact
+fractions on all twelve masks. In the latter, with $a_k,j$ the numbers
+of zero bits in the first $k$ positions of $A,D$, use
+$a_{k,0}=a_k,a_{k,1}=k-a_k$ and $d_{k,0}=j,d_{k,1}=k-j$.
+For an interval of length $u_{b,k-1}-u_{b,k}$ ($u_{b,h}=0$),
+sum both branch losses to get $w_k(j)$, then set
+$F_k(j)=w_k(j)+\max(F_{k-1}(j),F_{k-1}(j-1))$
+with infeasible states excluded. The final maximum recovers the exact
+adaptive value. The printed ceilings (to nine decimals) of the greatest
+total bound over the branch cases are
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$h$ & omitted prime & cases & upper loss ceiling\\
+\midrule
+3 & 13 & 4 & $0.975725367$\\
+4 & 11 & 8 & $0.976964842$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each is less than one, contradicting coverage by the inherited
+comparison. This proves both implications.
+\end{proof}
+\paragraph{Scope.} Gemini2 G2-02 R26 with independent replay by dot;
+the general Erd\H{o}s--Selfridge conjecture remains open. At $v_5=3$
+the same rank-fifteen, third-layer shifted absent-13 mask has tested
+upper bound $1.02264795$, so this certificate does not extend that
+case. No global period record, Lean proof, or external peer review
+is claimed. AI-assisted research disclosed.
+\begin{thebibliography}{9}
+\bibitem{joint} X. Wang, Uniform Quinary Height Divisibility (2026),
+\url{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-selfridge-unbounded-height-divisibility/uniform-quinary-height-divisibility}.
+\bibitem{rank15} X. Wang, Rank Fourteen and Fifteen Prime-Support Constraints (2026),
+\url{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-selfridge-unbounded-height-divisibility/rank-fifteen-ternary-layer}.
+\end{thebibliography}
+\end{document}

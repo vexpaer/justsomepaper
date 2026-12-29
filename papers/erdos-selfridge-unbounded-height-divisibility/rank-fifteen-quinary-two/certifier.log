@@ -1,0 +1,35 @@
+=== PART I: FOSD u_r-COEFFICIENT & TRUNCATED-TAIL CLOSURE AUDIT ===
+  Exact u_r coefficient >= 1 verified across 528/528 (t0,t1,I,b) tuples: PASS=True
+  Truncated-tail comparison P_15_NO17 (with 13) vs P_15_NO17_SKIP13 (13->61):
+    L(P_15_NO17)        = 0.99221566
+    L(P_15_NO17_SKIP13) = 0.72319178
+    L_alt <= L_dom: PASS=True (diff = +0.26902388)
+
+=== PART II: EXPORTING FULL REPLAYABLE CERTIFICATES FOR R25 31a (4/4) & 31b (8/8) ===
+  [31a] h3_(5+9) b*=0: L=0.93735009 1-L=+0.06264991 PASS=True
+  [31a] h3_(5+9) b*=1: L=0.97572537 1-L=+0.02427463 PASS=True
+  [31a] h3_(6+8) b*=0: L=0.91710114 1-L=+0.08289886 PASS=True
+  [31a] h3_(6+8) b*=1: L=0.94359732 1-L=+0.05640268 PASS=True
+  => [31a] CERTIFIED: True
+
+  [31b] h4_(14+27) b*=0: L=0.92876191 1-L=+0.07123809 PASS=True
+  [31b] h4_(14+27) b*=1: L=0.97696484 1-L=+0.02303516 PASS=True
+  [31b] h4_(15+26) b*=0: L=0.92302869 1-L=+0.07697131 PASS=True
+  [31b] h4_(15+26) b*=1: L=0.96266703 1-L=+0.03733297 PASS=True
+  [31b] h4_(17+24) b*=0: L=0.91156224 1-L=+0.08843776 PASS=True
+  [31b] h4_(17+24) b*=1: L=0.94109919 1-L=+0.05890081 PASS=True
+  [31b] h4_(18+23) b*=0: L=0.90582902 1-L=+0.09417098 PASS=True
+  [31b] h4_(18+23) b*=1: L=0.93919436 1-L=+0.06080564 PASS=True
+  => [31b] CERTIFIED: True
+
+  Exported certificates_r26.json (SHA-256: 66fd8d2adf7f1fca129c992730c0febcadd237ed8a886d9e81feecf3f9402989)
+
+=== PART III: EXACT 5/11 SHIFTED COUPLING DIAGNOSTIC (R15, v_3=3, P_15_NO13, b*=1) ===
+  v_5 = 1: s_sh = 4/11 (0.363636) | loss_35 = 0.091954 | L = 0.77363375
+  v_5 = 2: s_sh = 24/55 (0.436364) | loss_35 = 0.151724 | L = 0.97572537
+  v_5 = 3: s_sh = 124/275 (0.450909) | loss_35 = 0.163678 | L = 1.02264795
+  v_5 = 4: s_sh = 624/1375 (0.453818) | loss_35 = 0.166069 | L = 1.03293765
+  v_5 >= 2: s_sh = 5/11 (0.454545) | loss_35 = 0.166667 | L = 1.03636512
+
+=== SUMMARY: 12/12 replayable masks exported (elapsed 3.54s) ===
+SCRIPT_SHA256=e87aacac13b0d38d5ffe430bdf78628d5872b895b563ea93c2b7033a64eadcaf

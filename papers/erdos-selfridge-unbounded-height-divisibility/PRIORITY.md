@@ -19,3 +19,6 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## Rank-ten ternary layers (R18) — December 27, 2026
 
 See [scope and references](rank-ten-ternary-layers/PRIORITY.md) and [manuscript](rank-ten-ternary-layers/paper.pdf). Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12), all finite v5≥2; v3=3 forces 17·19 and 11² or 13², additional constraints at v3=4,5. A/74 retained. Priority remains provisional, scoped to the explicitly proved results.
+
+## December 29 R26
+Targeted search for rank-fifteen v5=2 divisibility found no equivalent two masks; prior rank-14 and earlier distortion arguments credited. [Audit](rank-fifteen-quinary-two/AUDIT.md). Priority provisional.

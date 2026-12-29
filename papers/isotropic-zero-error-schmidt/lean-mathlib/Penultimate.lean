@@ -85,9 +85,7 @@ theorem sqrt_radical_nonneg_iff {o e : ℝ} (ho : 0 ≤ o) (he : 0 ≤ e) :
 theorem sqrt_radical_neg_iff {o e : ℝ} (ho : 0 ≤ o) (he : 0 ≤ e) :
     1 - Real.sqrt (2 * o) - Real.sqrt e < 0 ↔
       1 - 2 * o - e < 0 ∨ (1 - 2 * o - e) ^ 2 < 8 * o * e := by
-  rw [← not_le, sqrt_radical_nonneg_iff ho he]
-  push Not
-  rfl
+  rw [← not_le, sqrt_radical_nonneg_iff ho he, not_and_or, not_le, not_le]
 
 /-- Odd parity term on the heterogeneous `1 : 1 : c` slice. -/
 def parityOdd (c x : ℝ) : ℝ := x * (2 + c) + c * x ^ 3
@@ -100,7 +98,7 @@ theorem parityOdd_nonneg {c x : ℝ} (hc : 0 ≤ c) (hx : 0 ≤ x) :
   unfold parityOdd
   positivity
 
-theorem parityEven_nonneg {c x : ℝ} (hc : 0 ≤ c) (hx : 0 ≤ x) :
+theorem parityEven_nonneg {c x : ℝ} (hc : 0 ≤ c) :
     0 ≤ parityEven c x := by
   unfold parityEven
   positivity
@@ -109,10 +107,9 @@ theorem parityOdd_strictMonoOn {c : ℝ} (hc : 0 < c) :
     StrictMonoOn (parityOdd c) (Set.Ici 0) := by
   intro x hx y hy hxy
   have hx0 : 0 ≤ x := hx
-  have hy0 : 0 ≤ y := hy
   unfold parityOdd
   have h1 : x * (2 + c) < y * (2 + c) := by nlinarith
-  have h2 : x ^ 3 < y ^ 3 := by nlinarith [sq_nonneg x, sq_nonneg y, mul_nonneg hx0 hy0]
+  have h2 : x ^ 3 < y ^ 3 := pow_lt_pow_left₀ hxy hx0 (by norm_num)
   have h3 : c * x ^ 3 < c * y ^ 3 := mul_lt_mul_of_pos_left h2 hc
   linarith
 
@@ -172,6 +169,7 @@ theorem twoEqual_y_rationalized {q : ℝ} (hq : 0 < q) :
   have hdiff := twoEqual_w_sq_sub_u_sq hq
   unfold twoEqualY
   rw [div_eq_iff (ne_of_gt hsum_pos)]
+  symm
   calc q * (twoEqualW q - twoEqualU q) * (twoEqualU q + twoEqualW q)
       = q * (twoEqualW q ^ 2 - twoEqualU q ^ 2) := by ring
     _ = q * (1 / q) := by rw [hdiff]

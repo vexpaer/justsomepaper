@@ -64,10 +64,10 @@ private lemma sum_colCount_eq_sum_rowFilter {a d : ℕ}
       ∑ i : Fin a, (J.filter fun j => (i, j) ∈ S).card := by
   have hcol : ∀ j : Fin d,
       colCount S j = ∑ i : Fin a, if (i, j) ∈ S then 1 else 0 := fun j => by
-    simp [colCount, Finset.card_filter]
+    rw [colCount, Finset.card_filter]
   have hrow : ∀ i : Fin a,
       (J.filter fun j => (i, j) ∈ S).card = ∑ j ∈ J, if (i, j) ∈ S then 1 else 0 := fun i => by
-    simp [Finset.card_filter]
+    rw [Finset.card_filter]
   simp_rw [hcol, hrow]
   exact Finset.sum_comm
 
@@ -91,14 +91,15 @@ theorem binaryDiagram_col_sum_le_ferrers_prefix {a d : ℕ}
 
 private lemma card_fin_lt {d n : ℕ} (hn : n ≤ d) :
     (Finset.univ.filter fun j : Fin d => j.1 < n).card = n := by
-  rw [← Fintype.card_fin n, ← Finset.card_univ]
-  refine Finset.card_bij
-    (fun (j : Fin d) (hj : j ∈ Finset.univ.filter fun j : Fin d => j.1 < n) =>
-      (⟨j.1, (Finset.mem_filter.mp hj).2⟩ : Fin n))
-    (fun _ _ => Finset.mem_univ _)
-    (fun j₁ _ j₂ _ h => by ext; exact congrArg Fin.val h)
-    (fun b _ => ⟨⟨b.1, lt_of_lt_of_le b.2 hn⟩,
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, b.2⟩, rfl⟩)
+  trans (Finset.univ : Finset (Fin n)).card
+  · refine Finset.card_bij
+      (fun (j : Fin d) (hj : j ∈ Finset.univ.filter fun j : Fin d => j.1 < n) =>
+        (⟨j.1, (Finset.mem_filter.mp hj).2⟩ : Fin n))
+      (fun _ _ => Finset.mem_univ _)
+      (fun j₁ _ j₂ _ h => by ext; exact congrArg Fin.val h)
+      (fun b _ => ⟨⟨b.1, lt_of_lt_of_le b.2 hn⟩,
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, b.2⟩, rfl⟩)
+  · simp
 
 /-- Exact attainment of the majorization prefix bound by left-aligned Ferrers diagrams. -/
 theorem ferrers_prefix_col_sum_eq {a d m : ℕ} (hm : m ≤ d) (r : Fin a → ℕ) :
@@ -134,7 +135,8 @@ theorem product_slice_Cmin_mul_Rmax_le_k_cube (d m s : ℕ) (hs : s < d) :
       have : (s : ℝ) ≤ (d : ℝ) := by exact_mod_cast hs.le
       linarith
     have hm1 : (0 : ℝ) ≤ (((m' + 1 : ℕ) : ℝ) - 1) * (d : ℝ) + 2 * (s : ℝ) := by
-      push_cast
+      have hm_eq : ((m' + 1 : ℕ) : ℝ) - 1 = (m' : ℝ) := by push_cast; ring
+      rw [hm_eq]
       positivity
     have hprod_nonneg : 0 ≤ (((m' + 1 : ℕ) : ℝ)) * (s : ℝ) * ((d : ℝ) - (s : ℝ)) *
         ((((m' + 1 : ℕ) : ℝ) - 1) * (d : ℝ) + 2 * (s : ℝ)) := by
@@ -263,9 +265,12 @@ theorem qubitQudit_lower_q_bound (k d : ℕ) (hd : 0 < d) (hk1 : 1 ≤ k) (hk2 :
         exact mul_le_mul_of_nonneg_left hp_le hq_pos.le
       rw [hprod] at h1
       have hkd_pos : 0 < (k : ℝ) / (d : ℝ) := div_pos hk_pos hd_pos
-      have h2 : (1 / 2 : ℝ) * ((k : ℝ) / (d : ℝ)) ≤ q * ((k : ℝ) / (d : ℝ)) := by linarith
+      have h2 : (1 / 2 : ℝ) * ((k : ℝ) / (d : ℝ)) ≤ q * ((k : ℝ) / (d : ℝ)) := by
+        have hhalf : (1 / 2 : ℝ) * ((k : ℝ) / (d : ℝ)) = (k : ℝ) / (2 * (d : ℝ)) := by ring
+        linarith
       exact le_of_mul_le_mul_right h2 hkd_pos
-    linarith
+    simp only [zero_div, add_zero]
+    exact hq_ge
   · have hdk' : (d : ℝ) < (k : ℝ) := by exact_mod_cast hdk
     have hk2' : (k : ℝ) ≤ 2 * (d : ℝ) := by exact_mod_cast hk2
     have hmax : max (0 : ℝ) ((k : ℝ) - (d : ℝ)) = (k : ℝ) - (d : ℝ) := max_eq_right (by linarith)
@@ -357,7 +362,9 @@ theorem qubitQudit_lower_p_bound (k d : ℕ) (hd : 0 < d) (hk1 : 1 ≤ k)
       linarith
     have hgap : (kR ^ 2 + 1) * (2 * kR - 1) ≤ 2 * kR ^ 3 := by
       nlinarith [sq_nonneg (kR - 1)]
-    have h2k1 : 0 < 2 * kR - 1 := by rw [hkR_eq]; positivity
+    have h2k1 : 0 < 2 * kR - 1 := by
+      have hm0 : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+      linarith [hkR_eq]
     have hle : kR ^ 2 + 1 ≤ p * (2 * (d : ℝ) * kR) :=
       le_of_mul_le_mul_right (le_trans hgap hmul) h2k1
     exact (div_le_iff₀ (by positivity)).mpr hle
@@ -377,8 +384,13 @@ theorem qubitQudit_chord_even_iff (k d : ℕ) (hk2 : 2 ≤ k) (hkd : k ≤ d) (h
     exact max_eq_left (by linarith)
   have hchord : qubitQuditChord (m + m) d q = (((m + m : ℕ) : ℝ) / (d : ℝ)) * (3 / 2 - q) := by
     unfold qubitQuditChord qubitQuditF
-    rw [hmax, hdiv, if_pos hm_pos]
+    rw [hmax, hdiv]
+    simp only [hm_pos, ↓reduceIte, zero_div, sub_zero, add_zero]
     push_cast
+    have hsub : (1 / 2 : ℝ) + (m : ℝ) / ((m : ℝ) + (m : ℝ)) - 1 / 2 = 1 / 2 := by
+      field_simp
+      ring
+    rw [hsub]
     field_simp
     ring
   rw [hchord]
@@ -393,7 +405,7 @@ theorem qubitQudit_chord_even_iff (k d : ℕ) (hk2 : 2 ≤ k) (hkd : k ≤ d) (h
       have h2 := (div_le_iff₀ (show 0 < 2 * (d : ℝ) * q by positivity)).mp hle
       have h3 : ((m + m : ℕ) : ℝ) * (1 - q * (3 - 2 * q)) ≤ 0 := by
         have h4 : (((m + m : ℕ) : ℝ) / (d : ℝ)) * (3 / 2 - q) * (2 * (d : ℝ) * q) =
-            ((m + m : ℕ) : ℝ) * (q * (3 - 2 * q)) := by field_simp; ring
+            ((m + m : ℕ) : ℝ) * (q * (3 - 2 * q)) := by field_simp
         linarith
       nlinarith
     have hprod_le : (2 * q - 1) * (q - 1) ≤ 0 := by nlinarith
@@ -401,7 +413,7 @@ theorem qubitQudit_chord_even_iff (k d : ℕ) (hk2 : 2 ≤ k) (hkd : k ≤ d) (h
   · rintro ⟨hq1, hq2⟩
     rw [div_le_iff₀ (show 0 < 2 * (d : ℝ) * q by positivity)]
     have h4 : (((m + m : ℕ) : ℝ) / (d : ℝ)) * (3 / 2 - q) * (2 * (d : ℝ) * q) =
-        ((m + m : ℕ) : ℝ) * (q * (3 - 2 * q)) := by field_simp; ring
+        ((m + m : ℕ) : ℝ) * (q * (3 - 2 * q)) := by field_simp
     rw [h4]
     have hpoly : 1 ≤ q * (3 - 2 * q) := by nlinarith
     nlinarith
@@ -423,7 +435,8 @@ theorem qubitQudit_chord_odd_iff (k d : ℕ) (hk3 : 3 ≤ k) (hkd : k ≤ d) (ho
   have hchord : qubitQuditChord (2 * m + 1) d q =
       (3 * kR + 1 - 2 * (kR + 1) * q) / (2 * (d : ℝ)) := by
     unfold qubitQuditChord qubitQuditF
-    rw [hmax, hdiv, if_pos hm_pos]
+    rw [hmax, hdiv]
+    simp only [hm_pos, ↓reduceIte]
     change (((kR - 0) ^ 2 + 0 ^ 2) / ((d : ℝ) * kR)) +
       ((((kR - (m : ℝ)) ^ 2 + (m : ℝ) ^ 2) / ((d : ℝ) * kR) -
         ((kR - 0) ^ 2 + 0 ^ 2) / ((d : ℝ) * kR)) /

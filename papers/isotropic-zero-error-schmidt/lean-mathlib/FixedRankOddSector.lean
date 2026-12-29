@@ -84,13 +84,16 @@ theorem spinFlip_pair_proj_diff_even (c d s : ℝ)
       P - tP = Matrix.diagonal ![s, -s] ∧
       Matrix.trace ((P - tP) * (P - tP)) = 2 * s ^ 2 := by
   intro v tv P tP
+  have hc2 : (c ^ 2 + d ^ 2) * c ^ 2 = c ^ 2 := by rw [hnorm, one_mul]
+  have hd2 : (c ^ 2 + d ^ 2) * d ^ 2 = d ^ 2 := by rw [hnorm, one_mul]
+  have hcd : (c ^ 2 + d ^ 2) * (c * d) = c * d := by rw [hnorm, one_mul]
   refine ⟨?_, ?_, ?_, ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [P, v, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith
+      simp [P, v, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith [hc2, hd2, hcd]
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [tP, tv, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith
+      simp [tP, tv, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith [hc2, hd2, hcd]
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [P, tP, v, tv, Matrix.diagonal] <;> linarith
@@ -114,13 +117,16 @@ theorem spinFlip_pair_proj_diff_odd (c d s : ℝ)
       P - tP = Matrix.diagonal ![s, s, -s, -s] ∧
       Matrix.trace ((P - tP) * (P - tP)) = 4 * s ^ 2 := by
   intro v1 v2 tv1 tv2 P tP
+  have hc2 : (c ^ 2 + d ^ 2) * c ^ 2 = c ^ 2 := by rw [hnorm, one_mul]
+  have hd2 : (c ^ 2 + d ^ 2) * d ^ 2 = d ^ 2 := by rw [hnorm, one_mul]
+  have hcd : (c ^ 2 + d ^ 2) * (c * d) = c * d := by rw [hnorm, one_mul]
   refine ⟨?_, ?_, ?_, ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [P, v1, v2, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith
+      simp [P, v1, v2, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith [hc2, hd2, hcd]
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [tP, tv1, tv2, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith
+      simp [tP, tv1, tv2, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith [hc2, hd2, hcd]
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [P, tP, v1, v2, tv1, tv2, Matrix.diagonal] <;> linarith
@@ -160,41 +166,36 @@ theorem even_ghz_paired_zero_local {d : ℕ}
       norm_num at hsq
     calc
       invSq2 * invSq2 = (((Real.sqrt 2 : ℝ) : ℂ) * ((Real.sqrt 2 : ℝ) : ℂ))⁻¹ := by
-        simp [invSq2, mul_inv]
+        simp [invSq2]
       _ = (2 : ℂ)⁻¹ := by rw [hsq]
   have hI_star : star Complex.I = -Complex.I := by simp
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp [e', star_smul, star_add, hinv_star, hI_star,
       smul_dotProduct, dotProduct_smul, add_dotProduct, dotProduct_add,
       hn1, hn2, h12, h21]
-    calc
-      invSq2 * (invSq2 * (1 + -Complex.I * Complex.I))
-          = (invSq2 * invSq2) * (1 - Complex.I * Complex.I) := by ring
-      _ = (2 : ℂ)⁻¹ * 2 := by rw [hinv_sq, Complex.I_mul_I]; ring
-      _ = 1 := by norm_num
+    trans (invSq2 * invSq2) * (1 - Complex.I * Complex.I)
+    · ring
+    · rw [hinv_sq, Complex.I_mul_I]; norm_num
   · simp [te', star_smul, star_sub, hinv_star, hI_star,
-      smul_dotProduct, dotProduct_smul, sub_dotProduct, dotProduct_sub,
+      smul_dotProduct, dotProduct_smul, dotProduct_sub,
       hn1, hn2, h12, h21]
-    calc
-      invSq2 * (invSq2 * (1 + -Complex.I * Complex.I))
-          = (invSq2 * invSq2) * (1 - Complex.I * Complex.I) := by ring
-      _ = (2 : ℂ)⁻¹ * 2 := by rw [hinv_sq, Complex.I_mul_I]; ring
-      _ = 1 := by norm_num
+    trans (invSq2 * invSq2) * (1 - Complex.I * Complex.I)
+    · ring
+    · rw [hinv_sq, Complex.I_mul_I]; norm_num
   · simp [e', te', star_smul, star_add, hinv_star, hI_star,
       smul_dotProduct, dotProduct_smul, add_dotProduct, dotProduct_sub,
       hn1, hn2, h12, h21]
-    calc
-      invSq2 * (invSq2 * (1 - -Complex.I * Complex.I))
-          = (invSq2 * invSq2) * (1 + Complex.I * Complex.I) := by ring
-      _ = (2 : ℂ)⁻¹ * 0 := by rw [hinv_sq, Complex.I_mul_I]; ring
-      _ = 0 := by ring
+    right
+    trans invSq2 * (1 + Complex.I * Complex.I)
+    · ring
+    · rw [Complex.I_mul_I]; ring
   · simp [e', star_smul, star_add, hinv_star, hI_star,
       Matrix.mulVec_smul, Matrix.mulVec_add,
       smul_dotProduct, dotProduct_smul, add_dotProduct, dotProduct_add,
       hm11, hm22, hm12, hm21]
   · simp [te', star_smul, star_sub, hinv_star, hI_star,
       Matrix.mulVec_smul, Matrix.mulVec_sub,
-      smul_dotProduct, dotProduct_smul, sub_dotProduct, dotProduct_sub,
+      smul_dotProduct, dotProduct_smul, dotProduct_sub,
       hm11, hm22, hm12, hm21]
 
 /-- Theorem 1 (connectedness / interval filling): Any continuous path `γ : [0, 1] → ℝ` from
@@ -234,8 +235,7 @@ private lemma fourCubeSign_sq {v : Fin 4 → ℝ} (hv : FourCubeSign v) (j : Fin
 private lemma fourCubeSign_normSq {v : Fin 4 → ℝ} (hv : FourCubeSign v) :
     normSq4 v = 4 := by
   unfold normSq4
-  simp [Fin.sum_univ_four, fourCubeSign_sq hv]
-  norm_num
+  simp [fourCubeSign_sq hv]
 
 private lemma fourCubeSign_dot_self {v : Fin 4 → ℝ} (hv : FourCubeSign v) :
     dot4 v v = 4 := by
@@ -243,8 +243,7 @@ private lemma fourCubeSign_dot_self {v : Fin 4 → ℝ} (hv : FourCubeSign v) :
   have : ∀ j : Fin 4, v j * v j = 1 := fun j => by
     have := fourCubeSign_sq hv j
     nlinarith
-  simp [Fin.sum_univ_four, this]
-  norm_num
+  simp [this]
 
 private lemma parity4_eq_one_or_neg_one {v : Fin 4 → ℝ} (hv : FourCubeSign v) :
     parity4 v = 1 ∨ parity4 v = -1 := by
@@ -276,7 +275,7 @@ theorem fourCube_parity_dot {v w : Fin 4 → ℝ}
       · exact hall.2.2.1
       · exact hall.2.2.2
     rcases hv j with h1 | h1 <;> rcases hw j with h2 | h2 <;>
-      rw [h1, h2] at hmul ⊢ <;> norm_num at hmul ⊢
+      rw [h1, h2] at hmul ⊢ <;> linarith
   have hnot_all_neg : ¬ (e 0 = -1 ∧ e 1 = -1 ∧ e 2 = -1 ∧ e 3 = -1) := by
     intro hall
     apply hant
@@ -287,14 +286,17 @@ theorem fourCube_parity_dot {v w : Fin 4 → ℝ}
       · exact hall.2.1
       · exact hall.2.2.1
       · exact hall.2.2.2
+    simp only [Pi.neg_apply]
     rcases hv j with h1 | h1 <;> rcases hw j with h2 | h2 <;>
-      rw [h1, h2] at hmul ⊢ <;> simp at hmul ⊢
+      rw [h1, h2] at hmul ⊢ <;> linarith
   have hprod : parity4 v * parity4 w = e 0 * e 1 * e 2 * e 3 := by
     simp [parity4, e]; ring
   have hdot : dot4 v w = e 0 + e 1 + e 2 + e 3 := by
     simp [dot4, Fin.sum_univ_four, e]
   have hpv : parity4 v * parity4 v = 1 := by
     rcases parity4_eq_one_or_neg_one hv with h | h <;> rw [h] <;> norm_num
+  have hpw : parity4 w * parity4 w = 1 := by
+    rcases parity4_eq_one_or_neg_one hw with h | h <;> rw [h] <;> norm_num
   constructor
   · intro hsame
     have hp1 : e 0 * e 1 * e 2 * e 3 = 1 := by
@@ -303,19 +305,21 @@ theorem fourCube_parity_dot {v w : Fin 4 → ℝ}
     rcases he 0 with h0 | h0 <;> rcases he 1 with h1 | h1 <;>
       rcases he 2 with h2 | h2 <;> rcases he 3 with h3 | h3
     all_goals
-      try exact absurd ⟨h0, h1, h2, h3⟩ hnot_all_one
-      try exact absurd ⟨h0, h1, h2, h3⟩ hnot_all_neg
-      rw [h0, h1, h2, h3] at hp1 ⊢
-      norm_num at hp1 ⊢
+      simp only [h0, h1, h2, h3] at hnot_all_one hnot_all_neg hp1 ⊢
+      try norm_num at hnot_all_one
+      try norm_num at hnot_all_neg
+      try norm_num at hp1
+      try norm_num
   · intro hopp
     have hpm1 : e 0 * e 1 * e 2 * e 3 = -1 := by
-      rw [← hprod, hopp]; nlinarith
+      rw [← hprod, hopp]; linarith [hpw]
     rw [hdot]
     rcases he 0 with h0 | h0 <;> rcases he 1 with h1 | h1 <;>
       rcases he 2 with h2 | h2 <;> rcases he 3 with h3 | h3
     all_goals
       rw [h0, h1, h2, h3] at hpm1 ⊢
-      norm_num at hpm1 ⊢
+      try norm_num at hpm1
+      try norm_num
 
 private lemma normSq4_weighted_sum {r : ℕ} (s : Fin r → ℝ) (v : Fin r → Fin 4 → ℝ) :
     normSq4 (fun j => ∑ i : Fin r, s i * v i j) =
@@ -381,7 +385,7 @@ theorem fourQubit_rank1_exact (s1 : ℝ) (v1 : Fin 4 → ℝ) (hv1 : FourCubeSig
       refine Finset.sum_congr rfl (fun j _ => by ring)
     _ = ∑ j : Fin 4, s1 ^ 2 * 1 := by
       refine Finset.sum_congr rfl (fun j _ => by rw [fourCubeSign_sq hv1 j])
-    _ = 4 * s1 ^ 2 := by simp [Fin.sum_univ_four]; ring
+    _ = 4 * s1 ^ 2 := by simp
 
 /-- Corollary 1 (rank 2): For antipodal-distinct `v₁, v₂ ∈ {-1, 1}⁴` and `s₁, s₂ ≥ 0`,
 `‖s₁ v₁ + s₂ v₂‖² ≤ 6 (s₁² + s₂²)`, attained for every `u ∈ [0, 2]` by `(1,1,1,1)` and
@@ -418,6 +422,7 @@ theorem fourQubit_rank2_upper_and_attained :
       have h20 := h2 0; have h21 := h2 1; have h22 := h2 2; have h23 := h2 3
       nlinarith
     rw [hexp]
+    have h12 : 0 ≤ s1 * s2 := mul_nonneg hs1 hs2
     have hprod : 2 * s1 * s2 * dot4 v1 v2 ≤ 4 * s1 * s2 := by nlinarith
     nlinarith [sq_nonneg (s1 - s2)]
   · intro u hu s v1 v2
@@ -428,11 +433,9 @@ theorem fourQubit_rank2_upper_and_attained :
     · intro h
       have := congrFun h 3
       simp [v1, v2] at this
-      norm_num at this
     · intro h
       have := congrFun h 0
       simp [v1, v2] at this
-      norm_num at this
     · linarith
     · unfold normSq4
       simp [Fin.sum_univ_four, v1, v2]
@@ -503,7 +506,7 @@ theorem fourQubit_rank3_upper_and_attained :
         have h0 : normSq4 (fun j => ∑ i : Fin 3, s i * v i j) =
             normSq4 (fun j => s a * v a j + s b * v b j + s c * v c j) := by
           unfold normSq4
-          refine Finset.sum_congr rfl (fun j _ => by rw [hsum_eq j])
+          refine Finset.sum_congr rfl (fun j _ => by dsimp only; rw [hsum_eq j])
         rw [h0]
         have hda := fourCubeSign_normSq (hv a)
         have hdb := fourCubeSign_normSq (hv b)
@@ -617,8 +620,11 @@ theorem fourQubit_rank3_upper_and_attained :
           _ = Real.sqrt (4 * ((u - 1) / 2)) := (Real.sqrt_mul (by norm_num) _).symm
           _ = Real.sqrt (2 * (u - 1)) := by ring_nf
       refine ⟨by linarith, ?_⟩
-      unfold normSq4
-      simp [Fin.sum_univ_four, v1, v2, v3]
+      have hgoal : normSq4 (fun j => 1 * v1 j + b * v2 j + b * v3 j) = 4 + 8 * b + 8 * b ^ 2 := by
+        unfold normSq4
+        simp [Fin.sum_univ_four, v1, v2, v3]
+        ring
+      rw [hgoal]
       nlinarith [hb2, h2b]
 
 /-- All-rank four-qubit bound `‖∑ s_i v_i‖² ≤ 8 u` via even/odd parity splitting
@@ -700,11 +706,11 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
     have hm1 : v i 0 * v i 1 = v k 0 * v k 1 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 1 with hi1 | hi1 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 1 with hk1 | hk1 <;>
-        simp [hi0, hi1, hk0, hk1] at h1 ⊢ <;> norm_num at h1 ⊢
+        (simp [hi0, hi1, hk0, hk1] at h1 ⊢; try norm_num at h1)
     have hm2 : v i 0 * v i 2 = v k 0 * v k 2 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 2 with hi2 | hi2 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 2 with hk2 | hk2 <;>
-        simp [hi0, hi2, hk0, hk2] at h2 ⊢ <;> norm_num at h2 ⊢
+        (simp [hi0, hi2, hk0, hk2] at h2 ⊢; try norm_num at h2)
     have hp : parity4 (v i) = parity4 (v k) := by rw [hpar i hi, hpar k hk]
     have hm3 : v i 0 * v i 3 = v k 0 * v k 3 := by
       have hi02 : (v i 0) ^ 2 = 1 := fourCubeSign_sq (hv i hi) 0

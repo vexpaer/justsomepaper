@@ -101,3 +101,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## December 29 — Higher-rank support exclusions at fixed quinary heights (R27)
 
 [PDF](higher-rank-fixed-quinary-heights/paper.pdf) · [TeX](higher-rank-fixed-quinary-heights/paper.tex) · [Audit and certificates](higher-rank-fixed-quinary-heights/). Gemini2 R27 independently replayed all 72 masks and 1,080 exact dynamic-program stages: v5=1, v3=3 forces 11 at rank≤23 and 13 at rank≤21; v3=4 forces 11 at rank≤18 and 13 at rank≤17; v3=5 forces 11 and 13 at rank≤17. At v5=2,v3=5, rank≤14 forces11. All other finite heights unrestricted; A/74 retained, no Lean or global solution.
+
+## December 29 — Septenary-height-one higher-rank restrictions (R28)
+
+[PDF](septenary-height-one-support/paper.pdf) · [TeX](septenary-height-one-support/paper.tex) · [Exact certificates and audit](septenary-height-one-support/). Gemini2 R28 independently replayed: under v7=1, eight new conditional support constraints, including v3=3 and arbitrary finite v5≥2 forcing 11 at rank≤20 and 13 at rank≤17, and v5=1 forcing 11 at rank≤27. Exact 64/64 masks and 1,084/1,084 dynamic-program stages. Other heights unrestricted; A/74 retained, no global solution or Lean.

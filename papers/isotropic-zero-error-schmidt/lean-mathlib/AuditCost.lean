@@ -6,6 +6,7 @@ import Twirling
 import KrausChannel
 import ConvexCompact
 import ImplicitDeriv
+import ParityThreshold
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -128,3 +129,11 @@ import ImplicitDeriv
 #print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_fidelity_of_implicit_linear
 #print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_linear_constraint_sum
 #print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_moment_constraint_sum
+
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.oddPart_add_evenPart_eq
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.oddPart_sub_evenPart_eq
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.oddPart_closed_form
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.evenPart_closed_form
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.sqrt_parity_threshold_lt_iff
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.sqrt_parity_threshold_le_iff
+#print axioms IsotropicZeroErrorSchmidt.ParityThreshold.equality_seed_parseval_and_fidelity

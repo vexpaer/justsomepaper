@@ -22,8 +22,7 @@ jobs:
     defaults:
       run:
         working-directory: papers/isotropic-zero-error-schmidt/lean-mathlib
-    steps:
-      - name: Checkout repository
+    steps:\n      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Lean 4.36.0 and Mathlib cache
@@ -86,6 +85,6 @@ jobs:
                   if bad:
                       print(f"ERROR: non-standard axioms {bad} in {m.group(1)}", file=sys.stderr)
                       sys.exit(1)
-          assert count >= 78, f"Expected >= 78 audited theorems, got {count}"
+          assert count >= 88, f"Expected >= 88 audited theorems, got {count}"
           print(f"OK: {count} audited theorems, 0 banned tokens, 0 warnings, standard axioms only.")
           EOF

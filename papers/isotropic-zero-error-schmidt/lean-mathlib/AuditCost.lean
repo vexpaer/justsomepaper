@@ -2,6 +2,7 @@ import IsotropicCost
 import FourCopyNearBell
 import RankFiveFourToSix
 import BellOverlap
+import Twirling
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -84,3 +85,14 @@ import BellOverlap
 #print axioms IsotropicZeroErrorSchmidt.BellOverlap.trace_mul_norm_sq_le_card_mul_frobenius
 #print axioms IsotropicZeroErrorSchmidt.BellOverlap.bell_overlap_le_rank_div_dim
 #print axioms IsotropicZeroErrorSchmidt.BellOverlap.bell_overlap_ensemble_le_rank_div_dim
+
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_one
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_mul
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_conjTranspose
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_unitary
+#print axioms IsotropicZeroErrorSchmidt.Twirling.bellVec_kronConj
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_bellProj_inv
+#print axioms IsotropicZeroErrorSchmidt.Twirling.kronConj_isoState_inv
+#print axioms IsotropicZeroErrorSchmidt.Twirling.bellProj_fidelity_invariant
+#print axioms IsotropicZeroErrorSchmidt.Twirling.twirl_preserves_trace_and_fidelity
+#print axioms IsotropicZeroErrorSchmidt.Twirling.twirl_preserves_psd

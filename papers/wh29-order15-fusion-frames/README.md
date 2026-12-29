@@ -186,3 +186,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## Higher prime-power torus purity (R346–348)
 
 [PDF](higher-torus-purity/paper.pdf) · [TeX](higher-torus-purity/paper.tex) · [Audit and exact replay](higher-torus-purity/). Joint Schmidt-rank and simultaneous block/cell purity obstructions; exact all-type exclusions at A=153 and A=14357, no full cyclicity claim. Unformalized.
+
+## Split-factor valuation staircase (corrected R364)
+
+[PDF](split-factor-valuation-staircase/paper.pdf) · [TeX](split-factor-valuation-staircase/paper.tex) · [Independent verifier and scope](split-factor-valuation-staircase/). Gemini1 R364, independently corrected and strengthened: free-factor-only denominator bound, sign-consistent normalized lift, extra Gauss factor in the Mellin error, all-mode staircase under one sufficient threshold. 853,856 exact modular checks; local E/88, parent E/89 unchanged. Conditional, not full cyclicity or SIC existence. Unformalized.

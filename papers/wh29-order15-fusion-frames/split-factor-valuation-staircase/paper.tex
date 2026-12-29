@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A split-factor valuation staircase for top-level Weyl--Heisenberg SIC symmetries}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical odd composite-dimensional Weyl--Heisenberg SIC eigenvector with a top-level order-$p$ symmetry on one factor and a free order-$p^s$ symmetry on the other, we derive exact Fourier and multiplicative-character identities for quadratic-level overlap sums. The denominator hypothesis need only concern overlaps on the free factor. Under a single strict threshold, all nontrivial Mellin modes exhibit a valuation staircase, with an extra Gauss-sum factor in the error. We fix a Weyl-sign inconsistency in the motivating draft and give direct normalized metaplectic lifts. These are conditional local restrictions, not an existence or nonexistence theorem for general SICs.
+\end{abstract}
+\section{Hypotheses and normalization}
+Let $P=p^a$, $B=\ell^b$ for distinct odd primes, $a\ge2$, $b\ge1$, and let $p^s\mid \ell-\epsilon$, $s\ge2$, $\epsilon\in\{1,-1\}$. Put $e=\epsilon^b$, $A=PB$, $\alpha=\sqrt{A+1}$ and $t=p^{a-1}$. Use symplectically rescaled CRT coordinates so that the Weyl operators tensor-factor and obey
+\[
+D_xD_y=\zeta_D^{[x,y]/2}D_{x+y},\qquad [x,y]=x_1y_2-x_2y_1
+\]
+on each local dimension $D$ (all divisions by 2 in the appropriate finite ring).
+Let $M\in\mathfrak{sl}_2(\mathbb F_p)$ be invertible, $K=I+tM$ modulo $P$, and $H\in\mathrm{SL}_2(\mathbb Z_B)$ have order $p^s$ with every nonidentity power acting freely on nonzero vectors. Assume an order-$p^s$ lift $V$ of $H$ with $\operatorname{Tr} V^m=e$ for $p^s\nmid m$. Let a WH SIC fiducial $\psi$ satisfy $(U\otimes V)\psi=\lambda\psi$, where $U$ is the normalized lift below. Write $\nu_x=\alpha\langle\psi,D_x\psi\rangle$ for $x\ne0$. Assume the overlaps needed below are algebraic. Fix a place over $p$ with $v(p)=1$ and the embedding $\alpha\equiv1\pmod{p^a}$. Our only denominator bound is
+\[
+v(\nu_{(0,y)})\ge-\tau\quad(y\ne0),\qquad 0\le\tau<s-1-\frac1{p-1}.
+\tag{1}
+\]
+No such bound is imposed on the nonzero top-level overlaps on the $P$ factor.
+
+Set $\zeta=\zeta_p$, $\sigma=\left(\frac{-\det M}{p}\right)$, $\phi(z)=[M^{-1}z,z]/2$, and for $j\ne0\pmod p$ define
+\[
+U_j=\frac{\sigma}{p}\sum_{z\in\mathbb F_p^2}\zeta^{\phi(z)/j}D_{tz},\quad U_0=I.
+\]
+The $D_{tz}$ commute, since $t^2\equiv0\pmod P$. Their simultaneous characters are additive characters of $\mathbb F_p^2$. On any such character $z\mapsto\zeta^{L(z)}$, completing the square in the nondegenerate quadratic form gives $U_j$ eigenvalue $\zeta^{-j\phi(w)}$, where $L(z)$ is the polar pairing of $\phi$ with $w$. Indeed the two-dimensional Gauss sum is $\sigma p$ for every nonzero scale, by diagonalizing the form and using the one-dimensional quadratic Gauss identity. Thus $U_j=U_1^j$, $U_1^p=I$, and these are unitary. Comparing coefficients of $D_{tz+y}$ in $U_jD_y=D_{K^j y}U_j$ reduces to
+\[
+\frac{\phi(z)-\phi(z-jMy)}{j}=-[z,y]-\frac j2[y,My],
+\]
+which follows from the symplectic Lie algebra identity. Consequently $U=U_1$ is a genuine order-$p$ lift. Its trace coefficients on $tz$ are $\sigma p^{a-1}\zeta^{\phi(z)/j}$, zero elsewhere, by Weyl orthogonality. In particular the sign in the exponent is positive in our stated Weyl convention.
+
+For a nonidentity $H^m$ the same coefficient comparison, with invertible $H^m-I$, gives
+\[
+\operatorname{Tr}(V^mD_y^*)=e\,\zeta_B^{[(H^m-I)^{-1}y,y]/2}.
+\]
+For clarity, writing $F=H^m$, $h=(F-I)u$, the exponent difference of the quadratic at $y$ and $y-h$ equals $([Fu,y-h]-[y,u])/2$: expand the two brackets and use $[Fu,Fv]=[u,v]$. This is precisely the coefficient recurrence from covariance; the value at zero fixes the normalization. The weights are invariant under $H^m$. The eigenvector identity implies $\nu_{(0,y)}$ is invariant under $H$, so let $S_m$ denote the sum of weighted overlaps over the nonzero $H^m$-orbits. Each orbit has size $p^s/\gcd(m,p^s)$, $v(S_m)\ge-\tau$, and the same holds for the complex conjugates $\bar S_m$: conjugating the weight merely inverts a root of unity, and $\bar\nu_{(0,y)}=\nu_{(0,-y)}$.
+
+\section{Exact split identities}
+Define real level sums $R_c=\sum_{z\ne0,\,-\phi(z)=c}\nu_{(tz,0)}$ (reality follows from $z\mapsto-z$). By the Weyl trace expansion for $V^p$,
+\[
+B\lambda^p=e\bigl(1+p^{s-1}S_p/\alpha\bigr).
+\]
+Since $B\equiv e\pmod{p^s}$, this gives $v(\lambda^p-1)\ge s-1-\tau>1/(p-1)$. Every nontrivial $p$-power root is at distance of valuation at most $1/(p-1)$ from 1, so $\lambda^p=1$. Write $\lambda=\zeta^k$. For $1\le j<p$, the relation $\langle U_j\otimes I\rangle=\lambda^j\overline{\langle I\otimes V^j\rangle}$ yields
+\[
+B\left(\alpha+\sum_c R_c\zeta^{-c/j}\right)
+=\sigma e p\zeta^{kj}(\alpha+p^s\bar S_j).
+\tag{2}
+\]
+Multiply by $\zeta^{c/j}-\zeta^{d/j}$ and sum over $j\ne0$. Orthogonality gives
+\[
+ B(R_c-R_d)=B\alpha(\delta_{d,0}-\delta_{c,0})+\sigma e\alpha\bigl(K(k,c)-K(k,d)\bigr)
+ +\sigma e p^s\sum_{j\ne0}\zeta^{kj}(\zeta^{c/j}-\zeta^{d/j})\bar S_j
+\tag{3}
+\]
+where $K(k,c)=\sum_{j\ne0}\zeta^{kj+c/j}$. This holds for all $c,d$ without any division by a possibly vanishing overlap. If $k\ne0$ then $K(k,c)=K(1,kc)$. For $c,d\ne0$ distinct, the latter sums differ by an element of valuation exactly $2/(p-1)$: expanding with $\pi=\zeta-1$, the constant and linear differences vanish modulo $p$, and the quadratic coefficient is $-k(c-d)$ modulo $p$ (sum over $j$ of $1$ is $-1$; sums of $j$ and $1/j$ vanish). For $p=3$ the differences are directly $3$ or $-3$. Condition (1) implies the error in (3) has valuation at least $s-\tau+1/(p-1)>2/(p-1)$. For $k=0$ the Kloosterman difference vanishes when $c,d$ are nonzero. This yields the improved separation.
+
+\section{Mellin staircase}
+Let $\chi=\omega^{-h}$ for the Teichm\"uller character $\omega$ of $\mathbb F_p^\times$, $1\le h\le p-2$, and define $G(\chi)=\sum_{c\ne0}\chi(c)\zeta^c$ and $\widehat R(\chi)=\sum_{c\ne0}\chi(c)R_c$. Multiply (2) by $\chi(c)$ in the Fourier inversion, or sum (3) over $c\ne0$ with $d=0$. The inner sum is $\sum_{c\ne0}\chi(c)\zeta^{c/j}=\chi(j)G(\chi)$. Hence
+\begin{theorem}
+Under the hypotheses above,
+\[
+B\widehat R(\chi)=\sigma e G(\chi)
+\left(\alpha\bar\chi(k)G(\chi)+p^s\sum_{j\ne0}\zeta^{kj}\chi(j)\bar S_j\right),
+\tag{4}
+\]
+where $\bar\chi(0)=0$. If $k\ne0$, $v(\widehat R(\chi))=2h/(p-1)$, while if $k=0$, $v(\widehat R(\chi))\ge s-\tau+h/(p-1)$. For $k\ne0$, in the residue field,
+\[
+\frac{\widehat R(\omega^{-h})}{G(\omega^{-h})^2}\equiv\sigma k^h.
+\tag{5}
+\]
+\end{theorem}
+\begin{proof}
+The remaining $j$-sum of the constant term in (4) equals $\bar\chi(k)G(\chi)$ by substitution when $k\ne0$, and vanishes otherwise. The elementary Gauss valuation is $h/(p-1)$: expand $(1+\pi)^c$ for $c=1,\ldots,p-1$. For $n<h$, $\sum_c\chi(c){c\choose n}\equiv0\pmod p$ by finite-field power sums; at $n=h$ it is $-1/h!\pmod p$. Thus the first surviving $\pi$-coefficient is of order $h$, with lower terms strictly higher valuation. By (1), $s-\tau>1+1/(p-1)>h/(p-1)$ for all $h$ in range. The error is consequently of strictly higher valuation than the first term if $k\ne0$. Dividing by $G(\chi)^2$ gives (5), using $e\alpha/B\equiv1$ and $\bar\chi(k)\equiv k^h$.
+\end{proof}
+\begin{corollary}
+Writing $T_h=\widehat R(\omega^{-h})/G(\omega^{-h})^2$, the nonzero-$k$ alternative has $T_h\equiv\sigma^{1-h}T_1^h$ for all $1\le h\le p-2$. For the quadratic character $\chi$, $G(\chi)^2=\chi(-1)p$, hence $\widehat R(\chi)/p\equiv\sigma\chi(-1)\chi(k)$ if $k\ne0$.
+\end{corollary}
+In particular the denominator hypothesis only tests $B$-local overlaps, and there is no second separate threshold for the higher Mellin modes. The exact Gauss factor in the error, rather than a bare $p^s$ estimate, produces this improvement. The sign $\sigma$ cannot be omitted. Neither the denominator hypothesis nor the existence of a suitable fiducial is proved here, and the hyperbolic zero-$k$ case at dimension 171 remains open.
+
+\paragraph{Scope and provenance.} This note corrects and strengthens a December 29, 2026 AI-assisted working draft (round 364) of the WH SIC higher-torus program, following independent algebraic audit. Weyl covariance, elementary quadratic Gauss sums and character orthogonality are classical ingredients, not priority claims. The companion script checks finite-field algebraic identities and does not simulate or certify SIC existence. No Lean formalization is claimed.
+\end{document}

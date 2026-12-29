@@ -52,3 +52,6 @@ O/90 retained, provisional, same project. Exact extension maximum 4r−7 now hol
 
 ## Reassessment after v1.10.0 (2026-12-29)
 O/90 retained, provisional, same project (23/24/18/14/6/5). [New rigorous structure theorem](centroid-rigidity/) covers arbitrary bounded-defect fixed-angle families, with two-centre rigidity at putative 4r−6 and sharp full-star obstruction. These constrain the general one-line gap but do not resolve it. No separate O count, points increase, Lean or peer review.
+
+## Reassessment after v1.11.0 (2026-12-30)
+O/90 retained provisionally (23/24/18/14/6/5). [New complete local-Gram classification](cluster-geometry/) and analytic circulation spheres for all cluster sizes at their upper transition, including sharp odd phase energy and strict even-size parity loss, strengthen the structural component of the existing all-angle theorem. No new O count or score inflation: the unrestricted exact cardinalities and t=2 one-line gap still remain open. No external review or Lean.

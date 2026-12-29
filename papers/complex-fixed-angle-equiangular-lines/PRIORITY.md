@@ -45,3 +45,6 @@ Fresh searches for the complex moving cap and square-root loss found no equivale
 
 ## v1.10.0 (2026-12-29)
 Targeted searches for Balla's complex fixed angle, cosine one-third extremizers, spherical midpoint/antipodal pairing and full-star Hadamard constructions located no matching rigidity or exact conditioned obstruction among examined work. Classical Hadamard constructions and earlier v1.5 spectral projection and finite-exception pairing are credited. The unrestricted exact maximum remains open; provisional priority only. [Audit](centroid-rigidity/AUDIT.md).
+
+## v1.11.0 (2026-12-30)
+The [cluster geometry continuation](cluster-geometry/) classifies all three-point admissible residual Grams and proves the exact local circulation-sphere manifold near every upper fixed-angle transition, with sharp odd phase energy and explicit even parity gap. Targeted searches located the Balla projection and FHSZ local-limit antecedents, not equivalent fixed-angle local-Gram geometry. Regular tournaments and classical Perron/implicit-function tools are credited. This is a local classification, not an unrestricted global realization theorem or integer-cardinality solution. Provisional priority only.

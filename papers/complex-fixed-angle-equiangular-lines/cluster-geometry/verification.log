@@ -1,0 +1,15 @@
+Triple classifications: exact gap, modulus, positive dependence and PSD identities PASS
+k = 3 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 4 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 5 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 6 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 7 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 8 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 9 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 10 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 11 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 12 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 13 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+k = 14 circulation, unit-kernel derivative, eigenvalue expansion and parity identities PASS
+Regular-tournament exact energy and triangle-supported exact quotient constructions PASS
+All 64060 exact assertions PASS

@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.10.0 · 2026-12-29**
+**Ximing Wang · South China University of Technology · v1.11.0 · 2026-12-30**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -35,3 +35,6 @@ The [new continuation](two-centre-partial-star/) proves exact extension maximum 
 
 ## v1.10.0: spherical centroid rigidity and full-star obstruction
 The [new continuation](centroid-rigidity/) proves spherical concentration of all near-bound fixed-cosine 1/3 families with bounded cardinality defect. At hypothetical size 4r−6 it forces all pairs into two asymptotically balanced midpoint clusters and a squared bipartite imaginary Gram kernel, without an exact-star assumption. Separately a complete (r−1)-pair unit-centre star forces at most 4r−8, sharp on dimensions admitting a Hadamard matrix of order r−3. The unrestricted one-line gap remains open. 758,194 new supporting checks; 5,773,492 total across eleven manuscripts.
+
+## v1.11.0: exact cluster geometry and circulation spheres
+The [new continuation](cluster-geometry/) classifies every admissible three-point limiting Gram, with a distinct isosceles branch only for 2<t≤2√2 except its coincidence at t=5/2. For every cluster size k≥3 near the upper transition t=2(k−1), the entire labeled local-Gram space is an analytic sphere of skew circulations. Odd k has exact sharp imaginary-energy maximum 2kε−kε²/(k−1) via regular tournaments; even k has an explicit second-order parity gap. This is local geometry, not global realization or the remaining unrestricted integer cardinality. 64,060 exact supporting checks, 5,837,552 total across twelve manuscripts.

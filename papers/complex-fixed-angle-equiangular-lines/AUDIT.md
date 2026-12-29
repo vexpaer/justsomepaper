@@ -50,3 +50,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.10.0 unconditioned centroid rigidity
 [Audit](centroid-rigidity/AUDIT.md): bounded-defect finite-exception pairing, real projection, weighted spherical-bin quadratic concentration (without assuming uniform scaled centroids), and two-centre imaginary Gram kernel. Sharp full (r−1)-star bound 4r−8. General exact 4r−6 case open. 758,194 new supporting checks; 5,773,492 cumulative. No new Lean.
+
+## v1.11.0 cluster geometry audit
+[Audit](cluster-geometry/AUDIT.md) derives all three-point residual types by the planar modulus equation, then parameterizes the complete local Gram manifold at every fixed cluster size using the positive eigenvector and analytic inverse. Exact fourth-order expansion, sharp odd energy and explicit even parity gap, sparse triangle instance. 64,060 exact supporting checks, 360 supplementary numerical reconstructions. Cumulative 5,837,552. Local admissibility only; no new Lean.

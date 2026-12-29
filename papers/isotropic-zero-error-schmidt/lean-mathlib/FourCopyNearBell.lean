@@ -329,7 +329,7 @@ theorem het1_even_incidence_exact :
     het1_w4 + het1_w9 = maskRes (659/1000) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (3/10) 12 / e ∧
     het1_w5 + het1_w10 = maskRes (659/1000) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (3/10) 15 / e := by
   simp only [het1_w0, het1_w1, het1_w2, het1_w3, het1_w4, het1_w5, het1_w6, het1_w7, het1_w8, het1_w9, het1_w10, het1_w11, het1_w12, het1_w13,
-    resE_of, maskRes, maskTarget, maskSeed, seedV1, seedV2, seedV3,
+    resE_of, maskRes, maskTarget, maskSeed, seedV2,
     secA0, secA1, secA2, secA3, seedA, seedB]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
@@ -344,7 +344,7 @@ theorem het1_odd_incidence_exact :
     (het1_w4 + het1_w11 + het1_w12) / 2 = maskRes (659/1000) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (3/10) 13 / o ∧
     (het1_w5 + het1_w13) / 2 = maskRes (659/1000) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (3/10) 14 / o := by
   simp only [het1_w0, het1_w1, het1_w2, het1_w3, het1_w4, het1_w5, het1_w6, het1_w7, het1_w8, het1_w9, het1_w10, het1_w11, het1_w12, het1_w13,
-    resO_of, maskRes, maskTarget, maskSeed, seedV1, seedV2, seedV3,
+    resO_of, maskRes, maskTarget, maskSeed, seedV1, seedV3,
     secA0, secA1, secA2, secA3, seedA, seedB]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
@@ -389,7 +389,7 @@ theorem het2_even_incidence_exact :
     het2_w4 + het2_w9 = maskRes (33/50) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (31/100) 12 / e ∧
     het2_w5 + het2_w10 = maskRes (33/50) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (31/100) 15 / e := by
   simp only [het2_w0, het2_w1, het2_w2, het2_w3, het2_w4, het2_w5, het2_w6, het2_w7, het2_w8, het2_w9, het2_w10, het2_w11, het2_w12, het2_w13,
-    resE_of, maskRes, maskTarget, maskSeed, seedV1, seedV2, seedV3,
+    resE_of, maskRes, maskTarget, maskSeed, seedV2,
     secA0, secA1, secA2, secA3, seedA, seedB]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
@@ -404,7 +404,7 @@ theorem het2_odd_incidence_exact :
     (het2_w4 + het2_w11 + het2_w12) / 2 = maskRes (33/50) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (31/100) 13 / o ∧
     (het2_w5 + het2_w13) / 2 = maskRes (33/50) (657/1000) (657/1000) (657/1000) (87/100) (355/1000) (31/100) 14 / o := by
   simp only [het2_w0, het2_w1, het2_w2, het2_w3, het2_w4, het2_w5, het2_w6, het2_w7, het2_w8, het2_w9, het2_w10, het2_w11, het2_w12, het2_w13,
-    resO_of, maskRes, maskTarget, maskSeed, seedV1, seedV2, seedV3,
+    resO_of, maskRes, maskTarget, maskSeed, seedV1, seedV3,
     secA0, secA1, secA2, secA3, seedA, seedB]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 

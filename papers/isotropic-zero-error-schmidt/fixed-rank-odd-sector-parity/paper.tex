@@ -1,0 +1,103 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Fixed-Rank Odd-Sector Geometry in All Qubit Dimensions and a Sharp Parity-Coherence Obstruction}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend the rank-three spin-flip geometry to all projector ranks and to both parities of the number of qubits, reducing the exact one-body sector range at fixed spin-flip singular values to a weighted antipodal-cube optimization. All values between the two endpoints are attained. The reduction gives explicit sharp piecewise formulas for four-qubit projectors through rank five (and their complements), proving that the two odd sectors alone cannot exclude the four-copy rank-five Bell endpoint. A separate sharp odd-rank parity-pinching inequality forces a quantitative amount of coherence for every product parity in any endpoint decomposition and excludes every projector commuting with even one full-weight product parity. The unrestricted endpoint remains open.
+\end{abstract}
+\section{All ranks and fixed spin-flip spectrum}
+For a rank-$r$ orthogonal projector $P$ on $n$ qubits let $D=2^n$, $A_j(P)=\sum_{\mathrm{wt}(W)=j}|\operatorname{Tr}(PW)|^2$ over Hermitian Pauli strings, and $O=\sum_{j\,\mathrm{odd}}A_j$. Thus $A_0=r^2$, $\sum_j A_j=Dr$. Write $T=(iY)^{\otimes n}K$ ($K$ complex conjugation), $\widetilde P=TPT^{-1}$, and $X=P-\widetilde P$. The spin flip changes the sign of each odd Pauli string. The classical state-inversion and purity relations are recalled in Wyderka--G\"uhne (arXiv:1905.06928); here the spectrum of the projector itself is fixed. Complementing $P$ leaves all nonidentity sector lengths unchanged, so assume $r\le D/2$.
+
+Let $s_1\ge\cdots\ge s_r\ge0$ be the principal-angle sine list for $\operatorname{ran}P,\operatorname{ran}\widetilde P$, including zeros. The nonzero spectrum of $X$ is $\{\pm s_i:s_i>0\}$. This follows by decomposing the two projections on their principal planes, where each difference has eigenvalues $\pm\sqrt{1-\rho_i^2}$ for overlap singular value $\rho_i$.
+For odd $n$, $T^2=-I$, and the anti-linear compression of $T$ to $\operatorname{ran}P$ has matrix $M K$ with $M^T=-M$. Its square is $-MM^*$. On each positive eigenspace of $MM^*$ the compression divided by the square root of the eigenvalue is an antiunitary squaring to $-I$; such a space has even dimension. Hence the $s_i$ occur in equal pairs, with a possible additional $1$ exactly when $r$ is odd (other $1$'s may occur in pairs). For even $n$ there is no list constraint beyond $0\le s_i\le1$. In both cases
+\[
+O=\frac{D}{2}\sum_i s_i^2.
+\]
+For a list $s$, define
+\[
+ F_n(s)=\max\left\{\left\|\sum_{i=1}^r s_i\varepsilon_i\right\|^2:
+ \varepsilon_i\in\{-1,1\}^n,\quad
+ \varepsilon_i\ne\pm\varepsilon_j\ (i\ne j)\right\}.
+\]
+Zero weights can be assigned unused antipodal pairs.
+
+\begin{theorem}
+For every $n\ge3$, $1\le r\le D/2$, and each list $s$ satisfying the rules above, the list is realized by a rank-$r$ projector. The exact range of $A_1$ at this list is the interval $[0,F_n(s)]$.
+\end{theorem}
+\begin{proof}
+By local basis choices align the one-body vectors along $Z$, with length vector $a$, and set $L=\sum_{j=1}^n a_j Z_j$. Then $\operatorname{Tr}(XL)=2\|a\|^2$. The spectrum of $L$ consists of all $a\cdot\varepsilon$, in antipodal pairs. The $r$ largest can be represented by distinct pairs, choosing the positive sign and resolving zero ties arbitrarily. Hermitian trace rearrangement for the paired spectrum gives
+\[
+\|a\|^2\le \max_{\varepsilon_i\ne\pm\varepsilon_j}
+    a\cdot\sum_i s_i\varepsilon_i\le\|a\|\sqrt{F_n(s)}.
+\]
+
+For attainment, use computational basis vectors $e_i$ labeled by the maximizing signs, with partners $Te_i$. These $2r$ vectors are orthonormal. If $T^2=I$, put $c_i=\sqrt{(1+s_i)/2}$, $d_i=\sqrt{(1-s_i)/2}$ and span the orthonormal vectors $c_i e_i+d_iTe_i$. Direct expansion shows that $X$ is diagonal with eigenvalues $s_i,-s_i$ on $e_i,Te_i$. If $T^2=-I$, for a pair of equal sines $s$ on $e,f$ use the two orthonormal vectors
+\[
+ c e+d Tf,\qquad c f-d Te,\qquad c^2-d^2=s,\ c^2+d^2=1 .
+\]
+Their projector difference likewise equals $s$ on $e,f$ and $-s$ on their partners, since all cross terms cancel. An unpaired $s=1$ uses the vector $e$. In either case $X$ is diagonal, so the one-body vector on site $j$ has only its $Z$ component, equal to $\sum_i s_i(\varepsilon_i)_j$. This gives the upper endpoint.
+
+For the lower endpoint, construct a full orthonormal basis in $T$-pairs in which every vector has zero one-body expectations. For odd $n$, use the two GHZ vectors $(|x\rangle\pm|\bar x\rangle)/\sqrt2$ for each computational complement pair: $T$ interchanges them up to signs. For even $n\ge4$, each complement pair has a well-defined Hamming parity, and there are $2^{n-2}$ pairs of either parity. Group the pairs in twos of the same parity. On two distinct such pairs use GHZ vectors of the same sign, multiply each by a unit phase so that it is $T$-real, and call the resulting orthonormal vectors $h_1,h_2$. Set
+\[
+ e'=(h_1+i h_2)/\sqrt2,\qquad Te'=(h_1-i h_2)/\sqrt2 .
+\]
+Use both GHZ signs in each grouping. The supports of the two original GHZ vectors are disjoint, and all cross-support strings have even nonzero Hamming distance. Thus every local Pauli matrix has zero cross matrix element, while each individual GHZ vector has vanishing local Pauli expectations. The new paired basis has the required zero one-body vectors. Mapping the computational $T$-paired basis to this basis by a unitary commuting with $T$ and repeating the preceding diagonal-difference construction yields $A_1=0$.
+
+These endpoint constructions are connected at fixed list. For odd $n$ the unitary between their paired bases is symplectic: conjugate eigenvalues pair under $T$, and its $-1$ eigenspace admits orthonormal $T$-pairs, so interpolate opposite arguments to connect it to the identity. For even $n$ the unitary is real orthogonal in a $T$-real basis; choose the ordering of a single target pair to make its determinant $+1$ if necessary (swapping a pair reverses the real orientation and does not change zero Bloch expectations). The special orthogonal group is connected by plane rotations. The conjugating path preserves $T$, the rank and the list, so continuity of $A_1$ fills the interval. 
+\end{proof}
+
+\section{Explicit four-qubit geometry through rank five}
+For $n=4$ put $u=O/8=\sum_i s_i^2$, $0\le u\le r$. The antipodal pairs of the four-cube split into two groups of four according to Hamming parity. Within a group distinct representative vectors are orthogonal, whereas across groups their scalar products are $\pm2$. Consequently the squared weighted sum is $4u$ plus a cross bilinear term, and its maximum satisfies the following exact formulas.
+\begin{corollary}
+For four qubits, through rank five and the complementary ranks, the exact attainable region of $(A_1,O)$ is $0\le A_1\le B_r(u)$, where
+\[
+\begin{array}{c|l}
+r & B_r(u)\\\hline
+1&4u\\
+2&6u\\
+3&\begin{cases}(4+2\sqrt2)u,&0\le u\le2,\\
+4u+4\sqrt{2(u-1)},&2\le u\le3;\end{cases}\\
+4&8u\\
+5&\min\{8u,32+4(u-4)\}.
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+At rank one the norm is $4u$. At rank two the cross dot product has absolute value at most two, so the maximum is $4u+4s_1s_2\le6u$, attained by adjacent vertices with equal weights. At rank three the only potentially nonzero cross partition has sizes one and two. If its lone squared weight is $z$, the cross term is at most $4\sqrt{2z(u-z)}$, with $z\le1$, $u-z\le2$. Its maximum occurs at $z=u/2$ for $u\le2$ and $z=1$ thereafter. The two neighbors of an oriented cube vertex obtained by flipping two different coordinates separately attain both cross signs positive; their mutual dot product is zero. For rank four $A_1\le O=8u$ follows directly from the sector definition; four vertices $(1,1,\pm1,\pm1)$ with equal weights attain equality.
+
+For rank five the cross term $A_1-4u$ is multi-affine in the signed weights for each selection of five antipodal pairs. It is maximized at cube corners, i.e. at all absolute weights one. At such corners the maximum squared norm is 36. One direct exact enumeration is to select any five of eight representatives with first coordinate 1, and inspect the $2^5$ signs; there are $56\cdot32=1792$ cases, with maximum 36 (the attached short exact verifier lists them). Hence $A_1\le16+4u$, as well as $A_1\le8u$. For $u\le4$, use the four-vertex construction and a zero fifth weight. For $4\le u\le5$, add the fifth vector $(1,-1,1,1)$ with weight $\sqrt{u-4}$ to the four vertices each of unit weight. It is orthogonal to their sum and realizes $32+4(u-4)$. The theorem gives every smaller value at fixed sines, completing all cases.
+\end{proof}
+In particular the sharp four-qubit rank-five inequality is $A_1-A_3\le32$, together with $A_3\ge0$ and $0\le A_1+A_3\le40$. At the parent's equal-fidelity rank-five Bell endpoint $f=5^{1/4}/2$, the required projector ensemble averages are $A_j^*=80\binom4j f^{4-j}(1-f)^j$. The target $A_1^*\simeq33.748061$, $O^*\simeq37.591734$ lies strictly inside the preceding attainable region (all strict inequalities can be checked rationally with $0.74767439<f<0.74767440$). Therefore even a single rank-five projector can match both odd sectors exactly. No witness depending only on $(A_1,A_3)$ can prove endpoint impossibility by rejecting all candidate projectors. The remaining even sector information is indispensable.
+
+\section{Sharp parity-coherence obstruction for odd rank}
+Let $Q=\bigotimes_{j=1}^n Q_j$, with each $Q_j$ a traceless Hermitian unitary on a qubit, and define $\mathcal E_Q(P)=(P+QPQ)/2$ and $\delta_Q=\|P-\mathcal E_Q(P)\|_F^2$. This is the squared Hilbert--Schmidt coherence removed by a single global product-parity pinching, not by pinching each site separately.
+\begin{theorem}
+For every odd rank $r$ and every such product parity,
+\[
+ A_n(P)+2\delta_Q\ge |\operatorname{Tr}(PQ)|^2+2\delta_Q\ge1.
+\]
+The second inequality is sharp for each $|\operatorname{Tr}(PQ)|\le1$ (with $1\le r<D$).
+\end{theorem}
+\begin{proof}
+Let $R=(I+Q)/2$ and let $x_i\in[0,1]$ be the eigenvalues of the compression $PRP$ on $\operatorname{ran}P$. Then
+\[
+ t=\operatorname{Tr}(PQ)=2\sum_i x_i-r,\qquad
+ \delta_Q=2\sum_i x_i(1-x_i).
+\]
+The latter follows by expanding $\delta_Q=(r-\operatorname{Tr}(PQPQ))/2$. If $|t|\ge1$ the inequality is immediate. Otherwise $r=2h+1$ and the sum of the $x_i$ is $h+(1+t)/2$. The minimum of the concave sum $\sum_i x_i(1-x_i)$ on this box slice is attained at a vertex having $h$ ones, one entry $(1+t)/2$, and the rest zero. Thus $\delta_Q\ge(1-t^2)/2$. Equality arises by taking $h$ basis vectors from each parity subspace, and one further normalized superposition of a remaining plus and minus vector with squared weights $(1+t)/2,(1-t)/2$. Each parity subspace has dimension $D/2$, so this construction is possible. The first inequality follows by expanding the unit Bloch directions defining $Q$; the tensor of their coefficients has Euclidean norm one, and Cauchy--Schwarz against the full-weight Pauli trace tensor gives $t^2\le A_n(P)$.
+\end{proof}
+
+This excludes every rank-five projector commuting with even \emph{one} full-weight product parity from any ensemble supported entirely on such projectors: commuting implies $A_4\ge1$. It includes every projector in a direct sum of computational complement-pair blocks (in arbitrary local bases), beyond the previously excluded individually classical sites, but allows unrestricted noncommuting projectors. At the Bell endpoint $A_4^*=80(1-f)^4<0.324292$. In any putative rank-five projector ensemble, at most $0.324292$ of the total weight can be on projectors admitting any commuting product parity at all, and for \emph{every} component-dependent choice of product parity the mean squared coherence satisfies
+\[
+ \mathbb E\delta_Q\ge (1-A_4^*)/2>0.337854 .
+\]
+In normalized projector units $P/5$ this is $>0.01351416$. The choice may minimize the coherence on each component; compactness ensures a minimizer exists. These conclusions are necessary conditions, not a proof of the endpoint's impossibility. Here the parent Bell projection reduction and the known distinct rank-three endpoint (PC-91289) are not claimed as new results.
+
+\paragraph{Verification and priority.}
+The companion script checks exact rational projector constructions, all four-cube signed selections, odd/even spin-flip spectrum formulas, parity pinching, and endpoint brackets. The general proofs are not numerical extrapolations. The classical principal-angle, spin-inversion, trace rearrangement and concave-box facts are ingredients, not independent novelty claims. The new results concern fixed-rank sector geometry and the quantitative consequence for the Bell endpoint. AI-assisted research; no Lean or external review.
+\end{document}

@@ -1,0 +1,10 @@
+# Independent internal mathematical and verification audit
+
+Date: 2026-12-29. Parent O/91, six scores 23/23/18/14/8/5, unchanged after reading RATING_POLICY.md v1.3. The original full-dimensional exact LOCC/coherence laws and finite-resource reach remain the basis of the provisional O gate. The supplement materially extends the projector geometry and gives a new necessary endpoint condition; it does not independently close the unrestricted endpoint, add points for proof length or computation, or claim external validation.
+
+Proof review:
+- Principal-angle spectrum, skew compression for T²=-I, paired computational eigenbasis construction for both parities, sharp trace rearrangement bound checked. Even-n zero-Bloch basis uses different complement pairs of identical Hamming parity; all cross local matrix elements vanish. Orientation adjustment permits a connected SO path. Odd-n paired basis always has symplectic path. Complements preserve nonidentity sector lengths.
+- Rank 1–4 four-cube optimizers elementary; rank 5 exact finite signed enumeration (1792 corners) and explicit sharp witnesses on both sides u=4. The strict target compatibility in both odd moments is certified rationally, so this route alone cannot separate the Bell endpoint.
+- Parity pinching identity from PRP compression: δ=2Σx(1−x), t=2Σx−r. Concave minimization on fixed-sum slices proves sharp odd-integer lower bound t²+2δ≥1. Cauchy–Schwarz converts to full-weight Pauli sector. Exact Bell root bracket proves target A4<.324292 and mean δ>.337854, even when each ensemble component uses a different minimizing Q. No full-endpoint claim.
+
+Independent exact Gaussian-rational replay: 5,320 paired-basis orthogonality checks, 1,896 zero local entries, 240 each of projector idempotence, spectrum, odd norm and one-body formula, 24 full Pauli replays, 1,792 corner bounds, 202 rank-five sharp witnesses, 3,255 parity grid and 808 equality checks, 5 endpoint rational certificate groups, total 14,262. These finite checks support, but do not replace, the analytical proof. No numerical SDP or optimization assumption. No Lean.

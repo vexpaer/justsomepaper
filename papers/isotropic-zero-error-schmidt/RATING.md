@@ -98,3 +98,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-29 reassessment after exact odd-sector projector geometry
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New analytic and exact-certificate supplement](odd-sector-projector-geometry/AUDIT.md) completely characterizes the one-body/odd-sector region on all odd qubit counts at flat rank three and complementary rank. Three restricted classes of four-copy rank-five endpoint projectors are strictly excluded, with quantitative necessary coherence and ensemble-weight constraints. Material theoretical strengthening, but not a complete unrestricted endpoint or independent O admission. General sector-length prior results and the separate external rank-three four-copy endpoint are credited; no new Lean or expert review. The original O gate remains provisional without score inflation.
+
+## 2026-12-29 reassessment after all-rank odd-sector geometry and parity coherence
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Independent internal audit](fixed-rank-odd-sector-parity/AUDIT.md): the fixed-spectrum one-body range is exact for every rank and n≥3, with explicit four-qubit formulas and a sharp parity-coherence condition for odd rank. The odd-sector-only strategy cannot reject the rank-five Bell target; the unrestricted endpoint is still open. The parent O gate remains based on original exact regularized laws and independent finite-resource theorems, not this partial restriction or prior PPT/other results. No score inflation, new Lean or external review.

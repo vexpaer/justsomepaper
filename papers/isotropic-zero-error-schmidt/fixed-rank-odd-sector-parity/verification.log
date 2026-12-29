@@ -1,0 +1,13 @@
+basis orthogonality 5320
+projector idempotence 240
+spin-flip spectrum 240
+odd norm 240
+one-body formula 240
+full odd Pauli replays 24
+zero local basis entries 1896
+rank-five corner bounds 1792
+rank-five sharp witnesses 202
+parity exact grid 3255
+parity sharp equality 808
+endpoint rational certificates 5
+TOTAL exact assertions: 14262

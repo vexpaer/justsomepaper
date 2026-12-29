@@ -165,24 +165,19 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
       simp [canonP, canonY, canonX, Matrix.conjTranspose_apply]
   have hPidem : canonP ρ * canonP ρ = canonP ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp only [canonP, canonY, canonX, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.smul_apply, Matrix.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, smul_eq_mul, Fin.isValue] <;>
-      push_cast <;>
-      (try
-        calc
-          _ = (((1 + ρ : ℝ) : ℂ) ^ 2 + ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2) / 4 := by
-                ring_nf; simp [Complex.I_sq]; ring
-          _ = ((1 + ρ : ℝ) : ℂ) / 2 := by rw [ha2C]; push_cast; ring) <;>
-      (try
-        calc
-          _ = (((1 - ρ : ℝ) : ℂ) ^ 2 + ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2) / 4 := by
-                ring_nf; simp [Complex.I_sq]; ring
-          _ = ((1 - ρ : ℝ) : ℂ) / 2 := by rw [ha2C]; push_cast; ring) <;>
-      ring
+    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [canonP, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> push_cast
+    · linear_combination (1 / 4 : ℂ) * ha2C -
+        (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
+    · ring
+    · ring
+    · linear_combination (1 / 4 : ℂ) * ha2C -
+        (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
   have hPtr : Matrix.trace (canonP ρ) = 1 := by
-    simp [canonP, canonY, canonX, Matrix.trace, Fin.sum_univ_two]
+    rw [Matrix.trace, Fin.sum_univ_two]
+    simp only [Matrix.diag_apply, canonP, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+    simp [canonY, canonX]
     push_cast
     ring
   have hPtherm : (canonPt ρ)ᴴ = canonPt ρ := by
@@ -191,46 +186,43 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
       simp [canonPt, canonY, canonX, Matrix.conjTranspose_apply]
   have hPtidem : canonPt ρ * canonPt ρ = canonPt ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp only [canonPt, canonY, canonX, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.smul_apply, Matrix.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, smul_eq_mul, Fin.isValue] <;>
-      push_cast <;>
-      (try
-        calc
-          _ = (((1 + ρ : ℝ) : ℂ) ^ 2 + ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2) / 4 := by
-                ring_nf; simp [Complex.I_sq]; ring
-          _ = ((1 + ρ : ℝ) : ℂ) / 2 := by rw [ha2C]; push_cast; ring) <;>
-      (try
-        calc
-          _ = (((1 - ρ : ℝ) : ℂ) ^ 2 + ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2) / 4 := by
-                ring_nf; simp [Complex.I_sq]; ring
-          _ = ((1 - ρ : ℝ) : ℂ) / 2 := by rw [ha2C]; push_cast; ring) <;>
-      ring
+    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> push_cast
+    · linear_combination (1 / 4 : ℂ) * ha2C -
+        (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
+    · ring
+    · ring
+    · linear_combination (1 / 4 : ℂ) * ha2C -
+        (1 / 4 : ℂ) * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 * Complex.I_sq
   have hPttr : Matrix.trace (canonPt ρ) = 1 := by
-    simp [canonPt, canonY, canonX, Matrix.trace, Fin.sum_univ_two]
+    rw [Matrix.trace, Fin.sum_univ_two]
+    simp only [Matrix.diag_apply, canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+    simp [canonY, canonX]
     push_cast
     ring
   have hSum : canonP ρ + canonPt ρ = canonY ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [canonP, canonPt, canonY, canonX] <;> ring
+    simp only [Matrix.add_apply, canonP, canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> ring
   have hDiff : canonP ρ - canonPt ρ = canonX ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [canonP, canonPt, canonY, canonX] <;> ring
+    simp only [Matrix.sub_apply, canonP, canonPt, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX] <;> ring
   have hTrY : Matrix.trace (canonY ρ * canonY τ) = ((2 * (1 + ρ * τ) : ℝ) : ℂ) := by
-    simp [canonY, Matrix.trace, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [Matrix.trace, Fin.sum_univ_two]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [canonY]
     push_cast
     ring
   have hTrX : Matrix.trace (canonX ρ * canonX τ) =
       ((2 * (Real.sqrt (1 - ρ ^ 2) * Real.sqrt (1 - τ ^ 2)) : ℝ) : ℂ) := by
-    simp only [canonX, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Fin.isValue]
+    rw [Matrix.trace, Fin.sum_univ_two]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [canonX]
     push_cast
-    ring_nf
-    simp [Complex.I_sq]
-    ring
+    linear_combination
+      -2 * ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) * ((Real.sqrt (1 - τ ^ 2) : ℝ) : ℂ) * Complex.I_sq
   have hTrXneg : Matrix.trace (canonX ρ * (-canonX τ)) =
       -((2 * (Real.sqrt (1 - ρ ^ 2) * Real.sqrt (1 - τ ^ 2)) : ℝ) : ℂ) := by
     rw [Matrix.mul_neg, Matrix.trace_neg, hTrX]
@@ -241,7 +233,7 @@ private lemma telescope_from_last :
     ∀ {m : ℕ} (f : Fin (m + 1) → ℝ) (i : Fin (m + 1)),
       f i = f (Fin.last m) + ∑ k : Fin m, if i.val ≤ k.val then f k.castSucc - f k.succ else 0
   | 0, f, i => by
-      have hi : i = Fin.last 0 := Subsingleton.elim _ _
+      have hi : i = Fin.last 0 := Fin.ext (by omega)
       simp [hi]
   | m + 1, f, i => by
       refine Fin.lastCases ?_ (fun j => ?_) i
@@ -251,7 +243,7 @@ private lemma telescope_from_last :
       · rw [Fin.sum_univ_castSucc]
         have hlast_cond : j.castSucc.val ≤ (Fin.last m).val := by
           simp only [Fin.val_castSucc, Fin.val_last]; omega
-        rw [if_pos hlast_cond]
+        simp only [hlast_cond, ↓reduceIte]
         have hsub := telescope_from_last (fun t : Fin (m + 1) => f t.castSucc) j
         have hsum_eq :
             (∑ x : Fin m,
@@ -277,7 +269,7 @@ private lemma doubly_stochastic_rearrangement_upper :
       Antitone α → Antitone β →
       (∀ i j, 0 ≤ W i j) → (∀ i, ∑ j, W i j = 1) → (∀ j, ∑ i, W i j = 1) →
       ∑ i : Fin D, ∑ j : Fin D, α i * W i j * β j ≤ ∑ i : Fin D, α i * β i
-  | 0, _, _, _, _, _, _, _ => by simp
+  | 0, _, _, _, _, _, _, _, _ => by simp
   | m + 1, α, β, W, hα, hβ, hW0, hRow, hCol => by
       let aL := α (Fin.last m)
       let bL := β (Fin.last m)
@@ -507,8 +499,7 @@ private lemma doubly_stochastic_rearrangement_lower {D : ℕ} (α β : Fin D →
   have hRow' : ∀ i, ∑ j : Fin D, W' i j = 1 := by
     intro i
     dsimp [W']
-    rw [Equiv.sum_comp Fin.revPerm (fun j => W i j)]
-    exact hRow i
+    exact (Equiv.sum_comp Fin.revPerm (fun j => W i j)).trans (hRow i)
   have hCol' : ∀ j, ∑ i : Fin D, W' i j = 1 := fun j => hCol (Fin.rev j)
   have hup := doubly_stochastic_rearrangement_upper α β' W' hα hβ' hW'0 hRow' hCol'
   have hL : (∑ i : Fin D, ∑ j : Fin D, α i * W' i j * β' j) =
@@ -531,12 +522,13 @@ private lemma symmSpec_antitone {h : ℕ} (lam : Fin h → ℝ)
     Antitone (symmSpec lam) := by
   intro a b hab
   dsimp [symmSpec]
-  split_ifs with ha hb hb
+  split_ifs with hb ha ha
   · exact hanti (show (⟨a.val, ha⟩ : Fin h) ≤ ⟨b.val, hb⟩ from hab)
+  · have : a.val ≤ b.val := hab
+    omega
   · have h1 := hnonneg ⟨a.val, ha⟩
     have h2 := hnonneg ⟨2 * h - 1 - b.val, by omega⟩
     linarith
-  · omega
   · refine neg_le_neg (hanti ?_)
     show (⟨2 * h - 1 - b.val, by omega⟩ : Fin h) ≤ ⟨2 * h - 1 - a.val, by omega⟩
     change 2 * h - 1 - b.val ≤ 2 * h - 1 - a.val
@@ -594,7 +586,7 @@ private lemma symmSpec_rev_inner_eq {h : ℕ} (lam mu : Fin h → ℝ) :
   have hrev : ∀ i : Fin (2 * h), symmSpec mu (Fin.rev i) = -symmSpec mu i := by
     intro i
     dsimp [symmSpec]
-    simp only [Fin.val_rev]
+    simp only [Fin.rev]
     split_ifs with h1 h2 h2
     · omega
     · have hidx : (⟨2 * h - 1 - i.val, by omega⟩ : Fin h) = ⟨2 * h - (i.val + 1), h1⟩ := by
@@ -727,7 +719,7 @@ between the rank-1 `Y`-spectrum `(1,1,0,0,0,0,0,0)` and rank-4 `Y`-spectrum
 `(1+ρ₁, 1+ρ₁, 1+ρ₂, 1+ρ₂, 1-ρ₂, 1-ρ₂, 1-ρ₁, 1-ρ₁)`,
   `|x₂| ≤ 4 ρ₁ ≤ 4 √((16 - o_Q) / 8)`. -/
 theorem threeQubit_rank14_x2_bound (ρ₁ ρ₂ : ℝ)
-    (hρ₂0 : 0 ≤ ρ₂) (hρ₂₁ : ρ₂ ≤ ρ₁) (hρ₁1 : ρ₁ ≤ 1)
+    (hρ₂0 : 0 ≤ ρ₂) (hρ₂₁ : ρ₂ ≤ ρ₁) (_hρ₁1 : ρ₁ ≤ 1)
     (W : Fin 8 → Fin 8 → ℝ)
     (hW0 : ∀ i j, 0 ≤ W i j) (hRow : ∀ i, ∑ j, W i j = 1) (hCol : ∀ j, ∑ i, W i j = 1) :
     let α : Fin 8 → ℝ := ![1, 1, 0, 0, 0, 0, 0, 0]
@@ -774,7 +766,7 @@ theorem threeQubit_rank23_x2_interval (v u : ℝ)
     (hW0 : ∀ i j, 0 ≤ W i j) (hRow : ∀ i, ∑ j, W i j = 1) (hCol : ∀ j, ∑ i, W i j = 1) :
     let α : Fin 8 → ℝ := ![1 + v, 1 + v, 1 - v, 1 - v, 0, 0, 0, 0]
     let β : Fin 8 → ℝ := ![1 + u, 1 + u, 1, 1, 1 - u, 1 - u, 0, 0]
-    let x2 : ℝ := 2 * (∑ i : Fin 8, ∑ j : Fin 8, α i * W i j * β j) - 6
+    let x2 : ℝ := 2 * (∑ i : Fin 8, ∑ j : Fin 8, α i * W i j * β j) - 6;
     -2 - 4 * (v + u - v * u) ≤ x2 ∧
     x2 ≤ 2 + 4 * u * (1 + v) ∧
     2 * (∑ i : Fin 8, α i * β i) - 6 = 2 + 4 * u * (1 + v) ∧
@@ -827,7 +819,7 @@ theorem threeQubit_rank3_odd_cQ_bound (u a₁ a₂ a₃ A₁ : ℝ)
     have hsq : A₁ ^ 2 ≤ ((1 + 2 * t) ^ 2 + 2) * A₁ := by
       calc
         A₁ ^ 2 ≤ ((1 + 2 * t) * a₁ + a₂ + a₃) ^ 2 := by nlinarith
-        _ ≤ ((1 + 2 * t) ^ 2 + 2) * A₁ := by rw [← hA1_eq]; exact hcs
+        _ ≤ ((1 + 2 * t) ^ 2 + 2) * A₁ := by rw [hA1_eq]; exact hcs
     by_cases h0 : A₁ = 0
     · rw [h0]; positivity
     · have hpos : 0 < A₁ := lt_of_le_of_ne hA1_0 (Ne.symm h0)
@@ -903,7 +895,7 @@ theorem bell_endpoint_psi_target_gt_548 (f : ℝ) (hf0 : 0 < f) (hf4 : (2 * f) ^
   exact ⟨hlf, hfu, hpsi⟩
 
 /-- Exact completion-of-squares constant `K₀ = 151 - 126² / (4 · 151) = 18832 / 151`. -/
-def K0 : ℝ := 18832 / 151
+noncomputable def K0 : ℝ := 18832 / 151
 
 /-- Single-classical-site Walsh expansion and Eq. (5) master upper bound (Proof of Theorem 3):
 for a block-diagonal four-qubit projector `P ⊕ Q` with three-qubit ranks `r, s`,
@@ -972,7 +964,7 @@ theorem single_classical_walsh_expansion_and_master_bound
 with `o_Q = 4 + 8 t²`, `c_Q ≥ (2t - 1)²` for `t ∈ [0, 1]`,
   `Ψ ≤ 165 + 604 t - 252 t² ≤ 517 < 546`. -/
 theorem pattern_05_psi_le_517 (t cQ Ψ : ℝ)
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (_ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (hcQ : (2 * t - 1) ^ 2 ≤ cQ)
     (hΨ : Ψ ≤ 20 * (0 - 5 : ℝ) ^ 2 - 24 * (0 + 15 : ℝ) + 40 * 0 +
           44 * (0 + (4 + 8 * t ^ 2)) - 151 * (0 + cQ) + 8 * 0 + 126 * 0) :
@@ -1237,15 +1229,15 @@ theorem single_classical_universal_and_weight_bound :
   have hcube : ∀ S : Finset (Fin 16), S.card = 5 →
       ∑ k : Fin 4, (∑ s ∈ S, cubeSign k s) ^ 2 ≤ 36 := by
     intro S hcard
-    have hbit_lt : ∀ k s, cubeBit k s < 2 := fun k s => by
-      dsimp [cubeBit]; omega
+    have hbit_lt : ∀ k s, cubeBit k s < 2 := by
+      intro k s; fin_cases k <;> fin_cases s <;> decide
     have hbias : ∀ k : Fin 4,
         ∑ s ∈ S, cubeSign k s = 2 * ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) - 5 := by
       intro k
       let S0 := S.filter (fun s => cubeBit k s = 0)
       let S1 := S.filter (fun s => ¬ (cubeBit k s = 0))
       have hdisj : Disjoint S0 S1 := Finset.disjoint_filter.mpr (fun _ _ h1 h2 => h2 h1)
-      have hunion : S0 ∪ S1 = S := Finset.filter_union_filter_neg_eq _ _
+      have hunion : S0 ∪ S1 = S := Finset.filter_union_filter_not_eq _ _
       have hcards : S0.card + S1.card = 5 := by
         rw [← Finset.card_union_of_disjoint hdisj, hunion, hcard]
       have hsum : ∑ s ∈ S, cubeSign k s = (S0.card : ℤ) - (S1.card : ℤ) := by
@@ -1253,13 +1245,14 @@ theorem single_classical_universal_and_weight_bound :
         have h0 : ∑ s ∈ S0, cubeSign k s = (S0.card : ℤ) := by
           have : ∀ s ∈ S0, cubeSign k s = 1 := fun s hs => by
             simp [cubeSign, (Finset.mem_filter.mp hs).2]
-          rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul, mul_one]
+          rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul, mul_one]
         have h1 : ∑ s ∈ S1, cubeSign k s = -(S1.card : ℤ) := by
           have : ∀ s ∈ S1, cubeSign k s = -1 := fun s hs => by
             simp [cubeSign, (Finset.mem_filter.mp hs).2]
-          rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul]
+          rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul]
           ring
         linarith
+      dsimp only [S0] at hcards hsum
       omega
     have hcle5 : ∀ k : Fin 4, (S.filter (fun s => cubeBit k s = 0)).card ≤ 5 := fun k => by
       calc
@@ -1290,7 +1283,7 @@ theorem single_classical_universal_and_weight_bound :
       have hSF : S ⊆ F := fun s hs => Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha0 s hs⟩
       let T : Finset (Fin 16) := F \ S
       have hTcard : T.card = 3 := by
-        have := Finset.card_sdiff hSF
+        have := Finset.card_sdiff_of_subset hSF
         omega
       have hsplit_card : ∀ k : Fin 4, k ≠ k₀ →
           (S.filter (fun s => cubeBit k s = 0)).card +
@@ -1320,8 +1313,8 @@ theorem single_classical_universal_and_weight_bound :
             (T.filter (fun s => cubeBit k s = 0)).card ≤ T.card := Finset.card_filter_le _ _
             _ = 3 := hTcard
         have hb := hbias k
-        have hrange : 1 ≤ (S.filter (fun s => cubeBit k s = 0)).card ∧
-            (S.filter (fun s => cubeBit k s = 0)).card ≤ 4 := by omega
+        have hrange : (1 : ℤ) ≤ ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) ∧
+            ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) ≤ 4 := by omega
         nlinarith
       have hconst_on_T : ∀ k : Fin 4, k ≠ k₀ →
           2 ≤ (∑ s ∈ S, cubeSign k s) ^ 2 →
@@ -1340,8 +1333,8 @@ theorem single_classical_universal_and_weight_bound :
             have h14 : 1 ≤ (S.filter (fun s => cubeBit k s = 0)).card ∧
                 (S.filter (fun s => cubeBit k s = 0)).card ≤ 4 := by omega
             by_contra h
-            have h23 : (S.filter (fun s => cubeBit k s = 0)).card = 2 ∨
-                (S.filter (fun s => cubeBit k s = 0)).card = 3 := by omega
+            have h23 : ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) = 2 ∨
+                ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) = 3 := by omega
             rcases h23 with h2 | h3 <;> nlinarith
           omega
         rcases hT03 with h0 | h3
@@ -1373,32 +1366,40 @@ theorem single_classical_universal_and_weight_bound :
         omega
       have hk0_le25 : (∑ s ∈ S, cubeSign k₀ s) ^ 2 ≤ 25 := by
         have hb := hbias k₀
-        have hle := hcle5 k₀
-        rcases hk₀ with h0 | h5 <;> nlinarith
+        have hk0Z : ((S.filter (fun s => cubeBit k₀ s = 0)).card : ℤ) = 0 ∨
+            ((S.filter (fun s => cubeBit k₀ s = 0)).card : ℤ) = 5 := by
+          rcases hk₀ with h0 | h5
+          · left; exact_mod_cast h0
+          · right; exact_mod_cast h5
+        rcases hk0Z with h0 | h5 <;> nlinarith
       rw [Fin.sum_univ_four]
       fin_cases k₀
-      · have h1 := hother_le9 1 (by decide)
+      · have h0 : (∑ s ∈ S, cubeSign 0 s) ^ 2 ≤ 25 := hk0_le25
+        have h1 := hother_le9 1 (by decide)
         have h2 := hother_le9 2 (by decide)
         have h3 := hother_le9 3 (by decide)
         have h12 := hnot_two 1 2 (by decide) (by decide) (by decide)
         have h13 := hnot_two 1 3 (by decide) (by decide) (by decide)
         have h23 := hnot_two 2 3 (by decide) (by decide) (by decide)
         omega
-      · have h0 := hother_le9 0 (by decide)
+      · have h1 : (∑ s ∈ S, cubeSign 1 s) ^ 2 ≤ 25 := hk0_le25
+        have h0 := hother_le9 0 (by decide)
         have h2 := hother_le9 2 (by decide)
         have h3 := hother_le9 3 (by decide)
         have h02 := hnot_two 0 2 (by decide) (by decide) (by decide)
         have h03 := hnot_two 0 3 (by decide) (by decide) (by decide)
         have h23 := hnot_two 2 3 (by decide) (by decide) (by decide)
         omega
-      · have h0 := hother_le9 0 (by decide)
+      · have h2 : (∑ s ∈ S, cubeSign 2 s) ^ 2 ≤ 25 := hk0_le25
+        have h0 := hother_le9 0 (by decide)
         have h1 := hother_le9 1 (by decide)
         have h3 := hother_le9 3 (by decide)
         have h01 := hnot_two 0 1 (by decide) (by decide) (by decide)
         have h03 := hnot_two 0 3 (by decide) (by decide) (by decide)
         have h13 := hnot_two 1 3 (by decide) (by decide) (by decide)
         omega
-      · have h0 := hother_le9 0 (by decide)
+      · have h3 : (∑ s ∈ S, cubeSign 3 s) ^ 2 ≤ 25 := hk0_le25
+        have h0 := hother_le9 0 (by decide)
         have h1 := hother_le9 1 (by decide)
         have h2 := hother_le9 2 (by decide)
         have h01 := hnot_two 0 1 (by decide) (by decide) (by decide)
@@ -1413,8 +1414,8 @@ theorem single_classical_universal_and_weight_bound :
           fun h => hconst ⟨k, Or.inl h⟩
         have hne5 : (S.filter (fun s => cubeBit k s = 0)).card ≠ 5 :=
           fun h => hconst ⟨k, Or.inr h⟩
-        have hrange : 1 ≤ (S.filter (fun s => cubeBit k s = 0)).card ∧
-            (S.filter (fun s => cubeBit k s = 0)).card ≤ 4 := by omega
+        have hrange : (1 : ℤ) ≤ ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) ∧
+            ((S.filter (fun s => cubeBit k s = 0)).card : ℤ) ≤ 4 := by omega
         nlinarith
       calc
         ∑ k : Fin 4, (∑ s ∈ S, cubeSign k s) ^ 2 ≤ ∑ _k : Fin 4, (9 : ℤ) :=

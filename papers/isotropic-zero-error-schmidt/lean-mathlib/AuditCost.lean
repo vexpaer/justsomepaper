@@ -9,6 +9,7 @@ import ImplicitDeriv
 import ParityThreshold
 import FinitePPT
 import Penultimate
+import BernsteinBox
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -160,3 +161,14 @@ import Penultimate
 #print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_w_sq_sub_u_sq
 #print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_y_rationalized
 #print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_p_mem_Ioo
+
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bernsteinBasis_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bernsteinBasis_sum_eq_one
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bernsteinPoly_nonneg_of_coeff_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bernsteinPoly_pos_of_coeff_pos
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.affineCoord_mem_Icc
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernstein_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernstein_sum_eq_one
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernsteinPoly_nonneg_of_coeff_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernsteinPoly_pos_of_coeff_pos
+#print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bell_threshold_equiv_prod

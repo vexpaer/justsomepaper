@@ -19,7 +19,7 @@ certificates from `rank-five-four-to-six/paper.tex` (2026-12-28):
    moment matching across all six rows `j = 0, 1, 2, 3, 4, 5`.
 6. Exact rational seven-seed convex-mixture certificate for `n = 6`:
    strict positivity (`w6_i > 238 / 1000000`), total probability `1`, and exact
-   moment matching on rows `j = 4, 5, 6`.
+   moment matching across all seven rows `j = 0, 1, 2, 3, 4, 5, 6`.
 -/
 
 namespace IsotropicZeroErrorSchmidt.RankFiveFourToSix
@@ -155,7 +155,15 @@ def diagF5 (a0 a1 a2 a3 a4 : ℚ) : ℚ :=
   let D := a0^2 + a1^2 + a2^2 + a3^2 + a4^2
   2 * (a0*a4) / D
 
-/-- Moments of 5-word diagonal seed supported on `{0, 63, 1, 2, 61}` (rows 4, 5, 6). -/
+/-- Moments of 5-word diagonal seed supported on `{0, 63, 1, 2, 61}` (distance counts: 1×3, 2×1, 3×0, 4×1, 5×3, 6×2). -/
+def diagG1 (a0 a1 a2 a3 a4 : ℚ) : ℚ :=
+  let D := a0^2 + a1^2 + a2^2 + a3^2 + a4^2
+  2 * (a0*a2 + a0*a3 + a1*a4) / D
+
+def diagG2 (a0 a1 a2 a3 a4 : ℚ) : ℚ :=
+  let D := a0^2 + a1^2 + a2^2 + a3^2 + a4^2
+  2 * (a2*a3) / D
+
 def diagG4 (a0 a1 a2 a3 a4 : ℚ) : ℚ :=
   let D := a0^2 + a1^2 + a2^2 + a3^2 + a4^2
   2 * (a2*a4) / D
@@ -315,6 +323,45 @@ theorem n6_weights_pos_and_lower_bound :
 theorem n6_weights_sum_one :
     w6_0 + w6_1 + w6_2 + w6_3 + w6_4 + w6_5 + w6_6 = 1 := by
   simp only [w6_0, w6_1, w6_2, w6_3, w6_4, w6_5, w6_6]
+  norm_num
+
+theorem n6_moment_row0_exact :
+    w6_0 * 1 + w6_1 * 1 + w6_2 * 1 + w6_3 * 1 + w6_4 * 1 + w6_5 * 1 + w6_6 * 1 = (2 * f6 - 1) ^ 0 := by
+  simpa using n6_weights_sum_one
+
+theorem n6_moment_row1_exact :
+    w6_0 * diagE1 (103431988/10^8) (102002269/10^8) (98638907/10^8) (100013229/10^8) (99992471/10^8) +
+    w6_1 * diagE1 (103431988/10^8) (102002269/10^8) (98538907/10^8) (100013229/10^8) (98992471/10^8) +
+    w6_2 * diagF1 (102062022/10^8) (102115765/10^8) (99968079/10^8) (99968061/10^8) (99987947/10^8) +
+    w6_3 * diagG1 (103428428/10^8) (101684309/10^8) (98583409/10^8) (99954330/10^8) (101332532/10^8) +
+    w6_4 * compactR1 (85777301/10^8) (102749397/10^8) (100000009/10^8) +
+    w6_5 * compactR1 (86776827/10^8) (102749368/10^8) (99999999/10^8) +
+    w6_6 * compactR1 (86776827/10^8) (102749368/10^8) (99899999/10^8) =
+      6 * (2 * f6 - 1) ^ 1 := by
+  simp only [w6_0, w6_1, w6_2, w6_3, w6_4, w6_5, w6_6, diagE1, diagF1, diagG1, compactR1, compactA0, compactA1, compactA2, compactA3, compactD, f6]
+  norm_num
+
+theorem n6_moment_row2_exact :
+    w6_0 * diagE2 (103431988/10^8) (102002269/10^8) (98638907/10^8) (100013229/10^8) (99992471/10^8) +
+    w6_1 * diagE2 (103431988/10^8) (102002269/10^8) (98538907/10^8) (100013229/10^8) (98992471/10^8) +
+    w6_2 * diagF2 (102062022/10^8) (102115765/10^8) (99968079/10^8) (99968061/10^8) (99987947/10^8) +
+    w6_3 * diagG2 (103428428/10^8) (101684309/10^8) (98583409/10^8) (99954330/10^8) (101332532/10^8) +
+    w6_4 * compactR2 (85777301/10^8) (102749397/10^8) (100000009/10^8) +
+    w6_5 * compactR2 (86776827/10^8) (102749368/10^8) (99999999/10^8) +
+    w6_6 * compactR2 (86776827/10^8) (102749368/10^8) (99899999/10^8) =
+      15 * (2 * f6 - 1) ^ 2 := by
+  simp only [w6_0, w6_1, w6_2, w6_3, w6_4, w6_5, w6_6, diagE2, diagF2, diagG2, compactR2, compactA0, compactA1, compactA2, compactA3, compactD, f6]
+  norm_num
+
+theorem n6_moment_row3_exact :
+    w6_0 * diagE3 (103431988/10^8) (102002269/10^8) (98638907/10^8) (100013229/10^8) (99992471/10^8) +
+    w6_1 * diagE3 (103431988/10^8) (102002269/10^8) (98538907/10^8) (100013229/10^8) (98992471/10^8) +
+    w6_2 * diagF3 (102062022/10^8) (102115765/10^8) (99968079/10^8) (99968061/10^8) (99987947/10^8) +
+    w6_4 * compactR3 (85777301/10^8) (102749397/10^8) (100000009/10^8) +
+    w6_5 * compactR3 (86776827/10^8) (102749368/10^8) (99999999/10^8) +
+    w6_6 * compactR3 (86776827/10^8) (102749368/10^8) (99899999/10^8) =
+      20 * (2 * f6 - 1) ^ 3 := by
+  simp only [w6_0, w6_1, w6_2, w6_4, w6_5, w6_6, diagE3, diagF3, compactR3, compactA0, compactA1, compactA2, compactA3, compactD, f6]
   norm_num
 
 theorem n6_moment_row4_exact :

@@ -5,6 +5,7 @@ import BellOverlap
 import Twirling
 import KrausChannel
 import ConvexCompact
+import ImplicitDeriv
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -118,3 +119,12 @@ import ConvexCompact
 #print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_preserves_psd
 #print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_trace_linear
 #print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_fidelity_le_max_component
+
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_coherenceOfFidelity
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_exactIsoCost_of_gt
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_exactCoherenceCost
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.exactIsoCost_strictMonoOn
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_sum_logb
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_fidelity_of_implicit_linear
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_linear_constraint_sum
+#print axioms IsotropicZeroErrorSchmidt.ImplicitDeriv.hasDerivAt_moment_constraint_sum

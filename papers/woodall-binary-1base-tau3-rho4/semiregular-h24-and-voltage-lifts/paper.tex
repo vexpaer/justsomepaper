@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\title{A Semiregular Realization of a Seven-Element 1-Base Matroid and Unconditional Zero-Slack Voltage Lifts}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We resolve the degree obstruction in a proposed twin-sink realization of a specified rank-four seven-element matroid minor: a new 24-source, 32-sink simple $(3,4)$-bipartite graph realizes the minor within the actual Abdi--Cornu\'ejols--Zlatin 1-base framework, has three disjoint dijoins, and preserves the relevant strict cut inequalities by a three-clone rounding argument. We also derive a global overlap deficiency inequality and prove that every perfect-matching voltage lift of zero slack over any finite group transfers every macro dijoin to a genuine micro dijoin, without requiring that the given dijoin hits a repeated bundle. A locked-color obstruction admits an exact two-arc Kempe rescue. General Woodall remains open.
+\end{abstract}
+
+\section{Blocking-set overlap deficiency}
+Use the notation $S$ for the source side and $T(X)$ for sinks with all neighbors in $X\subseteq S$. Let $S_0=\{0,\dots,6\}$ and consider the rank-four matroid with exactly four nonbases
+\[
+ 0145,\quad0246,\quad0123,\quad0356.
+\]
+Suppose this is a minor of the ACZ 1-base matroid with contraction-independent set $C$ and rank-preserving deletion $R$, so every base $B$ of the minor lifts to a full base $B\cup C$. The graph is sink-regular with sink indegrees at least $k\ge3$, and all sink neighborhoods proper. Let $g(X)=|T(X)|-|X|-|X\cap C|$. As in the earlier all-six-overlap theorem, assume canonical blockers $U_i$ whose intersection with $S_0$ is the complement of the $i$th nonbase, and $g(U_i)=0$. The strict-base ceiling $g(X)\le\min_B|B\cap (X\cap S_0)|-1$ holds on nonempty proper $X$. Let $P_{ij}=U_i\cap U_j$, $W_l=\bigcap_{i\ne l}U_i$, $Q=\bigcap_i U_i$. The previous theorem gives $g(P_{ij})=-1$, $|P_{ij}|\ge k$ and $g(W_l)\le-1$. Each pair has exactly one ground element, and all triples have none. All unions of three or four blockers meet $S_0$ in six elements, hence have $g\le2$.
+
+For $r=1,\ldots,4$, let $w_r$ count non-ground vertices belonging to exactly $r$ blockers, with an additional count for membership of $C$.
+\begin{theorem}
+Under these hypotheses,
+\[
+ \sum_l g(W_l)-g(Q)\le-4,\qquad
+ 3\sum_l g(W_l)-4g(Q)\ge-12-w_1.
+\]
+If $T(W_l)=\emptyset$ for every $l$, then $w_1+w_2\ge6(k-3)+2w_4$. In particular, if $w_1=w_2=0$, the only possibility at $k=3$ is $(w_3,w_4)=(4,0)$, and none is possible at $k\ge4$.
+\end{theorem}
+\begin{proof}
+Since $T(X)\cap T(Y)=T(X\cap Y)$, inclusion-exclusion for four sets and the nonnegative excess sinks in their union imply $g(\bigcup_i U_i)\ge 6+\sum_l g(W_l)-g(Q)$, proving the first inequality. Within each $U_i$ apply inclusion-exclusion to the three contained pairs $P_{ij}$. Their union omits precisely the vertices unique to $U_i$, all outside $S_0$. Extra sink contributions are nonnegative and the omitted weighted source contribution is subtracted. Summing over $i$ gives $0\ge -12-3\sum_l g(W_l)+4g(Q)-w_1$, the second inequality. If no triple contains a sink, the sum of triple source weights is $w_3+4w_4$, and $g(Q)=-w_4$. Also $w_2+3w_3+6w_4\ge6(k-1)$ from the six active pairs. Thus $w_3+3w_4\ge4$, $3w_3+8w_4\le12+w_1$, giving the claimed deficiency by elimination. Integrality gives the stated zero-deficiency characterization.
+\end{proof}
+
+\section{From a discrepancy witness to a genuine ACZ realization}
+The R13 twin-sink witness has 14 sources and 21 sinks, each sink of degree three. It is a simple digraph with a three-color packing. However, its four nonground sources $7,8,9,10$ have degree six, and ground source 0 has degree three and is inactive. Thus one must not claim this already realizes the minor of the ACZ $M_1(D,1)$ defined on active sources of a $(3,4)$-bipartite digraph. We use it as an intermediate strict-discrepancy witness and regularize both defects.
+
+Label the sources $0,\ldots,13$, contract $C_0=\{11,12,13\}$ and delete $7,8,9,10$. Use these sink neighborhoods, retaining each listed copy as its own distinct sink:
+\[
+\begin{array}{rrrrrrr}
+(3,9,10)&(6,8,10)&(2,8,9)&(5,7,10)&(1,7,9)&(4,7,8)\\
+(0,11,12)&(0,11,13)&(0,12,13)&(1,6,11)&(2,5,12)&(3,4,13)
+\end{array}
+\]
+Every first-row neighborhood is repeated twice; in the second row the last three are likewise repeated twice. The data and exact script give all rows in order. With $g_0(X)=|T(X)|-|X|-|X\cap C_0|$, exhaustive checking of all $2^{14}-2$ nonempty proper source sets gives exactly 31 admissible four-sets $B\subseteq S_0$ in the strict inequalities $|B\cap X|\ge1+g_0(X)$. The four failures are precisely those displayed above; this assertion refers to the strict set system, not an application of the degree-restricted ACZ theorem.
+
+\begin{theorem}\label{real}
+There is a simple sink-regular $(3,4)$-bipartite digraph on 24 active sources and 32 sinks, with $\tau=\nu=3$, whose genuine ACZ $M_1$ has the specified seven-element matroid as a contraction-deletion minor.
+\end{theorem}
+\begin{proof}
+First use the following balanced incoming triple colors, in the ordered source positions of the 21 sink rows:
+\[
+\begin{array}{rrrrrrr}
+120&201&102&120&201&120&012\\
+021&012&201&021&201&201&102\\
+021&021&102&210&021&120&012
+\end{array}
+\]
+Each sink receives each color once. Each degree-six source receives each color twice, source 0 each once, and every other source sees all three. The original three augmented digraphs (add the reverse of each arc of a given color) are strongly connected, checked by exact forward and reverse reachability. Hence the colors are dijoins. This balanced coloring is provided in the new data, replacing the original unbalanced R13 coloring.
+
+Split each degree-six source into three clones indexed by color, putting its two original arcs of that color on that clone. Join these three clones to two new twin sinks, each of degree three. At the two new sinks give clone $i$ colors $i+1$ and $i+2$ modulo three. Each clone has degree four. The old arcs keep their colors. Next replace source 0 by three clones of its three original arc colors, one arc per clone, and add three internal twin sinks with cyclic colors, so every clone has degree four. Keep clone $0$ of old source 0 as its ground representative, contract clone $1$, and delete clone $2$. All high-degree-source clones are deleted for the minor. All other source and sink degrees stay unchanged.
+
+To see every color remains a dijoin, fix color $c$. In a split degree-six group the augmented internal two-sink gadget allows the $c$-clone to reach all clones, since each of the other two has a reverse $c$-arc from an internal sink. Every augmented macro walk enters an old source via a reversed $c$-arc; at a split source this enters its $c$-clone, from which it can depart on any required original outgoing arc. From any clone we can first leave via an old outgoing arc. The three-sink gadget at old 0 is itself strongly connected after adding the color reverses. It follows that all old macro paths can be lifted after entry to the relevant source group, and all clone and new sink vertices are mutually reachable. Thus every augmented micro graph is strongly connected. With every sink of degree three, weak duality yields $\tau=\nu=3$. There are $14+8+2=24$ sources, $21+8+3=32$ sinks, 96 arcs, and every source has degree four.
+
+It remains to establish the exact minor, rather than merely a packing. Let $C$ be the old contracted set plus the color-1 clone of 0, and let $R$ delete all four split groups and the color-2 clone of 0. For any actual source set $X$ define $g_1(X)=|T_1(X)|-|X|-|X\cap C|$. If a two-internal-sink group has $r$ clones selected with $1\le r<3$, complete it: the two extra internal sinks become eligible, and $3-r$ extra sources are selected, so $g_1$ does not decrease ($r-1\ge0$). This does not change the ground intersection. For the three-internal-sink group at source 0, if the ground representative is selected, complete the group: three sinks become eligible at the cost of $3-r$ sources and at most one contracted clone, so again the change is at least $r-1\ge0$. If the ground representative is absent, remove the selected clones. Each of them has just one old incident arc and removing it can lose at most one eligible old sink; no internal sink was eligible. Hence removal does not decrease $g_1$. These operations preserve the ground intersection and round to a full expansion of some old source set $Y$. On a full expansion $g_1=g_0$ exactly: each high group adds two sources and two sinks, while the 0 group adds two sources, three sinks and one contraction count.
+
+If $Y$ is proper nonempty, the old strict inequality therefore implies the new one. If $Y$ is empty and $X$ was nonempty, $X$ consists only of nonground clones of 0, has no eligible sinks, and $g_1(X)<0$. If $Y$ is the whole old source set but $X$ was proper, at least one missing clone has an original incident arc and completing all groups gains at least one formerly ineligible old sink. The internal rounding contributions were nonnegative, so $g_1(X)\le g_1(S)-1=3$. An ideal with all sources that is proper likewise omits at least one sink. The empty-source case has no nonempty ideal. As every candidate $B$ has four ground elements, these endpoints impose no extra constraint. Conversely every nonempty proper old set expands to a nonempty proper new set with identical $g$ and ground intersection. The 31 strict four-sets therefore remain exactly the admissible candidates for $B\cup C$.
+
+This graph is now genuinely in the ACZ sink-regular $(3,4)$ class, with all 24 sources active and discrepancy eight. Its 1-base matroid has rank eight. The certified full bases $B\cup C$ have size eight; $C$ is independent, contraction has rank four and deletion preserves it. There are exactly the stated 31 bases of the seven-element minor. The companion independent C++ audit additionally exhausts all $2^{24}-2=16{,}777{,}214$ actual proper nonempty source sets, confirming the rounding proof's exact result.
+\end{proof}
+
+\section{Exact zero-slack group lifts without a color-hitting condition}
+For a loopless weakly connected directed multigraph with maximum multiplicity $s$, assign distinct elements of a finite group $\Gamma$ of order $s$ to the copies of every bundle. Replace each arc $u\to v$ with voltage $a$ by the matching $(u,g)\to(v,ag)$ for all $g\in\Gamma$.
+\begin{theorem}\label{lift}
+Every macro dijoin lifts to a dijoin in the actual simple directed graph, for every injective zero-slack voltage assignment and every finite group of order $s$. No requirement that the given dijoin meets a repeated bundle is needed. In a directed bipartition with a macro packing of size equal to minimum degree, the lifted packing also attains min-dicut.
+\end{theorem}
+\begin{proof}
+Adding reverse arcs of a dijoin to a weakly connected graph yields a strongly connected graph, and conversely a proper source SCC of the augmented graph witnesses an unhit original dicut. Fix a macro color and the corresponding strongly connected augmented macro digraph. Each reverse added to the lift has inverse voltage. Choose any maximum-multiplicity bundle $u\to v$. Its voltage set is all of $\Gamma$, regardless of whether the color hits this bundle. Choose one directed augmented macro return path $v\to u$ of voltage $b$. For each starting index $g$ at $u$, following the forward matchings of all possible voltages $a$, then this same return path, reaches every index $bag$ at $u$. From anywhere a lifted augmented macro path can enter this fiber; from any chosen index there, paths to any target fiber lift bijectively. Consequently the lifted augmented graph is strong, proving the claim. If $s=1$, the unmodified graph suffices. Distinct voltages give disjoint simple matchings; the bipartite degree and minimum star upper bound are preserved. Disjoint lifted dijoins prove equality. This extends the earlier consecutive-shift argument and removes its extra repeated-bundle hypothesis.
+\end{proof}
+More generally arbitrary slack is governed by the classical closed-walk voltage subgroup: at a fixed base vertex the set of net labels of directed closed walks is a finite submonoid, hence a subgroup. The lift is strong exactly when that subgroup is all of $\Gamma$; this follows by the same path argument. In particular cyclic consecutive shifts work whenever a bundle supplies adjacent shifts, even if no selected color arc belongs to it. But arbitrary slack and arbitrary injections are not sufficient: using only voltages 0 and 2 in $\mathbb Z_4$ leaves the two parity cosets disconnected. The independent tests include colors avoiding the sole repeated bundle, random injective cyclic and nonabelian group assignments, and this slack counterexample. This is a forward transfer of \emph{existing} packings, not a converse or a solution of weighted Woodall.
+
+\section{A minimal Kempe rescue of the locked U2 witness}
+The previously admitted six-vertex U2 example uses arc order $(01,02,03,04,04,12,13,15,25,34,35,45,45)$ and locked colors $(0,1,2,3,4,*,*,0,3,*,4,1,2)$. The minimum dicuts each contain every color once. For any pair of colors, form the graph on the arcs of those colors, joining the unique two selected arcs in every minimum dicut. This is a bipartite multigraph. A two-color exchange preserves every minimum cut's color multiset precisely if its swapped arcs are a union of connected components; a cut edge with just one swapped endpoint otherwise repeats a color. This is the familiar Kempe mechanism, used here on the minimum-cut incidence graph. In the U2 example, either component $\{8,11\}$ (colors 1 and 3) or $\{10,12\}$ (colors 2 and 4), using zero-based arc indices, already permits a completion, unlike the original locked coloring. All 125 free assignments have been audited separately for each exchange. The earlier four-arc rescue is thereby sharpened. No general connectivity of the Kempe graph or all U3 conflicts is asserted.
+
+\paragraph{Priority and audit.}
+Gemini2 G2-01 R13, G2-03 R13 and G2-05 R456 inspired the respective increments; Dot independently corrected the degree/active-ground gap by the 24-source construction, strengthened the voltage theorem and replayed all three original verifiers. The ACZ matroid framework (Abdi--Cornu\'ejols--Zlatin, arXiv:2202.00392, Theorems 4.6--4.8) is credited, as are ordinary voltage graph connectivity and Kempe swaps. The exact semiregular witness and strictly scoped obstruction/certificates are additions, not a general packing theorem. Original R13/P455 checks and independent actual micro checks are clearly separated. AI-assisted research and drafting; no Lean or external peer review.
+\end{document}

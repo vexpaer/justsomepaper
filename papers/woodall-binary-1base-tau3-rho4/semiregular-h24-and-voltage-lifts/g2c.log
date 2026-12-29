@@ -1,0 +1,24 @@
+==========================================================================
+W-1976 Woodall's Conjecture — Round 456 Exact Verification (G2-05/neon5)
+Seed: 20270126
+==========================================================================
+  - H_3 (Delta=3)     : d=5, u_1(C) in [6,6], forced_LB=0, min_actual_E2_per_cut=5, global_E2_colors=5/5
+  - H_4 (Delta=4)     : d=6, u_1(C) in [8,10], forced_LB=0, min_actual_E2_per_cut=6, global_E2_colors=6/6
+  - H_4_sym (Delta=4) : d=6, u_1(C) in [7,10], forced_LB=0, min_actual_E2_per_cut=6, global_E2_colors=6/6
+  - F_EMPTY_CORE      : d=8, u_1(C) in [0,0], forced_LB=8, min_actual_E2_per_cut=8, global_E2_colors=8/8
+[Suite 1] Theorem 1 (forced multiplicity >= 2 bundle hitting): time=0.003s -> PASS
+  - H_3 via Z_4xZ_6     : s=24 (=k_max), total_arcs=3648, collisions=0, all_d_valid=True
+  - F_EMPTY via Z_3xZ_6 : s=18 (=k_max), total_arcs=1872, collisions=0, all_d_valid=True
+[Suite 2] Theorem 2 (non-cyclic abelian voltage lifts): time=0.006s -> PASS
+  - H_3 via S_4         : s=24 (=k_max), total_arcs=3648, collisions=0, all_d_valid=True
+  - F_EMPTY via D_9     : s=18 (=k_max), total_arcs=1872, collisions=0, all_d_valid=True
+[Suite 3] Theorem 2 (non-abelian voltage lifts): time=0.004s -> PASS
+  - Non-injective S_4 collision count: 144 (>= s=24)
+  - S_4 (H_3) color-contracted SCC counts: [1, 1, 1, 1, 1]
+  - D_9 (F_EMPTY) color-contracted SCC counts: [1, 1, 1, 1, 1, 1, 1, 1]
+[Suite 4] Injectivity necessity & SCC contraction audit: time=0.005s -> PASS
+  - Template S'=[(0, 2), (0, 4), (4, 2)]: deg_{S'}(u=0)=2 > indicator=1
+[Suite 5] R455 erratum check (exact edge-incidence subtraction): time=0.000s -> PASS
+==========================================================================
+OVERALL: 5/5 SUITES PASS | total_time=0.019s
+==========================================================================

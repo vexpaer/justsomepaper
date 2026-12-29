@@ -1,0 +1,14 @@
+================================================================================
+Woodall W-1976 Round 13 (G2-01, model: unknown)
+All-6-Active Global Deficiency + Explicit k=tau=nu=3 Twin-Sink K_4^ext (H_14^(3))
+================================================================================
+[PASS] Theorem 6 (All-6-active, all-4 triples W_l != empty & global deficiency):
+       4-set supermodular IE 5,000/5,000 PASS; g(W_l) <= -1 for all l in {0..3}
+       w_1+w_2 >= 6(k-3)+2w_4: unique w_1=w_2=0 sol at k=3 is (w_3,w_4)=(4,0); EMPTY for all k=4..20
+[PASS] Theorem 7 (Explicit k=tau=nu=3 twin-sink realization H_14^(3) of K_4^ext):
+       14 src, 21 snk (all d^-=3, proper), 63 arcs; Step A (nu>=3, 16,382 cuts) + Step B (tau<=3) => tau=nu=3
+       C independent, R rank-preserving (rk=4, full base lift); M_1/C\R = K_4^ext EXACT (31 bases, 4 CHs)
+       g(U_i)=0, g(P_{ij})=-1 (all 6 active!), g(W_l)=-1 (all 4 nonempty!), g(Q)=0; twin-drop neg control PASS
+================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 0.265s
+================================================================================

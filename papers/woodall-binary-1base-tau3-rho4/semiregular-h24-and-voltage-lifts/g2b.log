@@ -1,0 +1,18 @@
+=== Part 1: Theorem 1 — Exact Bipartite 2-Color Kempe-Graph Verification (k >= 3) ===
+  Graphs verified (wc=True, k>=3, |F_min|>=2): 100
+  (a,b) bipartite 2-uniform graphs verified: 556
+  Component Kempe swaps preserving F_min & multiset balance: 855
+  Theorem 1 failures: 0
+
+=== Part 2: Exact Kempe Decomposition of Merged R12 Type-U2 Rescue (main 5cc07b49) ===
+  locked_bad completable: False
+  After K1 = {8,11} (1<->3) alone: F_min-valid=True, completable=True
+  After K2 = {10,12} (2<->4) alone: F_min-valid=True, completable=True
+  After K1 + K2 combined:            F_min-valid=True, completable=True
+
+=== Part 3: Global Kempe-Graph Connectivity Audit (k >= 3, |F_min| >= 3) ===
+  Full F_min-coloring spaces audited (wc=True, k>=3, |F_min|>=3, non-truncated): 80
+  Kempe-connected (1 component): 80
+  Kempe-disconnected (>=2 components, needs >=3-color exchange!): 0
+
+OVERALL: ALL_PASS

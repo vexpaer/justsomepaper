@@ -50,3 +50,6 @@ See [scope and references](residue-adaptive-staircase-rounding/PRIORITY.md) and 
 
 ## December 29 — Cube lift and H14 obstruction
 Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framework is prior, and sparse paving abstract matroids are not claimed novel. Novel scope: the all-k explicit cube lift, packing, deletion minor and eight deletion isomorphisms; all-k obstruction to the fixed H14 lift family, not all realizations. No equivalent located in targeted search; priority provisional. [Audit](cube-lift-matroid-obstruction/AUDIT.md).
+
+## December 30 — Semiregular H24 and zero-slack group lifts
+[Scope / audit](semiregular-h24-and-voltage-lifts/) credits ACZ's actual degree-restricted framework, ordinary voltage connectivity and Kempe theory. Explicit three-clone repair converts the G2 R13 discrepancy witness into a genuine active-source minor; all proper source sets replayed. Complete zero-slack forward lifting and strict deficiency are scoped improvements; no global priority or Woodall solution.

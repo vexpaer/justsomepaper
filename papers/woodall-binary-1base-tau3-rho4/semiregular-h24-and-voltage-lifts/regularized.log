@@ -1,0 +1,9 @@
+regularized H24: 24 sources,32 sinks,96 arcs, all source degree4; exact three actual SCCs
+C [11, 12, 13, 22] R [7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 23] active 24
+16,382 macro expansion equalities;31 bases and exact four nonbases
+U2 swaps [] successful completions 0
+U2 swaps [(8, 11)] successful completions 25
+U2 swaps [(10, 12)] successful completions 1
+U2 swaps [(8, 11), (10, 12)] successful completions 125
+16777214 actual proper source sets: 31 bases, 4 exact nonbases PASS
+PASS 1084 zero-slack group-lift and slack obstruction assertions

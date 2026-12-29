@@ -7,6 +7,7 @@ import KrausChannel
 import ConvexCompact
 import ImplicitDeriv
 import ParityThreshold
+import FinitePPT
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -137,3 +138,12 @@ import ParityThreshold
 #print axioms IsotropicZeroErrorSchmidt.ParityThreshold.sqrt_parity_threshold_lt_iff
 #print axioms IsotropicZeroErrorSchmidt.ParityThreshold.sqrt_parity_threshold_le_iff
 #print axioms IsotropicZeroErrorSchmidt.ParityThreshold.equality_seed_parseval_and_fidelity
+
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.beta_eq_of_le
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.beta_eq_of_ge
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.beta_nonneg
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.beta_le_one_iff
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.schur_off_diag_balance
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_sep
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_mid
+#print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_high

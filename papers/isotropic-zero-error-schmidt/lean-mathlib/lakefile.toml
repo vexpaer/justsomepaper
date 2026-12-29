@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT"]
 
 [[require]]
 name = "mathlib"
@@ -33,3 +33,6 @@ name = "ImplicitDeriv"
 
 [[lean_lib]]
 name = "ParityThreshold"
+
+[[lean_lib]]
+name = "FinitePPT"

@@ -473,9 +473,13 @@ theorem fourQubit_rank3_upper_and_attained :
         (2 ≤ u → normSq4 (fun j => ∑ i : Fin 3, s i * v i j) ≤ 4 * u + 4 * Real.sqrt (2 * (u - 1))) := by
       intro a b c hab hac hbc hbc_par ha_par
       have huniv : (Finset.univ : Finset (Fin 3)) = {a, b, c} := by
-        ext x
-        fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases x <;>
-          simp_all
+        symm
+        refine Finset.eq_of_subset_of_card_le (Finset.subset_univ _) ?_
+        have h1 : a ∉ ({b, c} : Finset (Fin 3)) := by simp [hab, hac]
+        have h2 : b ∉ ({c} : Finset (Fin 3)) := by simp [hbc]
+        rw [Finset.card_insert_of_notMem h1, Finset.card_insert_of_notMem h2,
+          Finset.card_singleton]
+        simp
       have hu_eq : u = (s a) ^ 2 + (s b) ^ 2 + (s c) ^ 2 := by
         simp [u, huniv, Finset.sum_insert, hab, hac, hbc]; ring
       have hdot_bc : dot4 (v b) (v c) = 0 :=
@@ -501,16 +505,18 @@ theorem fourQubit_rank3_upper_and_attained :
           unfold normSq4
           refine Finset.sum_congr rfl (fun j _ => by rw [hsum_eq j])
         rw [h0]
-        unfold normSq4
-        have hda := fourCubeSign_sq (hv a)
-        have hdb := fourCubeSign_sq (hv b)
-        have hdc := fourCubeSign_sq (hv c)
-        simp only [Fin.sum_univ_four] at hdot_bc ⊢
-        simp only [dot4, Fin.sum_univ_four] at hdot_bc ⊢
-        have ha0 := hda 0; have ha1 := hda 1; have ha2 := hda 2; have ha3 := hda 3
-        have hb0 := hdb 0; have hb1 := hdb 1; have hb2 := hdb 2; have hb3 := hdb 3
-        have hc0 := hdc 0; have hc1 := hdc 1; have hc2 := hdc 2; have hc3 := hdc 3
-        nlinarith [hu_eq, hdot_bc]
+        have hda := fourCubeSign_normSq (hv a)
+        have hdb := fourCubeSign_normSq (hv b)
+        have hdc := fourCubeSign_normSq (hv c)
+        have hsplit_sum : normSq4 (fun j => s a * v a j + s b * v b j + s c * v c j) =
+            (s a) ^ 2 * normSq4 (v a) + (s b) ^ 2 * normSq4 (v b) + (s c) ^ 2 * normSq4 (v c) +
+            2 * s a * s b * dot4 (v a) (v b) + 2 * s a * s c * dot4 (v a) (v c) +
+            2 * s b * s c * dot4 (v b) (v c) := by
+          unfold normSq4 dot4
+          simp only [Fin.sum_univ_four]
+          ring
+        rw [hsplit_sum, hda, hdb, hdc, hdot_bc, hu_eq]
+        ring
       set z : ℝ := (s a) ^ 2
       have hz0 : 0 ≤ z := sq_nonneg (s a)
       have hz1 : z ≤ 1 := by nlinarith [(hs a).1, (hs a).2]
@@ -524,6 +530,8 @@ theorem fourQubit_rank3_upper_and_attained :
           have hsa0 := (hs a).1
           have hsb0 := (hs b).1
           have hsc0 := (hs c).1
+          have hb_le : s b * dot4 (v a) (v b) ≤ 2 * s b := by nlinarith
+          have hc_le : s c * dot4 (v a) (v c) ≤ 2 * s c := by nlinarith
           nlinarith
         have hstep2 : s a * (s b + s c) ≤ Real.sqrt (2 * z * (u - z)) := by
           have hnonneg : 0 ≤ s a * (s b + s c) := by
@@ -661,6 +669,7 @@ theorem fourQubit_parity_split_le_eight_u :
       unfold normSq4
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum (fun j _ => ?_)
+      dsimp only
       rw [hsum_split j]
       nlinarith [sq_nonneg ((∑ i ∈ Eset, s i * v i j) - (∑ i ∈ Oset, s i * v i j))]
     linarith
@@ -691,11 +700,11 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
     have hm1 : v i 0 * v i 1 = v k 0 * v k 1 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 1 with hi1 | hi1 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 1 with hk1 | hk1 <;>
-        simp [hi0, hi1, hk0, hk1] at h1 ⊢
+        simp [hi0, hi1, hk0, hk1] at h1 ⊢ <;> norm_num at h1 ⊢
     have hm2 : v i 0 * v i 2 = v k 0 * v k 2 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 2 with hi2 | hi2 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 2 with hk2 | hk2 <;>
-        simp [hi0, hi2, hk0, hk2] at h2 ⊢
+        simp [hi0, hi2, hk0, hk2] at h2 ⊢ <;> norm_num at h2 ⊢
     have hp : parity4 (v i) = parity4 (v k) := by rw [hpar i hi, hpar k hk]
     have hm3 : v i 0 * v i 3 = v k 0 * v k 3 := by
       have hi02 : (v i 0) ^ 2 = 1 := fourCubeSign_sq (hv i hi) 0
@@ -705,7 +714,6 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
       have hi22 : (v i 2) ^ 2 = 1 := fourCubeSign_sq (hv i hi) 2
       have hk22 : (v k 2) ^ 2 = 1 := fourCubeSign_sq (hv k hk) 2
       have hp' : v i 0 * v i 1 * v i 2 * v i 3 = v k 0 * v k 1 * v k 2 * v k 3 := hp
-      -- Multiply both sides by (v i 0 * v i 1) * (v i 0 * v i 2) = (v k 0 * v k 1) * (v k 0 * v k 2)
       have hleft : (v i 0 * v i 1) * (v i 0 * v i 2) * (v i 0 * v i 1 * v i 2 * v i 3) =
           v i 0 * v i 3 := by
         calc
@@ -718,29 +726,28 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
           (v k 0 * v k 1) * (v k 0 * v k 2) * (v k 0 * v k 1 * v k 2 * v k 3)
               = (v k 0) ^ 2 * (v k 1) ^ 2 * (v k 2) ^ 2 * (v k 0 * v k 3) := by ring
           _ = v k 0 * v k 3 := by rw [hk02, hk12, hk22]; ring
-      rw [← hleft, ← hright, hm1, hm2, hp']
-    -- Now v i 0 = v k 0 implies v i = v k, and v i 0 = -v k 0 implies v i = -v k
+      rw [← hleft, ← hright, hp', hm1, hm2]
     rcases hv i hi 0 with hi0 | hi0 <;> rcases hv k hk 0 with hk0 | hk0
-    · apply hne.1; ext j; fin_cases j
-      · rw [hi0, hk0]
-      · rw [hi0, hk0] at hm1; linarith
-      · rw [hi0, hk0] at hm2; linarith
-      · rw [hi0, hk0] at hm3; linarith
-    · apply hne.2; ext j; fin_cases j
-      · simp [hi0, hk0]
-      · rw [hi0, hk0] at hm1; simp; linarith
-      · rw [hi0, hk0] at hm2; simp; linarith
-      · rw [hi0, hk0] at hm3; simp; linarith
-    · apply hne.2; ext j; fin_cases j
-      · simp [hi0, hk0]
-      · rw [hi0, hk0] at hm1; simp; linarith
-      · rw [hi0, hk0] at hm2; simp; linarith
-      · rw [hi0, hk0] at hm3; simp; linarith
-    · apply hne.1; ext j; fin_cases j
-      · rw [hi0, hk0]
-      · rw [hi0, hk0] at hm1; linarith
-      · rw [hi0, hk0] at hm2; linarith
-      · rw [hi0, hk0] at hm3; linarith
+    · apply hne.1; ext j; fin_cases j <;> dsimp only
+      · change v i 0 = v k 0; linarith
+      · change v i 1 = v k 1; rw [hi0, hk0] at hm1; linarith
+      · change v i 2 = v k 2; rw [hi0, hk0] at hm2; linarith
+      · change v i 3 = v k 3; rw [hi0, hk0] at hm3; linarith
+    · apply hne.2; ext j; fin_cases j <;> dsimp only
+      · change v i 0 = -v k 0; linarith
+      · change v i 1 = -v k 1; rw [hi0, hk0] at hm1; linarith
+      · change v i 2 = -v k 2; rw [hi0, hk0] at hm2; linarith
+      · change v i 3 = -v k 3; rw [hi0, hk0] at hm3; linarith
+    · apply hne.2; ext j; fin_cases j <;> dsimp only
+      · change v i 0 = -v k 0; linarith
+      · change v i 1 = -v k 1; rw [hi0, hk0] at hm1; linarith
+      · change v i 2 = -v k 2; rw [hi0, hk0] at hm2; linarith
+      · change v i 3 = -v k 3; rw [hi0, hk0] at hm3; linarith
+    · apply hne.1; ext j; fin_cases j <;> dsimp only
+      · change v i 0 = v k 0; linarith
+      · change v i 1 = v k 1; rw [hi0, hk0] at hm1; linarith
+      · change v i 2 = v k 2; rw [hi0, hk0] at hm2; linarith
+      · change v i 3 = v k 3; rw [hi0, hk0] at hm3; linarith
   have hcard : (S.image f).card ≤ Fintype.card (Bool × Bool) := Finset.card_le_univ _
   rw [Finset.card_image_of_injOn hinj] at hcard
   simpa using hcard
@@ -812,7 +819,7 @@ private lemma fourCube_rank5_cross_le_eight (A B : Finset (Fin 5))
     ∑ a ∈ A, ∑ b ∈ B, s a * s b * dot4 (v a) (v b) ≤ 8 := by
   have hdot_pm2 : ∀ a ∈ A, ∀ b ∈ B, dot4 (v a) (v b) = 2 ∨ dot4 (v a) (v b) = -2 := by
     intro a ha b hb
-    have hab : a ≠ b := Finset.disjoint_left.mp hdisj ha hb
+    have hab : a ≠ b := fun heq => Finset.disjoint_left.mp hdisj ha (heq ▸ hb)
     exact (fourCube_parity_dot (hv a) (hv b) (hdist a b hab).1 (hdist a b hab).2).2
       (by rw [hpA a ha, hpB b hb, hopp])
   rcases hcase with ⟨hA1, hB4⟩ | ⟨hA2, _hB3⟩
@@ -975,7 +982,7 @@ theorem fourQubit_rank5_upper_and_attained :
       fourCube_same_parity_card_le_four Oset v (-1) (fun i _ => hv i)
         (fun i _ k _ hik => hdist i k hik) hOpar
     have hEOsum : Eset.card + Oset.card = 5 := by
-      have := Finset.filter_card_add_filter_neg_card_eq_card (s := (Finset.univ : Finset (Fin 5)))
+      have := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin 5)))
         (p := fun i => parity4 (v i) = 1)
       simpa [Eset, Oset] using this
     have hdisj : Disjoint Eset Oset :=
@@ -1004,6 +1011,7 @@ theorem fourQubit_rank5_upper_and_attained :
         unfold normSq4
         rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun j _ => ?_)
+        dsimp only
         rw [hsum_split j]; ring
       have hcross_eq : ∑ j : Fin 4, (∑ a ∈ Eset, s a * v a j) * (∑ b ∈ Oset, s b * v b j) =
           ∑ a ∈ Eset, ∑ b ∈ Oset, s a * s b * dot4 (v a) (v b) := by
@@ -1161,9 +1169,11 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
       rw [this, Finset.sum_const]
       simp [m]
     have hle_int : h ≤ (m : ℤ) := by
-      exact_mod_cast (by linarith [hlo, hsum_eq] : (h : ℝ) ≤ ((m : ℤ) : ℝ))
+      have hr : (h : ℝ) ≤ ((m : ℤ) : ℝ) := by push_cast; linarith [hlo, hsum_eq]
+      exact_mod_cast hr
     have hge_int : (m : ℤ) ≤ h + 1 := by
-      exact_mod_cast (by linarith [hhi, hsum_eq] : ((m : ℤ) : ℝ) ≤ ((h + 1 : ℤ) : ℝ))
+      have hr : ((m : ℤ) : ℝ) ≤ ((h + 1 : ℤ) : ℝ) := by push_cast; linarith [hhi, hsum_eq]
+      exact_mod_cast hr
     have hzero : ((∑ i : Fin n, x i) - (h : ℝ)) * ((h : ℝ) + 1 - ∑ i : Fin n, x i) = 0 := by
       have hcases : (m : ℤ) = h ∨ (m : ℤ) = h + 1 := by omega
       rcases hcases with hm | hm
@@ -1178,7 +1188,7 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
     set F := Finset.univ.filter (fun i : Fin n => 0 < x i ∧ x i < 1)
     by_cases hle1 : F.card ≤ 1
     · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hle1 with h0 | h1
-      · exact ih x h hx hlo hhi (by omega)
+      · exact ih x h hx hlo hhi (by rw [show Finset.univ.filter (fun i : Fin n => 0 < x i ∧ x i < 1) = F from rfl, h0]; exact Nat.zero_le k)
       · obtain ⟨j, hj⟩ := Finset.card_eq_one.mp h1
         have hj_mem : 0 < x j ∧ x j < 1 := by
           have : j ∈ F := by rw [hj]; simp
@@ -1211,9 +1221,11 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
             simp [m]
           rw [herase]; ring
         have hlt1 : h < (m : ℤ) + 1 := by
-          exact_mod_cast (by linarith [hlo, hsum_eq, hj_mem.2] : (h : ℝ) < ((m + 1 : ℤ) : ℝ))
+          have hr : (h : ℝ) < (((m : ℤ) + 1 : ℤ) : ℝ) := by push_cast; linarith [hlo, hsum_eq, hj_mem.2]
+          exact_mod_cast hr
         have hlt2 : (m : ℤ) < h + 1 := by
-          exact_mod_cast (by linarith [hhi, hsum_eq, hj_mem.1] : ((m : ℤ) : ℝ) < ((h + 1 : ℤ) : ℝ))
+          have hr : ((m : ℤ) : ℝ) < ((h + 1 : ℤ) : ℝ) := by push_cast; linarith [hhi, hsum_eq, hj_mem.1]
+          exact_mod_cast hr
         have hm_eq : (m : ℝ) = (h : ℝ) := by
           have : (m : ℤ) = h := by omega
           exact_mod_cast this
@@ -1221,8 +1233,9 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
           rw [← Finset.add_sum_erase Finset.univ (fun i => x i * (1 - x i)) (Finset.mem_univ j)]
           have hz : ∑ i ∈ Finset.univ.erase j, x i * (1 - x i) = 0 := by
             refine Finset.sum_eq_zero (fun i hi => ?_)
-            rcases hother i (Finset.mem_erase.mp hi).1 with h0' | h1' <;>
-              rw [h0' <|> h1'] <;> ring
+            rcases hother i (Finset.mem_erase.mp hi).1 with h0' | h1'
+            · rw [h0']; ring
+            · rw [h1']; ring
           rw [hz, add_zero]
         rw [hsum_eq, hm_eq, hconc_eq]
         linarith
@@ -1293,6 +1306,7 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
           have := Finset.card_lt_card hF'_ssub
           omega
         have hih := ih x' h hx' (by linarith) (by linarith) hcard'
+        rw [hsum'] at hih
         linarith
       · push Not at hsum_ab
         let x' : Fin n → ℝ := fun i =>
@@ -1356,6 +1370,7 @@ private lemma concave_box_slice_aux {n : ℕ} (k : ℕ) :
           have := Finset.card_lt_card hF'_ssub
           omega
         have hih := ih x' h hx' (by linarith) (by linarith) hcard'
+        rw [hsum'] at hih
         linarith
 
 /-- Theorem 2 (odd-rank parity-coherence lower bound): For every odd rank `r = 2h + 1` and
@@ -1512,8 +1527,9 @@ theorem parity_pinching_coherence_eq {d : ℕ}
         P - P * Q * P * Q - Q * P * Q * P + Q * P * Q * (Q * P * Q) := by
       rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, hP2]
       simp [Matrix.mul_assoc, sub_eq_add_neg, add_assoc]
+      abel
     rw [hexp, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_sub,
-      hQ_cyc, hQPQP, Matrix.trace_sub]
+      hQ_cyc, hQPQP]
     simp only [smul_eq_mul]
     ring
   · rw [hPRP, Matrix.trace_smul, Matrix.trace_add, hPQP]

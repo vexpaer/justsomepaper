@@ -33,7 +33,7 @@ theorem bernsteinBasis_sum_eq_one (d : ℕ) (u : ℝ) :
     ∑ k ∈ Finset.range (d + 1), bernsteinBasis d k u = 1 := by
   have h := add_pow u (1 - u) d
   rw [add_sub_cancel, one_pow] at h
-  rw [← h]
+  rw [h]
   refine Finset.sum_congr rfl fun k _ => ?_
   unfold bernsteinBasis
   ring
@@ -66,7 +66,7 @@ theorem bernsteinPoly_pos_of_coeff_pos (d : ℕ) (c : ℕ → ℝ)
   norm_num at hsum0
 
 /-- Affine rescaling of `[a, b]` onto `[0, 1]`. -/
-def affineCoord (a b x : ℝ) : ℝ := (x - a) / (b - a)
+noncomputable def affineCoord (a b x : ℝ) : ℝ := (x - a) / (b - a)
 
 theorem affineCoord_mem_Icc {a b x : ℝ} (hab : a < b) (hx : x ∈ Set.Icc a b) :
     affineCoord a b x ∈ Set.Icc (0 : ℝ) 1 := by

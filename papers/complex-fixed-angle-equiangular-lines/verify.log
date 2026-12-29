@@ -1,0 +1,5 @@
+Exact overlap, Schur-square and diagonal identities: 9075
+Exact cluster positivity/row/modulus checks: 5090
+Exact phase support/frequency checks: 128700
+Exact ample-size scalar estimates: 998
+PASS. Finite checks supplement the analytic proof; no Lean claim.

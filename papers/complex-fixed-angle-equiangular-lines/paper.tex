@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\mult}{mult}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\title{The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $0<\alpha<1$, we determine the leading asymptotic coefficient of the maximum number $N_\alpha^{\C}(r)$ of equiangular complex lines in $\C^r$ with common Hermitian angle $\arccos\alpha$. Writing $t=\alpha^{-1}-1$, the limit of $N_\alpha^{\C}(r)/r$ is $2$ for $0<t<1$, $3$ for $1\le t<2$, and $2+2/\lceil t/2\rceil$ for $t\ge2$. The upper bound uses a projection to a real positive semidefinite matrix differing from a normalized nonnegative matrix by a rank-two perturbation, followed by a weighted local-limit multiplicity theorem. The matching construction uses circulant blocks, Fourier--Walsh matrices, a Hadamard core, and a low-rank correction of the constant mode. We also describe asymptotically extremal cluster structure and settle the sharp asymptotic growth of bounded-length equioverlapping families over both the real and complex fields. The exact eventual finite-dimensional cardinality is not determined.
+\end{abstract}
+\section{Introduction}
+Let $N_\alpha^\C(r)$ be the largest size of a set of complex one-dimensional subspaces of $\C^r$ admitting unit representatives with pairwise absolute inner product $\alpha$. We consider a fixed $0<\alpha<1$ as $r\to\infty$. In contrast with the maximal-cardinality SIC problem, the angle here does not vary with the dimension. Balla \cite{Balla}, Theorem 1.11, gives a linear upper bound of leading coefficient $(1+\alpha)/\alpha$; item 7 of his concluding remarks asks about the complex analogue of the large-dimension real classification of Jiang, Tidor, Yao, Zhang and Zhao \cite{JTYZZ}. The following determines its leading asymptotic coefficient. Earlier Hadamard and mutually unbiased basis constructions, such as Jedwab--Wiebe \cite{JW}, attain quadratic cardinality with dimension-dependent angles; those constructions do not establish the fixed-angle limit here. It does not claim the exact eventual integer answer, the full finite-dimensional function, or Zauner's conjecture.
+\begin{theorem}\label{main}
+Put $t=\alpha^{-1}-1$. Then
+\[
+ \lim_{r\to\infty}\frac{N_\alpha^\C(r)}r=
+ \begin{cases}
+ 2 & 0<t<1,\\
+ 3 & 1\le t<2,\\
+ 2+\dfrac{2}{\lceil t/2\rceil} & t\ge2.
+ \end{cases}
+\]
+\end{theorem}
+In particular, the optimal leading coefficient is universally at most four, with equality only at $\alpha=1/3$. Equivalently the positive-semidefinite phaseless rank of the matrix with diagonal one and constant off-diagonal entry $\alpha$ is $(1/c_\alpha+o(1))n$, where $c_\alpha$ is the displayed coefficient: this follows by monotonicity and inversion of the cardinality function, using the equivalence established by Goucha and Gouveia \cite{GG}. The discontinuities at $t=1,2,4,6,\ldots$ refer to fixed-angle limits, not to uniform estimates as the angle varies with dimension.
+
+\section{Projection to a nonnegative matrix}
+Rescale the unit representatives so that $\|v_i\|^2=K=1+t$ and $|v_i^*v_j|=1$ for $i\ne j$. Write $w=(K^2-1)^{-1}$, $W=nw$, $V=(v_i)_i$, and let $\lambda$ be the largest eigenvalue of $A=wV^*V$ with unit eigenvector $x$. The Frobenius projection inequality below is included for clarity; it is a fixed-norm specialization of Balla's matrix-projection method.
+\begin{lemma}\label{projection}
+There is a constant depending only on $K$ such that, for large $n$, $\lambda=W+O_K(1)$. For a unit top eigendirection $u$ of $wVV^*$, orient the $v_i$ so that $c_i=u^*v_i\ge0$. Then
+\[
+ c_i^2\ge1-O_K(n^{-1}),\qquad
+ \sum_i|c_i^2-1|=O_K(1).
+\]
+\end{lemma}
+\begin{proof}
+The first two trace moments are $\tr A=KW$ and $\tr A^2=W(W+1)$, hence $(W+1)/K\le\lambda\le W+1/2$. Set $y=\sqrt w Vx$. The Hilbert--Schmidt Gram of $E_i=v_iv_i^*$ is $w^{-1}I+J$, with inverse $wI-w^2J/(1+W)$. For $X=yv_i^*$, its squared Frobenius norm is $\lambda K$ and its inner products against $E_j$ are $\lambda x_j(v_i^*v_j)/\sqrt w$. Projecting onto their span yields
+\[
+ K\ge\lambda\left[1+\frac{|x_i|^2}{w}
+       \left(1-\frac{\lambda^2}{1+W}\right)\right].
+\]
+Summing after multiplication by $w$ gives
+$\lambda^2\ge(W+1)(W+1-KW/\lambda)$.
+Writing $R=A-\lambda xx^*$, we have
+\[
+ \tr R^2\le(W+1)(KW/\lambda-1)
+ \le K^2W-(W+1)=O_K(W).
+\]
+Since $\tr A^2=W^2+W$, this proves $\lambda=W+O_K(1)$.
+Take $u=y/\sqrt\lambda$. Then $c_i^2=\lambda |x_i|^2/w$ and the projection inequality reads
+\[
+ K\ge\lambda-c_i^2\big(\lambda^2/(1+W)-1\big).
+\]
+The positive denominator is $W+O_K(1)$, so the desired lower bound follows. Finally $w\sum_i c_i^2=\lambda$, whence the sum of positive deviations is bounded by the sum of negative deviations plus $O_K(1)$.
+\end{proof}
+Put $z_i=v_i-c_i u$ and discard the $O_K(\sqrt n)$ indices with $|c_i^2-1|>n^{-1/2}$. All uniform $o(1)$ assertions below are on the remaining set, of size $n'=n-o(n)$. Let $b_{ij}=z_i^*z_j$. The real part of the Gram of the $c_i z_i$, multiplied by $w$, is real positive semidefinite of rank at most $2(r-1)$. Using $|c_ic_j+b_{ij}|^2=1$ for different indices gives its exact decomposition
+\[
+ D-N+F,\quad D_{ii}=\tfrac12(1-w\|z_i\|^4),\quad
+ N_{ij}=\tfrac w2 |b_{ij}|^2\ (i\ne j),\quad N_{ii}=0,\quad
+ F=\tfrac w2(\one\one^T-ff^T),
+\]
+where $f=(c_i^2)_i$. In particular $D_{ii}=1/(t+2)+o(1)>0$. Define $C=D^{-1/2}ND^{-1/2}$. Then $I-C+D^{-1/2}FD^{-1/2}$ is positive semidefinite of rank at most $2(r-1)$. Since $F$ has rank at most two and at most one positive eigenvalue, $C$ has at most one eigenvalue greater than one, and
+\begin{equation}\label{mult}
+ \mult_C(1)\ge n'-2(r-1)-2.
+\end{equation}
+For every original index,
+\[
+ w\sum_j|z_i^*z_j|^2 = W+1-\lambda c_i^2=O_K(1);
+\]
+indeed expand $z_j=v_j-c_j u$ and use the top eigenvector equation. Thus the row sums of the nonnegative $C$ are bounded by a fixed constant; so is its operator norm. Furthermore $\|z_i\|^2=t+o(1)$ and $|b_{ij}|\le1+c_ic_j=2+o(1)$, yielding the uniform bound
+\begin{equation}\label{entry}
+ C_{ij}\le m(t)+o(1),\qquad m(t)=\min(t/2,2/t).
+\end{equation}
+
+\section{A weighted multiplicity theorem}
+Fraczyk, Hayes, Sudan and Zhao \cite{FHSZ} prove spectral non-concentration near the top for connected bounded-degree weighted unimodular graphs whose nonzero edge weights are bounded away from zero. Here the matrices in \eqref{entry} may be dense and arbitrarily small positive entries are essential. We only need an atom bound, including the finite-component contribution, and use a threshold-limit argument.
+\begin{lemma}\label{multiplicity}
+Let $C_j$ be real symmetric entrywise nonnegative matrices of orders $n_j\to\infty$ and zero diagonal. Suppose their operator norms are uniformly bounded by $B$, the number of eigenvalues greater than one is bounded, and the off-diagonal entries are at most $m+o(1)$ for a fixed $m>0$. Then
+\[
+ \limsup_j\frac{\mult_{C_j}(1)}{n_j}\le\frac1{k},
+ \qquad k=1+\lceil1/m\rceil.
+\]
+Moreover if the ratio converges to $1/k$, every subsequential weighted local limit has almost surely a finite connected component of exactly $k$ vertices with largest eigenvalue one.
+\end{lemma}
+\begin{proof}
+Regard each matrix as a weighted graph and choose a root uniformly. For each integer $\ell\ge1$ retain edges of weight at least $2^{-\ell}$, recording their weights and the first level at which they enter. Their degrees are at most $B^2 4^\ell$ by the row squared-norm bound. Extract a diagonal subsequence of distributions of rooted marked balls of all finite radii and all levels. This uses only finitely many underlying graph shapes for each radius and level and compact weight intervals. Record all lower-level edges within a higher-level ball and retain the discrete first-entry marks when taking limits. The restrictions are consistent: choose compatible representatives of the nested finite marked balls and take their union. Positive limiting edge weights are retained even when they equal a threshold endpoint, according to the stored first-entry mark. This defines a random countable connected rooted weighted graph $(\mathcal G,o)$ with every level locally finite. Finite compressions of its weighted adjacency matrix have norm at most $B$ by convergence of finite restrictions. Consequently the matrix defines a bounded self-adjoint operator $T$ on $\ell^2(\mathcal G)$.
+
+The limiting law obeys the mass-transport principle \cite{AL}. For a bounded continuous local function of two rooted vertices at distance bounded in a fixed threshold graph, the expected sum over the second vertex is unchanged upon exchanging the two roots, by finite double counting and bounded degree. Passing to the limit, and using a monotone-class extension to Borel functions on marked doubly rooted graphs, gives the same identity for such bounded-distance transports. Exhausting all levels and distances and using monotone convergence yields it for all nonnegative measurable transports.
+
+Let $C_{j,\ell}$ contain just the retained entries. Entrywise domination for symmetric nonnegative matrices gives norm at most $B$, and
+\[
+ \|C_j-C_{j,\ell}\|_F^2\le2^{-\ell}\sum_{ab}(C_j)_{ab}
+ \le2^{-\ell}Bn_j.
+\]
+For every fixed positive integer $s$, telescoping powers and applying the Hilbert--Schmidt inequality bounds the normalized trace difference by $s B^{s-1}\sqrt{B2^{-\ell}}$. The normalized trace of $C_{j,\ell}^s$ is the mean rooted closed-walk moment, hence converges to the expected rooted moment at the corresponding level of $T$. In the limit graph the truncated operators converge strongly to $T$: this holds on finitely supported vectors by square-summability of columns and then on all vectors by the uniform norm bound. Thus any limiting empirical eigenvalue distribution is the expected spectral measure $\mu=\mathbb E\langle e_o,E_T(\cdot)e_o\rangle$, using polynomial moments on the common compact support.
+
+By the outlier hypothesis $\mu((1,\infty))=0$. Every odd moment is nonnegative (finite traces count weighted walks), so $\mu((-\infty,-1))=0$ as well: positive mass below $-1-\epsilon$ for some $\epsilon>0$ would force a negative sufficiently high odd moment. Almost surely the root spectral measure is supported on $[-1,1]$. Mass transport for finite threshold-distance neighbors gives the same property simultaneously at all vertices of its connected component. Hence $T$ is a contraction almost surely.
+
+On a connected nonnegative contraction the eigenspace at one has dimension at most one. For a real eigenvector $f$, the inequality $\langle|f|,T|f|\rangle\ge\langle f,Tf\rangle=\|f\|^2$ forces $|f|$ to be an eigenvector. Its entries are strictly positive by connectivity. If two linearly independent real eigenvectors existed, a nonzero combination vanishing at a prescribed vertex would contradict this property. Complex eigenspaces follow by realification. Let $P=E_T(\{1\})$. On an infinite component with nonzero $P$, its diagonal entries are strictly positive and sum to one. The transport from $u$ to $v$ of mass $P_{vv}$ on such components has total outgoing mass one and infinite incoming mass at every vertex. Unimodularity excludes these components with probability one. On a finite component with eigenvalue one, size $s$ satisfies $1\le(s-1)m$ by the row sum bound, so $s\ge k$. The same mass-transport identity, now for the mass $P_{vv}/s$, shows that the expected root diagonal on those components equals the expected $1/s$. Therefore $\mu(\{1\})\le1/k$. Portmanteau for the closed singleton $\{1\}$ proves the desired finite-matrix limsup. If it is attained, then necessarily $\mu(\{1\})=1/k$, forcing almost surely eigenvalue one and component size $k$.
+\end{proof}
+For $t\ge1$, apply Lemma \ref{multiplicity} to \eqref{mult} and \eqref{entry}; this gives
+\[
+ \limsup_{r\to\infty}N_\alpha^\C(r)/r\le2k/(k-1),
+ \quad k=1+\lceil1/m(t)\rceil.
+\]
+Here $k=3$ for $1\le t<2$ and $k=1+\lceil t/2\rceil$ for $t\ge2$. When $n$ stays bounded the bound is immediate; otherwise \eqref{mult} and the lemma imply $n'=O(r)$ and the discarded indices are negligible.
+
+\section{The large-cosine regime}
+For $0<t<1$ a second positivity constraint improves the preceding result. The real part of the entrywise square of the Hermitian Gram $(c_ic_j b_{ij})$ is positive semidefinite by the Schur product theorem. For distinct indices the identity
+\[
+ \operatorname{Re}\big((c_ic_j b_{ij})^2\big)
+ =\tfrac12(1-c_i^2c_j^2)^2-|b_{ij}|^2+\tfrac12|b_{ij}|^4
+\]
+follows by squaring the real-part equation from the overlap. After multiplying by $w$, write this positive semidefinite matrix as $E-M+Q$, where $E$ is diagonal with entries
+\[
+ E_i=w\big[c_i^4\|z_i\|^4-(1-c_i^4)^2/2\big],
+\]
+$M$ has zero diagonal and off-diagonal entries $w|b_{ij}|^2(1-|b_{ij}|^2/2)$, and $Q$ has rank at most three and at most two positive eigenvalues (it is a sum of two positive and one negative rank-one terms). As $E_i/D_i\le t+o(1)$, $M'=D^{-1/2}MD^{-1/2}$ has at most two eigenvalues above $t+o(1)$. It is nonnegative for large $n$ and
+\[
+ (2-t^2-o(1)) C\le M'\le2C
+\]
+entrywise. Consequently its norms are bounded; the odd moments argument of the preceding lemma shows that every subsequential empirical limiting measure of $M'$ is supported on $[-t,t]$. For every positive integer $s$,
+\[
+ \tr (M')^{2s}\ge(2-t^2-o(1))^{2s}\tr C^{2s}
+ \ge(2-t^2-o(1))^{2s}\mult_C(1).
+\]
+Divide by $n'$, take limsup, and then $s\to\infty$: since $t<2-t^2$, the normalized multiplicity tends to zero. By \eqref{mult}, $\limsup N_\alpha^\C(r)/r\le2$.
+
+In this regime one also obtains a power-saving error: $N_\alpha^\C(r)\le2r+O_t(r^{\gamma_t})$ for some $\gamma_t<1$. In the preceding projection retain all but $O_t(1)$ indices by using a sufficiently small fixed cutoff for $|c_i^2-1|$. Then choose constants $0<a_0<a_1$ with $a_0>t$ and $a_1<2-t^2$ such that at most two eigenvalues of $M'$ exceed $a_0$ and $M'\ge a_1 C$. Choose $B'>a_1$ bounding $\|M'\|$. Positivity of the $(2s+1)$st trace bounds the sum of negative eigenvalue magnitudes to that power by $n'a_0^{2s+1}+2B'^{2s+1}$. Splitting negative magnitudes at $a_0$ bounds $\tr (M')^{2s}$ by $3n'a_0^{2s}+2(1+B'/a_0)B'^{2s}$. Thus $\mult_C(1)\le O_t(n'(a_0/a_1)^{2s}+(B'/a_1)^{2s})$. Choose $2s$ within two of $\log n'/\log(B'/a_0)$, giving exponent $\gamma_t=\log(B'/a_1)/\log(B'/a_0)<1$. Equation \eqref{mult} gives the conclusion.
+
+\section{Lower bounds: small clusters}
+Throughout, constructing a positive semidefinite Gram matrix with diagonal $1+t$ and unit-modulus entries off its diagonal suffices. For any fixed $t>0$ and a real Hadamard matrix $H$ of order $h>t^2$, take two groups of $h$ residual vectors with joint Gram
+\[
+ t\begin{pmatrix}I&iH/\sqrt h\\-iH^T/\sqrt h&I\end{pmatrix}.
+\]
+This has rank $h$. Add two unit center vectors orthogonal to the residual space, one per side, whose inner product is $\sqrt{1-t^2/h}$. This yields $2h$ vectors in dimension $h+2$. At $t=2$, replace every residual vector in each group by both signs and use the same center. Within a sign pair the overlap is $-1$, and between different residual indices all overlap moduli remain one. This yields $4h$ vectors in dimension $h+2$. At $t=1$ the vectors $e_0+\omega^\ell e_j$ for $j=1,\ldots,r-1$, $\ell=0,1,2$, and $\omega=e^{2\pi i/3}$ yield $3(r-1)$ vectors.
+Real Hadamard orders $h=p+1$ for primes $p\equiv3\pmod4$ are provided by Paley's construction \cite{Paley}. By the prime number theorem in arithmetic progressions, consecutive such orders have ratio tending to one. Padding to any larger ambient dimension therefore gives the claimed lower coefficients for $t<1$, $t=1$ and $t=2$.
+
+\section{Lower bounds: general circulant clusters}
+We prove a construction with limiting coefficient $2k/(k-1)$ for $k\ge3$, $2(k-2)\le t\le2(k-1)$, and also $k=3$, $1<t<2$.
+Use labels in $\mathbb Z/k$. Let $A$ be a Hermitian circulant matrix with diagonal $t$. For odd $k$ its first-row off-diagonal entries are $a+ib$ on $1\le d<k/2$ and $a-ib$ on $k/2<d<k$, where $a=-t/(k-1)$ and $b=\sqrt{-2a-a^2}$. For even $k$, use the same rule for nonantipodal entries with $a=(2-t)/(k-2)$, and set the antipodal entry equal to $-2$. Then $A\one=0$ and $J_k+A$ has diagonal $1+t$ and unit-modulus off-diagonal entries.
+
+In both cases $A$ is strictly positive on $P=\one^\perp$. For odd $k$, its real part there is $kt/(k-1)$ and the operator norm of the imaginary part is at most $(k-1)b\le2\sqrt{k-2}$ on the stated interval. For even $k$ its real eigenvalues there are $t+2$ or $t-2-2a$, both at least $t$; the imaginary-part norm is at most $(k-2)b\le2\sqrt{k-3}$. These inequalities imply strict positivity. For the additional $k=3$, $1<t<2$ interval the eigenvalues are $3t/2\pm\sqrt3\sqrt{t-t^2/4}$, both positive since $t>1$. Let $\lambda_j$ be the Fourier eigenvalues, $\lambda_0=0$, $\lambda_j>0$ for $j\ne0$. Write $\rho_j=\sqrt{\lambda_j\lambda_{-j}}$ and $\rho_0=0$. Fix $R\ge\max_j\rho_j$ and $\delta=\min_{j\ne0}\lambda_j>0$.
+
+\subsection{Flat matrices and balancing}
+Choose powers of two $M,N$ and let $L=MN$. For each orbit $o=\{j,-j\}$ of the nonzero label characters choose a different nonzero $\mathbb F_2$-linearly independent scalar $s_o$ of $\mathbb F_M$ (take $M$ large enough). Use the real Walsh matrix $W_o(a,b)=(-1)^{\operatorname{Tr}(s_o ab)}$, for $a,b\in\mathbb F_M$. For nonreal characters choose frequencies $e_j=9^o$ and $e_{-j}=-9^o$, with distinct nonnegative integer exponents for the different nonreal orbits. Define $V_j(x,y)=\exp(2\pi i e_jxy/N)$ for $0\le x,y<N$. For the possible real nonzero character use a real Sylvester Hadamard matrix of order $N$. Then $U_j=W_o\otimes V_j/\sqrt L$ is unitary and flat, and $U_{-j}=\overline{U_j}$ (the odd frequencies are coprime to $N$).
+
+Create real circulant blocks
+\[
+ B_{ab}(d)=k^{-1}\sum_{j\ne0}\rho_j U_j(a,b)e^{2\pi ijd/k},
+ \qquad a,b\in[L],\ d\in\mathbb Z/k .
+\]
+Their mean is zero and $|B_{ab}(d)|\le R/\sqrt L$. The Fourier modes of the full block matrix $B$ are $\rho_j U_j$ on nonzero labels. Consequently $(I_L\otimes A)^{-1/2}B(I_L\otimes\bar A)^{-1/2}$ restricted to the nonconstant labels is unitary.
+
+For entrywise products of $m=2$ or $4$ matrices $U_j$, the following estimate is useful. If some orbit has odd multiplicity the product of Walsh factors is a nontrivial Walsh matrix of norm $\sqrt M$; the other factor has norm at most $N$. Otherwise all orbit multiplicities are even. If a nonreal orbit has nonzero signed multiplicity, the sum of its signed frequencies across all orbits is nonzero by base-nine uniqueness with coefficients between $-4$ and $4$. Its absolute value is bounded by a constant $C_k$, independently of $M,N$. For $N>C_k$ the product of Fourier factors then has norm at most $\sqrt{NC_k}$, since its rows are repetitions of a smaller Fourier matrix with multiplicity $\gcd(N,\sum e_j)$. The real-character factor, if present, cancels. In the remaining case every nonreal orbit is balanced and the real orbit occurs evenly, so the product before the normalization is identically one, and the sum of its character labels is zero mod $k$.
+
+Thus all nonconstant products have norm at most $\eta L^{1-m/2}$, where $\eta=\max(M^{-1/2},\sqrt{C_k/N})$ may be made arbitrarily small. It follows by expanding powers of $B_{ab}(d)$ and summing Fourier coefficients that:
+\begin{itemize}
+\item every nonzero label Fourier mode of the entrywise square has operator norm at most $k R^2\eta$;
+\item the mean square over $d$ is exactly $d_2/L$ independent of $a,b$, with $d_2=k^{-2}\sum_{j\ne0}\rho_j^2>0$;
+\item the matrix of mean fourth powers is $(d_4/L^2)J_L+E_4$ with $0\le d_4\le R^4$ and $\|E_4\|\le R^4\eta/L$.
+\end{itemize}
+All bounds follow by the triangle inequality, since the total absolute coefficient in the expansion of the $m$th power is at most $R^m$. For the mean square only the conjugate-pair terms survive, so no error is incurred. The constant fourth-power terms have nonnegative real coefficients.
+
+\subsection{Hadamard core and the constant-mode correction}
+Normalize a real Hadamard matrix of order $h$ to have first row and column all one. Delete that row and column, obtaining $H_0$ of order $q=h-1$. Then $H_0\one=H_0^T\one=-\one$ and $H_0H_0^T=hI-J_q$. Thus $H_0/\sqrt h$ is an isometry on the core subspace orthogonal to constants. Use two sets of labels $(a,i,u)\in[L]\times[q]\times\mathbb Z/k$. Inside a cluster with identical $a,i$, the two sides use respectively $J_k+A$ and $J_k+\bar A$. For identical $a$ and different $i$, use $J_k$. For different $a,b$, independent of $i,i'$, use the circulant block $C_{ab}$ whose row is all ones except at shifts $\pm1$, where the entries are $\exp(\pm i\theta\sigma_{ab})$. Here $\Sigma=(\sigma_{ab})$ is a symmetric Sylvester Hadamard matrix of order $L$ with diagonal replaced by zero, so $\|\Sigma\|\le\sqrt L+1$. These blocks are Hermitian and symmetric under swapping $a,b$; every off-diagonal entry has modulus one. Their mean is $1-\epsilon$, where we take a small fixed $c>R^4$ and put
+\[
+ \epsilon=c\eta/(Lh^2),\qquad
+ \theta=\arccos(1-k\epsilon/2).
+\]
+For an entry between the two sides take
+\[
+ X_{(a,i,u),(b,i',v)}
+ = F_{ab}(v-u)+i B_{ab}(v-u)(H_0)_{ii'}/\sqrt h,
+ \quad F_{ab}(d)=\sqrt{1-B_{ab}(d)^2/h}.
+\]
+Use the adjoint for the reverse block. The modulus of each cross entry is one. Let $G$ denote the resulting Hermitian matrix.
+
+We prove positive semidefiniteness and a rank bound by splitting the label and core factors each into constant and orthogonal subspaces. All summands are invariant or map the corresponding subspace between the two sides: this follows from the circulant form, from the constant-in-core terms, and from the row and column sums of $H_0$.
+On nonconstant label and nonconstant core, the same-side operators are $I_L\otimes I_{q-1}\otimes A$ and its conjugate. The cross operator is $iB\otimes H_0/\sqrt h$, with normalized cross block unitary by the previous calculation. A Hermitian block matrix with identity diagonals and unitary cross block is positive semidefinite of half rank. Hence the rank of this sector is exactly $L(q-1)(k-1)$.
+
+On nonconstant label and constant core, the diagonal blocks before the correction have minimum eigenvalue $\delta$. The correction has norm at most
+\[
+ 2q|\sin\theta|(\sqrt L+1)+2q(1-\cos\theta)(L-1)
+ =O_{k,c}(\sqrt\eta)+o_h(1).
+\]
+This follows by decomposing $C_{ab}-J_k$ into the two shift-difference and shift-sum circulants, each of norm at most two, with coefficient matrices $\Sigma$ and $J_L-I_L$. The cross block is $qF|_P-iB/\sqrt h$. The Taylor estimate $\sqrt{1-x}=1-x/2+O(x^2)$ for $0\le x\le1/2$, the nonzero-mode square bound and the uniform entry bound yield
+\[
+ \|qF|_P-iB/\sqrt h\|
+ \le kR^2\eta/2+O_{k,R}(1/(Lh))+R/\sqrt h.
+\]
+For example, the remainder in each Fourier label mode has entry bound $kR^4/(L^2h^2)$ and norm at most $kR^4/(Lh^2)$. Take $\eta$ sufficiently small, then $h$ sufficiently large, to make the sum of these two perturbation bounds less than $\delta$. This sector is strictly positive definite, of rank $2L(k-1)$.
+
+On constant label and nonconstant core the block is zero, since every nonimaginary core factor is constant and $B$ has zero label mean.
+
+On constant label and constant core, divide by the common factor $kq$. The two same-side matrices are each $D=\epsilon I_L+(1-\epsilon)J_L$. The cross matrix is the mean of $F_{ab}(d)$ over $d$. The expansion $\sqrt{1-x}=1-x/2-x^2/8+O(x^3)$, together with the exact second moment and balanced fourth moment, writes it as
+\[
+ \beta J_L+E,\quad \beta=1-d_2/(2Lh)-d_4/(8L^2h^2),\qquad
+ \|E\|\le R^4\eta/(8Lh^2)+O_R(1/(L^2h^3)).
+\]
+For $h$ sufficiently large the error is smaller than $\epsilon$ and $0<\beta<1-\epsilon$. The ideal symmetric two-side block with diagonal $D$ and cross $\beta J_L$ has smallest eigenvalue at least $\epsilon$: on constants its eigenvalues are $\epsilon+L(1-\epsilon\pm\beta)$, and otherwise $\epsilon$. The perturbation has norm $\|E\|$, so this sector is also positive semidefinite, of rank at most $2L$. This small correction is necessary because the mean of fourth powers need not be exactly constant; merely dropping the nonconstant part of this mean would not justify positive semidefiniteness.
+
+We have proved that $G$ has diagonal $1+t$, off-diagonal moduli one, order $2Lqk$, and rank at most
+\[
+ L(q+1)(k-1)+2L.
+\]
+Fix $M,N$ sufficiently large and take real Paley Hadamard orders $h$ tending to infinity. As before their consecutive ratios tend to one, so padding gives the limiting lower coefficient $2k/(k-1)$ in every sufficiently large dimension in the asymptotic sense. For $t>2$ choose $k=1+\lceil t/2\rceil$; for $1<t<2$ choose $k=3$. This completes Theorem \ref{main}.
+
+\section{Asymptotic cluster structure}
+For $t\ge1$ define $m=m(t)$ as in \eqref{entry} and $k=1+\lceil1/m\rceil$. Let $\mathcal S_t$ be the set of $k\times k$ Hermitian positive semidefinite matrices $Z$ of diagonal $t$, satisfying $|1+Z_{ij}|=1$ off the diagonal, with $Zp=0$ for some strictly positive real vector $p$. We require in addition that the real part of $Z$ has rank $k-1$.
+\begin{corollary}\label{stability}
+Take fixed-angle configurations asymptotically attaining the coefficient in Theorem \ref{main}, with $t\ge1$. After orienting as in Lemma \ref{projection} and discarding $o(n)$ representatives, the remaining indices partition into clusters of size $k$. Intercluster residual overlaps tend uniformly to zero and each intracluster residual Gram has distance tending uniformly to zero from $\mathcal S_t$. The normalized positive kernel vectors in the limiting cluster matrices are bounded away from zero entrywise by a constant depending only on $t$.
+
+At the endpoints $t=2d$ for a positive integer $d$ (where $k=d+1$) the within-cluster residual overlaps tend uniformly to $-2$. At $t=1$ (where $k=3$) the cluster residuals approach a collinear triple of cube-root phases, up to permutation and unitary orientation.
+\end{corollary}
+\begin{proof}
+Equality asymptotically in \eqref{mult}, Lemma \ref{multiplicity} and the main upper bound forces $\mult_C(1)/n'\to1/k$. In every local limit each component has size $k$ and norm one. Let $\mathcal T$ be the compact set of symmetric nonnegative $k\times k$ matrices with diagonal zero, entries at most $m$, and largest eigenvalue one. Every such matrix is connected: otherwise every component has size at most $k-1$ and norm at most $(k-2)m<1$. More uniformly, deleting all edges below any fixed $\tau<(1-(k-2)m)/(2k)$ cannot disconnect a matrix in $\mathcal T$, since the discarded operator has norm at most $k\tau$ and a disconnected remainder would have norm at most $(k-2)m$.
+
+It follows that for any such fixed $\tau$, the proportion of vertices whose component in the $\tau$-threshold graph has size $k$ and whose induced $C$-matrix is within any fixed tolerance of $\mathcal T$ tends to one. To see this, otherwise extract a subsequence with a positive violating fraction and take a marked local limit as in the lemma. The component size and its matrix can be checked within radius $k+1$ at a threshold level below $\tau$, up to possible edge weights equal to $\tau$. The uniform connectivity assertion also applies at a slightly larger threshold, while the limit has no outgoing edges even at a smaller threshold. Thus endpoint ambiguities cannot cause a violation, contradicting the local-limit description. Let the tolerance and threshold decrease to zero slowly by diagonal selection. Remove all vertices in exceptional components. Then intercluster entries of $C$ tend uniformly to zero and intracluster $C$-matrices approach $\mathcal T$.
+
+Uniformly $C_{ij}=|z_i^*z_j|^2/(2t)+o(1)$. Hence intercluster residuals tend uniformly to zero; each subsequential limit $Z$ of intracluster residual Grams is positive semidefinite with diagonal $t$, has $|1+Z_{ij}|=1$, and has $\operatorname{Re}Z=t(I-C_*)$ for $C_*\in\mathcal T$. The connected $C_*$ has a simple top eigenvalue one and a strictly positive eigenvector $p$. Thus $\operatorname{Re}Z$ has rank $k-1$, and $p^*Zp=0$ implies $Zp=0$. Normalized positive Perron vectors on $\mathcal T$ are uniformly bounded away from zero, by compactness and simplicity. This proves the distance assertion by compactness in fixed dimension.
+
+At the stated endpoints $m=1/(k-1)$. Every matrix of $\mathcal T$ must have all off-diagonal entries equal to $m$: otherwise a strictly positive Perron vector, paired with the vector of row sums, would imply its largest eigenvalue is less than one. The intracluster magnitudes of $Z_{ij}$ are therefore $2$ at $t=2d$ and one at $t=1$. The equation $|1+Z_{ij}|=1$ forces in the first case $Z_{ij}=-2$ and in the second case one of the two nontrivial cube roots of unity. For $t=1$ the unit residual norms and magnitude-one overlaps imply collinearity by Cauchy--Schwarz. The two non-reference phase factors must be different because their overlap cannot be one. This proves the endpoint conclusions.
+\end{proof}
+\section{Bounded-length equioverlapping vectors}
+The same method answers the bounded-length question in Balla, Kučerák and Shu's 2025 presentation \cite{BKS}, and gives its sharp complex analogue. Here the vectors may have different lengths, but unit lengths are excluded.
+\begin{theorem}\label{variable}
+Let $M_{\mathbb F}(r,K)$ be the maximum number of vectors in $\mathbb F^r$ with squared norms at most $K$, none equal to one, and with pairwise absolute inner products one. For $K>1$,
+\[
+ \lim_{r\to\infty} M_{\mathbb R}(r,K)/r=
+ \begin{cases}1&1<K<3,\\2&K\ge3,\end{cases}
+ \qquad
+ \lim_{r\to\infty} M_{\mathbb C}(r,K)/r=
+ \begin{cases}2&1<K<2,\\3&2\le K<3,\\4&K\ge3.\end{cases}
+\]
+There are also uniform bounds $M_{\mathbb R}(r,K)\le2r+O_K(1)$ and $M_{\mathbb C}(r,K)\le4r+O_K(1)$ for all fixed $K>1$, and $M_{\mathbb R}(r,K)\le r+O_K(1)$ for $1<K<3$. If $K\le1$ at most one vector is allowed.
+\end{theorem}
+\begin{proof}
+By Cauchy--Schwarz at most one vector has squared norm below one; remove it. Write $a_i=\|v_i\|^2>1$, $t_i=a_i-1$, $T=K-1$, $w_i=(a_i^2-1)^{-1}$, $W=\sum_iw_i$, $S=\sum_iw_it_i$. Then $\tr A=W+S$, $\tr A^2=W(W+1)$ for $A=(\sqrt{w_iw_j}v_i^*v_j)$. In particular $W\ge n/(K^2-1)$, $S\le n/2$, $S\le TW$. The Hilbert--Schmidt projector Gram now has inverse $\operatorname{diag}(w_i)-(w_iw_j)_{ij}/(1+W)$. Repeating the computation of Lemma \ref{projection} gives
+\[
+ a_i\ge\lambda\left[1+\frac{|x_i|^2}{w_i}\left(1-\frac{\lambda^2}{1+W}\right)\right],
+ \quad
+ \lambda^2\ge(W+1)(W+1-(W+S)/\lambda).
+\]
+Using $\lambda\ge W(W+1)/(W+S)$, the residual square trace is at most $2S+S^2/W-1=O_K(n)$, so $\lambda=W+O_K(1)$. As before $c_i^2=\lambda|x_i|^2/w_i$, $c_i^2\ge1-O_K(W^{-1})$. Since $\sum_iw_i c_i^2=\lambda$, we obtain $\sum_i w_i|c_i^2-1|=O_K(1)$.
+
+Discard indices with $w_i|c_i^2-1|>\varepsilon$, where $\varepsilon>0$ can be fixed sufficiently small or chosen to be $n^{-1/2}$. The number discarded is $O_K(1/\varepsilon)$. On the retained set,
+\[
+ (c_i^2-1)/t_i=O_K(\varepsilon),\quad
+ \|z_i\|^2=t_i(1+O_K(\varepsilon)),\quad
+ D_i=\tfrac12(1-w_i\|z_i\|^4)=\frac{1+O_K(\varepsilon)}{t_i+2}.
+\]
+The decomposition $D-N+F$ still holds, replacing $w$ in each $(i,j)$ entry by $\sqrt{w_iw_j}$ and setting $D_i$ as displayed. The normalized $C$ has at most one eigenvalue greater than one, and multiplicity at one at least $n'-d(r-1)-2$, with $d=1$ over the reals and $d=2$ over the complexes. Its norm is uniformly bounded: if $u_i=\sqrt{w_i}$, then $(Nu)_i/u_i\le\frac12\sum_jw_j|z_i^*z_j|^2= (W+1-\lambda c_i^2)/2=O_K(1)$. The positive-vector Perron bound, and entrywise comparison $C\le O_K(1)N$, yield this assertion. This reasoning is valid even as individual $t_i$ approach zero.
+
+With a fixed sufficiently small cutoff, put $p=\mult_C(1)$, $q$ the number of negative eigenvalues and $s$ the sum of positive eigenvalues (also the sum of negative magnitudes, since the diagonal is zero). Positivity of $\tr C^3$ and the single-outlier bound give $s^3/q^2\le s+O_K(1)$ by Jensen when $q>0$; if $q=0$ then $s=0$. Hence $s\le q+O_K(1)$, since $s^3/q^2-s\ge2(s-q)$ for $s\ge q$; thus $p\le s\le n'-p+O_K(1)$. The multiplicity lower bound proves the uniform $2r+O_K(1)$ and $4r+O_K(1)$ estimates.
+
+For the narrower complex windows use $\varepsilon=n^{-1/2}$. The entry normalization yields
+\[
+ C_{ij}\le (1+o(1))\min(\sqrt{t_it_j}/2,2/\sqrt{t_it_j}).
+\]
+For $T<2$ Lemma \ref{multiplicity} applies with $m=T/2$, giving coefficient at most three when $1\le T<2$. For $T<1$ repeat the Schur-square argument with the same weights $\sqrt{w_iw_j}$: $E_i/D_i\le T+o(1)$ uniformly, since $w_i\|z_i\|^4/D_i=t_i(1+o(1))$, and $M'\ge(2-T^2-o(1))C$, $M'\le2C$ entrywise. The same limiting odd and even moments imply $p/n'\to0$, giving coefficient two.
+
+Over the reals and $T<2$, use a fixed sufficiently small cutoff so that $\|z_i\|\|z_j\|<1+c_ic_j$ uniformly. A negative overlap would force $z_i^Tz_j=-1-c_ic_j$, impossible. All oriented overlaps are then $+1$, and their Gram is $J+\operatorname{diag}(t_i)$ of full rank $n'$, giving $n\le r+O_K(1)$.
+
+For the matching lower bounds in the complex case choose respectively a fixed $0<t<\min(T,1)$, $t=1$ or $t=2$ in Theorem \ref{main}. In the real case, $r-1$ vectors $e_0+\sqrt{t}e_j$ for any $0<t\le T$ give coefficient one, and their two signed versions at $t=2$ give $2(r-1)$ vectors. The $K\le1$ case follows from strict Cauchy--Schwarz. This proves the assertions.
+\end{proof}
+\section*{Status and acknowledgments}
+AI-assisted mathematical exploration and drafting were used. This is a research manuscript, not a Lean verification or an external peer-review claim. The argument resolves the fixed-angle leading asymptotic coefficient, not the stronger exact eventual question. Balla's matrix projection and the real fixed-angle graph methods are substantial antecedents; the weighted, potentially unbounded-degree limit and the constant-mode-corrected Fourier--Walsh construction are the additional ingredients developed here.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{Balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620. \url{https://arxiv.org/abs/2110.15842}.
+\bibitem{JTYZZ} Z. Jiang, J. Tidor, Y. Yao, S. Zhang, Y. Zhao, Equiangular lines with a fixed angle, Ann. of Math. 194 (2021), 729--743. \url{https://annals.math.princeton.edu/2021/194-3/p03}.
+\bibitem{FHSZ} M. Fraczyk, B. Hayes, M. Sudan, Y. Zhao, Spectral non-concentration near the top for unimodular random graphs (2024), \url{https://arxiv.org/abs/2401.07165}.
+\bibitem{AL} D. Aldous, R. Lyons, Processes on unimodular random networks, Electron. J. Probab. 12 (2007), 1454--1508. \url{https://arxiv.org/abs/math/0603062}.
+\bibitem{JW} J. Jedwab, A. Wiebe, Large sets of complex and real equiangular lines, J. Combin. Theory Ser. A 134 (2015), 98--102. \url{https://arxiv.org/abs/1501.05395}.
+\bibitem{GG} A. P. Goucha, J. Gouveia, The phaseless rank of a matrix, SIAM J. Appl. Algebra Geom. (2021), \url{https://arxiv.org/abs/1909.02417}.
+\bibitem{BKS} I. Balla, F. Kučerák, X. Shu, Graph Laplacians and equioverlapping vectors, SampTA, July 2025, slide 13. \url{https://igorballa.com/Talks/laplacians_equioverlapping.pdf}.
+\bibitem{Paley} R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933), 311--320.
+\end{thebibliography}
+\end{document}

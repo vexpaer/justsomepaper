@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Complex equiangular lines at every fixed Hermitian angle](papers/complex-fixed-angle-equiangular-lines/PRIORITY.md): mathematics 🟡 provisional complete leading-order fixed-angle classification and sharp bounded-length real/complex coefficients; exact eventual integer problem is stronger and remains open. Balla, Jiang–Tidor–Yao–Zhang–Zhao, Fraczyk–Hayes–Sudan–Zhao, Goucha–Gouveia, Jedwab–Wiebe and Balla–Kučerák–Shu credited. Weighted multiplicity and exact-modulus Fourier–Walsh construction, internal analytic audit plus exact arithmetic support; no Lean or external recognition claim.
+
 - [Two 2-paving matroids: bounded-loss common-base packing](papers/two-paving-common-base-peeling/PRIORITY.md): mathematics 🟡 provisional scoped theorem for separately τ-packable rank ≥7, τ≥5; a clean common-base peel and τ−3 disjoint common bases. Lin’s one-paving full colouring and previous matroid packing results credited. No full Woodall or Lean claim.
 
 - [Order-15 WH(29) fusion-frame branch and nominal Zauner deficit](papers/wh29-order15-fusion-frames/PRIORITY.md): mathematics 🟡 provisional scoped exact local branch/stabilizer and all-rank count. Prior central-rank ECTFF existence and continuous families explicitly credited. Interval and exact cyclotomic checks replayed; subsequent scoped rank-one stabilizer obstructions include large-three-primary cyclic 3-groups, d=63 Sylow-2 cyclicity and full-parity Q16 exclusion at d=99; no general SIC existence, unrestricted cyclicity, unitary equivalence or Lean claim.

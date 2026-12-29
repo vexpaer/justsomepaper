@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research manuscript, please cite it."
+title: "The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+    affiliation: South China University of Technology
+version: 1.0.0
+date-released: 2026-12-29
+url: https://github.com/vexpaer/justsomepaper/tree/main/papers/complex-fixed-angle-equiangular-lines
+type: article

@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**284 research paper directories · 50 independent formalizations · 334 indexed projects**
+**285 research paper directories · 50 independent formalizations · 335 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 2 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 3 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 37 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 44 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 171 |
@@ -402,10 +402,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Exact injectivity radius and conjugate-point rigidity of the canonical Stiefel manifold](papers/canonical-stiefel-injectivity-radius/) | 🟡 Provisional first complete proof of Absil–Mataigne (SIMAX 2025, Conjecture 8.4 at $\beta = 1/2$; AIM Open Problem #666): $\operatorname{conj}(\operatorname{St}(n,p), g^{\mathrm{can}}) = \operatorname{inj}(\operatorname{St}(n,p), g^{\mathrm{can}}) = \sqrt{2}\,\tau \approx 0.913261891591\,\pi$ for all $n \ge 4$, $2 \le p \le n-2$, with complete multiplicity-$1$ rigidity ($A = 0$, $\sigma(B) = (1/\sqrt{2}, 1/\sqrt{2}, 0, \dots, 0)$), a universal conjugate-radius theorem for all compact normal homogeneous spaces $G/H$, and exact $\operatorname{conj}(\operatorname{St}_{\mathbb{C}}(n,p), g^{\mathrm{can}}) = \tau$ | — | 未形式化 (not Lean-formalized; no CI badge); complete analytic proof (`paper.tex`, `pdflatex` 0 errors) + independent 5-suite Python/NumPy/SciPy verification (`verify_stiefel_injectivity.py`, 5/5 PASS to $10^{-16}$) | 🐈 **E** |
 | [MO 327448 — conformal integral negativity](papers/mo327448-conformal-integral-s3/) | Provisional first proof of strict negativity for a conformal boundary integral on every closed orientable separating hypersurface in $\mathbb S^d$, $d\geq2$; no minimality assumption | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo327448-conformal-integral-s3-v1.0.0) | [Python + PDF CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo327448-conformal-integral-s3.yml); no end-to-end Lean formalization | 🐇 **P** |
 
-### Discrete and convex geometry (1)
+### Discrete and convex geometry (2)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Complex equiangular lines at every fixed Hermitian angle](papers/complex-fixed-angle-equiangular-lines/) | 🟡 Provisional complete leading asymptotic coefficient: t=1/α−1, ratio 2 for 0<t<1, 3 for 1≤t<2, 2+2/ceil(t/2) for t≥2; asymptotic cluster structure and sharp real/complex bounded-length coefficients. Balla 2025; exact eventual finite-dimensional cardinality and Zauner remain open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.0.0) | Not formalized; 143,863 exact supporting arithmetic checks, mathematical proof and [internal audit](papers/complex-fixed-angle-equiangular-lines/AUDIT.md). | 🐦‍🔥 **O** |
 | [A purely analytic proof of L. Fejes Tóth's Sausage Conjecture for all $d \ge 8$](papers/fejes-toth-sausage-conjecture-d-ge-8/) | An earlier broader public proof claim by [Stolzenberg, arXiv:2612.12173](https://arxiv.org/abs/2612.12173) was submitted on 2026-12-07 and covers all dimensions d >= 5 with reported Lean verification. First-resolution priority is not established; the independent analytical method requires comparison. | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/fejes-toth-sausage-conjecture-d-ge-8-lean-v1.1.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/fejes-toth-sausage-conjecture-d-ge-8-lean.yml?branch=main&label=Lean%20%2B%20CI)](https://github.com/vexpaer/justsomepaper/actions/workflows/fejes-toth-sausage-conjecture-d-ge-8-lean.yml) [Lean 4.33.1 verified v1.1.0 (7 files, 237 theorems, 48 axiom-audited, 0 sorry: Voronoi/Gabriel geometry, polar-ray/unimodal/endpoint regime bridges, all-$d\ge 8$ threshold & $d\in\{5,6,7\}$ sharpness, Moreau Theorem CD, telescoping star, cylinder bound, outer-wedge/$\theta_2\to\pi/2$/$\mathrm{TP}_2$-MLR Theorem E', Main Theorem 1.1 & full Euclidean equality rigidity)](papers/fejes-toth-sausage-conjecture-d-ge-8/lean/README.md); classical real-analytic interfaces explicit; `verify_sausage_d8.py` 5/5 suites passed. | 🐈 **E** |
 
 ### Linear algebra and matrix analysis (4)

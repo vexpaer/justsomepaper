@@ -1,0 +1,22 @@
+# O.W.L. v1.3 assessment — 2026-12-29
+
+**🐦‍🔥 O / 90 — provisional**
+
+| Dimension | Score | Evidence |
+| --- | ---: | --- |
+| Mathematical difficulty | 23 | Multiple research-level barriers: matrix projection, weighted local-limit spectral atom control without bounded degree, and a compatible all-order exact-modulus block construction. |
+| Originality | 24 | Complete new leading coefficient throughout a continuous angle parameter, not just isolated angles; sharp secondary bounded-length theorem and structural characterization. |
+| Problem importance | 18 | Fixed-angle complex line cardinality is a recognized geometric/frame-theoretic extremal problem, explicitly raised after the real Annals resolution. Does not borrow the importance of Zauner's conjecture. |
+| Theoretical reach | 14 | All fixed Hermitian angles, real/complex variable lengths, general weighted matrix multiplicity, and PSD phaseless rank asymptotics. |
+| History and attention | 6 | Classical line geometry, fixed-angle real program and publicly explicit complex question in 2021–2025, distinct earlier phaseless-rank and MUB approaches. The exact complex question is not described as 75 years open. |
+| Method innovation | 5 | Weighted projection to a rank-two corrected nonnegative matrix, arbitrarily-small-edge spectral limit, independent Fourier–Walsh moment balancing with a necessary constant-mode repair. The approach is demonstrably reused in the bounded-length theorem. |
+| **Total** | **90** | All scores are provisional. |
+
+## Independent gate judgment
+
+- **Problem significance:** Balla 2025, Theorem 1.11 and concluding item 7, identifies the gap after the real 2021 Annals theorem. This paper addresses the leading asymptotic coefficient only.
+- **Breakthrough significance:** compared with the previous ((1+\alpha)/\alpha) coefficient upper bound, the result gives matching explicit upper and lower coefficients for every α. The fixed-algebra and complex phase constructions must work at *exact* overlap, not approximate angle. The proof also answers a distinct sharp growth question posed in 2025.
+- **Theoretical impact:** weighted spectral multiplicity and low-rank Fourier constructions are reusable; actual new results include the real/complex sharp bounded-length classification and endpoint stability, not just a conjectured application. The all-angle first-order classification is comparable theoretical impact, even though the parent exact integer formulation remains unresolved.
+- A and E gates pass; O gate **provisional pass**, conditional on mathematical validity and priority. No claim of peer review or global novelty. See [proof audit](AUDIT.md) and [nearest prior work](PRIORITY.md). No Lean claim. The internal O.W.L. rating is not an external award.
+
+This assessment uses a separate mathematical audit and literature check after the initial derivation. It is not external expert review. Any verified earlier equivalent result or proof gap requires reassessment.

@@ -113,8 +113,7 @@ theorem hasSchmidtRankLe_mono {nA nB : Type*} {k₁ k₂ : ℕ} (hk : k₁ ≤ k
     simp [U', V', j.isLt]
   have h2 : ∑ j : Fin r, U' i (Fin.natAdd k₁ j) * V' (Fin.natAdd k₁ j) l = 0 := by
     refine Finset.sum_eq_zero fun j _ => ?_
-    have hnot : ¬ (Fin.natAdd k₁ j).1 < k₁ := by simp
-    simp [U', V', hnot]
+    simp [U', V']
   rw [h1, h2, add_zero]
 
 theorem hasSchmidtRankLe_local_op {nA nB : Type*} [Fintype nA] [Fintype nB]

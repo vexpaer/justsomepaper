@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.6.0 · 2026-12-29**
+**Ximing Wang · South China University of Technology · v1.7.0 · 2026-12-29**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -23,3 +23,6 @@ The [new manuscript](complex-bounded-three/) proves the eventual upper 4r−3, a
 
 ## v1.6.0: sharp moving cap and fixed cosine 1/3
 The [continuation](near-cap-transition/) proves divergence of the additive cardinality gap to 4(r−1) at every cap 3−(2+ε)/(r−1), ε>0, while cap 3−2/(r−1) attains 4r−3 in sufficiently large conference dimensions. The fixed-cosine lower bound improves to 4r−7 on Hadamard dimensions; this leaves a one-line gap to 4r−6 there. No all-dimension exact maximum or quantitative divergence rate is claimed. 227,422 new supporting checks, 4,920,948 total across seven manuscripts.
+
+## v1.7.0: logarithmic moving-cap loss
+The [quantitative continuation](logarithmic-moving-cap/) proves loss at least c_epsilon log(r−1) at cap 3−(2+epsilon)/(r−1), for every fixed epsilon > 0 and sufficiently large r. No matching rate or explicit optimal constant. 27,360 exact checks, 4,948,308 total across eight manuscripts.

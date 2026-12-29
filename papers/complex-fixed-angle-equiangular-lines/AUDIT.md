@@ -38,3 +38,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.6.0 independent extension
 [Audit](near-cap-transition/AUDIT.md) isolates the paired-deficit identity and tiny weighted resultant. The limiting coefficient two is sharp against any bounded additive loss; exact fixed-angle cardinality remains open. 227,422 arithmetic checks and six symbolic identities. Test counts are supporting, not theorem proofs.
+
+## v1.7.0 quantitative continuation
+[Audit](logarithmic-moving-cap/AUDIT.md): weighted uniform frame estimate, quantitative spectral moments, logarithmic cutoff controls maximum centroid energy times codimension even with an unbounded number of omitted pairs, tiny-block trace and a one-sided deficit inequality. 27,360 exact checks and six symbolic identities; not Lean.

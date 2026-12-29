@@ -1,0 +1,308 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\title{A Logarithmic Cardinality Loss Below the Complex Moving Cap}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For complex equioverlapping families of nonunit squared norms at most
+$3-(2+\varepsilon)/(r-1)$, we strengthen the previously proved divergent
+cardinality loss to a logarithmic lower bound. The proof replaces the
+bounded-defect compactness argument by quantitative spectral moments and
+a logarithmic-scale selection of almost antipodal pairs.
+\end{abstract}
+\begin{theorem}
+Let $M(r,K)$ be the maximum size of a family in $\mathbb C^r$
+whose squared norms are nonunit and at most $K$, and whose distinct
+inner products have absolute value one. For each $\varepsilon>0$,
+there exist $c_\varepsilon>0$ and $r_\varepsilon$ such that
+\[
+M\left(r,3-\frac{2+\varepsilon}{r-1}\right)
+\le 4(r-1)-c_\varepsilon\log(r-1)
+\qquad(r\ge r_\varepsilon).
+\]
+Here the logarithm is natural. No optimal constant or matching lower
+bound is asserted.
+\end{theorem}
+\begin{proof}
+Set $d=r-1$. By the preceding cap-three upper bound \cite{cap},
+$n\le4d+1$ for sufficiently large $d$. If the assertion fails,
+there is a sequence of admissible families with
+$B=1+|4d-n|=o(\log d)$. All estimates below are along this sequence,
+with absolute constants in $O(\cdot)$; we may pass to subsequences.
+A vector of squared norm below one would give $n\le 2r$ by the
+strict obtuse residual real-Gram argument in \cite{cap}.
+Thus write squared norms $1+t_i$, with $0<t_i\le2$.
+
+\paragraph{Uniform weighted estimates.}
+Use the exact weighted reduction of \cite{cap}:
+\[
+ w_i=\frac1{t_i(t_i+2)},\quad W=\sum w_i,\quad
+ S=\sum w_it_i,\quad A=\sum w_iv_iv_i^*.
+\]
+Let $\lambda$ be the top eigenvalue and rephase $v_i=c_i u+z_i$,
+where $u$ is its unit eigenvector, $c_i\ge0$, $z_i\perp u$.
+Write $f_i=c_i^2=1+e_i$, $h_i=\|z_i\|^2=t_i-e_i$,
+$b_{ij}=z_i^*z_j$, $\ell=\lambda-W$,
+$P=\lambda^2/(W+1)-1$, $L=\lambda(W+1-\lambda)/(W+1)$.
+The matrix projection inequality gives
+\[
+ \lambda=W+O(1),\quad e_i=(L-t_i)/P+\eta_i,\quad
+ \eta_i\ge0,\quad\sum_i w_i e_i=\ell,
+\]
+and for the residual covariance trace $R=S-\ell$
+and squared trace $Q=W(W+1)-\lambda^2$,
+$R^2\le dQ\le d(W+1)R/\lambda$.
+In particular $W\ge n/8$, $n/4\le S\le d+O(1)$,
+$\sum(2-t_i)=O(B)$ (use $S-n/4=\sum(2-t_i)/(4(2+t_i))$),
+and $Q=S+O(B)$ by the two bounds for $Q$.
+With $\gamma_W=S/W$, we obtain
+\[
+ \ell=(1-\gamma_W)/2+O(B/W),\quad
+ L=(1+\gamma_W)/2+O(B/W),\quad P=W+O(1).
+\]
+Substituting in $\ell-(WL-S)/P$ gives
+$\sum w_i\eta_i=O(B/W)$. Consequently
+$e_i\ge-O(W^{-1})$, $\max |e_i|=O(B/W)$,
+$\sum |e_i|=O(1+B/W)$, and
+$\sum w_i e_i^2=O(W^{-1}+B^2/W^2)$.
+The last estimate follows by squaring the base term and using
+$\max\eta_i=O(B/W)$ and the weighted sum.
+
+Set $\xi_i=\sqrt{2w_i}c_i z_i$ in the real residual space,
+$H=(\Rea\xi_i^*\xi_j)$,
+$V=(\sqrt{w_iw_j}|b_{ij}|^2)$,
+$U=(\sqrt{w_i})_i$, $U_f=(\sqrt{w_i}f_i)_i$.
+The exact identity is
+\begin{equation}\label{gram}
+ H+V=I+UU^T-U_fU_f^T,\qquad 0\le H\le I.
+\end{equation}
+In particular the real frame operator of the $\xi_i$ is at most
+identity. Since $f_i\ge1/2$ for large $d$, applying this to
+$y$ and $iy$ bounds $\sum w_i|z_i^*y|^2$ by a constant times
+$\|y\|^2$. The unweighted residual frame is bounded as well.
+Also $\|V\|=O(1)$: by positivity and \eqref{gram} it is bounded by
+$1+2\sqrt W\|U_f-U\|+\|U_f-U\|^2$,
+and the weighted square estimate bounds this expression.
+
+\paragraph{Quantitative pairing.}
+Define $D_i=(1-w_ih_i^2)/2$ and
+$C_{ij}=\sqrt{w_iw_j}|b_{ij}|^2/(2\sqrt{D_iD_j})$ for $i\ne j$,
+$C_{ii}=0$.
+Since $h_i=t_i-e_i$ and $e_i\ge-O(1/W)$, we have
+$w_ih_i^2\le t_i/(t_i+2)+O(1/W)$ uniformly: when $e_i<0$
+the lower bound $L\ge1/2-o(1)$ forces $t_i$ bounded below,
+and when $e_i\ge0$ we have $h_i\le t_i$.
+Thus $D_i$ are uniformly bounded above and below and Cauchy--Schwarz gives
+\[
+ C_{ij}\le\tfrac12\sqrt{(t_i+O(1/W))(t_j+O(1/W))}
+ \le a=1+O(1/W),\quad a\ge1.
+\]
+The identity $H=2D^{1/2}(I-C)D^{1/2}+UU^T-U_fU_f^T$
+implies that $C$ has at most one eigenvalue above one and has
+eigenvalue one of multiplicity $p\ge n-2d-2=n/2-O(B)$.
+Its operator norm is bounded: the positive vector
+$q_i=\sqrt{w_i D_i}$ satisfies
+\[
+ (Cq)_i/q_i=
+ \frac{W+1-\lambda f_i-w_i h_i^2}{1-w_ih_i^2}=O(1),
+\]
+using the weighted residual identity
+$\sum_jw_j|b_{ij}|^2=W+1-\lambda f_i$
+and $f_i\ge1-O(1/W)$.
+
+Let $q$ now denote the number of negative eigenvalues
+(the vector is no longer used), and $s$ the positive eigenvalue sum,
+equal to the negative magnitude sum. Nonnegativity of $\tr C^3$
+and the single bounded positive outlier give
+$\sum_{x>0,\,-x\in\operatorname{spec}(C)}x^3\le s+O(1)$,
+with multiplicities understood. Jensen gives
+$s^3/q^2\le s+O(1)$, hence $s\le q+O(1)$ because $s\ge p$
+and $q\le n$. Therefore $p,q,s=n/2+O(B)$ and only $O(B)$
+eigenvalues are neither one nor negative.
+The identity $x^3-3x+2=(x-1)^2(x+2)$ gives
+$\sum_{-x<0}(x-1)^2=O(B)$.
+Expanding second and fourth powers about one, using bounded $x$,
+yields $\tr C^2=n+O(B)$, $\tr C^4=n+O(B)$.
+It follows that $\|C^2-I\|_F^2=O(B)$.
+Writing $u_i'=(C^2)_{ii}$, the off-diagonal squared entries of $C^2$
+dominate $\sum_i\sum_{j\ne k} C_{ij}^2 C_{ik}^2$ by nonnegativity.
+Hence
+\[
+ \sum_i(u_i'-1)^2=O(B),\qquad
+ \sum_{ij} C_{ij}^2(a^2-C_{ij}^2)=O(B).
+\]
+Indeed $\sum_i(u_i')^2\ge n-O(B)$ by $\sum_i u_i'=n+O(B)$, and $\sum_{ij}C_{ij}^4=\sum_i(u_i')^2-
+\sum_i\sum_{j\ne k}C_{ij}^2C_{ik}^2\ge n-O(B)$.
+
+Edges of weight $>9/10$ form a matching for large $d$.
+Their endpoints have $t_i$ bounded below by the entry cap.
+On any triple of such endpoints the rank-two correction after
+normalizing $H$ has operator norm $O(B/W)=o(1)$, so the corresponding
+principal $C$ has largest eigenvalue at most $1+o(1)$.
+Two incident large edges would force it to be at least
+$9\sqrt2/10>1$. All but $O(B)$ vertices belong to these edges:
+for unmatched rows $a^2-C_{ij}^2\ge 19/100$,
+so their sum of $u_i'$ is $O(B)$, and the square deviations
+bound the number with $u_i'<1/2$ by $O(B)$.
+Moreover the sum of edge deficits $(1-C_{ij})_+$ on the matching is
+$O(B)$ by the second displayed moment estimate.
+
+\paragraph{Logarithmic-scale selection.}
+Let $N(\alpha)$ count matching edges with deficit $>\alpha$.
+The layer-cake formula gives
+\[
+ \int_{d^{-1/3}}^{d^{-1/6}} \alpha N(\alpha)\,\frac{d\alpha}{\alpha}
+ \le\sum_{\rm edges}(1-C_{ij})_+=O(B).
+\]
+There is an $\alpha$ in this interval for which
+$\alpha N(\alpha)=O(B/\log d)=o(1)$.
+Retain the $m$ pairs with deficit at most $\alpha$.
+Then $m=2d-O(B+N(\alpha))$,
+$N(\alpha)=O(Bd^{1/3})$, and in particular
+$m/d\to2$, $\alpha(2d-m)=o(1)$.
+Here the nonnegative codimension $2d-m$ will also follow directly
+from the coercivity below. Put $\tau=\alpha+B/W$.
+Then $\tau B=o(1)$ and $\tau(2d-m)=o(1)$.
+
+For a retained pair write
+$a_i=(v_{i,+}+v_{i,-})/2=c_i'u+s_i$ and
+$b_i'=(v_{i,+}-v_{i,-})/2=k_i u+x_i$.
+The entry cap implies $2-t_{i,\pm}=O(\alpha+1/W)$.
+On all these pairs the weights stay in a compact positive range.
+The defining equation for $C$ therefore gives
+$4-|b_{+,-}|^2=O((2-t_+)+(2-t_-)
++(1-C_{+,-})_++|e_+|+|e_-|+1/W)$ as an absolute bound.
+Using $2\sqrt{f_+f_-}\Rea b_{+,-}=1-f_+f_--|b_{+,-}|^2$
+in the sum and difference norms shows
+\[
+ \max_i\|s_i\|^2=O(\tau),\quad
+ Y:=\sum_i\|s_i\|^2=O(B),\quad
+ \max_i|\|x_i\|^2-2|=O(\tau),\quad
+ \sum_i|\|x_i\|^2-2|=O(B).
+\]
+Both residual frames are uniformly bounded because they come from
+pair sums and differences of the bounded residual frame.
+Also $\sum |e_i|=O(1)$ is more than sufficient for the summed
+norm estimates. For the top differences, the stronger estimate
+$\sum_{\rm pairs}|e_+-e_-|\le
+P^{-1}\sum |t_+-t_-|+\sum\eta_i=O(B/W)$ yields
+$\|k\|_2^2=O(B^2/W^2)$ and $\|c' k^T\|_F^2=O(B^2/d)=o(1)$.
+
+For distinct retained pairs let $A_{ij}=a_i^*a_j$,
+$E_{ij}=(b_i')^*a_j$, $F_{ij}=(b_i')^*b_j'$,
+$J_{ij}=a_i^*b_j'$ (these letters are local).
+The four signed modulus-one equations yield
+\[
+ |A|^2+|E|^2+|F|^2+|J|^2=1,\qquad
+ \Rea(\bar A F+\bar J E)=\Rea(\bar A J+\bar E F)=0.
+\]
+Since $A=1+O(\tau)$ uniformly, the other three have squared modulus
+$O(\tau)$ uniformly. Also $E,J,\Ima A$ have squared Frobenius
+norms $O(B)$ by the frame bounds, centroid energy, and top-difference
+estimate. Dividing each parity equation by $\Rea A$ and squaring
+therefore shows that the off-diagonal real parts of both $F,J$
+have squared Frobenius norm $O(\tau B)=o(1)$.
+The diagonal of $J$ has real part
+$(t_{i,+}-t_{i,-})/4$, with squared sum $O(\tau B)=o(1)$.
+The diagonal deviations of the real $x$ Gram also have squared
+sum $O(\tau B)$. Removing the top terms thus gives
+\[
+ (\Rea x_i^*x_j)_{ij}=2I+o(1)\text{ in Frobenius norm},\qquad
+ \sum_{ij}(\Rea s_i^*x_j)^2=o(1).
+\]
+The real span $E_0$ of the $x_i$ has dimension $m\le2d$,
+and its Gram is uniformly coercive. Hence
+$\sum_i\|\operatorname{proj}_{E_0}s_i\|^2=o(1)$.
+
+\paragraph{Deficit and the tiny resultant.}
+The squared imaginary within-pair products have sum $o(1)$.
+The $E_0$ component of $s_i$ contributes $o(1)$ by the individual
+$x_i$ norm bound, whereas the $E_0^\perp$ component contributes at most
+$O(\tau)\sum_i\|\operatorname{proj}_{\mathrm{i} E_0^\perp}x_i\|^2
+=O(\tau(2d-m))=o(1)$ by the frame bound.
+Set $N_i=(\|v_{i,+}\|^2+\|v_{i,-}\|^2)/2$ and
+$q_i'=2\|a_i\|^2-N_i$. Then $q_i'\to-1$ uniformly and
+$(q_i')^2+4(\Ima a_i^*b_i')^2=1$.
+It follows that $\sum(q_i'+1)=o(1)$.
+Pass to a subsequence with $S/W\to\gamma\in[0,2]$.
+The lower bound on each $e_i$ from the projection inequality gives
+\[
+ \sum_i(c_i')^2\ge m+\frac{m(L-2)}P-\sum_i k_i^2
+ =m+\gamma(\gamma-3)+o(1).
+\]
+Consequently
+\begin{equation}\label{def}
+ \sum_i(3-N_i)\le 2\gamma(3-\gamma)-2Y+o(1).
+\end{equation}
+For $\gamma\le1$ or $\gamma=2$ this already has upper limit at most four.
+
+For $1<\gamma<2$ set $T=\{i:t_i<d^{-1/6}\}$ and
+$\beta_W=\sum_{t\in T}w_t/W$.
+The number of tiny indices is $O(B)$.
+As $w_i-1/8= (2-t_i)(t_i+4)/(8t_i(t_i+2))$,
+the regular total weight is $n/8+O(Bd^{1/6})$.
+Thus $\beta_W\to\beta=1-\gamma/2$.
+The individual estimates imply
+$\sum_{t\in T}w_te_t\to\beta(1+\gamma)/2$.
+For $t\in T$ we have $e_t\ge0$ eventually and $h_t\le t_t$,
+so $\tr V_{TT}=O(Bd^{-1/6})=o(1)$.
+Put $Z=\sum_{t\in T}\sqrt{w_t/W}\xi_t$ and let $u_T$ be
+$U/\sqrt W$ restricted to $T$ and zero elsewhere.
+Then $u_T^T V u_T=o(1)$ and
+$\|Vu_T\|^2\le\|V\|u_T^TVu_T=o(1)$.
+Taking the $u_T$ quadratic form of \eqref{gram} gives
+\[
+ \|Z\|^2\longrightarrow\beta-\beta^2(1+\gamma)
+ =\beta\gamma(\gamma-1)/2.
+\]
+For retained vertices (outside $T$) the same identity gives
+\[
+ \Rea Z^*z_i
+ =\sqrt{W/2}\left[
+ \beta_W(1/c_i-c_i)-\frac{c_i}{W}\sum_{t\in T}w_te_t
+ \right]+\rho_i,\qquad \sum_i\rho_i^2=o(1).
+\]
+The error is just the corresponding coordinates of $-Vu_T$
+divided by $\sqrt{2w_i}c_i$, a uniformly bounded inverse.
+Since $1/c_i-c_i=-e_i/c_i$, $t_i\to2$ uniformly on retained
+vertices and $\sqrt W\sum\eta_i=O(B/\sqrt W)=o(1)$,
+the main term equals $-\beta(\gamma-1)/\sqrt{2W}$ with
+ordinary-vector $\ell^2$ error $o(1)$.
+Averaging pair coordinates yields
+$\sum_i(\Rea Z^*s_i)^2\to\gamma\beta^2(\gamma-1)^2$
+because $m/W\to2\gamma$.
+Cauchy--Schwarz now gives
+$\liminf Y\ge (2-\gamma)(\gamma-1)$.
+Substituting in \eqref{def} and using
+$\gamma(3-\gamma)-(2-\gamma)(\gamma-1)=2$
+again gives an upper limit of four.
+
+The smaller cap forces $3-N_i\ge(2+\varepsilon)/d$
+on each retained pair, so $m/d\to2$ gives lower limit
+$4+2\varepsilon$, a contradiction. This rules out any sequence
+with cardinality loss $o(\log d)$ and establishes the theorem.
+\end{proof}
+\paragraph{Scope.}
+This is a quantitative improvement of \cite{moving}, not a separate
+resolution of the original fixed-angle problem. The exact cap-three
+construction at $3-2/d$ and fixed cosine $1/3$ questions are unchanged.
+The method uses the earlier matrix projection identity and a new
+logarithmic-scale truncation; the displayed asymptotic proof is not a
+Lean certificate. AI-assisted exploration and arithmetic checks were used.
+\begin{thebibliography}{9}
+\bibitem{cap} X. Wang, Sharp Cardinality at the Complex Squared-Length Cap Three,
+\url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.5.0}.
+\bibitem{moving} X. Wang, The Sharp Moving Cap at Three for Complex Equioverlapping Families,
+\url{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.6.0}.
+\bibitem{balla} I. Balla, Equiangular lines via matrix projection,
+Adv. Math. 482 (2025), 110620. \url{https://arxiv.org/abs/2110.15842}.
+\end{thebibliography}
+\end{document}

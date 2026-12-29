@@ -36,3 +36,6 @@ Eventual upper 4r−3 for arbitrary nonunit squared norms ≤3; equality infinit
 
 ## v1.6.0 (2026-12-29)
 Targeted searches of Balla’s complex fixed-angle question, the Balla–Kučerák–Shu bounded-length question, Jedwab–Wiebe Hadamard constructions, and fixed-angle literature found no matching moving-cap bounded-loss theorem or the specific extra-line extension. Classical Hadamard/conference structures are explicitly prior; v1.0 and v1.5 are reused. Priority remains provisional, not exhaustive.
+
+## v1.7.0 (2026-12-29)
+Targeted searches of complex fixed-angle and equioverlapping moving-cap bounds located no equivalent logarithmic loss result. Reuses v1.5/v1.6 and adds quantitative spectral moments with logarithmic-scale pair selection. No global priority certification or external peer review. [Audit](logarithmic-moving-cap/AUDIT.md).

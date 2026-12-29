@@ -40,3 +40,6 @@ O/90 retained, provisional, same project. The complex squared-norm cap three has
 
 ## Reassessment after v1.6.0 (2026-12-29)
 O/90 retained, provisional, same project. The inverse-dimension cap transition is now sharp against any bounded additive loss, and the Hadamard fixed-angle construction has one-line improvement and extension maximality. The general exact fixed cosine 1/3 remains open; not a separate O result. [Audit](near-cap-transition/AUDIT.md).
+
+## Reassessment after v1.7.0 (2026-12-29)
+O/90 retained, provisional, same project. The inverse-dimension moving-cap loss has a logarithmic lower bound rather than only divergence. No new O count or automatic score increase. The exact fixed-cosine 1/3 and matching loss rate remain open. [Audit](logarithmic-moving-cap/AUDIT.md).

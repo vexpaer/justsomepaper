@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,6 @@ name = "Twirling"
 
 [[lean_lib]]
 name = "KrausChannel"
+
+[[lean_lib]]
+name = "ConvexCompact"

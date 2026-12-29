@@ -4,6 +4,7 @@ import RankFiveFourToSix
 import BellOverlap
 import Twirling
 import KrausChannel
+import ConvexCompact
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -108,3 +109,12 @@ import KrausChannel
 #print axioms IsotropicZeroErrorSchmidt.KrausChannel.trace_mul_pureState
 #print axioms IsotropicZeroErrorSchmidt.KrausChannel.probSimplex_isCompact
 #print axioms IsotropicZeroErrorSchmidt.KrausChannel.probSimplex_linear_exists_max
+
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.probSimplex_convex
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.probSimplex_linear_le_max_vertex
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.probSimplex_linear_max_eq_sup
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_preserves_hermitian
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_preserves_trace
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_preserves_psd
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_trace_linear
+#print axioms IsotropicZeroErrorSchmidt.ConvexCompact.convexMix_fidelity_le_max_component

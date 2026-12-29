@@ -64,7 +64,9 @@ theorem bellProj_quad_eq (d : ℕ) (x : Fin d × Fin d → ℂ) :
         ((1 / (d : ℝ) : ℝ) : ℂ) *
           (star (∑ i : Fin d, x (i, i)) * (∑ k : Fin d, x (k, k))) := by
     simp only [dotProduct, Fintype.sum_prod_type, hmul, mul_ite, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, star_sum, Finset.sum_mul, Finset.mul_sum]
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Pi.star_apply,
+      star_sum, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => by ring
   rw [hsum]
   have hz :

@@ -1,0 +1,8 @@
+n 4 radius 11/1000000000 cols 108 rows 16 corners 5 Neumann err 3.003002648054426e-09 inverse bound 2281631.2996901986 max residual 1.9842196980318105e-16 min corrected weight> 0.0001239968964817844
+n 5 radius 357/10000000 cols 510 rows 31 corners 6 Neumann err 3.081677080933742e-09 inverse bound 455728.3032630464 max residual 5.647196890538422e-13 min corrected weight> 5.255067392278755e-06
+n 6 radius 49/5000000 cols 3660 rows 63 corners 7 Neumann err 6.408798312827691e-09 inverse bound 267357.7997824566 max residual 1.0718986472602405e-14 min corrected weight> 2.4865296530068876e-07
+All exact projector/Gram and Pauli-moment checks, 18 representative corners (112 total corners) passed.
+n4 sharper equal lower 9342039/12500000 minimum positive weight 0.0009454845642066468
+n 5 Bernstein interval 171/250 87/125 cols 25 rows 9 coefficients 9 Neumann err 4.855067229392141e-10 inverse bound 91413.069845448 max residual 1.064637179510673e-13 min corrected weight> 8.598035260980961e-05
+n 6 Bernstein interval 651/1000 821/1250 cols 36 rows 11 coefficients 11 Neumann err 5.53303311718618e-10 inverse bound 603691.0126915626 max residual 2.6876177907427535e-16 min corrected weight> 1.3691852697556075e-05
+All normalized Bernstein coefficient certificates passed, hence continuous one-outlier Bell boundary intervals.

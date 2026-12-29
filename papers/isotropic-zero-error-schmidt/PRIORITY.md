@@ -115,3 +115,7 @@
 ## 2026-12-29 supplement: sharper four-copy rank-five bracket
 
 - [Proof and exact replay](rank-five-four-copy-sharper/README.md) improve the four-copy lower fidelity from 0.7473 to 0.747363 and the certified unequal neighborhood to radius 10^-11. This is an explicit finite preparation, not a full cutoff solution. Prior Bell and twirl bounds and the preceding Gram-factor construction are credited; fresh targeted searches identified general Schmidt-number witnesses but no matching four-copy certificate. Priority remains provisional; no new Lean or external submission.
+
+
+## 2026-12-29 continuous heterogeneous rank-five extension
+The explicit one-outlier intervals and enlarged cubes in [the Bernstein certificate](rank-five-continuous-heterogeneous/AUDIT.md) are new scope beyond the earlier rank-five local endpoint neighborhoods. The same integral frames, classical isotropic twirling and standard Bernstein identity are credited; targeted literature search found no equivalent explicit threshold intervals, not certified global priority. Four-copy equal endpoint remains open, no new Lean or external validation.

@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Continuous Heterogeneous Rank-Five Isotropic Thresholds via Bernstein Certificates}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We turn the exact five- and six-copy Bell-saturating rank-five points into explicit continuous unequal-fidelity threshold curves. For one distinguished fidelity $F$ and $n-1$ equal fidelities $q$, the unrestricted Schmidt-number-five threshold is exactly $5/(2^nq^{n-1})$ throughout $q\in[0.684,0.696]$ at $n=5$ and $q\in[0.651,0.6568]$ at $n=6$. A finite rational certificate for normalized Bernstein coefficients verifies the entire curves, not just sampled points. We also enlarge the all-coordinate Bell threshold neighborhoods to radii $3.57\cdot10^{-5}$ and $9.8\cdot10^{-6}$, and the four-copy rank-five preparation box to $1.1\cdot10^{-8}$. The remaining equal four-copy lower bracket is modestly improved to $0.74736312$; its endpoint is not settled.
+\end{abstract}
+Write $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$, and $B_n(\mathbf F)=\prod_i2F_i$. The Bell witness (Schmidt number in the sense of Terhal--Horodecki) gives $\SN(\bigotimes_i\rho(F_i))\ge B_n(\mathbf F)$, interpreted with the integer ceiling. Define $f_n=5^{1/n}/2$. This supplement strengthens the preceding five- and six-copy projector certificate and four-copy Gram-factor certificate of December 29, 2026; no new integral factors are needed.
+\begin{theorem}
+For $n=5,6$, respectively let
+\[
+ I_5=[171/250,87/125],\qquad I_6=[651/1000,821/1250].
+\]
+For every $q\in I_n$ and $F\in[1/4,1]$,
+\[
+\SN\bigl(\rho(F)\otimes\rho(q)^{\otimes(n-1)}\bigr)\le5
+\quad\Longleftrightarrow\quad F\le\frac{5}{2^n q^{n-1}}.
+\]
+Moreover it is exactly five whenever $4<2^n Fq^{n-1}\le5$. At the boundary this gives a continuous family of rank-five projector preparations, including both a distinguished higher and a distinguished lower fidelity.
+\end{theorem}
+\begin{theorem}
+For $n=5,6$ and respectively $\epsilon_n=357/10^7,49/5000000$, on the entire closed cube $|F_i-f_n|\le\epsilon_n$,
+\[
+ \SN\bigl(\bigotimes_i\rho(F_i)\bigr)=5\quad\Longleftrightarrow\quad B_n(\mathbf F)\le5.
+\]
+At $n=4$, with $f=747363/10^6$, every tuple $|F_i-f|\le11/10^9$ has Schmidt number five, and the equal cutoff satisfies
+\[
+ 0.74736312\le F_{4,5}\le f_4,\qquad f_4-0.74736312<0.000311271 .
+\]
+The associated binary-coherence factor width exceeds five throughout the three cubes, by monotonicity from the preceding exact separation points.
+\end{theorem}
+\section{Exact preparations and a residual correction}
+For an integral frame $X$ from the preceding five- or six-copy supplement, set $P=X\operatorname{adj}(X^TX)X^T$, $d=\det(X^TX)>0$, so $P^2=dP$, $\tr P=5d$. The normalized vectorized coefficient $P/\sqrt{\tr P^2}$ has Schmidt rank five and Bell overlap $5/2^n$. At $n=4$ instead use the five previous integral Gram factors $P=XX^T$, of rank five. The exact retained moment vectors have entries
+\[
+ R_U=\frac{1}{\tr P^2}\sum_{S\subseteq U}(-1)^{|U\setminus S|}\tr[(\tr_S P)^2].
+\]
+Indeed the local reflection on operator space $A\mapsto(\tr A)I-A$ is $+1$ on identity and $-1$ on traceless Pauli operators. Under independent isotropic twirls these are the Walsh moments of the Pauli-support law, which determine that law uniquely. The product-state target is $R_U=\prod_{i\in U}(2F_i-1)$. For projectors $\sum_U R_U=5$ by Bell overlap, so on the product-five surface only the full-mask coordinate may be omitted; the empty mask is always one. All moment identities are checked by both exact partial traces and independent squared Pauli amplitudes.
+
+We repeatedly use this elementary certificate. Let $A$ be a rational matrix of moment columns, and $C$ an invertible square subset of its columns. A rational proposed inverse $V$ satisfies $\|I-VC\|_\infty<1/2$, hence $\|C^{-1}\|_\infty\le2\|V\|_\infty=K$. If a rational positive vector $w$ satisfies $\min w>K\|b-Aw\|_\infty$, change only the selected weights by $C^{-1}(b-Aw)$. All weights stay strictly positive, and the empty-mask row makes their sum one. This works also for algebraic $b$ with an interval-certified residual bound. Floating-point optimization only proposes rational starting data; every inequality is replayed exactly.
+
+\section{Bernstein certification of the full threshold curves}
+Fix $n=5$ or $6$, $q\in I_n$, $F=5/(2^nq^{n-1})$. Distinguish coordinate one and average each frame's moments over permutations of the other $n-1$ sites. Permitting every choice of original distinguished coordinate, this gives $n^2$ columns indexed by the $n$ previously certified projectors and by their distinguished sites. For $s\in\{0,1\}$ denoting presence of the distinguished site and $0\le k\le n-1$ denoting the number of other sites, the columns are the averages of the corresponding masks, over $\binom{n-1}{k}$ subsets. Omit $(s,k)=(1,n-1)$ because $\sum_U R_U=5$. Their retained vectors have dimension $2n-1$, and any mixture is symmetric within the other sites and retains Bell saturation.
+
+Set $x=2q-1$, $H=(1+x)^{n-1}$. The distinguished reflection parameter is $2F-1=5/H-1$. Multiply the moment target by the positive $H$ to obtain the polynomial vector $p(x)$ with entries
+\[
+ p_{0,k}(x)=x^kH,\qquad p_{1,k}(x)=x^k(5-H).
+\]
+The omitted row is not included. The first entry is $H>0$, and every entry has degree at most $D=2(n-1)$. Reparameterize $q=\ell+(h-\ell)t$, $0\le t\le1$, where $[\ell,h]=I_n$. For an ordinary power coefficient vector $p(t)=\sum_{i=0}^D a_i t^i$, its degree-$D$ Bernstein coefficients are
+\[
+ c_j=\sum_{i=0}^j\frac{\binom ji}{\binom Di}a_i,\qquad
+ p(t)=\sum_{j=0}^D c_j\binom Dj t^j(1-t)^{D-j}.
+\]
+This identity follows by expanding the binomial formula. The empty-mask coordinate $(c_j)_0$ is positive in every case, verified rationally, and the normalized coefficient $c_j/(c_j)_0$ is in the convex hull of the retained frame columns: the exact residual procedure above checks all nine (five copies) and eleven (six copies) vectors. Consequently $p(t)/H(t)$ belongs to that same convex hull for \emph{every} $t$, with nonnegative weights proportional to the Bernstein basis times $(c_j)_0$. The omitted coordinate is forced by $B_n=5$, and the Walsh transform reconstructs the target product distribution exactly. This proves unrestricted Schmidt-number-five achievability on both continuous Bell curves, without sampled-point extrapolation.
+
+For any smaller $F\ge1/4$, locally depolarize the distinguished isotropic state from its boundary fidelity to $F$; this cannot increase Schmidt number. If $F$ exceeds its boundary, the Bell witness rules out rank five. For $B_n>4$ it also rules out rank four. This completes the first theorem.
+
+\section{Full-dimensional unequal-fidelity cubes}
+At $n=5,6$ retain all permutation columns (510 and 3660 respectively) and all masks except the full mask. For the entire cube, the vector of retained target moments $b_U=\prod_{i\in U}(2F_i-1)$ is multiaffine. Its image is contained in the convex hull of the $2^n$ corner images, by coordinatewise linear interpolation. The corners need not themselves obey Bell saturation: the omitted row is always supplied by the projector relation, and only when $B_n=5$ does that row agree with the product target. Because of site permutations it is enough to certify one corner per count of plus signs. The exact residual test checks all $n+1$ representative corners, using 160-step rational bisection of $(1+r)^n=5$ for $r=2f_n-1$, with product bounds on positive factors. Thus every retained target within the cube lies in the projector hull. On the surface $B_n=5$, this proves exact achievability. If $B_n<5$, monotonically raise the coordinates towards the upper corner, staying inside the same cube, until the continuous product reaches five. Depolarize back to the original tuple. No shrinking of the cube is necessary. The minimum product in each cube is above four, and the Bell witness excludes rank five when $B_n>5$.
+
+At $n=4$ the same multiaffine argument uses all 16 Walsh masks and 108 permutation columns of the earlier integral Gram factors, so no surface constraint is needed. The improved equal point is certified separately by exact inversion of the five size-class columns at $r=2(0.74736312)-1$. The minimum mixture weight is strictly greater than $0.0009454$. The rational Bell upper bracket follows by fourth powers. The previous exactly certified factor-width separation points $0.7473$, $0.6898$, $0.65382$ are strictly below every coordinate in their respective cubes (verified rationally). The stated factor-width conclusions follow by the monotonicity under local dephasing proved in the preceding supplements. We make no such separation claim for all of the wider one-outlier curves.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Cube columns & Radius & Bernstein columns & Coefficients \\
+\midrule
+4 & 108 & $1.1\cdot10^{-8}$ & -- & -- \\
+5 & 510 & $3.57\cdot10^{-5}$ & 25 & 9 \\
+6 & 3660 & $9.8\cdot10^{-6}$ & 36 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Reproducibility and scope.}
+The prior integer frames are copied unchanged for replay; all normalization, moment, residual and Bernstein calculations are exact in \texttt{verify.py} (Python and SymPy, no solver needed). Finite rational inequalities certify continuous regions via polynomial identities. The general heterogeneous threshold outside these regions, the equal four-copy optimum, and other ranks remain unresolved by this supplement. The Bell witness and Pauli/isotropic-twirl machinery are credited in the parent manuscript. AI-assisted exploration and drafting were used. No new Lean verification or external peer review is claimed.
+\end{document}

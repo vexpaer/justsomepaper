@@ -62,3 +62,8 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after sharper four-copy rank-five bracket
 
 **O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). The [new exact certificate](rank-five-four-copy-sharper/README.md) raises the four-copy lower bound to 0.747363 and certifies a wider unequal-fidelity box. The endpoint itself is still open; this is a finite improvement within the original program, not an independent breakthrough, so the six component scores and gate remain unchanged. Priority and external-validation caveats remain; no new Lean.
+
+
+## 2026-12-29 reassessment after continuous heterogeneous extension
+
+**O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [Bernstein certificates](rank-five-continuous-heterogeneous/README.md) extend the equal endpoint to exact continuous one-outlier threshold curves and vastly larger full-dimensional product-five neighborhoods; the new reusable algebraic interpolation method verifies entire curves. These improve the established finite-resource program without changing the broader O eligibility or component scores. Four-copy endpoint remains open and no new Lean verification or external review is claimed.

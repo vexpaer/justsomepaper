@@ -98,7 +98,7 @@ theorem zero_local_rank_le_one_inner_bound
         unfold frobInner3
         simp [hzero]
       rw [h0]; norm_num; exact frobSq3_nonneg T
-    · push_neg at hzero
+    · push Not at hzero
       rcases hzero with ⟨i0, j0, hne⟩
       let v : Fin 3 → ℝ := fun i => T i j0 / T i0 j0
       let w : Fin 3 → ℝ := fun j => T i0 j
@@ -427,7 +427,7 @@ theorem joint_bloch_quadratic_bound
       dsimp [y, bQ]
       linarith [hrank1.2]
     · -- a = 0, b ≠ 0: delete b-direction on right
-      push_neg at hb0
+      push Not at hb0
       have hnb_pos : 0 < Real.sqrt (normSq3 b) := Real.sqrt_pos.mpr (normSq3_pos_of_ne_zero hb0)
       let bHat : Fin 3 → ℝ := fun j => b j / Real.sqrt (normSq3 b)
       have hbHat_norm : normSq3 bHat = 1 := by
@@ -476,7 +476,7 @@ theorem joint_bloch_quadratic_bound
       dsimp [y, bQ]
       nlinarith
   · -- a ≠ 0
-    push_neg at ha0
+    push Not at ha0
     have hna_pos : 0 < Real.sqrt (normSq3 a) := Real.sqrt_pos.mpr (normSq3_pos_of_ne_zero ha0)
     let aHat : Fin 3 → ℝ := fun i => a i / Real.sqrt (normSq3 a)
     have haHat_norm : normSq3 aHat = 1 := by
@@ -528,7 +528,7 @@ theorem joint_bloch_quadratic_bound
       dsimp [y, bQ]
       nlinarith
     · -- Both a ≠ 0 and b ≠ 0: pick whichever side attains max(|aHat·u|, |bHat·v|)
-      push_neg at hb0
+      push Not at hb0
       have hnb_pos : 0 < Real.sqrt (normSq3 b) := Real.sqrt_pos.mpr (normSq3_pos_of_ne_zero hb0)
       let bHat : Fin 3 → ℝ := fun j => b j / Real.sqrt (normSq3 b)
       have hbHat_norm : normSq3 bHat = 1 := by
@@ -978,22 +978,30 @@ theorem orbit_2111_bound (D : TwoSiteGramData ![2, 1, 1, 1]) :
     · intro k; fin_cases k <;> norm_num [D2]
     · intro i j; fin_cases i <;> fin_cases j <;>
         simp [Fin.sum_univ_four, M2, L2, D2] <;> norm_num
-  have hd0 : D.G1 0 0 + D.G2 0 0 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 0
-  have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-  have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-  have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-  have hU1 : D.G1 1 1 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
-  have hU2 : D.G1 2 2 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
-  have hU3 : D.G1 3 3 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 3
+  have hd0 : D.G1 0 0 + D.G2 0 0 = 4 := by
+    have h : D.G1 0 0 + D.G2 0 0 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 0
+    linarith
+  have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by
+    have h : D.G1 1 1 + D.G2 1 1 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 1
+    linarith
+  have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by
+    have h : D.G1 2 2 + D.G2 2 2 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 2
+    linarith
+  have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by
+    have h : D.G1 3 3 + D.G2 3 3 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 3
+    linarith
+  have hU1 : D.G1 1 1 ≤ 2 := D.hU 1
+  have hU2 : D.G1 2 2 ≤ 2 := D.hU 2
+  have hU3 : D.G1 3 3 ≤ 2 := D.hU 3
   have hov01 : D.G1 0 1 + D.G2 0 1 ≤ 2 := by
-    have := D.hoverlap_upper 0 1
-    simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h : D.G1 0 1 + D.G2 0 1 ≤ 4 * (1 : ℝ) - (2 : ℝ) * (1 : ℝ) := D.hoverlap_upper 0 1
+    linarith
   have hov02 : D.G1 0 2 + D.G2 0 2 ≤ 2 := by
-    have := D.hoverlap_upper 0 2
-    simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h : D.G1 0 2 + D.G2 0 2 ≤ 4 * (1 : ℝ) - (2 : ℝ) * (1 : ℝ) := D.hoverlap_upper 0 2
+    linarith
   have hov12 : D.G1 1 2 + D.G2 1 2 ≤ 3 := by
-    have := D.hoverlap_upper 1 2
-    simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h : D.G1 1 2 + D.G2 1 2 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (1 : ℝ) := D.hoverlap_upper 1 2
+    linarith
   have hj01a := D.hjoint 0 1 rfl (Or.inl rfl) (9 / 10) (3 / 10)
   have hj01b := D.hjoint 0 1 rfl (Or.inl rfl) (9 / 10) (4 / 10)
   have hj02a := D.hjoint 0 2 rfl (Or.inl rfl) (9 / 10) (3 / 10)
@@ -1011,9 +1019,8 @@ theorem orbit_2111_bound (D : TwoSiteGramData ![2, 1, 1, 1]) :
   have hs201 := D.G2_symm 1 0; have hs202 := D.G2_symm 2 0; have hs203 := D.G2_symm 3 0
   have hs212 := D.G2_symm 2 1; have hs213 := D.G2_symm 3 1; have hs223 := D.G2_symm 3 2
   unfold phiOfGram
-  simp only [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4,
-    M1, M2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+  simp [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4,
+    M1, M2] at hM1_psd hM2_psd ⊢
   norm_num at hM1_psd hM2_psd ⊢
   linarith
 
@@ -1034,22 +1041,26 @@ theorem orbit_0122_bound (D : TwoSiteGramData ![0, 1, 2, 2]) :
     refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
     have hq := quadForm3_nonneg (235 / 2) 219 (-2633 / 10) 410 (-493) (11879 / 20)
       (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-    simp only [Fin.sum_univ_three, M1, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons]
+    simp [Fin.sum_univ_three, M1]
     linarith
   have hM2_psd : 0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, M2 i j * D.G2 (idx i) (idx j) := by
     refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
     have hq := quadForm3_nonneg 94 438 (-2449 / 10) 2053 (-1150) 645
       (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-    simp only [Fin.sum_univ_three, M2, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons]
+    simp [Fin.sum_univ_three, M2]
     linarith
   have hz0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := fun j =>
     D.hzero_row 0 (Or.inl rfl) j
-  have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-  have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-  have hd3 : D.G1 3 3 + D.G2 3 3 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-  have hU1 : D.G1 1 1 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
+  have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by
+    have h : D.G1 1 1 + D.G2 1 1 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 1
+    linarith
+  have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by
+    have h : D.G1 2 2 + D.G2 2 2 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 2
+    linarith
+  have hd3 : D.G1 3 3 + D.G2 3 3 = 4 := by
+    have h : D.G1 3 3 + D.G2 3 3 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 3
+    linarith
+  have hU1 : D.G1 1 1 ≤ 2 := D.hU 1
   have hj1 := D.hjoint 3 1 rfl (Or.inl rfl) (17 / 10) (4 / 10)
   have hj2 := D.hjoint 3 1 rfl (Or.inl rfl) (18 / 10) (4 / 10)
   have hj3 := D.hjoint 3 1 rfl (Or.inl rfl) (18 / 10) (5 / 10)
@@ -1065,9 +1076,8 @@ theorem orbit_0122_bound (D : TwoSiteGramData ![0, 1, 2, 2]) :
   have hs212 := D.G2_symm 2 1; have hs213 := D.G2_symm 3 1; have hs223 := D.G2_symm 3 2
   have h00 := hz0 0; have h01 := hz0 1; have h02 := hz0 2; have h03 := hz0 3
   unfold phiOfGram
-  simp only [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
-    xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+  simp [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
+    xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
   norm_num at hM1_psd hM2_psd ⊢
   linarith
 
@@ -1081,11 +1091,13 @@ theorem reused_orbits_rank1_and_rank2_bounds :
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- (0, 0, 1, 4): active = {2}
     intro D
-    have h0 := D.hzero_row 0 (Or.inl rfl)
-    have h1 := D.hzero_row 1 (Or.inl rfl)
-    have h3 := D.hzero_row 3 (Or.inr rfl)
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hU2 : D.G1 2 2 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have h1 : ∀ j : Fin 4, D.G1 1 j = 0 ∧ D.G2 1 j = 0 := D.hzero_row 1 (Or.inl rfl)
+    have h3 : ∀ j : Fin 4, D.G1 3 j = 0 ∧ D.G2 3 j = 0 := D.hzero_row 3 (Or.inr rfl)
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 2
+      linarith
+    have hU2 : D.G1 2 2 ≤ 2 := D.hU 2
     have hG1_22 : 0 ≤ D.G1 2 2 := Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
     have hG2_22 : 0 ≤ D.G2 2 2 := Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
@@ -1095,18 +1107,18 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hs120 := hs1 2 0; have hs121 := hs1 2 1; have hs123 := hs1 2 3
     have hs220 := hs2 2 0; have hs221 := hs2 2 1; have hs223 := hs2 2 3
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-      Matrix.cons_val_three]
+    simp [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4]
     norm_num
     linarith
   · -- (0, 1, 4, 0): active = {1}
     intro D
-    have h0 := D.hzero_row 0 (Or.inl rfl)
-    have h2 := D.hzero_row 2 (Or.inr rfl)
-    have h3 := D.hzero_row 3 (Or.inl rfl)
-    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-    have hU1 : D.G1 1 1 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have h2 : ∀ j : Fin 4, D.G1 2 j = 0 ∧ D.G2 2 j = 0 := D.hzero_row 2 (Or.inr rfl)
+    have h3 : ∀ j : Fin 4, D.G1 3 j = 0 ∧ D.G2 3 j = 0 := D.hzero_row 3 (Or.inl rfl)
+    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by
+      have h : D.G1 1 1 + D.G2 1 1 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 1
+      linarith
+    have hU1 : D.G1 1 1 ≤ 2 := D.hU 1
     have hG1_11 : 0 ≤ D.G1 1 1 := Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
     have hG2_11 : 0 ≤ D.G2 1 1 := Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
@@ -1116,9 +1128,7 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hs110 := hs1 1 0; have hs112 := hs1 1 2; have hs113 := hs1 1 3
     have hs210 := hs2 1 0; have hs212 := hs2 1 2; have hs213 := hs2 1 3
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-      Matrix.cons_val_three]
+    simp [Fin.sum_univ_four, walshH, witnessCoeff, popcount4, walshSign, xor4]
     norm_num
     linarith
   · -- (0, 0, 2, 3): active = {2, 3}
@@ -1129,22 +1139,29 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hM1_psd : 0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, M1 i j * D.G1 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
       have hq := quadForm2_nonneg 44 (-1) 42 (w 0) (w 1) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_two, M1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp [Fin.sum_univ_two, M1]
       linarith
     have hM2_psd : 0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, M2 i j * D.G2 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
       have hq := quadForm2_nonneg 3286042 (-1314001) 525482 (w 0) (w 1) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_two, M2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp [Fin.sum_univ_two, M2]
       linarith
-    have h0 := D.hzero_row 0 (Or.inl rfl); have h1 := D.hzero_row 1 (Or.inl rfl)
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-    have hU2 : D.G1 2 2 ≤ 4 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
-    have hU3 : D.G1 3 3 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 3
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have h1 : ∀ j : Fin 4, D.G1 1 j = 0 ∧ D.G2 1 j = 0 := D.hzero_row 1 (Or.inl rfl)
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 2
+      linarith
+    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by
+      have h : D.G1 3 3 + D.G2 3 3 = 4 * (3 : ℝ) - (3 : ℝ) ^ 2 := D.hdiag 3
+      linarith
+    have hU2 : D.G1 2 2 ≤ 4 := D.hU 2
+    have hU3 : D.G1 3 3 ≤ 2 := D.hU 3
     have hov_u : D.G1 2 3 + D.G2 2 3 ≤ 2 := by
-      have := D.hoverlap_upper 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+      have h : D.G1 2 3 + D.G2 2 3 ≤ 4 * (2 : ℝ) - (2 : ℝ) * (3 : ℝ) := D.hoverlap_upper 2 3
+      linarith
     have hov_l : -2 ≤ D.G1 2 3 + D.G2 2 3 := by
-      have := D.hoverlap_lower 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+      have h : 4 * (1 : ℝ) - (2 : ℝ) * (3 : ℝ) ≤ D.G1 2 3 + D.G2 2 3 := D.hoverlap_lower 2 3
+      linarith
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
     have h00 := h0 0; have h01 := h0 1; have h02 := h0 2; have h03 := h0 3
     have h10 := h1 0; have h11 := h1 1; have h12 := h1 2; have h13 := h1 3
@@ -1153,9 +1170,8 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hs220 := hs2 2 0; have hs221 := hs2 2 1; have hs230 := hs2 3 0; have hs231 := hs2 3 1
     have hs232 := hs2 3 2
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, Fin.sum_univ_two, walshH, witnessCoeff, popcount4, walshSign,
-      xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+    simp [Fin.sum_univ_four, Fin.sum_univ_two, walshH, witnessCoeff, popcount4, walshSign,
+      xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
     norm_num at hM1_psd hM2_psd ⊢
     linarith
   · -- (0, 2, 3, 0): active = {1, 2}
@@ -1166,22 +1182,29 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hM1_psd : 0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, M1 i j * D.G1 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
       have hq := quadForm2_nonneg 44 1 42 (w 0) (w 1) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_two, M1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp [Fin.sum_univ_two, M1]
       linarith
     have hM2_psd : 0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, M2 i j * D.G2 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
       have hq := quadForm2_nonneg 3286042 438001 58424 (w 0) (w 1) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_two, M2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp [Fin.sum_univ_two, M2]
       linarith
-    have h0 := D.hzero_row 0 (Or.inl rfl); have h3 := D.hzero_row 3 (Or.inl rfl)
-    have hd1 : D.G1 1 1 + D.G2 1 1 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hU1 : D.G1 1 1 ≤ 4 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
-    have hU2 : D.G1 2 2 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have h3 : ∀ j : Fin 4, D.G1 3 j = 0 ∧ D.G2 3 j = 0 := D.hzero_row 3 (Or.inl rfl)
+    have hd1 : D.G1 1 1 + D.G2 1 1 = 4 := by
+      have h : D.G1 1 1 + D.G2 1 1 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 1
+      linarith
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (3 : ℝ) - (3 : ℝ) ^ 2 := D.hdiag 2
+      linarith
+    have hU1 : D.G1 1 1 ≤ 4 := D.hU 1
+    have hU2 : D.G1 2 2 ≤ 2 := D.hU 2
     have hov_u : D.G1 1 2 + D.G2 1 2 ≤ 2 := by
-      have := D.hoverlap_upper 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+      have h : D.G1 1 2 + D.G2 1 2 ≤ 4 * (2 : ℝ) - (2 : ℝ) * (3 : ℝ) := D.hoverlap_upper 1 2
+      linarith
     have hov_l : -2 ≤ D.G1 1 2 + D.G2 1 2 := by
-      have := D.hoverlap_lower 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+      have h : 4 * (1 : ℝ) - (2 : ℝ) * (3 : ℝ) ≤ D.G1 1 2 + D.G2 1 2 := D.hoverlap_lower 1 2
+      linarith
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
     have h00 := h0 0; have h01 := h0 1; have h02 := h0 2; have h03 := h0 3
     have h30 := h3 0; have h31 := h3 1; have h32 := h3 2; have h33 := h3 3
@@ -1190,9 +1213,8 @@ theorem reused_orbits_rank1_and_rank2_bounds :
     have hs210 := hs2 1 0; have hs213 := hs2 1 3; have hs220 := hs2 2 0; have hs223 := hs2 2 3
     have hs221 := hs2 2 1
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, Fin.sum_univ_two, walshH, witnessCoeff, popcount4, walshSign,
-      xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+    simp [Fin.sum_univ_four, Fin.sum_univ_two, walshH, witnessCoeff, popcount4, walshSign,
+      xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
     norm_num at hM1_psd hM2_psd ⊢
     linarith
 
@@ -1214,29 +1236,36 @@ theorem reused_orbits_rank3_bounds :
       refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 130182 130144 (-363) 130188 (-363) 42
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M1, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M1]
       linarith
     have hM2_psd : 0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, M2 i j * D.G2 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 746152 568144 (-1314363) 746052 (-1314363) 2629080
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M2, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M2]
       linarith
-    have h0 := D.hzero_row 0 (Or.inl rfl)
-    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-    have hU1 : D.G1 1 1 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
-    have hU2 : D.G1 2 2 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
-    have hU3 : D.G1 3 3 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 3
-    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 3 := by have := D.hoverlap_upper 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov12l : -1 ≤ D.G1 1 2 + D.G2 1 2 := by have := D.hoverlap_lower 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 1 := by have := D.hoverlap_upper 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13l : -3 ≤ D.G1 1 3 + D.G2 1 3 := by have := D.hoverlap_lower 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 1 := by have := D.hoverlap_upper 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23l : -3 ≤ D.G1 2 3 + D.G2 2 3 := by have := D.hoverlap_lower 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by
+      have h : D.G1 1 1 + D.G2 1 1 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 1; linarith
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 2; linarith
+    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by
+      have h : D.G1 3 3 + D.G2 3 3 = 4 * (3 : ℝ) - (3 : ℝ) ^ 2 := D.hdiag 3; linarith
+    have hU1 : D.G1 1 1 ≤ 2 := D.hU 1
+    have hU2 : D.G1 2 2 ≤ 2 := D.hU 2
+    have hU3 : D.G1 3 3 ≤ 2 := D.hU 3
+    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 3 := by
+      have h : D.G1 1 2 + D.G2 1 2 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (1 : ℝ) := D.hoverlap_upper 1 2; linarith
+    have hov12l : -1 ≤ D.G1 1 2 + D.G2 1 2 := by
+      have h : 4 * (0 : ℝ) - (1 : ℝ) * (1 : ℝ) ≤ D.G1 1 2 + D.G2 1 2 := D.hoverlap_lower 1 2; linarith
+    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 1 := by
+      have h : D.G1 1 3 + D.G2 1 3 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (3 : ℝ) := D.hoverlap_upper 1 3; linarith
+    have hov13l : -3 ≤ D.G1 1 3 + D.G2 1 3 := by
+      have h : 4 * (0 : ℝ) - (1 : ℝ) * (3 : ℝ) ≤ D.G1 1 3 + D.G2 1 3 := D.hoverlap_lower 1 3; linarith
+    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 1 := by
+      have h : D.G1 2 3 + D.G2 2 3 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (3 : ℝ) := D.hoverlap_upper 2 3; linarith
+    have hov23l : -3 ≤ D.G1 2 3 + D.G2 2 3 := by
+      have h : 4 * (0 : ℝ) - (1 : ℝ) * (3 : ℝ) ≤ D.G1 2 3 + D.G2 2 3 := D.hoverlap_lower 2 3; linarith
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
     have h00 := h0 0; have h01 := h0 1; have h02 := h0 2; have h03 := h0 3
     have hs110 := hs1 1 0; have hs120 := hs1 2 0; have hs130 := hs1 3 0
@@ -1244,9 +1273,8 @@ theorem reused_orbits_rank3_bounds :
     have hs210 := hs2 1 0; have hs220 := hs2 2 0; have hs230 := hs2 3 0
     have hs221 := hs2 2 1; have hs231 := hs2 3 1; have hs232 := hs2 3 2
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
-      xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+    simp [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
+      xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
     norm_num at hM1_psd hM2_psd ⊢
     linarith
   · -- (0, 1, 3, 1)
@@ -1259,29 +1287,36 @@ theorem reused_orbits_rank3_bounds :
       refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 1079052 438000 (-986000) 177838 (-400245) 901050
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M1, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M1]
       linarith
     have hM2_psd : 0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, M2 i j * D.G2 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 1424028 876000 (-2300000) 838278 (-1714245) 4014306
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M2, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M2]
       linarith
-    have h0 := D.hzero_row 0 (Or.inl rfl)
-    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-    have hU1 : D.G1 1 1 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
-    have hU2 : D.G1 2 2 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
-    have hU3 : D.G1 3 3 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 3
-    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 1 := by have := D.hoverlap_upper 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov12l : -3 ≤ D.G1 1 2 + D.G2 1 2 := by have := D.hoverlap_lower 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 3 := by have := D.hoverlap_upper 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13l : -1 ≤ D.G1 1 3 + D.G2 1 3 := by have := D.hoverlap_lower 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 1 := by have := D.hoverlap_upper 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23l : -3 ≤ D.G1 2 3 + D.G2 2 3 := by have := D.hoverlap_lower 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have hd1 : D.G1 1 1 + D.G2 1 1 = 3 := by
+      have h : D.G1 1 1 + D.G2 1 1 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 1; linarith
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 3 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (3 : ℝ) - (3 : ℝ) ^ 2 := D.hdiag 2; linarith
+    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by
+      have h : D.G1 3 3 + D.G2 3 3 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 3; linarith
+    have hU1 : D.G1 1 1 ≤ 2 := D.hU 1
+    have hU2 : D.G1 2 2 ≤ 2 := D.hU 2
+    have hU3 : D.G1 3 3 ≤ 2 := D.hU 3
+    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 1 := by
+      have h : D.G1 1 2 + D.G2 1 2 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (3 : ℝ) := D.hoverlap_upper 1 2; linarith
+    have hov12l : -3 ≤ D.G1 1 2 + D.G2 1 2 := by
+      have h : 4 * (0 : ℝ) - (1 : ℝ) * (3 : ℝ) ≤ D.G1 1 2 + D.G2 1 2 := D.hoverlap_lower 1 2; linarith
+    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 3 := by
+      have h : D.G1 1 3 + D.G2 1 3 ≤ 4 * (1 : ℝ) - (1 : ℝ) * (1 : ℝ) := D.hoverlap_upper 1 3; linarith
+    have hov13l : -1 ≤ D.G1 1 3 + D.G2 1 3 := by
+      have h : 4 * (0 : ℝ) - (1 : ℝ) * (1 : ℝ) ≤ D.G1 1 3 + D.G2 1 3 := D.hoverlap_lower 1 3; linarith
+    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 1 := by
+      have h : D.G1 2 3 + D.G2 2 3 ≤ 4 * (1 : ℝ) - (3 : ℝ) * (1 : ℝ) := D.hoverlap_upper 2 3; linarith
+    have hov23l : -3 ≤ D.G1 2 3 + D.G2 2 3 := by
+      have h : 4 * (0 : ℝ) - (3 : ℝ) * (1 : ℝ) ≤ D.G1 2 3 + D.G2 2 3 := D.hoverlap_lower 2 3; linarith
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
     have h00 := h0 0; have h01 := h0 1; have h02 := h0 2; have h03 := h0 3
     have hs110 := hs1 1 0; have hs120 := hs1 2 0; have hs130 := hs1 3 0
@@ -1289,9 +1324,8 @@ theorem reused_orbits_rank3_bounds :
     have hs210 := hs2 1 0; have hs220 := hs2 2 0; have hs230 := hs2 3 0
     have hs221 := hs2 2 1; have hs231 := hs2 3 1; have hs232 := hs2 3 2
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
-      xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+    simp [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
+      xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
     norm_num at hM1_psd hM2_psd ⊢
     linarith
   · -- (0, 2, 2, 1)
@@ -1304,29 +1338,36 @@ theorem reused_orbits_rank3_bounds :
       refine gram_inner_nonneg_of_quadForm M1 (fun i => D.v1 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 437952 438000 (-685444) 438134 (-685587) 1072944
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M1, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M1]
       linarith
     have hM2_psd : 0 ≤ ∑ i : Fin 3, ∑ j : Fin 3, M2 i j * D.G2 (idx i) (idx j) := by
       refine gram_inner_nonneg_of_quadForm M2 (fun i => D.v2 (idx i)) (fun w => ?_)
       have hq := quadForm3_nonneg 3723950 876000 (-1999444) 3724132 (-1999587) 1738328
         (w 0) (w 1) (w 2) (by norm_num) (by norm_num) (by norm_num)
-      simp only [Fin.sum_univ_three, M2, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons]
+      simp [Fin.sum_univ_three, M2]
       linarith
-    have h0 := D.hzero_row 0 (Or.inl rfl)
-    have hd1 : D.G1 1 1 + D.G2 1 1 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 1
-    have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 2
-    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using D.hdiag 3
-    have hU1 : D.G1 1 1 ≤ 4 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 1
-    have hU2 : D.G1 2 2 ≤ 4 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 2
-    have hU3 : D.G1 3 3 ≤ 2 := by simpa [TwoSiteGramData.G1, oneBodyCap] using D.hU 3
-    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 4 := by have := D.hoverlap_upper 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov12l : -4 ≤ D.G1 1 2 + D.G2 1 2 := by have := D.hoverlap_lower 1 2; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 2 := by have := D.hoverlap_upper 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov13l : -2 ≤ D.G1 1 3 + D.G2 1 3 := by have := D.hoverlap_lower 1 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 2 := by have := D.hoverlap_upper 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
-    have hov23l : -2 ≤ D.G1 2 3 + D.G2 2 3 := by have := D.hoverlap_lower 2 3; simpa [TwoSiteGramData.G1, TwoSiteGramData.G2] using this
+    have h0 : ∀ j : Fin 4, D.G1 0 j = 0 ∧ D.G2 0 j = 0 := D.hzero_row 0 (Or.inl rfl)
+    have hd1 : D.G1 1 1 + D.G2 1 1 = 4 := by
+      have h : D.G1 1 1 + D.G2 1 1 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 1; linarith
+    have hd2 : D.G1 2 2 + D.G2 2 2 = 4 := by
+      have h : D.G1 2 2 + D.G2 2 2 = 4 * (2 : ℝ) - (2 : ℝ) ^ 2 := D.hdiag 2; linarith
+    have hd3 : D.G1 3 3 + D.G2 3 3 = 3 := by
+      have h : D.G1 3 3 + D.G2 3 3 = 4 * (1 : ℝ) - (1 : ℝ) ^ 2 := D.hdiag 3; linarith
+    have hU1 : D.G1 1 1 ≤ 4 := D.hU 1
+    have hU2 : D.G1 2 2 ≤ 4 := D.hU 2
+    have hU3 : D.G1 3 3 ≤ 2 := D.hU 3
+    have hov12u : D.G1 1 2 + D.G2 1 2 ≤ 4 := by
+      have h : D.G1 1 2 + D.G2 1 2 ≤ 4 * (2 : ℝ) - (2 : ℝ) * (2 : ℝ) := D.hoverlap_upper 1 2; linarith
+    have hov12l : -4 ≤ D.G1 1 2 + D.G2 1 2 := by
+      have h : 4 * (0 : ℝ) - (2 : ℝ) * (2 : ℝ) ≤ D.G1 1 2 + D.G2 1 2 := D.hoverlap_lower 1 2; linarith
+    have hov13u : D.G1 1 3 + D.G2 1 3 ≤ 2 := by
+      have h : D.G1 1 3 + D.G2 1 3 ≤ 4 * (1 : ℝ) - (2 : ℝ) * (1 : ℝ) := D.hoverlap_upper 1 3; linarith
+    have hov13l : -2 ≤ D.G1 1 3 + D.G2 1 3 := by
+      have h : 4 * (0 : ℝ) - (2 : ℝ) * (1 : ℝ) ≤ D.G1 1 3 + D.G2 1 3 := D.hoverlap_lower 1 3; linarith
+    have hov23u : D.G1 2 3 + D.G2 2 3 ≤ 2 := by
+      have h : D.G1 2 3 + D.G2 2 3 ≤ 4 * (1 : ℝ) - (2 : ℝ) * (1 : ℝ) := D.hoverlap_upper 2 3; linarith
+    have hov23l : -2 ≤ D.G1 2 3 + D.G2 2 3 := by
+      have h : 4 * (0 : ℝ) - (2 : ℝ) * (1 : ℝ) ≤ D.G1 2 3 + D.G2 2 3 := D.hoverlap_lower 2 3; linarith
     have hs1 := D.G1_symm; have hs2 := D.G2_symm
     have h00 := h0 0; have h01 := h0 1; have h02 := h0 2; have h03 := h0 3
     have hs110 := hs1 1 0; have hs120 := hs1 2 0; have hs130 := hs1 3 0
@@ -1334,9 +1375,8 @@ theorem reused_orbits_rank3_bounds :
     have hs210 := hs2 1 0; have hs220 := hs2 2 0; have hs230 := hs2 3 0
     have hs221 := hs2 2 1; have hs231 := hs2 3 1; have hs232 := hs2 3 2
     unfold phiOfGram
-    simp only [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
-      xor4, M1, M2, idx, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.cons_val_three] at hM1_psd hM2_psd ⊢
+    simp [Fin.sum_univ_four, Fin.sum_univ_three, walshH, witnessCoeff, popcount4, walshSign,
+      xor4, M1, M2, idx] at hM1_psd hM2_psd ⊢
     norm_num at hM1_psd hM2_psd ⊢
     linarith
 
@@ -1402,6 +1442,10 @@ private lemma phiOfGram_reindex {a : Fin 4 → ℕ} (D : TwoSiteGramData a) (g :
       _ = ∑ i : Fin 4, ∑ j : Fin 4, walshH 2 i j * ∑ t : Fin D.m, D.v2 i t * D.v2 j t :=
             hsum (fun i j => walshH 2 i j * ∑ t : Fin D.m, D.v2 i t * D.v2 j t)
 
+private lemma phiOfGram_cast {a b : Fin 4 → ℕ} (h : a = b) (D : TwoSiteGramData a) :
+    phiOfGram a D = phiOfGram b (h ▸ D) := by
+  subst h; rfl
+
 /-- Theorem 2 (unified all-two-classical-site exclusion):
 Every rank-5 four-qubit projector block-diagonal in local bases on any two sites (arbitrary
 rank pattern `a` with `a_i ≤ 4` and `∑ a_i = 5`) satisfies `Φ ≤ 538278 / 25 = 21531.12 < 21532`. -/
@@ -1417,41 +1461,23 @@ theorem all_two_classical_site_phi_le (a : Fin 4 → ℕ)
     unfold isCanonicalOrbit at hcan
     rcases hcan with h | h | h | h | h | h | h | h | h
     · have := reused_orbits_rank1_and_rank2_bounds.1 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 0, 1, 4] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank1_and_rank2_bounds.2.2.1 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 0, 2, 3] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank3_bounds.1 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 1, 1, 3] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := orbit_0122_bound (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 1, 2, 2] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank3_bounds.2.1 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 1, 3, 1] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank1_and_rank2_bounds.2.1 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 1, 4, 0] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank3_bounds.2.2 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 2, 2, 1] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := reused_orbits_rank1_and_rank2_bounds.2.2.2 (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![0, 2, 3, 0] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
     · have := orbit_2111_bound (h ▸ D')
-      have heq : phiOfGram (fun i => a (dihedralSym g i)) D' = phiOfGram ![2, 1, 1, 1] (h ▸ D') := by
-        cases h; rfl
-      linarith
+      rw [phiOfGram_cast h D']; linarith
   rw [phiOfGram_reindex D g] at hbound
   exact ⟨hbound, by linarith⟩
 
@@ -1476,14 +1502,16 @@ theorem two_classical_site_nonclassical_weight_bound (f w : ℝ)
   have hu4 : (5 / 16 : ℝ) < u ^ 4 := by norm_num [u]
   have hfl : l < f := by
     by_contra h
-    push_neg at h
-    have : f ^ 4 ≤ l ^ 4 := pow_le_pow_left₀ (le_of_lt hf0) h 4
-    linarith
+    push Not at h
+    have hpow : f ^ 4 ≤ l ^ 4 := pow_le_pow_left₀ (le_of_lt hf0) h 4
+    rw [hf4] at hpow
+    exact not_lt_of_ge hpow hl4
   have hfu : f < u := by
     by_contra h
-    push_neg at h
-    have : u ^ 4 ≤ f ^ 4 := pow_le_pow_left₀ (by norm_num [u]) h 4
-    linarith
+    push Not at h
+    have hpow : u ^ 4 ≤ f ^ 4 := pow_le_pow_left₀ (by norm_num [u]) h 4
+    rw [hf4] at hpow
+    exact not_lt_of_ge hpow hu4
   have h1mf_l : 1 - u < 1 - f := by linarith
   have h1mf_u : 1 - f < 1 - l := by linarith
   have h1mu_pos : 0 < 1 - u := by norm_num [u]

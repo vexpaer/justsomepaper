@@ -199,10 +199,31 @@ def coords311 : Fin 5 → ℕ × ℕ
   | 4 => (2, 0)
 
 /-- Two-block Ferrers support matrix `H_S(p, q) = u/a · 1_{j=j'} + t/d · 1_{i=i'} + v/(a d)`. -/
-def ferrersH (coords : Fin 5 → ℕ × ℕ) (a d u t v : ℝ) (p q : Fin 5) : ℝ :=
+noncomputable def ferrersH (coords : Fin 5 → ℕ × ℕ) (a d u t v : ℝ) (p q : Fin 5) : ℝ :=
   (if (coords p).2 = (coords q).2 then u / a else 0) +
   (if (coords p).1 = (coords q).1 then t / d else 0) +
   v / (a * d)
+
+private lemma pos_sos5 (a0 a1 a2 a3 a4 l0 l1 l2 l3 l4 : ℝ)
+    (ha0 : 0 < a0) (ha1 : 0 < a1) (ha2 : 0 < a2) (ha3 : 0 < a3) (ha4 : 0 < a4)
+    (h : a0 * l0 ^ 2 + a1 * l1 ^ 2 + a2 * l2 ^ 2 + a3 * l3 ^ 2 + a4 * l4 ^ 2 ≤ 0) :
+    l0 = 0 ∧ l1 = 0 ∧ l2 = 0 ∧ l3 = 0 ∧ l4 = 0 := by
+  have h0 : 0 ≤ a0 * l0 ^ 2 := mul_nonneg ha0.le (sq_nonneg l0)
+  have h1 : 0 ≤ a1 * l1 ^ 2 := mul_nonneg ha1.le (sq_nonneg l1)
+  have h2 : 0 ≤ a2 * l2 ^ 2 := mul_nonneg ha2.le (sq_nonneg l2)
+  have h3 : 0 ≤ a3 * l3 ^ 2 := mul_nonneg ha3.le (sq_nonneg l3)
+  have h4 : 0 ≤ a4 * l4 ^ 2 := mul_nonneg ha4.le (sq_nonneg l4)
+  have e0 : a0 * l0 ^ 2 = 0 := by linarith
+  have e1 : a1 * l1 ^ 2 = 0 := by linarith
+  have e2 : a2 * l2 ^ 2 = 0 := by linarith
+  have e3 : a3 * l3 ^ 2 = 0 := by linarith
+  have e4 : a4 * l4 ^ 2 = 0 := by linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact sq_eq_zero_iff.mp ((mul_eq_zero.mp e0).resolve_left ha0.ne')
+  · exact sq_eq_zero_iff.mp ((mul_eq_zero.mp e1).resolve_left ha1.ne')
+  · exact sq_eq_zero_iff.mp ((mul_eq_zero.mp e2).resolve_left ha2.ne')
+  · exact sq_eq_zero_iff.mp ((mul_eq_zero.mp e3).resolve_left ha3.ne')
+  · exact sq_eq_zero_iff.mp ((mul_eq_zero.mp e4).resolve_left ha4.ne')
 
 /-- Quadratic form `xᵀ H x` on `Fin 5`. -/
 def quad5 (H : Fin 5 → Fin 5 → ℝ) (x : Fin 5 → ℝ) : ℝ :=
@@ -301,22 +322,21 @@ theorem fourQubit_H32_rayleigh_lt_seven_fourths (x : Fin 5 → ℝ) (hx : 0 < no
     norm_num
     dsimp only [l0, l1, l2, l3]
     ring
-  by_contra hle
-  push_neg at hle
+  by_contra hnot
+  have hle : (7 / 4 : ℝ) * normSq5 x ≤ quad5 (ferrersH coords32 4 4 1 1 2) x := le_of_not_gt hnot
   have hsum_le : (9 / 8 : ℝ) * l0 ^ 2 + 1 * l1 ^ 2 + (3 / 4) * l2 ^ 2 + (3 / 4) * l3 ^ 2 +
       (35 / 432) * x4 ^ 2 ≤ 0 := by linarith
-  have hx4 : x4 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg l3]
-  have hl3 : l3 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg x4]
-  have hl2 : l2 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l3, sq_nonneg x4]
-  have hl1 : l1 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
-  have hl0 : l0 = 0 := by nlinarith [sq_nonneg l1, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
+  rcases pos_sos5 _ _ _ _ _ l0 l1 l2 l3 x4 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) hsum_le with ⟨hl0, hl1, hl2, hl3, hx4⟩
   have hx3 : x3 = 0 := by dsimp only [l3] at hl3; linarith
   have hx2 : x2 = 0 := by dsimp only [l2] at hl2; linarith
   have hx1 : x1 = 0 := by dsimp only [l1] at hl1; linarith
   have hx0 : x0 = 0 := by dsimp only [l0] at hl0; linarith
   unfold normSq5 at hx
   simp only [Fin.sum_univ_five] at hx
-  nlinarith
+  have hzero : x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2 + x4 ^ 2 = 0 := by
+    rw [hx0, hx1, hx2, hx3, hx4]; norm_num
+  linarith
 
 /-- Section 2 exact spectral bound for shape `(3, 1, 1)` on `(a, d, u, t, v) = (4, 4, 1, 1, 2)`:
 `xᵀ H_{(3,1,1)} x ≤ (7/4) ‖x‖²`. -/
@@ -443,24 +463,23 @@ theorem dim2x4_H41_rayleigh_lt_bound (x : Fin 5 → ℝ) (hx : 0 < normSq5 x) :
     norm_num
     dsimp only [l0, l1, l2, l3]
     ring
-  by_contra hle
-  push_neg at hle
+  by_contra hnot
+  have hle : (4411 / 2000 : ℝ) * normSq5 x ≤ quad5 (ferrersH coords41 2 4 1 1 1) x := le_of_not_gt hnot
   have hsum_le :
       (2661 / 2000 : ℝ) * l0 ^ 2 + (2172807 / 1774000) * l1 ^ 2 +
       (1320057 / 1274000) * l2 ^ 2 + (51923 / 86000) * l3 ^ 2 +
       (417103 / 103846000) * x4 ^ 2 ≤ 0 := by linarith
-  have hx4 : x4 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg l3]
-  have hl3 : l3 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg x4]
-  have hl2 : l2 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l3, sq_nonneg x4]
-  have hl1 : l1 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
-  have hl0 : l0 = 0 := by nlinarith [sq_nonneg l1, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
+  rcases pos_sos5 _ _ _ _ _ l0 l1 l2 l3 x4 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) hsum_le with ⟨hl0, hl1, hl2, hl3, hx4⟩
   have hx3 : x3 = 0 := by dsimp only [l3] at hl3; linarith
   have hx2 : x2 = 0 := by dsimp only [l2] at hl2; linarith
   have hx1 : x1 = 0 := by dsimp only [l1] at hl1; linarith
   have hx0 : x0 = 0 := by dsimp only [l0] at hl0; linarith
   unfold normSq5 at hx
   simp only [Fin.sum_univ_five] at hx
-  nlinarith
+  have hzero : x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2 + x4 ^ 2 = 0 := by
+    rw [hx0, hx1, hx2, hx3, hx4]; norm_num
+  linarith
 
 /-- Section 3 strict spectral bound for shape `(3, 2)` on `(a, d, u, t, v) = (2, 4, 1, 1, 1)`:
 `xᵀ H^{(2,4)}_{(3,2)} x < (4411 / 2000) ‖x‖²` for every nonzero `x`. -/
@@ -485,24 +504,23 @@ theorem dim2x4_H32_rayleigh_lt_bound (x : Fin 5 → ℝ) (hx : 0 < normSq5 x) :
     norm_num
     dsimp only [l0, l1, l2, l3]
     ring
-  by_contra hle
-  push_neg at hle
+  by_contra hnot
+  have hle : (4411 / 2000 : ℝ) * normSq5 x ≤ quad5 (ferrersH coords32 2 4 1 1 1) x := le_of_not_gt hnot
   have hsum_le :
       (2661 / 2000 : ℝ) * l0 ^ 2 + (2172807 / 1774000) * l1 ^ 2 +
       (1320057 / 1274000) * l2 ^ 2 + (2093984177 / 2640114000) * l3 ^ 2 +
       (768414805584767 / 14285160055494000) * x4 ^ 2 ≤ 0 := by linarith
-  have hx4 : x4 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg l3]
-  have hl3 : l3 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l2, sq_nonneg x4]
-  have hl2 : l2 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l1, sq_nonneg l3, sq_nonneg x4]
-  have hl1 : l1 = 0 := by nlinarith [sq_nonneg l0, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
-  have hl0 : l0 = 0 := by nlinarith [sq_nonneg l1, sq_nonneg l2, sq_nonneg l3, sq_nonneg x4]
+  rcases pos_sos5 _ _ _ _ _ l0 l1 l2 l3 x4 (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) hsum_le with ⟨hl0, hl1, hl2, hl3, hx4⟩
   have hx3 : x3 = 0 := by dsimp only [l3] at hl3; linarith
   have hx2 : x2 = 0 := by dsimp only [l2] at hl2; linarith
   have hx1 : x1 = 0 := by dsimp only [l1] at hl1; linarith
   have hx0 : x0 = 0 := by dsimp only [l0] at hl0; linarith
   unfold normSq5 at hx
   simp only [Fin.sum_univ_five] at hx
-  nlinarith
+  have hzero : x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2 + x4 ^ 2 = 0 := by
+    rw [hx0, hx1, hx2, hx3, hx4]; norm_num
+  linarith
 
 /-- Section 3 target `(407/600, 91/100, 37037/60000)` violation, pairwise rank-5 domination,
 and three-qubit quarter-disk upper bound `(q - 1/2)² + (√p - 1/2)² < 1/4`. -/

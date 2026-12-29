@@ -41,8 +41,7 @@ private lemma herm_idem_quad_nonneg {n : Type*} [Fintype n] [DecidableEq n]
         congr 1; ext i
         simp only [vecMul, mulVec, dotProduct, Pi.star_apply, star_sum, star_mul]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hH_ent i j]
-        ring
+        rw [hH_ent j i]
   rw [hrewrite, dotProduct, Complex.re_sum]
   refine Finset.sum_nonneg fun i _ => ?_
   rw [Pi.star_apply, star_mul_self_re]
@@ -52,33 +51,21 @@ private lemma herm_idem_quad_nonneg {n : Type*} [Fintype n] [DecidableEq n]
 theorem bellProj_quad_eq (d : ℕ) (x : Fin d × Fin d → ℂ) :
     star x ⬝ᵥ (bellProj d).mulVec x =
       ((‖∑ i : Fin d, x (i, i)‖ ^ 2 / (d : ℝ) : ℝ) : ℂ) := by
+  have hmul : ∀ p : Fin d × Fin d,
+      (bellProj d).mulVec x p =
+        if p.1 = p.2 then ((1 / (d : ℝ) : ℝ) : ℂ) * ∑ k : Fin d, x (k, k) else 0 := by
+    intro p
+    simp only [Matrix.mulVec, dotProduct, bellProj, bellVec, Fintype.sum_prod_type]
+    by_cases hp : p.1 = p.2
+    · simp [hp, Finset.mul_sum]
+    · simp [hp]
   have hsum :
       star x ⬝ᵥ (bellProj d).mulVec x =
         ((1 / (d : ℝ) : ℝ) : ℂ) *
-          (star (∑ i : Fin d, x (i, i)) * (∑ i : Fin d, x (i, i))) := by
-    simp only [dotProduct, Matrix.mulVec, bellProj, bellVec, Fintype.sum_prod_type]
-    simp only [Finset.mul_sum, Finset.sum_mul, star_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hinner :
-        ∑ j : Fin d, ∑ k : Fin d, ∑ l : Fin d,
-          star (x (i, j)) *
-            (((1 / (d : ℝ) : ℝ) : ℂ) * (if i = j then (1 : ℂ) else 0) *
-              star (if k = l then (1 : ℂ) else 0) * x (k, l)) =
-        ∑ k : Fin d, ((1 / (d : ℝ) : ℝ) : ℂ) * (star (x (i, i)) * x (k, k)) := by
-      simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
-        mul_ite, ite_mul, mul_one, mul_zero, zero_mul, star_one, star_zero]
-      simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-      refine Finset.sum_congr rfl fun k _ => by ring
-    rw [Finset.sum_comm]
-    calc
-      ∑ j : Fin d, ∑ k : Fin d, ∑ l : Fin d,
-          star (x (i, j)) *
-            (((1 / (d : ℝ) : ℝ) : ℂ) * (if i = j then (1 : ℂ) else 0) *
-              star (if k = l then (1 : ℂ) else 0) * x (k, l))
-          = ∑ k : Fin d, ((1 / (d : ℝ) : ℝ) : ℂ) * (star (x (i, i)) * x (k, k)) := hinner
-      _ = ∑ k : Fin d, ((1 / (d : ℝ) : ℝ) : ℂ) * (star (x (k, k)) * x (i, i)) := by
-        exact (Finset.sum_congr rfl fun k _ => rfl).trans (by
-          sorry)
+          (star (∑ i : Fin d, x (i, i)) * (∑ k : Fin d, x (k, k))) := by
+    simp only [dotProduct, Fintype.sum_prod_type, hmul, mul_ite, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, star_sum, Finset.sum_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => by ring
   rw [hsum]
   have hz :
       star (∑ i : Fin d, x (i, i)) * (∑ i : Fin d, x (i, i)) =
@@ -98,7 +85,7 @@ theorem compl_bellProj_quad_nonneg (d : ℕ) (hd : 0 < d) (x : Fin d × Fin d �
   refine herm_idem_quad_nonneg (1 - bellProj d) ?_ ?_ x
   · show (1 - bellProj d)ᴴ = 1 - bellProj d
     rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, (bellProj_hermitian d).eq]
-  · rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, bellProj_mul_self d hd]
+  · rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, one_mul, bellProj_mul_self d hd]
     abel
 
 theorem isoState_quad_nonneg (d : ℕ) (hd : 2 ≤ d) (F : ℝ)

@@ -10,6 +10,7 @@ import ParityThreshold
 import FinitePPT
 import Penultimate
 import BernsteinBox
+import LOCCSchmidt
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -172,3 +173,15 @@ import BernsteinBox
 #print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernsteinPoly_nonneg_of_coeff_nonneg
 #print axioms IsotropicZeroErrorSchmidt.BernsteinBox.tensorBernsteinPoly_pos_of_coeff_pos
 #print axioms IsotropicZeroErrorSchmidt.BernsteinBox.bell_threshold_equiv_prod
+
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.kronOp_one
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.kronOp_mul
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.kronOp_conjTranspose
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.kronOp_mulVec_vecOfMat
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.kronOp_pureState_conj
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.hasSchmidtRankLe_mono
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.hasSchmidtRankLe_local_op
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_pure
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_mono
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_convex
+#print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_sep_kraus

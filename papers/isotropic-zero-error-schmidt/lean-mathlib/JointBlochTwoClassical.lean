@@ -592,7 +592,7 @@ theorem joint_bloch_quadratic_bound
                   rw [hdot_a, hdot_b, abs_mul, abs_mul, abs_of_nonneg hna_nonneg,
                     abs_of_nonneg hnb_nonneg]
             _ ≤ (Real.sqrt (normSq3 a) + Real.sqrt (normSq3 b)) * |dot3 bHat v| := by
-                  nlinarith only [hge, hna_nonneg]
+                  nlinarith only [hle, hna_nonneg]
             _ ≤ 1 * |dot3 bHat v| := by nlinarith only [hsumNorm, abs_nonneg (dot3 bHat v)]
             _ = |dot3 bHat v| := one_mul _
         have hx2_le : x ^ 2 / 4 ≤ r ^ 2 * (dot3 bHat v) ^ 2 := by
@@ -735,6 +735,7 @@ private lemma walshH_eq_cast (j : Fin 3) (i l : Fin 4) :
   congr 1
   · fin_cases z <;> fin_cases j <;> rfl
   · unfold walshSign walshSignInt
+    dsimp only
     split_ifs <;> norm_num
 
 /-- Walsh matrices `H₀, H₁, H₂` are symmetric and invariant under all 8 symmetries of

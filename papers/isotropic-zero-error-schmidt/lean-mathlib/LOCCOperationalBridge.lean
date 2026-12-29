@@ -115,6 +115,30 @@ private lemma rectKronOp_conjTranspose_mul {mA nA mB nB : Type*}
   rw [Finset.sum_mul_sum]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
 
+/-- Helper: rectangular matrix conjugation of a pure state. -/
+private lemma rect_mat_pureState_conj {m n : Type*} [Fintype n]
+    (M : Matrix m n ℂ) (x : n → ℂ) :
+    M * pureState x * Mᴴ = pureState (M.mulVec x) := by
+  ext p q
+  simp only [Matrix.mul_apply, pureState, Matrix.conjTranspose_apply,
+    Matrix.mulVec, dotProduct, star_sum, star_mul]
+  rw [Finset.sum_mul_sum]
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+
+/-- Helper: rectangular local product action on vectorized matrices. -/
+private lemma rectKronOp_mulVec_vecOfMat {mA nA mB nB : Type*}
+    [Fintype nA] [Fintype nB]
+    (A : Matrix mA nA ℂ) (B : Matrix mB nB ℂ) (X : Matrix nA nB ℂ) :
+    (rectKronOp A B).mulVec (vecOfMat X) = vecOfMat (A * X * Bᵀ) := by
+  ext ⟨i, j⟩
+  simp only [Matrix.mulVec, dotProduct, rectKronOp, vecOfMat, Fintype.sum_prod_type,
+    Matrix.mul_apply, Matrix.transpose_apply]
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => by ring
+
 /-- 1. Every 1-way LOCC protocol `(M, W)` is jointly trace-preserving (CPTP). -/
 theorem oneWayLOCC_is_cptp {r : ℕ} {mA nA mB nB : Type*}
     [Fintype mA] [Fintype nA] [Fintype mB] [Fintype nB]
@@ -156,39 +180,7 @@ theorem rectKronOp_pureState_conj {mA nA mB nB : Type*}
       pureState (vecOfMat (A * X * Bᵀ)) ∧
     HasSchmidtRankLe k (A * X * Bᵀ) := by
   constructor
-  · ext p q
-    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, rectKronOp,
-      pureState, vecOfMat, Matrix.transpose_apply, Fintype.sum_prod_type,
-      star_sum, star_mul]
-    have hL : ∑ a : nA, ∑ b : nB, (A p.1 a * B p.2 b) * X a b =
-        ∑ b : nB, (∑ a : nA, A p.1 a * X a b) * B p.2 b := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun a _ => by ring
-    have hR : ∑ c : nA, ∑ d : nB, star (A q.1 c) * star (B q.2 d) * star (X c d) =
-        ∑ d : nB, (∑ c : nA, star (A q.1 c) * star (X c d)) * star (B q.2 d) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun d _ => ?_
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun c _ => by ring
-    calc
-      ∑ c : nA, ∑ d : nB,
-          (∑ a : nA, ∑ b : nB, A p.1 a * B p.2 b * (X a b * star (X c d))) *
-          (star (A q.1 c) * star (B q.2 d))
-          = (∑ a : nA, ∑ b : nB, (A p.1 a * B p.2 b) * X a b) *
-            (∑ c : nA, ∑ d : nB, star (A q.1 c) * star (B q.2 d) * star (X c d)) := by
-            rw [Finset.sum_mul_sum]
-            refine Finset.sum_congr rfl fun c _ => ?_
-            rw [Finset.sum_mul_sum]
-            refine Finset.sum_congr rfl fun d _ => ?_
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun b _ => by ring
-      _ = (∑ b : nB, (∑ a : nA, A p.1 a * X a b) * B p.2 b) *
-          (∑ d : nB, (∑ c : nA, star (A q.1 c) * star (X c d)) * star (B q.2 d)) := by
-            rw [hL, hR]
+  · rw [rect_mat_pureState_conj, rectKronOp_mulVec_vecOfMat]
   · rcases hX with ⟨U, V, rfl⟩
     exact ⟨A * U, V * Bᵀ, by simp [Matrix.mul_assoc]⟩
 
@@ -240,7 +232,7 @@ theorem bellProj_isSchmidtNumberLe (k : ℕ) (hk : 0 < k) :
     IsSchmidtNumberLe k (bellProj k) := by
   refine ⟨1, fun _ => 1 / (k : ℝ), fun _ => (1 : Matrix (Fin k) (Fin k) ℂ),
     fun _ => by positivity,
-    fun _ => ⟨1, 1, by simp⟩, ?_⟩
+    fun _ => ⟨1, 1, (Matrix.mul_one 1).symm⟩, ?_⟩
   simp [bellProj_eq_smul_pureState_one]
 
 /-- Cyclic modular addition on `Fin k` for `0 < k`. -/
@@ -274,7 +266,8 @@ private lemma finSubMod_addMod (k : ℕ) (hk : 0 < k) (j a : Fin k) :
   · have hmod : (j.1 + a.1) % k = j.1 + a.1 - k := by
       have hlt : j.1 + a.1 - k < k := by omega
       have heq : j.1 + a.1 = (j.1 + a.1 - k) + k := by omega
-      rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt hlt]
+      conv_lhs => rw [heq]
+      rw [Nat.add_mod_right, Nat.mod_eq_of_lt hlt]
     rw [hmod]
     have h1 : j.1 + a.1 - k + k - j.1 = a.1 := by omega
     rw [h1, Nat.mod_eq_of_lt ha]
@@ -390,7 +383,7 @@ theorem oneWayLOCC_prepares_schmidt_pure {dA dB k : ℕ} (hk : 0 < k)
       rw [Finset.sum_eq_single i]
       · simp only [↓reduceIte, Complex.star_def, Complex.conj_ofReal]
         rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hlam_nonneg i)]
-      · intro r _ hr; simp [Ne.symm hr]
+      · intro r _ hr; simp [hr]
       · intro h; exact absurd (Finset.mem_univ _) h
     · simp only [hij, ↓reduceIte]
       refine Finset.sum_eq_zero fun r _ => ?_
@@ -433,8 +426,10 @@ theorem oneWayLOCC_prepares_schmidt_pure {dA dB k : ℕ} (hk : 0 < k)
       ((1 / (k : ℝ) : ℝ) : ℂ) • pureState (vecOfMat (UA * Dlam * UBᵀ)) := by
     intro a
     rw [Matrix.mul_smul, Matrix.smul_mul,
-      (rectKronOp_pureState_conj (M a) (W a) (1 : Matrix (Fin k) (Fin k) ℂ) ⟨1, 1, by simp⟩).1]
+      (rectKronOp_pureState_conj (M a) (W a) (1 : Matrix (Fin k) (Fin k) ℂ)
+        ⟨1, 1, (Matrix.mul_one 1).symm⟩).1]
     congr 2
+    apply congr_arg vecOfMat
     dsimp only [M, W]
     rw [Matrix.mul_one, Matrix.transpose_mul]
     calc
@@ -443,9 +438,8 @@ theorem oneWayLOCC_prepares_schmidt_pure {dA dB k : ℕ} (hk : 0 < k)
             simp only [Matrix.mul_assoc]
       _ = UA * Dlam * UBᵀ := by rw [hcyc.2.1 a, Matrix.mul_one]
   simp_rw [hterm]
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_smul_cast ℂ, smul_smul]
   have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-  rw [← smul_eq_mul, smul_smul]
   have hcoeff : (k : ℂ) * ((1 / (k : ℝ) : ℝ) : ℂ) = 1 := by
     push_cast
     field_simp [hk_ne]
@@ -531,7 +525,8 @@ theorem oneWayLOCC_prepares_schmidt_mixed {m dA dB k : ℕ} (hk : 0 < k)
           bellProj k *
           (rectKronOp (UA j * Dlam j * cycShift k hk a) (UB j * cycShift k hk a))ᴴ) := by
       intro a
-      rw [hsmul a, Matrix.smul_mul, Matrix.conjTranspose_smul, Matrix.mul_smul, smul_smul]
+      rw [hsmul a, Matrix.smul_mul, Matrix.conjTranspose_smul, Matrix.mul_smul,
+        Matrix.smul_mul, smul_smul]
       congr 1
       simp only [Complex.star_def, Complex.conj_ofReal]
       rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hp_nonneg j)]
@@ -541,21 +536,27 @@ theorem oneWayLOCC_prepares_schmidt_mixed {m dA dB k : ℕ} (hk : 0 < k)
 
 /-- Helper: algebraic 2-term Cauchy–Schwarz inequality without square roots. -/
 private lemma two_term_cs_step (k : ℕ) {x y a b : ℝ}
-    (hx : 0 ≤ x) (hy : 0 ≤ y) (hb : 0 ≤ b)
+    (_hx : 0 ≤ x) (_hy : 0 ≤ y) (hb : 0 ≤ b)
     (hxa : x ^ 2 ≤ a) (hyb : y ^ 2 ≤ (k : ℝ) * b) :
     (x + y) ^ 2 ≤ ((k : ℝ) + 1) * (a + b) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
-  · have hy0 : y = 0 := by nlinarith
+  · simp only [Nat.cast_zero, zero_mul] at hyb
+    have hy0 : y = 0 := by nlinarith
     subst hy0
-    nlinarith
+    simp only [Nat.cast_zero, zero_add, add_zero, one_mul]
+    linarith
   · have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
     have hid : (k : ℝ) * (((k : ℝ) + 1) * (a + b) - (x + y) ^ 2) =
         (k : ℝ) * ((k : ℝ) + 1) * (a - x ^ 2) +
         ((k : ℝ) + 1) * ((k : ℝ) * b - y ^ 2) +
         ((k : ℝ) * x - y) ^ 2 := by ring
+    have h1 : 0 ≤ (k : ℝ) * ((k : ℝ) + 1) * (a - x ^ 2) :=
+      mul_nonneg (by positivity) (by linarith)
+    have h2 : 0 ≤ ((k : ℝ) + 1) * ((k : ℝ) * b - y ^ 2) :=
+      mul_nonneg (by positivity) (by linarith)
+    have h3 : 0 ≤ ((k : ℝ) * x - y) ^ 2 := sq_nonneg _
     have hnn : 0 ≤ (k : ℝ) * (((k : ℝ) + 1) * (a + b) - (x + y) ^ 2) := by
-      rw [hid]
-      nlinarith [sq_nonneg ((k : ℝ) * x - y)]
+      rw [hid]; linarith
     nlinarith
 
 /-- 8. Unconditional Terhal–Horodecki pure-state bound (no `Aᴴ * A = 1` assumption):
@@ -565,7 +566,7 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
     {k : ℕ} (X : Matrix ι ι ℂ) (hX : HasSchmidtRankLe k X) :
     ‖Matrix.trace X‖ ^ 2 ≤ (k : ℝ) * (Matrix.trace (Xᴴ * X)).re := by
   rcases hX with ⟨U, V, rfl⟩
-  induction k generalizing U V with
+  induction k with
   | zero =>
     have hUV : U * V = 0 := by
       ext i j
@@ -587,7 +588,7 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
       let V' : Matrix (Fin k) ι ℂ := fun r j => V r.succ j
       have hEq : U * V = U' * V' := by
         ext i j
-        simp only [Matrix.mul_apply, Fin.sum_univ_succ, U', V']
+        rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_succ]
         have hzi : U i 0 = 0 := hu0 i
         rw [hzi, zero_mul, zero_add]
       rw [hEq]
@@ -608,7 +609,9 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
             abs_of_pos (inv_pos.mpr hs_pos)]
           ring
         simp_rw [hterm]
-        rw [← Finset.mul_sum, ← hs_sq]
+        rw [← Finset.mul_sum]
+        change (s ^ 2)⁻¹ * normSqU0 = 1
+        rw [← hs_sq]
         field_simp [hs_pos.ne']
       have he_inner : ∑ i : ι, star (e i) * e i = 1 := by
         have hterm : ∀ i : ι, star (e i) * e i = ((‖e i‖ ^ 2 : ℝ) : ℂ) := fun i => by
@@ -623,8 +626,9 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
       let X' : Matrix ι ι ℂ := U'' * V'
       have hdecomp : U * V = Emat + X' := by
         ext i j
-        simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_succ,
-          Emat, X', U'', V', w, mul_add, Finset.mul_sum, sub_mul]
+        rw [Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_succ]
+        dsimp only [Emat, X', U'', V', w]
+        simp only [mul_add, Finset.mul_sum, sub_mul]
         have hes : e i * ((s : ℝ) : ℂ) = u0 i := by
           dsimp only [e]
           rw [mul_comm (((s⁻¹ : ℝ) : ℂ)) (u0 i), mul_assoc, ← Complex.ofReal_mul,
@@ -649,8 +653,13 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
         exact sub_self (c r)
       have horth_X' : Ematᴴ * X' = 0 := by
         ext a b
-        simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Emat, X',
-          Matrix.zero_apply, star_mul]
+        rw [Matrix.mul_apply, Matrix.zero_apply]
+        have hterm : ∀ i : ι, Ematᴴ a i * X' i b =
+            star (e i) * star (w a) * ∑ r : Fin k, U'' i r * V' r b := fun i => by
+          rw [Matrix.conjTranspose_apply, Matrix.mul_apply]
+          dsimp only [Emat, X']
+          rw [star_mul, mul_comm (star (w a)) (star (e i))]
+        simp_rw [hterm]
         have hswap :
             ∑ i : ι, star (e i) * star (w a) * ∑ r : Fin k, U'' i r * V' r b =
             star (w a) * ∑ r : Fin k, (∑ i : ι, star (e i) * U'' i r) * V' r b := by
@@ -677,7 +686,7 @@ theorem unconditional_terhal_horodecki_pure {ι : Type*} [Fintype ι] [Decidable
         rw [hE, he_norm_sq, one_mul]
       have hE_tr : ‖Matrix.trace Emat‖ ^ 2 ≤ ∑ j : ι, ‖w j‖ ^ 2 := by
         have htri : ‖Matrix.trace Emat‖ ≤ ∑ i : ι, ‖e i‖ * ‖w i‖ := by
-          simp only [Matrix.trace, Matrix.diag_apply, Emat]
+          simp only [Matrix.trace, Emat]
           calc
             ‖∑ i : ι, e i * w i‖ ≤ ∑ i : ι, ‖e i * w i‖ := norm_sum_le _ _
             _ = ∑ i : ι, ‖e i‖ * ‖w i‖ := Finset.sum_congr rfl fun i _ => norm_mul _ _
@@ -715,8 +724,15 @@ theorem unconditional_terhal_horodecki_mixed (d k : ℕ) (hd : 0 < d)
     Matrix.trace_smul, smul_eq_mul,
     Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
     Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
-    trace_mul_pureState, BellOverlap.bell_overlap_eq_trace_norm_sq, Complex.ofReal_re,
-    trace_pureState_vecOfMat_re]
+    trace_mul_pureState, trace_pureState_vecOfMat_re]
+  have hbell :
+      (star (vecOfMat (X j)) ⬝ᵥ (bellProj d).mulVec (vecOfMat (X j))).re =
+        ‖Matrix.trace (X j)‖ ^ 2 / (d : ℝ) := by
+    have h := BellOverlap.bell_overlap_eq_trace_norm_sq d (X j)
+    change (star (fun p : Fin d × Fin d => X j p.1 p.2) ⬝ᵥ
+      (bellProj d).mulVec (fun p : Fin d × Fin d => X j p.1 p.2)).re = _
+    rw [h, Complex.ofReal_re]
+  rw [hbell]
   have hpure := unconditional_terhal_horodecki_pure (X j) (hr j)
   have hdiv : ‖Matrix.trace (X j)‖ ^ 2 / (d : ℝ) ≤
       ((k : ℝ) / (d : ℝ)) * (Matrix.trace ((X j)ᴴ * X j)).re := by
@@ -799,7 +815,9 @@ private lemma hasSchmidtRankLe_diagonal_of_support {D k : ℕ}
       refine Finset.sum_eq_zero fun r _ => ?_
       by_cases hlt : r.1 < s.card
       · by_cases hxe : x = (e ⟨r.1, hlt⟩).1
-        · simp [U, V, hlt, hxe, hv0]
+        · dsimp only [U, V]
+          simp only [hlt, ↓reduceDIte, hxe, ↓reduceIte, mul_one]
+          rw [← hxe, hv0]
         · simp [U, V, hlt, hxe]
       · simp [U, V, hlt]
   · simp only [hxy, ↓reduceIte]
@@ -868,11 +886,13 @@ theorem twirl_preserves_isSchmidtNumberLe {m d k : ℕ}
   have htw : twirl p U ρ = krausMap (fun a => kronOp (A a) (B a)) ρ := by
     unfold twirl krausMap
     refine Finset.sum_congr rfl fun a _ => ?_
+    dsimp only
     have hK : kronOp (A a) (B a) = ((Real.sqrt (p a) : ℝ) : ℂ) • kronConj (U a) := by
       ext x y
       simp only [kronOp, kronConj, A, B, Matrix.smul_apply, Matrix.map_apply,
         smul_eq_mul, mul_assoc]
-    rw [hK, Matrix.smul_mul, Matrix.conjTranspose_smul, Matrix.mul_smul, smul_smul]
+    rw [hK, Matrix.smul_mul, Matrix.conjTranspose_smul, Matrix.mul_smul,
+      Matrix.smul_mul, smul_smul]
     congr 1
     simp only [Complex.star_def, Complex.conj_ofReal]
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hp_nonneg a)]
@@ -900,6 +920,7 @@ theorem bipartiteTensor_isSchmidtNumberLe_mul {nA₁ nB₁ nA₂ nB₂ : Type*}
     refine ⟨fun a r => U₁ a.1 (ek r).1 * U₂ a.2 (ek r).2,
       fun r b => V₁ (ek r).1 b.1 * V₂ (ek r).2 b.2, ?_⟩
     ext a b
+    dsimp only
     rw [hX₁, hX₂]
     simp only [Matrix.mul_apply]
     symm
@@ -940,6 +961,7 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
     · rcases hr j with ⟨U, V, hXj⟩
       refine ⟨fun a r => U (e.symm a) r, fun r b => V r (e.symm b), ?_⟩
       ext a b
+      dsimp only
       rw [hXj]
       rfl
     · ext p q
@@ -951,11 +973,8 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
           Matrix.trace (isoState d₁ F₁) * Matrix.trace (isoState d₂ F₂) := by
       simp only [Matrix.trace, Matrix.diag_apply, bipartiteTensor, Fintype.sum_prod_type]
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun a₁ _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun b₁ _ => ?_
+      refine Finset.sum_congr rfl fun a₁ _ => Finset.sum_congr rfl fun a₂ _ => ?_
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun a₂ _ => Finset.sum_congr rfl fun b₂ _ => rfl
     have hreindex : Matrix.trace ρ =
         Matrix.trace (bipartiteTensor (isoState d₁ F₁) (isoState d₂ F₂)) := by
       simp only [Matrix.trace, Matrix.diag_apply, ρ]
@@ -977,8 +996,7 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
       have h2 : (q.1 = q.2) ↔ (e.symm q.1).1 = (e.symm q.2).1 ∧ (e.symm q.1).2 = (e.symm q.2).2 := by
         rw [← Prod.ext_iff, Equiv.apply_eq_iff_eq]
       by_cases hp : p.1 = p.2 <;> by_cases hq : q.1 = q.2
-      · have hp' := h1.mp hp; have hq' := h2.mp hq
-        simp only [hp, hq, hp'.1, hp'.2, hq'.1, hq'.2, ↓reduceIte, star_one, mul_one]
+      · simp only [hp, hq, ↓reduceIte, star_one, mul_one]
         push_cast
         ring
       · have hq' : ¬((e.symm q.1).1 = (e.symm q.2).1 ∧ (e.symm q.1).2 = (e.symm q.2).2) :=
@@ -1006,7 +1024,8 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
         Matrix.trace (bellProj (d₁ * d₂) * ρ) =
           Matrix.trace (bipartiteTensor (bellProj d₁) (bellProj d₂) *
             bipartiteTensor (isoState d₁ F₁) (isoState d₂ F₂)) := by
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, ρ]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+      dsimp only [ρ]
       simp_rw [hbell_eq]
       let ep := Equiv.prodCongr e.symm e.symm
       rw [Fintype.sum_equiv ep _ (fun p =>
@@ -1028,17 +1047,13 @@ theorem bipartiteTensor_isoState_schmidt_lower_bound (d₁ d₂ k : ℕ)
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, bipartiteTensor,
         Fintype.sum_prod_type]
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun a₁ _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun b₁ _ => ?_
+      refine Finset.sum_congr rfl fun a₁ _ => Finset.sum_congr rfl fun a₂ _ => ?_
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun a₂ _ => Finset.sum_congr rfl fun b₂ _ => ?_
+      refine Finset.sum_congr rfl fun b₁ _ => Finset.sum_congr rfl fun b₂ _ => ?_
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun c₁ _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun d₁' _ => ?_
+      refine Finset.sum_congr rfl fun c₁ _ => Finset.sum_congr rfl fun c₂ _ => ?_
       rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun c₂ _ => Finset.sum_congr rfl fun d₂' _ => by ring
+      refine Finset.sum_congr rfl fun d₁' _ => Finset.sum_congr rfl fun d₂' _ => by ring
     rw [hreindex, hmul_tr, isoState_fidelity d₁ hd₁_pos F₁, isoState_fidelity d₂ hd₂_pos F₂,
       Complex.ofReal_mul]
   have h := unconditional_terhal_horodecki_mixed (d₁ * d₂) k hd_pos ρ hρ_SN

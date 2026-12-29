@@ -22,7 +22,8 @@ jobs:
     defaults:
       run:
         working-directory: papers/isotropic-zero-error-schmidt/lean-mathlib
-    steps:\n      - name: Checkout repository
+    steps:
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Lean 4.36.0 and Mathlib cache

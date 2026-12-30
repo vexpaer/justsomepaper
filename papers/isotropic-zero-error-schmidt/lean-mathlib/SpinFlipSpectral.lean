@@ -88,15 +88,15 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
       intro c
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
       congr 1
-        have hsub : Finset.univ.filter (fun i : Fin N => i.1 ≤ c.1) =
-            (Finset.range (c.1 + 1)).attach.image (fun p => ⟨p.1, by
-              have hp := Finset.mem_range.mp p.2; omega⟩) := by
-          ext i
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
-            Finset.mem_attach, Subtype.exists, Finset.mem_range]
-          constructor
-          · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
-          · rintro ⟨m, hm, rfl⟩; dsimp; omega
+      have hsub : Finset.univ.filter (fun i : Fin N => i.1 ≤ c.1) =
+          (Finset.range (c.1 + 1)).attach.image (fun p => ⟨p.1, by
+            have hp := Finset.mem_range.mp p.2; omega⟩) := by
+        ext i
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+          Finset.mem_attach, Subtype.exists, Finset.mem_range]
+        constructor
+        · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
+        · rintro ⟨m, hm, rfl⟩; dsimp; omega
       rw [hsub, Finset.card_image_of_injective]
       · simp
       · intro p q hpq
@@ -369,7 +369,6 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
   have hU_left : Uᴴ * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hX.eigenvectorUnitary.2
   have hU_right : U * Uᴴ = 1 := Matrix.mem_unitaryGroup_iff.mp hX.eigenvectorUnitary.2
   have hspec : X = U * Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ)) * Uᴴ := by
-    rw [Matrix.mul_assoc]
     simpa [U, Matrix.star_eq_conjTranspose, Function.comp_def] using hX.spectral_theorem
   let D_X : Matrix ι ι ℂ := Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ))
   let D_L : Matrix ι ι ℂ := Matrix.diagonal (fun u => (l u : ℂ))
@@ -424,7 +423,7 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
           Complex.re_sum]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun z _ => ?_
-        have hsq : star (A y z) * A y z = ((‖A y z‖ ^ 2 : ℝ) : ℂ) := by
+        have hsq : star (A z y) * A z y = ((‖A z y‖ ^ 2 : ℝ) : ℂ) := by
           rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
         rw [hsq, Complex.ofReal_re]
       rw [hnorm_tr (X - D_L), hnorm_tr ((X - D_L) * U)]

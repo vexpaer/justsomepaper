@@ -195,7 +195,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         · simp [w, hks, pauli1, hk]
     have htr : ((P * pauli4 w).trace).re =
         ∑ x : Q4, (P x x).re * ∏ k ∈ S_sites, zVec x k := by
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, map_sum]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · rw [hdiag_w x x]; simp
@@ -432,7 +432,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         have h := congr_fun (congr_fun hPH x) y
         simpa [Matrix.conjTranspose_apply] using h.symm
       rw [hxy]
-    rw [h1, map_sum]
+    rw [h1, Complex.re_sum]
     refine Finset.sum_nonneg fun y _ => ?_
     have : star (P y x) * P y x = ((‖P y x‖ ^ 2 : ℝ) : ℂ) := by
       rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
@@ -452,7 +452,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         simpa [Matrix.conjTranspose_apply] using h.symm
       rw [hxy]
     have hnn : 0 ≤ ((1 - P) x x).re := by
-      rw [h1, map_sum]
+      rw [h1, Complex.re_sum]
       refine Finset.sum_nonneg fun y _ => ?_
       have : star ((1 - P) y x) * (1 - P) y x = ((‖(1 - P) y x‖ ^ 2 : ℝ) : ℂ) := by
         rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
@@ -487,7 +487,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     intro k
     have hdiag : ((P * pauliSiteN 4 (π k) 3).trace).re =
         ∑ x : Q4, (P x x).re * zVec x (π k) := by
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, map_sum]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · have hpk : pauliSiteN 4 (π k) 3 x x = ((zVec x (π k) : ℝ) : ℂ) := by
@@ -628,7 +628,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     have hZ4_diff : |E_mass - O_mass| = |((P * pauli4 Z4).trace).re| := by
       have hdiagZ4 : ((P * pauli4 Z4).trace).re =
           ∑ x : Q4, (P x x).re * (zVec x 0 * zVec x 1 * zVec x 2 * zVec x 3) := by
-        simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, map_sum]
+        simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [Finset.sum_eq_single x]
         · have hxx : pauli4 Z4 x x = ((zVec x 0 * zVec x 1 * zVec x 2 * zVec x 3 : ℝ) : ℂ) := by

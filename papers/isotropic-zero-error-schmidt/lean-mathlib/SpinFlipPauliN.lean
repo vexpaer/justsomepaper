@@ -319,7 +319,7 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
       have hentry := congr_fun (congr_fun hU_left i) i
       simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at hentry
       have hre := congrArg Complex.re hentry
-      simp only [Complex.one_re, map_sum] at hre
+      simp only [Complex.one_re, Complex.re_sum] at hre
       rw [← hre]
       refine Finset.sum_congr rfl fun x _ => ?_
       have hsq : star (v x) * v x = ((‖v x‖ ^ 2 : ℝ) : ℂ) := by

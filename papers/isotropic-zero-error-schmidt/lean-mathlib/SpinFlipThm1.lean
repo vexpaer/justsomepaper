@@ -570,7 +570,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           Matrix.trace_diagonal]
       rw [hQtr] at htrC
       have hre := congrArg Complex.re htrC
-      simp only [Complex.natCast_re, map_sum, Complex.ofReal_re] at hre
+      simp only [Complex.natCast_re, Complex.re_sum, Complex.ofReal_re] at hre
       exact hre.symm
     have hc1 : (Finset.univ.filter (fun i : QN n => hQh.eigenvalues i = 1)).card = s := by
       have hsum_eq : ∑ i : QN n, hQh.eigenvalues i =
@@ -667,7 +667,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
     have hsum_le : (r : ℝ) ≤ (2 ^ n : ℕ) := by
       rw [hPtr] at htrC
       have hre := congrArg Complex.re htrC
-      simp only [Complex.natCast_re, map_sum, Complex.ofReal_re] at hre
+      simp only [Complex.natCast_re, Complex.re_sum, Complex.ofReal_re] at hre
       calc (r : ℝ) = ∑ i : QN n, hPh.eigenvalues i := hre
         _ ≤ ∑ _i : QN n, (1 : ℝ) := Finset.sum_le_sum fun i _ => hle1 i
         _ = (2 ^ n : ℕ) := by simp [hcardQN]

@@ -178,3 +178,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 [Paper and exact audit](rank-five-reweighted-symmetry-gap/). New reweighted profile A1−(9/8)A3−(87/20)A4 ≤ 57839/2072 for arbitrary nonscalar product-unitary support symmetry. Exact three-site parameter cover (122,031 nodes; independent unexpanded cover 114,627 nodes) and positive Bell transfer improve the all-symmetry restricted fidelity gap to F<f−1.8e−7, 180/19 times the preceding 1.9e−8. At F≥f−1e−7 mean squared spectral-pinching leakage >0.000264. Ma #15494 structural lemmas and initial symmetry theorem explicitly credited; no unrestricted endpoint proof, Lean, release, or external review. O/91 remains provisional (23/23/18/14/8/5).
 
+## December 31 — Quantitative single-site nonattainment
+
+[Paper and exact audit](rank-five-single-site-nonattainment/). Quantitative nonattainment strengthens the all-product-symmetry reweighted cap by 17/5000 via near-equality contradictions for single-site splits (1,4) and (2,3), propagating through the existing symmetry rounding. Restricted gap F<f−1.98e−7 (previous 1.8e−7); endpoint mean spectral-pinching leakage >0.000612; 20,418 exact comparisons. Ma #15494 and prior geometry credited; unrestricted endpoint remains open, no new Lean or external review. Provisional O/91 unchanged (23/23/18/14/8/5).
+

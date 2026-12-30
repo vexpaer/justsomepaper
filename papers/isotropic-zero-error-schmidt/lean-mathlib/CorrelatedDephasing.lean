@@ -154,6 +154,7 @@ private lemma validPrincipals_nonempty {n : ℕ} {μ : Finset (Fin n) → ℝ} (
   rcases hne with ⟨S, hS⟩
   exact ⟨S, Finset.mem_filter.mpr ⟨hS, Finset.subset_univ S⟩⟩
 
+open Classical in
 private lemma validDownsets_nonempty {n : ℕ} {μ : Finset (Fin n) → ℝ} (hμ : IsProbLaw μ) :
     (validDownsets μ).Nonempty := by
   refine ⟨supportSet μ, ?_⟩
@@ -161,6 +162,7 @@ private lemma validDownsets_nonempty {n : ℕ} {μ : Finset (Fin n) → ℝ} (h�
   exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr Finset.Subset.rfl,
     supportSet_nonempty hμ, Finset.Subset.rfl, fun _ _ _ hT _ => hT⟩
 
+open Classical in
 private lemma mem_validDownsets {n : ℕ} {μ : Finset (Fin n) → ℝ}
     {I : Finset (Finset (Fin n))} :
     I ∈ validDownsets μ ↔ I ⊆ supportSet μ ∧ I.Nonempty ∧ IsDownsetOn (supportSet μ) I := by
@@ -781,10 +783,8 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               · have h0 := (Finset.mem_filter.mp hyz).2 i hiS
                 simp only [Pi.sub_apply] at h0
                 simp [sub_eq_zero.mp h0]
-            have hcond : (∀ i ∉ A, y i = 0) ∧ (∀ i ∉ A, z i = 0) ∧ S ⊆ A ∧ y - z ∈ coordSubgroup d S :=
-              ⟨hyA, hzA, hSA, hyz⟩
-            simp only [hcond, ↓reduceIte, hprod1, one_mul, c]
-            ring
+            rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨hyA, hzA, hSA, hyz⟩), hprod1, one_mul]
+            dsimp only [c]; ring
           · have hprod0 : ∏ i ∈ A, (if i ∈ S ∨ y i = z i then (1 : ℂ) else 0) = 0 := by
               simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and,
                 not_forall] at hyz
@@ -990,7 +990,7 @@ private lemma altPathEnd_append {U V : Type*} (v₀ : V) (L₁ L₂ : List (U ×
 
 private lemma isAltPath_get {U V : Type*} {f : U → V → ℝ} {E : U → V → Prop}
     {v₀ : V} {L : List (U × V)} (hL : IsAltPath f E v₀ L) (i : Fin L.length) :
-    let vPrev : V := if h0 : i.1 = 0 then v₀ else (L[i.1 - 1]'(by omega)).2
+    let vPrev : V := if _h0 : i.1 = 0 then v₀ else (L[i.1 - 1]'(by omega)).2
     E (L[i.1]).1 vPrev ∧ 0 < f (L[i.1]).1 (L[i.1]).2 := by
   induction L generalizing v₀ with
   | nil => exact Fin.elim0 i
@@ -1386,6 +1386,7 @@ For any probability law `μ` on masks with `d i ≥ 2`:
 1. There exists an integer `k < 2 L_+` with `HasFactorWidthLe k (maskKernel d μ)`.
 2. For any integer `k ≥ L_+` divisible by every subgroup order `m(V) < L_+` in `supportSet μ`,
    `HasFactorWidthLe k (maskKernel d μ)`. -/
+set_option maxHeartbeats 800000 in
 theorem thm_downsets_upper_bound {n : ℕ}
     (d : Fin n → ℕ) [∀ i, NeZero (d i)] (hd : ∀ i, 2 ≤ d i)
     (μ : Finset (Fin n) → ℝ) (hμ : IsProbLaw μ) :
@@ -1556,7 +1557,7 @@ theorem thm_downsets_upper_bound {n : ℕ}
         refine Finset.sum_subset (Finset.subset_univ P) fun S _ hnot => ?_
         simp only [P, supportSet, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnot
         have h0 : μ S = 0 := le_antisymm hnot (hμ.1 S)
-        simp [h0]
+        rw [h0, Complex.ofReal_zero, zero_mul]
       have hU_eq : ∑ V : U, (μ V.1 : ℂ) * subgroupKernel d V.1 x y =
           ∑ S ∈ P.filter (fun S => (subgroupOrder d S : ℝ) < L),
             (μ S : ℂ) * subgroupKernel d S x y := by
@@ -2536,7 +2537,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       unfold maskLPlus; simp only [hneA, hneB, ↓reduceDIte]
       apply le_antisymm
       · refine Finset.sup'_le hneA _ fun I hI => ?_
-        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+        rw [mem_validDownsets] at hI
         rcases hI with ⟨_, hIne, hIdown⟩
         let J := I.image eMask
         have hcond_eq : condAvg (iterDim d (N + 1)) (iterMaskLaw μ (N + 1)) I =
@@ -2548,7 +2549,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
           · rw [Finset.sum_image (fun _ _ _ _ h => eMask.injective h)]; rfl
         rw [hcond_eq]
         refine Finset.le_sup' (f := fun J' => condAvg _ _ J') ?_
-        refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, hIne.image _, ?_, ?_⟩
+        refine mem_validDownsets.mpr ⟨?_, hIne.image _, ?_, ?_⟩
         · intro T hT; rcases Finset.mem_image.mp hT with ⟨S, hS, rfl⟩
           exact (hsupp_eq S).mp (hIdown.1 hS)
         · intro T hT; rcases Finset.mem_image.mp hT with ⟨S, hS, rfl⟩
@@ -2558,7 +2559,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
           refine Finset.mem_image.mpr ⟨eMask.symm U, hIdown.2 S hS (eMask.symm U)
             ((hsupp_eq _).mpr (by simpa using hUP)) ((hsub_iff _ S).mpr (by simpa using hUT)), by simp⟩
       · refine Finset.sup'_le hneB _ fun J hJ => ?_
-        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hJ
+        rw [mem_validDownsets] at hJ
         rcases hJ with ⟨_, hJne, hJdown⟩
         let I := J.image eMask.symm
         have hcond_eq : condAvg (Fin.append (iterDim d N) d) (prodMaskLaw (iterMaskLaw μ N) μ) J =
@@ -2571,7 +2572,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
             refine Finset.sum_congr rfl fun T _ => (hlaw_symm T).symm
         rw [hcond_eq]
         refine Finset.le_sup' (f := fun I' => condAvg _ _ I') ?_
-        refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, hJne.image _, ?_, ?_⟩
+        refine mem_validDownsets.mpr ⟨?_, hJne.image _, ?_, ?_⟩
         · intro S hS; rcases Finset.mem_image.mp hS with ⟨T, hT, rfl⟩
           exact (hsupp_eq _).mpr (by simpa using hJdown.1 hT)
         · intro S hS; rcases Finset.mem_image.mp hS with ⟨T, hT, rfl⟩
@@ -3182,8 +3183,9 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
       · subst hba
         simp only [e, Equiv.coe_fn_mk, Fin.cons_zero, ↓reduceIte]
         have htail : ∀ tail : Fin (m + 1) → Bool,
-            (∏ i : Fin (m + 1), P0 ((Fin.cons b tail) i.castSucc) ((Fin.cons b tail) i.succ)) *
-            (∏ i : Fin (m + 1), if (Fin.cons b tail) i.succ then d else 1) =
+            (∏ i : Fin (m + 1), P0 ((Fin.cons (α := fun _ => Bool) b tail) i.castSucc)
+              ((Fin.cons (α := fun _ => Bool) b tail) i.succ)) *
+            (∏ i : Fin (m + 1), if (Fin.cons (α := fun _ => Bool) b tail) i.succ = true then d else 1) =
             ∑ c : Bool, if tail 0 = c then
               P0 b c * (if c then d else 1) *
               ((∏ i : Fin m, P0 (tail i.castSucc) (tail i.succ)) *
@@ -3199,11 +3201,11 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
           have h2 : ∀ i : Fin m,
               (if ((Fin.cons (α := fun _ => Bool) b tail) i.succ.succ = true) then d else (1 : ℝ)) =
               (if (tail i.succ = true) then d else 1) := fun i => rfl
-          simp_rw [Fin.castSucc_zero, h1, h2]
+          rw [Finset.prod_congr rfl (fun i _ => h1 i), Finset.prod_congr rfl (fun i _ => h2 i)]
           change (P0 b (tail 0) * ∏ i : Fin m, P0 (tail i.castSucc) (tail i.succ)) *
-              ((if tail 0 then d else 1) * ∏ i : Fin m, if tail i.succ then d else 1) = _
+              ((if tail 0 = true then d else 1) * ∏ i : Fin m, if tail i.succ = true then d else 1) = _
           cases ht : tail 0 <;> simp [ht] <;> ring
-        simp_rw [htail]
+        rw [Finset.sum_congr rfl fun tail _ => htail tail]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun c _ => ?_
         rw [Finset.mul_sum]
@@ -3420,13 +3422,13 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
                 have hcond : ¬ (x = w ∧ u = u) := fun h => hxw h.1
                 rw [ite_eq_right_iff.mpr (fun h => absurd h hcond), zero_mul,
                   ite_eq_right_iff.mpr (fun h => absurd h hwx)]
-            simp_rw [hite]
+            rw [Finset.sum_congr rfl fun w _ => hite w]
             rw [Finset.sum_ite_eq']
             exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ x))
           · rw [ite_eq_right_iff.mpr (fun h => absurd h huy)]
             refine Finset.sum_eq_zero fun w _ => ?_
             rw [ite_eq_right_iff.mpr (fun h => absurd h.2 huy), zero_mul]
-        simp_rw [hinner]
+        rw [Finset.sum_congr rfl fun u _ => hinner u]
         rw [Finset.sum_ite_eq']
         exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ y))
       rw [hsum]; ring

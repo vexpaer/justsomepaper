@@ -994,8 +994,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
         rw [Finset.sum_eq_single y]
         · rw [Finset.sum_eq_single x]
-          · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
-              by_cases hxy : x = y <;> simp_all
+          · by_cases hx : x 0 = false ∧ x 1 = false
+            · by_cases hy : y 0 = false ∧ y 1 = false
+              · by_cases hxy : x = y <;> simp [hx, hy, hxy]
+              · simp [hy]
+            · simp [hx]
           · intro z _ hz; simp [Ne.symm hz]
           · intro h; exact absurd (Finset.mem_univ x) h
         · intro z _ hz; simp [hz]
@@ -1015,8 +1018,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
         rw [Finset.sum_eq_single y]
         · rw [Finset.sum_eq_single x]
-          · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
-              simp_all
+          · by_cases hx : x 0 = false ∧ x 1 = false
+            · simp [hx]
+            · by_cases hy : y 0 = false ∧ y 1 = false
+              · simp [hy]
+              · simp [hx, hy]
           · intro z _ hz; simp [Ne.symm hz]
           · intro h; exact absurd (Finset.mem_univ x) h
         · intro z _ hz; simp [hz]
@@ -1025,30 +1031,30 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hsf_psd : ∀ N : M4, ∃ M : M4, spinFlipN 4 (Nᴴ * N) = Mᴴ * M ∧
           ((Mᴴ * M).trace).re = ((Nᴴ * N).trace).re := by
         intro N
-        let M : M4 := (fun x y => star (N x y)) * Y_all 4
+        let Nbar : M4 := Matrix.of fun x y => star (N x y)
+        let M : M4 := Nbar * Y_all 4
+        have hYH : (Y_all 4)ᴴ = Y_all 4 := pauliN_herm 4 _
+        have h1 : (Nᴴ * N)ᵀ = Nᵀ * Nbar := by
+          ext x y
+          simp only [Matrix.transpose_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, Nbar,
+            Matrix.of_apply]
+          exact Finset.sum_congr rfl fun z _ => mul_comm _ _
+        have h2 : Nbarᴴ = Nᵀ := by
+          ext x y
+          simp only [Matrix.conjTranspose_apply, Matrix.transpose_apply, Nbar, Matrix.of_apply,
+            star_star]
         refine ⟨M, ?_, ?_⟩
-        · unfold spinFlipN M
-          have hYH : (Y_all 4)ᴴ = Y_all 4 := pauliN_herm 4 _
-          have h1 : (Nᴴ * N)ᵀ = Nᵀ * (fun x y => star (N x y)) := by
-            ext x y; simp only [Matrix.transpose_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-            rw [Finset.sum_congr rfl fun z _ => mul_comm _ _]
-          have h2 : (fun x y => star (N x y))ᴴ = Nᵀ := by
-            ext x y; simp [Matrix.conjTranspose_apply, Matrix.transpose_apply]
+        · unfold spinFlipN
+          dsimp only [M]
           rw [h1, Matrix.conjTranspose_mul, hYH, h2, Matrix.mul_assoc]
-        · unfold spinFlipN M
-          have hYH : (Y_all 4)ᴴ = Y_all 4 := pauliN_herm 4 _
-          have h2 : (fun x y => star (N x y))ᴴ = Nᵀ := by
-            ext x y; simp [Matrix.conjTranspose_apply, Matrix.transpose_apply]
-          have h1 : (Nᴴ * N)ᵀ = Nᵀ * (fun x y => star (N x y)) := by
-            ext x y; simp only [Matrix.transpose_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-            rw [Finset.sum_congr rfl fun z _ => mul_comm _ _]
-          have htr : (((fun x y => star (N x y)) * Y_all 4)ᴴ * ((fun x y => star (N x y)) * Y_all 4)).trace =
-              (Nᴴ * N).trace := by
+        · dsimp only [M]
+          have htr : ((Nbar * Y_all 4)ᴴ * (Nbar * Y_all 4)).trace = (Nᴴ * N).trace := by
             rw [Matrix.conjTranspose_mul, hYH, h2]
-            calc (Y_all 4 * Nᵀ * ((fun x y => star (N x y)) * Y_all 4)).trace
-                = (Y_all 4 * (Nᵀ * (fun x y => star (N x y))) * Y_all 4).trace := by simp [Matrix.mul_assoc]
+            calc (Y_all 4 * Nᵀ * (Nbar * Y_all 4)).trace
+                = (Y_all 4 * (Nᵀ * Nbar) * Y_all 4).trace := by simp [Matrix.mul_assoc]
               _ = ((Nᴴ * N)ᵀ * (Y_all 4 * Y_all 4)).trace := by
-                  rw [← h1, Matrix.mul_assoc (Y_all 4), Matrix.trace_mul_comm (Y_all 4), ← Matrix.mul_assoc]
+                  rw [← h1, Matrix.mul_assoc (Y_all 4), Matrix.trace_mul_comm (Y_all 4),
+                    ← Matrix.mul_assoc]
               _ = (Nᴴ * N).trace := by rw [Y_all_sq, Matrix.mul_one, Matrix.trace_transpose]
           rw [htr]
       -- `Y_all 4` entry formula: nonzero iff `y = fun k => !(x k)`
@@ -1079,7 +1085,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
               have hAu : Amat u v = 0 := by
                 simp only [Amat, T00, maskMat, Matrix.neg_apply, isCore, Bool.and_eq_true,
                   Bool.not_eq_true'] at hxcore ⊢
-                have hu0 : u 0 = true := by have := hu 0; rw [hxcore.1] at this; cases u 0 <;> simp_all
+                have hu0 : u 0 = true := by
+                  have h0 := hu 0; rw [hxcore.1] at h0; simpa using h0.symm
                 simp [hu0]
               rw [hAu, mul_zero]
           rw [hsf0, mul_zero]
@@ -1096,8 +1103,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           Bool.and_eq_true]
         rw [Finset.sum_eq_single y]
         · rw [Finset.sum_eq_single x]
-          · by_cases hx : x 0 = true ∧ x 1 = true <;> by_cases hy : y 0 = true ∧ y 1 = true <;>
-              simp_all
+          · by_cases hx : x 0 = true ∧ x 1 = true
+            · by_cases hy : y 0 = true ∧ y 1 = true
+              · simp [hx, hy]
+              · simp [hy]
+            · simp [hx]
           · intro z _ hz; simp [Ne.symm hz]
           · intro h; exact absurd (Finset.mem_univ x) h
         · intro z _ hz; simp [hz]
@@ -1128,10 +1138,14 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
               have hv := hY_entry y v hY1
               rw [hQ33_eq]
               simp only [Xmat, maskMat, isCore, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hxy ⊢
-              have hu0 : u 0 = true := by have := hu 0; rw [hxy.1.1] at this; cases u 0 <;> simp_all
-              have hu1 : u 1 = true := by have := hu 1; rw [hxy.1.2] at this; cases u 1 <;> simp_all
-              have hv0 : v 0 = true := by have := hv 0; rw [hxy.2.1] at this; cases v 0 <;> simp_all
-              have hv1 : v 1 = true := by have := hv 1; rw [hxy.2.2] at this; cases v 1 <;> simp_all
+              have hu0 : u 0 = true := by
+                have h0 := hu 0; rw [hxy.1.1] at h0; simpa using h0.symm
+              have hu1 : u 1 = true := by
+                have h1 := hu 1; rw [hxy.1.2] at h1; simpa using h1.symm
+              have hv0 : v 0 = true := by
+                have h0 := hv 0; rw [hxy.2.1] at h0; simpa using h0
+              have hv1 : v 1 = true := by
+                have h1 := hv 1; rw [hxy.2.2] at h1; simpa using h1
               simp [hu0, hu1, hv0, hv1]
       have hXA_eq : (Xmat * spinFlipN 4 Amat).trace = (Amat * spinFlipN 4 Xmat).trace := by
         unfold spinFlipN

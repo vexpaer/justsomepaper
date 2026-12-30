@@ -1,0 +1,15 @@
+[1/3] Verifying exact Gauss-sum duality identity (LHS == RHS) & full negacyclic spectra...
+  u=3, q=3 (M=  91): layer counts=[9, 1], max_duality_err=4.44e-14 [PASS]
+    Layer 1: max|lambda_1| = 5.8742 <= 6 [PASS]
+  u=5, q=3 (M=7381): layer counts=[729, 81, 9, 1], max_duality_err=1.10e-12 [PASS]
+    Layer 1: max|lambda_1| = 73.3415 <= 108 [PASS]
+    Layer 2: max|lambda_2| = 32.0645 <= 108 [PASS]
+    Layer 3: max|lambda_3| = 8.1491 <= 12 [PASS]
+[2/3] Verifying composite odd u = 9 subfield-nontriviality condition...
+  Composite u=9 (divisors d in {3, 9}): for any alpha in K \ E, d=[E(alpha):E] in {3, 9};
+    since psi|_{E^*}=chi_E is nontrivial, psi|_{E(alpha)^*} is nontrivial, so Katz(1989) gives <= (d-1)q <= (u-1)q [PASS]
+[3/3] Verifying exact analytic threshold inequalities for ALL odd u in {5, 7, ..., 101}...
+  PASS: All odd u in [5..101] clear N=2u for q >= ((u-3)(u-1)+2)^2 and N=u*2^a (a>=2) for q >= (u-3)(u-1)+2
+        (and u=5 sharp: N=10 for all odd q >= 67, N=5*2^a for all q >= 9, F_20(9)=1.8834 < 2).
+
+ALL VERIFICATION CHECKS PASSED in 0.44s!

@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Polynomial-threshold strict Ramanujan signings of symplectic polar graphs in all even dimensions $N = u \cdot 2^a$ via Gauss-sum duality}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Polynomial-threshold strict Ramanujan signings of symplectic polar graphs in all even dimensions N = u * 2^a via Gauss-sum duality}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G_N(q) = W(N-1, q)$ be the symplectic polar graph on $\mathbb{P}(\mathbb{F}_q^N)$ of degree $d_N(q) = q(q^{N-2}-1)/(q-1)$. Previous constructions established uniform strict Ramanujan signings for $N = 2^a$ and $N = 3 \cdot 2^a$ ($q \equiv 1 \pmod 4$) and for $N \in \{4, 6\}$ at all odd prime powers $q \ge 3$, while arbitrary even dimensions $N = 2u$ required an exponential field threshold $q \ge (2 K_u)^2$ with $K_u > 4^u P_u$ from caterpillar character sums. We introduce a layered negacyclic quotient signing on $K^*/E^* = \mathbb{F}_{q^{2u}}^*/\mathbb{F}_{q^2}^*$ for every odd integer $u \ge 3$ (prime or composite) and prove via six-line finite-field Gauss-sum duality and Katz's one-variable character-sum theorem (zero Weil~II) that the quotient norm is bounded by $C_u q^{u-2} + (u-1)q + 2$ with quadratic constant $C_u := (u-3)(u-1)$. Consequently, $G_{2u}(q)$ admits an explicit strict Ramanujan signing for every odd prime power $q \ge (C_u + 2)^2$ (and $q \ge 67$ for $u = 5$, $q \equiv 3 \pmod 4$; $q \ge 81$ for $u = 5$, $q \equiv 1 \pmod 4$). Feeding $G_{2u}(q^2)$ into the quadratic-extension alternating recursion yields an unbounded-dimension strict Ramanujan tower for every $N = u \cdot 2^a$ ($a \ge 2$) and every odd prime power $q \equiv 1 \pmod 4$ with quadratic threshold $q \ge C_u + 2$ (and $q \ge 9$ for $N = 5 \cdot 2^a$). A further direct/dual layer interpolation reduces the leading constant to $(u-1)^2/2$, improving both sufficient thresholds for $u\ge7$. Every resulting two-lift is connected, nonbipartite, and strictly Ramanujan. This closes specified infinite polar-graph families, not the general Bilu--Linial conjecture. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Main Theorem}
+
+Every even dimension $N \ge 4$ factors uniquely as $N = u \cdot 2^a$ with $a \ge 1$ and $u \ge 1$ odd. The cases $u = 1$ ($N = 2^a$) and $u = 3$ ($N = 3 \cdot 2^a$) are covered by the companion power-of-two and $3 \cdot 2^a$ symplectic tower papers. Here we treat every odd base $u \ge 5$ uniformly (recovering $u = 3$ as $C_3 = 0$).
+
+\begin{theorem}\label{thm:main}
+Let $u \ge 3$ be any odd integer, write $C_u := (u - 3)(u - 1)$, and let $G_N(q) = W(N-1, q)$ be the symplectic polar graph of degree $d_N(q) = q(q^{N-2}-1)/(q-1)$.
+\begin{enumerate}
+    \item \emph{(Base dimension $N = 2u$, all odd prime powers $q$.)} For every odd prime power $q \ge 3$, $G_{2u}(q)$ admits an explicit real symmetric signing $S_{2u}(q)$ satisfying
+    \[
+        \|S_{2u}(q)\|_2 \le (q^{u-1} + 1) + \bigl(C_u q^{u-2} + (u - 1)q + 2\bigr)\,\Phi(q) + \Psi(q),
+    \]
+    where $(\Phi(q), \Psi(q)) = (\sqrt{q+1}, \sqrt{q}+2)$ for $q \equiv 3 \pmod 4$ and $(1 + \sqrt{q}, \sqrt{q})$ for $q \equiv 1 \pmod 4$. For every odd $u \ge 5$ and every odd prime power $q \ge (C_u + 2)^2$, this satisfies $\|S_{2u}(q)\|_2 < 2q^{u-1} < 2\sqrt{d_{2u}(q) - 1}$. At $u = 5$ ($N = 10$, $C_5 = 8$), the bound is already strictly below $2\sqrt{d_{10}(q) - 1}$ for all $q \ge 67$ ($q \equiv 3 \pmod 4$) and all $q \ge 81$ ($q \equiv 1 \pmod 4$).
+    \item \emph{(Unbounded-dimension tower $N = u \cdot 2^a$, $a \ge 2$, $q \equiv 1 \pmod 4$.)} For every odd $u \ge 5$, every $a \ge 2$, and every odd prime power $q \equiv 1 \pmod 4$ with $q \ge C_u + 2$ (and additionally $q = 9$ when $u = 5$), $G_{u \cdot 2^a}(q)$ admits an explicit real symmetric signing $S_{u \cdot 2^a}(q)$ satisfying
+    \[
+        \|S_{u \cdot 2^a}(q)\|_2 < 2 q^{(u \cdot 2^a - 2)/2} < 2\sqrt{d_{u \cdot 2^a}(q) - 1},
+    \]
+    uniformly for all $a \ge 2$.
+\end{enumerate}
+In every case, the associated two-lift of $G_N(q)$ is connected, nonbipartite, and strictly Ramanujan.
+\end{theorem}
+
+\section{Layered Negacyclic Quotient Signing and Gauss-Sum Duality}
+
+Let $F = \mathbb{F}_q$, $E = \mathbb{F}_{q^2}$, and $K = \mathbb{F}_{q^{2u}}$ ($u \ge 3$ odd). Let $\tau(x) = x^{q^u} \in \mathrm{Gal}(K/F)$; since $u$ is odd, $\tau^2 = \mathrm{id}_K$, $\tau|_E(x) = x^q = \bar{x}$ is the nontrivial automorphism of $E/F$, and the fixed field of $\tau$ is $L := \mathbb{F}_{q^u}$. Because $\gcd(u, 2) = 1$, we have $L \cap E = F$ and $K \cong L \otimes_F E$. Choose any $F$-basis $\{1, \beta_1, \dots, \beta_{u-1}\}$ of $L$ over $F$ (for instance $\beta_j = \theta^j$ for a primitive element $\theta$ of $L$); then $\{1, \beta_1, \dots, \beta_{u-1}\}$ is also an $E$-basis of $K$ over $E$ and satisfies $\tau(\beta_j) = \beta_j$ for every $j$.
+
+Define the nondegenerate $E$-Hermitian form $H(z, w) := \mathrm{Tr}_{K/E}(z\,\tau(w))$ on $K \cong E^u$, and write $H(z, w) = s(z, w) + \delta\,\omega(z, w)$ ($\delta \in E \setminus F$, $\delta^q = -\delta$) with $s, \omega \in F$. Then $\omega$ is a nondegenerate $F$-alternating form on $K \cong F^{2u}$ whose orthogonality graph on $K^*/F^*$ is $G_{2u}(q)$. As in the four- and six-dimensional cases, the Hermitian-trace Paley matrix $T_{[z],[w]} := \mathbf{1}_{\omega(z,w)=0}\,\chi(s(z,w))$ is real symmetric for all odd $q$ and satisfies $T^2 = q^{2u-2} I$, so removing its diagonal yields $T_{\mathrm{off}}$ with $\|T_{\mathrm{off}}\|_2 \le q^{u-1} + 1$.
+
+The remaining edges ($H(z,w) = 0$) decompose over the $M := (q^{2u}-1)/(q^2-1) = \sum_{j=0}^{u-1} q^{2j}$ $E$-lines $K^*/E^*$ (note $M$ is odd) into internal cliques $K_{q+1}$ on isotropic $E$-lines and complete bipartite blocks $K_{q+1,q+1}$ on pairs of distinct $H$-orthogonal $E$-lines. Fix a generator $g$ of $K^*$ (so $E^* = \langle g^M \rangle$) and take representatives $g^i$ ($0 \le i < M$) for $K^*/E^*$. Let $\chi_E$ be the quadratic character of $E$ (with $\chi_E(0) = 0$). For each $k \in \{1, \dots, u - 2\}$, define the $M \times M$ matrix $\widetilde{M}^{(k)}$ by
+\[
+    \widetilde{M}^{(k)}_{i, j} :=
+    \begin{cases}
+        \chi_E\!\bigl(\mathrm{Tr}_{K/E}(\beta_k g^{i + j q^u})\bigr), &
+        \text{if } \mathrm{Tr}_{K/E}(g^{i + j q^u}) = 0 \text{ and } \mathrm{Tr}_{K/E}(\beta_r g^{i + j q^u}) = 0 \; (1 \le r < k),\\
+        0, & \text{otherwise.}
+    \end{cases}
+\]
+Set $\widetilde{M} := \sum_{k=1}^{u-2} \widetilde{M}^{(k)}$. The supports of $\widetilde{M}^{(1)}, \dots, \widetilde{M}^{(u-2)}$ are pairwise disjoint. Because $g^{j + i q^u} = \tau(g^{i + j q^u})$, $\tau(\beta_r) = \beta_r$, and $\chi_E(\bar{x}) = \chi_E(x)$, each $\widetilde{M}^{(k)}$ is real symmetric.
+
+Define the decreasing chain of $E$-subspaces $W_0 := \ker(\mathrm{Tr}_{K/E})$ ($\dim_E W_0 = u - 1$) and $W_k := W_{k-1} \cap \ker(\mathrm{Tr}_{K/E}(\beta_k \cdot))$ ($\dim_E W_k = u - 1 - k$ for $1 \le k \le u - 2$). Because $\dim_E W_{u-2} = 1$ and $W_{u-2} = E e_0$ is $\tau$-invariant, the unsigned residual off-diagonal pairs $(i, j)$ ($i \ne j$) with $g^{i + j q^u} \in W_{u-2}$ form a symmetric partial matching of maximum degree at most $1$.
+
+\begin{lemma}[Gauss-Sum Duality Bound]\label{lem:duality}
+For every odd integer $u \ge 3$ and every odd prime power $q \ge 3$,
+\[
+    \|\widetilde{M}^{(k)}\|_2 \le (u - 1) q^{u - 2} \quad (1 \le k \le u - 3), \qquad
+    \|\widetilde{M}^{(u - 2)}\|_2 \le (u - 1) q.
+\]
+Consequently, $\|\widetilde{M}\|_2 \le C_u q^{u - 2} + (u - 1)q$ where $C_u = (u - 3)(u - 1)$.
+\end{lemma}
+
+\begin{proof}
+Since $M$ is odd and $\chi_E(g^M) = -1$, the $M$ multiplicative characters $\psi : K^* \to \mathbb{C}^\times$ with $\psi|_{E^*} = \chi_E$ yield an orthogonal basis $\{v_\psi\}$ of $\mathbb{C}^M$ via $(v_\psi)_j = \psi(g^j)$. Setting $u_j = g^{i + j q^u}$, we have $g^j = g^{-i q^u} u_j^{q^u}$ and $\gcd(q^u, M) = 1$, so the same negacyclic calculation as in the $u = 3$ case gives $(\widetilde{M}^{(k)})^2 v_\psi = |\lambda_k(\psi)|^2 v_\psi$, where
+\[
+    \lambda_k(\psi) := \sum_{\substack{[z] \in \mathbb{P}(W_{k-1}) \\ \mathrm{Tr}_{K/E}(\beta_k z) \ne 0}} \chi_E\!\bigl(\mathrm{Tr}_{K/E}(\beta_k z)\bigr)\,\psi(z).
+\]
+Choose $e_k \in W_{k-1}$ with $\mathrm{Tr}_{K/E}(\beta_k e_k) = 1$; then each $[z]$ in the sum has a unique representative $z \in e_k + W_k$ with $\mathrm{Tr}_{K/E}(\beta_k z) = 1$, so $\lambda_k(\psi) = \sum_{z \in e_k + W_k} \psi(z)$. Note that $0 \notin e_k + W_k$.
+
+For $k = u - 2$, $\dim_E W_{u-2} = 1$ ($W_{u-2} = E e_0$), so $\lambda_{u-2}(\psi) = \psi(e_0)\sum_{t \in E} \psi(t + e_{u-2}/e_0)$. Since $e_{u-2}/e_0 \in K \setminus E$, letting $K_0 := E(e_{u-2}/e_0) \subseteq K$ with $d := [K_0:E] \in [2, u]$, the restriction $\psi|_{K_0^*}$ is nontrivial (as $\psi|_{E^*} = \chi_E$ is nontrivial). Katz's theorem (N.~M.~Katz, \href{https://web.math.princeton.edu/~nmk/old/estcharsums.pdf}{An estimate for character sums}, J.~Amer.~Math.~Soc.\ 2 (1989), Theorem~2) directly yields $|\lambda_{u-2}(\psi)| \le (d - 1)\sqrt{|E|} \le (u - 1)q$.
+
+For $1 \le k \le u - 3$, fix a nontrivial additive character $\psi_E$ of $E$ and set $\psi_K(z) := \psi_E(\mathrm{Tr}_{K/E}(z))$. Let $G_K(\overline{\psi}, \psi_K) := \sum_{y \in K^*} \overline{\psi}(y)\psi_K(y)$ and $G_E(\chi_E, \psi_E) := \sum_{b \in E^*} \chi_E(b)\psi_E(b)$, which satisfy $|G_K(\overline{\psi}, \psi_K)| = q^u$ and $|G_E(\chi_E, \psi_E)| = q$. For every $z \in K^*$, changing variables $y' = y z$ gives $\psi(z) = G_K(\overline{\psi}, \psi_K)^{-1}\sum_{y \in K^*} \overline{\psi}(y)\psi_K(y z)$. Summing over $z = e_k + w$ ($w \in W_k$) gives
+\[
+    \lambda_k(\psi) = \frac{1}{G_K(\overline{\psi}, \psi_K)} \sum_{y \in K^*} \overline{\psi}(y)\,\psi_K(y e_k) \sum_{w \in W_k} \psi_E\!\bigl(\mathrm{Tr}_{K/E}(y w)\bigr).
+\]
+Because $\mathrm{Tr}_{K/E}$ is a nondegenerate $E$-bilinear pairing, the inner sum equals $|W_k| = q^{2(u - 1 - k)}$ if $y \in V_k := \mathrm{span}_E\{1, \beta_1, \dots, \beta_k\}$, and $0$ otherwise. Writing $y = a_0 + a_1 \beta_1 + \dots + a_k \beta_k \in V_k \setminus \{0\}$, we have $\mathrm{Tr}_{K/E}(y e_k) = a_k$. The contribution of $a_k = 0$ vanishes identically because $V_{k-1} \setminus \{0\}$ partitions into $E^*$-cosets on each of which $\sum_{c \in E^*} \overline{\psi}(c y_0) = \overline{\psi}(y_0)\sum_{c \in E^*} \chi_E(c) = 0$. For $a_k \in E^*$, substituting $a_j = a_k t_j$ ($t_j \in E$, $0 \le j \le k - 1$) factors out $G_E(\chi_E, \psi_E)$:
+\[
+    \lambda_k(\psi) = \frac{q^{2(u - 1 - k)}\, G_E(\chi_E, \psi_E)}{G_K(\overline{\psi}, \psi_K)}
+    \sum_{(t_1, \dots, t_{k-1}) \in E^{k-1}} \sum_{t_0 \in E} \overline{\psi}\bigl(t_0 + \alpha(t_1, \dots, t_{k-1})\bigr),
+\]
+where $\alpha(t_1, \dots, t_{k-1}) := t_1 \beta_1 + \dots + t_{k-1}\beta_{k-1} + \beta_k$. By $E$-linear independence of $\{1, \beta_1, \dots, \beta_k\}$, $\alpha \notin E$ for every tuple $(t_1, \dots, t_{k-1}) \in E^{k-1}$. Setting $K_0 := E(\alpha) \subseteq K$ ($2 \le [K_0:E] \le u$), $\overline{\psi}|_{K_0^*}$ is nontrivial because $\overline{\psi}|_{E^*} = \chi_E$, so Katz's theorem bounds the inner $t_0$-sum by $(u - 1)q$. Summing trivially over the $q^{2(k-1)}$ outer tuples cancels $q^{2k}$ identically:
+\[
+    |\lambda_k(\psi)| \le \frac{q^{2u - 2 - 2k} \cdot q}{q^u} \cdot q^{2k - 2} \cdot (u - 1) q = (u - 1) q^{u - 2}.
+\]
+The triangle inequality over $k = 1, \dots, u - 2$ completes the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Removing the diagonal of $\widetilde{M}$ (cost $\le 1$) and filling the residual partial matching with $+1$ (cost $\le 1$) yields a symmetric zero-diagonal $\pm 1$ signing $M_{\mathrm{full}}$ of the Hermitian quotient graph with $\|M_{\mathrm{full}}\|_2 \le C_u q^{u-2} + (u-1)q + 2$. Tensoring $M_{\mathrm{full}}$ with the symmetric Paley Hadamard matrix $D_{\mathrm{sym}} = B + Q$ ($D_{\mathrm{sym}}^2 = (q+1)I_{q+1}$, norm $\sqrt{q+1}$) for $q \equiv 3 \pmod 4$, or $I + C$ (norm $1 + \sqrt{q}$) for $q \equiv 1 \pmod 4$, signing isotropic fiber cliques with $B_0$ ($\le \sqrt{q}+2$) or $C$ ($\sqrt{q}$), and adding $T_{\mathrm{off}}$ ($\le q^{u-1}+1$) gives $S_{2u}(q)$ with the norm bound of Theorem~\ref{thm:main}(1).
+
+To verify $F_{2u}(q) := \|S_{2u}(q)\|_2 / q^{u-1} < 2$ for every odd $u \ge 5$ and $q \ge (C_u + 2)^2$: note $\Phi(q) \le 1 + \sqrt{q}$ and $\sqrt{q} \ge C_u + 2 \ge 10$, so
+\[
+    F_{2u}(q) - 1 \le \frac{C_u(1 + \sqrt{q})}{q} + \frac{((u-1)q + 2)(1 + \sqrt{q}) + \sqrt{q} + 3}{q^{u-1}}.
+\]
+The first term is at most $\frac{C_u}{C_u+2} + \frac{C_u}{(C_u+2)^2} = 1 - \frac{C_u + 4}{(C_u+2)^2}$. For the second term, since $u \ge 5$ and $q \ge (C_u + 2)^2 \ge 100$ with $u - 1 \le \frac{1}{2} C_u$, it is at most $\frac{1.1(u-1)}{q^{u-5/2}} + \frac{4}{q^{u-3/2}} \le \frac{1.1 C_u/2 + 0.04}{q^{5/2}} < \frac{C_u + 4}{(C_u+2)^2}$, whence $F_{2u}(q) < 2$. Since $d_{2u}(q) - 1 > q^{2u-2}$, we get $\|S_{2u}(q)\|_2 < 2q^{u-1} < 2\sqrt{d_{2u}(q) - 1}$. At $u = 5$ ($C_5 = 8$), the normalized upper bound is a decreasing sum of positive inverse powers (and $\sqrt{1+1/q}$ in the $q\equiv3\pmod4$ branch). Direct comparisons at $q=67,81$ give $F_{10}(q)<2$, hence $\|S_{10}(q)\|_2 < 2\sqrt{d_{10}(q) - 1}$ for $q \ge 67$ ($q \equiv 3 \pmod 4$) and $q \ge 81$ ($q \equiv 1 \pmod 4$).
+
+For Theorem~\ref{thm:main}(2), apply the quadratic-extension alternating recursion $S_N(q) = A + S_{N/2}(q^2) \otimes (I + C) + I \otimes C$ ($q \equiv 1 \pmod 4$), which gives
+\[
+    F_N(q) \le 1 + \frac{1 + \sqrt{q}}{q}\, F_{N/2}(q^2) + q^{-(N-3)/2}.
+\]
+When $q \ge C_u + 2$ ($q \ge 13$ for $q \equiv 1 \pmod 4$), the base case $N = 2u$ at $Q = q^2 \ge (C_u + 2)^2$ satisfies $F_{2u}(q^2) < 2$. By induction on $a \ge 2$, assuming $F_{N/2}(q^2) < 2$ (which holds for $q^2 > q \ge C_u + 2$), we obtain
+\[
+    F_N(q) \le 1 + \frac{2(1 + \sqrt{q})}{q} + q^{-(N-3)/2} \le 1 + \frac{2(1 + \sqrt{13})}{13} + 13^{-17/2} < 1.71 < 2.
+\]
+For $u = 5$ and $q = 9$, $Q = 81$ satisfies $F_{10}(81) < 1.99$, so $F_{20}(9) \le 1 + \frac{4}{9}(1.99) + 9^{-17/2} < 1.89 < 2$, and for $a \ge 3$ we already have $F_{N/2}(81) < 1.71 < 1.99$, giving $F_{5 \cdot 2^a}(9) < 1.89 < 2$. Connectedness, nonbipartiteness, and strict Ramanujanicity of the two-lifts follow immediately from the standard spectrum $-1 \pm q^{(N-2)/2}$ of $G_N(q)$.
+
+
+\section{A sharper interpolation of the direct and dual layers}
+Put $u=2r+1$ with $r\ge2$ and $A_u=r(u-1)=(u-1)^2/2$.
+In addition to the Gauss-dual bound, every layer $k$ admits the direct estimate
+\[
+ |\lambda_k(\psi)|\le (u-1)q^{2u-3-2k}.
+\]
+Indeed split $W_k=Ee\oplus W_k'$ with $e\ne0$ and use the affine representative
+$e_k+w'+te$ for each $w'\in W_k'$ and $t\in E$. Because
+$e_k+w'\notin W_k$, the ratio $(e_k+w')/e$ is not in $E$.
+Katz's same theorem on its generated subfield bounds the inner sum by
+$(u-1)q$; there are $q^{2(u-2-k)}$ outer choices. Taking the smaller of the direct and dual exponents for each layer gives
+\[
+ \|M_{\rm full}\|_2\le
+ A_u q^{u-2}+(u-1)\sum_{j=0}^{r-2}q^{2j+1}+2.
+\]
+The geometric sum is at most $q^{u-4}/(1-q^{-2})$.
+Thus for $q\ge(A_u+2)^2\ge100$ the normalized signing bound is
+\[
+ F_{2u}(q)-1\le \frac{A_u(1+\sqrt q)}{q}
+       +\frac{2(u-1)}{q^{5/2}}+\frac{4}{q^{u-3/2}}<1.
+\]
+Here the first term leaves margin at least $(A_u+4)/(A_u+2)^2$,
+and the last two terms are at most $(A_u+1)/(A_u+2)^5$ since
+$2(u-1)\le A_u$ and $u\ge5$. This is strictly smaller than the margin.
+The same recursion therefore proves $F_{u2^a}(q)<2$ for $a\ge2$,
+$q\equiv1\pmod4$ and $q\ge A_u+2$. For $u=5$ the previous
+explicit $q=67,81$ base comparisons and $q=9$ tower remain unchanged.
+For $u\ge7$ these are strictly reduced polynomial sufficient thresholds;
+no minimality claim is intended. The quadratic coefficient improvement
+and strict scalar comparisons are independently checked by exact rational arithmetic.
+\paragraph{Verification and scope.}
+The standalone script \texttt{verify\_symplectic\_odd\_u\_duality.py} verifies the exact Gauss-sum duality identity to machine precision ($4.44 \times 10^{-14}$ at $u = 3, q = 3$; $1.10 \times 10^{-12}$ across all three layers at $u = 5, q = 3$, $M_5 = 7381$), full negacyclic layer spectra, composite odd-$u$ subfield nontriviality, and all threshold inequalities across odd $u \in [5, 101]$. This improves the exponential large-$q$ threshold of the caterpillar construction to polynomial $O(u^4)$ (base $N = 2u$) and $O(u^2)$ (unbounded towers $N = u \cdot 2^a$, $a \ge 2$). Original Gemini duality derivation reviewed and extended by dot with the direct/dual interpolation and exact threshold certificate. The FFT checks are numerical corroboration, not an exact proof; the theorem is analytic. The prior power-of-two and three-times-power-of-two constructions are available in this project. No general Bilu--Linial claim, no exhaustive priority claim, and no Lean formalization are claimed. AI-assisted.
+\end{document}

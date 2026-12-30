@@ -505,6 +505,7 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     push_cast; ring
   exact ⟨hH, hHH⟩
 
+set_option maxHeartbeats 600000 in
 /-- **Section 2a (PSD single-site Bloch norm bound)**:
 For any PSD matrix `M = Nᴴ N` and any site `k : Fin 4`,
 `((Tr(M X_k)).re)^2 + ((Tr(M Y_k)).re)^2 + ((Tr(M Z_k)).re)^2 ≤ ((Tr M).re)^2`. -/
@@ -547,7 +548,9 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
   change r2 ≤ (hsNormSq N) ^ 2
   by_cases hr0 : r2 = 0
   · rw [hr0]; exact sq_nonneg _
-  · have hr_nn : 0 ≤ r2 := add_nonneg (add_nonneg (sq_nonneg u1) (sq_nonneg u2)) (sq_nonneg u3)
+  · have hr_nn : 0 ≤ r2 := by
+      dsimp only [r2]
+      exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) (sq_nonneg _)
     have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
     rw [sq] at hbound
     exact le_of_mul_le_mul_left hbound hrpos
@@ -900,6 +903,14 @@ lemma Z0Z1_add_site_eq (k : Fin 4) (hk : k = 2 ∨ k = 3) (a : Fin 4) :
   rw [hfac]
   cases x 0 <;> cases x 1 <;> simp <;> ring
 
+private lemma abs_le_of_sq_le_sq_nonneg {a b : ℝ} (hb : 0 ≤ b) (hab : a ^ 2 ≤ b ^ 2) :
+    |a| ≤ b := by
+  rw [abs_le]; constructor <;> nlinarith
+
+private lemma sq_le_sq_of_nonneg_le_neg {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ -b) :
+    a ^ 2 ≤ b ^ 2 := by
+  nlinarith
+
 set_option maxHeartbeats 800000 in
 /-- **Theorem 2b (Direct three-body lower bound from `P_{00}` and `P_{33}`)**:
 For any rank-five Hermitian orthogonal projector `P`, locally `Z`-aligned with
@@ -1069,22 +1080,20 @@ theorem direct_A3_lower_bound (P : M4)
     have hre := congrArg Complex.re hdiff_tr
     simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
       zero_mul, sub_zero] at hre
-    have habs_sq : ∀ a b : ℝ, 0 ≤ b → a ^ 2 ≤ b ^ 2 → |a| ≤ b := fun a b hb hab => by
-      rw [abs_le]; constructor <;> nlinarith
     have hb0 : |((G0ᴴ * G0 * pauliSiteN 4 k 3).trace).re| ≤ ((G0ᴴ * G0).trace).re := by
       have hsq := psd_bloch_norm_le_trace G0 k
       have htr_nn : 0 ≤ ((G0ᴴ * G0).trace).re := by
         rw [← hsNormSq_eq_trace_re]; exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
       have hsq3 : (((G0ᴴ * G0 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G0ᴴ * G0).trace).re) ^ 2 :=
         le_trans (le_add_of_nonneg_left (add_nonneg (sq_nonneg _) (sq_nonneg _))) hsq
-      exact habs_sq _ _ htr_nn hsq3
+      exact abs_le_of_sq_le_sq_nonneg htr_nn hsq3
     have hb3 : |((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re| ≤ ((G3ᴴ * G3).trace).re := by
       have hsq := psd_bloch_norm_le_trace G3 k
       have htr_nn : 0 ≤ ((G3ᴴ * G3).trace).re := by
         rw [← hsNormSq_eq_trace_re]; exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
       have hsq3 : (((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G3ᴴ * G3).trace).re) ^ 2 :=
         le_trans (le_add_of_nonneg_left (add_nonneg (sq_nonneg _) (sq_nonneg _))) hsq
-      exact habs_sq _ _ htr_nn hsq3
+      exact abs_le_of_sq_le_sq_nonneg htr_nn hsq3
     have habs : |((P * pauli4 w3).trace).re + m k| ≤ 2 * h := by
       rw [hre]
       have h1 : |2 * (((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re -
@@ -1102,9 +1111,7 @@ theorem direct_A3_lower_bound (P : M4)
       · rw [max_eq_left hm, zero_pow two_ne_zero]; exact sq_nonneg _
       · push Not at hm
         rw [max_eq_right (le_of_lt hm)]
-        have hsq_le : ∀ a b : ℝ, 0 ≤ a → a ≤ -b → a ^ 2 ≤ b ^ 2 := fun a b ha hab => by
-          nlinarith
-        exact hsq_le _ _ (le_of_lt hm) hre_ge
+        exact sq_le_sq_of_nonneg_le_neg (le_of_lt hm) hre_ge
     have hnorm_ge : (((P * pauli4 w3).trace).re) ^ 2 ≤ ‖(pauli4 w3 * P).trace‖ ^ 2 := by
       rw [Matrix.trace_mul_comm (pauli4 w3) P, Complex.sq_norm, Complex.normSq_apply, sq]
       exact le_add_of_nonneg_right (mul_self_nonneg _)

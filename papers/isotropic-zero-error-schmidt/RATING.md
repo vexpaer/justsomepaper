@@ -163,5 +163,5 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 ## December 30 — Orthogonal residual sectors
 
-**O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-orthogonal-residual-sectors/AUDIT.md): Orthogonal residual sectors: exact two-body purity and product tests, independent double-flip cross-block coherence via swap inequality; signed profile 30.18, Python 277,481 and C++ 481,713 nodes. Necessary failure mass >18.36/21.90/23.31 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
+**O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-orthogonal-residual-sectors/AUDIT.md): Orthogonal residual sectors and coupled ellipse/cubic test: signed profile 29.30, Python 1,043,157 and C++ 1,799,717 nodes. Necessary failure mass >20.57/24.53/26.12 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
 

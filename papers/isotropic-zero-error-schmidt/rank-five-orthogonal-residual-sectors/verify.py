@@ -4,7 +4,7 @@ from itertools import product
 D=2**20; D2=D*D
 bn,bd=434515,388476; gn,gd=3672157,648000
 import sys
-tn,td=int(sys.argv[1]) if len(sys.argv)>1 else 3018,100
+tn,td=int(sys.argv[1]) if len(sys.argv)>1 else 2930,100
 TN=(20,21,22,23,24,25,26,28,30,32,35,40,50,60,80)
 def ceildiv(n,d):
     assert n>=0 and d>0
@@ -58,6 +58,16 @@ while S:
         bh=D2+max(0,dlo-gap)**2//2-sum((v+gap)**2 for v in h[2:])
         zb=max(zb,isqrt(max(0,min(b0,bh)))-ceilroot(3*gap*gap))
     q=max(q,isqrt(zb*zb+db*db))
+    q=max(q,D-ceilroot(2*gap*gap))
+    if gap==0:q=max(q,D)
+    elif gap<D:
+        L=0;H=D-gap-1
+        while L<H:
+            mid=(L+H+1)//2
+            if ((mid+gap)**2+gap*gap)*(mid+2*gap)+gap*gap*mid<D2*(mid+2*gap):L=mid
+            else:H=mid-1
+        q=max(q,L)
+
     E4=EO=E
     if gap<=D//2:
         E4=min(E,2*ceilroot(gap*(2*D-gap))+2*ceilroot(2*gap*gap))

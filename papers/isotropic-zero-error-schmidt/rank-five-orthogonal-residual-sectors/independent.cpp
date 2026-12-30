@@ -13,7 +13,7 @@ I rootup(I x){I l=rootdn(x);return l+(sq(l)<x);}
 I ceildiv(W a,W b){assert(a>=0&&b>0);return I((a+b-1)/b);}
 
 int main(int argc,char**argv){
- const I target=argc>1?std::stoll(argv[1]):3018;
+ const I target=argc>1?std::stoll(argv[1]):2930;
  std::vector<Box> S{{{0,0,0,0},{5*D,5*D,5*D,5*D}}};
  I nodes=0,empty=0,odd=0,rank=0,base=0,projector=0;
  while(!S.empty()){
@@ -39,6 +39,9 @@ int main(int argc,char**argv){
 
   if(gap<=D/2){ I dlo=std::max(I(0),B.l[0]-B.h[1]); I b0=D2-2*gap*D+(3*sq(gap)+sq(dlo))/2-sq(B.h[2])-sq(B.h[3]); I bh=D2+sq(std::max(I(0),dlo-gap))/2-sq(B.h[2]+gap)-sq(B.h[3]+gap); zb=std::max(zb,rootdn(std::max(I(0),std::min(b0,bh)))-rootup(3*sq(gap))); }
   a=std::max(a,rootdn(sq(zb)+sq(db)));p4=sq(a);
+  a=std::max(a,D-rootup(2*sq(gap)));p4=sq(a);
+  if(gap==0){a=std::max(a,D);p4=sq(a);}else if(gap<D){ I L=0,H=D-gap-1; while(L<H){ I mid=(L+H+1)/2; if((W(sq(mid+gap))+sq(gap))*(mid+2*gap)+W(sq(gap))*mid<W(D2)*(mid+2*gap))L=mid;else H=mid-1; } a=std::max(a,L);p4=sq(a); }
+
   if(gap<=D/2){ E4=std::min(E,2*rootup(gap*(2*D-gap))+2*rootup(2*sq(gap))); EO=std::min(E,rootup(gap*(8*D-3*gap))+2*gap); }
   I cross=ceildiv(W(11)*gap*rootup(2*gap*D),2);
   E4=std::min(E4,rootup(8*gap*D+4*sq(gap)+cross));

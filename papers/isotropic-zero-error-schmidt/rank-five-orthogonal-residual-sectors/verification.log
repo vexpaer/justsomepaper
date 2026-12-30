@@ -1,3 +1,4 @@
-PASS target=3018/100, 277481 nodes; direct=57, projector=127, shift=138557, empty=0
-Independent direct dyadic proof PASS 481713 nodes; 0 A1, 16 odd, 240567 rank, 273 projector, 1 empty
-Python exact dyadic integer proof; C++ compiled with -fsanitize=undefined -fno-sanitize-recover=undefined.
+2026-12-30 independent replay (same inputs, target 2930):
+PASS target=2930/100, 1043157 nodes; direct=70, projector=274, shift=521235, empty=0
+Independent direct dyadic proof PASS 1799717 nodes; 0 A1, 6 odd, 899340 rank, 510 projector, 3 empty
+C++: -O2 -fsanitize=undefined -fno-sanitize-recover=all

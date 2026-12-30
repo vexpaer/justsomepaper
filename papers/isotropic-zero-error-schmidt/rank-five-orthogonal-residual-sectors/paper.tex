@@ -9,7 +9,7 @@
 \date{December 30, 2026}
 \begin{document}\maketitle
 \begin{abstract}
-The aligned two-site corner admits two orthogonal four-body subspaces with independent lower bounds, one from a conditioned product Pauli observable and one from the coherence of two exterior vector blocks. Together with an intrinsic two-body marginal purity bound, they improve the signed rank-five profile from $31.38$ to $30.18$. Two exact dyadic certificates verify the resulting inequality. The four-copy rank-five Bell endpoint remains open.
+The aligned two-site corner admits two orthogonal four-body subspaces with independent lower bounds, one from a conditioned product Pauli observable and one from the coherence of two exterior vector blocks. Together with an intrinsic two-body marginal purity bound, they improve the signed rank-five profile from $30.18$ to $29.30$ by a coupled ellipse test, rather than estimating the two orthogonal sectors separately. Two exact dyadic certificates verify the resulting inequality. The four-copy rank-five Bell endpoint remains open.
 \end{abstract}
 \paragraph{Setting.}
 Use the notation of the \href{https://github.com/vexpaer/justsomepaper/tree/ffed0b3fa507137dba1d30f9bb8153916ebccd0a/papers/isotropic-zero-error-schmidt/rank-five-parity-resolved-corner}{previous parity-resolved corner}. A rank-five projector $P$ on four qubits has unnormalized squared Pauli weights $A_j$, aligned one-body lengths $m_1\ge\cdots\ge m_4\ge0$ and $h=(8-m_1-m_2)/2\ge0$, $d=m_1-m_2$. Label the first two aligned qubits by $0,1,2,3=++,+-,-+,--$. Let $P_0$ be the rank-four $++$ corner, $R=vv^*$ a unit projector in $\operatorname{ran}P\cap\ker P_0$ and $Q=P-R$. Its exterior vector blocks are $v_1,v_2,v_3$ of squared norms $a,b,p$ with $a+b+p=1$. As previously, $\delta=4-\tr(PP_0)$ satisfies $0\le\delta\le h$, $p\le h-\delta$ and
@@ -62,10 +62,37 @@ is nonnegative and affine in $\delta$. (The endpoint $d/2+h=4-m_2$ is in $[0,1]$
 \]
 Outside this range take $W=0$. Combining the genuinely orthogonal sectors gives $A_4(P)\ge Z^2+W^2$, where $Z$ is the maximum of zero, the product test, and (for $h\le1/4$) the two-body purity test above.
 
+
+\section{Coupled ellipse and cubic bound}
+Put $r=|a-b|$, $t=2\sqrt{ab}$, $e_1=p+2\delta$, $e_2=2\delta$, and $q=\sqrt{A_4(P)}$. The unrounded product and cross-block tests above give $r\le z_*+e_1$, $t\le w_*/\sqrt2+e_2$. Since $r^2+t^2=(1-p)^2$ and $z_*^2+w_*^2\le q^2$,
+\[
+ (1-p)^2\le(z_*+e_1)^2+(w_*/\sqrt2+e_2)^2.
+\]
+The triangle inequality gives $q\ge1-p-\sqrt{e_1^2+e_2^2}$, decreasing in $p$, so we may replace $p$ by $h-\delta$. The resulting lower bound $1-h+\delta-\sqrt{(h+\delta)^2+4\delta^2}$ is concave in $\delta$ and its endpoint minimum is $1-2\sqrt2h$.
+
+For $q>0$, use $z_*\le q-w_*^2/(2q)$. More precisely, expanding the preceding squared estimate and using $z_*^2+w_*^2\le q^2$ gives
+\[
+ (1-p)^2\le(q+e_1)^2-(1/2+e_1/q)w_*^2+\sqrt2 e_2 w_*+e_2^2
+ \le(q+e_1)^2+e_2^2\left(1+\frac q{q+2e_1}\right).
+\]
+The last inequality maximizes the quadratic over all real $w_*$. The bound holds also at $q=0$ by taking a positive upper bound for $q$ and passing to zero. For $e_1\ge e_2$, the right hand side increases in $e_1$ (differentiate). Substituting $p=h-\delta$ gives a necessary nonpositive value of
+\[
+ F(\delta)=(1-2h-q)(1+q+2\delta)-4\delta^2\left(1+\frac{q}{q+2h+2\delta}\right).
+\]
+For $h>0$ this is concave on $[0,h]$ because $\delta^2/(q+2h+2\delta)$ is convex. Thus if
+\[
+ q<1-2h,\qquad (q+2h)^2+4h^2\left(1+\frac q{q+4h}\right)<1,
+\]
+both endpoints of $F$ are positive, a contradiction. For $h=0$, the first estimate already gives $q\ge1$. Both left sides of the strict threshold conditions become harder to satisfy as $h$ or $q$ increases. In each dyadic box with $g=8D-l_1-l_2$, we first update $qD$ by $D-\lceil\sqrt{2g^2}\rceil$. If $0<g<D$, find the greatest integer $j$ in $[0,D-g-1]$ satisfying
+\[
+ [(j+g)^2+g^2](j+2g)+g^2 j<D^2(j+2g).
+\]
+This is a valid lower bound for $qD$ (if no such integer exists use zero). The divided inequality is monotone in $j\ge0$, so binary search is exact. If $g=0$ use $D$. No double counting of overlapping Pauli sectors occurs.
+
 \section{Exact certification and implication}
 For $\beta=434515/388476$, $\gamma=3672157/648000$,
 \[
-             A_1-\beta A_3-\gamma A_4\le 3018/100.
+             A_1-\beta A_3-\gamma A_4\le 2930/100.
 \]
 The two independently implemented integer interval traversals retain the earlier parity, prefix, shifted-spin-flip, and corner-error bounds and add the orthogonal sector lower bound before the conditional residual iteration. For denominator $D=2^{20}$ and box lower endpoints $l_i$ and upper $u_i$ in integer units, set $g=8D-l_1-l_2$, $d_-=\max(0,l_1-u_2)$, $d_+=\max(0,u_1-l_2)$. The two-body purity test uses integer lower bounds
 \[
@@ -74,5 +101,6 @@ The two independently implemented integer interval traversals retain the earlier
 \]
 and subtracts $\lceil\sqrt{3g^2}\rceil$ after a lower square root. The orthogonal flip bound uses lower integers $\lfloor[(2D-g)^2-d_+^2]/2\rfloor$ and $2[D^2-(4D-l_2)^2]$, subtracting $\lceil\sqrt{2g^2}\rceil$ from the latter square-root lower bound; it is used only for $g\le2D,l_2\ge3D$ and nonnegative inputs. All replacements are conservative on the stated ranges. Lower square root of the sum of squared nonnegative sector bounds updates the profile test. Complete binary-tree assertions and exact logs accompany both scripts.
 
-For the unchanged Cao-style witness $c=(-4.653,2.021,2.183,2.398,4)$, $S_{\min}\ge4020840/4411843$, $C=116044160/4411843$, $p=48530273/23208832$, and $m_*=-153011837/9283532800$. The necessary mass of simultaneous support-test failures strictly exceeds $18.36\%,21.90\%,23.31\%$ at fidelities at least $0.7476,0.74765,0.74767$ respectively (exact witness script). The previous bounds were $16.02\%,19.11\%,20.34\%$. The four-copy rank-five Bell endpoint remains open. Prior corner geometry and Pauli/spin-flip identities are credited; Cao's earlier block/local-neighborhood result (\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740}) and separately documented reviewer recombination are unchanged. No Lean or external peer review is claimed. AI-assisted.
+For the unchanged Cao-style witness $c=(-4.653,2.021,2.183,2.398,4)$, the exact constants are
+\[\begin{gathered} S_{\min}\ge4163400/4411843,\quad C=115901600/4411843,\\ p=48530273/23180320,\quad m_*=-27285709/1854425600.\end{gathered}\] The necessary mass of simultaneous support-test failures strictly exceeds $20.57\%,24.53\%,26.12\%$ at fidelities at least $0.7476,0.74765,0.74767$ respectively (exact witness script). The previous bounds were $18.36\%,21.90\%,23.31\%$. The four-copy rank-five Bell endpoint remains open. Prior corner geometry and Pauli/spin-flip identities are credited; Cao's earlier block/local-neighborhood result (\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740}) and separately documented reviewer recombination are unchanged. No Lean or external peer review is claimed. AI-assisted.
 \end{document}

@@ -63,3 +63,6 @@ Rank 13 v3=3 now forces 25,11,13 and 49 or17; rank12 v3=4 forces 13 and 49 or17 
 December 29 G2-02 R26: rank-fifteen quinary-height-two prime-support implications, exact certificate replay and independent DP. Parent A/74 retained; no O claim, general conjecture still open, no Lean.
 
 December 29 R26 continuation: exact unrestricted-quinary-height rank-fifteen third/fourth ternary-layer masks, integer enumeration and independent rational count-DP. Parent A/74 unchanged; no separate O, external review or Lean.
+
+December 30 G2-02 R29: eight septenary-height-one/two support restrictions; 80 exact masks, 1,488 independent count-DP stages, byte-identical certificate regeneration. Parent A/74 retained; no Lean or full solution.
+

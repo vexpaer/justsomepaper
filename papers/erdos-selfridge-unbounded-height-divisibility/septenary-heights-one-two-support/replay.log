@@ -1,0 +1,12 @@
+=== INDEPENDENT REPLAY VERIFICATION OF certificates_r29.json (SHA-256: 55a28b00ef5fb4ac8059a8d4159f1a8a8a5bcd4bf1e45a1178d7544db6293571) ===
+  => [34a] 8/8 masks REPLAY CERTIFIED: True
+  => [34b] 16/16 masks REPLAY CERTIFIED: True
+  => [34c] 4/4 masks REPLAY CERTIFIED: True
+  => [34d] 4/4 masks REPLAY CERTIFIED: True
+  => [34e] 8/8 masks REPLAY CERTIFIED: True
+  => [34f] 8/8 masks REPLAY CERTIFIED: True
+  => [34g] 16/16 masks REPLAY CERTIFIED: True
+  => [34h] 16/16 masks REPLAY CERTIFIED: True
+
+=== REPLAY SUMMARY: 80/80 masks, 1488/1488 stages PASS ===
+REPLAY_SCRIPT_SHA256=1b839beceb5d3fd9423ff47181272c7c501d0ee29126a70ff3abb52d36681b7e

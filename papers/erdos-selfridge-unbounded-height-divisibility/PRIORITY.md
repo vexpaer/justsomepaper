@@ -25,3 +25,7 @@ Targeted search for rank-fifteen v5=2 divisibility found no equivalent two masks
 
 ## December 29 uniform quinary continuation
 The [new proof](rank-fifteen-unbounded-quinary/AUDIT.md) closes the two R26 rank-fifteen masks at all finite quinary heights. The affine-tail method from earlier project, common-uniform distortion comparison and prior support results are credited; no new independent global record or general conjecture claim. No equivalent located in targeted search; priority provisional.
+
+## December 30 R29
+Eight conditional support restrictions extending septenary-height-one and height-two scopes: [priority and audit](septenary-heights-one-two-support/PRIORITY.md). No equivalent located in targeted search; prior R27/R28 and distortion literature credited. Priority provisional; no general conjecture or global period claim.
+

@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Prime-Support Exclusions at Septenary Heights One and Two}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+Eight additional necessary prime-support restrictions are proved for hypothetical odd distinct coverings. The septenary height is fixed at one or two; the other heights are arbitrary apart from the specified ternary and quinary conditions. The results extend the prior rank-scoped comparisons, not the unrestricted conjecture or a global period bound.
+\end{abstract}
+\begin{theorem}
+Let $Q$ be the least common multiple of the pairwise distinct odd moduli greater than one of a finite covering of $\mathbb Z$. Write $h=v_3(Q)$, $a=v_5(Q)$, $r=\omega(Q)$. Then the following implications hold:
+\[
+\begin{array}{c|c|c|c|c}
+h&a&v_7(Q)&r\text{ at most}&\text{forced prime}\\\hline
+4&\ge2&1&15&13\\
+5&\ge2&1&14&13\\
+3&1&2&24&11\\
+3&1&2&22&13\\
+4&1&1&25&11\\
+4&1&1&23&13\\
+5&1&1&24&11\\
+5&1&1&22&13
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+We apply the earlier joint comparison \cite{joint,rank15,unbounded,r28} with the specified finite septenary height. The support comparison permits the smallest $r$ odd primes omitting the indicated prime: replacing actual primes by smaller primes increases the geometric tail probabilities, each current geometric sum and the loss bound, while adding stages adds nonnegative terms. Keep the specified $v_7\in\{1,2\}$ exactly, and extend the non-ternary and non-quinary heights other than 7 to infinity. For $a\ge2$ replace the quinary factors by their infinite envelopes. The support comparison uses the established $7\mid Q$ for rank at most 49, so the first later prime is always 7. For the first two rows, R28 gives $11\mid Q$ at ranks at most 17 and 16 respectively under the same valuation conditions. For the other rows omitting 13 the preceding corresponding row omitting 11 supplies $11\mid Q$; there is no circular dependency. Known $45\mid Q$ and the prior forced-prime result \cite{small} supply $3,5,7$.
+For ternary depth $h$ put $L_h=(3^h+1)/2$. Start the two branch sizes $(l_0,l_1)$ at $(2\cdot3^{h-2},3^{h-1})$ and subtract each of the $h-2$ powers $3^{h-3},\ldots,1$ from either branch. Take each branch pair in unshifted and shifted cases: respectively $(m_0,b_*,\theta)=(l_0/L_h,0,0)$ and $(15l_0/(15l_0+11l_1),1,1)$. Put $m_1=1-m_0$ and $u_{b,0}=m_b$, $u_{b,d}=\min(m_b,m_b3^{h-1-d}/l_b)$ for $1\le d<h$, $u_{b,h}=0$.
+
+Use the dominating quinary thresholds $r_b/5^e$, $1\le e\le a$ for $a=1$ and all $e\ge1$ for $a\ge2$, with $r_0=r_1=4/3$ unshifted and $r_0=4/3,r_1=20/11$ shifted. These dominate the smaller exact height-one leaf bounds as well. Define $s_b=r_b/5\ (a=1)\text{ or }r_b/4\ (a\ge2)$ and $s_b'=s_b-r_b/5$. The inherited initial loss is at most
+\[
+ (1-\theta)\tfrac4{15}m_{b_*}+\max_b m_bs_b'+\sum_{d=1}^{h-1}\max_b u_{b,d}s_b.
+\]
+For each later prime $p$ with rational cap $1\le c\le p$, put $\sigma=\sum_{e=1}^{v_7(Q)}7^{-e}\ (p=7)\text{ or }1/(p-1)\ (p>7)$ and $f(z)=(1-c+c\sigma z)_+$. Let $k_b$ be one plus the common-uniform quinary depth count and $U$ the independent product of earlier non-quinary counts plus one, with tail $\Pr(T_j\ge e)=c_jp_j^{-e}$ up to the retained height (the specified height for 7, infinite otherwise), and zero beyond that height. Write $U_b=k_bU$, $U_*=\min(U_0,U_1)$. For fixed allocation $A\in\{0,1\}^h$ and adaptive $D\in\{0,1\}^h$, on the branch-$b$ interval of length $u_{b,d-1}-u_{b,d}$ the argument of $f$ is
+\[
+ Z_b=U_b+(U_b-U_*)d+a_{b,d}+(U_*-1)j_{b,d},
+\]
+where $a_{b,d},j_{b,d}$ count bits equal to $b$ among the first $d$ entries of $A,D$, respectively. Maximize the integrated loss over $D$ inside the expectation and over $A$ outside. Enumerate the single quinary depth exactly for $a=1$; for $a\ge2$ enumerate the first five depths of the infinite envelope. The discarded quinary first moments are $r_b/(4\cdot5^5)$. Since $Z_b$ increases by at most $(h+1)\Delta U_b$ when the quinary counts increase (the negative coefficient of $U_*$ is $d-j_{b,d}\ge0$), the resulting additional upper error is at most
+\[
+c\sigma(h+1)\mathbb E[U]\max_b\frac{r_b}{4\cdot5^5}.
+\]
+This uses the same fixed allocation before maximizing, and is uniform over adaptive allocations. For later prime factors retain depth at most five and at most 35 product states with largest $u\Pr(U=u)$. The full first moment is $\prod_{j<p}(1+c_j\sigma_j)$; the missing first moment bounds discarded state losses by $c\sigma(h+1)\mathbb E[\max_b k_b]$ times that missing moment, since $Z_b\le(h+1)U_b$ and $f(z)\le c\sigma z$. Thus truncation is an upper bound, not an extrapolation.
+Our caps begin $3/2,53/32,3/2,7/4,15/8,35/16,37/16,5/2,21/8,11/4$ and increase by $1/8$ thereafter. Direct exact enumeration and independent cumulative-count dynamic programming agree on every stage. The latter uses
+$F_d(j)=w_d(j)+\max(F_{d-1}(j),F_{d-1}(j-1))$ with $F_0(0)=0$ and impossible states absent; $w_d$ sums the two branch interval losses. The supplied certificates give the following upward-rounded ceilings (each strict inequality checked as a rational).
+\begin{center}
+\begin{tabular}{rrrrlrr}
+\toprule
+$h$&$a$&$v_7$&$r$& omitted & masks & upper loss\\\midrule
+4&$\ge2$&1&15&13&8&.97301874\\
+5&$\ge2$&1&14&13&16&.96615566\\
+3&1&2&24&11&4&.98685851\\
+3&1&2&22&13&4&.99708415\\
+4&1&1&25&11&8&.98340738\\
+4&1&1&23&13&8&.99262569\\
+5&1&1&24&11&16&.97602343\\
+5&1&1&22&13&16&.98880691\\\bottomrule
+\end{tabular}
+\end{center}
+All 80 masks give loss less than one, contradicting a cover under the omitted-prime assumption. The monotone comparison also allows a smaller rank. This proves the eight assertions for arbitrary remaining finite heights.
+\end{proof}
+\paragraph{Scope and attribution.}
+Gemini2 G2-02 Round 29 certificates, independently audited by dot. Exact rational comparisons; decimal formatting is display only. The independent cumulative-count dynamic program checks all 80 masks and 1,488 stages. R28 and R27 supply earlier bounds and the comparison framework; Bispels et al., Schroeder, and Fang are credited in \cite{lit}. The cases do not solve Erd\H{o}s--Selfridge, set a global period record, or establish Lean verification. AI assistance disclosed. 
+\begin{thebibliography}{9}
+\bibitem{r28} X. Wang, Higher-Rank Prime-Support Exclusions at Septenary Height One (2026), \url{https://github.com/vexpaer/justsomepaper/tree/56d493a575ec67c2ef1deef5990187d6870fbfdf/papers/erdos-selfridge-unbounded-height-divisibility/septenary-height-one-support}.
+\bibitem{joint} X. Wang, Uniform Quinary Height Divisibility (2026), \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-selfridge-unbounded-height-divisibility/uniform-quinary-height-divisibility}.
+\bibitem{rank15} X. Wang, Rank Fourteen and Fifteen Prime-Support Constraints (2026), \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-selfridge-unbounded-height-divisibility/rank-fifteen-ternary-layer}.
+\bibitem{unbounded} X. Wang, Rank-Fifteen Prime Divisibility with No Upper Quinary Height Bound (2026), \url{https://github.com/vexpaer/justsomepaper/tree/5b1ce226efacc255363b965d58462a2b511433b6/papers/erdos-selfridge-unbounded-height-divisibility/rank-fifteen-unbounded-quinary}.
+\bibitem{small} X. Wang, Forced Small Primes and Joint Valuation Constraints, \url{https://github.com/vexpaer/justsomepaper/tree/475a0149/papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations}.
+\bibitem{lit} C. Bispels et al., Discrete Mathematics 349 (2026), 115013; M. Schroeder, \url{https://doi.org/10.5281/zenodo.22759614}; C. Fang/MathLab, \url{https://hexagonmath.org/pdf/2612.01077v1}.
+\end{thebibliography}\end{document}

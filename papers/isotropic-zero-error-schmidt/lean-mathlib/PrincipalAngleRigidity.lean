@@ -485,7 +485,7 @@ theorem gram_operator_norm_bound_16448
     intro σ _
     have hconj : star ((w σ : ℂ) * star (T σ j) * T σ i) =
         (w σ : ℂ) * star (T σ i) * T σ j := by
-      simp only [star_mul, star_star, Complex.star_def, Complex.conj_ofReal]
+      simp only [star_mul, Complex.star_def, Complex.conj_ofReal, Complex.conj_conj]
       ring
     rw [← hconj, Complex.star_def, Complex.conj_re]
   have hquad : ∀ x : Fin r → ℝ,
@@ -496,11 +496,16 @@ theorem gram_operator_norm_bound_16448
         (∑ σ : ι, (w σ : ℂ) * star (T σ i) * T σ j).re * x j =
         ∑ σ : ι, w σ * (∑ i : Fin r, ∑ j : Fin r,
           (x i : ℂ) * star (T σ i) * ((x j : ℂ) * T σ j)).re := by
-      simp_rw [Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
       calc
-        ∑ i : Fin r, ∑ j : Fin r, ∑ σ : ι,
-            x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j)
-          = ∑ i : Fin r, ∑ σ : ι, ∑ j : Fin r,
+        ∑ i : Fin r, x i * ∑ j : Fin r,
+            (∑ σ : ι, (w σ : ℂ) * star (T σ i) * T σ j).re * x j
+          = ∑ i : Fin r, ∑ j : Fin r, ∑ σ : ι,
+              x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j) := by
+            apply Finset.sum_congr rfl; intro i _
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl; intro j _
+            rw [Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
+        _ = ∑ i : Fin r, ∑ σ : ι, ∑ j : Fin r,
               x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j) :=
             Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
         _ = ∑ σ : ι, ∑ i : Fin r, ∑ j : Fin r,
@@ -514,14 +519,17 @@ theorem gram_operator_norm_bound_16448
             intro i _
             apply Finset.sum_congr rfl
             intro j _
-            simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.star_def,
-              Complex.conj_re, Complex.conj_im]
+            simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+              Complex.star_def, Complex.conj_re, Complex.conj_im]
             ring
         _ = ∑ σ : ι, w σ * (∑ i : Fin r, ∑ j : Fin r,
               (x i : ℂ) * star (T σ i) * ((x j : ℂ) * T σ j)).re := by
             apply Finset.sum_congr rfl
             intro σ _
-            simp_rw [Complex.re_sum, Finset.mul_sum]
+            rw [Complex.re_sum, Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [Complex.re_sum, Finset.mul_sum]
     rw [hstep1]
     apply Finset.sum_congr rfl
     intro σ _
@@ -613,7 +621,7 @@ theorem secular_equation_unique_pos_root
     refine Finset.induction_on s continuousOn_const (fun a s ha ih => ?_)
     simp_rw [Finset.sum_insert ha]
     exact (continuousOn_const.div (continuousOn_const.add continuousOn_id)
-      (fun z hz => ne_of_gt (by linarith [hb a, hz.1, hz0_pos]))).add ih
+      (fun z hz => ne_of_gt (by dsimp; linarith [hb a, hz.1, hz0_pos]))).add ih
   have hcont : ContinuousOn f (Set.Icc z0 z1) := hcont_s Finset.univ
   have hmem : (1 : ℝ) ∈ Set.Icc (f z1) (f z0) := ⟨hfz1, hfz0⟩
   obtain ⟨z, hz_mem, hfz⟩ := intermediate_value_Icc' hz0_le_z1 hcont hmem
@@ -664,11 +672,11 @@ theorem secular_psd_lifting_and_trace_bound
         b i * a i - Real.sqrt (b i) * ∑ j : Fin r, Real.sqrt (b j) * a j := by
       simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
         Finset.mem_univ]
-      simp only [↓reduceIte]
       congr 1
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro j _; ring
+      · simp
+      · rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _; ring
     rw [h1]
     have hsum : ∑ j : Fin r, Real.sqrt (b j) * a j = 1 := by
       rw [← hsec]
@@ -687,7 +695,7 @@ theorem secular_psd_lifting_and_trace_bound
     let α : ℝ := (∑ j : Fin r, a j * v j) / S
     let w : Fin r → ℝ := fun i => v i - α * a i
     have haw : ∑ i : Fin r, a i * w i = 0 := by
-      simp only [w, mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      simp only [w, mul_sub, Finset.sum_sub_distrib]
       have hmul : ∑ i : Fin r, a i * (α * a i) = α * S := by
         dsimp [S]
         rw [Finset.mul_sum]
@@ -729,14 +737,17 @@ theorem secular_psd_lifting_and_trace_bound
           intro j _
           apply Finset.sum_congr rfl
           intro i _
-          by_cases h : i = j <;> simp [h] <;> ring
+          by_cases h : i = j
+          · subst h; simp only [↓reduceIte]; ring
+          · have h' : j ≠ i := Ne.symm h
+            simp only [h, h', ↓reduceIte]; ring
         have hdecomp : star v ⬝ᵥ M.mulVec v =
             (w ⬝ᵥ M.mulVec w) + 2 * α * (w ⬝ᵥ M.mulVec a) + α ^ 2 * (a ⬝ᵥ M.mulVec a) := by
           have hv_add : v = w + α • a := by ext i; exact hv_eq i
           simp only [star_trivial]
           rw [hv_add, Matrix.mulVec_add, Matrix.mulVec_smul, dotProduct_add, add_dotProduct,
-            add_dotProduct, dotProduct_smul, smul_dotProduct, smul_dotProduct, smul_eq_mul,
-            smul_eq_mul, smul_eq_mul, hM_sym a w]
+            add_dotProduct, dotProduct_smul, smul_dotProduct, smul_dotProduct, dotProduct_smul,
+            smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hM_sym a w]
           ring
         rw [hdecomp]
         have hwa : w ⬝ᵥ M.mulVec a = 0 := by
@@ -829,9 +840,9 @@ theorem secular_psd_lifting_and_trace_bound
       exact mul_nonneg (le_of_lt (div_pos hz hS_pos)) (sq_nonneg _)
   have hsplitP : Pplus = M + E := by
     ext i j; simp [Pplus, E]
-  have hGE : 0 ≤ (G * E).trace := hG.trace_mul_nonneg hE_psd
+  have hGE : 0 ≤ (G * E).trace := Matrix.PosSemidef.trace_mul_nonneg hG hE_psd
   have hCGP : 0 ≤ ((C • (1 : Matrix (Fin r) (Fin r) ℝ) - G) * Pplus).trace :=
-    hGC.trace_mul_nonneg hPplus_psd
+    Matrix.PosSemidef.trace_mul_nonneg hGC hPplus_psd
   have htr1 : (G * Pplus).trace = (G * M).trace + (G * E).trace := by
     rw [hsplitP, Matrix.mul_add, Matrix.trace_add]
   have htr2 : ((C • (1 : Matrix (Fin r) (Fin r) ℝ) - G) * Pplus).trace =
@@ -966,9 +977,10 @@ theorem dominant_angle_threshold_41 (x y : ℝ)
     linarith only [hdiff, hprod, hquad, hq_x]
   have hval : -2980 + 9920 * (1 / 41 : ℝ) + 16448 * q = -14 := by
     dsimp [q]; norm_num
-  have hx9920 : 9920 * x ≤ 9920 * (1 / 41 : ℝ) := by linarith only [hx]
-  have hy16448 : 16448 * y < 16448 * q := by linarith only [hy_lt_q]
-  linarith only [hx9920, hy16448, hval]
+  have hle : -2980 + 9920 * x + 16448 * y ≤ -2980 + 9920 * (1 / 41 : ℝ) + 16448 * q := by
+    linarith [hx, hy_lt_q]
+  rw [hval] at hle
+  exact hle
 
 /-- **Theorem 2 (Dominant-angle exclusion)**: in any locally aligned basis (`Tr B = 0`)
 with `2 ≤ r ≤ 5` mixed angles `b_i > 0`, `R₀ = ∑_{i ≠ 0} b_i ≤ b_0 / 41`,
@@ -1010,7 +1022,7 @@ theorem thm2_dominant_angle_exclusion
   have hy0 : 0 < y := div_pos hz_pos hb0
   have hthresh := dominant_angle_threshold_41 x y hx0 hx41 hy0 hquad
   have hsum_b : ∑ i : Fin r, b i = b i0 + R0 := by
-    simp [R0, Finset.add_sum_erase Finset.univ b (Finset.mem_univ i0)]
+    simp [R0]
   have hr_real : (r : ℝ) ≤ 5 := by exact_mod_cast hr5
   have hlin : -2980 * (b i0 + R0) + 2580 * (r : ℝ) * R0 + 16448 * z ≤
       b i0 * (-2980 + 9920 * x + 16448 * y) := by
@@ -1023,6 +1035,42 @@ theorem thm2_dominant_angle_exclusion
     nlinarith only [hb0, hthresh]
   rw [hsum_b] at heq3
   linarith only [heq3, hGM, htr_le, hlin, hmul_thresh]
+
+private lemma psiStar_strictMono_Ioo {a b : ℝ}
+    (ha : (1 / 4 : ℝ) < a) (hab : a < b) (hb : b < 3 / 4) :
+    psiStar a < psiStar b := by
+  have h1 : a ^ 3 * (1 - a) < b ^ 3 * (1 - b) := by
+    have hid : b ^ 3 * (1 - b) - a ^ 3 * (1 - a) =
+        (b - a) * ((b ^ 2 + b * a + a ^ 2) * (1 - b) - a ^ 3) := by ring
+    have hsq : 3 * a ^ 2 < b ^ 2 + b * a + a ^ 2 := by nlinarith
+    have h1mb : (1 / 4 : ℝ) < 1 - b := by linarith
+    have ha_sq_pos : 0 < a ^ 2 := sq_pos_of_pos (by linarith)
+    have hprod : 3 * a ^ 2 * (1 / 4 : ℝ) < (b ^ 2 + b * a + a ^ 2) * (1 - b) := by nlinarith
+    have ha_lt34 : a < 3 / 4 := lt_trans hab hb
+    have h34 : a ^ 3 < 3 * a ^ 2 * (1 / 4 : ℝ) := by
+      have : 3 * a ^ 2 * (1 / 4 : ℝ) - a ^ 3 = a ^ 2 * (3 / 4 - a) := by ring
+      nlinarith
+    have hfac : 0 < (b ^ 2 + b * a + a ^ 2) * (1 - b) - a ^ 3 := by linarith
+    nlinarith
+  have h3 : b * (1 - b) ^ 3 < a * (1 - a) ^ 3 := by
+    have hid : a * (1 - a) ^ 3 - b * (1 - b) ^ 3 =
+        (b - a) * (a * ((1 - a) ^ 2 + (1 - a) * (1 - b) + (1 - b) ^ 2) - (1 - b) ^ 3) := by ring
+    have h1mb_pos : 0 < 1 - b := by linarith
+    have h1mb_lt : 1 - b < 1 - a := by linarith
+    have hsq : 3 * (1 - b) ^ 2 < (1 - a) ^ 2 + (1 - a) * (1 - b) + (1 - b) ^ 2 := by nlinarith
+    have hprod : a * (3 * (1 - b) ^ 2) <
+        a * ((1 - a) ^ 2 + (1 - a) * (1 - b) + (1 - b) ^ 2) := by nlinarith
+    have h1mb_sq_pos : 0 < (1 - b) ^ 2 := sq_pos_of_pos h1mb_pos
+    have h34 : (1 - b) ^ 3 < a * (3 * (1 - b) ^ 2) := by
+      have : a * (3 * (1 - b) ^ 2) - (1 - b) ^ 3 = (1 - b) ^ 2 * (3 * a + b - 1) := by ring
+      nlinarith
+    have hfac : 0 < a * ((1 - a) ^ 2 + (1 - a) * (1 - b) + (1 - b) ^ 2) - (1 - b) ^ 3 := by
+      linarith
+    nlinarith
+  have h4 : (1 - b) ^ 4 < (1 - a) ^ 4 :=
+    pow_lt_pow_left₀ (by linarith) (by linarith) (by norm_num)
+  simp only [psiStar]
+  linarith
 
 /-- **Corollary (Bell-boundary ensemble weight bounds)**: at the four-copy Bell target
 `f = 5^{1/4} / 2`, we have `74767439 / 10^8 < f < 74767440 / 10^8`,
@@ -1057,48 +1105,9 @@ theorem cor_bell_boundary_weights
       pow_le_pow_left₀ (by dsimp [f1]; norm_num) (by linarith) 4
     have hnum : (5 : ℝ) < (2 * f1) ^ 4 := by dsimp [f1]; norm_num
     linarith
-  have hmono : psiStar f0 < psiStar f := by
-    have hf0_lo : (1 / 4 : ℝ) < f0 := by dsimp [f0]; norm_num
-    have hf1_hi : f1 < (3 / 4 : ℝ) := by dsimp [f1]; norm_num
-    have hf_hi : f < 3 / 4 := lt_trans hf_lt_f1 hf1_hi
-    have h1 : f0 ^ 3 * (1 - f0) < f ^ 3 * (1 - f) := by
-      have hid : f ^ 3 * (1 - f) - f0 ^ 3 * (1 - f0) =
-          (f - f0) * ((f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) - f0 ^ 3) := by ring
-      have hsq : 3 * f0 ^ 2 < f ^ 2 + f * f0 + f0 ^ 2 := by
-        nlinarith only [hf0_lt, hf0_lo]
-      have h1mf : (1 / 4 : ℝ) < 1 - f := by linarith only [hf_hi]
-      have hf0_sq_pos : 0 < f0 ^ 2 := sq_pos_of_pos (by linarith only [hf0_lo])
-      have hprod : 3 * f0 ^ 2 * (1 / 4 : ℝ) < (f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) := by
-        nlinarith only [hsq, h1mf, hf0_sq_pos]
-      have hf0_lt34 : f0 < 3 / 4 := lt_trans hf0_lt hf_hi
-      have hfac : 0 < (f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) - f0 ^ 3 := by
-        have h34 : f0 ^ 3 < 3 * f0 ^ 2 * (1 / 4 : ℝ) := by
-          have : 3 * f0 ^ 2 * (1 / 4 : ℝ) - f0 ^ 3 = f0 ^ 2 * (3 / 4 - f0) := by ring
-          nlinarith only [this, hf0_sq_pos, hf0_lt34]
-        linarith only [hprod, h34]
-      nlinarith only [hid, hf0_lt, hfac]
-    have h3 : f * (1 - f) ^ 3 < f0 * (1 - f0) ^ 3 := by
-      have hid : f0 * (1 - f0) ^ 3 - f * (1 - f) ^ 3 =
-          (f - f0) * (f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) -
-            (1 - f) ^ 3) := by ring
-      have h1mf_pos : 0 < 1 - f := by linarith only [hf_hi]
-      have h1mf_lt : 1 - f < 1 - f0 := by linarith only [hf0_lt]
-      have hsq : 3 * (1 - f) ^ 2 < (1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2 := by
-        nlinarith only [h1mf_pos, h1mf_lt]
-      have hprod : f0 * (3 * (1 - f) ^ 2) <
-          f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) := by
-        nlinarith only [hsq, hf0_lo]
-      have h1mf_sq_pos : 0 < (1 - f) ^ 2 := sq_pos_of_pos h1mf_pos
-      have h34 : (1 - f) ^ 3 < f0 * (3 * (1 - f) ^ 2) := by
-        have : f0 * (3 * (1 - f) ^ 2) - (1 - f) ^ 3 = (1 - f) ^ 2 * (3 * f0 + f - 1) := by ring
-        nlinarith only [this, h1mf_sq_pos, hf0_lo, hf0_lt]
-      have hfac : 0 < f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) - (1 - f) ^ 3 := by
-        linarith only [hprod, h34]
-      nlinarith only [hid, hf0_lt, hfac]
-    have h4 : (1 - f) ^ 4 < (1 - f0) ^ 4 :=
-      pow_lt_pow_left₀ (by linarith) (by linarith) (by norm_num)
-    simp only [psiStar]
-    linarith only [h1, h3, h4]
+  have hmono : psiStar f0 < psiStar f :=
+    psiStar_strictMono_Ioo (by dsimp [f0]; norm_num) hf0_lt
+      (lt_trans hf_lt_f1 (by dsimp [f1]; norm_num))
   have hnum1 : U_const + (9 / 196 : ℝ) * (V_const - U_const) < psiStar f0 := by
     dsimp [U_const, V_const, psiStar, f0]; norm_num
   have hnum2 :

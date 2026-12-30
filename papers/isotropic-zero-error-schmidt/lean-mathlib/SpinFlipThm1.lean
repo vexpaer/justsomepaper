@@ -28,8 +28,6 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
     let D : ℝ := (2 : ℝ) ^ n
     let r' := min r (2 ^ n - r)
     let m : Fin n → ℝ := fun k => ((P * pauliSiteN n k 3).trace).re
-    let rep : Fin h ≃ { x : QN n // x ⟨0, hn⟩ = false } :=
-      (Fintype.equivFin _).symm.trans (Equiv.refl _)
     ∃ (e_lam : Fin h ≃ { x : QN n // x ⟨0, hn⟩ = false }),
       let lam : Fin h → ℝ := fun i =>
         |∑ k : Fin n, m k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|

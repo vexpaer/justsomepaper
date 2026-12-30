@@ -667,20 +667,20 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
         rw [hneg1]
         by_cases h1 : pauliWeightN n w = 1
         · have hite1 : (if pauliWeightN n w = 1 then 2 * (P * pauliN n w).trace else 0) =
-              2 * (P * pauliN n w).trace := ite_cond_eq_true _ _ (eq_true h1)
+              2 * (P * pauliN n w).trace := ite_eq_left_of_eq_true _ _ (eq_true h1)
           have hite2 : (if Odd (pauliWeightN n w) ∧ pauliWeightN n w ≠ 1 then
               4 * ‖(P * pauliN n w).trace‖ ^ 2 else 0) = 0 :=
-            ite_cond_eq_false _ _ (eq_false (by simp [h1]))
+            ite_eq_right_of_eq_false _ _ (eq_false (by simp [h1]))
           rw [hite1, hite2]
           have h0 : (P * pauliN n w).trace - -1 * (P * pauliN n w).trace -
               2 * (P * pauliN n w).trace = 0 := by ring
           rw [h0]
           norm_num
         · have hite1 : (if pauliWeightN n w = 1 then 2 * (P * pauliN n w).trace else 0) = 0 :=
-            ite_cond_eq_false _ _ (eq_false h1)
+            ite_eq_right_of_eq_false _ _ (eq_false h1)
           have hite2 : (if Odd (pauliWeightN n w) ∧ pauliWeightN n w ≠ 1 then
               4 * ‖(P * pauliN n w).trace‖ ^ 2 else 0) = 4 * ‖(P * pauliN n w).trace‖ ^ 2 :=
-            ite_cond_eq_true _ _ (eq_true ⟨hodd, h1⟩)
+            ite_eq_left_of_eq_true _ _ (eq_true ⟨hodd, h1⟩)
           rw [hite1, hite2]
           have h2 : (P * pauliN n w).trace - -1 * (P * pauliN n w).trace - 0 =
               2 * (P * pauliN n w).trace := by ring

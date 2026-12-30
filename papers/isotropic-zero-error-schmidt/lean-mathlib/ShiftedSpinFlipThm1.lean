@@ -191,7 +191,6 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
         ring
       rw [hoff, hdiag]; ring
     simp_rw [hrow, Finset.sum_add_distrib, Finset.mul_sum]
-    ring
   -- Show cross term vanishes: ∑ x, (A x x).re * d x = 0
   have hcross : ∑ x : QN n, (A x x).re * d x = 0 := by
     have hd_eq : ∀ x : QN n, d x = (2 / D) * ∑ k : Fin n, (m k - y k) * (if x k then (-1 : ℝ) else 1) := by
@@ -223,7 +222,7 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
         have hcc : complE (complE x) = x := complE.left_inv x
         rw [hcc]
         simp only [complE, Equiv.coe_fn_mk]
-        cases hxk : x k <;> simp [hxk]
+        by_cases hxk : x k = true <;> simp [hxk]
       have hL_re : ∑ x : QN n, diagLOf n m x * (if x k then (-1 : ℝ) else 1) = 2 * m k := by
         simp only [diagLOf]
         have h1 : ∑ x : QN n, (2 / D * ∑ j : Fin n, m j * (if x j then (-1 : ℝ) else 1)) *
@@ -1093,14 +1092,10 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     rw [Finset.card_image_of_injective _ σ.injective, hS_card]
   have hT_card : T.card = 3 := by decide
   have hG_eq : G4_triple y a b c =
-      (2 / (2 : ℝ) ^ 4) *
-        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1), lam i ^ 2) +
-         (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)),
-           (max 0 (lam i - (2 : ℝ) ^ 4 / 2)) ^ 2)) := by
-    have hconst : (2 / (2 : ℝ) ^ 4) = 1 / 8 := by norm_num
-    have h8 : (2 : ℝ) ^ 4 / 2 = 8 := by norm_num
-    have hmin5 : min 5 (2 ^ 4 - 5) = 5 := by decide
-    rw [hconst, h8, hmin5]
+      (1 / 8 : ℝ) *
+        ((∑ i ∈ T, lam i ^ 2) +
+         (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5),
+           (max 0 (lam i - 8)) ^ 2)) := by
     unfold G4_triple
     congr 1
     -- Rewrite both sums via f(u) = u^2 - (max 0 (u - 8))^2
@@ -1192,11 +1187,17 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     linarith
   have hA1_eq : A_sec 1 P = ∑ k : Fin 4, m k ^ 2 := by
     rw [hA_eq 1]; exact A_secN_one_eq_sum_sq P hPH halign
-  dsimp only [lam] at hG_eq
-  rw [hO_eq, ← hG_eq] at h2
+  have h2' : 2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c ≤
+      A_sec 1 P + A_sec 3 P := by
+    rw [hG_eq]
+    have hconst : (2 / (2 : ℝ) ^ 4) = 1 / 8 := by norm_num
+    have h8 : (2 : ℝ) ^ 4 / 2 = 8 := by norm_num
+    have hmin5 : min 5 (2 ^ 4 - 5) = 5 := by decide
+    simpa only [m, lam, T, hconst, h8, hmin5] using h2
   have hmul : β * (2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c) ≤
       β * (A_sec 1 P + A_sec 3 P) :=
-    mul_le_mul_of_nonneg_left h2 hβ
+    mul_le_mul_of_nonneg_left h2' hβ
+  dsimp only [m] at hmul hA1_eq
   linarith
 
 end IsotropicZeroErrorSchmidt.ShiftedSpinFlip

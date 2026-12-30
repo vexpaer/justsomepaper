@@ -196,8 +196,8 @@ theorem cross_term_bound (h δ w : ℝ)
         linarith
       have hV_le : V ≤ 11 / 8 := by nlinarith [hV_sq, hcubic, hV_nn]
       linarith [hstep_u, hV_le]
-  rw [mul_assoc]
-  exact mul_le_mul_of_nonneg_right hnorm_le (mul_nonneg hh (Real.sqrt_nonneg h))
+  have hfinal := mul_le_mul_of_nonneg_right hnorm_le (mul_nonneg hh (Real.sqrt_nonneg h))
+  linarith
 
 /-- **Section 1b (`h ≤ 1/4` triangle-inequality bounds for `E_4` and `E_o`)**:
 For `0 ≤ δ ≤ h ≤ 1/4`, `p_m = h - δ`, and `0 ≤ lam ≤ δ^2`:
@@ -548,7 +548,7 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
   · rw [hr0]; exact sq_nonneg _
   · have hr_nn : 0 ≤ r2 := add_nonneg (add_nonneg (sq_nonneg u1) (sq_nonneg u2)) (sq_nonneg u3)
     have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
-    nlinarith
+    exact le_of_mul_le_mul_left (by rw [← sq]; exact hbound) hrpos
 
 /-! ## Section 3: Block Decomposition, Pauli Support Orthogonality & Half-Energy -/
 
@@ -1023,37 +1023,66 @@ theorem direct_A3_lower_bound (P : M4)
       apply congrArg ((2 : ℂ) * ·)
       have ht0 : (G0ᴴ * G0 * pauliSiteN 4 k 3).trace =
           (cornerP0 * pauliSiteN 4 k 3).trace - (P * cornerP0 * pauliSiteN 4 k 3).trace := by
-        rw [hG0, Matrix.mul_assoc cornerP0, hcomm0 k hk 3,
-          ← Matrix.mul_assoc (cornerP0 * (1 - P)), Matrix.trace_mul_comm _ cornerP0,
-          ← Matrix.mul_assoc cornerP0, hc0.2.1, mul_sub, Matrix.mul_one, sub_mul,
-          Matrix.trace_sub, Matrix.mul_assoc cornerP0 P, ← hcomm0 k hk 3,
-          ← Matrix.mul_assoc cornerP0, Matrix.trace_mul_comm cornerP0, ← Matrix.mul_assoc]
+        calc (G0ᴴ * G0 * pauliSiteN 4 k 3).trace
+            = (cornerP0 * (1 - P) * (cornerP0 * pauliSiteN 4 k 3)).trace := by
+              rw [hG0, Matrix.mul_assoc]
+          _ = (cornerP0 * (1 - P) * (pauliSiteN 4 k 3 * cornerP0)).trace := by
+              rw [hcomm0 k hk 3]
+          _ = (cornerP0 * (cornerP0 * (1 - P) * pauliSiteN 4 k 3)).trace := by
+              rw [← Matrix.mul_assoc (cornerP0 * (1 - P)), Matrix.trace_mul_comm _ cornerP0]
+          _ = ((cornerP0 * cornerP0) * (1 - P) * pauliSiteN 4 k 3).trace := by
+              simp only [Matrix.mul_assoc]
+          _ = (cornerP0 * (1 - P) * pauliSiteN 4 k 3).trace := by
+              rw [hc0.2.1]
+          _ = (cornerP0 * pauliSiteN 4 k 3).trace - (cornerP0 * P * pauliSiteN 4 k 3).trace := by
+              rw [mul_sub, Matrix.mul_one, sub_mul, Matrix.trace_sub]
+          _ = (cornerP0 * pauliSiteN 4 k 3).trace - (P * cornerP0 * pauliSiteN 4 k 3).trace := by
+              have hsw : (cornerP0 * P * pauliSiteN 4 k 3).trace = (P * cornerP0 * pauliSiteN 4 k 3).trace := by
+                calc (cornerP0 * P * pauliSiteN 4 k 3).trace
+                    = (P * (pauliSiteN 4 k 3 * cornerP0)).trace := by
+                      rw [Matrix.mul_assoc cornerP0, Matrix.trace_mul_comm cornerP0, Matrix.mul_assoc]
+                  _ = (P * (cornerP0 * pauliSiteN 4 k 3)).trace := by rw [← hcomm0 k hk 3]
+                  _ = (P * cornerP0 * pauliSiteN 4 k 3).trace := by rw [← Matrix.mul_assoc]
+              rw [hsw]
       have ht3 : (G3ᴴ * G3 * pauliSiteN 4 k 3).trace = (P * cornerPmm * pauliSiteN 4 k 3).trace := by
-        rw [hG3, Matrix.mul_assoc cornerPmm, hcomm3 k hk 3,
-          ← Matrix.mul_assoc (cornerPmm * P), Matrix.trace_mul_comm _ cornerPmm,
-          ← Matrix.mul_assoc cornerPmm, hcmm2, Matrix.mul_assoc cornerPmm P, ← hcomm3 k hk 3,
-          ← Matrix.mul_assoc cornerPmm, Matrix.trace_mul_comm cornerPmm, ← Matrix.mul_assoc]
+        calc (G3ᴴ * G3 * pauliSiteN 4 k 3).trace
+            = (cornerPmm * P * (cornerPmm * pauliSiteN 4 k 3)).trace := by
+              rw [hG3, Matrix.mul_assoc]
+          _ = (cornerPmm * P * (pauliSiteN 4 k 3 * cornerPmm)).trace := by
+              rw [hcomm3 k hk 3]
+          _ = (cornerPmm * (cornerPmm * P * pauliSiteN 4 k 3)).trace := by
+              rw [← Matrix.mul_assoc (cornerPmm * P), Matrix.trace_mul_comm _ cornerPmm]
+          _ = ((cornerPmm * cornerPmm) * P * pauliSiteN 4 k 3).trace := by
+              simp only [Matrix.mul_assoc]
+          _ = (cornerPmm * P * pauliSiteN 4 k 3).trace := by
+              rw [hcmm2]
+          _ = (P * (pauliSiteN 4 k 3 * cornerPmm)).trace := by
+              rw [Matrix.mul_assoc cornerPmm, Matrix.trace_mul_comm cornerPmm, Matrix.mul_assoc]
+          _ = (P * (cornerPmm * pauliSiteN 4 k 3)).trace := by
+              rw [← hcomm3 k hk 3]
+          _ = (P * cornerPmm * pauliSiteN 4 k 3).trace := by
+              rw [← Matrix.mul_assoc]
       rw [ht0, ht3, hP0Z, zero_sub, sub_neg_eq_add, add_mul, mul_add, Matrix.trace_add,
         Matrix.mul_assoc P cornerP0, Matrix.mul_assoc P cornerPmm, add_comm]
     have hre := congrArg Complex.re hdiff_tr
     simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
       zero_mul, sub_zero] at hre
+    have habs_sq : ∀ a b : ℝ, 0 ≤ b → a ^ 2 ≤ b ^ 2 → |a| ≤ b := fun a b hb hab => by
+      rw [abs_le]; constructor <;> nlinarith
     have hb0 : |((G0ᴴ * G0 * pauliSiteN 4 k 3).trace).re| ≤ ((G0ᴴ * G0).trace).re := by
       have hsq := psd_bloch_norm_le_trace G0 k
       have htr_nn : 0 ≤ ((G0ᴴ * G0).trace).re := by
         rw [← hsNormSq_eq_trace_re]; exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-      have hsq3 : (((G0ᴴ * G0 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G0ᴴ * G0).trace).re) ^ 2 := by
-        nlinarith [sq_nonneg ((G0ᴴ * G0 * pauliSiteN 4 k 1).trace).re,
-          sq_nonneg ((G0ᴴ * G0 * pauliSiteN 4 k 2).trace).re]
-      rw [abs_le]; constructor <;> nlinarith
+      have hsq3 : (((G0ᴴ * G0 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G0ᴴ * G0).trace).re) ^ 2 :=
+        le_trans (le_add_of_nonneg_left (add_nonneg (sq_nonneg _) (sq_nonneg _))) hsq
+      exact habs_sq _ _ htr_nn hsq3
     have hb3 : |((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re| ≤ ((G3ᴴ * G3).trace).re := by
       have hsq := psd_bloch_norm_le_trace G3 k
       have htr_nn : 0 ≤ ((G3ᴴ * G3).trace).re := by
         rw [← hsNormSq_eq_trace_re]; exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-      have hsq3 : (((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G3ᴴ * G3).trace).re) ^ 2 := by
-        nlinarith [sq_nonneg ((G3ᴴ * G3 * pauliSiteN 4 k 1).trace).re,
-          sq_nonneg ((G3ᴴ * G3 * pauliSiteN 4 k 2).trace).re]
-      rw [abs_le]; constructor <;> nlinarith
+      have hsq3 : (((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re) ^ 2 ≤ (((G3ᴴ * G3).trace).re) ^ 2 :=
+        le_trans (le_add_of_nonneg_left (add_nonneg (sq_nonneg _) (sq_nonneg _))) hsq
+      exact habs_sq _ _ htr_nn hsq3
     have habs : |((P * pauli4 w3).trace).re + m k| ≤ 2 * h := by
       rw [hre]
       have h1 : |2 * (((G3ᴴ * G3 * pauliSiteN 4 k 3).trace).re -
@@ -1131,7 +1160,11 @@ lemma Z0_sub_Z1_apply (x y : Q4) :
   rw [Matrix.sub_apply, hZ 0, hZ 1]
   by_cases hxy : x = y
   · subst hxy; clear hZ; simp only [↓reduceIte, isBlk01, isBlk10]
-    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp [hx0, hx1]
+    have haux : ∀ a b : Bool,
+        ((if a = true then (-1 : ℂ) else 1) - if b = true then -1 else 1) =
+        if (!a && b) = true then 2 else if (a && !b) = true then -2 else 0 := by
+      intro a b; cases a <;> cases b <;> norm_num
+    exact haux (x 0) (x 1)
   · simp [hxy]
 
 end IsotropicZeroErrorSchmidt.ParityCorner

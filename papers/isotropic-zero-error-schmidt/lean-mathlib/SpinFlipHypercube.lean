@@ -148,13 +148,14 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
         (sgn a * m (π a)) * (if signs8 j a then (-1 : ℝ) else 1) := by
       intro a
       simp only [toQN, Equiv.symm_apply_apply]
-      rw [← hbit a]
       have hmul : ∀ b c : Bool,
           (if xor b c then (-1 : ℝ) else 1) =
           (if c then (-1 : ℝ) else 1) * (if b then (-1 : ℝ) else 1) := by
         intro b c; cases b <;> cases c <;> norm_num
-      rw [hmul]; ring
-    simp_rw [hterm, Fin.sum_univ_four, ← hm0_eq, ← hm1_eq, ← hm2_eq, ← hm3_eq]
+      rw [hmul, hbit a]; ring
+    simp_rw [hterm, Fin.sum_univ_four]
+    dsimp only [m]
+    rw [← hm0_eq, ← hm1_eq, ← hm2_eq, ← hm3_eq]
     fin_cases j <;> simp only [signs8, u8, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, s, d, p, r]
     · rw [abs_of_nonneg (by linarith)]; ring_nf

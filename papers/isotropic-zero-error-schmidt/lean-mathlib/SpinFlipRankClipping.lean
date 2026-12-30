@@ -264,10 +264,14 @@ theorem thm3_combined_profile_inequality (P : M4)
   have hpref := rank5_ordered_prefix_and_parity_bounds P hPH hP2 hPtr (m 0) (m 1) (m 2) (m 3) hperm
   have hG : m 2 + m 3 ≤ m 0 → G_rank5_closed (m 0) (m 1) (m 2) (m 3) ≤ A_sec 3 P :=
     cor_four_qubit_rank5_G_lower P hPH hP2 hPtr halign (m 0) (m 1) (m 2) (m 3) hm0 hm1 hm2 hm3 hperm
+  have hbp' : m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2 ≤
+      856 / 25 + (32 / 25) * Real.sqrt (A_sec 4 P) + (18 / 25) * Real.sqrt (A_sec 4 P) ^ 2 := by
+    rw [← hA1_eq, Real.sq_sqrt hA4_nn]; exact hbp
   have hmain := sos_certificate_small_m0_and_three_regimes (m 0) (m 1) (m 2) (m 3)
     (Real.sqrt (A_sec 4 P)) (A_sec 3 P) hm0 hm1 hm2 hm3 (Real.sqrt_nonneg _) hA3_nn
-    hpref.1 hpref.2.1 hpref.2.2.1 hpref.2.2.2.2 (by rwa [← hA1_eq, Real.sq_sqrt hA4_nn]) hG
-  rwa [← hA1_eq, Real.sq_sqrt hA4_nn] at hmain
+    hpref.1 hpref.2.1 hpref.2.2.1 hpref.2.2.2.2 hbp' hG
+  rw [← hA1_eq, Real.sq_sqrt hA4_nn] at hmain
+  exact hmain
 
 /-! ## Section 4: Improved Necessary Rank-Five Support Probability -/
 

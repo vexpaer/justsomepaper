@@ -148,3 +148,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## December 30 reassessment after shifted spectral certificates
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Audit](shifted-spin-flip-spectral-certificates/AUDIT.md): arbitrary-reference clipping and exact signed profile upper 32.0001 through three complete interval certificates, stronger necessary support-test mass >15.04%. Original exact regularized laws remain O gate basis; no component increase or general PC-91399 solution, new Lean, release or external review.
+
+## December 30 — Public verification-report follow-up
+
+**O/91 provisional unchanged** (23/23/18/14/8/5). Reviewer's recombination of existing factor data verified, including the slightly tighter exact rational value 0.747363352581466195. No new priority assertion, no grade increase; Cao's higher bound and threshold remain distinct.

@@ -1166,19 +1166,29 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (by decide) hl0' hh0' hl1' hh1' (by unfold cD; norm_num; linarith)
       have hA1_hi : (1024 : ℝ) ^ 2 * (m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) ≤ (a_hi : ℝ) := by
         simp only [a_hi, cD2, Int.cast_min, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
-        refine le_min (by nlinarith) ?_
+        refine le_min (by nlinarith only [hA1_36]) ?_
         change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
-        have h2nn : 0 ≤ 1024 * m2 := by linarith
-        have h3nn : 0 ≤ 1024 * m3 := by linarith
-        nlinarith
+        have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
+        have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
+        have hm2sq : (1024 * m2) ^ 2 ≤ (h2' : ℝ) * (h2' : ℝ) := by nlinarith only [h2nn, hh2']
+        have hm3sq : (1024 * m3) ^ 2 ≤ (h3' : ℝ) * (h3' : ℝ) := by nlinarith only [h3nn, hh3']
+        simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
+        have hexp : (1024 : ℝ) ^ 2 * (m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) =
+            ((1024 * m0) ^ 2 + (1024 * m1) ^ 2) + (1024 * m2) ^ 2 + (1024 * m3) ^ 2 := by ring
+        linarith only [hexp, hp01, hm2sq, hm3sq]
       have hpd01 := pairMaxQuadZ_sound 1 (-8 * cD) (-8 * cD) l0' h0' l1' h1' (1024 * m0) (1024 * m1)
         (by decide) hl0' hh0' hl1' hh1' (by unfold cD; norm_num; linarith)
       have hdist_le : (1024 : ℝ) ^ 2 * ((m0 - 4) ^ 2 + (m1 - 4) ^ 2 + m2 ^ 2 + m3 ^ 2) ≤ (dist : ℝ) := by
-        simp only [dist, pairDistZ, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
-        simp only [cD, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
-        have h2nn : 0 ≤ 1024 * m2 := by linarith
-        have h3nn : 0 ≤ 1024 * m3 := by linarith
-        nlinarith
+        simp only [dist, pairDistZ, cD, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
+        simp only [cD, Int.cast_one, one_mul, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
+        have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
+        have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
+        have hm2sq : (1024 * m2) ^ 2 ≤ (h2' : ℝ) * (h2' : ℝ) := by nlinarith only [h2nn, hh2']
+        have hm3sq : (1024 * m3) ^ 2 ≤ (h3' : ℝ) * (h3' : ℝ) := by nlinarith only [h3nn, hh3']
+        have hexp : (1024 : ℝ) ^ 2 * ((m0 - 4) ^ 2 + (m1 - 4) ^ 2 + m2 ^ 2 + m3 ^ 2) =
+            ((1024 * m0) ^ 2 + -8 * 1024 * (1024 * m0) + ((1024 * m1) ^ 2 + -8 * 1024 * (1024 * m1))) +
+            32 * 1048576 + (1024 * m2) ^ 2 + (1024 * m3) ^ 2 := by ring
+        linarith only [hexp, hpd01, hm2sq, hm3sq]
       cases hcp : checkProj l0' l1' a_hi dist e r_dist q0 steps with
       | none => simp [hcp] at hprojchk
       | some qf =>
@@ -1328,7 +1338,8 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   have hbSgn : sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1) =
       (if (e8 v).1 k then (-1 : ℝ) else 1) := by
     rcases hsgn k with hk | hk
-    · cases (e8 v).1 k <;> (simp [bSgn, hk]; norm_num)
+    · have hbf : bSgn k = false := by simp only [bSgn, hk, decide_eq_false_iff_not]; norm_num
+      cases (e8 v).1 k <;> simp [hk, hbf]
     · cases (e8 v).1 k <;> simp [bSgn, hk]
   calc sgn k * y_ord k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)
       = y_ord k * (sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)) := by ring

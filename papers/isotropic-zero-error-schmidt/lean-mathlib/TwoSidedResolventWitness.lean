@@ -718,7 +718,7 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     linarith
   exact ⟨hDE, hED, hDsa, hEsa, hq, hEre, hEub⟩
 
-attribute [irreducible] Dp Ep hsInner
+attribute [irreducible] Dp Ep hsInner A_sec
 
 /-! ## Section 2: Lemma 1 (Positive Compression, Sharpness, and Schur Complement Eq. (1)) -/
 
@@ -772,7 +772,7 @@ private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
   have hpos : 0 < min p c1 * (16 * hsNormSq X) :=
     mul_pos hminpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
-  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, eigD p j * A_sec j X := by linarith
+  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, eigD p j * A_sec j X := lt_of_lt_of_le hpos hge
   exact div_pos hsum_pos (by norm_num)
 
 private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
@@ -799,7 +799,7 @@ private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
   have hinvpos : 0 < (max p c4)⁻¹ := inv_pos.mpr hmaxpos
   have hpos : 0 < (max p c4)⁻¹ * (16 * hsNormSq X) :=
     mul_pos hinvpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
-  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j X := by linarith
+  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j X := lt_of_lt_of_le hpos hge
   exact div_pos hsum_pos (by norm_num)
 
 /-- **Lemma 1 (Part 1 — Positive compression bound and sharpness)**:
@@ -1613,6 +1613,8 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
 private def pauliSite (k : Fin 4) (a : Fin 4) : M4 :=
   pauli4 (Function.update (fun _ => 0) k a)
 
+attribute [semireducible] A_sec
+
 private lemma A_sec_one_eq_sum_sites (P : M4) :
     A_sec 1 P = ∑ k : Fin 4,
       (‖(pauliSite k 1 * P).trace‖ ^ 2 +
@@ -1680,6 +1682,8 @@ private lemma A_sec_one_eq_sum_sites (P : M4) :
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Fin.sum_univ_three]
   rfl
+
+attribute [irreducible] A_sec
 
 private lemma trace_herm_mul_real (A B : M4) (hA : Aᴴ = A) (hB : Bᴴ = B) :
     ((A * B).trace).im = 0 := by
@@ -1797,11 +1801,9 @@ private lemma exists_unitary_for_bloch_vec (x y z : ℝ) :
 Every complex orthogonal projection `P ∈ M₁₆(ℂ)` of trace `5` obeys `A₁(P) ≤ 36`,
 attained sharply with `A₁(P₀) = 36` on the diagonal 5-element support
 `{0000, 0001, 0010, 0100, 1000}`. -/
-theorem universal_rank5_A1_le_36 :
-    (∀ P : M4, Pᴴ = P → P * P = P → P.trace = 5 → A_sec 1 P ≤ 36) ∧
-    (∃ P₀ : M4, P₀ᴴ = P₀ ∧ P₀ * P₀ = P₀ ∧ P₀.trace = 5 ∧ A_sec 1 P₀ = 36) := by
-  constructor
-  · intro P hPH hP2 hPtr
+private lemma universal_rank5_A1_le_36_upper :
+    ∀ P : M4, Pᴴ = P → P * P = P → P.trace = 5 → A_sec 1 P ≤ 36 := by
+    intro P hPH hP2 hPtr
     let rx : Fin 4 → ℝ := fun k => ((pauliSite k 1 * P).trace).re
     let ry : Fin 4 → ℝ := fun k => ((pauliSite k 2 * P).trace).re
     let rz : Fin 4 → ℝ := fun k => ((pauliSite k 3 * P).trace).re
@@ -1943,7 +1945,10 @@ theorem universal_rank5_A1_le_36 :
       _ = ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * (P' x x).re) ^ 2 := by
           simp_rw [pauliSite_Z_trace_diag]
       _ ≤ 36 := diag_polytope_A1_le_36 (fun x => (P' x x).re) hd0 hd1 hdsum
-  · let wt4 : Q4 → ℕ := fun x =>
+
+private lemma universal_rank5_A1_le_36_sharp :
+    ∃ P₀ : M4, P₀ᴴ = P₀ ∧ P₀ * P₀ = P₀ ∧ P₀.trace = 5 ∧ A_sec 1 P₀ = 36 := by
+    let wt4 : Q4 → ℕ := fun x =>
       (if x 0 then 1 else 0) + (if x 1 then 1 else 0) +
       (if x 2 then 1 else 0) + (if x 3 then 1 else 0)
     let S : Q4 → Bool := fun x => decide (wt4 x ≤ 1)
@@ -2033,7 +2038,14 @@ theorem universal_rank5_A1_le_36 :
       norm_num
     exact ⟨P₀, hP₀H, hP₀2, hP₀tr, hA1_36⟩
 
-attribute [irreducible] A_sec
+/-- **Theorem (Universal `A₁(P) ≤ 36` on arbitrary complex rank-five projections & sharpness)**:
+For any complex `16 × 16` Hermitian orthogonal projection `P` with `Tr(P) = 5`,
+`A₁(P) ≤ 36`, and equality is attained by the explicit diagonal rank-five projection
+onto `{0000, 0001, 0010, 0100, 1000}`. -/
+theorem universal_rank5_A1_le_36 :
+    (∀ P : M4, Pᴴ = P → P * P = P → P.trace = 5 → A_sec 1 P ≤ 36) ∧
+    (∃ P₀ : M4, P₀ᴴ = P₀ ∧ P₀ * P₀ = P₀ ∧ P₀.trace = 5 ∧ A_sec 1 P₀ = 36) :=
+  ⟨universal_rank5_A1_le_36_upper, universal_rank5_A1_le_36_sharp⟩
 
 /-- **Theorem (Consequences of failing the certificate `S(P) < T`)**:
 For any complex rank-five orthogonal projection `P` with `S(P) < T` (in particular,

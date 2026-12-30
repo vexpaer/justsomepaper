@@ -63,7 +63,8 @@ private lemma orthoProj_offdiag_sq_le_mul_aux (Q : Matrix (Fin 16) (Fin 16) ℂ)
     rw [hrow] at hle
     dsimp only at hle
     rw [hax] at hle
-    nlinarith [sq_nonneg ‖Q x y‖]
+    rw [hax]
+    linarith
   · have hxpos : 0 < (Q x x).re := lt_of_le_of_ne hx0 (Ne.symm hax)
     let a : ℝ := (Q x x).re
     let b : ℝ := (Q y y).re
@@ -1148,6 +1149,7 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
         ← Finset.mul_sum, ← Finset.mul_sum]
   have hs_S5 : ∑ x ∈ S5, s x = 36 := by
     simp [S5, s, zVec, cubeBit]
+    norm_num
   have hpt_gap : ∀ x : Fin 16,
       (if x ∈ S5 then (1 - p x) * s x else -p x * s x) ≥
       (if x ∈ S5 then 4 * (1 - p x) else
@@ -1174,10 +1176,10 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
     rw [← hs_S5, ← hs_dot]
     have h1 : ∑ x : Fin 16, (if x ∈ S5 then (1 - p x) * s x else -p x * s x) =
         ∑ x ∈ S5, (1 - p x) * s x + ∑ x ∈ Finset.univ \ S5, (-p x * s x) := by
-      rw [add_comm, ← Finset.sum_sdiff (Finset.subset_univ S5)]
-      congr 1
-      · refine Finset.sum_congr rfl fun x hx => by simp [(Finset.mem_sdiff.mp hx).2]
-      · refine Finset.sum_congr rfl fun x hx => by simp [hx]
+      rw [← Finset.sum_sdiff (Finset.subset_univ S5), add_comm]
+      exact congrArg₂ (· + ·)
+        (Finset.sum_congr rfl fun x hx => by simp [hx])
+        (Finset.sum_congr rfl fun x hx => by simp [(Finset.mem_sdiff.mp hx).2])
     rw [h1]
     have h2 : ∑ x ∈ S5, (1 - p x) * s x = ∑ x ∈ S5, s x - ∑ x ∈ S5, p x * s x := by
       rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun x _ => by ring

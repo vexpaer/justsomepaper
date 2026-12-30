@@ -484,7 +484,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       fin_cases v <;>
         simp only [signedSum4, signedSumZ, y, Fin.val_zero, Fin.val_one, Fin.val_two,
           Int.cast_mul, Int.cast_abs, Int.cast_add, Int.cast_sub] <;>
-        exact hdiv _ _ (by ring)
+        exact hdiv _ _ (by norm_num; ring)
     unfold minCheckZ at hminchk
     simp only [Bool.and_eq_true, bne_iff_ne] at hminchk
     rcases hminchk with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hab, hac⟩, hbc⟩, hm0c⟩, hm1c⟩, hm2c⟩, hm3c⟩, hm4c⟩, hm5c⟩, hm6c⟩, hm7c⟩

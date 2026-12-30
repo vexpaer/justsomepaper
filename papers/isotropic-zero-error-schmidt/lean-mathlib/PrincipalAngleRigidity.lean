@@ -643,16 +643,15 @@ private lemma psd_trace_mul_nonneg {r : ℕ}
   have hspec : A = U * Matrix.diagonal d * star U := by
     simpa [U, d, RCLike.ofReal_real_eq_id, Function.comp_id] using hA.isHermitian.spectral_theorem
   have hU_mul : star U * U = 1 := by
-    simpa [U] using (Unitary.coe_star_mul_self hA.isHermitian.eigenvectorUnitary)
+    simp [U]
   have hquad_entry : ∀ (M : Matrix (Fin r) (Fin r) ℝ) (i : Fin r),
       (star U * M * U) i i = star (fun k => U k i) ⬝ᵥ M.mulVec (fun k => U k i) := by
     intro M i
-    simp only [Matrix.mul_apply, Matrix.star_apply, Matrix.conjTranspose_apply, star_trivial,
-      dotProduct, Matrix.mulVec]
+    simp only [Matrix.mul_apply, Matrix.star_apply, star_trivial, dotProduct, Matrix.mulVec]
+    simp_rw [Finset.sum_mul, Finset.mul_sum]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro k _
-    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro l _
     ring
@@ -673,7 +672,7 @@ private lemma psd_trace_mul_nonneg {r : ℕ}
       _ = (Matrix.diagonal d * (star U * B) * U).trace := by rw [Matrix.trace_mul_comm]
       _ = (Matrix.diagonal d * (star U * B * U)).trace := by simp [Matrix.mul_assoc]
       _ = ∑ i : Fin r, d i * (star U * B * U) i i := by
-        simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+        simp [Matrix.trace, Matrix.diag, Matrix.diagonal_mul]
   rw [htr_eq]
   apply Finset.sum_nonneg
   intro i _
@@ -1002,7 +1001,7 @@ theorem secular_concavity_quadratic_bound
 /-- **Exact `x ≤ 1/41` threshold**: if `0 ≤ x ≤ 1/41` and `y > 0` satisfies
 `y² - (3/4) x y - x ≤ 0`, then `-2980 + 9920 x + 16448 y ≤ -14`. -/
 theorem dominant_angle_threshold_41 (x y : ℝ)
-    (hx0 : 0 ≤ x) (hx : x ≤ 1 / 41) (hy : 0 < y)
+    (_hx0 : 0 ≤ x) (hx : x ≤ 1 / 41) (hy : 0 < y)
     (hquad : y ^ 2 - (3 / 4 : ℝ) * x * y - x ≤ 0) :
     -2980 + 9920 * x + 16448 * y ≤ -14 := by
   let q : ℝ := (2980 - 14 - 9920 / 41) / 16448

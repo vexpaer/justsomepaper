@@ -170,10 +170,10 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
   have htop5_ge_bot3 : ∀ a ∈ ({0, 1, 2, 3, 4} : Finset (Fin 8)),
       ∀ b ∈ ({5, 6, 7} : Finset (Fin 8)), u8 b ≤ u8 a := by
     intro a ha b hb
-    fin_cases a <;> fin_cases b <;>
-      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.reduceEq, or_false, or_true] at ha hb <;>
-      simp only [u8, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.cons_val, s, d, p, r] <;>
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+    rcases ha with rfl | rfl | rfl | rfl | rfl <;>
+      rcases hb with rfl | rfl | rfl <;>
+      simp only [u8, Matrix.cons_val, s, d, p, r] <;>
       first
       | linarith
       | (rw [abs_le]; constructor <;> linarith)
@@ -210,22 +210,24 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
     have hunion_TB : Top5 ∪ Bot3 = Finset.univ := by decide
     have hcard_eq : A_out.card = B_in.card := by
       have h1 : A_in.card + A_out.card = Top5.card :=
-        Finset.filter_card_add_filter_neg_card_eq_card _
+        Finset.card_filter_add_card_filter_not _
       have h2 : (A_in ∪ B_in).card = Top5.card := by
         have hbij : A_in ∪ B_in = Finset.univ.filter (fun j => φ j ∈ Top5) := by
           ext j
           simp only [A_in, B_in, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-          have : j ∈ Top5 ∨ j ∈ Bot3 := by
-            have hj : j ∈ Top5 ∪ Bot3 := by rw [hunion_TB]; exact Finset.mem_univ j
-            exact Finset.mem_union.mp hj
-          tauto
+          constructor
+          · rintro (⟨_, h⟩ | ⟨_, h⟩) <;> exact h
+          · intro h
+            rcases Finset.mem_union.mp (by rw [hunion_TB]; exact Finset.mem_univ j) with hT | hB
+            · exact Or.inl ⟨hT, h⟩
+            · exact Or.inr ⟨hB, h⟩
         rw [hbij]
         refine Finset.card_bij (fun j _ => φ j) ?_ ?_ ?_
         · intro j hj; exact (Finset.mem_filter.mp hj).2
         · intro a _ b _ h; exact φ.injective h
         · intro i hi; exact ⟨φ.symm i, by simp [hi], φ.apply_symm_apply i⟩
       have hdisj_AB : Disjoint A_in B_in :=
-        Finset.disjoint_of_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _) hdisj_TB
+        Disjoint.mono (Finset.filter_subset _ _) (Finset.filter_subset _ _) hdisj_TB
       rw [Finset.card_union_of_disjoint hdisj_AB] at h2
       omega
     have hsum_top5_le : ∑ i ∈ Top5, lam i ^ 2 ≤ ∑ a ∈ Top5, u8 a ^ 2 := by
@@ -241,9 +243,13 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
         have heq_set : Finset.univ.filter (fun j => φ j ∈ Top5) = A_in ∪ B_in := by
           ext j
           simp only [A_in, B_in, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-          have : j ∈ Top5 ∨ j ∈ Bot3 := Finset.mem_union.mp (by rw [hunion_TB]; exact Finset.mem_univ j)
-          tauto
-        rw [heq_set, Finset.sum_union (Finset.disjoint_of_subset
+          constructor
+          · intro h
+            rcases Finset.mem_union.mp (by rw [hunion_TB]; exact Finset.mem_univ j) with hT | hB
+            · exact Or.inl ⟨hT, h⟩
+            · exact Or.inr ⟨hB, h⟩
+          · rintro (⟨_, h⟩ | ⟨_, h⟩) <;> exact h
+        rw [heq_set, Finset.sum_union (Disjoint.mono
           (Finset.filter_subset _ _) (Finset.filter_subset _ _) hdisj_TB)]
       have hrhs : ∑ a ∈ Top5, u8 a ^ 2 = (∑ a ∈ A_in, u8 a ^ 2) + (∑ a ∈ A_out, u8 a ^ 2) :=
         (Finset.sum_filter_add_sum_filter_not _ _ _).symm
@@ -300,7 +306,11 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       rw [h1]
       exact Finset.sum_le_sum_of_subset_of_nonneg hsub01 fun _ _ _ => sq_nonneg _
     have hcoeff : (2 : ℝ) / (2 : ℝ) ^ 4 = 1 / 8 := by norm_num
-    rw [hcoeff, hsum1] at hbound
+    have hbound_lam : (2 : ℝ) / (2 : ℝ) ^ 4 *
+        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1), lam i ^ 2) +
+         (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)),
+            (max 0 (lam i - (2 : ℝ) ^ 4 / 2)) ^ 2)) ≤ A_sec 3 P := hbound
+    rw [hcoeff, hsum1] at hbound_lam
     linarith
   have hmax0 : (max 0 (s + p - 8)) ^ 2 ≤ (max 0 (lam 0 - 8)) ^ 2 := by
     have h1 : max 0 (s + p - 8) ≤ max 0 (lam 0 - 8) :=
@@ -311,8 +321,7 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       max_le_max_left 0 (by simpa [u8] using sub_le_sub_right hlam1_ge 8)
     exact pow_le_pow_left₀ (le_max_left _ _) h1 2
   have hbot_alg : u8 5 ^ 2 + u8 6 ^ 2 + u8 7 ^ 2 = 3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p := by
-    simp only [u8, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.cons_val, sq_abs]
+    simp only [u8, Matrix.cons_val, sq_abs]
     ring
   unfold G_rank5_closed
   dsimp only

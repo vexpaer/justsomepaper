@@ -810,8 +810,7 @@ private lemma signedSum4_perm_equiv (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 → ℝ)
     rw [Fin.sum_univ_four]
     unfold signedSum4
     fin_cases v <;>
-      (dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two]; congr 1;
-        simp only [ite_true, ite_false]; ring)
+      (apply congrArg abs; dsimp only [e8, Equiv.coe_fn_mk]; norm_num [sub_eq_add_neg])
   let bSgn : Fin 4 → Bool := fun k => decide (sgn k = -1)
   have hbSgn : ∀ (k : Fin 4) (b : Bool),
       sgn k * (if xor b (bSgn k) then (-1 : ℝ) else 1) = (if b then (-1 : ℝ) else 1) := by

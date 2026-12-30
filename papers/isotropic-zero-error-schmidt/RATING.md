@@ -144,3 +144,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after spin-flip rank clipping
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Audit](spin-flip-rank-clipping/AUDIT.md): exact general odd-sector clipping and signed-profile tightening, two independent interval proofs 606,601 and 3,801,087 nodes, stronger below-Bell support weight >13.58%. General PC-91399 open; original O-basis remains unchanged and external #14740 accepted scoped result is distinct. No component increase, new Lean, release or expert review.
+
+## December 30 reassessment after shifted spectral certificates
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Audit](shifted-spin-flip-spectral-certificates/AUDIT.md): arbitrary-reference clipping and exact signed profile upper 32.0001 through three complete interval certificates, stronger necessary support-test mass >15.04%. Original exact regularized laws remain O gate basis; no component increase or general PC-91399 solution, new Lean, release or external review.

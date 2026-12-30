@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Shifted spin-flip spectral certificates for rank-five isotropic support}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+We strengthen the rank-clipping constraint by testing against every one-body reference vector, not merely the aligned physical biases. The resulting quadratic support certificates are rigorously checked over the entire four-qubit rank-five bias region, improving the signed Pauli profile bound from 33.08 to 32.0001. With the same rational witness, this raises the necessary mass of simultaneous two-sided support-test failures above 15.04\% at equal fidelity 0.7476. We do not settle the unrestricted four-copy rank-five Bell endpoint.
+\end{abstract}
+\section{Arbitrary shifted spectral clipping}
+Let $P$ be any rank-$r$ orthoprojector on $n$ qubits, $D=2^n$. For the unnormalized Pauli sector weights $A_j=\sum_{\mathrm{wt}(W)=j}|\tr(PW)|^2$, write $O=\sum_{j\text{ odd}} A_j$. Align local axes so the one-body coefficient vector is $m$, with $A_1=\|m\|^2$. Set $X=P-\widetilde P$ using spin flip and $L(y)=(2/D)\sum_i y_i Z_i$ for arbitrary $y\in\mathbb R^n$. Let $\lambda_i(y)$ be the nonnegative sorted descending magnitudes of paired signed sums of $y$, one magnitude per complementary bit pair, and let $r'=\min(r,D-r)$.
+\[
+ G(y)=\frac2D\left(\sum_{i>r'}\lambda_i(y)^2+
+ \sum_{i\le r'}(\lambda_i(y)-D/2)_+^2\right).
+\]
+\begin{theorem}
+For every real reference vector $y$,
+\[
+ O-A_1\ge G(y)-\|y-m\|^2,
+ \qquad O\ge2m\cdot y-\|y\|^2+G(y).\tag{1}
+\]
+Consequently the supremum of either right side over $y$ is also a valid bound. The original rank-clipping bound is exactly the choice $y=m$.
+\end{theorem}
+\begin{proof}
+Orthogonality of distinct Pauli words gives
+\[
+ \frac{D}{4}\|X-L(y)\|_F^2=O-A_1+\|m-y\|^2.
+\]
+The spin flip gives paired eigenvalues of $X$, at most $r'$ nonzero pairs, magnitudes at most one. Trace rearrangement with $L(y)$ pairs sorted eigenvalues. Minimizing over possible magnitudes independently, retain the largest $r'$ magnitudes and clip at one. The optimal squared error of this enlarged spectral class is $(4/D)G(y)$. No assertion that this optimizer is a projector difference is needed. Rearrangement yields the first inequality; expand the square for the second.
+\end{proof}
+For four qubits the odd sectors are just $A_1,A_3$. Equation (1) bounds $A_1-\beta A_3$ by a convex quadratic in $m$ for every fixed $y$:
+\[
+ (1+\beta)\|m\|^2-2\beta m\cdot y+\beta(\|y\|^2-G(y)).\tag{2}
+\]
+Using a fixed $y$ over a whole region avoids throwing away the correlation between the spectral-reference shift and the physical one-body biases. Even the one-parameter selection $y=t m$ is stronger than the original clipping bound.
+\section{Certified four-qubit rank-five profile}
+Use the previous constants $\beta=434515/388476$ and $\gamma=3672157/648000$.
+\begin{theorem}
+Every rank-five orthoprojector on four qubits obeys
+\[
+ A_1-\beta A_3-\gamma A_4\le 320001/10000.\tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Order $m_1\ge m_2\ge m_3\ge m_4\ge0$. The established spectral prefix and branch-parity constraints from the preceding supplement give
+\[
+ \sum_{i=1}^j m_i\le(5,8,9,12)_j,\quad
+ a=\|m\|^2\le36,\quad
+ a\le856/25+(32/25)q+(18/25)q^2,\quad
+ \sum_i m_i\le9+q
+\]
+where $q=\sqrt{A_4}$. Start with the closed box $[0,5]^4$, represented on a dyadic grid of denominator $2^{20}$. Propagate order and prefix inequalities; discard only infeasible boxes. For every remaining box with endpoints $l,h$, a rigorous bound $q_-$ for $q$ is obtained by bisection on the same dyadic grid (capped at two) using the minimum squared norm $\sum l_i^2$ in the increasing branch-parity quadratic, combined with $\max(0,\sum l_i-9)$. The direct bound $\min(36,\sum h_i^2)-\gamma q_-^2$ suffices for some boxes.
+
+For the others, take $y=t(l+h)/2$ with $t$ in the fixed rational list
+\[
+ t\in\{20,21,22,23,24,25,26,28,30,32,35,40,50,60,80\}/20.
+\]
+All signed sums, sorting, clipping and squares in $G(y)$ are exact rational arithmetic. With $f_i(x)=(1+\beta)x^2-2\beta y_i x$, each $f_i$ is convex. Thus $f_1(m_1)+f_2(m_2)$ is at most its maximum over the vertices of the closed rectangle $[l_1,h_1]\times[l_2,h_2]$ intersected with $m_1+m_2\le8$. These vertices are precisely the feasible original corners and intersections of $m_1+m_2=8$ with rectangle sides, allowing duplicates and degeneracy. The remaining two terms are bounded by their individual endpoint maxima. Adding $\beta(\|y\|^2-G(y))-\gamma q_-^2$ gives an exact upper bound by (2). A box closes if any listed $t$ certifies (3). Otherwise bisect its widest coordinate into two closed children. Unresolved indivisible intervals explicitly cause failure.
+
+The Python rational certificate closes all 499 nodes (20 direct, 230 shifted leaves). An independent C++ integer implementation propagates the prefix constraints in a different order, also allowing the previous diagonal-odd bound; it closes 637 nodes (26 direct, 292 shifted, 1 empty leaves). A third independent conservative certificate ignores the $m_1+m_2$ constraint when bounding the convex quadratic, using only individual endpoints; it closes 1,903,917 nodes (32,486 direct, 919,472 shifted and one empty leaf). Both integer implementations use widened products and pass undefined-behavior sanitization. The binary-tree identities supply exact complete coverage of the initial box. These are universal interval certificates, not random sampled optimizations. A numerical search was only used to select the target; it is not an assumption.
+\end{proof}
+\section{Consequences for the rational witness}
+Retain the rational witness $c=(-4.653,2.021,2.183,2.398,4)$, $d=-c_0$, $\ell_j=c_1^{-1}-c_j^{-1}$, and $S(P)=\sum_{j=2}^4\ell_j A_j(P)$. Parseval and (3) imply
+\[
+ S(P)\ge\ell_2(55-32.0001)=18629919/22059215.
+\]
+In the preceding two-sided resolvent argument use $C=55/c_1-18629919/22059215=581695081/22059215$ and regularizer $p=55/C$. The same proof yields the universal lower bound for every unit rank-at-most-five seed $L$,
+\[
+ q(L)\ge m_*=(5/16)(121/C-d)=-3405654263/169220387200 .
+\]
+The rank-four nonnegativity and row/column support tests of the previous supplement are unchanged. A negative seed must fail the test on both of its rank-five supports. For equal fidelity $F$, the witness expectation is the decreasing Bernstein polynomial $g(F)=\sum_{j=0}^4 c_j\binom4j F^{4-j}(1-F)^j$. Hence any decomposition with Schmidt rank at most five assigns mass at least $g(F)/m_*$ to seeds failing both tests. Exact rational arithmetic shows:
+\[
+\begin{array}{cc}
+F\text{ at least}&\text{mass strictly greater than}\\\hline
+0.7476&0.1504\\
+0.74765&0.1793\\
+0.74767&0.1909
+\end{array}
+\]
+The first improves the previous 0.1358 bound. These are necessary restrictions, not a positive-semidefinite certificate for the full rational witness. The four-copy endpoint remains open.
+
+\paragraph{Scope and attribution.} Standard Pauli enumerators, spin flip, spectral rearrangement, previous parity and two-sided resolvent arguments are credited. The new contribution is the arbitrary-reference shift and three exact profile certificates. Cao's distinct block threshold and local neighborhood result in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740} is unchanged and remains credited. The same rational witness as in our earlier support bounds is used, not Cao's exact algebraic witness. AI-assisted; no Lean verification, external peer review or full solution.
+\end{document}

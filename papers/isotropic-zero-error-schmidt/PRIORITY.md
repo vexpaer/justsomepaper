@@ -181,3 +181,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Rank clipping and improved two-sided support certificate
 
 [Scope and audit](spin-flip-rank-clipping/PRIORITY.md). The new odd-sector rank clipping and exact diagonal/interval profile tightening reuse classical Hermitian rearrangement, the previous branch-parity and rational resolvent witness. Cao's distinct partial #14740 accepted AI-checked at 08:34 UTC, not expert-reviewed or a general solution; separate external credit preserved. Priority provisional.
+
+## December 30 — Shifted spin-flip spectral certificates
+
+[Scope and audit](shifted-spin-flip-spectral-certificates/PRIORITY.md). Classical Pauli spin flip, eigenvalue rearrangement, earlier profile and resolvent bounds credited. New arbitrary-reference displacement and exact regional convex quadratic certificates; scoped provisional priority only. Cao #14740 distinct and credited, unrestricted PC-91399 open.

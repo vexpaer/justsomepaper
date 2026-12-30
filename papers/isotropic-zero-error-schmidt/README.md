@@ -116,3 +116,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Spin-flip rank clipping and stronger support bounds
 
 [Paper and exact audit](spin-flip-rank-clipping/). General multiqubit projector odd-sector rank-clipping inequality, exact trace-five diagonal A1−A3≤34, and combined A1−βA3−γA4≤33.08 via two independent complete dyadic interval certificates (606,601 and 3,801,087 nodes). Improved two-sided probability obstruction >13.58% at F≥0.7476, >16.20% at 0.74765, >17.25% at 0.74767. PC-91399 unrestricted endpoint open; O/91 unchanged, no new Lean or release.
+
+## December 30 — Arbitrary shifted spin-flip spectral certificates
+
+[Paper and exact audit](shifted-spin-flip-spectral-certificates/). General arbitrary-reference spectral clipping O−A1≥G(y)−||y−m||², convex profile certificates for every reference vector. Exact signed-profile bound 32.0001 rather than 33.08 via three complete interval covers (499, 637 and 1,903,917 nodes). Necessary two-sided support-test failure mass >15.04% at F≥0.7476, >17.93% at 0.74765 and >19.09% at 0.74767. General PC-91399 open; O/91 unchanged, no Lean or release.

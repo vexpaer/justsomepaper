@@ -1,0 +1,7 @@
+PASS target=320001/10000, nodes=499, trivial=20, shift=230, empty=0
+Independent direct dyadic proof PASS 637 nodes; 26 A1, 0 odd, 292 rank, 1 empty
+Independent direct dyadic proof PASS 1903917 nodes; 32486 A1, 0 odd, 919472 rank, 1 empty
+0.7476 mass > 0.1504
+0.74765 mass > 0.1793
+0.74767 mass > 0.1909
+PASS exact witness consequences

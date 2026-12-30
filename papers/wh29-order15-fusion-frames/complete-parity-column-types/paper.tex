@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Complete binary column types in elementary two-subgroups of odd-dimensional Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In odd dimension $A=m^2-1$, a rank-$r$ elementary abelian two-subgroup of a projective unitary Clifford stabilizer, $r\ge3$, requires every nonzero binary column type in the prime-power CRT coordinates. Thus $\omega(A)\ge2^r-1$, and no such rank-three subgroup exists if any prime-power factor $P$ satisfies $P^2(m+3)>A$. The proof uses an exact hyperplane product identity and the earlier parity support restriction, not existence of any fiducial or a numerical search.
+\end{abstract}
+
+\paragraph{Setup and prior input.}
+Let $A=\prod_{i=1}^k M_i$ be odd, with $M_i$ powers of distinct odd primes. Let $H$ be the symplectic image of the projective unitary Clifford stabilizer of a cyclic Weyl--Heisenberg SIC fiducial. Its projection is injective because no nonidentity displacement fixes the fiducial ray. In odd dimension the projective Clifford group splits into a symplectic action and translations \cite{Appleby}. An involution reduces to $\pm I$ at each prime power: Cayley--Hamilton gives $2g=(\operatorname{tr}g)I$ and the scalar roots of one are $\pm1$. Its nontrivial support is the set of minus factors; denote the product by $D$.
+The square of its lift forces the translation on the plus factors to vanish; the translation on the minus factors is removed by conjugating by half the opposite translation. Its centered operator is local parity $P_D$ times the identity on the complementary factor.
+The Weyl expansion $P_D=D^{-1}\sum_u D_u$, with the symmetric odd-dimensional Weyl convention, is standard \cite{ABDF}. Every nonidentity local displacement has SIC overlap of modulus $1/\sqrt{A+1}$, real after the parity centering because parity sends the displacement to its adjoint. Thus
+\[
+ \sum_{u\ne0}\epsilon_u=(\sigma D-1)\sqrt{A+1},
+ \qquad \epsilon_u\in\{\pm1\},\quad \sigma\in\{\pm1\}.
+\]
+This is the odd-dimensional case of the earlier signed-coset obstruction \cite{R234}. In particular $A+1=m^2$ is a square, and $(D^2-1)\ge |\sigma D-1|m$ implies $D\ge m-1$ (and $D\ge m+1$ if $\sigma=-1$). The sign law and odd-order conclusion for nonsquare $A+1$ are prior results, not claims of novelty here.
+
+\begin{theorem}
+Suppose $E\cong C_2^r\le H$, with $r\ge3$. In the binary CRT representation of $E$, every nonzero type $v\in\mathbb F_2^r$ occurs as a column. In particular $k\ge2^r-1$. Write $I$ for the product of prime powers with zero column, and $D_v$ for the product with column $v\ne0$. Let $e=2^{r-2}$ and
+\[
+ B_r(m)=\prod_{j=0}^{2e-2}(m-1+2j).
+\]
+For every nonzero $v$, $(I D_v)^e B_r(m)\le A^e$. Consequently every prime-power factor $P$ of $A$ satisfies $P^e B_r(m)\le A^e$.
+\end{theorem}
+\begin{proof}
+Choose a basis of $E$. Each coordinate is a binary linear functional with representing column $u_i$. For $x\ne0$, the support product
+\[
+ M(x)=\prod_{i:x\cdot u_i=1}M_i
+\]
+is an odd integer at least $m-1$. The map $x\mapsto M(x)$ is injective by unique factorization and faithfulness of the CRT embedding. Put $D_v=1$ if $v$ is absent, and $A'=A/I$. For any nonzero $v$, the affine hyperplane $x\cdot v=1$ has $2e$ elements. Every other nonzero column $u\ne v$ has precisely $e$ incidences there; column $v$ has $2e$ and zero has none. Therefore
+\[
+ \prod_{x\cdot v=1} M(x)=(A'D_v)^e.
+\]
+If $D_v=1$, the right hand side is at most $A^e$. But the left consists of $2e\ge4$ distinct odd integers at least $m-1$. Its minimum is the product of consecutive odd integers starting at $m-1$; the first two have product $A=(m-1)(m+1)$, and each subsequent pair has product strictly greater than $A$. Contradiction. Thus all nonzero column types occur.
+The linear hyperplane $x\cdot v=0$ has $2e-1$ nonzero elements; every other nonzero column has $e$ incidences and column $v$ has none. Its product is $(A'/D_v)^e$, at least $B_r(m)$ by distinctness. Rearranging gives the stated bound. Each prime-power factor divides either $I$ or some $D_v$, so it is bounded by the corresponding $ID_v$.
+\end{proof}
+
+\begin{corollary}
+If $k\le6$, then $H$ contains no elementary abelian subgroup of order eight. More generally, if any such subgroup exists, then
+\[
+             P^2(m+3)\le A
+\]
+for every prime-power CRT factor $P$. In particular for $m\ge4$ the largest prime power is strictly smaller than $\sqrt m$.
+\end{corollary}
+Indeed, restrict to a rank-three subgroup; $B_3(m)=(m-1)(m+1)(m+3)=A(m+3)$. The full global parity, if present in an elementary subgroup, also precludes rank at least three: its defining functional would be one on every nonzero column, impossible when all types occur. At rank two, if a nonzero type is absent, the two support products from the corresponding affine hyperplane must be exactly $m-1,m+1$ and $I=1$ by the same product argument (non-strict at $e=1$); the two supports are complementary. This is a necessary condition, not a classification of full Sylow subgroups.
+
+\paragraph{Reproduction and remaining cases.}
+The exact Python verifier checks incidence counts, product identities and the distinct-product obstruction independently, and enumerates $49,999$ twin dimensions with even $4\le m\le100,000$. There are $1,140$ with $k\ge7$, of which $532$ pass the new largest-factor test. Here $k\le8$ overall. For each of these, enumerate the seven nonempty column types, allowing the eighth factor either inactive or in one repeated type. Modulo $\mathrm{GL}(3,2)$, the first two distinct types can be mapped to $1,2$ and the first remaining type outside their span to $4$; exactly $30$ permutations remain. Checking all seven support products and the $ID_v$ bounds leaves $308$ candidate dimensions (270 with seven factors, 38 with eight). These are necessary arithmetic candidates only; neither stabilizer realization nor SIC existence is inferred. In particular, the proof does not establish the general cyclicity conjecture.
+
+\paragraph{Attribution and scope.}
+Gemini1 round 383 supplied the parity review and proposed the weaker $k\le4$ bound; Dot independently checked the original source and extended the argument by the hyperplane product identities above. The central odd-order claim in that draft was already proved in R234 and is not re-counted. The tensor/parity identities and aligned-SIC marginal formulas belong to the cited prior literature. This manuscript's mathematical contribution is the complete column-type obstruction, its factor bound and finite arithmetic consequences. No Lean formalization or external peer review is claimed; AI assistance is disclosed.
+
+\begin{thebibliography}{9}
+\bibitem{ABDF} M. Appleby, I. Bengtsson, I. Dumitru, S. Flammia, Dimension towers of SICs I: aligned SICs and embedded tight frames, J. Math. Phys. 58 (2017), 112201, \href{https://arxiv.org/abs/1707.09911}{arXiv:1707.09911}, Appendix C and Theorem 1.
+\bibitem{Appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107, \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+\bibitem{R234} X. Wang, Scalar involutions and affine rank splits, JustSomePaper R234, \href{https://github.com/vexpaer/justsomepaper/blob/8f3d26c0ee1fed77846cab0cd19233a6f3ee672c/papers/wh29-order15-fusion-frames/scalar-involutions/paper.tex}{fixed source}.
+\end{thebibliography}
+\end{document}

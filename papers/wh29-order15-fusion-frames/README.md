@@ -194,3 +194,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## Arbitrary prime-power pivot cyclicity windows
 
 [PDF](arbitrary-prime-power-pivots/paper.pdf) · [TeX](arbitrary-prime-power-pivots/paper.tex) · [audit and verification](arbitrary-prime-power-pivots/). The R289 local duals extend to an arbitrary full p^e pivot, p≥5, with complementary least prime ≥5 and D≥10^8, D/L≤2.845, or least prime ≥11 and D≥10^12, D/L≤2.950. Ma's Dec29 complementary-character argument (#13390) credited; his 2.4 arbitrary-pivot window is improved only in these stricter complementary-prime/cutoff ranges. 9,514 exact rational checks, 90 concrete dimension pairs, prior Fourier certificate replay passed. Parent E/89 unchanged, no unrestricted cyclicity or Lean.
+
+## December 30 — Complete binary column-type obstruction (R383 independently extended)
+
+[PDF](complete-parity-column-types/paper.pdf) · [TeX](complete-parity-column-types/paper.tex) · [audit and verification](complete-parity-column-types/). Every elementary abelian rank-r two-subgroup with r≥3 in odd A=m²−1 requires all 2^r−1 nonzero CRT types. Rank-three additionally implies P²(m+3)≤A for every prime-power factor P; excludes C₂³ for k≤6, and narrows the 1,140 eligible twin dimensions with even m≤100,000 to 308 necessary arithmetic candidates. 805,646 exact independent checks; R234's nonsquare odd-order theorem not counted again. E/89 parent retained; no Lean or general cyclicity.

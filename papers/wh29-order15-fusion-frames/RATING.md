@@ -120,3 +120,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 29 — Arbitrary prime-power pivot extension
 
 [Evidenced refinement](arbitrary-prime-power-pivots/PRIORITY.md). The established E/89 parent rating is retained; two scoped local dual windows extend to arbitrary pivots using Ma's credited prior character-kernel method and independent injectivity reduction. This is a mathematical advance but not unrestricted cyclicity or a new independent O admission. No Lean or external validation.
+
+## December 30 — Elementary two-subgroup rank obstruction
+
+[New proof and audit](complete-parity-column-types/). Rank ≥3 forces every nonzero binary type to occur; k≥2^r−1 and prime-power bounds, with 805,646 exact checks. This strengthens incoming R383's k≤4 restriction, not the already-proved nonsquare odd-order result. Parent E/89 retained, no separate O admission or Lean verification.

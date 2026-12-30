@@ -36,3 +36,7 @@ See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [man
 ## Higher prime-power torus purity — December 29, 2026
 
 [Audit](higher-torus-purity/AUDIT.md): Gemini1 R346–348 independently reconstructed, higher-order regular torus multiplicities via exact trace-modulus and integer smoothing; combined two-purity rational certificates. The joint reduction injection follows from earlier odd-order-stabilizers and is not new. No equivalent found in targeted literature or repo search; provisional scoped novelty only.
+
+## December 30 — Complete parity column types
+
+[Scope and evidence](complete-parity-column-types/PRIORITY.md). Gemini1 R383's main odd-order theorem duplicates R234. Dot derived the stronger complete binary CRT column type obstruction and per-prime-power bounds from the prior support law, with exact independent arithmetic replay. New scope only; targeted searches found no equivalent, priority provisional.

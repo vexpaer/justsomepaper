@@ -689,7 +689,9 @@ private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [Part
             have hbx : b ≠ x := ne_of_gt (hgt b List.mem_cons_self)
             simp only [hbx, false_and, ↓reduceIte, zero_add]
             exact iht c hrest (fun z hz => hgt z (List.mem_cons_of_mem b hz))
-        rw [← hxy.2, hzero]
+        have hzero' : pathEdgeCount (y :: tail) x y = 0 := by
+          rwa [← hxy.2]
+        rw [hzero']
         simp
       · simp only [hxy, ↓reduceIte, zero_add]
         exact ih htail x y
@@ -1442,7 +1444,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
         have hch' : (N.choose t : ℂ) ≠ 0 := by simpa using hch_ne
         push_cast
         field_simp [hD', ht', hmV', hch']
-        linear_combination (subgroupOrder d V : ℂ) * hch1
+        linear_combination hch1
       · simp only [show x - y ∉ coordSubgroup d V from hhV,
           show x - y ∈ coordSubgroup d W from hhW, ↓reduceIte]
         have hproj_ne : ∀ a : ProdGroup d, projCoord d (W \ V) a ≠ projCoord d (W \ V) (a - h) := by
@@ -1492,11 +1494,16 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
           have hmV' : (subgroupOrder d V : ℂ) ≠ 0 := by simpa using hmV_ne
           have hch' : (N.choose t : ℂ) ≠ 0 := by simpa using hch_ne
           have hN1' : ((N : ℂ) - 1) ≠ 0 := by simpa using hN1_ne
+          have hch2' : (N : ℂ) * ((N - 2).choose (t - 2) : ℂ) =
+              (t : ℂ) * ((t : ℂ) - 1) * (N.choose t : ℂ) / ((N : ℂ) - 1) := by
+            rw [eq_div_iff hN1']
+            linear_combination hch2
           push_cast
+          rw [mul_assoc (subgroupOrder d V : ℂ), hch2']
           field_simp [hD', ht', hmV', hch', hN1']
-          linear_combination (subgroupOrder d V : ℂ) * hch2
+          ring
         · have ht_eq1 : t = 1 := by omega
-          simp only [ht2, ↓reduceIte, ht_eq1]
+          simp only [ht_eq1]
           simp
     · have hhV : h ∉ coordSubgroup d V := fun hv =>
         hhW (by
@@ -2138,7 +2145,7 @@ private lemma coord_dephase_preserves_fw {n k : ℕ}
     rw [Finset.sum_congr rfl fun a _ => hterm a, ← Finset.sum_mul, zmodRoot_sum (hd i₀)]
     have hdi_ne : (d i₀ : ℂ) ≠ 0 := by exact_mod_cast (by have := hd i₀; omega : d i₀ ≠ 0)
     by_cases hxy : x i₀ = y i₀
-    · simp only [hxy, sub_eq_zero.mpr hxy, ↓reduceIte]
+    · simp only [hxy, sub_self, ↓reduceIte]
       push_cast
       field_simp [hdi_ne]
     · simp only [hxy, sub_ne_zero.mpr hxy, ↓reduceIte, zero_mul, mul_zero]
@@ -2908,8 +2915,9 @@ theorem finite_isoTwirl_mcEmbed_eq_prodIsoState {n k : ℕ}
               (∏ i, star (siteTwirlU (d i) (o i) (p.2 i) (y1 i))) * coherenceKernel d r y1 x1 := by
             intro y1
             rw [Finset.sum_eq_single y1]
-            · rw [if_pos ⟨rfl, rfl⟩]
-            · intro y2 _ hy2; simp [Ne.symm hy2]
+            · rw [ite_eq_left_iff.mpr fun h => absurd ⟨rfl, rfl⟩ h]
+            · intro y2 _ hy2
+              rw [ite_eq_right_iff.mpr fun h => absurd h.1.symm hy2, mul_zero]
             · intro h; exact absurd (Finset.mem_univ _) h
           simp_rw [hy, Finset.sum_mul, Finset.mul_sum]
           refine Finset.sum_congr rfl fun y1 _ => ?_
@@ -3015,15 +3023,11 @@ private lemma isoStateZ_trace {d : ℕ} [NeZero d] (hd : 2 ≤ d) (F : ℝ) :
   have hd2_ne : (((d : ℝ) ^ 2 - 1 : ℝ) : ℂ) ≠ 0 := by
     have : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
     exact_mod_cast (by nlinarith : (d : ℝ) ^ 2 - 1 ≠ 0)
-  simp only [Matrix.trace, Matrix.diag_apply, isoStateZ, Fintype.sum_prod_type]
+  simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type]
   have hrow : ∀ a : ZMod d,
-      ∑ b : ZMod d,
-        (((F / (d : ℝ) : ℝ) : ℂ) * (if a = b ∧ a = b then 1 else 0) +
-         (((1 - F) / ((d : ℝ) ^ 2 - 1) : ℝ) : ℂ) *
-           ((if (a, b) = (a, b) then (1 : ℂ) else 0) -
-            ((1 / (d : ℝ) : ℝ) : ℂ) * (if a = b ∧ a = b then 1 else 0))) =
-      ((d : ℝ) : ℂ)⁻¹ := by
+      ∑ b : ZMod d, isoStateZ d F (a, b) (a, b) = ((d : ℝ) : ℂ)⁻¹ := by
     intro a
+    simp only [isoStateZ]
     rw [Finset.sum_add_distrib]
     have h1 : ∑ b : ZMod d, (((F / (d : ℝ) : ℝ) : ℂ) * (if a = b ∧ a = b then 1 else 0)) =
         ((F / (d : ℝ) : ℝ) : ℂ) := by
@@ -3105,7 +3109,7 @@ private lemma isoStateZ_isSchmidtNumberLe_one {d : ℕ} [NeZero d] (hd : 2 ≤ d
         Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Prod.mk.injEq, e.injective.eq_iff]
       by_cases hp : p1 = p2 <;> by_cases hq : q1 = q2 <;>
         by_cases h1 : p1 = q1 <;> by_cases h2 : p2 = q2 <;>
-        simp [hp, hq, h1, h2] <;> ring
+        (simp [hp, hq, h1, h2]; try (push_cast; ring))
     rw [← hIso, hEntry]
     simp [Matrix.sum_apply, Matrix.smul_apply, pureState, vecOfMat]
 
@@ -3175,7 +3179,10 @@ private lemma prodIsoState_replace_site {n k : ℕ}
           have hx1' : x0.1 i₀ = t.2.1 := by simp [x0]
           have hx2 : ∀ i ≠ i₀, q.2 i = x0.2 i := fun i hi => by simp [x0, hi]
           have hx2' : x0.2 i₀ = t.2.2 := by simp [x0]
-          rw [if_pos ⟨hy1, hy1'⟩, if_pos ⟨hy2, hy2'⟩, if_pos ⟨hx1, hx1'⟩, if_pos ⟨hx2, hx2'⟩]
+          rw [ite_eq_left_iff.mpr fun h => absurd ⟨hy1, hy1'⟩ h,
+            ite_eq_left_iff.mpr fun h => absurd ⟨hy2, hy2'⟩ h,
+            ite_eq_left_iff.mpr fun h => absurd ⟨hx1, hx1'⟩ h,
+            ite_eq_left_iff.mpr fun h => absurd ⟨hx2, hx2'⟩ h]
           have hprod : prodIsoState d F y0 x0 =
               isoStateZ (d i₀) (F i₀) (t.2.1, t.2.2) (t.2.1, t.2.2) *
               ∏ i ∈ Finset.univ.erase i₀, isoStateZ (d i) (F i) (p.1 i, p.2 i) (q.1 i, q.2 i) := by
@@ -3266,6 +3273,7 @@ private lemma prodIsoState_replace_site {n k : ℕ}
   rw [← hkraus]
   exact isSchmidtNumberLe_sep_kraus A' B' hsch
 
+set_option maxHeartbeats 800000 in
 private lemma prodIsoState_converse_active {n k : ℕ}
     (d : Fin n → ℕ) [∀ i, NeZero (d i)] (hd : ∀ i, 2 ≤ d i)
     (F : Fin n → ℝ) (hF : ∀ i, 0 ≤ F i ∧ F i ≤ 1)
@@ -3309,7 +3317,7 @@ private lemma prodIsoState_converse_active {n k : ℕ}
           ⟨fun i => by simp [i.2], fun i => by
             have hni : i.1 ∉ A := Finset.mem_compl.mp i.2
             simp [hni]⟩
-        exact if_pos hcond
+        exact ite_eq_left_iff.mpr fun h => absurd hcond h
       have hL_ne : ∀ (a : DA) (b : DB) (z : ProdGroup d), z ≠ glue a b → L b a z = 0 := by
         intro a b z hne
         dsimp only [L]
@@ -3321,7 +3329,7 @@ private lemma prodIsoState_converse_active {n k : ℕ}
           split_ifs with hi
           · exact (h1 ⟨i, hi⟩).symm
           · exact (h2 ⟨i, Finset.mem_compl.mpr hi⟩).symm
-        exact if_neg hcond
+        exact ite_eq_right_iff.mpr fun h => absurd h hcond
       rw [Finset.sum_eq_single x0]
       · rw [Finset.sum_eq_single y0]
         · rw [hL_glue, hL_glue, hL_glue, hL_glue]

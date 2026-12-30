@@ -127,6 +127,7 @@ private lemma spinFlipN_sub (A B : M4) :
 set_option maxHeartbeats 1600000 in
 private lemma parity_corner_odd_T_bound
     (Q : M4) (hQH : Qᴴ = Q) (hQ2 : Q * Q = Q)
+    (hc0H : cornerP0ᴴ = cornerP0)
     (δ pm q00 q33 : ℝ)
     (hδ_nn : 0 ≤ δ) (hq00_eq : q00 = 4 - δ) (hq33_le_pm : q33 ≤ pm)
     (hq00_def : q00 = ∑ x ∈ Finset.univ.filter (fun x : Q4 => isCore x = true), (Q x x).re)
@@ -143,7 +144,6 @@ private lemma parity_corner_odd_T_bound
   let Xmat : M4 := maskMat (fun x y => !isCore x && !isCore y) Q
   let T : M4 := T00 + Xmat
   change pauliEnergy Sodd T ≤ 16 * (hsNormSq Xmat + δ * pm)
-  have hc0 := cornerP0_props
   have hcmmH : cornerPmmᴴ = cornerPmm := by
     ext x y; simp only [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply]
     split_ifs <;> simp
@@ -151,7 +151,7 @@ private lemma parity_corner_odd_T_bound
     dsimp only [T, T00, Xmat]
     rw [Matrix.conjTranspose_add,
       maskMat_conjTranspose_eq _ _ (fun x y => Bool.and_comm _ _)
-        (by rw [Matrix.conjTranspose_sub, hQH, hc0.1]),
+        (by rw [Matrix.conjTranspose_sub, hQH, hc0H]),
       maskMat_conjTranspose_eq _ _ (fun x y => Bool.and_comm _ _) hQH]
   have hTsp_H : (spinFlipN 4 T)ᴴ = spinFlipN 4 T := by
     unfold spinFlipN
@@ -255,7 +255,7 @@ private lemma parity_corner_odd_T_bound
       have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
         calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
           _ = 1 - Q := by rw [hQ2]; abel
-      rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
+      rw [Matrix.conjTranspose_mul, hc0H, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
       have h1 : cornerP0 * (1 - Q) * ((1 - Q) * cornerP0) = cornerP0 * (1 - Q) * cornerP0 := by
         calc cornerP0 * (1 - Q) * ((1 - Q) * cornerP0)
             = cornerP0 * ((1 - Q) * (1 - Q)) * cornerP0 := by simp [Matrix.mul_assoc]
@@ -278,7 +278,7 @@ private lemma parity_corner_odd_T_bound
     have hX_psd : Xmat = GXᴴ * GX := by
       dsimp only [Xmat, GX]
       have h1cH : (1 - cornerP0)ᴴ = 1 - cornerP0 := by
-        rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hc0.1]
+        rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hc0H]
       rw [Matrix.conjTranspose_mul, h1cH, hQH]
       have h1 : (1 - cornerP0) * Q * (Q * (1 - cornerP0)) = (1 - cornerP0) * Q * (1 - cornerP0) := by
         calc (1 - cornerP0) * Q * (Q * (1 - cornerP0))
@@ -830,7 +830,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       by_cases hcx : isCore x = true
       · simp [hcx]
       · have hcf : isCore x = false := Bool.eq_false_iff.mpr hcx
-        simp only [hcf, Bool.not_false, ↓reduceIte]
+        have hnt : (!decide (isCore x = true)) = true := by simp [hcf]
+        simp only [hnt, ↓reduceIte]
         have h := congr_fun (congr_fun hQ2 x) x
         rw [Matrix.mul_apply] at h
         have hC : Q x x = ((∑ y : Q4, ‖Q x y‖ ^ 2 : ℝ) : ℂ) := by
@@ -1270,7 +1271,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     have := pauliEnergy_le_univ S4 T; linarith [hT_norm]
   -- Bound `pauliEnergy Sodd T ≤ 16 * (lam + δ * pm)` via `spinFlipN 4`
   have hETo : pauliEnergy Sodd T ≤ 16 * (lam + δ * pm) :=
-    parity_corner_odd_T_bound Q hQH hQ2 δ pm q00 q33 hδ_nn hq00_eq hq33_le_pm rfl rfl hT_norm
+    parity_corner_odd_T_bound Q hQH hQ2 hc0.1 δ pm q00 q33 hδ_nn hq00_eq hq33_le_pm rfl rfl hT_norm
   -- Combine `hBT4, hET4, hBTo, hETo` to get sector-resolved `Q - P₀` bounds!
   have hE_all : ∀ S : Finset W4, Real.sqrt (pauliEnergy S (Q - cornerP0)) ≤ E := by
     intro S
@@ -1343,8 +1344,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         unfold pauliEnergy; refine Finset.sum_congr rfl fun w _ => by
           rw [mul_neg, Matrix.trace_neg, norm_neg]
       rw [hEneg] at hadd
-      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg S A), Real.sq_sqrt (pauliEnergy_nonneg S C),
-        ← Real.sqrt_mul (pauliEnergy_nonneg S A)]
+      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg S A), Real.sq_sqrt (pauliEnergy_nonneg S C)]
+      rw [Real.sqrt_mul (pauliEnergy_nonneg S A)] at hadd
       linarith
     rw [← Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
     exact Real.sqrt_le_sqrt h1
@@ -1356,7 +1357,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     have hP0 : pauliEnergy S1 (P - cornerP0) = z ^ 2 := by simpa [pauliEnergy, A_sec, S1] using hA1_diff
     rw [hP0, Real.sqrt_sq (Real.sqrt_nonneg _)] at htri
     have hle : Real.sqrt (A_sec 1 R) ≤ z + E := by
-      have : Real.sqrt (pauliEnergy S1 R) = Real.sqrt (A_sec 1 R) := rfl
+      have hS1R : pauliEnergy S1 R = A_sec 1 R := by simp only [pauliEnergy, A_sec, S1]
+      rw [hS1R] at htri
       linarith [hE_all S1]
     have hsq := mul_self_le_mul_self (Real.sqrt_nonneg _) hle
     rw [Real.mul_self_sqrt (by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _)] at hsq
@@ -1385,7 +1387,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hdisj : Disjoint S1 S3 := by
         rw [Finset.disjoint_left]; intro w h1 h3
         have := (Finset.mem_filter.mp h1).2; have := (Finset.mem_filter.mp h3).2; omega
-      unfold pauliEnergy; rw [hU, Finset.sum_union hdisj]; rfl
+      unfold pauliEnergy A_sec; rw [hU, Finset.sum_union hdisj]
     have hP0_3 : A_sec 3 (P - cornerP0) = A_sec 3 P := by
       unfold A_sec; refine Finset.sum_congr rfl fun w hw => ?_
       have h0 : (pauli4 w * cornerP0).trace = 0 := by
@@ -1416,7 +1418,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       linarith [hR.2.2.2.2.2.2.2.2.1, hA1R_U1, hOR_Uo]
     have htri4 := htri_sub S4 (P - cornerP0) (Q - cornerP0)
     rw [← hR_eq_sub] at htri4
-    have h4L : pauliEnergy S4 R = A_sec 4 R := rfl
+    have h4L : pauliEnergy S4 R = A_sec 4 R := by simp only [pauliEnergy, A_sec, S4]
     have h4P : pauliEnergy S4 (P - cornerP0) = A_sec 4 P := by
       simpa [pauliEnergy, A_sec, S4] using hP0_4
     rw [h4L, h4P] at htri4
@@ -1434,8 +1436,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hadd := pauliEnergy_add_le S4 B T
       rw [← Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
       refine Real.sqrt_le_sqrt ?_
-      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg S4 B), Real.sq_sqrt (pauliEnergy_nonneg S4 T),
-        ← Real.sqrt_mul (pauliEnergy_nonneg S4 B)]
+      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg S4 B), Real.sq_sqrt (pauliEnergy_nonneg S4 T)]
+      rw [Real.sqrt_mul (pauliEnergy_nonneg S4 B)] at hadd
       linarith
     have hB_rt : Real.sqrt (pauliEnergy S4 B) ≤ 4 * Real.sqrt (h - lam) := by
       have h4 : 4 * Real.sqrt (h - lam) = Real.sqrt (16 * (h - lam)) := by
@@ -1455,8 +1457,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hadd := pauliEnergy_add_le Sodd B T
       rw [← Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
       refine Real.sqrt_le_sqrt ?_
-      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg Sodd B), Real.sq_sqrt (pauliEnergy_nonneg Sodd T),
-        ← Real.sqrt_mul (pauliEnergy_nonneg Sodd B)]
+      rw [add_sq, Real.sq_sqrt (pauliEnergy_nonneg Sodd B), Real.sq_sqrt (pauliEnergy_nonneg Sodd T)]
+      rw [Real.sqrt_mul (pauliEnergy_nonneg Sodd B)] at hadd
       linarith
     have hB_rt : Real.sqrt (pauliEnergy Sodd B) ≤ 4 * Real.sqrt (h - lam) := by
       have h4 : 4 * Real.sqrt (h - lam) = Real.sqrt (16 * (h - lam)) := by

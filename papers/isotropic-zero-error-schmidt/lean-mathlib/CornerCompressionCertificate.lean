@@ -501,7 +501,7 @@ private lemma pairMaxQuadZ_sound (a b0 b1 l0 h0 l1 h1 : ℤ) (x y : ℝ)
   rw [← heval b0 l0, ← heval b1 l1, ← heval b1 (min h1 (8 * cD - l0)),
       ← heval b0 h0, ← heval b1 (min h1 (8 * cD - h0)),
       ← heval b0 (8 * cD - max l1 (8 * cD - h0)), ← heval b1 (max l1 (8 * cD - h0)),
-      ← heval b0 (8 * cD - min h1 (8 * cD - l0)), ← heval b1 (min h1 (8 * cD - l0))]
+      ← heval b0 (8 * cD - min h1 (8 * cD - l0))]
   push_cast
   exact hcv
 
@@ -574,6 +574,7 @@ theorem checkProjSteps_sound (a_hi dist e r_dist : ℤ) (steps : List (ℤ × �
     unfold checkProjStepList at hchk
     split at hchk
     · rename_i hcond1
+      dsimp only at hchk
       split at hchk
       · rename_i hcond2
         simp only [Bool.and_eq_true, decide_eq_true_eq] at hcond1 hcond2
@@ -699,6 +700,7 @@ private lemma checkProj_sound (l0 l1 a_hi dist e r_dist q0 qf : ℤ) (steps : Li
       hq_nn hA3_nn hA1_hi hdist heR he_ge hrdR hrd_ge hT1 hfail hq0_nn hq0_le hchk
   · simp at hchk
 
+set_option maxHeartbeats 800000 in
 private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ) (a b c : Fin 8)
     (m0 m1 m2 m3 q A3 : ℝ)
     (hl0 : (l0 : ℝ) ≤ 1024 * m0) (hl1 : (l1 : ℝ) ≤ 1024 * m1)
@@ -813,12 +815,14 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
       (max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) : ℝ) := by
     have h1 := ShiftedSpinFlip.convex_quad_interval_bound (qa : ℝ) (b2 : ℝ) (l2 : ℝ) (h2 : ℝ)
       (1024 * m2) (by exact_mod_cast hqa_nn) hl2 hh2
-    simp only [Int.cast_max, evalQuadZ]; push_cast; linarith
+    simp only [evalQuadZ]; push_cast
+    convert h1 using 1; congr 1 <;> ring
   have hv3_le : (qa : ℝ) * (1024 * m3) ^ 2 + (b3 : ℝ) * (1024 * m3) ≤
       (max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℝ) := by
     have h1 := ShiftedSpinFlip.convex_quad_interval_bound (qa : ℝ) (b3 : ℝ) (l3 : ℝ) (h3 : ℝ)
       (1024 * m3) (by exact_mod_cast hqa_nn) hl3 hh3
-    simp only [Int.cast_max, evalQuadZ]; push_cast; linarith
+    simp only [evalQuadZ]; push_cast
+    convert h1 using 1; congr 1 <;> ring
   have hcub_le :
       ((qa : ℝ) * (1024 * m0) ^ 2 + (b0 : ℝ) * (1024 * m0)) +
       ((qa : ℝ) * (1024 * m1) ^ 2 + (b1 : ℝ) * (1024 * m1)) +
@@ -842,7 +846,8 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
         cN * cD2 * gSumY Y0 Y1 Y2 Y3 a b c) -
         8 * cM * cHN * cDY * cDY * qf * qf) : ℤ) : ℝ) ≤
         ((cTN * 8 * cM * cHM * cD2 * cDY * cDY : ℤ) : ℝ) := by exact_mod_cast hineq
-    push_cast at h'; nlinarith
+    push_cast at h' ⊢
+    convert h' using 1 <;> ring
   have hysum : ∑ k : Fin 4, y k ^ 2 =
       ((Y0 : ℝ) ^ 2 + (Y1 : ℝ) ^ 2 + (Y2 : ℝ) ^ 2 + (Y3 : ℝ) ^ 2) / (128 : ℝ) ^ 2 := by
     rw [Fin.sum_univ_four]; simp only [y, Fin.val_zero, Fin.val_one, Fin.val_two]; norm_num; ring
@@ -962,12 +967,14 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
       have h2nn : 0 ≤ 1024 * m2 := by linarith
       have h3nn : 0 ≤ 1024 * m3 := by linarith
+      simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
       nlinarith
     have hineqR : (100 : ℝ) * (648000 * ((min (36 * cD2) (pairMaxSqZ l0' h0' l1' h1' + h2' * h2' + h3' * h3') : ℤ) : ℝ) -
         3672157 * (q0 : ℝ) ^ 2) ≤ 3173 * 648000 * 1048576 := by
       have h' : ((cTD * (cHM * min (36 * cD2) (pairMaxSqZ l0' h0' l1' h1' + h2' * h2' + h3' * h3') -
           cHN * q0 * q0) : ℤ) : ℝ) ≤ ((cTN * cHM * cD2 : ℤ) : ℝ) := by exact_mod_cast hineq
-      simp only [cTD, cHM, cHN, cTN, cD2] at h'; push_cast at h'; nlinarith
+      simp only [cTD, cHM, cHN, cTN, cD2] at h' ⊢; push_cast at h' ⊢
+      convert h' using 1 <;> ring
     have hqsq : (q0 : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by nlinarith
     have hbeta_nn : 0 ≤ betaVal * A3 := by unfold betaVal; positivity
     have hgam : gammaVal = 3672157 / 648000 := rfl
@@ -1179,7 +1186,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
         | _ => decide ((v.1 / 4) % 2 = 1), rfl⟩
       invFun := fun x =>
         ⟨(if x.1 1 then 1 else 0) + (if x.1 2 then 2 else 0) + (if x.1 3 then 4 else 0), by
-          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> omega⟩
+          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide⟩
       left_inv := fun v => by fin_cases v <;> decide
       right_inv := fun x => by
         apply Subtype.ext; funext k
@@ -1218,12 +1225,13 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   have hactInv_neg : ∀ z : Q4, actInv (fun j => !(z j)) = fun k => !(actInv z k) := fun z => by
     funext k; simp only [actInv]; cases z (π k) <;> cases bSgn k <;> rfl
   have hnorm0_self : ∀ x : {x : Q4 // x 0 = false}, norm0 x.1 = x := fun x => by
-    dsimp only [norm0]; rw [dif_pos x.2]
+    dsimp only [norm0]; simp only [x.2, ↓reduceDIte]
   have hnorm0_neg : ∀ z : Q4, norm0 (fun j => !(z j)) = norm0 z := fun z => by
     dsimp only [norm0]
-    cases hz : z 0
-    · simp only [Bool.not_false, Bool.true_eq_false, ↓reduceDIte, Bool.not_not]
-    · simp only [Bool.not_true, ↓reduceDIte, Bool.true_eq_false]
+    by_cases hz : z 0 = false
+    · simp only [hz, Bool.not_false, Bool.true_eq_false, ↓reduceDIte, Bool.not_not]
+    · have hzt : z 0 = true := by cases h : z 0 <;> simp_all
+      simp only [hzt, Bool.not_true, ↓reduceDIte, Bool.true_eq_false]
   let τ : Fin 8 ≃ Fin 8 :=
     { toFun := τFun
       invFun := τInv
@@ -1242,7 +1250,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   refine ⟨τ, fun v => ?_⟩
   rw [hss_eq y_orig (τ v), hss_eq y_ord v]
   dsimp only [τ, Equiv.coe_fn_mk, τFun]
-  rw [Equiv.apply_symm_apply]
+  simp only [Equiv.apply_symm_apply]
   have hsum_act : ∀ z : Q4,
       |∑ j : Fin 4, y_orig j * (if (norm0 z).1 j then (-1 : ℝ) else 1)| =
       |∑ j : Fin 4, y_orig j * (if z j then (-1 : ℝ) else 1)| := fun z => by

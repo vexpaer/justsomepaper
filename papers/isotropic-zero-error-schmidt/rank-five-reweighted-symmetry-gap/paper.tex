@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Reweighted local-symmetry exclusion at the four-copy rank-five isotropic endpoint}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rank-five projector $P$ on four qubits commuting with any nonscalar product unitary, we prove the reweighted Pauli-profile bound
+$A_1-\frac98 A_3-\frac{87}{20}A_4\le 57839/2072$.
+This is a strengthening of the independently established Jiarong Ma symmetry obstruction, whose proof supplies explicitly credited structural lemmas. A new exact three-site parameter certificate and the positive Bell-weight transfer give the restricted fidelity gap $F<5^{1/4}/2-1.8\cdot10^{-7}$, over nine times the preceding $1.9\cdot10^{-8}$ gap. Approximate symmetry is controlled by squared spectral-pinching leakage. The unrestricted four-copy endpoint remains open.
+\end{abstract}
+\section{Reweighting the symmetry profile}
+For a rank-five orthogonal projection $P$ on $(\mathbb C^2)^{\otimes4}$ write
+$A_j(P)=\sum_{\operatorname{wt}W=j}|\tr(PW)|^2$ for the Pauli basis without phases. Put
+\[
+ b=9/8,\quad c=87/20,\quad p=1+b,\quad
+ K=\frac{4cp}{p+c}=\frac{1479}{259},\quad
+ M=37-3b-K=\frac{57839}{2072},
+ \qquad \Psi=A_1-bA_3-cA_4 .
+\]
+\begin{theorem}
+If $P$ commutes with any nonscalar product unitary, then $\Psi(P)\le M$.
+\end{theorem}
+We adapt the independent symmetry theorem of Jiarong Ma (\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15494}{PC-91399 \#15494}, pinned \href{https://github.com/JRMark-Lab/openphysics/blob/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399/proof.md}{proof} and \href{https://github.com/JRMark-Lab/openphysics/blob/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399/three.md}{three-site lemmas}). We use his weight-independent geometric estimates, and show that their weighted consequences hold for our different coefficients. His original result at $(b,c)=(11/10,4)$ is separately credited and is not claimed as new.
+\subsection*{One active factor}
+Write a one-site classical projector as $R\oplus S$ with ranks $r\le s$, $r+s=5$. For a three-qubit projection $L$, set $h_L=8\operatorname{rank}L-(\operatorname{rank}L)^2$, $o_L=s_1(L)+s_3(L)$, $d_L=s_3(L)$, where $s_j$ denotes its squared Pauli trace sum. Ma's identity (2) is
+\[
+\begin{split}
+\Psi={}&(s-r)^2-b(h_R+h_S)+p(o_R+o_S)+2bE+2O\\
+ &-(p+c)(d_R+d_S)+2(c-p)x_3 ,
+\end{split}
+\]
+where $E,O$ are the cross inner products of the nonconstant even and odd Pauli traces, and $x_3$ is the weight-three cross inner product. The second line is at most $-Kd_R$ and at most $-Kd_S$ by Cauchy--Schwarz and completing the square. For $r>0$ let $z$ be the largest principal cosine between $S$ and its spin flip. The same weight-independent principal-plane decomposition gives
+$2bE+2O\le 8r[b+\sqrt{1+(b^2-1)z^2}]-2brs$.
+For $(r,s)=(1,4)$ use $o_R=4$, $d_R\ge1$, $o_S\le16-8z^2$; for $(2,3)$ use $o_R\le8$, $o_S=12-8z^2$, $d_S\ge1-2z^2$. Applying $\sqrt{1+t}\le1+t/2$ gives respectively $M+[-8p+4(b^2-1)]z^2$ and $M+[-8p+2K+8(b^2-1)]z^2$, both at most $M$. For $(0,5)$ the rank-three complement gives $25-15b+p(4+8t^2)-(p+c)(2t-1)^2$, $0\le t\le1$. Its derivative is positive on this interval and its maximum is $36-4b-c<M$. Thus the changed weights preserve the one-site bound.
+\subsection*{Two active factors}
+For parity on two sites, follow Ma's principal-angle rounding of a pair of logical labels with two-qubit off-diagonal block $B=\sum_i \sigma_i u_i v_i^*$. Its independent rounded columns give variance terms $\sigma_i^2\Psi(\Delta_i)$, $\Delta_i$ the difference of the two normalized label projectors. With $o_i=|\langle u_i,v_i\rangle|^2$, $\tau_i=|\langle u_i,\Theta v_i\rangle|^2$, the exact trace identities give
+$-\Psi(\Delta_i)\le8[(b+c-1)-c o_i+2b\tau_i]$.
+The actual off-diagonal penalty is $8[b s_1(B)+c s_2(B)]$.
+When $B$ is singular, put $h=\|B\|_F^2$, $t=|\tr B|^2$, $T=\sum_i\sigma_i^2\tau_i$. Choose a spin-flip-real basis on two qubits, so the spin flip on operators acts by transpose and $E=(B+B^T)/2$. By $t\le3\sum_i\sigma_i^2o_i$, it is sufficient that
+\[
+  \frac{2c}{3}t\le n h+4(c-b)\|E\|_F^2-2bT,\qquad n=1+3b-c=1/40.
+\]
+Ma's singular basis puts a right kernel vector last. On the leading three diagonal positions the right-hand side controls the squared entries of the congruence-transformed symmetric part by coefficient $d_1=n+4(c-b)-2b=427/40$; on its other leading entries the coefficient is at least $d_1$, and on the final row and column (zero corner) it is $d_4=2n+4(c-b)=259/20$. In this basis $t$ is the squared inner product with a symmetric unitary, whose leading block has squared norm $2+x$ and final off-corner entries have squared norm $2(1-x)$, $x\in[0,1]$. Weighted Cauchy--Schwarz proves the inequality, since
+\[
+ \frac{2c}{3}\max\{3/d_1,2/d_1+2/d_4\}
+ =15660/15799<1 .
+\]
+Thus rounding both singular blocks can only increase the profile on average, and each rounded projector is classical at a site. If a block is full rank, the two parity-sector ranks must be $(0,5)$ or $(1,4)$, up to order. In the first case Ma's sector identity (8) bounds $\Psi\le18$. In the second let $z$ be the absolute logical $Z$ trace of the rank-four sector. For $z\le6/5$ the bound $2+2z^2+4aM_0$, with $a\le\sqrt2$, $M_0\le4$, is below $M$; for $6/5\le z\le14/5$, use $M_0\le\sqrt2(4-z)$ to obtain $26+2(z-2)^2<M$.
+For $z>14/5$ set $\ell_0=(4-z)/2<3/5$, let $r_0$ be the pure rank-one sector's logical Bloch length and $h_0$ the squared length of its two remaining one-site vectors. Ma's near-filled-label analysis gives $h_0\le1+r_0^2$ and the unperturbed bound $32-c-8b+(2-2c+2b)r_0^2+(p+c)h_0$. The perturbation is at most $-8\ell_0(4-\ell_0)+2\ell_0\operatorname{width}(L)$, where $L$ has one-body coefficients $p$ times and two-body coefficients $c$ times the reduced Pauli vectors. The same spin-flip mixture estimate gives $\operatorname{width}(L)\le4c-k h_0$, $k=(c^2-p^2)/(2c)=23051/13920$. (This follows for a pure reduction from the larger eigenvalue $2c+2\sqrt{c^2-(c^2-p^2)h_0/2}$ after adding $cI$, then by convexity.) Both coefficients in successively substituting $h_0\le1+r_0^2$, $r_0^2\le1$ are positive over $0\le\ell_0\le3/5$. We obtain
+\[
+\Psi\le36-4b-c+(8c-32-4k)\ell_0+8\ell_0^2
+\le 160867/5800<M
+\]
+by endpoint convexity. This completes two-site parity.
+\section{Three active factors: a new exact certificate}
+For parity on sites $1,2,3$, rank imbalance of modulus at least three gives $\Psi\le36-9b<M$. Otherwise their ranks are $3,2$. Use the notation in Ma's three-site proof: the four label blocks of the sectors have traces $a_i,b_i$ and one-qubit Pauli vectors $p_i,q_i$; $p_\Sigma=\sum p_i$, $q_\Sigma=\sum q_i$, $z=|p_\Sigma+q_\Sigma|$, $w=|p_\Sigma-q_\Sigma|$. Write $C=\sum a_ib_i$, $d=\sum p_i\cdot q_i$, $R$ for the sum of squared nonidentity one-qubit Pauli traces of all blocks, $V$ for that of the off-diagonal blocks, and $Q$ for summed squared identity traces of the off-diagonal blocks. The trace identities and $c\ge b$ give
+\[
+\Psi\le39-b+(1+b)z^2-cw^2-4(1+b)R-4Q-4bV-8C-8bd .
+\tag{1}
+\]
+Indeed $A_1=39-4(R+Q)-8C+z^2$, the diagonal part of $A_3$ is $1+4(R-V+2d)-z^2$, $A_4$ includes $w^2$, and the remaining weighted penalty is at least $8bV$. Positivity and Cauchy--Schwarz yield $C+d\ge0$, $d\ge z^2/8-(R-V)/2$. Consequently (1) also gives
+\[
+\begin{split}
+ \Psi&\le39-b+2z^2-cw^2-8R-4Q-(8b-4)V,\\
+ \Psi&\le39-b+z^2-cw^2-4(R+Q)-8bV-8C .
+\end{split}\tag{2}
+\]
+Use the weight-independent polarization bounds in his Sections 2--3. When either component along the $p_\Sigma+q_\Sigma$ axis is negative, or when the rank-three component is in $[0,1]$, the original weights already give $\Psi_{11/10,4}\le27.9\le M$; our larger weights can only lower this. Otherwise introduce
+$x=(3-s)/2$, $y=(2-t)/2$, $u=\sum(a_i-1)_+$, $v=\sum(b_i-1)_+$, with axial components $s,t$. Then $0\le u\le x\le1$, $0\le v\le y\le1$. The applicable geometric inequalities are
+\[
+\begin{gathered}
+ z=5-2x-2y,\quad w^2\ge(1-2x+2y)^2,\quad R\ge r=5-2x^2-2y^2,\\
+ R+Q\ge r'=5-2u^2-2v^2,\qquad V\ge 2g=2[(2u-u^2-x^2)_++(2v-v^2-y^2)_+],\\
+ C\ge C_0=(1-u)(1-v),\qquad d\ge C_0-2h,\quad
+ h=(\sqrt{(1-v)(x-u)}+\sqrt{y-v})^2 .
+\end{gathered}
+\]
+These are exactly the geometric inequalities established there by majorization of positive contractions and the longitudinal/transverse block decomposition; none depends on the witness coefficients. Inserting them into (1)--(2), with $j=u^2+v^2$, $k'=u+v-uv$, gives $40\Psi\le\min(D,B,H)$, where
+\[
+\begin{split}
+D={}&1741-904x-2296y-56(x^2+y^2)+2032xy+320j-400g,\\
+B={}&1221-104x-1496y-536(x^2+y^2)+1712xy+320(j+k')-720g,\\
+H={}&1086-1004x-2396y+4(x^2+y^2)+2072xy+320j+680k'-360g+720h .
+\end{split}
+\]
+The included exact interval certificate closes every box of the stated ordered unit cube at $\min(D,B,H)\le 5582/5$, i.e. $\Psi\le27.91<M$. On mesh $2^{-16}$, each interval is tightened by the order constraints, $g$ is bounded below using the lower excess endpoints and upper coordinate squares, $j,k',h$ are bounded above with a ceiling integer square root. The bilinear part of $D$ is maximized on its four corners; other signs select the outward endpoints. The longest edge is split only when no bound closes the box. Complete coverage: 122031 visited nodes, 61016 certified leaves, minimum integer margin 1073152 (units of $1/(200\cdot2^{32})$ in $\Psi$), empty stack. The second independent cover evaluates (1)--(2) in unexpanded form on mesh $2^{-17}$: 114627 nodes, 57314 leaves, minimum integer margin 1671168. Both use exact integers; neither is an empirical search over projectors.
+\section{Arbitrary product phases}
+In the product eigenbasis, entries differing on exactly one active site vanish. For one or two active sites this implies the respective parity symmetry. For three sites any eigenvalue class containing complementary active strings consists of just those two strings; every other class is parity-homogeneous. Round the complementary-pair blocks as in the credited proof. For a rounded column the cost $-\Psi(\Delta)$ equals $16b-16+(4-12b+4c)o$, $0\le o\le1$, so its maximum is less than $32b$, the off-diagonal penalty per squared singular value on these distance-three flips. Rounding therefore cannot lower the profile on average, and the rounded projector has three-site parity.
+For four active sites $E_1=0$, with $E_j$ the unordered squared matrix entries at Hamming distance $j$. The determinantal rounding in the preceding \href{https://github.com/vexpaer/justsomepaper/tree/46139ada01c5810da30b03f7e041d35f252a3f69/papers/isotropic-zero-error-schmidt/rank-five-single-bit-coherence}{single-bit theorem} gives
+$A_1+8E_2\le36$ and $A_4\ge1-4E_3$.
+The diagonal rounded profile is at most $36-4b-c$. Its variance contributions at distances 2,3,4 are $8(b-1),4b+4c-12,16b-16$, respectively. Off-diagonal contributions at distances 3 and 4 penalize at least $32b$ per unit $E_j$. Hence
+\[
+ \Psi\le36-4b-c+36(b-1)-(b-1)A_1+(4c-28b-12)E_3,
+\]
+where the negative distance-four term has been dropped. Adding $(b-1)$ times $\Psi\le A_1-c+4cE_3$ gives $b\Psi\le b(32-c)$, because the residual coefficient $b(4c-28)-12$ is negative. Since $32-c<M$, the theorem follows. No phase nondegeneracy beyond nonscalar active factors is required.
+\section{Bell-weight transfer and approximate symmetry}
+For an arbitrary rank-five $P$ and nonscalar product unitary $U$, pinch $P$ onto the distinct full-product eigenspaces, $R_U=\sum_a\Pi_a P\Pi_a$; let $\sigma=\|P-R_U\|_F^2$. By the preceding \href{https://github.com/vexpaer/justsomepaper/tree/7291124870817765d5eb69b7f11b8bbeb50bd517/papers/isotropic-zero-error-schmidt/rank-five-positive-symmetry-transfer}{positive transfer and pinching theorem}, now with the new weights, the Pauli-form spectrum lies in $[-16c,16]$. The hypersimplex rounding of eigenvalues of $R_U$ gives commuting rank-five projections with mean $R_U$ and mean squared deviation $\sigma$. Orthogonality of the pinching yields
+\[
+ \Psi(P)\le M+16(1+c)\sigma .
+\]
+Use $f=5^{1/4}/2$, $v=(0,1,0,-b,-c)$, $\lambda=1612/10^6$, $\eta=819/10^6$, and positive weights
+\[
+ w_j=1+\lambda(v_j-M/80)+\eta(\mathbf1_{j=0}-5/16).
+\]
+Then $\sum w_j A_j(P)/80\le1+\lambda(1+c)\sigma/5$. For arbitrary normalized rank-at-most-five pure seed matrix $X$, take a rank-five projection containing its column space or, via the adjoint, its row space. Weighted Hilbert--Schmidt Cauchy--Schwarz gives $|\tr X|^2/5\le(\sum_j p_j(X)/w_j)(\sum_j w_j A_j(P)/80)$, with Bell weight probabilities $p_j(X)$. Averaging over a preparation of the fourth isotropic tensor power and using $p_j(F)=\binom4jF^{4-j}(1-F)^j$ gives
+\[
+ \E\sigma\ge \frac{5\min_j w_j}{\lambda(1+c)}
+ \left[\frac{16}{5}F^4-\sum_{j=0}^4p_j(F)/w_j\right].
+\]
+Exact rational checks verify monotonicity of the bracket (successive differences of its Bernstein coefficients are strictly positive) and $0.7476743906<f<0.7476743907$. At $F\ge f-\epsilon$ the following strict lower bounds hold for $\E\sigma$:
+\[
+\begin{array}{c|cccc}
+\epsilon&0&10^{-7}&1.5\cdot10^{-7}&1.8\cdot10^{-7}\\\hline
+\E\sigma>&0.000572&0.000264&0.000110&0.000018
+\end{array}
+\]
+The full-product spectral gap $\delta_U$ gives $\|[U,P]\|_F^2/\delta_U^2\ge\sigma$, with $U$ chosen componentwise. In particular, the fraction of components outside the symmetry class is at least the endpoint lower bound divided by five, since $\sigma\le5$; the earlier Ma probability estimate remains stronger. The present improvement concerns the finite fidelity range and robust leakage.
+\begin{corollary}
+If every pure component has a nontrivial product-unitary symmetry of the support on at least one party, the preparation satisfies $F<f-1.8\cdot10^{-7}$. This improves the preceding $1.9\cdot10^{-8}$ gap by a factor $180/19$.
+\end{corollary}
+The symmetry and party may vary with every component. No general endpoint exclusion, independent external review or Lean formalization is claimed. The new contributions are the reweighted bound, two exact covers for the changed three-site scalar inequality, and the improved fidelity/leakage certificate; Ma's original structural estimates and symmetry-rounding argument are essential credited inputs. AI-assisted research.
+\end{document}

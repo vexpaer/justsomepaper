@@ -1,0 +1,5 @@
+# Reproducibility audit — December 31, 2026
+
+Run `python cover.py` and `python independent.py`. Python standard library only. The first cover uses expanded polynomial bounds, mesh 2^-16, 122031 nodes / 61016 leaves and minimum integer margin 1073152. The second uses the original unexpanded expressions, mesh 2^-17, 114627 nodes / 57314 leaves and minimum margin 1671168. Both complete coverage with zero unresolved nodes, all integer operations; the second also checks rational profile conditions, four Bernstein differences, fidelity bracket and four robust leakage bounds. Exact logs included.
+
+The certificate bounds the analytic relaxation over the entire ordered unit four-cube, not samples of projectors. The one-, two-, four-site and arbitrary phase cases use the explicitly credited structural estimates and the reweighted analytic argument. The source compiled with Tectonic; the 4-page PDF and author line/metadata Ximing Wang were checked. No Lean or outside peer review; no unrestricted endpoint bound.

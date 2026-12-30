@@ -26,13 +26,13 @@ def G_rank5_closed (m0 m1 m2 m3 : ℝ) : ℝ :=
   (3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p +
     (max 0 (s + p - 8)) ^ 2 + (max 0 (s + r - 8)) ^ 2) / 8
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 1d (Specialization of Theorem 1 to `(n, r) = (4, 5)` and closed-form `G(m)`)**:
 For any four-qubit rank-five orthogonal projector `P` locally aligned on the `Z` axes with
 ordered biases `m₀ ≥ m₁ ≥ m₂ ≥ m₃ ≥ 0` (up to site permutation and sign flips):
 1. `O_secN 4 P - A_secN 4 1 P = A_secN 4 3 P = A_sec 3 P`.
 2. If `m₀ ≥ m₂ + m₃`, then the 3 smallest paired magnitudes are `{d + r, |d - r|, |d - p|}`,
    the 2 largest are `s + p ≥ s + r`, and hence `A_sec 3 P ≥ G_rank5_closed m0 m1 m2 m3`. -/
-set_option maxHeartbeats 800000 in
 theorem cor_four_qubit_rank5_G_lower (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
     (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
@@ -129,7 +129,8 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
   have hlam_φ : ∀ j : Fin 8, lam (φ j) = u8 j := by
     intro j
     have h1 : lam (φ j) = |∑ k : Fin 4, m k * (if (toRep j).1 k then (-1 : ℝ) else 1)| := by
-      simp [lam, φ]
+      dsimp only [lam, φ, Equiv.trans_apply]
+      rw [Equiv.apply_symm_apply, Equiv.ofBijective_apply]
     have h2 : |∑ k : Fin 4, m k * (if (toRep j).1 k then (-1 : ℝ) else 1)| =
         |∑ k : Fin 4, m k * (if toQN j k then (-1 : ℝ) else 1)| := by
       simp only [toRep]
@@ -321,6 +322,7 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
 /-- Sign vector `z_v ∈ {±1}^4` of a 4-cube vertex `v : Q4`. -/
 def zVec (v : Q4) : Fin 4 → ℝ := fun j => if v j then (-1 : ℝ) else 1
 
+set_option maxHeartbeats 1000000 in
 /-- **Theorem 2a (Exact combinatorial and parallelogram hypercube bounds)**:
 1. For any `S : Finset Q4` with `S.card ≤ 5`:
    - `2 * ∑ j, (∑ v ∈ S, zVec v j)² - 8 * S.card ≤ 32`;
@@ -329,7 +331,6 @@ def zVec (v : Q4) : Fin 4 → ℝ := fun j => if v j then (-1 : ℝ) else 1
    (differing in exactly one coordinate `k : Fin 4`), and any `t ∈ [0, 1]`:
    `2 * ∑ j, ((∑ v ∈ S, zVec v j) + t * zVec x j + (1 - t) * zVec y j)² - 8 * (4 + t² + (1 - t)²) ≤ 34`,
    with exact attainment `34` at `S = {0000, 0001, 0010, 0011}`, `x = 0100`, `y = 0101`, `t = 1/2`. -/
-set_option maxHeartbeats 1000000 in
 theorem hypercube_sum_sq_bounds :
     (∀ S : Finset Q4, S.card ≤ 5 →
       2 * (∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2) - 8 * (S.card : ℝ) ≤ 32) ∧
@@ -734,7 +735,9 @@ theorem hypercube_sum_sq_bounds :
       rw [hsame, hz_opp]
       linear_combination -2 * hz_sq
     obtain ⟨nk, hnk, hnk_le, hnk_par⟩ := hint S k
-    have hMk_even : |nk| = 0 ∨ |nk| = 2 ∨ |nk| = 4 := by rw [hS4] at hnk_le hnk_par; omega
+    have hMk_even : |nk| = 0 ∨ |nk| = 2 ∨ |nk| = 4 := by
+      rw [hS4] at hnk_le hnk_par
+      rcases abs_cases nk with ⟨habs, _⟩ | ⟨habs, _⟩ <;> rw [habs] at hnk_le ⊢ <;> omega
     rcases hMk_even with h0 | h2 | h4
     · have hMk0 : M k = 0 := by
         have hnk0 : nk = 0 := abs_eq_zero.mp h0
@@ -743,7 +746,8 @@ theorem hypercube_sum_sq_bounds :
       nlinarith [sq_nonneg u]
     · -- |M k| = 2: endpoint u = ±1 achieves ≥ u, and at endpoint value is 2*‖M+v_x‖^2 - 40 ≤ 32 ≤ 34!
       have hMk_abs : |M k * zVec x k| = 2 := by
-        rw [abs_mul, hnk]
+        have hMk : M k = ↑nk := hnk
+        rw [abs_mul, hMk]
         have hz1 : |zVec x k| = 1 := by cases x k <;> simp [zVec]
         rw [hz1, mul_one]
         exact_mod_cast h2
@@ -777,7 +781,8 @@ theorem hypercube_sum_sq_bounds :
         · rw [abs_of_neg hneg]; linarith
       linarith
     · have hMk_abs : |M k * zVec x k| = 4 := by
-        rw [abs_mul, hnk]
+        have hMk : M k = ↑nk := hnk
+        rw [abs_mul, hMk]
         have hz1 : |zVec x k| = 1 := by cases x k <;> simp [zVec]
         rw [hz1, mul_one]
         exact_mod_cast h4
@@ -821,8 +826,7 @@ theorem hypercube_sum_sq_bounds :
     let vx : Q4 := ![false, true, false, false]
     let vy : Q4 := ![false, true, false, true]
     refine ⟨{v0, v1, v2, v3}, vx, vy, by decide, by decide, by decide, ?_⟩
-    simp only [Fin.sum_univ_four, Finset.sum_insert, Finset.sum_singleton,
-      Finset.mem_insert, Finset.mem_singleton, zVec, v0, v1, v2, v3, vx, vy]
+    simp only [Fin.sum_univ_four, zVec, v0, v1, v2, v3, vx, vy]
     norm_num
   exact ⟨hle5, hcard5, hadj, hsharp⟩
 

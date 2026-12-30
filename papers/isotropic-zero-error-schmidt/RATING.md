@@ -132,3 +132,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact audit](transition-sector-angle-rigidity/AUDIT.md) strengthens the prior dominant-angle ratios and additionally excludes a high-spin-flip two-angle class without dominance. This is substantive finite-slice progress rather than an unrestricted endpoint proof or new O gate. Original exact regularized laws retain the existing provisional basis; no score inflation, new Lean or external review.
 
+## 2026-12-30 external PC-91399 comparison
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [External #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) reports a stronger equal four-copy rank-five lower bound and scoped paired-block threshold; exact verifier independently passed, platform review pending. No credit is awarded to the parent for that external improvement. The original exact regularized laws and distinct finite-resource theorems remain the existing O gate basis; no new Lean, external peer review, or unrestricted endpoint claim.
+

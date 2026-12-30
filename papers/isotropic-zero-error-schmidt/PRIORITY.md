@@ -173,3 +173,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 
 [Supplement](transition-sector-angle-rigidity/PRIORITY.md) uses standard Pauli swap and spin-flip identities, Bessel and secular concavity, and the previous principal-angle witness. New quantitative rank-dependent variance and spin-flip exclusion certificates; targeted search did not locate the precise endpoint inequalities. Priority provisional; unrestricted PC-91399 remains open.
 
+## 2026-12-30 — External PC-91399 paired-block threshold
+
+[Issue #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) by 曹皓玮 (gitchw) reports a higher equal-fidelity rank-five preparation (0.74736336186027887816...) and exact three-site paired-local-basis block threshold with an existential open neighborhood. [Pinned verifier](https://github.com/gitchw/physics-commons-contributions/tree/d66e64e188e340dbff3809836e0b0799e6c4494b/pc91399) independently replayed successfully. Platform review remains pending; credit the external contribution separately, not to Wang. The submission explicitly credits Wang's prior proposal, 0.7473632 lower preparation and restricted projector work. Wang's unequal-fidelity surfaces and endpoint-only exclusions remain distinct; unrestricted PC-91399 is open.
+

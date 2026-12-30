@@ -857,8 +857,22 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
           · intro h; exact absurd (Finset.mem_univ _) h
         simp_rw [h1, ← Finset.mul_sum]
       exact hcoll
-    · simp only [ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero]
-      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    · have hcoll2 : (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂,
+          if x₁ = y₁ ∧ x₂ = y₂ then v x₁ * star (u y₁) * star (v x₂) * u y₂ else 0) =
+          ∑ x₁, ∑ x₂, v x₁ * star (u x₁) * star (v x₂) * u x₂ := by
+        apply Finset.sum_congr rfl; intro x₁ _
+        rw [Finset.sum_eq_single x₁]
+        · apply Finset.sum_congr rfl; intro x₂ _
+          rw [Finset.sum_eq_single x₂]
+          · simp
+          · intro y₂ _ hy₂; exact ite_eq_right (fun h => hy₂ h.2.symm)
+          · intro h; exact absurd (Finset.mem_univ _) h
+        · intro y₁ _ hy₁
+          apply Finset.sum_eq_zero; intro x₂ _
+          apply Finset.sum_eq_zero; intro y₂ _
+          exact ite_eq_right (fun h => hy₁ h.1.symm)
+        · intro h; exact absurd (Finset.mem_univ _) h
+      rw [hcoll2]
       have hfac : ∑ x₁, ∑ x₂, v x₁ * star (u x₁) * star (v x₂) * u x₂ =
           ip3 u v * star (ip3 u v) := by
         unfold ip3

@@ -1,0 +1,1 @@
+PASS {'SCC_tree': 300, 'all_digraphs': 11673, 'arc_checks': 5846918, 'cases': 13303, 'holonomy_consistent': 4, 'holonomy_inconsistent': 4, 'oriented_tree': 1326, 'sinks': 355979, 'strong_colors': 54407}

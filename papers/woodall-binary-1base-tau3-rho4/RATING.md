@@ -144,3 +144,5 @@ December 30: [Proportional macro layers / nonempty-triple ACZ](proportional-macr
 
 December 30: [Permuted missing-neighbor bridge packing](permuted-missing-neighbor-bridge-packing/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6); general macro construction, exact local-stall repair, not a full conjecture or Lean formalization.
 
+December 31: [Condensation and anchor holonomy](condensation-anchor-holonomy/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Pure bridges remove all internal sinks in nontrivial strongly connected macro-components; a permutation-consistency criterion for split bridges on the condensation gives full k-dijoin packing for k≥3 under the stated local bounds, and minimum source degree ≥k is necessary and sufficient on tree condensations. Exact verification of 13,303 constructions, 355,979 sinks and 54,407 strong colors, 5,846,918 contracted arc checks; general Woodall remains open, no Lean. Parent E/89 unchanged.
+

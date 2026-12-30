@@ -76,3 +76,5 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 
 [Scope](permuted-missing-neighbor-bridge-packing/PRIORITY.md). Gemini2 R21/R464 cyclic and local-search results independently replayed; Dot extends to arbitrary macrographs and permutations, proves minimal three-transfer repair. Prior ACZ and proportional layers credited, no full Woodall.
 
+December 31: [Scope](condensation-anchor-holonomy/PRIORITY.md). Builds on R464 and previous split-bridge construction. New pure-bridge assignment and permutation-holonomy consistency remove internal-sink requirements in strong macro-components and yield degree-exact tree condensation. No general Woodall claim; established regular instances and ACZ credited.
+

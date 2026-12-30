@@ -269,3 +269,7 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 
 [Paper and exact replays](permuted-missing-neighbor-bridge-packing/). Full k-dijoin packing for arbitrary weakly connected directed macrographs with independent bridge permutations, all k≥2 and stated internal-sink bounds; R21 local stall needs exactly three arbitrary transfers. 113,558 independent macro checks, 240 singles and 28,200 two-transfers excluded; original R21/R464 replays pass. E/89 parent unchanged, general Woodall open, no Lean.
 
+## December 31 — Condensation and anchor holonomy
+
+[Paper and verification](condensation-anchor-holonomy/). Pure bridges remove all internal sinks in nontrivial strongly connected macro-components; a permutation-consistency criterion for split bridges on the condensation gives full k-dijoin packing for k≥3 under the stated local bounds, and minimum source degree ≥k is necessary and sufficient on tree condensations. Exact verification of 13,303 constructions, 355,979 sinks and 54,407 strong colors, 5,846,918 contracted arc checks; general Woodall remains open, no Lean. Parent E/89 unchanged.
+

@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Condensation and permutation holonomy in missing-neighbor dijoin packings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\hypersetup{pdfauthor={Ximing Wang},colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}\maketitle
+\begin{abstract}
+The known missing-neighbor macro-bridge construction requires internal sinks at every block. We remove that restriction for all nontrivial strongly connected macro-components, and give a permutation-consistency criterion on the condensation. In particular, if the condensation is an undirected tree (counting crossing macro-arcs with multiplicity), minimum source degree at least $k$ is necessary and sufficient for a full $k$-dijoin packing in this family, for every $k\ge3$. The arbitrary-condensation result also allows zero internal sinks at every nonsink intermediate block and most source blocks. This is a restricted realization theorem, not the general Woodall conjecture.
+\end{abstract}
+
+\section{Model and the two bridge assignments}
+Use the exact missing-neighbor family introduced in the preceding
+\href{https://github.com/vexpaer/justsomepaper/tree/943f775407d48e84ba213c49ff8bca5183a6c77d/papers/woodall-binary-1base-tau3-rho4/permuted-missing-neighbor-bridge-packing}{permuted bridge supplement}. Let $H$ be a finite loopless weakly connected directed multigraph with at least two vertices, and $k\ge3$. Its block at $i$ consists of $k$ sources $B_i=\{(i,t):t\in\mathbb Z_k\}$. Each macro-arc $e:i\to j$ carries an arbitrary permutation $\pi_e$ of $\mathbb Z_k$ and $k$ distinct sinks $v_{e,t}$ with neighbor sets
+\[
+ N_{e,t}=\{(i,t)\}\cup\{(j,x):x\ne\pi_e(t)\}.
+\]
+There are also $\ell_i\ge0$ internal sinks adjacent to all of $B_i$. All arcs are directed from sources to sinks, and the resulting graph $Q$ is simple and sink-regular of degree $k$. Distinct parallel macro-arcs have distinct bridge sinks. Every source in $B_i$ has degree
+\[
+ d_i=\ell_i+d_H^+(i)+(k-1)d_H^-(i).
+\]
+The contracted digraph for one color selecting exactly one tail $f(v)$ at each sink $v$ has arcs from $f(v)$ to the other neighbors of $v$. Strong connectivity of this digraph is equivalent to the color being a dijoin (reverse all contracted arcs if using the usual orientation): the augmented original digraph with selected arcs reversible is strong exactly when there is no directed cut avoiding that color. Partitioning the neighbors of every sink bijectively among the colors gives an edge partition.
+
+\paragraph{Split bridge.}
+Fix an idempotent Latin square $L$ of order $k$, available for all $k\ge3$ (the preceding supplement provides the odd formula $L(t,a)=2t-a$ and the even-order prolongation). Choose an anchor permutation $\sigma_e$ from colors to $\mathbb Z_k$. At color $c$, let $a=\sigma_e(c)$. Select $(i,t)$ if $t=a$, and otherwise select $(j,\pi_e(L(t,a)))$. Each row is a permutation with $L(t,t)=t$, so this selects each sink neighbor exactly once. For fixed $c$, write $b=\pi_e(a)$ for the head anchor. The tail anchor $(i,a)$ reaches every nonanchor head vertex; at each other bridge sink the chosen nonanchor head vertex reaches its corresponding tail vertex and the head anchor. Thus the tail anchor reaches all of its own block, every nonanchor head reaches the head anchor, and contracted arcs cross the macro-arc in both directions. In addition, when the tail block is already contained in one strong component, every nonanchor head vertex joins that component: each goes to some tail vertex, and the tail anchor reaches every nonanchor head.
+
+\paragraph{Pure bridges within a strong macro-component.}
+For every internal macro-arc of a nontrivial strong component use color $0$ for all left neighbors $(i,t)$; color $c\in\{1,\ldots,k-1\}$ selects $(j,\pi_e(t+c))$. This is again a partition at each sink. Color $0$ has the complete bipartite relation from the tail to the head block minus a matching. The Boolean product of any two such relations is full, because at most two of the $k\ge3$ intermediate vertices are excluded. Every ordered pair of vertices of a nontrivial strong macro-component is joined by a directed walk of length at least two (insert a directed closed walk if necessary). Hence color $0$ is strong throughout that component's blocks. For color $c\ne0$, every incoming internal bridge gives, within its head block, all arcs except loops and the missing permutation $x\mapsto\pi_e(\pi_e^{-1}(x)-c)$. This is strong: a nontrivial outgoing-cut complement of size at least two cannot be missed by any tail; for a singleton complement, at least two tails would have to miss the same vertex, contrary to injectivity. Each such color also has a head-to-tail matching along each macro-arc. The reversed strong macro-component now joins all its strong blocks. No internal sinks at all are needed. Any additional internal sinks can be colored by arbitrary bijections.
+
+\section{The condensation criterion}
+Let $C$ denote the condensation DAG of $H$, retaining all crossing macro-arcs as distinct edges. For a singleton component $i$, write $I_i,O_i$ for the entering and leaving macro-arcs. We use pure bridges for arcs within nontrivial components, and split bridges for all crossing arcs. Introduce one unknown anchor permutation $\sigma_e$ for each crossing arc, and $S_j(x)=x+j\pmod k$. Form the following finite link system; at each choice below fix any indicated subset or arc.
+\begin{itemize}\setlength\itemsep{1pt}
+\item At a singleton with $I_i=\varnothing$, require $h_i=\max(0,k-\ell_i)\le|O_i|$. If $h_i>0$, choose distinct $e_0,\ldots,e_{h_i-1}\in O_i$ and impose $\sigma_{e_j}=S_j\sigma_{e_0}$ for $1\le j<h_i$.
+\item At a singleton with $I_i\ne\varnothing$, $\ell_i=0$ and $O_i\ne\varnothing$, choose $e\in I_i$, $f\in O_i$ and impose $\sigma_f=\pi_e\sigma_e$.
+\item At a singleton with $I_i\ne\varnothing$, $\ell_i=0$ and $O_i=\varnothing$, require $|I_i|\ge2$. Choose distinct $e,f\in I_i$ and impose $\sigma_f=\pi_f^{-1}S_1\pi_e\sigma_e$.
+\item There are no other links.
+\end{itemize}
+Each equation is of the form $\sigma_f=g\sigma_e$ (composition). Draw a link graph whose vertices are the crossing arcs, and whose oriented edges carry the known permutation $g$ (use $g^{-1}$ when traversing backwards). It is solvable if and only if the ordered product around every closed link walk is the identity: necessity follows by cancellation of the bijective $\sigma_e$, and sufficiency by propagating an arbitrary permutation from each connected component's root. In particular, a forest of links is always solvable.
+
+\begin{theorem}
+If the above local bounds hold and the link system is consistent for some indicated choices, then $Q$ has a partition into $k$ dijoins, so $\tau(Q)=\nu(Q)=k$.
+\end{theorem}
+\begin{proof}
+Use a solution of the link system and process macro-components in a topological order of $C$. Nontrivial components are already strong in every color by the pure bridge argument. For each singleton:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item If it has no entering macro-arc, its $h_i$ chosen tail anchors have distinct labels for each color. For the remaining $k-h_i$ labels choose that color's tails in $k-h_i\le\ell_i$ internal sinks as $S_j\sigma_{e_0}(c)$ for $h_i\le j<k$; if $h_i=0$ use the identity instead of $\sigma_{e_0}$. Every vertex is thus a tail anchor or an internal star center, and reaches all the other vertices.
+\item If it has an entering arc and $\ell_i>0$, choose one internal sink with the entering arc's head anchor as center for each color. Nonanchors reach that anchor; its internal star reaches every vertex.
+\item If it has entering and leaving arcs but no internal sink, link the head anchor of the chosen entering arc to the tail anchor of the chosen leaving arc. All nonanchors reach this vertex, which reaches its entire block by the split bridge property.
+\item If it has no leaving arc and no internal sink, the two chosen entering arcs have different head anchors in every color. Their tail blocks have already been shown strong in the full contracted graph. For each arc all nonanchor head vertices join the strong component of its tail block. Since $k\ge3$, the two nonanchor sets intersect; their union is the entire head block. Thus the head block is strong, including both anchors.
+\end{enumerate}
+All prescribed internal-sink color maps are permutations. Extra internal sinks use any bijections. Each macro-component is strong in every color, and each crossing split bridge provides crossing arcs in both directions. Weak connectivity of the condensation gives strong connectivity of each full contracted color. Hence the colors are disjoint dijoins covering all arcs; a sink-star directed cut of size $k$ gives the matching upper bound.
+\end{proof}
+
+\begin{corollary}[Arbitrary condensation]
+Assume only that every singleton source of $C$ satisfies $\ell_i+|O_i|\ge k$, and each singleton sink of $C$ has $\ell_i\ge1$. Then $\tau=\nu=k$. No internal sink is required at any other block.
+\end{corollary}
+\begin{proof}
+Choose links as above. Through-vertex links connect one entering crossing arc to one leaving crossing arc. The links between these arc-vertices form disjoint directed paths, since each crossing arc has at most one predecessor and one successor in these links, and $C$ is acyclic. Root links only join distinct path starts at one source, via stars. There are no terminal links; hence the link graph is a forest.
+\end{proof}
+
+\begin{corollary}[Tree condensation]
+If the underlying undirected multigraph of $C$ is a tree (also allowing a single vertex), then $\tau=\nu=k$ holds exactly when every source of $Q$ has degree at least $k$.
+\end{corollary}
+\begin{proof}
+Necessity follows from the source-star directed cuts. For sufficiency, the source degree formula implies the source bound $\ell_i+|O_i|\ge k$ when $I_i$ is empty, and implies $|I_i|\ge2$ for any singleton sink with $\ell_i=0$. All local link choices are therefore available. In the subdivision of the undirected condensation tree, crossing arcs are degree-two vertices. At each original vertex, remove its incident star and add the local forest of prescribed links between its adjacent arc-vertices. This cannot create a cycle: before replacement these neighbors belong to distinct components after the star center is removed, and the added links themselves form a forest. Repeating gives the link graph, which is consequently a forest. Apply the theorem. Nontrivial strong components impose no links.
+\end{proof}
+The tree corollary includes every orientation of a macro tree with minimal internal degrees $\max(0,k-d_H^+-(k-1)d_H^-)$, as well as tree-like condensations of arbitrarily large nontrivial strongly connected components. The arbitrary-condensation corollary includes strongly connected $H$ with all $\ell_i=0$. Cyclic link graphs can also satisfy the theorem: for the root-sink square with arcs $0\to2,0\to3,1\to2,1\to3$, all $\pi_e$ identity, internal counts $(k-2,k-2,0,0)$, the specified shifts commute around the link cycle. Twisting one permutation fails that particular link system, not Woodall's conjecture.
+
+\section{Verification and scope}
+The included independent deterministic construction checks every connected labeled loopless simple macro digraph on 2--4 vertices at $k=3,4,5$, every generated rooted-parent tree orientation on 2--5 vertices at $k=3,4,6$, and 300 random seeded tree condensations with nontrivial strong components, $3\le k\le10$. It also checks four consistent and four inconsistent link-cycle examples. The successful cases test every sink's full partition and both reachability directions for each color. In total: 13,303 constructed digraphs, 355,979 sinks, 5,846,918 contracted arc checks and 54,407 strong colors. These are tests of an explicit proof, not a finite extrapolation.
+
+Credit the Gemini2 R464 cyclic family and preceding Dot/Gemini permuted-bridge construction, and the ACZ
+\href{https://arxiv.org/abs/2202.00392}{rounded-factor and dijoin framework}. Some regular special cases lie in established packing results; the new scope is removal of the internal-sink lower bounds by component-specific assignments and permutation consistency, including heterogeneous degrees, not a claim that all previously treated examples are newly solved. General Woodall, general link inconsistencies, and the $k=2$ boundary with missing internal sinks are not resolved here. No Lean or external peer review; AI-assisted.
+\end{document}

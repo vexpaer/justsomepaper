@@ -152,3 +152,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## December 30 — Public verification-report follow-up
 
 **O/91 provisional unchanged** (23/23/18/14/8/5). Reviewer's recombination of existing factor data verified, including the slightly tighter exact rational value 0.747363352581466195. No new priority assertion, no grade increase; Cao's higher bound and threshold remain distinct.
+
+## December 30 — Rank-five corner compression
+
+**O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-corner-compression/AUDIT.md): actual projector corner and pure residual strengthen signed profile to 31.73; both complete exact interval certificates. Original O basis unchanged; no general endpoint, Lean or external review.

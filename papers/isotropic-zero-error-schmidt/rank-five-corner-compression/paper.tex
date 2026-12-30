@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Rank-four corner compression and rank-one residual constraints for isotropic rank-five support}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+We exploit the geometry of an actual rank-five projector near maximal two-site bias, beyond the spectrum of its spin-flip difference. A rank-four corner approximation leaves a pure-state residual, for which sector-purity identities give a new four-body lower bound. With rigorous interval certificates this improves the signed Pauli profile bound from 32.0001 to 31.73 and raises the required mass of simultaneous row/column support-test failures. The four-copy rank-five Bell endpoint remains open.
+\end{abstract}
+\section{Corner compression}
+For a rank-five orthoprojector $P$ on $(\mathbb C^2)^{\otimes4}$, use unnormalized Pauli weights $A_j(P)=\sum_{\mathrm{wt}(W)=j}|\tr(PW)|^2$. Align local axes with the one-body coefficients and order their lengths $m_1\ge m_2\ge m_3\ge m_4\ge0$; $A_1=\|m\|^2$. Write $q=\sqrt{A_4(P)}$, $s=m_1+m_2\le8$, and $m^0=(4,4,0,0)$. Set $E=4\sqrt{8-s}$, $z=\|m-m^0\|$, and
+\[
+ U_o=\min\{8,(\sqrt{z^2+A_3(P)}+E)^2\},\qquad
+ U_1=\min\{4,U_o,(z+E)^2\}.
+\]
+\begin{theorem}
+Every such $P$ satisfies
+\[
+ q\ge\max\{0,\sqrt{\max(1,9-U_1-U_o/2)}-E\}.\tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Let $P_0$ project onto the joint $++$ eigenspace of aligned $Z_1,Z_2$, a rank-four corner; it has one-body vector $m^0$ and vanishing weights $A_3,A_4$. Let $P_{--}$ be the opposite corner. With $p_+=\tr(PP_0)$ and $p_-=\tr(PP_{--})$, $s=2(p_+-p_-)$, hence $4-p_+\le(8-s)/2$. Since $\dim\operatorname{ran}P=5>4$, there is a unit vector $v\in\operatorname{ran}P\cap\ker P_0$. Put $R=vv^*$ and $Q=P-R$, an orthoprojector of rank four. Then $\tr(QP_0)=p_+$ and
+\[
+ \|Q-P_0\|_F^2=8-2p_+\le8-s.
+\]
+Pauli orthogonality gives total coefficient-vector distance at most $4\|Q-P_0\|_F\le E$. Restricting this vector to the four-body, odd-body or one-body sectors and using the triangle inequality yields
+\[
+ \sqrt{A_4(P)}\ge\sqrt{A_4(R)}-E,\quad
+ \sqrt{A_1(R)+A_3(R)}\le\sqrt{z^2+A_3(P)}+E,\quad
+ \sqrt{A_1(R)}\le z+E.
+\]
+For the pure state $R$ write $O_R=A_1(R)+A_3(R)$. Parseval and the spin-flip relation give $O_R=8(1-\tr(R\widetilde R))\le8$; each single-qubit squared Bloch norm is at most one, hence $A_1(R)\le4$. Summing equal complementary one- and three-qubit reduced purities gives $A_3(R)=12+A_1(R)-2A_2(R)$. Combining with $\sum_{j=0}^4 A_j(R)=16$, $A_0(R)=1$, yields $A_4(R)=9-A_1(R)-O_R/2\ge1$. The bounds $A_1(R)\le U_1$ and $O_R\le U_o$ prove (1). No rank-one approximation or unproved extremal assumption is made.
+\end{proof}
+\section{A certified signed profile bound}
+Retain $\beta=434515/388476$, $\gamma=3672157/648000$ and the previously proved prefix, parity and shifted spectral bounds:
+\[
+ \sum_{i=1}^j m_i\le(5,8,9,12)_j,\quad A_1\le36,\quad
+ A_1\le(856+32q+18q^2)/25,\quad \sum m_i\le9+q.
+\]
+For every real $y$, the previous shifted clipping inequality gives
+\[
+ A_1-\beta A_3\le (1+\beta)\|m\|^2-2\beta m\cdot y+\beta(\|y\|^2-G(y)),\tag{2}
+\]
+where $G(y)$ is $1/8$ times the sum of the three smallest squared complementary signed magnitudes and the squared excess above 8 of the five largest.
+\begin{theorem}
+For every rank-five orthoprojector on four qubits,
+\[
+ A_1-\beta A_3-\gamma A_4\le3173/100.\tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Assume a hypothetical violation and set $U=3173/100$. On a bias box $[l,h]$ within $[0,5]^4$, use sorting and prefix bounds to propagate endpoints; infeasible boxes are discarded. A lower $q_-$ follows by dyadic bisection of the increasing parity quadratic at $\|l\|^2$ and $\sum l_i-9$. Let $a_+$ bound $A_1$ above. The violation gives $A_3<(a_+-U-\gamma q_-^2)/\beta$. If the right side is nonpositive, the box closes. Otherwise use this upper bound, $s\ge l_1+l_2$, and the upper bound on $z^2$ from the box in (1). Evaluate all square roots outward on the denominator $2^{20}$ dyadic grid (integer square-root floors or ceilings); inside (1) use the upper bounds for $E,U_o,U_1$ and a lower square root for $q$. Maximize with the old $q_-$ and repeat. Each iteration preserves a valid lower bound conditional on violation, so $a_+-\gamma q_-^2\le U$ is a contradiction if attained.
+
+Use the unchanged fixed-reference list $y=t(l+h)/2$, $t\in\{20,21,22,23,24,25,26,28,30,32,35,40,50,60,80\}/20$. At fixed $y$, (2) is convex and separable in each coordinate. Maximize the first two terms over the vertices of the rectangle intersected with $m_1+m_2\le8$ and the remaining terms at individual endpoints. Subtract $\gamma q_-^2$. If no direct or shifted bound closes the box, bisect its widest coordinate; both closed children cover the parent. The Python certificate uses that same polygon to bound $A_1$ and $z^2$, six refinement steps and exact integer arithmetic. The independent C++ certificate uses only individual endpoint maxima for the residual distance and $A_1$, four steps, an additional prior diagonal-odd test, and widened integer products (undefined-behavior sanitizer enabled). Both abort on unresolved indivisible intervals and finish with complete binary-tree leaf counts: Python 574,891 nodes (257 direct, 5,216 projector and 281,973 shift leaves); C++ 815,739 nodes (4,638 projector, 403,231 shift, one empty). The actual projector residual constraint is new, not a mere increased resolution of the previous certificate.
+\end{proof}
+\section{Witness consequence}
+Keep $c=(-4.653,2.021,2.183,2.398,4)$, $d=-c_0$, $\ell_j=1/c_1-1/c_j$, and the earlier two-sided resolvent witness. By (3) and Parseval, $S(P)=\sum_{j=2}^4\ell_j A_j(P)\ge\ell_2(55-U)=3769740/4411843$. Thus $C=55/c_1-S_{\min}=116295260/4411843$, $p=55/C=48530273/23259052$, and the unchanged resolvent argument gives the universal rank-at-most-five seed lower bound $m_*=(5/16)(121/C-d)=-364442089/18607241600$. Negative witness seeds must still fail both previous rank-five support tests. The decrease of the same Bernstein witness expectation $g(F)$ implies necessary mass at least $g(F)/m_*$. Exact evaluation gives mass strictly greater than $15.45\%$, $18.43\%$, $19.62\%$ at equal fidelities respectively at least $0.7476,0.74765,0.74767$. Neither the admissible-fidelity threshold nor the witness's globally proved sign is changed.
+\paragraph{Attribution and scope.} Standard complement purity, Pauli orthogonality and spin flip, earlier spectral clipping and resolvent bounds are credited. The new constraint uses a rank-four corner and exact rank-one residual purity. The distinct block threshold and local neighborhood result of Cao, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740}, and reviewer recombination of our earlier factors are unchanged. No global four-copy rank-five solution, Lean verification, or external peer review is claimed. AI-assisted.
+\end{document}

@@ -189,3 +189,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## December 30 — Reviewer's comparison of prior factor data
 
 Physics Commons' [public verification report](https://openrsi.foundation/openrsi-physics/data/commons/p/4569.json) for PC-091399/#14740 (AI-checked B) explicitly notes that Wang's already public factors 49,51,58,59 in cert.json at 62f1d3e1e870ddc3b12fd09d726397660f5806b5, site-symmetrized with a separable F=1/4 product, certify F≥0.747363352. Independent exact recombination checks that value and 0.747363352581466195 using the same four zero-based factors. All four Gram factors full rank, 1,024 exact Pauli-word amplitudes independently agree with partial traces, five symmetrized moment equations and positive rational weights at both targets. This is a current derived certificate from prior public data, not a claim that the sharper numerical bound was already published before Cao. Cao's stronger 0.74736336186027887816 result and exact block-class threshold remain distinct and credited. General endpoint open. [Verifier](rank-five-four-copy-heterogeneous-surfaces/reviewer_recombination.py).
+
+## December 30 — Actual rank-five corner compression
+
+[Scope](rank-five-corner-compression/PRIORITY.md). Standard complementary purity and earlier clipping/resolvent credited; new rank-four approximation and rank-one residual support constraint. Distinct Cao result unchanged and credited.

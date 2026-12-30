@@ -124,3 +124,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Physics Commons review and exact recombination
 
 Physics Commons' [public verification report](https://openrsi.foundation/openrsi-physics/data/commons/p/4569.json) for PC-091399/#14740 (AI-checked B) explicitly notes that Wang's already public factors 49,51,58,59 in cert.json at 62f1d3e1e870ddc3b12fd09d726397660f5806b5, site-symmetrized with a separable F=1/4 product, certify F≥0.747363352. Independent exact recombination checks that value and 0.747363352581466195 using the same four zero-based factors. All four Gram factors full rank, 1,024 exact Pauli-word amplitudes independently agree with partial traces, five symmetrized moment equations and positive rational weights at both targets. This is a current derived certificate from prior public data, not a claim that the sharper numerical bound was already published before Cao. Cao's stronger 0.74736336186027887816 result and exact block-class threshold remain distinct and credited. General endpoint open. [Independent verifier and log](rank-five-four-copy-heterogeneous-surfaces/).
+
+## Rank-four corner compression (December 30)
+
+[Paper and exact certificates](rank-five-corner-compression/): rank-one residual of the joint two-site corner yields new four-body lower bound; universal signed profile upper 31.73. Two complete interval proofs, 574891/815739 nodes. Necessary mass >15.45%, >18.43%, >19.62% at the three stated fidelities; no endpoint solution.

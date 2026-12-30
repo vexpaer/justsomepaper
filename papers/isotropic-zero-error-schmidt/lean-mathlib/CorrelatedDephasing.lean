@@ -156,8 +156,15 @@ private lemma validPrincipals_nonempty {n : ℕ} {μ : Finset (Fin n) → ℝ} (
 private lemma validDownsets_nonempty {n : ℕ} {μ : Finset (Fin n) → ℝ} (hμ : IsProbLaw μ) :
     (validDownsets μ).Nonempty := by
   refine ⟨supportSet μ, ?_⟩
-  simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset]
-  exact ⟨Finset.Subset.rfl, supportSet_nonempty hμ, Finset.Subset.rfl, fun _ _ _ hT _ => hT⟩
+  unfold validDownsets
+  exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr Finset.Subset.rfl,
+    supportSet_nonempty hμ, Finset.Subset.rfl, fun _ _ _ hT _ => hT⟩
+
+private lemma mem_validDownsets {n : ℕ} {μ : Finset (Fin n) → ℝ}
+    {I : Finset (Finset (Fin n))} :
+    I ∈ validDownsets μ ↔ I ⊆ supportSet μ ∧ I.Nonempty ∧ IsDownsetOn (supportSet μ) I := by
+  unfold validDownsets
+  rw [Finset.mem_filter, Finset.mem_powerset]
 
 private lemma sum_pos_of_mem_support {n : ℕ} {μ : Finset (Fin n) → ℝ}
     {I : Finset (Finset (Fin n))} (hI : I.Nonempty) (hsub : I ⊆ supportSet μ) :
@@ -200,7 +207,7 @@ private lemma condAvg_downset_le_maskLPlus {n : ℕ} (d : Fin n → ℕ) {μ : F
   unfold maskLPlus
   simp only [hne, ↓reduceDIte]
   exact Finset.le_sup' (f := fun J => condAvg d μ J)
-    (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hdown.1, hneI, hdown⟩)
+    (mem_validDownsets.mpr ⟨hdown.1, hneI, hdown⟩)
 
 private lemma maskQ_le_maskLMinus_le_maskLPlus {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤ d i)
     {μ : Finset (Fin n) → ℝ} (hμ : IsProbLaw μ) :
@@ -376,9 +383,13 @@ private lemma hasFactorWidthLe_quad_le_mul_trace {D : Type*} [Fintype D] [Decida
       (∑ j : Fin m, ((w j : ℝ) : ℂ) • pureState (v j)) x y).re =
       ∑ j : Fin m, w j * ‖∑ x : D, v j x‖ ^ 2 := by
     simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, pureState]
-    rw [Finset.sum_comm]
-    simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [Complex.re_sum]
+    have hswap :
+        ∑ x : D, ∑ y : D, ∑ j : Fin m, ((w j : ℝ) : ℂ) * (v j x * star (v j y)) =
+        ∑ j : Fin m, ∑ x : D, ∑ y : D, ((w j : ℝ) : ℂ) * (v j x * star (v j y)) := by
+      trans ∑ x : D, ∑ j : Fin m, ∑ y : D, ((w j : ℝ) : ℂ) * (v j x * star (v j y))
+      · refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+      · exact Finset.sum_comm
+    rw [hswap, Complex.re_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     have hfactor :
         ∑ x : D, ∑ y : D, ((w j : ℝ) : ℂ) * (v j x * star (v j y)) =
@@ -456,7 +467,7 @@ theorem maskKernel_trace_quadForm_and_fw_lower {n k : ℕ}
     simp only [subgroupKernel]
     simp_rw [← Finset.mul_sum, hrow]
     simp only [Finset.sum_const, Finset.card_univ, card_prodGroup', nsmul_eq_mul]
-    field_simp [hD_ne]
+    field_simp [hD_ne]; push_cast; rfl
   have htr : Matrix.trace (maskKernel d μ) = 1 := by
     simp only [Matrix.trace, Matrix.diag_apply, maskKernel]
     rw [Finset.sum_comm]
@@ -466,8 +477,13 @@ theorem maskKernel_trace_quadForm_and_fw_lower {n k : ℕ}
     exact_mod_cast hμ.2
   have hquad : ∑ x : ProdGroup d, ∑ y : ProdGroup d, maskKernel d μ x y = (maskQ d μ : ℂ) := by
     simp only [maskKernel]
-    simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [Finset.sum_comm]
+    have hswap :
+        ∑ x : ProdGroup d, ∑ y : ProdGroup d, ∑ S : Finset (Fin n), (μ S : ℂ) * subgroupKernel d S x y =
+        ∑ S : Finset (Fin n), ∑ x : ProdGroup d, ∑ y : ProdGroup d, (μ S : ℂ) * subgroupKernel d S x y := by
+      trans ∑ x : ProdGroup d, ∑ S : Finset (Fin n), ∑ y : ProdGroup d, (μ S : ℂ) * subgroupKernel d S x y
+      · refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+      · exact Finset.sum_comm
+    rw [hswap]
     simp_rw [← Finset.mul_sum, hsub_quad]
     unfold maskQ; push_cast; rfl
   refine ⟨htr, hquad, fun hfw => ?_⟩
@@ -570,7 +586,6 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
             ((prodDim d : ℝ) : ℂ)⁻¹ *
               ∏ i : Fin n, ∑ a : ZMod (d i), ∑ b : ZMod (d i), fTerm i a b := by
           simp_rw [Finset.sum_mul]
-          rw [← Finset.mul_sum]
           -- Pull `((prodDim d : ℝ) : ℂ)⁻¹` out and factor the `ProdGroup d × ProdGroup d` sum.
           have hprod_sum :
               (∏ i : Fin n, ∑ a : ZMod (d i), ∑ b : ZMod (d i), fTerm i a b) =
@@ -645,7 +660,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
             · simp only [h1, h2, ↓reduceIte, mul_zero]
               rw [hsplit]
               have hnot : ¬ ∀ i ∈ A, x₂ i = z i := fun h => h2 ((hproj_eq z x₂ hzA).mpr h)
-              push_neg at hnot
+              push Not at hnot
               rcases hnot with ⟨i0, hi0, hne⟩
               have h0 : ∏ i ∈ A, fTerm i (x₁ i) (x₂ i) = 0 :=
                 Finset.prod_eq_zero hi0 (by simp [fTerm, hi0, hne])
@@ -653,7 +668,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
           · simp only [h1, ↓reduceIte, zero_mul]
             rw [hsplit]
             have hnot : ¬ ∀ i ∈ A, x₁ i = y i := fun h => h1 ((hproj_eq y x₁ hyA).mpr h)
-            push_neg at hnot
+            push Not at hnot
             rcases hnot with ⟨i0, hi0, hne⟩
             have h0 : ∏ i ∈ A, fTerm i (x₁ i) (x₂ i) = 0 :=
               Finset.prod_eq_zero hi0 (by simp [fTerm, hi0, hne])
@@ -665,7 +680,14 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               if i ∈ A then (if i ∈ S ∨ y i = z i then 1 else 0)
               else (if i ∈ S then 0 else 2) := fun i => by
           by_cases hiA : i ∈ A
-          · simp [fTerm, hiA]
+          · simp only [fTerm, hiA, ↓reduceIte]
+            have h1 : ∀ a : ZMod (d i),
+                (∑ b : ZMod (d i), if a = y i ∧ b = z i then if i ∈ S ∨ a = b then (1 : ℂ) else 0 else 0) =
+                if a = y i then if i ∈ S ∨ y i = z i then 1 else 0 else 0 := fun a => by
+              by_cases ha : a = y i
+              · subst ha; simp
+              · simp [ha]
+            simp_rw [h1]; simp
           · simp only [fTerm, hiA, ↓reduceIte]
             by_cases hiS : i ∈ S
             · simp only [hiS, true_or, ↓reduceIte, mul_one]
@@ -706,7 +728,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
                 simp only [Finset.mem_univ, ↓reduceIte]
                 by_cases ha0 : a = 0
                 · simp [ha0]
-                · by_cases ha1 : a = 1 <;> simp [ha0, ha1]
+                · by_cases ha1 : a = 1 <;> simp [ha0, ha1, (h0ne1 i).symm]
               simp_rw [hdiag]
               rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod (d i)))]
               have h1in : (1 : ZMod (d i)) ∈ Finset.univ.erase (0 : ZMod (d i)) :=
@@ -721,8 +743,12 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               simp only [↓reduceIte, (h0ne1 i).symm, hrest, add_zero]
               norm_num
         simp_rw [hcoord]
-        rw [← Finset.prod_union disjoint_sdiff_self_right,
-          Finset.union_sdiff_of_subset (Finset.subset_univ A)]
+        have hsplit_all :
+            (∏ x : Fin n, if x ∈ A then (if x ∈ S ∨ y x = z x then (1 : ℂ) else 0) else if x ∈ S then 0 else 2) =
+            (∏ x ∈ A, if x ∈ A then (if x ∈ S ∨ y x = z x then (1 : ℂ) else 0) else if x ∈ S then 0 else 2) *
+            (∏ x ∈ Finset.univ \ A, if x ∈ A then (if x ∈ S ∨ y x = z x then (1 : ℂ) else 0) else if x ∈ S then 0 else 2) := by
+          rw [← Finset.prod_union disjoint_sdiff_self_right, Finset.union_sdiff_of_subset (Finset.subset_univ A)]
+        rw [hsplit_all]
         have hpartA : ∏ i ∈ A, (if i ∈ A then (if i ∈ S ∨ y i = z i then (1 : ℂ) else 0)
             else if i ∈ S then 0 else 2) =
             ∏ i ∈ A, if i ∈ S ∨ y i = z i then (1 : ℂ) else 0 :=
@@ -769,7 +795,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               exact Finset.prod_eq_zero hi0A (by simp [hi0S, hne'])
             simp [hyA, hzA, hSA, hyz, hprod0]
         · simp [hyA, hzA, hSA]
-      · simp only [hyA, hzA, false_and, and_false, ↓reduceIte]
+      · simp only [hzA, false_and, and_false, ↓reduceIte]
         refine Finset.sum_eq_zero fun x₂ _ => ?_
         have hne : z ≠ projMask d A x₂ := by
           intro h; apply hzA; intro i hi
@@ -786,7 +812,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
           intro h; apply hyA; intro i hi
           have := congr_fun h i; simp [projMask, hi] at this; exact this
         simp [hne]
-      simp [h0]
+      rw [h0, zero_mul]
   -- Step 3: Compute trace and all-ones quadratic form of `M * K_μ * Mᴴ`.
   have hM_lin : ∀ y z : ProdGroup d,
       (M * maskKernel d μ * Mᴴ) y z =
@@ -794,12 +820,15 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
     intro y z
     simp only [Matrix.mul_apply, maskKernel]
     simp_rw [Finset.mul_sum, Finset.sum_mul]
+    have h1 : ∀ x₂ : ProdGroup d,
+        (∑ x₁ : ProdGroup d, ∑ S : Finset (Fin n), M y x₁ * ((μ S : ℂ) * subgroupKernel d S x₁ x₂) * Mᴴ x₂ z) =
+        ∑ S : Finset (Fin n), ∑ x₁ : ProdGroup d, (μ S : ℂ) * (M y x₁ * subgroupKernel d S x₁ x₂ * Mᴴ x₂ z) := fun x₂ => by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun S _ => Finset.sum_congr rfl fun x₁ _ => by ring
+    simp_rw [h1]
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun x₂ _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun S _ => ?_
-    simp_rw [Finset.mul_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun x₁ _ => by ring
+    refine Finset.sum_congr rfl fun S _ => by
+      simp_rw [← Finset.mul_sum]
   have hcardA : (coordSubgroup d A).card = subgroupOrder d A := card_coordSubgroup' d A
   have htr_M : (Matrix.trace (M * maskKernel d μ * Mᴴ)).re =
       (((2 : ℝ) ^ (Finset.univ \ A).card / (prodDim d : ℝ)) * (subgroupOrder d A : ℝ)) *
@@ -814,7 +843,7 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
       have h0S : ∀ y : ProdGroup d, y - y ∈ coordSubgroup d S := fun y => by
         simp [coordSubgroup]
       by_cases hSA : S ⊆ A
-      · simp only [hSA, h0S, and_true, true_and, and_self, ↓reduceIte]
+      · simp only [hSA, h0S, and_true, and_self, ↓reduceIte]
         rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
         have hflt : Finset.univ.filter (fun y : ProdGroup d => ∀ i ∉ A, y i = 0) =
             coordSubgroup d A := rfl
@@ -844,8 +873,13 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
       (((2 : ℝ) ^ (Finset.univ \ A).card / (prodDim d : ℝ)) * (subgroupOrder d A : ℝ)) *
         ∑ S ∈ (supportSet μ).filter (fun S => S ⊆ A), μ S * (subgroupOrder d S : ℝ) := by
     simp_rw [hM_lin]
-    simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [Finset.sum_comm]
+    have hswap :
+        ∑ y : ProdGroup d, ∑ z : ProdGroup d, ∑ S : Finset (Fin n), (μ S : ℂ) * (M * subgroupKernel d S * Mᴴ) y z =
+        ∑ S : Finset (Fin n), ∑ y : ProdGroup d, ∑ z : ProdGroup d, (μ S : ℂ) * (M * subgroupKernel d S * Mᴴ) y z := by
+      trans ∑ y : ProdGroup d, ∑ S : Finset (Fin n), ∑ z : ProdGroup d, (μ S : ℂ) * (M * subgroupKernel d S * Mᴴ) y z
+      · refine Finset.sum_congr rfl fun y _ => Finset.sum_comm
+      · exact Finset.sum_comm
+    rw [hswap]
     have hS : ∀ S : Finset (Fin n),
         ∑ y : ProdGroup d, ∑ z : ProdGroup d, (μ S : ℂ) * (M * subgroupKernel d S * Mᴴ) y z =
         if S ⊆ A then (μ S : ℂ) * c * (subgroupOrder d A : ℂ) * (subgroupOrder d S : ℂ) else 0 := by
@@ -959,14 +993,15 @@ private lemma isAltPath_get {U V : Type*} {f : U → V → ℝ} {E : U → V →
   | cons hd tl ih =>
     rcases hd with ⟨u, v₁⟩
     rcases hL with ⟨hE, hf, htl⟩
-    cases hi : i.1 with
+    rcases i with ⟨i_val, hi_lt⟩
+    cases i_val with
     | zero =>
-      simp only [hi, ↓reduceDIte, List.getElem_cons_zero]
+      simp only [↓reduceDIte, List.getElem_cons_zero]
       exact ⟨hE, hf⟩
     | succ m =>
-      have hm : m < tl.length := by have := i.2; simp only [List.length_cons] at this; omega
+      have hm : m < tl.length := by simp only [List.length_cons] at hi_lt; omega
       have hrec := ih htl ⟨m, hm⟩
-      simp only [hi, Nat.succ_ne_zero, ↓reduceDIte, Nat.add_sub_cancel, List.getElem_cons_succ]
+      simp only [Nat.succ_ne_zero, ↓reduceDIte, Nat.add_sub_cancel, List.getElem_cons_succ]
       cases m with
       | zero =>
         simp only [↓reduceDIte] at hrec
@@ -1020,20 +1055,29 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
       Finset.single_le_sum (fun u' _ => hf.1 u' v) (Finset.mem_univ u)
     exact le_trans hle (hf.2.2.2 v)
   have hF_closed : IsClosed F := by
-    have h1 : IsClosed {f : U → V → ℝ | ∀ u v, 0 ≤ f u v} :=
-      isClosed_iInter fun u => isClosed_iInter fun v =>
+    have h1 : IsClosed {f : U → V → ℝ | ∀ u v, 0 ≤ f u v} := by
+      have : {f : U → V → ℝ | ∀ u v, 0 ≤ f u v} = ⋂ u : U, ⋂ v : V, {f | 0 ≤ f u v} := by ext f; simp
+      rw [this]
+      exact isClosed_iInter fun u => isClosed_iInter fun v =>
         isClosed_le continuous_const ((continuous_apply v).comp (continuous_apply u))
-    have h2 : IsClosed {f : U → V → ℝ | ∀ u v, ¬ E u v → f u v = 0} :=
-      isClosed_iInter fun u => isClosed_iInter fun v => isClosed_iInter fun _ =>
+    have h2 : IsClosed {f : U → V → ℝ | ∀ u v, ¬ E u v → f u v = 0} := by
+      have : {f : U → V → ℝ | ∀ u v, ¬ E u v → f u v = 0} =
+          ⋂ u : U, ⋂ v : V, ⋂ (_ : ¬ E u v), {f | f u v = 0} := by ext f; simp
+      rw [this]
+      exact isClosed_iInter fun u => isClosed_iInter fun v => isClosed_iInter fun _ =>
         isClosed_eq ((continuous_apply v).comp (continuous_apply u)) continuous_const
-    have h3 : IsClosed {f : U → V → ℝ | ∀ u, ∑ v : V, f u v ≤ a u} :=
-      isClosed_iInter fun u =>
-        isClosed_le (continuous_finset_sum _ fun v _ => (continuous_apply v).comp (continuous_apply u))
-          continuous_const
-    have h4 : IsClosed {f : U → V → ℝ | ∀ v, ∑ u : U, f u v ≤ b v} :=
-      isClosed_iInter fun v =>
-        isClosed_le (continuous_finset_sum _ fun u _ => (continuous_apply v).comp (continuous_apply u))
-          continuous_const
+    have h3 : IsClosed {f : U → V → ℝ | ∀ u, ∑ v : V, f u v ≤ a u} := by
+      have : {f : U → V → ℝ | ∀ u, ∑ v : V, f u v ≤ a u} =
+          ⋂ u : U, {f | ∑ v : V, f u v ≤ a u} := by ext f; simp
+      rw [this]
+      exact isClosed_iInter fun u =>
+        isClosed_le (by fun_prop) continuous_const
+    have h4 : IsClosed {f : U → V → ℝ | ∀ v, ∑ u : U, f u v ≤ b v} := by
+      have : {f : U → V → ℝ | ∀ v, ∑ u : U, f u v ≤ b v} =
+          ⋂ v : V, {f | ∑ u : U, f u v ≤ b v} := by ext f; simp
+      rw [this]
+      exact isClosed_iInter fun v =>
+        isClosed_le (by fun_prop) continuous_const
     exact ((h1.inter h2).inter h3).inter h4
   have hbox_compact : IsCompact (Set.pi Set.univ (fun _ : U => Set.pi Set.univ (fun v : V => Set.Icc (0 : ℝ) (b v)))) :=
     isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
@@ -1041,9 +1085,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
   have hF_ne : F.Nonempty := ⟨fun _ _ => 0, fun _ _ => le_rfl, fun _ _ _ => rfl,
     fun u => by simpa using ha u, fun v => by simpa using hb v⟩
   let obj : (U → V → ℝ) → ℝ := fun f => ∑ u : U, ∑ v : V, f u v
-  have hcont : ContinuousOn obj F :=
-    (continuous_finset_sum _ fun u _ =>
-      continuous_finset_sum _ fun v _ => (continuous_apply v).comp (continuous_apply u)).continuousOn
+  have hcont : ContinuousOn obj F := (by fun_prop : Continuous obj).continuousOn
   obtain ⟨f, hfF, hfMax⟩ := hF_compact.exists_isMaxOn hF_ne hcont
   refine ⟨f, hfF.1, hfF.2.1, hfF.2.2.1, fun v₀ => ?_⟩
   by_contra hne
@@ -1067,9 +1109,11 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
     have hvs_take : ∀ i : Fin (k + 1), altPathEnd v₀ (L.take i.1) = vs i := fun i =>
       altPathEnd_eq_take v₀ L i.1 (by omega)
     have hvs_end : vs ⟨k, Nat.lt_succ_self k⟩ = altPathEnd v₀ L := by
-      have := hvs_take ⟨k, Nat.lt_succ_self k⟩
-      rw [← hlen, List.take_length] at this
-      exact this.symm
+      have htk := hvs_take ⟨k, Nat.lt_succ_self k⟩
+      change altPathEnd v₀ (L.take k) = vs ⟨k, Nat.lt_succ_self k⟩ at htk
+      have hlen_k : L.length = k := hlen
+      rw [← hlen_k, List.take_length] at htk
+      exact htk.symm
     have hstep : ∀ i : Fin k, E (us i) (vs ⟨i.1, by omega⟩) ∧ 0 < f (us i) (vs ⟨i.1 + 1, by omega⟩) := by
       intro i
       have hg := isAltPath_get hpath ⟨i.1, by omega⟩
@@ -1081,7 +1125,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
       intro i j hij
       by_contra hne_ij
       wlog hlt : i.1 < j.1 generalizing i j
-      · exact this j i hij.symm (Ne.symm hne_ij) (by omega)
+      · exact this hij.symm (Ne.symm hne_ij) (by omega)
       -- Splice out `i .. j` from `L`.
       have hL1 : IsAltPath f E v₀ (L.take i.1) ∧ IsAltPath f E (altPathEnd v₀ (L.take i.1)) (L.drop i.1) := by
         rw [← isAltPath_append, List.take_append_drop]; exact hpath
@@ -1103,13 +1147,14 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
         (isAltPath_append.mp (by rw [List.take_append_drop]; exact hpath)).1
       have hEi : E uStar (altPathEnd v₀ (L.take i.1)) := by
         rw [hvs_take ⟨i.1, by omega⟩, ← heq]; exact (hstep i).1
-      have hlen' : (L.take i.1).length < k := by simp [hlen]; omega
+      have hlen' : (L.take i.1).length < k := by
+        rw [List.length_take, hlen]; exact Nat.min_lt_of_left_lt i.2
       exact hk_min _ hlen' ⟨L.take i.1, uStar, rfl, hL1, hEi, huStar_lt⟩
     have hus_inj : Function.Injective us := by
       intro i j hij
       by_contra hne_ij
       wlog hlt : i.1 < j.1 generalizing i j
-      · exact this j i hij.symm (Ne.symm hne_ij) (by omega)
+      · exact this hij.symm (Ne.symm hne_ij) (by omega)
       have hL1 : IsAltPath f E v₀ (L.take i.1) :=
         (isAltPath_append.mp (by rw [List.take_append_drop]; exact hpath)).1
       have hL2 : IsAltPath f E (altPathEnd v₀ (L.take (j.1 + 1))) (L.drop (j.1 + 1)) :=
@@ -1180,7 +1225,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
                 (if us i0 = us i0 ∧ vs ⟨i0.1 + 1, by omega⟩ = vs ⟨i0.1 + 1, by omega⟩ then ε else 0) = -ε := by
               simp [hne_i0]
             rw [hi0_val]; linarith [hε_f i0]
-          · push_neg at hex
+          · push Not at hex
             have hnn : 0 ≤ ∑ i : Fin k,
                 ((if u = us i ∧ v = vs ⟨i.1, by omega⟩ then ε else 0) -
                  (if u = us i ∧ v = vs ⟨i.1 + 1, by omega⟩ then ε else 0)) := by
@@ -1259,7 +1304,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
             have hg : ∀ i : Fin k,
                 (if v = vs ⟨i.1, by omega⟩ then ε else 0) -
                 (if v = vs ⟨i.1 + 1, by omega⟩ then ε else 0) = -(g (i.1 + 1) - g i.1) := fun i => by
-              simp [g, i.2, Nat.lt_succ_of_lt i.2]
+              simp [g, i.2]
             simp_rw [hg, Finset.sum_neg_distrib]
             have hsum_range : ∑ i : Fin k, (g (i.1 + 1) - g i.1) = g k - g 0 := by
               rw [Fin.sum_univ_eq_sum_range (fun j => g (j + 1) - g j) k]
@@ -1290,7 +1335,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
           by_cases hu : u = us i <;> simp [hu]
         rw [h1, h2, add_zero]
       linarith
-    have hle := hfMax hf'_mem
+    have hle : obj f' ≤ obj f := hfMax hf'_mem
     linarith
   · -- No unsaturated `u*` is reachable: reachable set `R_V` violates Hall's condition!
     classical
@@ -1537,11 +1582,11 @@ theorem thm_downsets_upper_bound {n : ℕ}
             · right; exact ⟨hS, hgt⟩
           · rintro ((⟨hS, _⟩ | ⟨hS, _⟩) | ⟨hS, _⟩) <;> exact hS
         · rw [Finset.disjoint_left]; intro S h1 h2
-          linarith [(Finset.mem_filter.mp h1).2, (Finset.mem_filter.mp h2).2]
-        · rw [Finset.disjoint_left]; intro S h1 h2
           rcases Finset.mem_union.mp h1 with h1' | h1'
           · linarith [(Finset.mem_filter.mp h1').2, (Finset.mem_filter.mp h2).2]
           · linarith [(Finset.mem_filter.mp h1').2, (Finset.mem_filter.mp h2).2]
+        · rw [Finset.disjoint_left]; intro S h1 h2
+          linarith [(Finset.mem_filter.mp h1).2, (Finset.mem_filter.mp h2).2]
       rw [hsum_P, hP_part, ← hU_eq, ← hW_eq, ← hV_comb, ← hW_comb]; ring
     rw [hdecomp]
     refine hasFactorWidthLe_add (hasFactorWidthLe_add ?_ ?_) ?_
@@ -1584,7 +1629,7 @@ theorem thm_downsets_upper_bound {n : ℕ}
         let t : ℕ := Nat.floor q
         have ht1 : 1 ≤ t := Nat.one_le_iff_ne_zero.mpr (by
           intro h0; have : q < 1 := by
-            have := Nat.lt_floor_add_one q; rw [h0] at this; simpa using this
+            have := Nat.lt_floor_add_one q; dsimp only [t] at h0; rw [h0] at this; simpa using this
           linarith)
         have ht_le_q : (t : ℝ) ≤ q := Nat.floor_le (by linarith)
         have hq_lt_t1 : q < (t : ℝ) + 1 := Nat.lt_floor_add_one q
@@ -1617,7 +1662,9 @@ theorem thm_downsets_upper_bound {n : ℕ}
             dsimp only [w_tot, wV, wW]
             field_simp [h1, h2, h3, hf_ne]
             ring
-          rw [hstep1, hW_eq, hL_eq]
+          have hnum : L - (subgroupOrder d V.1 : ℝ) = (q - 1) * (subgroupOrder d V.1 : ℝ) := by
+            linarith [hL_eq]
+          rw [hstep1, hW_eq, hnum]
           field_simp [hN_sub1, ne_of_gt hmV_posR]
           ring
         -- Express `K_pair V W` as a convex combination of `cosetAvgKernel d V.1 W.1 t` and `t + 1`.
@@ -1625,9 +1672,9 @@ theorem thm_downsets_upper_bound {n : ℕ}
         by_cases hq_int : q = (t : ℝ)
         · -- Exact integer quotient: single `cosetAvgKernel d V.1 W.1 t`!
           have hk_t : t * subgroupOrder d V.1 ≤ k := by
-            have := hk_pair V W hfpos
-            simp only [q, t, hq_int, ↓reduceIte] at this
-            exact this
+            have hkp := hk_pair V W hfpos
+            change (if q = (t : ℝ) then t * subgroupOrder d V.1 ≤ k else (t + 1) * subgroupOrder d V.1 ≤ k) at hkp
+            simpa only [hq_int, ↓reduceIte] using hkp
           have hEq_mat : K_pair V W = (w_tot : ℂ) • cosetAvgKernel d V.1 W.1 t := by
             ext x y
             simp only [K_pair, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, subgroupKernel,
@@ -1652,9 +1699,9 @@ theorem thm_downsets_upper_bound {n : ℕ}
             (hasFactorWidthLe_mono hk_t hcoset_t.1)
         · -- Fractional quotient: convex combination of `t` and `t + 1`!
           have hk_t1 : (t + 1) * subgroupOrder d V.1 ≤ k := by
-            have := hk_pair V W hfpos
-            simp only [q, t, hq_int, ↓reduceIte] at this
-            exact this
+            have hkp := hk_pair V W hfpos
+            change (if q = (t : ℝ) then t * subgroupOrder d V.1 ≤ k else (t + 1) * subgroupOrder d V.1 ≤ k) at hkp
+            simpa only [hq_int, ↓reduceIte] using hkp
           have hk_t : t * subgroupOrder d V.1 ≤ k :=
             le_trans (Nat.mul_le_mul_right _ (Nat.le_succ t)) hk_t1
           have hcoset_t1 := coset_union_avg_kernel_eq_and_fw d hd hVW (by omega) ht1N
@@ -2124,7 +2171,7 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
     · have hneD := validDownsets_nonempty hμ12
       unfold maskLPlus; simp only [hneD, ↓reduceDIte]
       refine Finset.sup'_le hneD _ fun I hI => ?_
-      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
+      rcases mem_validDownsets.mp hI with ⟨_, hIne, hIdown⟩
       have hmass_pos : 0 < ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S := sum_pos_of_mem_support hIne hIdown.1
       unfold condAvg
       rw [div_le_iff₀ hmass_pos]
@@ -2270,8 +2317,8 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
       obtain ⟨I₂, hI₂, hEq2⟩ := Finset.exists_mem_eq_sup' hne2 (fun I => condAvg d₂ μ₂ I)
       have hL1 : maskLPlus d₁ μ₁ = condAvg d₁ μ₁ I₁ := by unfold maskLPlus; simp only [hne1, ↓reduceDIte]; exact hEq1
       have hL2 : maskLPlus d₂ μ₂ = condAvg d₂ μ₂ I₂ := by unfold maskLPlus; simp only [hne2, ↓reduceDIte]; exact hEq2
-      rcases Finset.mem_filter.mp hI₁ with ⟨_, hneI₁, hdown₁⟩
-      rcases Finset.mem_filter.mp hI₂ with ⟨_, hneI₂, hdown₂⟩
+      rcases mem_validDownsets.mp hI₁ with ⟨_, hneI₁, hdown₁⟩
+      rcases mem_validDownsets.mp hI₂ with ⟨_, hneI₂, hdown₂⟩
       let I₁₂ := (I₁ ×ˢ I₂).image (fun p => joinMask p.1 p.2)
       have hneI₁₂ : I₁₂.Nonempty := by
         rcases hneI₁ with ⟨S₁, hS₁⟩; rcases hneI₂ with ⟨S₂, hS₂⟩
@@ -2354,7 +2401,8 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
         rw [hemp A, hflt0]
         simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : (∅ : Finset (Fin (0 * n))) ∈ validPrincipals (iterMaskLaw μ 0) := by
-          simp [validPrincipals, hsupp]
+          simp only [validPrincipals, Finset.mem_filter, Finset.mem_univ, true_and]
+          rw [hflt0]; exact Finset.singleton_nonempty _
         have hle := Finset.le_sup' (f := fun A => condAvg (iterDim d 0) (iterMaskLaw μ 0)
           ((supportSet (iterMaskLaw μ 0)).filter (fun S => S ⊆ A))) h0mem
         rw [hflt0] at hle
@@ -2364,14 +2412,12 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       apply le_antisymm
       · refine Finset.sup'_le hne _ fun I hI => ?_
-        rcases Finset.mem_filter.mp hI with ⟨hpow, hneI, _⟩
-        have hsub := Finset.mem_powerset.mp hpow
+        rcases mem_validDownsets.mp hI with ⟨hsub, hneI, _⟩
         rw [hsupp] at hsub
         have hIeq : I = {∅} := (Finset.Nonempty.subset_singleton_iff.mp hneI).mp hsub
         rw [hIeq]; simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : ({∅} : Finset (Finset (Fin (0 * n)))) ∈ validDownsets (iterMaskLaw μ 0) := by
-          refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (by rw [hsupp]),
-            Finset.singleton_nonempty _, ?_⟩
+          refine mem_validDownsets.mpr ⟨by rw [hsupp], Finset.singleton_nonempty _, ?_⟩
           rw [hsupp]
           exact ⟨Finset.Subset.rfl, fun _ _ _ h _ => h⟩
         have hle := Finset.le_sup' (f := fun I => condAvg (iterDim d 0) (iterMaskLaw μ 0) I) h0mem
@@ -2403,8 +2449,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
     have hord_eq : ∀ S : Finset (Fin ((N + 1) * n)),
         subgroupOrder (iterDim d (N + 1)) S = subgroupOrder (Fin.append (iterDim d N) d) (eMask S) := by
       intro S; unfold subgroupOrder
-      dsimp only [eMask]
-      rw [Finset.prod_map]; rfl
+      exact (Finset.prod_map S eFin.toEmbedding (Fin.append (iterDim d N) d)).symm
     have hsub_iff : ∀ S T : Finset (Fin ((N + 1) * n)), S ⊆ T ↔ eMask S ⊆ eMask T := fun S T =>
       (Finset.map_subset_map (f := eFin.toEmbedding)).symm
     have hsupp_eq : ∀ S, S ∈ supportSet (iterMaskLaw μ (N + 1)) ↔ eMask S ∈ supportSet (prodMaskLaw (iterMaskLaw μ N) μ) := fun S => by
@@ -2631,7 +2676,7 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
+      rcases mem_validDownsets.mp hI with ⟨_, hIne, hIdown⟩
       exact (div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1)).mpr (hdom I hIdown)
     · intro hEq I hIdown
       by_cases hIne : I.Nonempty
@@ -2650,11 +2695,11 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
     · intro hle
       refine (thm_downsets_upper_bound (iterDim d N) (iterDim_ge2 d hd N)
         (iterMaskLaw μ N) hprops.1).2 (2 ^ B) (by rw [hprops.2.2]; exact hle) ?_
-      intro V _ hVlt
+      intro V hV_supp hVlt
       rw [hprops.2.2] at hVlt
       -- Every coordinate of `iterDim d N` is a power of 2, so `subgroupOrder (iterDim d N) V = 2^e`.
       have hiter_pow2 : ∀ i : Fin (N * n), ∃ e : ℕ, iterDim d N i = 2 ^ e := by
-        clear hprops hle hVlt hN V
+        clear hprops hle hVlt hV_supp hN V
         induction N with
         | zero => intro i; exact Fin.elim0 (Fin.cast (Nat.zero_mul n) i)
         | succ M ihM =>
@@ -3139,11 +3184,15 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
                (∏ i : Fin m, if tail i.succ then d else 1))
             else 0 := by
           intro tail
-          have hcons0 : Fin.cons (α := fun _ => Bool) b tail 0 = b := rfl
-          have hcons : ∀ i : Fin (m + 1), Fin.cons (α := fun _ => Bool) b tail i.succ = tail i :=
-            fun i => Fin.cons_succ b tail i
           rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-          simp_rw [Fin.castSucc_zero, Fin.castSucc_succ, hcons0, hcons]
+          have h1 : ∀ i : Fin m, P0 ((Fin.cons b tail) i.succ.castSucc) ((Fin.cons b tail) i.succ.succ) =
+              P0 (tail i.castSucc) (tail i.succ) := fun i => by
+            rw [Fin.castSucc_succ]; rfl
+          have h2 : ∀ i : Fin m, (if (Fin.cons b tail) i.succ.succ then d else (1 : ℝ)) =
+              (if tail i.succ then d else 1) := fun i => rfl
+          simp_rw [Fin.castSucc_zero, h1, h2]
+          change (P0 b (tail 0) * ∏ i : Fin m, P0 (tail i.castSucc) (tail i.succ)) *
+              ((if tail 0 then d else 1) * ∏ i : Fin m, if tail i.succ then d else 1) = _
           cases ht : tail 0 <;> simp [ht] <;> ring
         simp_rw [htail]
         rw [Finset.sum_comm]
@@ -3194,7 +3243,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
     have hne := validDownsets_nonempty hμ
     unfold maskLPlus; simp only [hne, ↓reduceDIte]
     refine Finset.sup'_le hne _ fun I hI => ?_
-    rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
+    rcases mem_validDownsets.mp hI with ⟨_, hIne, hIdown⟩
     obtain ⟨A, hAeq⟩ := hprin I hIne hIdown
     rw [hAeq]
     exact condAvg_principal_le_maskLMinus d hμ A (by rw [← hAeq]; exact hIne)
@@ -3217,7 +3266,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
+      rcases mem_validDownsets.mp hI with ⟨_, hIne, hIdown⟩
       unfold condAvg
       rw [div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1), Finset.mul_sum]
       refine Finset.sum_le_sum fun S hS => ?_
@@ -3361,10 +3410,12 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
               · have hxw : x ≠ w := Ne.symm hwx
                 simp only [hwx, hxw, false_and, ↓reduceIte, zero_mul]
             simp_rw [hite]
-            simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            rw [Finset.sum_ite_eq']
+            exact ite_cond_eq_true _ _ (eq_true (Finset.mem_univ x))
           · simp only [huy, and_false, ↓reduceIte, zero_mul, Finset.sum_const_zero]
         simp_rw [hinner]
-        simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        rw [Finset.sum_ite_eq']
+        exact ite_cond_eq_true _ _ (eq_true (Finset.mem_univ y))
       rw [hsum]; ring
     simp_rw [hrow, Complex.re_sum]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
@@ -4115,7 +4166,7 @@ theorem six_qubit_nonmatching_downset_example :
     unfold maskLPlus; simp only [hneD, ↓reduceDIte]
     apply le_antisymm
     · refine Finset.sup'_le hneD _ fun I hI => ?_
-      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
+      rcases mem_validDownsets.mp hI with ⟨_, hIne, hIdown⟩
       have h0I : ex6M0 ∈ I := by
         rcases hIne with ⟨S, hSI⟩
         exact hIdown.2 S hSI ex6M0 (by rw [hsupp]; simp) (Finset.empty_subset S)

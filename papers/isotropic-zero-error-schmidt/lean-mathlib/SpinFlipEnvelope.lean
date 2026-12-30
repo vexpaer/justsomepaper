@@ -672,8 +672,11 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
           simp_rw [hfactor, Finset.prod_mul_distrib, Fin.prod_univ_four]
           have hzy : zVec y 0 * zVec y 1 * zVec y 2 * zVec y 3 =
               if par4 y = false then (1 : ℝ) else -1 := by
-            cases y 0 <;> cases y 1 <;> cases y 2 <;> cases y 3 <;> simp [zVec, par4]
-          rw [hzy]; simp [sProd]; ring
+            simp only [zVec, par4]
+            cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
+              simp only [h0, h1, h2, h3, Bool.xor_false, Bool.xor_true, Bool.false_eq_true,
+                Bool.true_eq_false, ite_true, ite_false] <;> norm_num
+          rw [hzy]; rfl
         simp_rw [hprod_y]
         have hsplit : ∑ y : Q4, p y * (sProd * (if par4 y = false then (1 : ℝ) else -1)) =
             sProd * ((∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false), p y) -
@@ -683,14 +686,14 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
             (fun y => p y * (sProd * (if par4 y = false then (1 : ℝ) else -1)))).symm
           have hT : Finset.univ.filter (fun y : Q4 => ¬ par4 y = false) =
               Finset.univ.filter (fun y : Q4 => par4 y = true) := by
-            ext y; simp; cases par4 y <;> simp
+            ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; cases par4 y <;> decide
           rw [hpart, hT, sub_eq_add_neg, ← Finset.sum_neg_distrib]
           congr 1
           · refine Finset.sum_congr rfl fun y hy => by
-              rw [(Finset.mem_filter.mp hy).2]; simp [mul_comm]
+              rw [(Finset.mem_filter.mp hy).2]; simp only [ite_true]; ring
           · refine Finset.sum_congr rfl fun y hy => by
-              rw [(Finset.mem_filter.mp hy).2]; simp; ring
-        simpa [p, E_mass, O_mass] using hsplit
+              rw [(Finset.mem_filter.mp hy).2]; simp only [Bool.true_eq_false, ite_false]; ring
+        exact hsplit
       rw [hre_eq, abs_mul, hsProd_abs, one_mul]
     -- On even-parity vertices: z0+z1+z2+z3 ∈ {4, 0, -4} (only 0000 has 4!), so ∑_{even} p y * z ≤ 4!
     -- On odd-parity vertices: z0+z1+z2+z3 ∈ {2, -2}, so ∑_{odd} p y * z ≤ 2 * O_mass!
@@ -705,8 +708,13 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
           if y 0 = false ∧ y 1 = false ∧ y 2 = false ∧ y 3 = false then (4 : ℝ) else 0 := by
         intro y hy
         have hpe := (Finset.mem_filter.mp hy).2
+        have hp0y := hp0' y
+        have hp1y := hp1' y
+        simp only [par4, zVec] at hpe ⊢
         cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
-          simp_all [par4, zVec] <;> nlinarith [hp0' y, hp1' y]
+          simp only [h0, h1, h2, h3, Bool.xor_false, Bool.xor_true, Bool.false_eq_true,
+            Bool.true_eq_false, ite_true, ite_false, and_self, and_false, false_and] at hpe ⊢ <;>
+          first | exact absurd hpe (by decide) | linarith only [hp0y, hp1y]
       calc ∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false),
             p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3)
           ≤ ∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false),
@@ -725,8 +733,12 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun y hy => ?_
       have hpo := (Finset.mem_filter.mp hy).2
+      have hp0y := hp0' y
+      simp only [par4, zVec] at hpo ⊢
       cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
-        simp_all [par4, zVec] <;> nlinarith [hp0' y]
+        simp only [h0, h1, h2, h3, Bool.xor_false, Bool.xor_true, Bool.false_eq_true,
+          Bool.true_eq_false, ite_true, ite_false] at hpo ⊢ <;>
+        first | exact absurd hpo (by decide) | linarith only [hp0y]
     have htot_m : m0 + m1 + m2 + m3 =
         (∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false),
           p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3)) +
@@ -736,14 +748,13 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         (fun y => p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3))).symm
       have hT : Finset.univ.filter (fun y : Q4 => ¬ par4 y = false) =
           Finset.univ.filter (fun y : Q4 => par4 y = true) := by
-        ext y; simp; cases par4 y <;> simp
+        ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; cases par4 y <;> decide
       rw [hT] at hpart
       rw [← hpart, hm0, hm1, hm2, hm3]
       simp only [mul_add, Finset.sum_add_distrib]
     have hO_le : 2 * O_mass ≤ 5 + |E_mass - O_mass| := by
-      have := neg_le_abs (E_mass - O_mass)
-      linarith
-    linarith
+      linarith only [hEO_sum, neg_le_abs (E_mass - O_mass)]
+    linarith only [htot_m, hsum_even, hsum_odd, hO_le, hZ4_diff, ht_le_q]
   exact ⟨hb1, hb2, hb3, hb4, hb5⟩
 
 

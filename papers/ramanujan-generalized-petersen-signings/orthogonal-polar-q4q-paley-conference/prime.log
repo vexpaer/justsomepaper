@@ -1,0 +1,14 @@
+=== 1. Q(4, 9) (p=3, r=2, |V|=820, deg=90, 2q=18 < 2*sqrt(89)=18.867962) ===
+  G(chi, psi) = +3.0; full 81-eig Omega_NN match max diff = 3.20e-14 [PASS]
+  max |S_master(q=9)| = 13.416408 <= 18 [PASS]
+  Full 820x820 ||S_9^{Paley}||_2 = 16.970563 <= 18 < 2*sqrt(89) [PASS]
+  Full 720-eigenvalue W_NN multiset match on SL_2(F_9): max diff = 1.24e-13 [PASS]
+
+=== 2. Q(4, 25) (p=5, r=2, |V|=16,276, deg=650, 2q=50 < 2*sqrt(649)=50.950957) ===
+  G(chi, psi) = -5.0; full 625-eig Omega_NN match max diff = 2.70e-13 [PASS]
+  max |S_master(q=25)| = 48.943929 <= 50 [PASS]
+
+=== 3. Q(4, 49) (p=7, r=2, |V|=120,100, deg=2450, 2q=98 < 2*sqrt(2449)=98.974744) ===
+  max |S_master(q=49)| = 96.038962 <= 98 [PASS]
+
+ALL PRIME-POWER EXTENSION CHECKS PASSED.

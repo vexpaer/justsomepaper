@@ -1,0 +1,28 @@
+=== 1. Exact Integer Bareiss SPD Certificate for Q(4,5) & Full 120-Eigenvalue W_NN Multiset ===
+  Exact Bareiss 21*I + 2*S_5 > 0: all 156 minors > 0, det digits = 194 [PASS]
+  Exact Bareiss 21*I - 2*S_5 > 0: all 156 minors > 0, det digits = 191 [PASS]
+  Full 120-eigenvalue W_NN multiset match on SL_2(F_5): max diff = 2.58e-14 [PASS]
+
+=== 2. Strict Full p^2-Eigenvalue Multiset Match of Omega_NN & All Audit Bridges ===
+  p= 5: Tr(M_w U_t J) err=1.55e-15, Gauss sum trace err1=3.79e-16, err2=3.00e-16 [PASS]
+  p= 5: STRICT FULL  25-eigenvalue multiset match of Omega_NN: max diff = 6.64e-15 [PASS]
+  p=13: Tr(M_w U_t J) err=1.84e-14, Gauss sum trace err1=1.39e-15, err2=1.59e-15 [PASS]
+  p=13: STRICT FULL 169-eigenvalue multiset match of Omega_NN: max diff = 4.97e-14 [PASS]
+  p=17: STRICT FULL 289-eigenvalue multiset match of Omega_NN: max diff = 1.55e-13 [PASS]
+  p=29: STRICT FULL 841-eigenvalue multiset match of Omega_NN: max diff = 3.91e-13 [PASS]
+
+=== 3. Theorem 5.1: Deligne Weil II Purity (S_2 over F_{p^2}) & 10-Prime Bound ===
+  p= 5: S_2 purity verified on all  21 triples (a,b,c != m): max |alpha1*alpha2 - p^2| = 7.11e-15 [PASS]
+  p=13: S_2 purity verified on all 157 triples (a,b,c != m): max |alpha1*alpha2 - p^2| = 1.71e-13 [PASS]
+  p= 5 (|Q(4,p)|=    156): max |S_master(a,b)| =  10.0000 <= 2p =  10 [PASS]
+  p=13 (|Q(4,p)|=   2380): max |S_master(a,b)| =  25.5991 <= 2p =  26 [PASS]
+  p=17 (|Q(4,p)|=   5220): max |S_master(a,b)| =  34.0000 <= 2p =  34 [PASS]
+  p=29 (|Q(4,p)|=  25260): max |S_master(a,b)| =  58.0000 <= 2p =  58 [PASS]
+  p=37 (|Q(4,p)|=  52060): max |S_master(a,b)| =  73.9920 <= 2p =  74 [PASS]
+  p=41 (|Q(4,p)|=  70644): max |S_master(a,b)| =  82.0000 <= 2p =  82 [PASS]
+  p=53 (|Q(4,p)|= 151740): max |S_master(a,b)| = 106.0000 <= 2p = 106 [PASS]
+  p=61 (|Q(4,p)|= 230764): max |S_master(a,b)| = 121.9274 <= 2p = 122 [PASS]
+  p=73 (|Q(4,p)|= 394420): max |S_master(a,b)| = 145.9970 <= 2p = 146 [PASS]
+  p=89 (|Q(4,p)|= 712980): max |S_master(a,b)| = 178.0000 <= 2p = 178 [PASS]
+
+ALL BILU-LINIAL R6 FULL-CLOSURE & AUDIT-BRIDGE CHECKS PASSED.

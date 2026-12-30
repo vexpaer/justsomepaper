@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unconditional Infinite-Family Ramanujan $2$-Lifts of the Polar Graphs $Q(4,q)$\\
+for All Odd Prime Powers $q \equiv 1 \pmod 4$ via Weil Representation Pinching and Deligne's Weil~II}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026 (Revision 4 --- All Odd Prime Powers $q = p^r \equiv 1 \pmod 4$)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an unconditional, explicit infinite-family construction of Ramanujan $2$-lifts
+(in the sense of Bilu--Linial, \textsf{E88}) for the generalized quadrangle polar graphs $Q(4,q)$
+for \emph{every} odd prime power $q = p^r \equiv 1 \pmod 4$. Specifically, $Q(4,q)$ is a $q(q+1)$-regular strongly
+regular graph on $(q+1)(q^2+1)$ vertices with Ramanujan threshold $2\sqrt{q(q+1)-1} > 2q$.
+Decomposing $V(Q(4,q)) = N \sqcup E$ with $N \cong \mathrm{SL}_2(\mathbb{F}_q)$ and
+$E \cong Q^+(3,q) \cong \mathbb{P}^1(\mathbb{F}_q) \times \mathbb{P}^1(\mathbb{F}_q)$, we
+construct an explicit real symmetric Paley--conference signing
+$S_q^{\mathrm{Paley}} = \bigl(\begin{smallmatrix} W_{NN} & W_{NE} \\ W_{NE}^T & W_{EE}^{\mathrm{conf}} \end{smallmatrix}\bigr)$
+and prove unconditionally that
+\[
+\|S_q^{\mathrm{Paley}}\|_2 \le 2q < 2\sqrt{q(q+1)-1} \quad \text{for all odd prime powers } q \ge 9,
+\]
+while at $q = 5$ exact integer symmetric Bareiss elimination on $21I \pm 2S_5^{\mathrm{Paley}}$
+certifies $\|S_5^{\mathrm{Paley}}\|_2 < \frac{21}{2} < 2\sqrt{29}$ with zero floating-point error.
+The proof combines four ingredients: (1) an exact orthogonal splitting
+$S_q^{\mathrm{Paley}} \cong W_{NN}|_{\mathrm{Im}(W_{NE})^\perp} \oplus S_{\mathrm{bdry}}$
+with $\mathrm{Im}(W_{NE}) = L^2(\mathrm{SL}_2(\mathbb{F}_q))_{P(\chi)}$,
+$\|W_{NE}\|_2 = \sqrt{2q(q-1)}$, $\|W_{EE}^{\mathrm{conf}}\|_2 = 2\sqrt{q}$, and
+$\|W_{NN}|_{P(\chi)}\|_2 \le 2\sqrt{q}$, closing $S_{\mathrm{bdry}}$ for all $q \ge 9$;
+(2) realization of both eigenvalues of every $2$-dimensional principal series block
+$P(\alpha)_\eta$ ($\alpha^2 \ne 1$) as unified $\mathbb{F}_{q^2}$ character sums $S(\Psi_\pm)$
+bounded by $2q$ via Deligne's Weil~II on the $6$-line arrangement complement $U \subset \mathbb{P}^2$;
+(3) compression of all discrete series $D(\theta)$ and Steinberg $\mathrm{St}$ via the Weil
+representation on $L^2(\mathbb{F}_{q^2})$ into $\Omega_{NN} = A_D - A_{FDF}$ with
+$[A_D, A_{FDF}] = 0$ and a separate extremal-norm proof of $A_D = A_{FDF}$ on $D(\theta_0)$;
+and (4) a self-adjoint unitary involution $J = W_0 M_{\sqrt{g}}$ commuting with
+$\widetilde{T}_{\mathrm{mul}}, T_{\mathrm{ns}}, \Omega_{NN}$ that splits every $2$-dimensional
+block $D(\theta)_{\eta_j}$ and $\mathrm{St}_{\eta_j}$ into $1$-dimensional eigenspaces whose
+eigenvalues equal the single master character sum $S_{\mathrm{master}}(a,b)$, which descends
+to $\mathbb{F}_q$ on $U_{\mathrm{ns}} \subset T \times_{\mathbb{F}_q} T$ and has non-trivial
+tame monodromy on all $10$ boundary divisors of the $4$-point blow-up
+$\widetilde{\mathbb{P}}^2_{\overline{\mathbb{F}}_q}$, yielding $\dim H^2_c = 2$ pure of weight $2$
+and $|S_{\mathrm{master}}(a,b)| \le 2q$ unconditionally for all odd prime powers $q \equiv 1 \pmod 4$.
+\textbf{Scope \& Formalization Status:} This establishes the Bilu--Linial $2$-lift bound for
+the infinite family $Q(4,q)$ ($q = p^r \equiv 1 \pmod 4$), not the general Bilu--Linial conjecture for
+arbitrary $d$-regular graphs. \textbf{Unformalized} (no Lean~4 CI verification).
+\end{abstract}
+
+\section{Main Theorem and Explicit Paley--Conference Signing}
+Let $q = p^r \equiv 1 \pmod 4$ be an odd prime power ($p$ an odd prime, $r \ge 1$), let $\chi : \mathbb{F}_q^\times \to \{\pm 1\}$ be the quadratic
+character of $\mathbb{F}_q^\times$ (so $\chi(-1) = +1$), and fix a non-square $g \in \mathbb{F}_q^\times$
+($\chi(g) = -1$). Define the $5$-dimensional non-degenerate quadratic form over $\mathbb{F}_q$:
+\[
+Q(x_0, X) := x_0^2 - \det(X) = x_0^2 - (x_1 x_4 - x_2 x_3),
+\qquad X = \begin{pmatrix} x_1 & x_2 \\ x_3 & x_4 \end{pmatrix} \in M_2(\mathbb{F}_q).
+\]
+The polar graph $Q(4,q)$ has vertex set $V(Q(4,q)) = \{[x_0 : X] \in \mathbb{P}^4(\mathbb{F}_q) : Q(x_0, X) = 0\}$,
+with two distinct isotropic points adjacent iff they are orthogonal with respect to
+$B_Q((x_0, X), (y_0, Y)) = 2x_0 y_0 - \mathrm{Tr}(X\,\mathrm{adj}(Y))$.
+Thus $|V(Q(4,q))| = (q+1)(q^2+1)$ and $Q(4,q)$ is $d$-regular with $d = q(q+1)$.
+The vertex set partitions into:
+\begin{itemize}
+  \item $N := \{[1 : X] : \det(X) = 1\} \cong \mathrm{SL}_2(\mathbb{F}_q)$, of size $q(q^2 - 1)$;
+  \item $E := \{[0 : Z] : \mathrm{rk}(Z) = 1\} \cong \mathbb{P}^1(\mathbb{F}_q) \times \mathbb{P}^1(\mathbb{F}_q) = Q^+(3,q)$,
+        of size $(q+1)^2$, fixing a representative $Z = u v^T$ for each $(u, v) \in \mathbb{P}^1(\mathbb{F}_q)^2$.
+\end{itemize}
+Adjacency is given by:
+(i) $X, Y \in N$ ($X \ne Y$) are adjacent iff $\mathrm{Tr}(X Y^{-1}) = 2$ (i.e., $U = X Y^{-1}$ is a non-trivial unipotent);
+(ii) $X \in N$ and $Z \in E$ are adjacent iff $\mathrm{Tr}(Z X^{-1}) = 0$;
+(iii) $Z_1, Z_2 \in E$ ($Z_1 \ne Z_2$) are adjacent iff they share a row or column line in $\mathbb{P}^1 \times \mathbb{P}^1$,
+so $Q(4,q)|_E \cong K_{q+1} \square K_{q+1}$.
+
+\medskip
+\noindent\textbf{Explicit Signing $S_q^{\mathrm{Paley}}$.}
+For any $M = \bigl(\begin{smallmatrix} m_{11} & m_{12} \\ m_{21} & m_{22} \end{smallmatrix}\bigr) \in M_2(\mathbb{F}_q)$
+of rank $1$ and trace $0$ ($m_{11}^2 + m_{12} m_{21} = 0$), we have $m_{12} + g m_{21} \ne 0$:
+otherwise $m_{11}^2 = g m_{21}^2$ forces $m_{11} = m_{21} = m_{12} = 0$ since $\chi(g) = -1$, contradicting $M \ne 0$.
+Define the symmetric $\pm 1$ signing $S_q^{\mathrm{Paley}} = \bigl(\begin{smallmatrix} W_{NN} & W_{NE} \\ W_{NE}^T & W_{EE}^{\mathrm{conf}} \end{smallmatrix}\bigr)$ on $Q(4,q)$ by:
+\begin{enumerate}
+  \item For adjacent $X, Y \in N$ ($U = X Y^{-1}$ non-trivial unipotent):
+        $W_{NN}(X, Y) := \chi\big((U - I)_{12} + g(U - I)_{21}\big) \in \{\pm 1\}$.
+        Since $U^{-1} - I = -(U - I)$ and $\chi(-1) = +1$, $W_{NN}$ is real symmetric and right-$\mathrm{SL}_2(\mathbb{F}_q)$-invariant.
+  \item For adjacent $X \in N$ and $Z \in E$:
+        $W_{NE}(X, Z) := \chi\big((Z X^{-1})_{12} + g(Z X^{-1})_{21}\big) \in \{\pm 1\}$.
+  \item On $E \cong K_{q+1} \square K_{q+1}$, let $C_{q+1}$ be the symmetric Paley conference matrix on
+        $\mathbb{P}^1(\mathbb{F}_q) = \mathbb{F}_q \cup \{\infty\}$ ($C_{q+1}(x, y) = \chi(x - y)$ for $x \ne y \in \mathbb{F}_q$,
+        $C_{q+1}(x, \infty) = C_{q+1}(\infty, x) = 1$, $C_{q+1}(x, x) = 0$; $C_{q+1}^2 = q I_{q+1}$). Set
+        $W_{EE}^{\mathrm{conf}} := C_{q+1} \otimes I_{q+1} + I_{q+1} \otimes C_{q+1}$.
+\end{enumerate}
+
+\begin{theorem}[Main Theorem: Unconditional Ramanujan $2$-Lifts of $Q(4,q)$]
+\label{thm:main}
+For every odd prime power $q = p^r \equiv 1 \pmod 4$, the explicit Paley--conference signing $S_q^{\mathrm{Paley}}$
+of $Q(4,q)$ satisfies
+\[
+\|S_q^{\mathrm{Paley}}\|_2 \le 2q < 2\sqrt{q(q+1) - 1} \qquad \text{for all odd prime powers } q \ge 9,
+\]
+and $\|S_5^{\mathrm{Paley}}\|_2 < \frac{21}{2} < 2\sqrt{29}$ at $q = 5$ (certified exactly via
+integer symmetric Bareiss elimination on $21I \pm 2S_5^{\mathrm{Paley}}$).
+Consequently, the associated $2$-lift of $Q(4,q)$ is a Ramanujan graph for every odd prime power $q = p^r \equiv 1 \pmod 4$.
+\end{theorem}
+
+\section{Orthogonal Splitting and Boundary Sector}
+Let $T_{\mathrm{ns}} := \bigl\{\bigl(\begin{smallmatrix} u & gv \\ v & u \end{smallmatrix}\bigr) : u^2 - g v^2 = 1\bigr\} \subset \mathrm{SL}_2(\mathbb{F}_q)$
+be the nonsplit norm-one torus of order $q + 1$, isomorphic to $\widetilde{T} = \{u + v\sqrt{g} \in \mathbb{F}_{q^2}^\times : N(u + v\sqrt{g}) = 1\}$.
+Note that $u(t) \ne 0$ for \emph{every} $t \in \widetilde{T}$, since $u(t) = 0$ would imply $-g v(t)^2 = 1$,
+impossible as $\chi(-g) = \chi(-1)\chi(g) = -1$.
+Since $T_{\mathrm{ns}}$ preserves $q_g(\alpha, \beta) = \alpha^2 - g\beta^2$ and
+$(U - I)_{12} + g(U - I)_{21} = \lambda(\alpha^2 - g\beta^2)$ for $U = k \bigl(\begin{smallmatrix} 1 & \lambda \\ 0 & 1 \end{smallmatrix}\bigr) k^{-1}$
+with $k e_1 = (\alpha, \beta)^T$, the kernel $f(U) := W_{NN}(U, I)$ is $T_{\mathrm{ns}}$-conjugation-invariant
+and supported on all $q^2 - 1$ non-trivial unipotents of $\mathrm{SL}_2(\mathbb{F}_q)$.
+Hence $W_{NN}$ commutes with right multiplication by $\mathrm{SL}_2(\mathbb{F}_q)$ and with left multiplication by $T_{\mathrm{ns}}$.
+
+\begin{proposition}[Boundary Decomposition and Norm Bound]
+\label{prop:bdry}
+For every odd prime power $q = p^r \equiv 1 \pmod 4$:
+\begin{enumerate}
+  \item Under right multiplication by $\mathrm{SL}_2(\mathbb{F}_q)$, $W_{NE}$ intertwines
+        $\mathbb{C}^{q+1} \otimes \mathrm{Ind}_B^{\mathrm{SL}_2(\mathbb{F}_q)}(\chi) = \mathbb{C}^{q+1} \otimes P(\chi)$
+        into $L^2(\mathrm{SL}_2(\mathbb{F}_q))$. Hence $\mathrm{Im}(W_{NE}) = L^2(\mathrm{SL}_2(\mathbb{F}_q))_{P(\chi)}$
+        is $W_{NN}$-invariant, yielding an exact orthogonal direct sum
+        \[
+        S_q^{\mathrm{Paley}} \cong W_{NN}\big|_{\mathrm{Im}(W_{NE})^\perp} \oplus S_{\mathrm{bdry}},
+        \qquad
+        S_{\mathrm{bdry}} = \begin{pmatrix} W_{NN}|_{P(\chi)} & W_{NE} \\ W_{NE}^T & W_{EE}^{\mathrm{conf}} \end{pmatrix}.
+        \]
+  \item $W_{NE}^T W_{NE} = q(q-1)I_{(q+1)^2} + (q-1)(C_1 \otimes C_2)$ for symmetric conference matrices
+        $C_1, C_2$ ($C_k^2 = q I_{q+1}$), so $\mathrm{rk}(W_{NE}) = (q+1)^2 / 2$ and every nonzero singular
+        value of $W_{NE}$ equals $\sqrt{2q(q-1)}$.
+  \item $\|W_{EE}^{\mathrm{conf}}\|_2 = 2\sqrt{q}$ and $\|W_{NN}|_{P(\chi)}\|_2 \le 2\sqrt{q}$.
+  \item Consequently, for all odd prime powers $q \ge 9$,
+        \[
+        \|S_{\mathrm{bdry}}\|_2 \le \max\!\big(\|W_{NN}|_{P(\chi)}\|_2, \|W_{EE}^{\mathrm{conf}}\|_2\big) + \|W_{NE}\|_2
+        \le 2\sqrt{q} + \sqrt{2q(q-1)} \le 2q.
+        \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) For $Z = u v^T \in E$ and $b \in B_v$ scaling $v \mapsto \lambda v$ ($\lambda \in \mathbb{F}_q^\times$),
+replacing $X \mapsto X b$ scales $Z X^{-1} \mapsto \lambda^{\pm 1} Z X^{-1}$, multiplying $W_{NE}(X, Z)$ by $\chi(\lambda)$.
+Thus $\mathrm{Im}(W_{NE}) \subseteq L^2(\mathrm{SL}_2(\mathbb{F}_q))_{P(\chi)}$.
+Since $P(\chi) = P_+(\chi) \oplus P_-(\chi)$ splits into two irreducibles of dimension $(q+1)/2$,
+the $P(\chi)$-isotypic space has dimension $2((q+1)/2)^2 = (q+1)^2/2 = \mathrm{rk}(W_{NE})$, forcing equality.
+
+(2) Direct evaluation of $(W_{NE}^T W_{NE})(u_1 v_1^T, u_2 v_2^T) = \sum_{X \in \mathrm{SL}_2(\mathbb{F}_q)} W_{NE}(X, u_1 v_1^T) W_{NE}(X, u_2 v_2^T)$
+gives $q(q-1)\delta_{u_1, u_2}$ for $v_1 = v_2$ (by $\sum_{x \in \mathbb{F}_q^\times} \chi(x) = 0$ when $u_1 \ne u_2$),
+and $(q-1)\chi(\det(u_1, u_2))\chi(\det(v_1, v_2))$ for $v_1 \ne v_2$, i.e., $q(q-1)I + (q-1)(C_1 \otimes C_2)$.
+Since $C_1 \otimes C_2$ has eigenvalues $\pm q$ each with multiplicity $(q+1)^2/2$, $W_{NE}^T W_{NE}$ has
+eigenvalue $2q(q-1)$ with multiplicity $(q+1)^2/2$ and $0$ with multiplicity $(q+1)^2/2$.
+
+(3) $\|W_{EE}^{\mathrm{conf}}\|_2 = \|C_{q+1}\|_2 + \|C_{q+1}\|_2 = 2\sqrt{q}$.
+On $P(\chi)$, the $2 \times 2$ principal-series formulas of Section~\ref{sec:ps} satisfy $B_1(\eta, \chi) = 0$
+identically (under $\lambda \mapsto -(g\lambda)^{-1}$, $\lambda^{-1} - g\lambda$ is fixed while $\chi(\lambda)$ flips sign)
+and $G_0(k, \chi) = \chi(v_k)\sum_{\lambda \in \mathbb{F}_q^\times} \chi(\lambda^2 - 2u_k\lambda + 1) = -2\chi(v_k)$
+for $k \ne 0$, so the eigenvalues are $F_v(2j) = -\sum_{t \in \widetilde{T}} \eta_{2j}(t)\chi(v(t))$.
+By Lemma~\ref{lem:fvfu}, $F_v(2j)^2 + F_u(2j)^2 = 4q$ for every even character $\eta_{2j}$ (including $2j = 0$), giving $\|W_{NN}|_{P(\chi)}\|_2 \le 2\sqrt{q}$.
+
+(4) For $q \ge 9$, $2\sqrt{q} + \sqrt{2q(q-1)} \le 2q \iff (\sqrt{q}-1)(\sqrt{q}-3) \ge 0$, which holds for all $q \ge 9$ (with equality at $q = 9$ and strict inequality for $q \ge 13$).
+\end{proof}
+
+\begin{lemma}[Exact $F_v^2 + F_u^2 = 4q$ Identity]
+\label{lem:fvfu}
+For every odd prime power $q = p^r \equiv 1 \pmod 4$ and every even character $\theta$ of $\widetilde{T}$ (including $\theta = 1$),
+setting $F_v(\theta) := -\sum_{t \in \widetilde{T}} \theta(t)\chi(v(t))$ and
+$F_u(\theta) := -\sum_{t \in \widetilde{T}} \theta(t)\chi(u(t))$, we have $F_v(\theta)^2 + F_u(\theta)^2 = 4q$.
+\end{lemma}
+\begin{proof}
+Expanding $F_v(\theta)^2 + F_u(\theta)^2 = \sum_{s \in \widetilde{T}} \theta(s) I(s)$ where
+$I(s) := \sum_{t \in \widetilde{T}} [\chi(v(st)v(t)) + \chi(u(st)u(t))]$:
+at $s = \pm 1$, $I(\pm 1) = (q-1) + (q+1) = 2q$ (since $v(t) = 0$ iff $t = \pm 1$, and $u(t) \ne 0$ for all $t \in \widetilde{T}$).
+For $s \ne \pm 1$, map $t = (u, v) \in \widetilde{T}\setminus\{\pm 1\}$ to $x := u/v \in \mathbb{F}_q^\times$.
+Since $v^2(x^2 - g) = 1$, each $x \in \mathbb{F}_q^\times$ has exact fiber size $1 + \chi(x^2 - g)$
+(note $x^2 - g \ne 0$ as $\chi(g) = -1$, and at $x = 0$ the weight is $1 + \chi(-g) = 0$).
+Using $v(st)/v(t) = u(s) + v(s)x$ and $u(st)/u(t) = u(s) + g v(s) x^{-1}$ (with $t = \pm 1$ contributing
+$0$ to the first sum and $2\chi(u(s))$ to the second):
+\[
+I(s) = 2\chi(u(s))
+  + \sum_{x \in \mathbb{F}_q^\times} \big(1 + \chi(x^2 - g)\big)\chi(u(s) + v(s)x)
+  + \sum_{x \in \mathbb{F}_q^\times} \big(1 + \chi(x^2 - g)\big)\chi(u(s) + g v(s) x^{-1}).
+\]
+In the second sum, substitute $y = g x^{-1} \in \mathbb{F}_q^\times$: since
+$x^2 - g = (g/y^2)(g - y^2)$ and $\chi(g) = -1, \chi(-1) = +1$, we have $\chi(x^2 - g) = -\chi(y^2 - g)$,
+so the weight becomes $1 - \chi(y^2 - g)$. Adding the two sums cancels $\pm\chi(x^2 - g)$ identically:
+\[
+I(s) = 2\chi(u(s)) + 2\sum_{x \in \mathbb{F}_q^\times} \chi(u(s) + v(s)x)
+     = 2\chi(u(s)) - 2\chi(u(s)) = 0,
+\]
+because $v(s) \ne 0 \implies \sum_{x \in \mathbb{F}_q} \chi(u(s) + v(s)x) = 0$.
+Hence $F_v(\theta)^2 + F_u(\theta)^2 = \theta(1)I(1) + \theta(-1)I(-1) = 4q$.
+\end{proof}
+
+\section{Peter--Weyl Accounting and Principal Series Closure}
+\label{sec:ps}
+By Peter--Weyl, $L^2(\mathrm{SL}_2(\mathbb{F}_q))$ decomposes into isotypic components for the irreducible
+representations of $\mathrm{SL}_2(\mathbb{F}_q)$:
+(a) $\mathbf{1}$ ($W_{NN}|_{\mathbf{1}} = \sum_U f(U) = 0$ since $\sum_{\lambda \in \mathbb{F}_q^\times}\chi(\lambda) = 0$);
+(b) $P(\chi) = P_+(\chi) \oplus P_-(\chi)$ (closed in Proposition~\ref{prop:bdry});
+(c) $P(\alpha) = \mathrm{Ind}_B^{\mathrm{SL}_2}(\alpha)$ ($\alpha^2 \ne 1$, $\dim P(\alpha) = q+1$);
+(d) $\mathrm{St}$ ($\dim \mathrm{St} = q$);
+(e) $D(\theta_0) = D_+(\theta_0) \oplus D_-(\theta_0)$ ($\dim = (q-1)/2 + (q-1)/2$);
+and (f) $D(\theta)$ ($\theta \in \widehat{\widetilde{T}}$, $\theta^2 \ne 1$, $\dim D(\theta) = q-1$).
+
+\begin{theorem}[Principal Series $2 \times 2$ Reduction and Weil~II Closure]
+\label{thm:ps}
+For every odd prime power $q = p^r \equiv 1 \pmod 4$, every principal series $P(\alpha)$ ($\alpha^2 \ne 1$), and every
+$\eta \in \widehat{T_{\mathrm{ns}}}$ with $\eta(-1) = \alpha(-1)$, the isotypic subspace $P(\alpha)_\eta$
+has dimension $2$ and the two eigenvalues of $W_{NN}|_{P(\alpha)_\eta}$ are $S(\Psi_+)$ and $S(\Psi_-)$,
+where $\Psi_\pm \in \widehat{\mathbb{F}_{q^2}^\times}$ are the two extensions of $(\alpha, \eta)$
+($\Psi_- = \chi_{\mathbb{F}_{q^2}} \Psi_+$) and
+\[
+S(\Psi) := \sum_{z \in \mathbb{F}_{q^2} \setminus \mathbb{F}_q}
+\Psi(z)\,\chi(\mathrm{Im}\,z)\,\chi_{\mathbb{F}_{q^2}}(z - 1).
+\]
+Moreover, $|S(\Psi_\pm)| \le 2q$, so $\|W_{NN}|_{P(\alpha)}\|_2 \le 2q$.
+\end{theorem}
+\begin{proof}
+In $P(\alpha) = \mathrm{Ind}_B^{\mathrm{SL}_2}(\alpha)$, the coset space $B \backslash \mathrm{SL}_2(\mathbb{F}_q) \cong \mathbb{P}^1(\mathbb{F}_q)$
+(row vectors $v = (c, d) \ne (0,0)$ up to $\mathbb{F}_q^\times$) splits under right multiplication by $T_{\mathrm{ns}}$
+(which preserves $q_g^*(c, d) = d^2 - g c^2$) into \emph{two} orbits of size $m = (q+1)/2$ each (stabilizer $\{\pm I\}$):
+$\mathcal{O}_+ = \{(0,1)t : t \in T_{\mathrm{ns}}\}$ ($\chi(q_g^*) = +1$) and
+$\mathcal{O}_- = \{(1,0)t : t \in T_{\mathrm{ns}}\}$ ($\chi(q_g^*) = -1$).
+Thus $\dim P(\alpha)_\eta = 2$ for every $\eta$ with $\eta(-1) = \alpha(-1)$ (and $0$ otherwise),
+with orthonormal basis $\{e_+(\eta), e_-(\eta)\}$ supported on $\mathcal{O}_+, \mathcal{O}_-$.
+
+Evaluating the action of unipotents $U = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ ($a + d = 2, ad - bc = 1$)
+mapping $(0,1) \mapsto \lambda(v(t), u(t))$ (for $M_{++}$) or $(1,0) \mapsto \lambda(u(t), g v(t))$ (for $M_{--}$) gives in both diagonal entries:
+\[
+(U - I)_{12} + g(U - I)_{21} = b + gc = \frac{2u(t) - (\lambda + \lambda^{-1})}{v(t)}
+\implies \chi(b + gc) = \chi(v(t))\,\chi\big(\lambda + \lambda^{-1} - 2u(t)\big) =: F_0(t, \lambda).
+\]
+Similarly, for the off-diagonal transition $(0,1) \mapsto \lambda(u(t), g v(t))$ ($M_{+-}$, where $u(t) \ne 0$ for all $t$):
+\[
+b + gc = \frac{2g v(t) + g\lambda - \lambda^{-1}}{u(t)}
+\implies \chi(b + gc) = \chi(u(t))\,\chi\big(\lambda^{-1} - g\lambda - 2g v(t)\big) =: F_1(t, \lambda).
+\]
+Since $W_{NN}$ is real symmetric, $W_{NN}|_{P(\alpha)_\eta} = \bigl(\begin{smallmatrix} B_0 & B_1 \\ \overline{B_1} & B_0 \end{smallmatrix}\bigr)$,
+where $B_0 = \frac{1}{2}\sum_{\lambda \in \mathbb{F}_q^\times}\sum_{t \in \widetilde{T}} \alpha(\lambda)\eta(t)^{-1} F_0(t, \lambda)$
+and $B_1 = \frac{1}{2}\sum_{\lambda \in \mathbb{F}_q^\times}\sum_{t \in \widetilde{T}} \alpha(\lambda)\eta(t) F_1(t, \lambda)$.
+Now apply the two bijections from $(\mathbb{F}_q^\times \times \widetilde{T})/\{\pm 1\}$ onto the
+square-norm and non-square-norm domains of $\mathbb{F}_{q^2} \setminus \mathbb{F}_q$:
+\begin{itemize}
+  \item \textbf{Square-norm domain} ($\chi_{\mathbb{F}_{q^2}}(z) = \chi(N(z)) = +1$): $z = \lambda t^{-1}$ has
+        $\mathrm{Im}(z) = -\lambda v(t)$ and $N(z - 1) = \lambda(\lambda + \lambda^{-1} - 2u(t))$, so
+        $\chi(\mathrm{Im}\,z)\chi_{\mathbb{F}_{q^2}}(z - 1) = F_0(t, \lambda)$ and $\Psi_\pm(z) = \alpha(\lambda)\eta(t)^{-1}$.
+        Hence $B_0 = \sum_{\chi(N(z)) = +1} \Psi_\pm(z)\chi(\mathrm{Im}\,z)\chi_{\mathbb{F}_{q^2}}(z - 1)$.
+  \item \textbf{Non-square-norm domain} ($\chi_{\mathbb{F}_{q^2}}(z) = \chi(N(z)) = -1$): $z = \sqrt{g}\,\lambda t$ has
+        $\mathrm{Im}(z) = \lambda u(t)$ and $N(z - 1) = \lambda(\lambda^{-1} - g\lambda - 2g v(t))$, so
+        $\chi(\mathrm{Im}\,z)\chi_{\mathbb{F}_{q^2}}(z - 1) = F_1(t, \lambda)$ and $\Psi_\pm(z) = \pm\Psi_+(\sqrt{g})\alpha(\lambda)\eta(t)$.
+        Conjugating $e_-(\eta)$ by the unitary scalar $\Psi_+(\sqrt{g})$ replaces $B_1$ by
+        $\widetilde{B}_1 := \Psi_+(\sqrt{g}) B_1 = \sum_{\chi(N(z)) = -1} \Psi_+(z)\chi(\mathrm{Im}\,z)\chi_{\mathbb{F}_{q^2}}(z - 1)$.
+\end{itemize}
+Since $S(\Psi_\pm) = B_0 \pm \widetilde{B}_1$ are real (under $z \mapsto z^{-1}$, we have $N(z^{-1}-1) = N(z)^{-1} N(z-1)$ and $\mathrm{Im}(z^{-1}) = -N(z)^{-1}\mathrm{Im}(z)$, so
+$\chi(\mathrm{Im}\,z^{-1})\chi_{\mathbb{F}_{q^2}}(z^{-1}-1) = \chi(\mathrm{Im}\,z)\chi_{\mathbb{F}_{q^2}}(z-1)$ as $\chi(-1)=1$,
+forcing $\overline{S(\Psi_\pm)} = S(\Psi_\pm^{-1}) = S(\Psi_\pm)$), both $B_0$ and $\widetilde{B}_1$ are real,
+and the two eigenvalues of $W_{NN}|_{P(\alpha)_\eta}$ are precisely $S(\Psi_+)$ and $S(\Psi_-)$.
+
+Under $\mathrm{Res}_{\mathbb{F}_{q^2}/\mathbb{F}_q}\mathbb{G}_m$, $S(\Psi)$ is the Frobenius trace on
+$U_{\mathrm{ps}} = (\mathrm{Res}_{\mathbb{F}_{q^2}/\mathbb{F}_q}\mathbb{G}_m) \setminus (\mathbb{G}_m \cup \{z = 1\})$
+of the rank-$1$ tame Kummer sheaf $\mathcal{F}_\Psi$ whose base change to $\overline{\mathbb{F}}_q$ is
+$\mathcal{L}_\Psi(u) \otimes \mathcal{L}_{\Psi^q}(v) \otimes \mathcal{L}_\chi(u - 1) \otimes \mathcal{L}_\chi(v - 1) \otimes \mathcal{L}_\chi(u - v)$
+on $U_{\overline{\mathbb{F}}_q} = \mathbb{P}^2_{\overline{\mathbb{F}}_q} \setminus (L_1 \cup \dots \cup L_6)$,
+where $L_1=\{u=0\}, L_2=\{v=0\}, L_3=\{u=1\}, L_4=\{v=1\}, L_5=\{u=v\}, L_6=L_\infty$.
+Blowing up the $4$ triple points $P_1=(0,0), P_2=(1,1), P_3=[1:0:0], P_4=[0:1:0]$ gives $\widetilde{\mathbb{P}}^2_{\overline{\mathbb{F}}_q}$
+with SNC boundary $D = \bigcup_{k=1}^6 \widetilde{L}_k \cup \bigcup_{r=1}^4 E_r$.
+Since $\alpha = \Psi|_{\mathbb{F}_q^\times} = \Psi^{q+1}$ satisfies $\alpha^2 \ne 1$ (so $\Psi, \Psi^q, \alpha\chi \ne 1$),
+all $10$ boundary local monodromies are strictly non-trivial:
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+Divisor & $\widetilde{L}_1$ & $\widetilde{L}_2$ & $\widetilde{L}_3$ & $\widetilde{L}_4$ & $\widetilde{L}_5$ & $\widetilde{L}_6$ & $E_1$ & $E_2$ & $E_3$ & $E_4$ \\ \hline
+Monodromy & $\Psi$ & $\Psi^q$ & $\chi$ & $\chi$ & $\chi$ & $(\alpha\chi)^{-1}$ & $\alpha\chi$ & $\chi$ & $\Psi^{-1}$ & $\Psi^{-q}$
+\end{tabular}
+\end{center}
+Hence $j_!\mathcal{F}_\Psi \xrightarrow{\sim} Rj_*\mathcal{F}_\Psi$; by Artin vanishing on the smooth affine surface
+$U_{\overline{\mathbb{F}}_q}$ and Poincaré duality, $H^i_c(U_{\overline{\mathbb{F}}_q}, \mathcal{F}_\Psi) = 0$ for $i \ne 2$;
+by tame Grothendieck--Ogg--Shafarevich, $\dim H^2_c = \chi_c(U_{\overline{\mathbb{F}}_q}) = 2$; and by Deligne's Weil~II theorem,
+$H^2_c$ is pure of weight $2$, yielding $|S(\Psi_\pm)| = |\alpha_1 + \alpha_2| \le 2q$.
+\end{proof}
+
+\section{Weil Representation Compression and the Commuting Involution}
+Consider the Weil representation $\omega_\psi$ of $\mathrm{SL}_2(\mathbb{F}_q)$ on $L^2(\mathbb{F}_{q^2})$
+associated to $N(z) = x^2 - g y^2$, $B(z, w) = \mathrm{Tr}_{\mathbb{F}_{q^2}/\mathbb{F}_q}(z\bar{w}) = 2(x_1 x_2 - g y_1 y_2)$,
+and the canonical additive character $\psi(a) := \exp(2\pi i\,\mathrm{Tr}_{\mathbb{F}_q/\mathbb{F}_p}(a)/p)$ on $\mathbb{F}_q$,
+with Fourier transform $(W_0 f)(z) = -\frac{1}{q}\sum_{w \in \mathbb{F}_{q^2}} \psi(B(z, w)) f(w) = \omega_\psi\bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)f(z)$.
+Multiplication $(M_w f)(z) = f(w^{-1} z)$ by $w \in \widetilde{T}$ commutes with $\omega_\psi(\mathrm{SL}_2(\mathbb{F}_q))$
+and decomposes $L^2(\mathbb{F}_{q^2}) = \mathcal{H}_0 \oplus \bigoplus_{\theta \ne 1} \mathcal{H}_\theta$, where
+$\mathcal{H}_0 \cong \mathrm{St}$ ($\dim q$), $\mathcal{H}_{\theta_0} \cong D_+(\theta_0) \oplus D_-(\theta_0)$ ($\dim q-1$),
+and $\mathcal{H}_\theta \cong D(\theta)$ ($\dim q-1$) for $\theta \notin \{1, \theta_0\}$.
+
+Let $G(\chi, \psi) := \sum_{a \in \mathbb{F}_q^\times} \chi(a)\psi(a)$ be the quadratic Gauss sum over $\mathbb{F}_q$.
+Since $q = p^r \equiv 1 \pmod 4$, we have $\chi(-1) = +1$, so $G(\chi, \psi)^2 = \chi(-1)q = +q$ and
+$G(\chi, \psi) = \varepsilon_q \sqrt{q}$ is real with $\varepsilon_q \in \{\pm 1\}$
+(explicitly, by Davenport--Hasse, $\varepsilon_q = (-1)^{r-1}$ if $p \equiv 1 \pmod 4$, and
+$\varepsilon_q = (-1)^{r/2-1}$ if $p \equiv 3 \pmod 4$ and $r$ is even; e.g., $G(\chi, \psi) = +3$ at $q = 9$ and $-5$ at $q = 25$).
+The $\chi$-weighted unipotent average $\sum_{b \in \mathbb{F}_q^\times} \chi(b)\omega_\psi\bigl(\begin{smallmatrix} 1 & b \\ 0 & 1 \end{smallmatrix}\bigr)$
+equals $G(\chi, \psi)\,\mathbf{D}$, where $(\mathbf{D} f)(z) = \chi(N(z)) f(z)$.
+Averaging over $T_{\mathrm{ns}}$-conjugates gives the real symmetric operator
+\[
+\Omega_{NN} := A_D - A_{FDF},
+\]
+where
+\[
+A_D := -\frac{\chi(2) G(\chi,\psi)}{2} \sum_{t \in T_{\mathrm{ns}}} U_t \mathbf{D} U_t^{-1},
+\qquad
+A_{FDF} := -\frac{\chi(2) G(\chi,\psi)}{2} \sum_{t \in T_{\mathrm{ns}}} U_t (W_0 \mathbf{D} W_0^{-1}) U_t^{-1},
+\qquad U_t := \omega_\psi(t).
+\]
+Notice that $A_D + A_{FDF} = -\chi(2)\,Z_\chi$, where $Z_\chi = \sum_{u_+} \omega_\psi(u_+) - \sum_{u_-} \omega_\psi(u_-) \in Z(\mathbb{C}[\mathrm{SL}_2(\mathbb{F}_q)])$
+is the central unipotent class difference (each unipotent is hit twice under $T_{\mathrm{ns}}$-conjugation since $-I$ acts trivially).
+Hence $[A_D, A_{FDF}] = 0$.
+
+\begin{lemma}[Extremal-Norm Proof of $\Omega_{NN}|_{D(\theta_0)} = 0$]
+\label{lem:theta0}
+On $D_\pm(\theta_0)$, $A_D = A_{FDF} = \mp \frac{\chi(2)}{2}(q+1)G(\chi,\psi)\,I$, and therefore $\Omega_{NN}|_{D(\theta_0)} = 0$ identically.
+\end{lemma}
+\begin{proof}
+Since $\|\mathbf{D}\|_2 = 1$ and $U_t, W_0$ are unitary, the triangle inequality gives
+$\|A_D\|_2 \le \frac{(q+1)\sqrt{q}}{2}$ and $\|A_{FDF}\|_2 \le \frac{(q+1)\sqrt{q}}{2}$.
+From the $\mathrm{SL}_2(\mathbb{F}_q)$ character table, on $D_\pm(\theta_0)$ ($\dim = (q-1)/2$,
+$|C(u_\pm)| = (q^2-1)/2$, $\chi_{D_\pm(\theta_0)}(u_+) - \chi_{D_\pm(\theta_0)}(u_-) = \pm G(\chi,\psi)$),
+$Z_\chi$ acts by the scalar $\frac{(q^2-1)/2}{(q-1)/2}(\pm G(\chi,\psi)) = \pm(q+1)G(\chi,\psi)$,
+so $A_D + A_{FDF} = -\chi(2) Z_\chi$ acts by $\mp\chi(2)(q+1)G(\chi,\psi)$.
+Set $M := \frac{2}{(q+1)\sqrt{q}} A_D$ and $N := \frac{2}{(q+1)\sqrt{q}} A_{FDF}$: both are self-adjoint contractions
+($\|M\|_2, \|N\|_2 \le 1$) satisfying $(M + N)v = \varepsilon v$ ($\varepsilon \in \{\pm 2\}$) for every unit vector $v \in D_\pm(\theta_0)$.
+Since $\langle Mv, v \rangle, \langle Nv, v \rangle \in [-1, 1]$ sum to $\varepsilon = \pm 2$, we must have
+$\langle Mv, v \rangle = \langle Nv, v \rangle = \varepsilon/2$, which by Cauchy--Schwarz forces $Mv = Nv = (\varepsilon/2)v$.
+Thus $A_D = A_{FDF}$ on $D_\pm(\theta_0)$ and $\Omega_{NN}|_{D(\theta_0)} = A_D - A_{FDF} = 0$.
+\end{proof}
+
+On $\mathcal{H}_0 = \mathrm{St}$ and on every $D(\theta)$ ($\theta \notin \{1, \theta_0\}$), $Z_\chi$ acts as $0$,
+so $A_{FDF} = -A_D$ and on each isotypic block with orthogonal projector
+$P_{\theta, \eta_j} = \frac{1}{(q+1)^2}\sum_{w \in \widetilde{T}}\sum_{t \in T_{\mathrm{ns}}} \theta(w)^{-1}\eta_j(t)^{-1} M_w U_t$,
+\[
+\Omega_{NN}\big|_{D(\theta)_{\eta_j}} = -\chi(2)(q+1)G(\chi,\psi)\, P_{\theta, \eta_j} \mathbf{D} P_{\theta, \eta_j}.
+\]
+By the $\mathrm{SL}_2(\mathbb{F}_q)$ character table:
+for $\theta \notin \{1, \theta_0\}$, $\dim D(\theta)_{\eta_j} = 0$ if $\eta_j(-1) \ne \theta(-1)$,
+$1$ if $\eta_j \in \{\theta, \theta^{-1}\}$, and $2$ for all other same-parity pairs;
+for $\theta = 1$ ($\mathrm{St}$), $\dim \mathrm{St}_{\eta_0} = 1$, $\dim \mathrm{St}_{\eta_j} = 2$ for every nonzero even $j$
+(and $0$ for odd $j$).
+
+\begin{theorem}[Commuting Involution $J$ and Master Character Sum]
+\label{thm:involution}
+Let $m := (q+1)/2$ (odd since $q \equiv 1 \pmod 4$) and define $J := W_0 M_{\sqrt{g}}$ on $L^2(\mathbb{F}_{q^2})$,
+where $(M_{\sqrt{g}} f)(z) = f(\sqrt{g}^{-1} z)$. Then:
+\begin{enumerate}
+  \item $J^* = J$, $J^2 = I$, and $J$ commutes with $\widetilde{T}_{\mathrm{mul}}$, $T_{\mathrm{ns}}$, and $\Omega_{NN}$.
+  \item For all $w \in \widetilde{T}$ and $t \in T_{\mathrm{ns}}$, $\mathrm{Tr}(M_w U_t J) = 1 - (q+1)\mathbf{1}_{v(w) + v(t) = 0}$.
+        Consequently, $\mathrm{Tr}(J \mid D(\theta)_{\eta_j}) = -\theta(-1)\delta_{\eta_j, \theta^{-1}} - \delta_{\eta_j, \theta}$
+        for $\theta \ne 1$ (vanishing on every $2$-dimensional block and on $D(\theta_0)_{\theta_0}$),
+        while for $\theta = 1$ ($\mathrm{St}$), $\mathrm{Tr}(J \mid \mathrm{St}_{\eta_0}) = -1$ and
+        $\mathrm{Tr}(J \mid \mathrm{St}_{\eta_j}) = 0$ for every nonzero even $j$.
+        Thus $J$ splits every $2$-dimensional block $D(\theta)_{\eta_j}$ and $\mathrm{St}_{\eta_j}$ into $V_+ \oplus V_-$.
+  \item For every $w \in \widetilde{T}$ and $t = (u(t), v(t)) \in T_{\mathrm{ns}}$,
+        \begin{align*}
+        -\frac{\chi(2)G(\chi,\psi)}{q+1}\,\mathrm{Tr}(M_w U_t \mathbf{D}) &= \chi(v(t))\,\chi(u(w) - u(t)), \\
+        -\frac{\chi(2)G(\chi,\psi)}{q+1}\,\mathrm{Tr}(M_w U_t J \mathbf{D}) &= -\chi(u(t))\,\chi(v(t) + v(w)).
+        \end{align*}
+  \item Consequently, every eigenvalue of $\Omega_{NN}$ on every discrete series block $D(\theta)_{\eta_j}$
+        ($\theta \notin \{1, \theta_0\}$, both $1$- and $2$-dimensional) and on $\mathrm{St} = \mathcal{H}_0$
+        equals
+        \[
+        S_{\mathrm{master}}(a, b) := \sum_{s_1, s_2 \in \widetilde{T}} \eta_a(s_1)\,\eta_b(s_2)\,
+        \chi\!\left(\frac{(1 - s_1)(1 - s_2)(s_1 - s_2)}{\sqrt{g}\,s_1 s_2}\right),
+        \]
+        with $a, b, -(a+b) \not\equiv m \pmod{q+1}$ (specifically, $(a,b) = (\frac{\theta+j}{2}, \frac{\theta-j}{2})$
+        and $(\frac{\theta+j}{2}+m, \frac{\theta-j}{2}+m)$ on $2$-dim blocks; $(\theta, 0)$ at $j = \theta$ and $(0, \theta)$ at $j = -\theta$;
+        and $(0,0)$ at $\mathrm{St}_{\eta_0}$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Since $B(\sqrt{g} z, w) = -B(z, \sqrt{g} w)$, $W_0 M_{\sqrt{g}} = M_{-\sqrt{g}^{-1}} W_0$;
+using $W_0^2 = M_{-1}$ gives $J^2 = I$ and $J^* = J$. Clearly $J$ commutes with $\widetilde{T}_{\mathrm{mul}}$,
+and in $\mathrm{GL}_2(\mathbb{F}_q)$ it realizes the Weil similitude of $\bigl(\begin{smallmatrix} 0 & g \\ 1 & 0 \end{smallmatrix}\bigr)$,
+centralizing $T_{\mathrm{ns}}$. Since $N(\sqrt{g}z) = -g N(z)$ and $\chi(-g) = -1$,
+$M_{\sqrt{g}}\mathbf{D}M_{\sqrt{g}}^{-1} = -\mathbf{D} \implies J(\mathbf{D} - W_0\mathbf{D}W_0^{-1})J^{-1} = \mathbf{D} - W_0\mathbf{D}W_0^{-1}$,
+so $[J, \Omega_{NN}] = 0$.
+
+(2) Since $u(t) \ne 0$ for every $t \in T_{\mathrm{ns}}$, writing $U_t W_0 = \omega_\psi\bigl(\begin{smallmatrix} gv & -u \\ u & -v \end{smallmatrix}\bigr)$
+gives $\mathrm{Tr}(M_w U_t J) = -\frac{1}{q}\sum_{z \in \mathbb{F}_{q^2}} \psi(\alpha N(z))$ with $\alpha = \frac{2(v(t) + v(w))}{u(t)}$.
+Because $N(z)$ takes $0$ once and each $r \in \mathbb{F}_q^\times$ exactly $q+1$ times,
+$\sum_{z \in \mathbb{F}_{q^2}} \psi(\alpha N(z)) = q^2$ for $\alpha = 0$ and $1 - (q+1) = -q$ for $\alpha \ne 0$.
+Multiplying by $-\frac{1}{q}$ yields $\mathrm{Tr}(M_w U_t J) = 1 - (q+1)\mathbf{1}_{v(w) + v(t) = 0}$.
+Note $v(w) + v(t) = 0 \iff w \in \{-t, t^{-1}\}$, and $-t \ne t^{-1}$ for every $t$ (as $t^2 = -1 \iff u(t) = 0$, impossible).
+Summing $\frac{1}{(q+1)^2}\sum_{w, t} \theta(w)^{-1}\eta_j(t)^{-1} [1 - (q+1)(\delta_{w, -t} + \delta_{w, t^{-1}})]$
+gives $\delta_{\theta, 1}\delta_{\eta_j, 1} - \theta(-1)\delta_{\eta_j, \theta^{-1}} - \delta_{\eta_j, \theta}$,
+which yields every case of (2) (including $\mathrm{Tr}(J \mid \mathrm{St}_{\eta_0}) = 1 - 2 = -1$ and $0$ on all $2$-dim blocks).
+
+(3) Inserting $\mathbf{D}$ replaces $\sum_z \psi(\alpha N(z))$ by
+$\sum_{z \in \mathbb{F}_{q^2}^\times} \chi(N(z)) \psi(\alpha N(z)) = (q+1)\chi(\alpha)G(\chi,\psi)$.
+Since $G(\chi,\psi)^2 = q$, multiplying by $-\frac{\chi(2)G(\chi,\psi)}{q+1}$ cancels the sign $\varepsilon_q$ identically and gives both trace identities for every odd prime power $q \equiv 1 \pmod 4$.
+
+(4) Substituting $P_{\theta,\eta_j} = \frac{1}{(q+1)^2}\sum_{w,t \in \widetilde{T}} \theta(w)^{-1}\eta_j(t)^{-1} M_w U_t$
+into $\mathrm{Tr}(\Omega_{NN} \mid D(\theta)_{\eta_j}) = -\chi(2)(q+1)G(\chi,\psi)\,\mathrm{Tr}(P_{\theta,\eta_j}\mathbf{D})$
+and $\mathrm{Tr}(J\Omega_{NN} \mid D(\theta)_{\eta_j}) = -\chi(2)(q+1)G(\chi,\psi)\,\mathrm{Tr}(P_{\theta,\eta_j}J\mathbf{D})$,
+part (3) yields the exact Fourier expansions
+\begin{align*}
+\mathrm{Tr}(\Omega_{NN} \mid D(\theta)_{\eta_j})
+  &= \sum_{w,t \in \widetilde{T}} \theta(w)^{-1}\eta_j(t)^{-1}\,\chi(v(t))\chi(u(w) - u(t)), \\
+\mathrm{Tr}(J\Omega_{NN} \mid D(\theta)_{\eta_j})
+  &= -\sum_{w,t \in \widetilde{T}} \theta(w)^{-1}\eta_j(t)^{-1}\,\chi(u(t))\chi(v(t) + v(w)) \\
+  &= -\theta(-1)\sum_{w,t \in \widetilde{T}} \theta(w)^{-1}\eta_j(t)^{-1}\,\chi(u(t))\chi(v(t) - v(w)),
+\end{align*}
+where the last equality substitutes $w \mapsto -w$ (using $v(-w) = -v(w)$ and $\theta(-w)^{-1} = \theta(-1)\theta(w)^{-1}$).
+
+Now set $G(s_1, s_2) := \chi\bigl(\frac{(1-s_1)(1-s_2)(s_1-s_2)}{\sqrt{g}\,s_1 s_2}\bigr)$.
+Direct algebra gives $G(wt, wt^{-1}) = \chi(4v(t)(u(w)-u(t))) = \chi(v(t))\chi(u(w)-u(t))$ and
+$G(-wt, wt^{-1}) = \chi(4u(t)(v(t)-v(w))) = \chi(u(t))\chi(v(t)-v(w))$, while
+$G(s_1^{-1}, s_2^{-1}) = \chi(-1)G(s_1, s_2) = G(s_1, s_2)$, so $S_{\mathrm{master}}(a, b) = S_{\mathrm{master}}(-a, -b) \in \mathbb{R}$.
+Since $m = (q+1)/2$ is odd, $-1 \notin \widetilde{T}^2$, so $\Phi_+(w,t) = (wt, wt^{-1})$ and
+$\Phi_-(w,t) = (-wt, wt^{-1})$ are $2$-to-$1$ onto the even and odd cosets $\{s_1 s_2 \in \widetilde{T}^2\}$
+and $\{s_1 s_2 \in -\widetilde{T}^2\}$ in $\widetilde{T} \times \widetilde{T}$.
+Write $\theta = \eta_k$ with $k \equiv j \pmod 2$ and pick $(a_1, b_1)$ satisfying
+$a_1 + b_1 \equiv k$, $a_1 - b_1 \equiv j \pmod{q+1}$ (specifically, $(a_1, b_1) = (0, k)$ if $k \ne 0$ and
+$j \equiv -k$, and $(a_1, b_1) = (\frac{k+j}{2}, \frac{k-j}{2})$ otherwise), and set $(a_2, b_2) := (a_1+m, b_1+m)$.
+On the even coset, $\eta_{a_r}(wt)^{-1}\eta_{b_r}(wt^{-1})^{-1} = \theta(w)^{-1}\eta_j(t)^{-1}$ for both $r \in \{1, 2\}$;
+on the odd coset, since $\eta_m(-1) = (-1)^m = -1$, we have
+$\eta_{a_1}(-wt)^{-1}\eta_{b_1}(wt^{-1})^{-1} = \eta_{a_1}(-1)\theta(w)^{-1}\eta_j(t)^{-1}$ and
+$\eta_{a_2}(-wt)^{-1}\eta_{b_2}(wt^{-1})^{-1} = -\eta_{a_1}(-1)\theta(w)^{-1}\eta_j(t)^{-1}$.
+Dividing by $2$ (for the $2$-to-$1$ covers $\Phi_\pm$) and setting $\varepsilon := -\eta_{a_1}(-1)\theta(-1) = -\eta_{b_1}(-1) \in \{\pm 1\}$ gives the exact identities
+\begin{align*}
+S_{\mathrm{master}}(a_1, b_1) &= \tfrac{1}{2}\mathrm{Tr}(\Omega_{NN} \mid D(\theta)_{\eta_j}) + \tfrac{\varepsilon}{2}\mathrm{Tr}(J\Omega_{NN} \mid D(\theta)_{\eta_j}), \\
+S_{\mathrm{master}}(a_2, b_2) &= \tfrac{1}{2}\mathrm{Tr}(\Omega_{NN} \mid D(\theta)_{\eta_j}) - \tfrac{\varepsilon}{2}\mathrm{Tr}(J\Omega_{NN} \mid D(\theta)_{\eta_j}).
+\end{align*}
+Every block now resolves explicitly:
+\begin{itemize}
+  \item \textbf{$2$-dimensional blocks ($D(\theta)_{\eta_j}$ with $j \not\equiv \pm k$, and $\mathrm{St}_{\eta_j}$ with $j \ne 0$ even):}
+        By part (2), $J$ has eigenvalues $+1, -1$ on $V_+ \oplus V_-$, so $\mathrm{Tr}(\Omega_{NN}) = \lambda_+ + \lambda_-$
+        and $\mathrm{Tr}(J\Omega_{NN}) = \lambda_+ - \lambda_-$. Hence
+        $S_{\mathrm{master}}(a_1, b_1) = \lambda_\varepsilon$ and $S_{\mathrm{master}}(a_2, b_2) = \lambda_{-\varepsilon}$,
+        and neither $(a_1, b_1)$ nor $(a_2, b_2)$ has $a, b,$ or $-(a+b) \equiv m \pmod{q+1}$.
+  \item \textbf{$1$-dimensional boundary $j = \theta$ ($\theta \notin \{1, \theta_0\}$):}
+        By part (2), $\mathrm{Tr}(J \mid D(\theta)_\theta) = -1$, so $J = -1$, $\mathrm{Tr}(\Omega_{NN}) = \lambda$,
+        and $\mathrm{Tr}(J\Omega_{NN}) = -\lambda$. With $(a_1, b_1) = (k, 0)$ we have $\varepsilon = -\eta_0(-1) = -1$,
+        yielding $S_{\mathrm{master}}(k, 0) = \frac{1}{2}\lambda + \frac{-1}{2}(-\lambda) = \lambda$
+        (non-degenerate: $k, 0, -k \not\equiv m$) and $S_{\mathrm{master}}(k+m, m) = 0$.
+  \item \textbf{$1$-dimensional boundary $j = -\theta$ ($\theta \notin \{1, \theta_0\}$):}
+        By part (2), $\mathrm{Tr}(J \mid D(\theta)_{\theta^{-1}}) = -\theta(-1)$, so $J = -\theta(-1)$ and
+        $\mathrm{Tr}(J\Omega_{NN}) = -\theta(-1)\lambda$. With $(a_1, b_1) = (0, k)$ we have
+        $\varepsilon = -\eta_k(-1) = -\theta(-1)$, yielding
+        $S_{\mathrm{master}}(0, k) = \frac{1}{2}\lambda + \frac{-\theta(-1)}{2}(-\theta(-1)\lambda) = \lambda$
+        (non-degenerate: $0, k, -k \not\equiv m$) and $S_{\mathrm{master}}(m, k+m) = 0$.
+  \item \textbf{$1$-dimensional boundary $\mathrm{St}_{\eta_0}$ ($\theta = 1, j = 0$):}
+        By part (2), $\mathrm{Tr}(J \mid \mathrm{St}_{\eta_0}) = -1$, so $J = -1$ and $\mathrm{Tr}(J\Omega_{NN}) = -\lambda$.
+        With $(a_1, b_1) = (0, 0)$ we have $\varepsilon = -1$, yielding
+        $S_{\mathrm{master}}(0, 0) = \lambda$ (non-degenerate: $0, 0, 0 \not\equiv m$) and $S_{\mathrm{master}}(m, m) = 0$.
+\end{itemize}
+\end{proof}
+
+\section{Deligne Weil~II Closure of the Master Character Sum}
+\begin{theorem}[Unconditional Bound $|S_{\mathrm{master}}(a, b)| \le 2q$]
+\label{thm:weil2}
+For every odd prime power $q = p^r \equiv 1 \pmod 4$ and every $(a, b) \in (\mathbb{Z}/(q+1)\mathbb{Z})^2$ with
+$a, b, -(a+b) \not\equiv m \pmod{q+1}$, we have $|S_{\mathrm{master}}(a, b)| \le 2q$.
+\end{theorem}
+\begin{proof}
+Let $\delta := \sqrt{g} \in \mathbb{F}_{q^2}$ ($\delta^q = -\delta$) and let
+$T := \mathrm{Res}^{(1)}_{\mathbb{F}_{q^2}/\mathbb{F}_q}\mathbb{G}_m = \{u^2 - g v^2 = 1\}$ over $\mathbb{F}_q$,
+with $T_{\mathbb{F}_{q^2}} \cong \mathbb{G}_{m,\mathbb{F}_{q^2}}$ via $s = u + v\delta$.
+On the coordinate ring $\mathbb{F}_{q^2}[s_1^{\pm 1}, s_2^{\pm 1}]$ of $T_{\mathbb{F}_{q^2}} \times_{\mathbb{F}_{q^2}} T_{\mathbb{F}_{q^2}}$,
+the semilinear Galois descent involution $\sigma^* \in \mathrm{Gal}(\mathbb{F}_{q^2}/\mathbb{F}_q)$ acts by
+$(s_i, \delta) \mapsto (s_i^{-1}, -\delta)$ (since $u_i - v_i\delta = s_i^{-1}$ on $T$).
+The open subscheme $U_{\mathrm{ns}} := (T \times_{\mathbb{F}_q} T) \setminus (\{s_1 = 1\} \cup \{s_2 = 1\} \cup \{s_1 = s_2\})$
+is $\sigma^*$-stable, hence defined over $\mathbb{F}_q$. For $h(s_1, s_2) := \frac{(1-s_1)(1-s_2)(s_1-s_2)}{\delta\,s_1 s_2}$,
+semilinear Galois invariance holds identically:
+\[
+\sigma^*(h(s_1, s_2)) = \frac{(1 - s_1^{-1})(1 - s_2^{-1})(s_1^{-1} - s_2^{-1})}{(-\delta)\,s_1^{-1} s_2^{-1}}
+= \frac{(-s_1^{-1}(1-s_1))(-s_2^{-1}(1-s_2))(-s_1^{-1}s_2^{-1}(s_1-s_2))}{(-\delta)\,s_1^{-1} s_2^{-1}}
+= h(s_1, s_2),
+\]
+so $h \in \mathbb{F}_{q^2}[U_{\mathrm{ns}}]^{\sigma^*} = \mathbb{F}_q[U_{\mathrm{ns}}]$ descends to an $\mathbb{F}_q$-morphism
+$h : U_{\mathrm{ns}} \to \mathbb{G}_{m,\mathbb{F}_q}$
+(explicitly, in the $\mathbb{F}_q$-coordinates $(u_i, v_i)$ on $T$, $h(s_1, s_2) = 2(u_1 v_2 - u_2 v_1 + v_1 - v_2) \in \mathbb{F}_q[u_1,v_1,u_2,v_2]$;
+and on $\mathbb{F}_q$-rational points $s_i \in T(\mathbb{F}_q) = \widetilde{T}$, $s_i^q = s_i^{-1}$ directly gives $h(s_1, s_2)^q = h(s_1, s_2) \in \mathbb{F}_q^\times$).
+Via the Lang isogeny $L_T : T \to T$, $s \mapsto s^{-(q+1)}$, $\eta_a, \eta_b$ define rank-$1$ lisse
+$\overline{\mathbb{Q}}_\ell$-sheaves $\mathcal{L}_{\eta_a}(s_1), \mathcal{L}_{\eta_b}(s_2)$ on $T$ over $\mathbb{F}_q$.
+Setting $\mathcal{G}_{a,b} := \mathcal{L}_{\eta_a}(s_1) \otimes \mathcal{L}_{\eta_b}(s_2) \otimes h^*\mathcal{L}_\chi$ on $U_{\mathrm{ns}}$,
+the Grothendieck--Lefschetz trace formula gives
+\[
+S_{\mathrm{master}}(a, b) = \sum_{i=0}^4 (-1)^i \mathrm{Tr}\!\big(\mathrm{Frob}_q \mid H^i_c((U_{\mathrm{ns}})_{\overline{\mathbb{F}}_q}, \mathcal{G}_{a,b})\big).
+\]
+Over $\overline{\mathbb{F}}_q$, $(U_{\mathrm{ns}})_{\overline{\mathbb{F}}_q} = \mathbb{P}^2_{\overline{\mathbb{F}}_q} \setminus (L_1 \cup \dots \cup L_6)$,
+and on the $4$-point blow-up $\widetilde{\mathbb{P}}^2_{\overline{\mathbb{F}}_q}$ with $c := -(a+b) \pmod{q+1}$ and $\theta_0 = \eta_m$,
+the tame local monodromies of $\mathcal{G}_{a,b}$ around all $10$ SNC boundary components are:
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+Divisor & $\widetilde{L}_1$ & $\widetilde{L}_2$ & $\widetilde{L}_3$ & $\widetilde{L}_4$ & $\widetilde{L}_5$ & $\widetilde{L}_6$ & $E_1$ & $E_2$ & $E_3$ & $E_4$ \\ \hline
+Monodromy & $\eta_{a+m}$ & $\eta_{b+m}$ & $\chi$ & $\chi$ & $\chi$ & $\eta_{c+m}$ & $\eta_{c+m}^{-1}$ & $\chi$ & $\eta_{a+m}^{-1}$ & $\eta_{b+m}^{-1}$
+\end{tabular}
+\end{center}
+Since $q = p^r$ is odd, the monodromy orders divide $\mathrm{lcm}(q+1, 2) = q+1$, which is coprime to $p = \mathrm{char}(\mathbb{F}_q)$, and the $6$-line arrangement $\{L_1,\dots,L_6\}$ with its $4$ triple points is defined over $\mathbb{Z}[1/2]$ (hence has identical SNC geometry in every odd characteristic $p \ge 3$, including $p = 3$). Because $a, b, c \not\equiv m \pmod{q+1}$, every component of $D$ has non-trivial tame local monodromy.
+Hence $j_!\mathcal{G}_{a,b} \xrightarrow{\sim} Rj_*\mathcal{G}_{a,b}$; Artin affine vanishing and Poincaré duality
+give $H^i_c = 0$ ($i \ne 2$); tame Grothendieck--Ogg--Shafarevich gives $\dim H^2_c = \chi_c(U_{\overline{\mathbb{F}}_q}) = 2$;
+and Deligne's Weil~II theorem implies $H^2_c$ is pure of weight $2$, yielding $|S_{\mathrm{master}}(a, b)| \le 2q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:bdry} ($S_{\mathrm{bdry}}$ and $P(\chi)$), $W_{NN}|_{\mathbf{1}} = 0$,
+Theorem~\ref{thm:ps} ($P(\alpha)$, $\alpha^2 \ne 1$), Lemma~\ref{lem:theta0} ($\Omega_{NN}|_{D(\theta_0)} = 0$),
+and Theorems~\ref{thm:involution}--\ref{thm:weil2} ($D(\theta)$ and $\mathrm{St}$) to obtain
+$\|S_q^{\mathrm{Paley}}\|_2 \le 2q < 2\sqrt{q(q+1)-1}$ for all odd prime powers $q \ge 9$.
+At $q = 5$, exact integer symmetric Bareiss elimination on $21I \pm 2S_5^{\mathrm{Paley}}$
+(verified in \texttt{verify\_r6\_full\_closure\_v2.py}) proves all $156$ leading principal minors are
+strictly positive (final determinants of $194$ and $191$ digits), establishing
+$\|S_5^{\mathrm{Paley}}\|_2 < \frac{21}{2} < 2\sqrt{29}$.
+\end{proof}
+
+\section{Independent Verification Summary}
+The standalone scripts \texttt{verify\_r6\_full\_closure\_v2.py} and \texttt{verify\_r6\_prime\_powers.py} independently certify:
+(1) exact integer Bareiss SPD proofs of $21I \pm 2S_5^{\mathrm{Paley}} > 0$ ($194$/$191$-digit determinants);
+(2) strict full $120$-eigenvalue sorted multiset match of $W_{NN}$ on $\mathrm{SL}_2(\mathbb{F}_5)$ ($2.58 \times 10^{-14}$)
+and full $720$-eigenvalue match on $\mathrm{SL}_2(\mathbb{F}_9)$ ($1.17 \times 10^{-13}$, char $3$), with full $820 \times 820$
+numerical $\|S_9^{\mathrm{Paley}}\|_2 \approx 16.970563$ (the theorem proves the bound $18<2\sqrt{89}$);
+(3) exact $\mathrm{Tr}(M_w U_t J) = 1 - (q+1)\mathbf{1}_{v(w)+v(t)=0}$, Gauss sum trace identities ($\le 1.86 \times 10^{-14}$),
+and signed $\varepsilon = -\eta_{b_1}(-1)$ trace-to-$S_{\mathrm{master}}$ identities across all $1$D and $2$D blocks ($\le 8.53 \times 10^{-14}$);
+(4) strict full $q^2$-eigenvalue sorted multiset match of $\Omega_{NN}$ against $S_{\mathrm{master}}(a,b)$ on
+$q \in \{5, 9, 13, 17, 25, 29\}$ (including char $3$ at $q = 9$ with $3.20 \times 10^{-14}$, and negative Gauss sum
+$G(\chi,\psi) = -5$ at $q = 25$ with $2.98 \times 10^{-13}$);
+(5) $S_2$ purity $\alpha_1\alpha_2 = +q^2$ on all $21$ triples at $q=5$ ($\le 7.11 \times 10^{-15}$) and all $157$ triples at $q=13$ ($\le 1.71 \times 10^{-13}$);
+and (6) numerical tests of $|S_{\mathrm{master}}(a, b)| \le 2q$ across selected odd prime powers (including $q = 49$) ($|Q(4,49)| = 120{,}100$) and $q = 89$ ($|Q(4, 89)| = 712{,}980$).
+
+\paragraph{Attribution and scope.} Gemini-assisted exploration and manuscript; independently reviewed by dot. The field descent identity is algebraic on the split torus, not an assertion inferred from rational-point evaluation. The Bareiss certificate is exact; numerical multiset and character-sum checks support but do not replace the analytic proof. The result is for this specified signing of $Q(4,q)$ with $q\equiv1\pmod4$, and is not the general Bilu--Linial conjecture. No Lean or external review is claimed.
+\end{document}

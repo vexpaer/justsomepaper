@@ -96,12 +96,12 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
   have htargetL_anti : Antitone targetL := by
     intro a b hab
     simp only [targetL]
-    split_ifs with ha hb hb
+    split_ifs with hb ha ha
     · exact mul_le_mul_of_nonneg_left (hlam_anti (Fin.mk_le_mk.mpr hab)) (by positivity)
+    · omega
     · have h1 : 0 ≤ (2 / D) * lam ⟨a.1, ha⟩ := mul_nonneg (by positivity) (hlam_nn _)
       have h2 : 0 ≤ (2 / D) * lam ⟨2 ^ n - 1 - b.1, by omega⟩ := mul_nonneg (by positivity) (hlam_nn _)
       linarith
-    · omega
     · exact neg_le_neg (mul_le_mul_of_nonneg_left
         (hlam_anti (Fin.mk_le_mk.mpr (by omega))) (by positivity))
   -- Build a bijection between Fin (2^n) and QN n realizing targetL as diagL ∘ eL'
@@ -112,7 +112,10 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
     rw [← mul_neg, ← Finset.sum_neg_distrib]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
-    cases hxk : x k <;> simp [hxk]
+    by_cases hxk : x k = true
+    · simp [hxk]
+    · have hxf : x k = false := Bool.eq_false_iff.mpr hxk
+      simp [hxf]
   let pickPos : { x : QN n // x ⟨0, hn⟩ = false } → QN n := fun u =>
     if 0 ≤ diagL u.1 then u.1 else complQN u.1
   have hpick_val : ∀ u, diagL (pickPos u) =

@@ -804,13 +804,19 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
           refine ⟨fun i => w (k.succAbove i), Finset.mem_univ _, ?_⟩
           funext j
           by_cases hjk : j = k
-          · subst hjk; exact (hins_k _).trans hwk0.symm
+          · subst hjk; exact (hins_k (fun i => w (j.succAbove i))).trans hwk0.symm
           · obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hjk
-            exact hins_succ _ i
+            exact hins_succ (fun i => w (k.succAbove i)) i
         · intro w3 _
-          suffices htr_eq3 : (rho3 * pauliN 3 w3).trace = (R * pauli4 (insW w3)).trace by
+          suffices htr_eq3 : (R * pauli4 (insW w3)).trace = (rho3 * pauliN 3 w3).trace by
             rw [htr_eq3]
-          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+          have htr_lhs : (R * pauli4 (insW w3)).trace =
+              ∑ x : Q4, ∑ z : Q4, R x z * pauli4 (insW w3) z x := by
+            rw [Matrix.trace]; exact Finset.sum_congr rfl fun x _ => Matrix.mul_apply _ _ x x
+          have htr_rhs : (rho3 * pauliN 3 w3).trace =
+              ∑ y0 : Fin 3 → Bool, ∑ y : Fin 3 → Bool, rho3 y0 y * pauliN 3 w3 y y0 := by
+            rw [Matrix.trace]; exact Finset.sum_congr rfl fun y0 _ => Matrix.mul_apply _ _ y0 y0
+          rw [htr_lhs, htr_rhs]
           rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun y0 _ => ?_
@@ -1586,7 +1592,9 @@ theorem thm1_corner_compression_permuted (P : M4)
   dsimp only
   let b : Fin 4 → Bool := fun k => decide (sgn k = -1)
   have hb_sign : ∀ k : Fin 4, (if b k then (-1 : ℝ) else 1) = sgn k := fun k => by
-    rcases hsgn k with h | h <;> simp [b, h] <;> norm_num
+    rcases hsgn k with h | h
+    · simp [b, h]; norm_num
+    · simp [b, h]
   let σ : Q4 ≃ Q4 := signedPermQ4 π b
   let P' : M4 := fun x y => P (σ x) (σ y)
   have hP'H : P'ᴴ = P' := by
@@ -1783,7 +1791,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           · subst h; simp
           · simp [h]
         rw [Finset.sum_eq_single (e16 fx)]
-        · rw [hpauliX, ite_eq_left.mpr (fun h => absurd hfx h), mul_one]
+        · rw [hpauliX, if_pos hfx, mul_one]
         · intro z _ hz; rw [hpauliX, ← hfx]; simp [hz]
         · intro h; exact absurd (Finset.mem_univ _) h
       simp_rw [hterm]
@@ -1852,7 +1860,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           · subst h; simp
           · simp [h]
         rw [Finset.sum_eq_single (e16 fx)]
-        · rw [hpauliY, ite_eq_left.mpr (fun h => absurd hfx h)]; rfl
+        · rw [hpauliY, if_pos hfx]; rfl
         · intro z _ hz; rw [hpauliY, ← hfx]; simp [hz]
         · intro h; exact absurd (Finset.mem_univ _) h
       simp_rw [hterm]
@@ -1946,7 +1954,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           rw [Complex.ofReal_prod]
           refine Finset.prod_congr rfl fun k _ => by
             simp only [e16, Equiv.coe_fn_mk]
-            rcases hcb : ParityConditionedRigidity.cubeBit x k with _ | _ <;> simp [hcb]
+            split_ifs <;> simp
         rw [hps, Complex.re_ofReal_mul]
       · intro z _ hz; rw [hdiag4]; simp [Ne.symm hz]
       · intro h; exact absurd (Finset.mem_univ _) h
@@ -1972,7 +1980,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
       rw [Finset.sum_eq_single (e16 x)]
       · rw [pauliSite4_Z_apply]; simp only [↓reduceIte]
         simp only [P16, e16, Equiv.coe_fn_mk, ParityConditionedRigidity.zVec]
-        rcases hcb : ParityConditionedRigidity.cubeBit x k with _ | _ <;> simp [hcb]
+        split_ifs <;> simp
       · intro z _ hz; rw [pauliSite4_Z_apply]; simp [hz]
       · intro h; exact absurd (Finset.mem_univ _) h
     have hreZ : ((P * pauliSiteN 4 k 3).trace).re =

@@ -1023,11 +1023,11 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
       refine ⟨(k, ⟨(w k).1 - 1, by have := (w k).isLt; omega⟩), Finset.mem_univ _, ?_⟩
       ext j
       by_cases hjk : j = k
-      · subst hjk; simp only [f, Function.update_self]; apply Fin.ext; dsimp; omega
+      · subst hjk; simp only [f, Function.update_self]; omega
       · simp only [f, Function.update_of_ne hjk]
         by_contra hne
         have : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) :=
-          Finset.mem_filter.mpr ⟨Finset.mem_univ j, Ne.symm hne⟩
+          Finset.mem_filter.mpr ⟨Finset.mem_univ j, fun h0 => hne (congrArg Fin.val h0.symm)⟩
         rw [hk, Finset.mem_singleton] at this
         exact hjk this
     · intro p _; rfl

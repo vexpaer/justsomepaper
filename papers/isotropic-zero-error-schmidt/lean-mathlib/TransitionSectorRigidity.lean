@@ -506,6 +506,7 @@ private lemma sum_bool_sign_eq (δ : Fin 3 → Bool) :
     rw [hk]
     simp
 
+set_option maxHeartbeats 800000 in
 private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 → Bool) :
     (∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2, (‖swapProj u v ε x y‖ ^ 2 : ℂ)) =
     (1 / 8 : ℂ) * ∑ δ : Fin 3 → Bool,
@@ -548,7 +549,6 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
       apply Finset.prod_congr rfl; intro k _
       cases ε k <;> cases δ₁ k <;> cases δ₂ k <;> simp
     rw [← hxor_prod]
-    simp only [star_mul']
     ring
   simp_rw [hstep1, ← Finset.mul_sum]
   have hreidx : ∀ (δ₁ δ₂ : Fin 3 → Bool),
@@ -568,10 +568,10 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
     rw [← Fintype.sum_prod_type', ← Fintype.sum_prod_type']
     refine Fintype.sum_equiv e _ _ (fun p => ?_)
     dsimp [e]
-    rw [swapMask_invol, swapMask_invol, swapMask_xor, swapMask_xor]
-    have hcomm : (fun k => xor (δ₂ k) (δ₁ k)) = (fun k => xor (δ₁ k) (δ₂ k)) := by
-      ext k; exact Bool.xor_comm _ _
-    rw [hcomm]
+    rw [swapMask_xor, swapMask_xor]
+    have hxx : (fun k => xor (xor (δ₁ k) (δ₂ k)) (δ₁ k)) = δ₂ := by
+      funext k; cases δ₁ k <;> cases δ₂ k <;> rfl
+    rw [hxx]
   have hswap_sum : ∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2,
       ∑ δ₁ : Fin 3 → Bool, ∑ δ₂ : Fin 3 → Bool,
       (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
@@ -658,6 +658,7 @@ private lemma swapExpect_allTrue (u v : (Fin 3 → Fin 2) → ℂ) :
     ring
   rw [hfac, mul_star_self_eq]
 
+set_option maxHeartbeats 800000 in
 private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin 3) :
     ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)), ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2 =
     (2 * (∑ x, ∑ y, star (u x * v y) *
@@ -1027,6 +1028,7 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
 for any unit 3-qubit vectors `u, v ∈ ℂ⁸`, let `o = |⟨u, v⟩|²` and `τ = |⟨u, Θ v⟩|²`.
 Then `o + τ ≤ 1`, `s₀(uv*) = o`, `s₂(uv*) = 4(1 - τ) - o`, `s₀ + s₁ + s₂ + s₃ = 8`,
 and `s₁(uv*) ≤ 2 + o + τ ≤ 3`. -/
+set_option maxHeartbeats 800000 in
 theorem lemma1_transition_sector_bounds
     (u v : (Fin 3 → Fin 2) → ℂ)
     (hu : ip3 u u = 1) (hv : ip3 v v = 1) :

@@ -96,6 +96,51 @@ theorem real_two_block_overlap_realization {a b : ℝ}
 def realProj {n : ℕ} (v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j => v i * v j
 
+private lemma realProj_mul_realProj {n : ℕ} (u v : Fin n → ℝ) :
+    realProj u * realProj v = (∑ k, u k * v k) • Matrix.of (fun i j => u i * v j) := by
+  ext i j
+  simp only [realProj, Matrix.mul_apply, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul,
+    Finset.sum_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  ring
+
+private lemma realProj_mul_self {n : ℕ} {v : Fin n → ℝ} (hv : ∑ k, v k * v k = 1) :
+    realProj v * realProj v = realProj v := by
+  rw [realProj_mul_realProj, hv, one_smul]
+  rfl
+
+private lemma realProj_mul_orth {n : ℕ} {u v : Fin n → ℝ} (huv : ∑ k, u k * v k = 0) :
+    realProj u * realProj v = 0 := by
+  rw [realProj_mul_realProj, huv, zero_smul]
+
+private lemma realProj_add_idem {n : ℕ} {u v : Fin n → ℝ}
+    (hu : ∑ k, u k * u k = 1) (hv : ∑ k, v k * v k = 1)
+    (huv : ∑ k, u k * v k = 0) :
+    (realProj u + realProj v) * (realProj u + realProj v) = realProj u + realProj v := by
+  have hvu : ∑ k, v k * u k = 0 := by
+    rw [← huv]
+    refine Finset.sum_congr rfl fun k _ => mul_comm _ _
+  rw [add_mul, mul_add, mul_add, realProj_mul_self hu, realProj_mul_self hv,
+    realProj_mul_orth huv, realProj_mul_orth hvu, add_zero, zero_add]
+
+private lemma trace_realProj {n : ℕ} (v : Fin n → ℝ) :
+    Matrix.trace (realProj v) = ∑ k, v k * v k := by
+  simp [realProj, Matrix.trace, Matrix.diag]
+
+private lemma trace_realProj_mul_realProj {n : ℕ} (u v : Fin n → ℝ) :
+    Matrix.trace (realProj u * realProj v) = (∑ k, u k * v k) ^ 2 := by
+  rw [realProj_mul_realProj, Matrix.trace_smul, smul_eq_mul]
+  simp only [Matrix.trace, Matrix.diag, Matrix.of_apply, sq]
+
+private lemma conj_realProj {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) :
+    M * realProj v * M.transpose = realProj (M.mulVec v) := by
+  ext i j
+  simp only [realProj, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply,
+    Matrix.mulVec, dotProduct, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+  ring
+
 /-- Explicit 4×4 Kramers symplectic matrix `T = diag([[0,-1],[1,0]], [[0,-1],[1,0]])`. -/
 def kramersT : Matrix (Fin 4) (Fin 4) ℝ :=
   !![0, -1, 0, 0;
@@ -128,83 +173,88 @@ theorem kramers_four_block_overlap_realization {a b : ℝ}
     Matrix.trace Q = 2 ∧ Matrix.trace P1 = 1 ∧ Matrix.trace P = 2 ∧
     Matrix.trace (P1 * Q) = a ∧ Matrix.trace (P1 * Qt) = b ∧
     Matrix.trace (P * Q) = 2 * a ∧ Matrix.trace (P * Qt) = 2 * b := by
-  dsimp only
-  have hA : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha0
-  have hA2 : Real.sqrt (1 - a) ^ 2 = 1 - a := Real.sq_sqrt (by linarith)
-  have hB : Real.sqrt b ^ 2 = b := Real.sq_sqrt hb0
-  have hB2 : Real.sqrt (1 - b) ^ 2 = 1 - b := Real.sq_sqrt (by linarith)
-  have hAA : Real.sqrt a * Real.sqrt a = a := by nlinarith [hA]
-  have hA2A2 : Real.sqrt (1 - a) * Real.sqrt (1 - a) = 1 - a := by nlinarith [hA2]
-  have hBB : Real.sqrt b * Real.sqrt b = b := by nlinarith [hB]
-  have hB2B2 : Real.sqrt (1 - b) * Real.sqrt (1 - b) = 1 - b := by nlinarith [hB2]
-  have hρδ : (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) ^ 2 +
-      (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) ^ 2 = 1 := by
-    have h1 : (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) ^ 2 +
-        (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) ^ 2 =
-        (Real.sqrt a ^ 2 + Real.sqrt (1 - a) ^ 2) *
-        (Real.sqrt b ^ 2 + Real.sqrt (1 - b) ^ 2) := by ring
-    rw [h1, hA, hA2, hB, hB2]
-    ring
+  intro A A2 B B2 ρ δ q1 q2 p1 p2 Q Qt P1 P
+  have hA : A ^ 2 = a := Real.sq_sqrt ha0
+  have hA2 : A2 ^ 2 = 1 - a := Real.sq_sqrt (by linarith)
+  have hB : B ^ 2 = b := Real.sq_sqrt hb0
+  have hB2 : B2 ^ 2 = 1 - b := Real.sq_sqrt (by linarith)
+  have hρδ : ρ ^ 2 + δ ^ 2 = 1 := by
+    have h1 : ρ ^ 2 + δ ^ 2 = (A ^ 2 + A2 ^ 2) * (B ^ 2 + B2 ^ 2) := by
+      dsimp only [ρ, δ]; ring
+    rw [h1, hA, hA2, hB, hB2]; ring
+  have hq1 : ∑ k : Fin 4, q1 k * q1 k = 1 := by
+    simp [q1, Fin.sum_univ_four]
+  have hq2 : ∑ k : Fin 4, q2 k * q2 k = 1 := by
+    simp [q2, Fin.sum_univ_four]; nlinarith [hρδ]
+  have hq12 : ∑ k : Fin 4, q1 k * q2 k = 0 := by
+    simp [q1, q2, Fin.sum_univ_four]
+  have hp1 : ∑ k : Fin 4, p1 k * p1 k = 1 := by
+    simp [p1, Fin.sum_univ_four]; nlinarith [hA, hA2]
+  have hp2 : ∑ k : Fin 4, p2 k * p2 k = 1 := by
+    simp [p2, Fin.sum_univ_four]; nlinarith [hB, hB2]
+  have hp12 : ∑ k : Fin 4, p1 k * p2 k = 0 := by
+    simp [p1, p2, Fin.sum_univ_four]
+  have hQt_eq : Qt = realProj (kramersT.mulVec q1) + realProj (kramersT.mulVec q2) := by
+    dsimp only [Qt, Q]
+    rw [mul_add, add_mul, conj_realProj, conj_realProj]
+  have hp1q1 : ∑ k : Fin 4, p1 k * q1 k = A := by
+    simp [p1, q1, Fin.sum_univ_four]
+  have hp1q2 : ∑ k : Fin 4, p1 k * q2 k = 0 := by
+    simp [p1, q2, Fin.sum_univ_four]
+  have hp2q1 : ∑ k : Fin 4, p2 k * q1 k = 0 := by
+    simp [p2, q1, Fin.sum_univ_four]
+  have hp2q2 : ∑ k : Fin 4, p2 k * q2 k = A := by
+    simp only [p2, q2, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val]
+    have h1 : 0 * 0 + B * ρ + -B2 * -δ + 0 * 0 = (B ^ 2 + B2 ^ 2) * A := by
+      dsimp only [ρ, δ]; ring
+    rw [h1, hB, hB2]; ring
+  have hp1Tq1 : ∑ k : Fin 4, p1 k * (kramersT.mulVec q1) k = 0 := by
+    simp [p1, q1, kramersT, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  have hp1Tq2 : ∑ k : Fin 4, p1 k * (kramersT.mulVec q2) k = -B := by
+    simp only [p1, q2, kramersT, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    have h1 : A * (0 * 0 + -1 * ρ + 0 * -δ + 0 * 0) + 0 * (1 * 0 + 0 * ρ + 0 * -δ + 0 * 0) +
+        0 * (0 * 0 + 0 * ρ + 0 * -δ + -1 * 0) + -A2 * (0 * 0 + 0 * ρ + 1 * -δ + 0 * 0) =
+        -(A ^ 2 + A2 ^ 2) * B := by
+      dsimp only [ρ, δ]; ring
+    rw [h1, hA, hA2]; ring
+  have hp2Tq1 : ∑ k : Fin 4, p2 k * (kramersT.mulVec q1) k = B := by
+    simp [p2, q1, kramersT, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  have hp2Tq2 : ∑ k : Fin 4, p2 k * (kramersT.mulVec q2) k = 0 := by
+    simp [p2, q2, kramersT, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [kramersT, Matrix.mul_apply, Fin.sum_univ_four]
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [realProj, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith [hρδ]
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [realProj, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith [hAA, hA2A2]
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [realProj, Matrix.mul_apply, Fin.sum_univ_four] <;> nlinarith [hAA, hA2A2, hBB, hB2B2]
-  · simp [realProj, Matrix.trace, Matrix.diag, Fin.sum_univ_four]
-    nlinarith [hρδ]
-  · simp [realProj, Matrix.trace, Matrix.diag, Fin.sum_univ_four]
-    nlinarith [hAA, hA2A2]
-  · simp [realProj, Matrix.trace, Matrix.diag, Fin.sum_univ_four]
-    nlinarith [hAA, hA2A2, hBB, hB2B2]
-  · simp [realProj, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_four]
-    nlinarith [hAA]
-  · simp [realProj, kramersT, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_four]
-    have key : Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-        Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-        Real.sqrt b := by
-      have h1 : Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-          Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-          (Real.sqrt a ^ 2 + Real.sqrt (1 - a) ^ 2) * Real.sqrt b := by ring
-      rw [h1, hA, hA2]
-      ring
-    have keysq : (Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-        Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b)) ^ 2 = b := by
-      rw [key, hB]
-    nlinarith [keysq]
-  · simp [realProj, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_four]
-    have key2 : Real.sqrt b * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) +
-        Real.sqrt (1 - b) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-        Real.sqrt a := by
-      have h1 : Real.sqrt b * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) +
-          Real.sqrt (1 - b) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-          (Real.sqrt b ^ 2 + Real.sqrt (1 - b) ^ 2) * Real.sqrt a := by ring
-      rw [h1, hB, hB2]
-      ring
-    have key2sq : (Real.sqrt b * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) +
-        Real.sqrt (1 - b) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b)) ^ 2 = a := by
-      rw [key2, hA]
-    nlinarith [hAA, key2sq]
-  · simp [realProj, kramersT, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_four]
-    have key : Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-        Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-        Real.sqrt b := by
-      have h1 : Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-          Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b) =
-          (Real.sqrt a ^ 2 + Real.sqrt (1 - a) ^ 2) * Real.sqrt b := by ring
-      rw [h1, hA, hA2]
-      ring
-    have keysq : (Real.sqrt a * (Real.sqrt a * Real.sqrt b + Real.sqrt (1 - a) * Real.sqrt (1 - b)) -
-        Real.sqrt (1 - a) * (Real.sqrt a * Real.sqrt (1 - b) - Real.sqrt (1 - a) * Real.sqrt b)) ^ 2 = b := by
-      rw [key, hB]
-    nlinarith [hBB, keysq]
+  · exact realProj_add_idem hq1 hq2 hq12
+  · exact realProj_mul_self hp1
+  · exact realProj_add_idem hp1 hp2 hp12
+  · dsimp only [Q]; rw [Matrix.trace_add, trace_realProj, trace_realProj, hq1, hq2]; norm_num
+  · dsimp only [P1]; rw [trace_realProj, hp1]
+  · dsimp only [P, P1]; rw [Matrix.trace_add, trace_realProj, trace_realProj, hp1, hp2]; norm_num
+  · dsimp only [P1, Q]
+    rw [mul_add, Matrix.trace_add, trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      hp1q1, hp1q2, hA]
+    ring
+  · rw [hQt_eq]
+    dsimp only [P1]
+    rw [mul_add, Matrix.trace_add, trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      hp1Tq1, hp1Tq2]
+    nlinarith [hB]
+  · dsimp only [P, P1, Q]
+    rw [add_mul, mul_add, mul_add, Matrix.trace_add, Matrix.trace_add, Matrix.trace_add,
+      trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      hp1q1, hp1q2, hp2q1, hp2q2, hA]
+    ring
+  · rw [hQt_eq]
+    dsimp only [P, P1]
+    rw [add_mul, mul_add, mul_add, Matrix.trace_add, Matrix.trace_add, Matrix.trace_add,
+      trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      trace_realProj_mul_realProj, trace_realProj_mul_realProj,
+      hp1Tq1, hp1Tq2, hp2Tq1, hp2Tq2]
+    nlinarith [hB]
 
 /-- **Theorem 1 (Minkowski sum equals parity-truncated square)**:
 For `r ≥ 1`, the Minkowski sum `[0, r - 1]² + {(a₀, b₀) ≥ 0 : a₀ + b₀ ≤ 1}` is
@@ -244,13 +294,13 @@ theorem minkowski_truncated_square_iff {r u v : ℝ} (hr : 1 ≤ r) :
     refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **Theorem 1 (Odd-rank necessity bound `u + v ≤ 2r - 1`)**:
-When `r ≥ 1` and the spin-flip principal cosine lists `ρ, τ : Fin r → [0, 1]` each have
-at least one zero (here index `r - 1`), the rearrangement bound `u + v ≤ r + ∑ ρᵢ τᵢ`
+When `r ≥ 1` and the spin-flip principal cosine lists `ρ, τ : Fin r → [0, 1]` have
+at least one zero entry, the rearrangement bound `u + v ≤ r + ∑ ρᵢ τᵢ`
 forces `u + v ≤ 2 r - 1`. -/
 theorem odd_rank_even_overlap_upper {r : ℕ} (hr : 1 ≤ r)
     {ρ τ : Fin r → ℝ} {u v : ℝ}
     (hρ0 : ∀ i, 0 ≤ ρ i) (hρ1 : ∀ i, ρ i ≤ 1)
-    (hτ0 : ∀ i, 0 ≤ τ i) (hτ1 : ∀ i, τ i ≤ 1)
+    (hτ1 : ∀ i, τ i ≤ 1)
     (hzero : ∃ i0 : Fin r, ρ i0 = 0 ∨ τ i0 = 0)
     (hrearr : u + v ≤ (r : ℝ) + ∑ i : Fin r, ρ i * τ i) :
     u + v ≤ 2 * (r : ℝ) - 1 := by
@@ -264,7 +314,7 @@ theorem odd_rank_even_overlap_upper {r : ℕ} (hr : 1 ≤ r)
       · simp [hρ]
       · simp [hτ]
     · simp only [h, ↓reduceIte]
-      nlinarith [hρ0 i, hρ1 i, hτ0 i, hτ1 i]
+      nlinarith [hρ0 i, hρ1 i, hτ1 i]
   have hsum : ∑ i : Fin r, ρ i * τ i ≤ ∑ i : Fin r, (if i = i0 then (0 : ℝ) else 1) :=
     Finset.sum_le_sum fun i _ => hterm i
   have hite : ∑ i : Fin r, (if i = i0 then (0 : ℝ) else 1) = (r : ℝ) - 1 := by
@@ -290,8 +340,8 @@ noncomputable def blockX (ρ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 For any principal cosine `ρ ∈ [0, 1]` and real direction `(c, d)`,
 `X_Q` anticommutes with `Y_Q - I`, `X_Q² = Y_Q (2 I - Y_Q)`,
 `(c (Y_Q - I) + d X_Q)² = (c² ρ² + d² (1 - ρ²)) I`, and the characteristic polynomial
-of `H = c Y_Q + d X_Q` is `(λ - c)² - (c² ρ² + d² (1 - ρ²))`. -/
-theorem principal_block_directional_eigenvalues {ρ c d λ : ℝ}
+of `H = c Y_Q + d X_Q` is `(lam - c)² - (c² ρ² + d² (1 - ρ²))`. -/
+theorem principal_block_directional_eigenvalues {ρ c d lam : ℝ}
     (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
     let Y := blockY ρ
     let X := blockX ρ
@@ -302,7 +352,7 @@ theorem principal_block_directional_eigenvalues {ρ c d λ : ℝ}
     (c • (Y - I2) + d • X) * (c • (Y - I2) + d • X) =
       (c ^ 2 * ρ ^ 2 + d ^ 2 * (1 - ρ ^ 2)) • I2 ∧
     Matrix.trace H = 2 * c ∧
-    Matrix.det (λ • I2 - H) = (λ - c) ^ 2 - (c ^ 2 * ρ ^ 2 + d ^ 2 * (1 - ρ ^ 2)) := by
+    Matrix.det (lam • I2 - H) = (lam - c) ^ 2 - (c ^ 2 * ρ ^ 2 + d ^ 2 * (1 - ρ ^ 2)) := by
   dsimp only
   have hsq : Real.sqrt (1 - ρ ^ 2) ^ 2 = 1 - ρ ^ 2 := Real.sq_sqrt (by nlinarith)
   have hmul : Real.sqrt (1 - ρ ^ 2) * Real.sqrt (1 - ρ ^ 2) = 1 - ρ ^ 2 := by nlinarith [hsq]
@@ -344,6 +394,7 @@ private lemma hermParam_isHermitian {m : ℕ} (X : Fin m → Fin m → ℝ) :
     · have hne : j ≠ i := Ne.symm hij
       have hlt' : j < i := lt_of_le_of_ne (not_lt.mp hlt) hne
       simp [hij, hlt, hne, hlt']
+      ring
 
 private lemma hermParam_eq_zero_iff {m : ℕ} (X : Fin m → Fin m → ℝ) :
     hermParam X = 0 ↔ X = 0 := by
@@ -361,8 +412,7 @@ private lemma hermParam_eq_zero_iff {m : ℕ} (X : Fin m → Fin m → ℝ) :
         have hre := congr_arg Complex.re hij
         simp at hre
         exact hre
-      · have hji : j < i := lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm heq)
-        simp only [heq, ↓reduceIte, hlt] at hij
+      · simp only [heq, ↓reduceIte, hlt] at hij
         have him := congr_arg Complex.im hij
         simp at him
         exact him
@@ -375,7 +425,7 @@ private lemma hermParam_eq_zero_iff {m : ℕ} (X : Fin m → Fin m → ℝ) :
 `m × m` Hermitian matrices has real dimension `m² ≥ 4 > 3`, so any 3 real linear constraints
 (trace and two observable expectations) admit a nonzero Hermitian perturbation `H = hermParam X ≠ 0`
 in their joint kernel.
-(b) A single strictly fractional eigenvalue `0 < λ < 1` cannot sum with an integer `k` to an
+(b) A single strictly fractional eigenvalue `0 < lam < 1` cannot sum with an integer `k` to an
 integer trace `r`.
 Thus every extreme point of a nonempty two-observable trace-`r` contraction fiber has all
 eigenvalues in `{0, 1}` (is a projection). -/
@@ -383,7 +433,7 @@ theorem two_observable_fiber_extreme_is_projection :
     (∀ (m : ℕ) (_ : 2 ≤ m) (L : (Fin m → Fin m → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)),
       ∃ X : Fin m → Fin m → ℝ,
         hermParam X ≠ 0 ∧ (hermParam X).IsHermitian ∧ L X = 0) ∧
-    (∀ (k r : ℤ) (λ : ℝ), 0 < λ → λ < 1 → (k : ℝ) + λ ≠ (r : ℝ)) := by
+    (∀ (k r : ℤ) (lam : ℝ), 0 < lam → lam < 1 → (k : ℝ) + lam ≠ (r : ℝ)) := by
   constructor
   · intro m hm L
     have hdom : Module.finrank ℝ (Fin m → Fin m → ℝ) = m * m := by
@@ -405,8 +455,8 @@ theorem two_observable_fiber_extreme_is_projection :
     obtain ⟨X, hXmem, hXne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker_ne
     refine ⟨X, ?_, hermParam_isHermitian X, hXmem⟩
     rwa [ne_eq, hermParam_eq_zero_iff]
-  · intro k r λ hλ0 hλ1 heq
-    have h1 : (r - k : ℤ) = (λ : ℝ) := by push_cast; linarith
+  · intro k r lam hlam0 hlam1 heq
+    have h1 : ((r - k : ℤ) : ℝ) = lam := by push_cast; linarith
     have hgt : (0 : ℤ) < r - k := by exact_mod_cast (by linarith : (0 : ℝ) < ((r - k : ℤ) : ℝ))
     have hlt : r - k < (1 : ℤ) := by exact_mod_cast (by linarith : ((r - k : ℤ) : ℝ) < (1 : ℝ))
     omega
@@ -414,7 +464,7 @@ theorem two_observable_fiber_extreme_is_projection :
 /-- **Equation (2) (Three-qubit ranks `(1, 4)` curved support)**:
 For `D = 8`, `r = 1`, `s = 4`, `c ≥ |d|`, and largest principal cosine `w ∈ [0, 1]`,
 the Ky Fan support formula `(D/2) λ₁ - c r s` simplifies identically to
-`4 √(d² + (c² - d²) w²)`, and is bounded by `4 |d| + 2 (c² - d²) w² / |d|` when `d ≠ 0`. -/
+`4 √(d² + (c² - d²) w²)`, and is bounded by `4 d + 2 (c² - d²) w² / d` when `d > 0`. -/
 theorem threeQubit_rank14_curved_support {c d w : ℝ}
     (hc : |d| ≤ c) (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
     (8 : ℝ) / 2 * (c + Real.sqrt (c ^ 2 * w ^ 2 + d ^ 2 * (1 - w ^ 2))) - c * 1 * 4 =
@@ -427,7 +477,6 @@ theorem threeQubit_rank14_curved_support {c d w : ℝ}
   have hc2 : d ^ 2 ≤ c ^ 2 := by
     have habs : |d| ^ 2 ≤ c ^ 2 := by nlinarith [abs_nonneg d]
     rwa [sq_abs] at habs
-  have hnonneg : 0 ≤ d ^ 2 + (c ^ 2 - d ^ 2) * w ^ 2 := by nlinarith [sq_nonneg w]
   have hrhs_nonneg : 0 ≤ d + (c ^ 2 - d ^ 2) * w ^ 2 / (2 * d) := by
     have hnum : 0 ≤ (c ^ 2 - d ^ 2) * w ^ 2 := mul_nonneg (by linarith) (sq_nonneg w)
     have hdiv : 0 ≤ (c ^ 2 - d ^ 2) * w ^ 2 / (2 * d) := div_nonneg hnum (by linarith)
@@ -441,6 +490,8 @@ theorem threeQubit_rank14_curved_support {c d w : ℝ}
       field_simp
       ring
     nlinarith [sq_nonneg ((c ^ 2 - d ^ 2) * w ^ 2 / (2 * d))]
+  have hmul4 : 4 * (d + (c ^ 2 - d ^ 2) * w ^ 2 / (2 * d)) =
+      4 * d + 2 * (c ^ 2 - d ^ 2) * w ^ 2 / d := by ring
   linarith
 
 /-- **Equation (3) (Three-qubit ranks `(2, 3)` curved support)**:
@@ -480,7 +531,7 @@ theorem general_psi_walsh_expansion_and_penalty
     (hsum : 0 < α + β + γ) (hγab : α + β ≤ γ)
     (hcP : 0 ≤ cP) (hcQ : 0 ≤ cQ) (hx3 : x3 ≤ Real.sqrt (cP * cQ)) :
     let A1 := (r - s) ^ 2 + (oP - cP) + (oQ - cQ) + 2 * (O - x3)
-    let A3 := (hP - oP) + (hQ - oQ) - 2 * E + cP + cQ - 2 * x3
+    let A3 := (hP - oP) + (hQ - oQ) - 2 * E + cP + cQ + 2 * x3
     let A4 := cP + cQ - 2 * x3
     psiWeighted α β γ A1 A3 A4 =
       α * (r - s) ^ 2 - β * (hP + hQ) + (α + β) * (oP + oQ)
@@ -491,7 +542,7 @@ theorem general_psi_walsh_expansion_and_penalty
   dsimp only
   have h1 : psiWeighted α β γ
       ((r - s) ^ 2 + (oP - cP) + (oQ - cQ) + 2 * (O - x3))
-      ((hP - oP) + (hQ - oQ) - 2 * E + cP + cQ - 2 * x3)
+      ((hP - oP) + (hQ - oQ) - 2 * E + cP + cQ + 2 * x3)
       (cP + cQ - 2 * x3) =
       α * (r - s) ^ 2 - β * (hP + hQ) + (α + β) * (oP + oQ)
       - (α + β + γ) * (cP + cQ) + 2 * β * E + 2 * α * O
@@ -511,7 +562,8 @@ theorem general_psi_walsh_expansion_and_penalty
         ((α + β + γ) * Real.sqrt cQ - (γ - α - β) * Real.sqrt cP) ^ 2 / (α + β + γ) := by
       have hne : α + β + γ ≠ 0 := ne_of_gt hsum
       field_simp
-      nlinarith [hsqP, hsqQ]
+      rw [← hsqP, ← hsqQ]
+      ring
     have hnonneg : 0 ≤ ((α + β + γ) * Real.sqrt cQ - (γ - α - β) * Real.sqrt cP) ^ 2 / (α + β + γ) :=
       div_nonneg (sq_nonneg _) (le_of_lt hsum)
     linarith
@@ -525,7 +577,8 @@ theorem general_psi_walsh_expansion_and_penalty
         ((α + β + γ) * Real.sqrt cP - (γ - α - β) * Real.sqrt cQ) ^ 2 / (α + β + γ) := by
       have hne : α + β + γ ≠ 0 := ne_of_gt hsum
       field_simp
-      nlinarith [hsqP, hsqQ]
+      rw [← hsqP, ← hsqQ]
+      ring
     have hnonneg : 0 ≤ ((α + β + γ) * Real.sqrt cP - (γ - α - β) * Real.sqrt cQ) ^ 2 / (α + β + γ) :=
       div_nonneg (sq_nonneg _) (le_of_lt hsum)
     linarith
@@ -591,7 +644,11 @@ theorem general_integer_witness_bound
         field_simp
         ring
       rw [hident]
-      exact div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg w]) (le_of_lt hα)
+      have hnum : 4 * (α + β) * (β - 3 * α) * w ^ 2 ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (by nlinarith) (sq_nonneg w)
+      exact div_nonpos_of_nonpos_of_nonneg hnum (le_of_lt hα)
+    have hmul4 : 4 * (2 * α + (β ^ 2 - α ^ 2) * w ^ 2 / α) =
+        8 * α + 4 * (β ^ 2 - α ^ 2) * w ^ 2 / α := by ring
     have h14 : α * (1 - 4 : ℝ) ^ 2 - β * (7 + 16 : ℝ) + (α + β) * (4 + (16 - 8 * w ^ 2)) -
         witnessK α β γ * cP + (2 * β * E + 2 * α * O) ≤ 37 * α - 3 * β - witnessK α β γ := by
       linarith
@@ -610,8 +667,13 @@ theorem general_integer_witness_bound
         linarith
       have hmul : (2 * witnessK α β γ + 8 * (β ^ 2 - α ^ 2) / α - 8 * (α + β)) * u ^ 2 ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg h1 (sq_nonneg u)
+      have hrew : (2 * witnessK α β γ + 8 * (β ^ 2 - α ^ 2) / α - 8 * (α + β)) * u ^ 2 =
+          2 * witnessK α β γ * u ^ 2 + 8 * (β ^ 2 - α ^ 2) * u ^ 2 / α - 8 * (α + β) * u ^ 2 := by
+        ring
       linarith
     have hv_term : 0 ≤ 8 * (α + β) * v ^ 2 := by nlinarith [sq_nonneg v]
+    have hmul8 : 8 * (2 * α + (β ^ 2 - α ^ 2) * u ^ 2 / α) =
+        16 * α + 8 * (β ^ 2 - α ^ 2) * u ^ 2 / α := by ring
     have h23 : α * (2 - 3 : ℝ) ^ 2 - β * (12 + 15 : ℝ) +
         (α + β) * ((8 - 8 * v ^ 2) + (12 - 8 * u ^ 2)) -
         witnessK α β γ * cQ + (2 * β * E + 2 * α * O) ≤ 37 * α - 3 * β - witnessK α β γ := by
@@ -624,9 +686,11 @@ theorem general_integer_witness_bound
         (α * (0 - 5 : ℝ) ^ 2 - β * (0 + 15 : ℝ) + (α + β) * (4 + 8 * t ^ 2) -
           (α + β + γ) * (2 * t - 1) ^ 2) =
         4 * (1 - t) * (2 * (α + β) * (1 - t) + (3 * (α + β) - γ) * t) := by ring
+    have hpos : 0 ≤ 4 * (1 - t) * (2 * (α + β) * (1 - t) + (3 * (α + β) - γ) * t) :=
+      mul_nonneg (by linarith) (add_nonneg (by nlinarith) (by nlinarith))
     have h05 : α * (0 - 5 : ℝ) ^ 2 - β * (0 + 15 : ℝ) + (α + β) * (4 + 8 * t ^ 2) -
         (α + β + γ) * cQ ≤ 36 * α - 4 * β - γ := by
-      nlinarith
+      linarith
     exact le_trans h05 (le_max_right _ _)
 
 /-- **Theorem 3 (Sharpened `(20, 24, 107)` witness bound `U = 82036/151 < 544`)**:
@@ -656,6 +720,7 @@ theorem sharpened_psi_20_24_107_all_patterns :
     norm_num
   have hgen := general_integer_witness_bound (α := 20) (β := 24) (γ := 107)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by rw [hK]; norm_num)
+  dsimp only at hgen
   rw [hmax] at hgen
   exact ⟨hK, hmax, by norm_num, hgen.1, hgen.2.1, hgen.2.2⟩
 
@@ -692,19 +757,18 @@ theorem bell_endpoint_f_interval_and_targets {f : ℝ}
   dsimp only
   have hlo : (74767439 : ℝ) / 10 ^ 8 < f := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h4 : (2 * f) ^ 4 ≤ (2 * ((74767439 : ℝ) / 10 ^ 8)) ^ 4 :=
       pow_le_pow_left₀ (by linarith) (by linarith) 4
     have hnum : (2 * ((74767439 : ℝ) / 10 ^ 8)) ^ 4 < 5 := by norm_num
     linarith
   have hhi : f < (74767440 : ℝ) / 10 ^ 8 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h4 : (2 * ((74767440 : ℝ) / 10 ^ 8)) ^ 4 ≤ (2 * f) ^ 4 :=
       pow_le_pow_left₀ (by norm_num) (by linarith) 4
     have hnum : (5 : ℝ) < (2 * ((74767440 : ℝ) / 10 ^ 8)) ^ 4 := by norm_num
     linarith
-  have hf1 : f < 1 := by linarith
   have h1m_lo : 1 - (74767440 : ℝ) / 10 ^ 8 < 1 - f := by linarith
   have h1m_hi : 1 - f < 1 - (74767439 : ℝ) / 10 ^ 8 := by linarith
   have hA1 : 320 * ((74767439 : ℝ) / 10 ^ 8) ^ 3 * (1 - (74767440 : ℝ) / 10 ^ 8) <

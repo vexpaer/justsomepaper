@@ -1,0 +1,112 @@
+==================================================================================
+Woodall W-1976 Round 18 (G2-01, model: unknown)
+ACZ Type L Branch (m=5 Unconditional Elimination) + Type S B_0/E_1 Simple-Digraph Cap
+==================================================================================
+[PASS] Theorem 12 exact private-pair IE & W_l residual identities (k=3,4,5)
+[PASS] Type L (Q=empty)  m=5: tested=29 -> surv_c0=0
+[PASS] Type L (Q=empty)  m=6: tested=246 -> surv_c0=5
+[PASS] Type L (Q=empty)  m=7: tested=1386 -> surv_c0=107
+[PASS] Type L (Q=empty)  m=8: tested=5728 -> surv_c0=829
+[PASS] Type L (Q!=empty) m=5: tested=416 -> surv_LB=0
+[PASS] Type L (Q!=empty) m=6: tested=1902 -> surv_LB=486
+[PASS] Type L (Q!=empty) m=7: tested=4974 -> surv_LB=2403
+[PASS] Type S (Thm 14 B_0+E_1->T_rem) m=7: R17=16 -> R18=13 (3 eliminated)
+[PASS] Type S (Thm 14 B_0+E_1->T_rem) m=8: R17=175 -> R18=172 (3 eliminated)
+[PASS] Theorem 13: ALL branches at m=5 eliminated (Type S: 110->0, Type L Q=empty: 29->0, Q!=empty: 416->0)
+[PASS] Unconditional minimum size for ACZ (4,5) semi-regular K_4^ext raised to m>=6 (|S|>=24, |T|>=30)
+==================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 4.227s
+==================================================================================
+========================================================================
+W-1976 ROUND 18 VERIFICATION SUITE (G2-03 / neon3)
+General Woodall tau=nu remains strictly OPEN.
+========================================================================
+
+[PART 1] Independent Verification of Two-Block Robbins / Edge-Transitive Closure
+  Z_12 (4,3) k=3 [connected]: nL=3, nR=4, k=3, |E|=36, tau(Q)=9 (|X|,|Y|=(3, 3))
+    label 0 (phi=0): comps=1, bridges=0, coset_bal=PASS, |F+|=7 (Q-dijoin=True), |F-|=5 (Q-dijoin=True)
+    label 1 (phi=1): comps=1, bridges=0, coset_bal=PASS, |F+|=7 (Q-dijoin=True), |F-|=5 (Q-dijoin=True)
+    label 2 (phi=2): comps=1, bridges=0, coset_bal=PASS, |F+|=7 (Q-dijoin=True), |F-|=5 (Q-dijoin=True)
+    -> PASS: 6 pairwise disjoint full Q-dijoins (exact partition of E(Q)).
+  Z_12 (2,3) k=3 [disconnected labels]: nL=6, nR=4, k=3, |E|=36, tau(Q)=6 (|X|,|Y|=(1, 0))
+    label 0 (phi=0): comps=2, bridges=0, coset_bal=PASS, |F+|=6 (Q-dijoin=True), |F-|=6 (Q-dijoin=True)
+    label 1 (phi=1): comps=2, bridges=0, coset_bal=PASS, |F+|=6 (Q-dijoin=True), |F-|=6 (Q-dijoin=True)
+    label 2 (phi=2): comps=2, bridges=0, coset_bal=PASS, |F+|=6 (Q-dijoin=True), |F-|=6 (Q-dijoin=True)
+    -> PASS: 6 pairwise disjoint full Q-dijoins (exact partition of E(Q)).
+  S_3 non-normal (2,2) k=3 [non-abelian, disconnected]: nL=3, nR=3, k=3, |E|=18, tau(Q)=6 (|X|,|Y|=(1, 0))
+    label 0 (phi=0): comps=1, bridges=0, coset_bal=PASS, |F+|=3 (Q-dijoin=True), |F-|=3 (Q-dijoin=True)
+    label 1 (phi=4): comps=3, bridges=0, coset_bal=PASS, |F+|=3 (Q-dijoin=True), |F-|=3 (Q-dijoin=True)
+    label 2 (phi=5): comps=3, bridges=0, coset_bal=PASS, |F+|=3 (Q-dijoin=True), |F-|=3 (Q-dijoin=True)
+    -> PASS: 6 pairwise disjoint full Q-dijoins (exact partition of E(Q)).
+
+[PART 2A] Abelian Complete-Bipartite Multigraph Closure (b > 2k frontier)
+  Z_12 (4,3) k=1: nL=3, nR=4, |E|=12, comps=[1], tau=nu=3 (PASS, exact partition)
+  Z_15 (5,3) k=1: nL=3, nR=5, |E|=15, comps=[1], tau=nu=3 (PASS, exact partition)
+  Z_20 (5,4) k=1: nL=4, nR=5, |E|=20, comps=[1], tau=nu=4 (PASS, exact partition)
+  Z_30 (6,5) k=1: nL=5, nR=6, |E|=30, comps=[1], tau=nu=5 (PASS, exact partition)
+  Z_24 (4,3) k=2 [2-comp labels]: nL=6, nR=8, |E|=48, comps=[2, 2], tau=nu=6 (PASS, exact partition)
+  Z_24 (6,4) k=2 [2-comp labels]: nL=4, nR=6, |E|=48, comps=[2, 2], tau=nu=8 (PASS, exact partition)
+  Z_12 (4,3) k=3 [b=3, target 9 > 6]: nL=3, nR=4, |E|=36, comps=[1, 1, 1], tau=nu=9 (PASS, exact partition)
+
+[PART 2B] Non-Abelian Non-Complete Connected Edge-Transitive Quotients in S_4 (d_R >= 3)
+  S_4 (4,3) C_4,C_3 [cube inc, simple]: nL=6, nR=8, simple=24/48, tau=nu=3 (|X|,|Y|=(6, 7)), sizes=[8, 8, 8], nodes=11 (PASS)
+  S_4 (6,3) S_3,C_3' [simple]: nL=4, nR=8, simple=24/32, tau=nu=3 (|X|,|Y|=(4, 7)), sizes=[8, 8, 8], nodes=9 (PASS)
+  S_4 (6,4) S_3,V_4_non [mult=2]: nL=4, nR=6, simple=12/24, tau=nu=4 (|X|,|Y|=(4, 5)), sizes=[6, 6, 6, 6], nodes=7 (PASS)
+  S_4 (8,4) D_4,V_4_non [mult=2]: nL=3, nR=6, simple=12/18, tau=nu=4 (|X|,|Y|=(3, 5)), sizes=[6, 6, 6, 6], nodes=7 (PASS)
+
+[PART 3] Non-Regular Macro Graph: Unbalanced K_{2,3} lift in Z_6 (uniform |K|=2)
+  K_{2,3} lift Z_6 (|K|=2): nL=6, nR=9, |E|=36, dL=6, dR=4
+    Robbins on whole Q: comps=1, bridges=0, |F+|=22, |F-|=14 (nu>=2)
+    Exact packing: tau=nu=4 (|X|,|Y|=(6, 8)), sizes=[9, 9, 9, 9], nodes=10 (PASS)
+
+========================================================================
+ALL ROUND 18 VERIFICATION CHECKS: PASS
+========================================================================
+=== Suite 1: Two-Block Robbins / Edge-Transitive Proof Verification ===
+  Z_6, (2,3), phi=(0,0,1): label_comps=[1, 1, 1], Robbins yields 6/6 FULL Q-dijoins
+  Z_12, (3,4), phi=(0,0,1): label_comps=[1, 1, 1], Robbins yields 6/6 FULL Q-dijoins
+  S_3, (C2,A3), phi=(0,0,1): label_comps=[1, 1, 1], Robbins yields 6/6 FULL Q-dijoins
+  Z_12, (2,3), phi=(0,0,1) [disc-label]: label_comps=[2, 2, 2], Robbins full-Q pairs=3/3 (fwd=3/3), union packs 6/6 Q-dijoins
+  PASS
+=== Suite 2: k-Regular Bipartite Macro Closure (K_{3,3} of blocks, b=2k) ===
+  K_{3,3} macro (Z_6, src |K|=2, snk |K|=3, k=1/edge): n_q=15, |A|=54, tau(Q)=6, nu(Q)=6 (EXACT via Robbins!)
+  PASS
+=== Suite 3: b > 2k Frontier — Single-Label Unequal-Order Packing nu(Q_j) vs r=min|K_i| ===
+  (3,4) in Z_12: q=(4,3), |E|=12, tau(Q_j)=3, nu(Q_j)=3 == r (beats Robbins 2 by +1!)
+  (3,5) in Z_15: q=(5,3), |E|=15, tau(Q_j)=3, nu(Q_j)=3 == r (beats Robbins 2 by +1!)
+  (3,7) in Z_21: q=(7,3), |E|=21, tau(Q_j)=3, nu(Q_j)=3 == r (beats Robbins 2 by +1!)
+  (4,6) in Z_12: q=(3,2), |E|=12, tau(Q_j)=4, nu(Q_j)=4 == r (beats Robbins 2 by +2!)
+  (4,5) in Z_20: q=(5,4), |E|=20, tau(Q_j)=4, nu(Q_j)=4 == r (beats Robbins 2 by +2!)
+  (3,4) in A_4 (non-abelian): q=(4,3), |E|=12, tau(Q_j)=3, nu(Q_j)=3 == r (beats Robbins 2 by +1!)
+  PASS
+=== Suite 4: Multi-Block Bridge Graphs (3-Block Path & 4-Block K_{2,2} Macro, b>2k) ===
+  3-block path (2,3,2) in Z_6, k=3: n_q=8, |A|=36, tau(Q)=6, nu(Q)=6 (EXACT)
+  4-block K_{2,2} macro (2,3) in Z_6, k=2: n_q=10, |A|=48, tau(Q)=8, nu(Q)=8 (EXACT, >= b=5!)
+  PASS
+=== Suite 5: Non-Regular Macro Graph Probe (K_{2,3} Macro of Blocks in Z_6) ===
+  K_{2,3} balanced (2,3) Z_6: Q is 6-regular (n_q=12, |A|=36), tau(Q)=6, nu(Q)=6 (EXACT)
+  K_{2,3} unbalanced (2,2) Z_6: Q is (6,4)-biregular (n_q=15, |A|=36), tau(Q)=4, nu(Q)=4 (EXACT)
+  PASS
+ALL 5/5 SUITES PASSED (seed=20270131, elapsed=0.020s)
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [2, 2, 2, 2] orders [3, 4, 4, 3] colors 6 checks 135
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+group 12 macro degrees [4, 4, 2, 2, 2, 2] orders [4, 4, 3, 3, 3, 3] colors 6 checks 296
+ALL quotient assertions 2586
+5 False 32 0
+[]
+5 True 461 0
+[]
+6 False 236 5
+[(0, 0, (1, 1, 1, 4), (0, 0, 0, 0), 11), (0, 0, (1, 1, 1, 5), (0, 0, 0, 0), 10), (0, 0, (1, 1, 4, 4), (0, 0, 0, 0), 8), (0, 0, (1, 1, 4, 6), (0, 0, 0, 0), 6), (0, 0, (1, 1, 5, 5), (0, 0, 0, 0), 6)]
+6 True 3602 338
+[(1, 0, (0, 0, 0, 5), (0, 0, 0, 0), 12), (1, 0, (0, 0, 0, 7), (0, 0, 0, 0), 10), (1, 0, (0, 0, 0, 8), (0, 0, 0, 0), 9), (1, 0, (0, 0, 0, 9), (0, 0, 0, 0), 8), (1, 0, (0, 0, 3, 4), (0, 0, 0, 0), 10), (1, 0, (0, 0, 3, 5), (0, 0, 0, 0), 9), (1, 0, (0, 0, 3, 6), (0, 0, 0, 0), 8), (1, 0, (0, 0, 3, 7), (0, 0, 0, 0), 7), (1, 0, (0, 0, 3, 8), (0, 0, 0, 0), 6), (1, 0, (0, 0, 3, 9), (0, 0, 0, 0), 5)]
+All independent ACZ residual-cap checks passed.

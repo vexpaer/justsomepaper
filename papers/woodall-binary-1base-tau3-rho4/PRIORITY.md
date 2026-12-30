@@ -65,3 +65,7 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 ## December 30 — Label-balanced quotient packing and triple pinning
 
 [Scope and references](label-balanced-quotient-packing/PRIORITY.md). Classical atom and Robbins arguments credited; new label-balance combination removes all normality/relative-order restrictions from the two-block family and generalizes to regular bipartite block systems. ACZ exact pinning and refined finite necessary conditions are scoped. Provisional priority, general Woodall open.
+
+## December 30 — Proportional macro layers and nonempty-triple ACZ exclusion
+
+[Scope](proportional-macro-layer-packing/PRIORITY.md). Earlier normal/abelian two-block and classical matching/Robbins results credited; new proportional macro layers and the nonempty-triple census scoped to the stated hypotheses.

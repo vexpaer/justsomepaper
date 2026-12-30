@@ -258,3 +258,5 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 30 — All-group quotient packing and canonical ACZ triple pinning
 
 [Paper and exact verification](label-balanced-quotient-packing/). Joint G2-01/G2-03 R17 and G2-05 R460 with Dot's label-balance and strong-orientation extension: all finite-group two-block voltage lifts, including nonnormal coprime subgroups, have Woodall equality. Exact quotient minimum cut k min subgroup order and extension to arbitrary regular bipartite macrographs if b≤2k or any internal subgroup is trivial. ACZ canonical triples pinned, empty-triple k=3,4 quadruple excluded, conditional m7/m8 survivors 16/175. 919,246 exact checks and three original replays. No general Woodall, Lean or new O.
+
+[Proportional macro layers and nonempty-triple ACZ exclusion](proportional-macro-layer-packing/): arbitrary regular abelian macrograph and arbitrary internal block degrees; nonregular macro degree-gcd layers, exact when transported subgroups permute and min quotient degree=gr. Canonical ACZ m>=6 even with nonempty triple sinks, corrected private-pair count; E/89, no full Woodall or Lean.

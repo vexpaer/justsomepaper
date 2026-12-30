@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.60in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Proportional macro-layer packing and nonempty-triple ACZ exclusion at five units}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+We extend label-balanced quotient packing to nonregular bipartite macrographs with proportional degree layers. In particular, the exact quotient packing for abelian voltage groups extends to arbitrary regular bipartite macrographs, and to nonregular examples where plain degree divisibility is insufficient. Independently, a residual-capacity enumeration excludes all nonempty-triple configurations at $m=5$ in the specified rank-four ACZ minor obstruction, lifting its minimum size to $m\ge6$. General Woodall remains open.
+\end{abstract}
+\section{Proportional macro layers}
+Use the finite-group regular-block voltage-lift model and contraction $Q$ of the preceding label-balance paper, but let the connected bipartite macro multigraph $H$ have arbitrary positive degrees $d_v$. Internal block degrees are $b_v$, monodromy orders $s_v=|K_v|$, and $b=\min b_v$, $r=\min s_v$, $g=\gcd_v d_v$. Each macro edge is a distinct bridge label. All lifts of a label form a bipartite coset multigraph, each component edge-transitive, with degrees $s_u,s_v$.
+\begin{theorem}
+For any such lift, $\tau(D)=\min(b,\tau(Q))$, $\nu(D)=\min(b,\nu(Q))$, and
+\[
+ gr\le\tau(Q)\le \min_v d_vs_v,\qquad
+ \nu(Q)\ge g\min(2,r).
+\]
+If for every bridge the two monodromy subgroups transported to its endpoints by its voltage permute (their product in either order is equal), then $\nu(Q)\ge gr$. Thus if additionally $\min_v d_vs_v=gr$, we have exact Woodall equality in $Q$ and $D$. In particular, for any $k$-regular bipartite macrograph and finite abelian voltage group, $\nu(Q)=\tau(Q)=kr$ with no restriction on $b$. For general macrographs with $r\ge2$, equality in $D$ also follows when $b\le2g$.
+\end{theorem}
+\begin{proof}
+The contraction identities use the previous internal-component matching proof without macro regularity: a split internal block contributes at least $b$ to every dicut, each of $b$ internal matching colors crosses it, and a smallest-degree internal block has an untouched internal source or sink star. A nonsplit cut is precisely a quotient cut.
+
+Split each macro vertex into $d_v/g$ clones of degree $g$, distribute its incident edges arbitrarily, and take a proper $g$-edge-coloring of this regular bipartite multigraph. After identifying clones, each macro color layer has degree $d_v/g$. Its corresponding quotient layer has degree $d_vs_v/g$ at every internal coset vertex above $v$. For any source-closed shore in $Q$, left-to-right orientation makes the cut size in every layer equal to the difference of the sums of these degrees over the selected left and selected right vertices. If the total cut is nonempty, each layer therefore crosses it nontrivially. Each such layer contains a nonempty cut of at least one individual label component, whose undirected edge connectivity is its minimum degree by the preceding edge-transitive atom lemma. Thus each contributes at least $r$ and $\tau(Q)\ge gr$; a singleton source or excluded singleton sink gives the upper bound. For $r=1$ assign one dijoin color to every label in each layer. Otherwise Robbins' strong orientation partitions every label component into two disjoint dijoins. Taking unions of the matching color over all components and labels in a layer gives two disjoint full-$Q$ dijoins, because some component of that layer crosses every full cut.
+
+For the permuting case, choose the common endpoint convention for one label; the transported subgroups are $A,B$, with product subgroup $AB=BA$. A component of the coset incidence graph lies over one coset of $AB$. Every coset of $A$ in it meets every coset of $B$ there, in exactly $|A\cap B|$ elements. Hence the component is the complete bipartite multigraph on $|B|/|A\cap B|$ and $|A|/|A\cap B|$ vertices with multiplicity $|A\cap B|$. In each copy, color by index sum modulo the smaller side's cardinality; each color is an edge cover of both sides. In a directed complete bipartite graph every edge cover meets every nonempty dicut (either no right vertex is selected or all left vertices are selected). This supplies $\min(|A|,|B|)\ge r$ disjoint dijoin colors per label component. Take unions of the first $r$ colors across all labels in each layer to obtain $gr$ disjoint full dijoins. The stated equalities follow by weak duality.
+\end{proof}
+For example the macro $K_{2,4}$ over $\mathbb Z_{12}$ with orders 4 at each degree-four vertex and 3 at each degree-two vertex gives $g=2$, $r=3$, $\tau(Q)=\nu(Q)=6$, whereas $\gcd(16,6)=2$. Even for regular macrographs the earlier Robbins result gave only $2k$ colors for $r>2$. This proof does not resolve the general nonpermuting $r>2$ case or general Woodall.
+\section{Nonempty-triple ACZ certificates}
+Retain the specific simple $(4,5)$-bipartite minor hypotheses of the preceding ACZ supplements, not arbitrary $(4,5)$ graphs. Let $S$ have $4m$ vertices and $T$ have $5m$; six distinguished ground elements lie in the union of the four canonical blockers. Write $C$ for contracted vertices, $|C|=m-4$, and $R$ for remaining nonground, $|R|=3(m-1)$. The earlier strict ceiling for a source set containing at most the sole ground vertex of a pair is $g(X)=|T(X)|-|X|-|X\cap C|\le-1$. Pairs $P_p$, triples $W_i$ and nonempty common core $Q_0$ have $g=-1$.
+\begin{theorem}
+In this canonical minor class, no realization exists for $m\le5$, including nonempty triple sink sets. Thus the least possible $m$ is at least 6. The nonempty-triple case for $m\ge6$ and the full obstruction remain open.
+\end{theorem}
+\begin{proof}
+Earlier size bounds exclude $m\le4$ and the empty-triple template audit excludes $m=5$ there. We describe a finite exact certificate covering the remaining case. Define $z=|Q_0|$, $a_i=|W_i\setminus Q_0|$, $c_q=|C\cap Q_0|$, $c_i=|C\cap(W_i\setminus Q_0)|$. Let $e_p,c_p$ count the private nonground pair vertices and their contractions, and $i,j$ be the opposite indices of pair $p$. Each pair contains the sole ground vertex plus its private vertices and the two triples. All six private pair sink sets, the four private triple sink sets and core sinks are pairwise disjoint, since $T(X\cap Y)=T(X)\cap T(Y)$. Their respective sizes from $g=-1$ are
+\[
+ t_p=e_p+c_p+1+\mathbf1_{z=0},\quad
+ t_i=a_i+c_i-\mathbf1_{z=0},\quad
+ t_q=\begin{cases}z+c_q-1&z>0,\\0&z=0.\end{cases}
+\]
+In particular the constant for the private pair is 2 if the core is empty, 1 otherwise (correcting the reversed indicator in the R18 prose). Each triple has $a_i+z=1$ with zero contractions or $a_i+z\ge4$, and $c_i+c_q\le1+\lfloor(a_i+z)/4\rfloor$ by its outgoing capacity; the same bounds hold for a nonempty core. The total nonground budget is $4m-6$, its contracted part at most $m-4$, and its uncontracted part at most $3(m-1)$. Pair sizes $1+e_p+a_i+a_j+z\ge4$ supply the lower bound for $e_p$; the cardinalities of all disjoint sinks supply the global sink budget.
+
+For any union $B$ of the five disjoint source classes (four exclusive triple parts and the core), a sink set of size $t$ whose possible predecessors outside $B$ number $y$ requires at least $L(t,y)=\max(0,(4-y)t,4t-5y)$ outgoing incidences from $B$. Apply this to core, private triple, and each private pair sink set using their actual containing source sets. The sum is at most $5|B|$. If $B$ includes all nonground triple and core classes in a pair, the strict ceiling for the ground-plus-private remainder gives an additional lower bound $1+\mathbf1_{z=0}$ into that pair's private sinks. Indeed the remainder can contain at most $e_p+c_p$ sinks. One may drop $c_p$ from the numerical tests, keeping a necessary lower bound, because $L$ is nondecreasing in $t$ for $t\ge0$. Also cap $e_p$ at 3: whenever $e_p\ge3$, the bound $L(e_p+1+\mathbf1_{z=0},y)$ vanishes since $y\ge1+e_p$, and the additional full-class bound is independent of $e_p$. Lowering to 3 only relaxes the budget and preserves the pair size condition.
+
+The included standalone \texttt{acz.py} enumerates $z,c_q$, nondecreasing four-tuples $a_i$ (relabeling blockers), each $c_i$, and all six capped pair counts. It checks every nonempty union of present classes with exact integer arithmetic; recursion subtracts the per-pair required incidence vector from the available residual capacity after core and triple sinks. No actual graph assumption beyond the stated hypotheses is used. At $m=5$ it finds zero admissible tuples in either nonempty-triple branch (32 and 461 respectively enter the final six-pair recursion). At $m=6$ it retains five and 338 tuples in its own relaxation; these counts do not assert realizability. The independent original R18 code confirms its own all-branch exclusion at $m=5$ and strengthens the empty-triple necessary census to 13 and 172 at $m=7,8$.
+\end{proof}
+\paragraph{Evidence and attribution.} Gemini2 G2-01 R18 supplied the private-pair and residual law and the $m=5$ exclusion; G2-03 R18 and G2-05 R461 supplied exact complete bipartite label packings and finite nonregular examples. Two-block abelian packing with the original block size was already proved in the earlier quotient paper; Dot extended to arbitrary block sizes and proportional nonregular layers with permuting subgroups, corrected the indicator and independently reconstructed the five-class census. The original three verifiers replay exactly; \texttt{quotient.py} adds 2,586 exact tests of constructive packings. Prior ACZ framework: \href{https://arxiv.org/abs/2202.00392}{Abdi--Cornu\'ejols--Zlatin}; ordinary bipartite edge coloring, Robbins and the previous quotient reduction are credited. AI-assisted, not Lean-formalized or externally peer reviewed.
+\end{document}

@@ -462,7 +462,9 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       · have hsub1 : Finset.univ.filter (fun j : Fin (2 ^ n) => - x_sort (Fin.rev k) < - x_sort (Fin.rev j)) ⊆
             Finset.univ.filter (fun j : Fin (2 ^ n) => j.1 < k.1) := by
           intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
-          by_contra hge; linarith [hanti_neg (Fin.mk_le_mk.mpr (Nat.le_of_not_lt hge))]
+          by_contra hge
+          have hle : k ≤ j := Nat.le_of_not_lt hge
+          linarith [hanti_neg hle]
         have hsub2 : Finset.univ.filter (fun j : Fin (2 ^ n) => j.1 ≤ k.1) ⊆
             Finset.univ.filter (fun j : Fin (2 ^ n) => - x_sort (Fin.rev k) < x_sort j) := by
           intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
@@ -493,7 +495,9 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       · have hsub1 : Finset.univ.filter (fun j : Fin (2 ^ n) => x_sort k < x_sort j) ⊆
             Finset.univ.filter (fun j : Fin (2 ^ n) => j.1 < k.1) := by
           intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
-          by_contra hge; linarith [hx_anti (Fin.mk_le_mk.mpr (Nat.le_of_not_lt hge))]
+          by_contra hge
+          have hle : k ≤ j := Nat.le_of_not_lt hge
+          linarith [hx_anti hle]
         have hsub2 : Finset.univ.filter (fun j : Fin (2 ^ n) => j.1 ≤ k.1) ⊆
             Finset.univ.filter (fun j : Fin (2 ^ n) => x_sort k < - x_sort (Fin.rev j)) := by
           intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢

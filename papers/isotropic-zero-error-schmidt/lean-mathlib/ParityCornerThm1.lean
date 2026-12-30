@@ -99,6 +99,27 @@ private lemma sqrt_mul_add_sqrt_mul_le (a1 a2 b1 b2 : ℝ)
   rw [← Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
   exact Real.sqrt_le_sqrt hsq
 
+private lemma bool_ext_split (a b : Bool) (r : ℝ) :
+    (if (!decide ((!a && !b) = true)) = true then r else 0) =
+      ((if (!a && b) = true then r else 0) + (if (a && !b) = true then r else 0)) +
+        (if (a && b) = true then r else 0) := by
+  cases a <;> cases b <;> simp
+
+private lemma maskMat_conjTranspose_eq (f : Q4 → Q4 → Bool) (M : M4)
+    (hf : ∀ x y, f y x = f x y) (hMH : Mᴴ = M) :
+    (maskMat f M)ᴴ = maskMat f M := by
+  ext x y
+  have hM : star (M y x) = M x y := by
+    have h := congr_fun (congr_fun hMH x) y
+    simpa [Matrix.conjTranspose_apply] using h
+  simp only [Matrix.conjTranspose_apply, maskMat, hf y x]
+  split_ifs <;> simp [hM]
+
+private lemma trace_sub_mul_sub (X A X' A' : M4) :
+    ((X - A) * (X' - A')).trace =
+      (X * X').trace - (X * A').trace - (A * X').trace + (A * A').trace := by
+  rw [sub_mul, mul_sub, mul_sub, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub]; ring
+
 set_option maxHeartbeats 2400000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
@@ -447,7 +468,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
         rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
-        simp only [isCore, isBlk01, isBlk10, isBlk11]; cases x 0 <;> cases x 1 <;> simp
+        simp only [isCore, isBlk01, isBlk10, isBlk11]
+        exact bool_ext_split (x 0) (x 1) (Q x x).re
       linarith [h1, hq_ext_sum]
     have hB_half : hsNormSq B = 2 * ∑ x : Q4, ∑ y : Q4,
         if (!isCore x && isCore y) = true then ‖Q x y‖ ^ 2 else 0 := by
@@ -872,23 +894,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
   -- Bound `pauliEnergy Sodd T ≤ 16 * (lam + δ * pm)` via `spinFlipN 4`
   have hETo : pauliEnergy Sodd T ≤ 16 * (lam + δ * pm) := by
     have hTH : Tᴴ = T := by
-      ext x y
-      have hq : star (Q y x) = Q x y := by
-        have h := congr_fun (congr_fun hQH x) y
-        simpa [Matrix.conjTranspose_apply] using h
-      simp only [Matrix.conjTranspose_apply, T, T00, Xmat, maskMat, Matrix.add_apply,
-        Matrix.sub_apply, cornerP0, Matrix.diagonal_apply, isCore, Bool.and_eq_true,
-        Bool.not_eq_true']
-      by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
-        by_cases hxy : x = y
-      · subst hxy; simp [hx, hq]
-      · simp [hx, hy, hxy, Ne.symm hxy, hq]
-      · simp [hx, hy, hq]
-      · simp [hx, hy, hq]
-      · subst hxy; simp [hx, hy, hq]
-      · simp [hx, hy, hq]
-      · subst hxy; simp [hx, hq]
-      · simp [hx, hy, hq]
+      dsimp only [T, T00, Xmat]
+      rw [Matrix.conjTranspose_add,
+        maskMat_conjTranspose_eq _ _ (fun x y => Bool.and_comm _ _)
+          (by rw [Matrix.conjTranspose_sub, hQH, hc0.1]),
+        maskMat_conjTranspose_eq _ _ (fun x y => Bool.and_comm _ _) hQH]
     have hTsp_H : (spinFlipN 4 T)ᴴ = spinFlipN 4 T := by
       unfold spinFlipN
       have hYH : (Y_all 4)ᴴ = Y_all 4 := pauliN_herm 4 _
@@ -1126,6 +1136,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hAX_entry : ∀ x y : Q4, isCore x = true → isCore y = true →
           spinFlipN 4 Xmat y x = spinFlipN 4 (G3ᴴ * G3) y x := by
         intro x y hx hy
+        rw [hQ33_eq]
         unfold spinFlipN
         simp only [Matrix.mul_apply, Matrix.transpose_apply]
         refine Finset.sum_congr rfl fun u _ => ?_
@@ -1138,7 +1149,6 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           · refine congrArg (Y_all 4 y v * ·) ?_
             have hu := hY_entry u x hY2
             have hv := hY_entry y v hY1
-            rw [hQ33_eq]
             simp only [Xmat, maskMat, isCore, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hx hy ⊢
             have hu0 : u 0 = true := by
               have h0 := hu 0; rw [hx.1] at h0; simpa using h0.symm
@@ -1156,7 +1166,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         · rw [hAX_entry x y hxy.1 hxy.2]
         · have hA0 : Amat x y = 0 := by
             simp only [Amat, T00, maskMat, Matrix.neg_apply, Bool.and_eq_true]
-            rw [if_neg hxy, neg_zero]
+            simp [hxy]
           rw [hA0, zero_mul, zero_mul]
       have hXA_eq : (Xmat * spinFlipN 4 Amat).trace = (Amat * spinFlipN 4 Xmat).trace := by
         unfold spinFlipN
@@ -1184,7 +1194,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         have hAtr : ((GAᴴ * GA).trace).re = δ := by
           rw [← hA_psd]
           simp only [Amat, T00, maskMat, Matrix.neg_apply, Matrix.sub_apply, Matrix.trace,
-            Matrix.diag_apply, Complex.re_sum, cornerP0, Matrix.diagonal_apply]
+            Matrix.diag_apply, Complex.re_sum, cornerP0, Matrix.diagonal_apply, ↓reduceIte]
           have h1' : ∑ x : Q4, (-(if (isCore x && isCore x) = true then
               Q x x - (if x 0 = false ∧ x 1 = false then (1 : ℂ) else 0) else 0)).re =
               4 - q00 := by
@@ -1208,8 +1218,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           (Xmat * spinFlipN 4 Xmat).trace - 2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace := by
         have hsf_sub : spinFlipN 4 T = spinFlipN 4 Xmat - spinFlipN 4 Amat := by
           rw [hT_sub]; unfold spinFlipN; rw [Matrix.transpose_sub, mul_sub, sub_mul]
-        rw [hT_sub, hsf_sub, sub_mul, mul_sub, mul_sub, Matrix.trace_sub, Matrix.trace_sub,
-          Matrix.trace_sub, hAA0, hXA_eq, hAX_eq]; ring
+        rw [hT_sub, hsf_sub, trace_sub_mul_sub, hAA0, hXA_eq, hAX_eq]; ring
       rw [hexp, Complex.sub_re]
       have h2re : (2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re =
           2 * ((Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re := by simp [Complex.mul_re]

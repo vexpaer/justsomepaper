@@ -50,7 +50,7 @@ theorem sos_certificate_small_m0_and_three_regimes
     have hA3_term : 0 ≤ betaVal * A3 := mul_nonneg (le_of_lt hbeta_pos) hA3_nn
     linarith
   -- Branch 2: m2 + m3 ≤ m0, so G_rank5_closed m0 m1 m2 m3 ≤ A3!
-  · push_neg at hm0_small
+  · push Not at hm0_small
     have hG_le : G_rank5_closed m0 m1 m2 m3 ≤ A3 := hG (le_of_lt hm0_small)
     -- Change to orthogonal coordinates: t = 8 - (m0 + m1), d = m0 - m1, p = m2 + m3, r = m2 - m3
     set t : ℝ := 8 - (m0 + m1)
@@ -103,7 +103,7 @@ theorem sos_certificate_small_m0_and_three_regimes
           betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p) / 8) - gammaVal * q ^ 2) := by
         rw [hid1]; positivity
       nlinarith
-    · push_neg at hpt
+    · push Not at hpt
       have hpmt : 0 ≤ p - t := by linarith
       by_cases hrt : r ≤ t
       · -- Case 2: r ≤ t < p (exact rational degree-2 SOS+RLT identity)
@@ -130,7 +130,7 @@ theorem sos_certificate_small_m0_and_three_regimes
           rw [hid2]; positivity
         nlinarith
       · -- Case 3: t < r ≤ p (exact rational degree-2 SOS+RLT identity)
-        push_neg at hrt
+        push Not at hrt
         have hrmt : 0 ≤ r - t := by linarith
         have hG_lb : (3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p + (p - t) ^ 2 + (r - t) ^ 2) / 8 ≤
             G_rank5_closed m0 m1 m2 m3 := by
@@ -345,7 +345,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
           · subst hxy; simp [pauli4, pauli1]
           · simp only [pauli4, Matrix.one_apply, hxy, ↓reduceIte]
             have hex : ∃ k : Fin 4, x k ≠ y k := by
-              by_contra hall; push_neg at hall; exact hxy (funext hall)
+              by_contra hall; push Not at hall; exact hxy (funext hall)
             rcases hex with ⟨k, hk⟩
             exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1, hk])
         rw [htr, h01, Matrix.conjTranspose_one, Matrix.one_mul, hPtr]
@@ -460,7 +460,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
                 rw [Finset.sum_comm]
               rw [h1, hPH, hP2, hPtr]
             have hMP : ∑ x : Q4, ∑ y : Q4, star (M x y) * P x y = star (hsInner P M) := by
-              unfold hsInner; simp only [map_sum, star_mul', star_star]
+              unfold hsInner; simp only [star_sum, star_mul', star_star]
               refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => mul_comm _ _
             have hPM' : ∑ x : Q4, ∑ y : Q4, star (P x y) * M x y = hsInner P M := rfl
             rw [hMM, hPP, hMP, hPM']
@@ -614,7 +614,7 @@ theorem thm_improved_two_sided_support_obstruction {ι : Type*} [DecidableEq ι]
           have hcert : S_prof (PL i) + 16 * c1 * hsNormSq ((1 - PL i) * Ep p0 (PL i)) ≥ T_cert ∨
               S_prof (PR i) + 16 * c1 * hsNormSq ((1 - PR i) * Ep p0 (PR i)) ≥ T_cert := by
             by_contra h
-            push_neg at h
+            push Not at h
             exact hnotboth h
           exact two_sided_support_certificate_eq3 (L i) (PL i) (PR i)
             hPLH hPL2 hPLtr hPLL hPRH hPR2 hPRtr hLPR hcert

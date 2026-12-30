@@ -186,7 +186,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         · intro k _ hk; simp [w, hk, pauli1]
       · simp only [hxy, ↓reduceIte]
         have hex : ∃ k : Fin 4, x k ≠ y k := by
-          by_contra hall; push_neg at hall; exact hxy (funext hall)
+          by_contra hall; push Not at hall; exact hxy (funext hall)
         rcases hex with ⟨k, hk⟩
         refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
         by_cases hks : k ∈ S_sites
@@ -502,7 +502,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       · intro y _ hyx
         have h0 : pauliSiteN 4 (π k) 3 y x = 0 := by
           have hex : ∃ j : Fin 4, y j ≠ x j := by
-            by_contra hall; push_neg at hall; exact hyx (funext hall)
+            by_contra hall; push Not at hall; exact hyx (funext hall)
           rcases hex with ⟨j, hj⟩
           unfold pauliSiteN pauliN
           refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
@@ -638,7 +638,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         · intro y _ hyx
           have h0 : pauli4 Z4 y x = 0 := by
             have hex : ∃ j : Fin 4, y j ≠ x j := by
-              by_contra hall; push_neg at hall; exact hyx (funext hall)
+              by_contra hall; push Not at hall; exact hyx (funext hall)
             rcases hex with ⟨j, hj⟩
             unfold pauli4
             refine Finset.prod_eq_zero (Finset.mem_univ j) ?_

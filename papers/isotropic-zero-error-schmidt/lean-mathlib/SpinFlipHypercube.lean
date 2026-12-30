@@ -482,7 +482,7 @@ theorem hypercube_sum_sq_bounds :
         have h12 := hno2_three 1 2 (by decide) (by decide) (by decide)
         rcases h0 with h0 | h0 | h0 <;> rcases h1 with h1 | h1 | h1 <;> rcases h2 with h2 | h2 | h2 <;>
           simp_all <;> norm_num
-    · push_neg at h5
+    · push Not at h5
       have hle3 : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ 9 := by
         intro j
         rw [hn j, ← sq_abs]

@@ -266,7 +266,7 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
     rcases (Finset.mem_filter.mp hx).2 with ⟨hx0, hx1⟩
     rcases (Finset.mem_filter.mp hy).2 with ⟨hy0, hy1⟩
     by_contra hle
-    push_neg at hle
+    push Not at hle
     -- Move (f x, f y) along (f x + ε, f y - ε) to the boundary ε_max or -ε_min
     set ε_hi : ℝ := min (1 - f x) (f y)
     set ε_lo : ℝ := min (f x) (1 - f y)

@@ -331,7 +331,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           have hXbar : Xᵀ.mulVec (fun x => star (v x)) = (μ : ℂ) • (fun x => star (v x)) := by
             ext x
             have h1 := congrArg star (congr_fun hXv x)
-            simp only [Matrix.mulVec, dotProduct, map_sum, star_mul', Pi.smul_apply,
+            simp only [Matrix.mulVec, dotProduct, star_sum, star_mul', Pi.smul_apply,
               smul_eq_mul, Complex.star_def, Complex.conj_ofReal] at h1 ⊢
             rw [← h1]
             refine Finset.sum_congr rfl fun y _ => ?_
@@ -382,7 +382,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             ext x
             have hx := congrArg star (congr_fun h1 x)
             simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, map_zero,
-              map_sum, star_mul', star_star] at hx ⊢
+              star_sum, star_mul', star_star] at hx ⊢
             exact hx
           have hsub0 : ∑ j, (star (c j)) • b1 j = 0 := Subtype.ext (by simpa using hconj_sum)
           have hzero := (Fintype.linearIndependent_iff.mp b1.linearIndependent) (fun j => star (c j)) hsub0
@@ -534,7 +534,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         have h1 : (hQh.eigenvectorUnitary : MN n) * (Dq * Dq) * (hQh.eigenvectorUnitary : MN n)ᴴ =
             (hQh.eigenvectorUnitary : MN n) * Dq * (hQh.eigenvectorUnitary : MN n)ᴴ := by
           have hspec' : Q = (hQh.eigenvectorUnitary : MN n) * Dq * (hQh.eigenvectorUnitary : MN n)ᴴ := by
-            simpa [Dq, Unitary.conjStarAlgAut_apply, Matrix.mul_assoc] using hU
+            simpa [Dq, Matrix.star_eq_conjTranspose, Function.comp_def] using hU
           calc (hQh.eigenvectorUnitary : MN n) * (Dq * Dq) * (hQh.eigenvectorUnitary : MN n)ᴴ
               = ((hQh.eigenvectorUnitary : MN n) * Dq * (hQh.eigenvectorUnitary : MN n)ᴴ) *
                 ((hQh.eigenvectorUnitary : MN n) * Dq * (hQh.eigenvectorUnitary : MN n)ᴴ) := by
@@ -563,7 +563,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         have hspec' : Q = (hQh.eigenvectorUnitary : MN n) *
             Matrix.diagonal (fun j : QN n => (hQh.eigenvalues j : ℂ)) *
             (hQh.eigenvectorUnitary : MN n)ᴴ := by
-          simpa [Unitary.conjStarAlgAut_apply, Matrix.mul_assoc] using hQh.spectral_theorem
+          simpa [Matrix.star_eq_conjTranspose, Function.comp_def] using hQh.spectral_theorem
         have hU_left : (hQh.eigenvectorUnitary : MN n)ᴴ * (hQh.eigenvectorUnitary : MN n) = 1 :=
           Matrix.mem_unitaryGroup_iff'.mp hQh.eigenvectorUnitary.2
         rw [hspec', Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU_left, Matrix.one_mul,
@@ -627,7 +627,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       have hspec' : P = (hPh.eigenvectorUnitary : MN n) *
           Matrix.diagonal (fun j : QN n => (hPh.eigenvalues j : ℂ)) *
           (hPh.eigenvectorUnitary : MN n)ᴴ := by
-        simpa [Unitary.conjStarAlgAut_apply, Matrix.mul_assoc] using hPh.spectral_theorem
+        simpa [Matrix.star_eq_conjTranspose, Function.comp_def] using hPh.spectral_theorem
       have hU_left : (hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n) = 1 :=
         Matrix.mem_unitaryGroup_iff'.mp hPh.eigenvectorUnitary.2
       rw [hspec', Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU_left, Matrix.one_mul,
@@ -641,7 +641,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       let Dp := Matrix.diagonal (fun j : QN n => (hPh.eigenvalues j : ℂ))
       have hDp2 : Dp * Dp = Dp := by
         have hspec' : P = (hPh.eigenvectorUnitary : MN n) * Dp * (hPh.eigenvectorUnitary : MN n)ᴴ := by
-          simpa [Dp, Unitary.conjStarAlgAut_apply, Matrix.mul_assoc] using hU
+          simpa [Dp, Matrix.star_eq_conjTranspose, Function.comp_def] using hU
         have h1 : (hPh.eigenvectorUnitary : MN n) * (Dp * Dp) * (hPh.eigenvectorUnitary : MN n)ᴴ =
             (hPh.eigenvectorUnitary : MN n) * Dp * (hPh.eigenvectorUnitary : MN n)ᴴ := by
           calc (hPh.eigenvectorUnitary : MN n) * (Dp * Dp) * (hPh.eigenvectorUnitary : MN n)ᴴ

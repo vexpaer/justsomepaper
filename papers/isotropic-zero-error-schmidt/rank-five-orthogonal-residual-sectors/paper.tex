@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=.8in,vmargin=.67in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Orthogonal two-body sectors and a residual product test in rank-five isotropic witnesses}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The aligned two-site corner admits two orthogonal four-body subspaces with independent lower bounds, one from a conditioned product Pauli observable and one from the coherence of two exterior vector blocks. Together with an intrinsic two-body marginal purity bound, they improve the signed rank-five profile from $31.38$ to $30.18$. Two exact dyadic certificates verify the resulting inequality. The four-copy rank-five Bell endpoint remains open.
+\end{abstract}
+\paragraph{Setting.}
+Use the notation of the \href{https://github.com/vexpaer/justsomepaper/tree/ffed0b3fa507137dba1d30f9bb8153916ebccd0a/papers/isotropic-zero-error-schmidt/rank-five-parity-resolved-corner}{previous parity-resolved corner}. A rank-five projector $P$ on four qubits has unnormalized squared Pauli weights $A_j$, aligned one-body lengths $m_1\ge\cdots\ge m_4\ge0$ and $h=(8-m_1-m_2)/2\ge0$, $d=m_1-m_2$. Label the first two aligned qubits by $0,1,2,3=++,+-,-+,--$. Let $P_0$ be the rank-four $++$ corner, $R=vv^*$ a unit projector in $\operatorname{ran}P\cap\ker P_0$ and $Q=P-R$. Its exterior vector blocks are $v_1,v_2,v_3$ of squared norms $a,b,p$ with $a+b+p=1$. As previously, $\delta=4-\tr(PP_0)$ satisfies $0\le\delta\le h$, $p\le h-\delta$ and
+\[
+ \max(0,d/2-\delta)\le |a-b|\le d/2+\delta.
+\]
+Indeed the difference of the first two biases of $Q$ is twice the difference of its single-flip populations and its exterior trace is $\delta$. The last two local reduced Bloch vectors of $R$ have lengths at most $m_k+2\delta$ ($k=3,4$), because the partial trace of $Q-P_0$ on these sites equals the difference of positive operators of trace $\delta$.
+
+\section{The $Z_1Z_2$ sector}
+Write $z_*$ for the Euclidean norm of the nine four-body coefficients with first two Pauli factors $Z_1Z_2$. For a two-qubit positive operator of trace $t$ the norm of its nine correlation coefficients is at most $\sqrt3t$: Pauli Parseval gives total squared coefficient norm $4\tr(X^2)\le4t^2$, including identity $t^2$.
+The last-two-site density matrix of $R$ is the sum of three vector projectors, so its purity is at least $a^2+b^2+p^2$. Its two-body coefficient energy is consequently at least
+\[
+ 1-4p+6p^2+2\max(0,d/2-\delta)^2
+ -(m_3+2\delta)^2-(m_4+2\delta)^2.
+\]
+If $h\le1/4$, the expression in $p$ decreases up to $h-\delta$, which may be substituted. The resulting function of $\delta$ is affine up to $d/2$ and concave thereafter, continuously differentiable; its minimum over $[0,h]$ is at an endpoint. Define
+\[
+ B_0=1-4h+6h^2+d^2/2-m_3^2-m_4^2,
+ \quad B_h=1+2\max(0,d/2-h)^2-(m_3+2h)^2-(m_4+2h)^2.
+\]
+The $Z_1Z_2$ last-two-body vector of $P$ differs from the negative last-two-body vector of $R$ by the diagonal blocks of $Q-P_0$ (absolute total trace $2\delta$), and twice $v_3v_3^*$ (trace $2p$). Their correlation error is at most $2\sqrt3 h$. Hence $z_*\ge\sqrt{\max(0,\min(B_0,B_h))}-2\sqrt3h$.
+
+\paragraph{Product test independent of $m_3,m_4$.}
+For the larger of the two single-flip vector blocks (say $v_1$), its normalized pure two-qubit vector is a $+1$ eigenvector of a product of two local traceless Pauli directions, by Schmidt decomposition; if the block is zero the bound below is trivial. The other blocks contribute at worst their squared norms with opposite sign. Testing $P$ against $Z_1Z_2$ times this product, the magnitude from $R$ is at least $a-b-p$ when $a\ge b$ (and symmetrically when $b\ge a$). The diagonal error of $Q-P_0$ is at most $2\delta$. Thus
+\[
+                 z_*\ge d/2-3\delta-p\ge d/2-3h=2m_1+m_2-12.
+\]
+This observable's last two Pauli directions have unit coefficient vectors, so its absolute expectation is bounded by $z_*$.
+
+\section{The orthogonal single-single double-flip sector}
+Let $w_*$ denote the norm (in the same unnormalized coefficient units) of the orthogonal projection of $P$ onto the first-two-site block subspace $\operatorname{span}\{|1\rangle\langle2|,|2\rangle\langle1|\}$ tensored with last-two-site weight-two Pauli space. Both first-site factors are off-diagonal, so this lies inside the weight-four space and is orthogonal to the $Z_1Z_2$ sector.
+
+For two normalized two-qubit vectors $u,w$, put $s=|\langle u,w\rangle|^2$. The two-body Pauli energy of $|u\rangle\langle w|$ is
+\[
+ 4-2\tr(\rho_3^u\rho_3^w)-2\tr(\rho_4^u\rho_4^w)+s\ge2-s\ge1.
+\]
+The identity follows by partial-trace Parseval; the first inequality follows by taking the nonnegative expectation of $(I-S_3)(I-S_4)$ in $u\otimes w$, with $S_k$ the commuting swaps on the two copies of site $k$. Therefore the Hermitian residual blocks $v_1v_2^*$ and $v_2v_1^*$ together contribute at least $8ab$ squared coefficient units in this subspace (Frobenius squared $\ge ab/2$, multiply by $16$). The corresponding error blocks of $Q$ satisfy
+\[
+ 4\sqrt2\|Q_{12}\|_F\le 4\sqrt{2\tr(Q_{11})\tr(Q_{22})}\le2\sqrt2\delta
+\]
+by positivity and exterior trace $\delta$. The other double-flip pair $0,3$ is orthogonal to this block subspace and cannot cancel it. Hence $w_*\ge \sqrt{8ab}-2\sqrt2\delta$.
+
+For $h\le1$ and $m_2\ge3$, the lower bound
+\[
+ 8ab\ge L(\delta)=2[(1-h+\delta)^2-(d/2+\delta)^2]
+\]
+is nonnegative and affine in $\delta$. (The endpoint $d/2+h=4-m_2$ is in $[0,1]$.) Concavity of $\sqrt{L(\delta)}-2\sqrt2\delta$ yields
+\[
+ W=\max\left(0,\min\left\{\sqrt{2(1-h)^2-d^2/2},\sqrt{2[1-(4-m_2)^2]}-2\sqrt2h\right\}\right)\le w_*.
+\]
+Outside this range take $W=0$. Combining the genuinely orthogonal sectors gives $A_4(P)\ge Z^2+W^2$, where $Z$ is the maximum of zero, the product test, and (for $h\le1/4$) the two-body purity test above.
+
+\section{Exact certification and implication}
+For $\beta=434515/388476$, $\gamma=3672157/648000$,
+\[
+             A_1-\beta A_3-\gamma A_4\le 3018/100.
+\]
+The two independently implemented integer interval traversals retain the earlier parity, prefix, shifted-spin-flip, and corner-error bounds and add the orthogonal sector lower bound before the conditional residual iteration. For denominator $D=2^{20}$ and box lower endpoints $l_i$ and upper $u_i$ in integer units, set $g=8D-l_1-l_2$, $d_-=\max(0,l_1-u_2)$, $d_+=\max(0,u_1-l_2)$. The two-body purity test uses integer lower bounds
+\[
+ D^2-2gD+\lfloor(3g^2+d_-^2)/2\rfloor-u_3^2-u_4^2,
+ \quad D^2+\lfloor\max(0,d_--g)^2/2\rfloor-(u_3+g)^2-(u_4+g)^2
+\]
+and subtracts $\lceil\sqrt{3g^2}\rceil$ after a lower square root. The orthogonal flip bound uses lower integers $\lfloor[(2D-g)^2-d_+^2]/2\rfloor$ and $2[D^2-(4D-l_2)^2]$, subtracting $\lceil\sqrt{2g^2}\rceil$ from the latter square-root lower bound; it is used only for $g\le2D,l_2\ge3D$ and nonnegative inputs. All replacements are conservative on the stated ranges. Lower square root of the sum of squared nonnegative sector bounds updates the profile test. Complete binary-tree assertions and exact logs accompany both scripts.
+
+For the unchanged Cao-style witness $c=(-4.653,2.021,2.183,2.398,4)$, $S_{\min}\ge4020840/4411843$, $C=116044160/4411843$, $p=48530273/23208832$, and $m_*=-153011837/9283532800$. The necessary mass of simultaneous support-test failures strictly exceeds $18.36\%,21.90\%,23.31\%$ at fidelities at least $0.7476,0.74765,0.74767$ respectively (exact witness script). The previous bounds were $16.02\%,19.11\%,20.34\%$. The four-copy rank-five Bell endpoint remains open. Prior corner geometry and Pauli/spin-flip identities are credited; Cao's earlier block/local-neighborhood result (\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740}) and separately documented reviewer recombination are unchanged. No Lean or external peer review is claimed. AI-assisted.
+\end{document}

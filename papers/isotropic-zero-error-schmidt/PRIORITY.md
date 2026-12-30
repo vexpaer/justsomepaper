@@ -197,3 +197,8 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 ## December 30 — Parity-resolved corner error
 
 [Scope](rank-five-parity-resolved-corner/PRIORITY.md). New Pauli sector overlap control, intrinsic residual Bloch and direct three-body inequalities; prior corner compression and spectral bounds credited. Cao #14740 remains distinct, reviewed prior-factor recombination unchanged. No new fidelity threshold.
+
+## December 30 — Orthogonal residual sectors
+
+[Scope](rank-five-orthogonal-residual-sectors/PRIORITY.md). The two-body purity, product test and independent double-flip sector bound tighten the necessary Pauli profile; previous geometry, Cao #14740 and reviewer recombination credited, no new fidelity endpoint.
+

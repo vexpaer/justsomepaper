@@ -160,3 +160,8 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## December 30 — Parity-resolved rank-five corner
 
 **O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-parity-resolved-corner/AUDIT.md): new projector geometry lowers signed profile to 31.38, two complete exact interval certificates. Finite slice, not general endpoint, original O gate unchanged; no Lean/external review.
+
+## December 30 — Orthogonal residual sectors
+
+**O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-orthogonal-residual-sectors/AUDIT.md): Orthogonal residual sectors: exact two-body purity and product tests, independent double-flip cross-block coherence via swap inequality; signed profile 30.18, Python 277,481 and C++ 481,713 nodes. Necessary failure mass >18.36/21.90/23.31 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
+

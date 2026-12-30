@@ -132,3 +132,8 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 ## December 30 — Parity-resolved corner error and intrinsic residual Bloch bounds
 
 [Paper and exact certificates](rank-five-parity-resolved-corner/): sector-controlled single/double flips, cross-term bound, intrinsic pure residual Bloch and direct three-body constraints. Universal signed profile upper 31.38, two complete integer traversals (1,279,423/2,281,031 nodes). Necessary simultaneous failure mass >16.02%, >19.11%, >20.34% at the three fidelities. Unrestricted endpoint open.
+
+## December 30 — Orthogonal two-body residual sectors
+
+[Paper and exact certificates](rank-five-orthogonal-residual-sectors/): Orthogonal residual sectors: exact two-body purity and product tests, independent double-flip cross-block coherence via swap inequality; signed profile 30.18, Python 277,481 and C++ 481,713 nodes. Necessary failure mass >18.36/21.90/23.31 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
+

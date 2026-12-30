@@ -1110,6 +1110,7 @@ private lemma G4_triple_eq_sorted_sum (y : Fin 4 → ℝ) (a b c : Fin 8)
   have hsum_diff : ∑ i ∈ S' \ T, f (lam i) = ∑ i ∈ T \ S', f (lam i) := by
     by_cases hemp : (S' \ T).Nonempty
     · rcases hemp with ⟨u₀, hu₀⟩
+      have hpos : 0 < (S' \ T).card := Finset.card_pos.mpr ⟨u₀, hu₀⟩
       have hw_ne : (T \ S').Nonempty := Finset.card_pos.mp (by omega)
       rcases hw_ne with ⟨w₀, hw₀⟩
       have hL : ∑ i ∈ S' \ T, f (lam i) = (S' \ T).card • f (lam w₀) := by
@@ -1122,8 +1123,12 @@ private lemma G4_triple_eq_sorted_sum (y : Fin 4 → ℝ) (a b c : Fin 8)
     · have h1 : S' \ T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hemp
       have h2 : T \ S' = ∅ := Finset.card_eq_zero.mp (by rw [← hcard_diff, h1, Finset.card_empty])
       simp [h1, h2]
-  have hs1 := Finset.sum_sdiff_add_sum_inter S' T (fun i => f (lam i))
-  have hs2 := Finset.sum_sdiff_add_sum_inter T S' (fun i => f (lam i))
+  have hs1 : (∑ i ∈ S' \ T, f (lam i)) + (∑ i ∈ S' ∩ T, f (lam i)) = ∑ i ∈ S', f (lam i) := by
+    rw [← Finset.sdiff_inter_self_left S' T]
+    exact Finset.sum_sdiff (Finset.inter_subset_left (s₁ := S') (s₂ := T))
+  have hs2 : (∑ i ∈ T \ S', f (lam i)) + (∑ i ∈ T ∩ S', f (lam i)) = ∑ i ∈ T, f (lam i) := by
+    rw [← Finset.sdiff_inter_self_left T S']
+    exact Finset.sum_sdiff (Finset.inter_subset_left (s₁ := T) (s₂ := S'))
   rw [Finset.inter_comm] at hs2
   linarith
 
@@ -1200,7 +1205,6 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     rw [hA_eq 1]; exact A_secN_one_eq_sum_sq P hPH halign
   have h2' : 2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c ≤
       A_sec 1 P + A_sec 3 P := by
-    rw [hO_eq] at h2
     have hconst : (2 / (2 : ℝ) ^ 4) = 1 / 8 := by norm_num
     have h8 : (2 : ℝ) ^ 4 / 2 = 8 := by norm_num
     have hF1 : Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1) = T := by
@@ -1209,17 +1213,19 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
         Finset.univ.filter (fun i : Fin 8 => i.1 < 5) := by
       ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; omega
     have hG_match : (2 / (2 : ℝ) ^ 4) *
-        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1),
-            (fun i => |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|) i ^ 2) +
+        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1), lam i ^ 2) +
          (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)),
-            (max 0 ((fun i => |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|) i -
-              (2 : ℝ) ^ 4 / 2)) ^ 2)) = G4_triple y a b c := by
+            (max 0 (lam i - (2 : ℝ) ^ 4 / 2)) ^ 2)) = G4_triple y a b c := by
       rw [hG_eq, hconst, h8, hF1, hF2]
-      rfl
-    have hsum_m : ∑ k : Fin 4, (fun k => ((P * pauliSiteN 4 k 3).trace).re) k * y k =
-        ∑ k : Fin 4, m k * y k := rfl
-    rw [hG_match, hsum_m] at h2
-    exact h2
+    have h2_cast : 2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) +
+        (2 / (2 : ℝ) ^ 4) *
+          ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1), lam i ^ 2) +
+           (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)),
+              (max 0 (lam i - (2 : ℝ) ^ 4 / 2)) ^ 2)) ≤ A_sec 1 P + A_sec 3 P := by
+      rw [← hO_eq]
+      exact h2
+    rw [hG_match] at h2_cast
+    exact h2_cast
   have hmul : β * (2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c) ≤
       β * (A_sec 1 P + A_sec 3 P) :=
     mul_le_mul_of_nonneg_left h2' hβ
@@ -1228,7 +1234,8 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
   have hexp_rhs : β * (A_sec 1 P + A_sec 3 P) = β * A_sec 1 P + β * A_sec 3 P := by ring
   have hexp_m : (1 + β) * (∑ k : Fin 4, m k ^ 2) =
       (∑ k : Fin 4, m k ^ 2) + β * (∑ k : Fin 4, m k ^ 2) := by ring
-  dsimp only [m] at hmul hexp_lhs hexp_m hA1_eq
+  have hβA1 : β * A_sec 1 P = β * (∑ k : Fin 4, m k ^ 2) := congrArg (β * ·) hA1_eq
+  dsimp only [m] at hmul hexp_lhs hexp_m hA1_eq hβA1
   linarith
 
 end IsotropicZeroErrorSchmidt.ShiftedSpinFlip

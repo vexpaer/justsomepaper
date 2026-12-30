@@ -71,7 +71,7 @@ private lemma pairMaxQuadZ_sound (a b0 b1 l0 h0 l1 h1 : ℤ) (x y : ℝ)
   rw [← heval b0 l0, ← heval b1 l1, ← heval b1 (min h1 (8 * cD - l0)),
       ← heval b0 h0, ← heval b1 (min h1 (8 * cD - h0)),
       ← heval b0 (8 * cD - max l1 (8 * cD - h0)), ← heval b1 (max l1 (8 * cD - h0)),
-      ← heval b0 (8 * cD - min h1 (8 * cD - l0)), ← heval b1 (min h1 (8 * cD - l0))]
+      ← heval b0 (8 * cD - min h1 (8 * cD - l0))]
   push_cast
   exact hcv
 
@@ -134,8 +134,8 @@ private lemma computeB1Hi_sound (l0 l1 h0 h1 h2 h3 : ℤ) (m0 m1 m2 m3 : ℝ)
       exact le_max_right _ _
     have hcD : (cD : ℝ) = 1024 := by unfold cD; norm_num
     rw [hcD] at h1
-    linarith only [h1, hl0, hl1]
-  have hh_nn : 0 ≤ h := by linarith only [hc2]
+    dsimp only [h]; linarith only [h1, hl0, hl1]
+  have hh_nn : 0 ≤ h := by dsimp only [h]; linarith only [hc2]
   have hH_nn : (0 : ℝ) ≤ (H : ℝ) := by
     simp only [H, Int.cast_max, Int.cast_zero]; exact le_max_left _ _
   unfold computeB1Hi
@@ -190,7 +190,7 @@ private lemma computeA3Lb_sound (l0 l1 l2 l3 : ℤ) (m0 m1 m2 m3 : ℝ)
       exact le_max_right _ _
     have hcD : (cD : ℝ) = 1024 := by unfold cD; norm_num
     rw [hcD] at h1
-    linarith only [h1, hl0, hl1]
+    dsimp only [h]; linarith only [h1, hl0, hl1]
   have hd2 : max (0 : ℝ) ((l2 : ℝ) - (H : ℝ)) ≤ 1024 * max 0 (m2 - 2 * h) := by
     rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1024), mul_zero]
     exact max_le (le_max_left _ _) (le_trans (by linarith only [hl2, hH_ge]) (le_max_right _ _))
@@ -323,7 +323,7 @@ theorem checkProjSteps_sound (a_hi dist b1_hi e e4 eo r_dist : ℤ)
           have h' : ((2 * (q_new + e4) * (q_new + e4) : ℤ) : ℝ) ≤
               ((max (2 * cD2) (18 * cD2 - 2 * u_1 - u_o) : ℤ) : ℝ) := by exact_mod_cast hcond2
           simp only [cD2, Int.cast_max, Int.cast_sub, Int.cast_mul, Int.cast_add, Int.cast_ofNat] at h'
-          nlinarith only [h']
+          norm_num at h' ⊢; nlinarith only [h']
         have hmax_le : max (2 * (1024 : ℝ) ^ 2) (18 * (1024 : ℝ) ^ 2 - 2 * (u_1 : ℝ) - (u_o : ℝ)) ≤
             2 * (1024 : ℝ) ^ 2 * max 1 (9 - U_1 - U_o / 2) := by
           refine max_le ?_ ?_
@@ -333,7 +333,8 @@ theorem checkProjSteps_sound (a_hi dist b1_hi e e4 eo r_dist : ℤ)
         have hsq_le : ((q_new : ℝ) + (e4 : ℝ)) ^ 2 ≤
             (1024 * Real.sqrt (max 1 (9 - U_1 - U_o / 2))) ^ 2 := by
           rw [mul_pow, Real.sq_sqrt (le_trans (by norm_num) (le_max_left 1 _))]
-          linarith only [hqnew_cast, hmax_le]
+          have hle := le_trans hqnew_cast hmax_le
+          linarith only [hle]
         have hlin_le : (q_new : ℝ) + (e4 : ℝ) ≤ 1024 * Real.sqrt (max 1 (9 - U_1 - U_o / 2)) := by
           have hnn1 : 0 ≤ (q_new : ℝ) + (e4 : ℝ) := by linarith only [hqnR, he4_nn]
           have hnn2 : 0 ≤ 1024 * Real.sqrt (max 1 (9 - U_1 - U_o / 2)) := by positivity
@@ -385,14 +386,14 @@ private lemma checkProj_sound (l0 l1 h0 h1 h2 h3 a_hi dist sh e e4 eo r_dist q0 
       have h' : ((dist : ℤ) : ℝ) ≤ ((r_dist * r_dist : ℤ) : ℝ) := by exact_mod_cast hrd_sq
       push_cast at h'; nlinarith only [h']
     set h : ℝ := (8 - (m0 + m1)) / 2
-    have hh_nn : 0 ≤ h := by linarith only [hc2]
+    have hh_nn : 0 ≤ h := by dsimp only [h]; linarith only [hc2]
     have hH_ge : 2048 * h ≤ (H : ℝ) := by
       have h1 : (8 * cD - l0 - l1 : ℝ) ≤ (H : ℝ) := by
         simp only [H, cD, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
         exact le_max_right _ _
       have hcD : (cD : ℝ) = 1024 := by unfold cD; norm_num
       rw [hcD] at h1
-      linarith only [h1, hl0, hl1]
+      dsimp only [h]; linarith only [h1, hl0, hl1]
     have hH_nn : (0 : ℝ) ≤ (H : ℝ) := by linarith only [hh_nn, hH_ge]
     have hsh_ge : 2048 * Real.sqrt h ≤ (sh : ℝ) := by
       have h1 : 2 * 1024 * (H : ℝ) ≤ (sh : ℝ) ^ 2 := by
@@ -678,6 +679,7 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
       (cTN : ℝ) * 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
     simp only [cTD, cHM] at hsh_sc hineqR ⊢
     norm_num at hsh_sc hineqR ⊢
+    push_cast at hcub_le
     linarith only [hsh_sc, hcub_le, hineqR]
   simp only [cTD, cTN, cM, cHM, cD2, cDY] at hcomb
   push_cast at hcomb
@@ -1009,7 +1011,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
     fin_cases v <;>
       simp only [signedSum4, e8, Equiv.coe_fn_mk, Fin.sum_univ_four,
         Fin.val_zero, Fin.val_one, Fin.val_two] <;>
-      norm_num <;> congr 1 <;> ring
+      norm_num
   let bSgn : Fin 4 → Bool := fun k => decide (sgn k = -1)
   let act : Q4 → Q4 := fun x j => xor (x (π.symm j)) (bSgn (π.symm j))
   let norm0 : Q4 → {x : Q4 // x 0 = false} := fun z =>
@@ -1075,7 +1077,11 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   simp only [y_orig, act, Equiv.symm_apply_apply]
   have hbSgn : sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1) =
       (if (e8 v).1 k then (-1 : ℝ) else 1) := by
-    rcases hsgn k with hk | hk <;> cases (e8 v).1 k <;> simp [bSgn, hk] <;> norm_num
+    rcases hsgn k with hk | hk
+    · have hb : bSgn k = false := by simp only [bSgn, hk, decide_eq_false_iff_not]; norm_num
+      cases (e8 v).1 k <;> simp [hb, hk]
+    · have hb : bSgn k = true := by simp [bSgn, hk]
+      cases (e8 v).1 k <;> simp [hb, hk]
   calc sgn k * y_ord k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)
       = y_ord k * (sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)) := by ring
     _ = y_ord k * (if (e8 v).1 k then (-1 : ℝ) else 1) := by rw [hbSgn]

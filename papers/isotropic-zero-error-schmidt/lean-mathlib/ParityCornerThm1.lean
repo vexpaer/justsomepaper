@@ -149,7 +149,7 @@ private lemma parity_corner_odd_T_bound
     by_cases hxy : x = y
     · subst hxy; simp only [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply, ite_true]
       split_ifs <;> simp
-    · simp [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply, hxy, Ne.symm hxy]
+    · simp [Matrix.conjTranspose_apply, cornerPmm, hxy, Ne.symm hxy]
   have hTH : Tᴴ = T := by
     dsimp only [T, T00, Xmat]
     rw [Matrix.conjTranspose_add,

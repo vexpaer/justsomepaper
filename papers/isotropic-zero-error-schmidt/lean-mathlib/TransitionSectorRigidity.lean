@@ -582,44 +582,27 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
           (∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2, star (u x * v y) *
             (u (swapMask (fun k => xor (δ₁ k) (δ₂ k)) x y) *
               v (swapMask (fun k => xor (δ₁ k) (δ₂ k)) y x))) := by
-    calc
-      ∑ x, ∑ y, ∑ δ₁, ∑ δ₂,
-          (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-            (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
-              (u (swapMask δ₂ x y) * v (swapMask δ₂ y x)))
-        = ∑ δ₁, ∑ δ₂, ∑ x, ∑ y,
-            (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-              (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
-                (u (swapMask δ₂ x y) * v (swapMask δ₂ y x))) := by
-          rw [Finset.sum_comm]
-          have h1 : ∀ y, ∑ x, ∑ δ₁, ∑ δ₂,
-              (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-                (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
-                  (u (swapMask δ₂ x y) * v (swapMask δ₂ y x))) =
-              ∑ δ₁, ∑ δ₂, ∑ x,
-                (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-                  (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
-                    (u (swapMask δ₂ x y) * v (swapMask δ₂ y x))) := by
-            intro y
-            rw [Finset.sum_comm]
-            apply Finset.sum_congr rfl; intro δ₁ _
-            rw [Finset.sum_comm]
-          simp_rw [h1]
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl; intro δ₁ _
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl; intro δ₂ _
-          rw [Finset.sum_comm]
-      _ = ∑ δ₁, ∑ δ₂,
-            (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-              (∑ x, ∑ y, star (u x * v y) *
-                (u (swapMask (fun k => xor (δ₁ k) (δ₂ k)) x y) *
-                  v (swapMask (fun k => xor (δ₁ k) (δ₂ k)) y x))) := by
-          apply Finset.sum_congr rfl; intro δ₁ _
-          apply Finset.sum_congr rfl; intro δ₂ _
-          rw [← hreidx δ₁ δ₂, Finset.mul_sum]
-          apply Finset.sum_congr rfl; intro x _
-          rw [Finset.mul_sum]
+    have hcomm4 : ∀ (f : (Fin 3 → Fin 2) → (Fin 3 → Fin 2) → (Fin 3 → Bool) → (Fin 3 → Bool) → ℂ),
+        (∑ x, ∑ y, ∑ δ₁, ∑ δ₂, f x y δ₁ δ₂) = ∑ δ₁, ∑ δ₂, ∑ x, ∑ y, f x y δ₁ δ₂ := by
+      intro f
+      rw [Finset.sum_comm]
+      have h1 : ∀ y, (∑ x, ∑ δ₁, ∑ δ₂, f x y δ₁ δ₂) = ∑ δ₁, ∑ δ₂, ∑ x, f x y δ₁ δ₂ := by
+        intro y
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl; intro δ₁ _
+        rw [Finset.sum_comm]
+      simp_rw [h1]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro δ₁ _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro δ₂ _
+      rw [Finset.sum_comm]
+    rw [hcomm4]
+    apply Finset.sum_congr rfl; intro δ₁ _
+    apply Finset.sum_congr rfl; intro δ₂ _
+    rw [← hreidx δ₁ δ₂, Finset.mul_sum]
+    apply Finset.sum_congr rfl; intro x _
+    rw [Finset.mul_sum]
   rw [hswap_sum]
   have hshift : ∀ δ₁ : Fin 3 → Bool,
       ∑ δ₂ : Fin 3 → Bool,
@@ -839,7 +822,9 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
         simp_rw [Finset.sum_sub_distrib]
       exact hsub4 _ _
     rw [hsplit]
-    congr 1
+    have hsub_eq : ∀ {a b c d : ℂ}, a = c → b = d → a - b = c - d := by
+      intro a b c d h1 h2; rw [h1, h2]
+    apply hsub_eq
     · simp only [ite_and]
       have hcoll : ∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂,
           (if x₁ = swapMask (fun k => decide (k ≠ k0)) x₂ y₁ then
@@ -1024,11 +1009,11 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
   simp only [Complex.re_sum, Complex.ofReal_re] at hre
   exact hre
 
+set_option maxHeartbeats 800000 in
 /-- **Lemma 1 (Exact three-qubit Pauli transition sectors and sharp bound `s₁ ≤ 3`)**:
 for any unit 3-qubit vectors `u, v ∈ ℂ⁸`, let `o = |⟨u, v⟩|²` and `τ = |⟨u, Θ v⟩|²`.
 Then `o + τ ≤ 1`, `s₀(uv*) = o`, `s₂(uv*) = 4(1 - τ) - o`, `s₀ + s₁ + s₂ + s₃ = 8`,
 and `s₁(uv*) ≤ 2 + o + τ ≤ 3`. -/
-set_option maxHeartbeats 800000 in
 theorem lemma1_transition_sector_bounds
     (u v : (Fin 3 → Fin 2) → ℂ)
     (hu : ip3 u u = 1) (hv : ip3 v v = 1) :
@@ -1159,10 +1144,10 @@ theorem lemma1_transition_sector_bounds
           apply Finset.sum_congr rfl; intro δ _; ring
       _ = (1 / 8 : ℂ) * ∑ δ, (∑ ε, c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
             (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
-          congr 1
+          apply congrArg ((1 / 8 : ℂ) * ·)
           rw [Finset.sum_comm]
           apply Finset.sum_congr rfl; intro δ _
-          exact (Finset.sum_mul _ _ _).symm
+          rw [Finset.sum_mul]
   have hp_sum : p 0 + p 1 + p 2 + p 3 = 1 := by
     have h1 := hlin_swap (fun _ => 1)
     simp only [one_mul, sum_bool_sign_eq] at h1

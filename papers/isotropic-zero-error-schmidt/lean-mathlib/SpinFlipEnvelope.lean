@@ -38,6 +38,19 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
       ![false, true, true, false],
       ![false, true, true, true]]
   let compl4 : Q4 → Q4 := fun x k => !(x k)
+  let idx8 : Q4 → Fin 8 := fun x =>
+    ⟨(if x 1 then 4 else 0) + (if x 2 then 2 else 0) + (if x 3 then 1 else 0), by
+      cases x 1 <;> cases x 2 <;> cases x 3 <;> decide⟩
+  have hidx_base8 : ∀ i : Fin 8, idx8 (base8 i) = i := by
+    intro i; fin_cases i <;> decide
+  have hbase8_inj : Function.Injective base8 := fun a b h => by
+    have := congrArg idx8 h
+    rwa [hidx_base8, hidx_base8] at this
+  have hcompl4_inj : Function.Injective compl4 := fun x y h => by
+    ext k
+    have hk := congr_fun h k
+    simp only [compl4] at hk
+    cases hx : x k <;> cases hy : y k <;> simp_all
   let rep : Fin 8 → Q4 := fun i =>
     if (P (compl4 (base8 i)) (compl4 (base8 i))).re ≤ (P (base8 i) (base8 i)).re
     then base8 i else compl4 (base8 i)
@@ -59,7 +72,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
       congr 1
       · refine Finset.sum_bij (fun i _ => base8 i) ?_ ?_ ?_ (fun _ _ => rfl)
         · intro i _; fin_cases i <;> decide
-        · intro a _ b _ h; fin_cases a <;> fin_cases b <;> simp [base8] at h ⊢
+        · intro a _ b _ h; exact hbase8_inj h
         · intro x hx
           have hx0 : x 0 = false := (Finset.mem_filter.mp hx).2
           have hex : ∃ i : Fin 8, base8 i = x := by
@@ -80,7 +93,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
           exact ⟨i, Finset.mem_univ i, hi⟩
       · refine Finset.sum_bij (fun i _ => compl4 (base8 i)) ?_ ?_ ?_ (fun _ _ => rfl)
         · intro i _; fin_cases i <;> decide
-        · intro a _ b _ h; fin_cases a <;> fin_cases b <;> simp [base8, compl4] at h ⊢
+        · intro a _ b _ h; exact hbase8_inj (hcompl4_inj h)
         · intro x hx
           have hx0 : x 0 = true := by
             have := (Finset.mem_filter.mp hx).2
@@ -123,11 +136,8 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         have hi0 : compl4 (base8 i) 0 = true := by fin_cases i <;> decide
         have hj0 : base8 j 0 = false := by fin_cases j <;> decide
         rw [hi0, hj0] at h0; exact Bool.false_ne_true h0.symm
-      · ext k
-        have hk := congr_fun h k
-        simp only [compl4] at hk
-        cases base8 i k <;> cases base8 j k <;> simp_all
-    fin_cases i <;> fin_cases j <;> simp [base8] at hbase_eq ⊢
+      · exact hcompl4_inj h
+    exact hbase8_inj hbase_eq
   have hrep_nocompl : ∀ i j : Fin 8, rep i ≠ fun k => !(rep j k) := by
     intro i j h
     have hbase_eq : base8 i = base8 j := by
@@ -137,19 +147,16 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
       · exfalso
         have h0 := congr_fun h 0
         have hi0 : base8 i 0 = false := by fin_cases i <;> decide
-        have hj0 : !(base8 j 0) = true := by fin_cases j <;> decide
-        rw [hi0, hj0] at h0; exact Bool.false_ne_true h0
+        have hj0 : base8 j 0 = false := by fin_cases j <;> decide
+        simp [hi0, hj0] at h0
       · simpa [hcc] using h
-      · ext k
-        have hk := congr_fun h k
-        simp only [compl4] at hk
-        cases base8 i k <;> cases base8 j k <;> simp_all
+      · exact hcompl4_inj h
       · exfalso
         have h0 := congr_fun h 0
         have hi0 : compl4 (base8 i) 0 = true := by fin_cases i <;> decide
-        have hj0 : !(compl4 (base8 j) 0) = false := by fin_cases j <;> decide
-        rw [hi0, hj0] at h0; exact Bool.false_ne_true h0.symm
-    have hij : i = j := by fin_cases i <;> fin_cases j <;> simp [base8] at hbase_eq ⊢
+        have hj0 : compl4 (base8 j) 0 = true := by fin_cases j <;> decide
+        simp [hi0, hj0] at h0
+    have hij : i = j := hbase8_inj hbase_eq
     subst hij
     have h0 := congr_fun h 0
     cases rep i 0 <;> simp at h0
@@ -167,7 +174,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     · rw [abs_of_nonneg (by linarith)]
     · rw [abs_of_neg (by linarith)]
       have hzc : zVec (compl4 (base8 i)) j = - zVec (base8 i) j := by
-        cases base8 i j <;> simp [zVec, compl4]
+        cases hb : base8 i j <;> simp [zVec, compl4, hb]
       rw [hzc]; ring
   have hdiag_odd_tr : ∀ (S_sites : Finset (Fin 4)), Odd S_sites.card →
       let w : W4 := fun k => if k ∈ S_sites then 3 else 0
@@ -198,7 +205,8 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
-      · rw [hdiag_w x x]; simp
+      · rw [hdiag_w x x]
+        simp only [↓reduceIte, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
       · intro y _ hyx; rw [hdiag_w y x]; simp [hyx]
       · intro h; exact absurd (Finset.mem_univ x) h
     rw [htr]
@@ -208,7 +216,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     have hcompl_prod : ∀ x : Q4, ∏ k ∈ S_sites, zVec (compl4 x) k = - ∏ k ∈ S_sites, zVec x k := by
       intro x
       have h1 : ∀ k ∈ S_sites, zVec (compl4 x) k = (-1 : ℝ) * zVec x k := fun k _ => by
-        cases x k <;> simp [zVec, compl4]
+        cases hx : x k <;> simp [zVec, compl4, hx]
       rw [Finset.prod_congr rfl h1, Finset.prod_mul_distrib, Finset.prod_const,
           Odd.neg_one_pow hodd, neg_one_mul]
     have hsumF : ∑ x ∈ Finset.univ.filter (fun x : Q4 => x 0 = false),
@@ -216,7 +224,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         ∑ i : Fin 8, (P (base8 i) (base8 i)).re * ∏ k ∈ S_sites, zVec (base8 i) k := by
       refine (Finset.sum_bij (fun i _ => base8 i) ?_ ?_ ?_ (fun _ _ => rfl)).symm
       · intro i _; fin_cases i <;> decide
-      · intro a _ b _ h; fin_cases a <;> fin_cases b <;> simp [base8] at h ⊢
+      · intro a _ b _ h; exact hbase8_inj h
       · intro x hx
         have hx0 : x 0 = false := (Finset.mem_filter.mp hx).2
         have : ∀ b1 b2 b3 : Bool, ∃ i : Fin 8, base8 i = ![false, b1, b2, b3] := by
@@ -237,10 +245,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
           ∏ k ∈ S_sites, zVec (base8 i) k) := by
       refine (Finset.sum_bij (fun i _ => compl4 (base8 i)) ?_ ?_ ?_ ?_).symm
       · intro i _; fin_cases i <;> decide
-      · intro a _ b _ h
-        have h' : base8 a = base8 b := by
-          ext k; have hk := congr_fun h k; simpa [compl4] using hk
-        fin_cases a <;> fin_cases b <;> first | rfl | exact absurd h' (by decide)
+      · intro a _ b _ h; exact hbase8_inj (hcompl4_inj h)
       · intro x hx
         have hx0 : x 0 = true := by
           have := (Finset.mem_filter.mp hx).2; cases h0 : x 0 <;> simp_all
@@ -606,7 +611,11 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖(pauli4 Z4 * P).trace‖ ^ 2 := by
           rw [Matrix.trace_mul_comm, Complex.sq_norm, Complex.normSq_apply]
           nlinarith [sq_nonneg ((pauli4 Z4 * P).trace).im]
-        exact le_trans hre_le (Finset.single_le_sum (fun _ _ => sq_nonneg _) hmem)
+        have hle_A : ‖(pauli4 Z4 * P).trace‖ ^ 2 ≤ A_sec 4 P := by
+          unfold A_sec
+          exact Finset.single_le_sum (f := fun w : W4 => ‖(pauli4 w * P).trace‖ ^ 2)
+            (fun _ _ => sq_nonneg _) hmem
+        exact le_trans hre_le hle_A
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hle_sq
     -- Express Tr(P Z4) = ±(E - O) where E = even-parity mass of p, O = odd-parity mass of p

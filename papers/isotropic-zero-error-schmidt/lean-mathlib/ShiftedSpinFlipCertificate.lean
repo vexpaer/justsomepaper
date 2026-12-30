@@ -477,14 +477,14 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hss : ∀ v : Fin 8,
         signedSum4 y v = ((t * signedSumZ u0 u1 u2 u3 v : ℤ) : ℝ) / (40 * 512) := by
       intro v
-      have hdiv : ∀ r : ℝ, |((t : ℝ) * r) / (40 * 512)| = (t : ℝ) * |r| / (40 * 512) := by
-        intro r
-        rw [abs_div, abs_mul, abs_of_pos htR_pos, abs_of_pos (by norm_num : (0 : ℝ) < 40 * 512)]
+      have hdiv : ∀ (a b : ℝ), a = (t : ℝ) * b / (40 * 512) →
+          |a| = (t : ℝ) * |b| / (40 * 512) := by
+        intro a b hab
+        rw [hab, abs_div, abs_mul, abs_of_pos htR_pos, abs_of_pos (by norm_num : (0 : ℝ) < 40 * 512)]
       fin_cases v <;>
         simp only [signedSum4, signedSumZ, y, Fin.val_zero, Fin.val_one, Fin.val_two,
           Int.cast_mul, Int.cast_abs, Int.cast_add, Int.cast_sub] <;>
-        rw [show _ = ((t : ℝ) * _) / (40 * 512) by ring, hdiv] <;>
-        ring
+        exact hdiv _ _ (by ring)
     unfold minCheckZ at hminchk
     simp only [Bool.and_eq_true, bne_iff_ne] at hminchk
     rcases hminchk with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hab, hac⟩, hbc⟩, hm0c⟩, hm1c⟩, hm2c⟩, hm3c⟩, hm4c⟩, hm5c⟩, hm6c⟩, hm7c⟩
@@ -603,11 +603,15 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         simp only [Int.cast_max, Int.cast_add]
         congr 1; congr 1
         · by_cases h1 : l1' ≤ 8 * certD - h0'
-          · rw [if_pos h1, if_pos (hc1.mp h1)]; simp only [Int.cast_max, Int.cast_add]
-          · rw [if_neg h1, if_neg (mt hc1.mpr h1)]; simp only [Int.cast_max, Int.cast_add]
+          · have h1' := hc1.mp h1
+            simp only [h1, h1', ↓reduceIte, Int.cast_max, Int.cast_add]
+          · have h1' := mt hc1.mpr h1
+            simp only [h1, h1', ↓reduceIte, Int.cast_max, Int.cast_add]
         · by_cases h2 : 8 * certD - h0' ≤ h1'
-          · rw [if_pos h2, if_pos (hc2.mp h2)]; simp only [Int.cast_max, Int.cast_add]
-          · rw [if_neg h2, if_neg (mt hc2.mpr h2)]; simp only [Int.cast_max, Int.cast_add]
+          · have h2' := hc2.mp h2
+            simp only [h2, h2', ↓reduceIte, Int.cast_max, Int.cast_add]
+          · have h2' := mt hc2.mpr h2
+            simp only [h2, h2', ↓reduceIte, Int.cast_max, Int.cast_add]
       have hcast_min : ∀ (x y : ℤ), ((min x y : ℤ) : ℝ) = min (x : ℝ) (y : ℝ) := fun _ _ => Int.cast_min
       have hcast_max : ∀ (x y : ℤ), ((max x y : ℤ) : ℝ) = max (x : ℝ) (y : ℝ) := fun _ _ => Int.cast_max
       rw [hpair_eq]

@@ -633,6 +633,54 @@ theorem secular_equation_unique_pos_root
   · exact heq
   · exfalso; linarith [hf_strictAnti hz_pos hgt]
 
+private lemma psd_trace_mul_nonneg {r : ℕ}
+    {A B : Matrix (Fin r) (Fin r) ℝ} (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    0 ≤ (A * B).trace := by
+  have hA_quad := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hA).2
+  have hB_quad := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hB).2
+  let U : Matrix (Fin r) (Fin r) ℝ := hA.isHermitian.eigenvectorUnitary
+  let d : Fin r → ℝ := hA.isHermitian.eigenvalues
+  have hspec : A = U * Matrix.diagonal d * star U := by
+    simpa [U, d, RCLike.ofReal_real_eq_id, Function.comp_id] using hA.isHermitian.spectral_theorem
+  have hU_mul : star U * U = 1 := by
+    simpa [U] using (Unitary.coe_star_mul_self hA.isHermitian.eigenvectorUnitary)
+  have hquad_entry : ∀ (M : Matrix (Fin r) (Fin r) ℝ) (i : Fin r),
+      (star U * M * U) i i = star (fun k => U k i) ⬝ᵥ M.mulVec (fun k => U k i) := by
+    intro M i
+    simp only [Matrix.mul_apply, Matrix.star_apply, Matrix.conjTranspose_apply, star_trivial,
+      dotProduct, Matrix.mulVec]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro l _
+    ring
+  have hd_nonneg : ∀ i : Fin r, 0 ≤ d i := by
+    intro i
+    have hdiag : star U * A * U = Matrix.diagonal d := by
+      calc
+        star U * A * U = star U * (U * Matrix.diagonal d * star U) * U := by rw [hspec]
+        _ = (star U * U) * Matrix.diagonal d * (star U * U) := by simp [Matrix.mul_assoc]
+        _ = Matrix.diagonal d := by rw [hU_mul, Matrix.one_mul, Matrix.mul_one]
+    have hdi : d i = (star U * A * U) i i := by rw [hdiag, Matrix.diagonal_apply_eq]
+    rw [hdi, hquad_entry]
+    exact hA_quad (fun k => U k i)
+  have htr_eq : (A * B).trace = ∑ i : Fin r, d i * (star U * B * U) i i := by
+    calc
+      (A * B).trace = (U * Matrix.diagonal d * star U * B).trace := by rw [hspec]
+      _ = (U * (Matrix.diagonal d * (star U * B))).trace := by simp [Matrix.mul_assoc]
+      _ = (Matrix.diagonal d * (star U * B) * U).trace := by rw [Matrix.trace_mul_comm]
+      _ = (Matrix.diagonal d * (star U * B * U)).trace := by simp [Matrix.mul_assoc]
+      _ = ∑ i : Fin r, d i * (star U * B * U) i i := by
+        simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+  rw [htr_eq]
+  apply Finset.sum_nonneg
+  intro i _
+  refine mul_nonneg (hd_nonneg i) ?_
+  rw [hquad_entry]
+  exact hB_quad (fun k => U k i)
+
 /-- **Spectral PSD lifting and positive-mass trace bound**: for `b_i > 0`, `z > 0`
 with `∑ b_i / (b_i + z) = 1`, let `M = diag(b) - c cᵀ` (`c_i = √b_i`) and
 `a_i = √b_i / (b_i + z)`, `S = ∑ a_i² > 0`, `P_+ = M + (z / S) a aᵀ`.
@@ -661,7 +709,7 @@ theorem secular_psd_lifting_and_trace_bound
     ext i j
     simp only [Matrix.conjTranspose_apply, star_trivial, Pplus, M, Matrix.of_apply]
     by_cases h : i = j
-    · subst h; simp only [↓reduceIte]; ring
+    · subst h; simp only [↓reduceIte]
     · have h' : j ≠ i := Ne.symm h
       simp only [h, h', ↓reduceIte]; ring
   have hMa : ∀ i : Fin r, (M.mulVec a) i = -z * a i := by
@@ -670,13 +718,12 @@ theorem secular_psd_lifting_and_trace_bound
     have h1 : ∑ j : Fin r,
         ((if i = j then b i else 0) - Real.sqrt (b i) * Real.sqrt (b j)) * a j =
         b i * a i - Real.sqrt (b i) * ∑ j : Fin r, Real.sqrt (b j) * a j := by
-      simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ]
+      simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
+        Finset.mem_univ, ↓reduceIte]
       congr 1
-      · simp
-      · rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro j _; ring
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _; ring
     rw [h1]
     have hsum : ∑ j : Fin r, Real.sqrt (b j) * a j = 1 := by
       rw [← hsec]
@@ -840,9 +887,9 @@ theorem secular_psd_lifting_and_trace_bound
       exact mul_nonneg (le_of_lt (div_pos hz hS_pos)) (sq_nonneg _)
   have hsplitP : Pplus = M + E := by
     ext i j; simp [Pplus, E]
-  have hGE : 0 ≤ (G * E).trace := Matrix.PosSemidef.trace_mul_nonneg hG hE_psd
+  have hGE : 0 ≤ (G * E).trace := psd_trace_mul_nonneg hG hE_psd
   have hCGP : 0 ≤ ((C • (1 : Matrix (Fin r) (Fin r) ℝ) - G) * Pplus).trace :=
-    Matrix.PosSemidef.trace_mul_nonneg hGC hPplus_psd
+    psd_trace_mul_nonneg hGC hPplus_psd
   have htr1 : (G * Pplus).trace = (G * M).trace + (G * E).trace := by
     rw [hsplitP, Matrix.mul_add, Matrix.trace_add]
   have htr2 : ((C • (1 : Matrix (Fin r) (Fin r) ℝ) - G) * Pplus).trace =
@@ -975,12 +1022,8 @@ theorem dominant_angle_threshold_41 (x y : ℝ)
     have hprod : 0 ≤ (y - q) * (y + q - (3 / 4 : ℝ) * x) :=
       mul_nonneg (by linarith only [hge]) (le_of_lt hsum_pos)
     linarith only [hdiff, hprod, hquad, hq_x]
-  have hval : -2980 + 9920 * (1 / 41 : ℝ) + 16448 * q = -14 := by
-    dsimp [q]; norm_num
-  have hle : -2980 + 9920 * x + 16448 * y ≤ -2980 + 9920 * (1 / 41 : ℝ) + 16448 * q := by
-    linarith [hx, hy_lt_q]
-  rw [hval] at hle
-  exact hle
+  dsimp [q] at hy_lt_q
+  linarith [hx, hy_lt_q]
 
 /-- **Theorem 2 (Dominant-angle exclusion)**: in any locally aligned basis (`Tr B = 0`)
 with `2 ≤ r ≤ 5` mixed angles `b_i > 0`, `R₀ = ∑_{i ≠ 0} b_i ≤ b_0 / 41`,

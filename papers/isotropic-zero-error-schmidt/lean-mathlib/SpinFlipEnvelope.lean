@@ -398,12 +398,10 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     fin_cases k <;> decide
   -- Combine: A1 - A3 ≤ 2*A1 - 8*∑ d_i^2 = Q_diag rep d ≤ 34!
   have hQ_eq : 2 * A_sec 1 P - 8 * ∑ i : Fin 8, d i ^ 2 = Q_diag rep d := by
-    rw [hA1_eq]
-    unfold Q_diag
-    congr 2
-    refine Finset.sum_congr rfl fun k _ => ?_
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => (hd_zvec i k).symm
+    have hsum_eq : (∑ k : Fin 4, (∑ i : Fin 8, sgnDiff i * zVec (base8 i) k) ^ 2) =
+        ∑ k : Fin 4, (∑ i : Fin 8, d i * zVec (rep i) k) ^ 2 :=
+      Finset.sum_congr rfl fun k _ => congrArg (· ^ 2) (Finset.sum_congr rfl fun i _ => (hd_zvec i k).symm)
+    unfold Q_diag; rw [hA1_eq, hsum_eq]
   have hle34 := analytic_face_reduction_diagonal_quad rep hrep_inj hrep_nocompl d hd_nn hd_le1 hd_sum5
   linarith
 
@@ -612,10 +610,8 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     have ht_le_q : |((P * pauli4 Z4).trace).re| ≤ Real.sqrt (A_sec 4 P) := by
       have hle_sq : ((P * pauli4 Z4).trace).re ^ 2 ≤ A_sec 4 P := by
         have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖(pauli4 Z4 * P).trace‖ ^ 2 := by
-          rw [Matrix.trace_mul_comm P (pauli4 Z4)]
-          set z : ℂ := (pauli4 Z4 * P).trace
-          rw [Complex.sq_norm, Complex.normSq_apply]
-          nlinarith [sq_nonneg z.im]
+          rw [Matrix.trace_mul_comm P (pauli4 Z4), Complex.sq_norm, Complex.normSq_apply, ← sq, ← sq]
+          exact le_add_of_nonneg_right (sq_nonneg _)
         have hle_A : ‖(pauli4 Z4 * P).trace‖ ^ 2 ≤ A_sec 4 P := by
           unfold A_sec
           refine Finset.single_le_sum (f := fun w : W4 => ‖(pauli4 w * P).trace‖ ^ 2)

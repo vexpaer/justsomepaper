@@ -204,15 +204,17 @@ private lemma hsInner_cauchy_schwarz (X Y : M4) :
       have hstar : star α = star (hsInner X Y) / (hsNormSq X : ℂ) := by
         simp [α]
       rw [hstar]
-      have hnorm : star (hsInner X Y) * hsInner X Y = ((‖hsInner X Y‖ ^ 2 : ℝ) : ℂ) :=
-        star_mul_self_eq_norm_sq _
-      rw [Complex.ofReal_div]
+      have hnorm : ((‖hsInner X Y‖ ^ 2 : ℝ) : ℂ) = star (hsInner X Y) * hsInner X Y :=
+        (star_mul_self_eq_norm_sq _).symm
+      rw [Complex.ofReal_div, hnorm]
+      simp only [α]
       field_simp [hXne]
-      linear_combination -hnorm * (hsNormSq X : ℂ)
+      ring
     have hre := congrArg Complex.re hexp
     rw [Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at hre
     have hdiv : ‖hsInner X Y‖ ^ 2 / hsNormSq X ≤ hsNormSq Y := by linarith
-    exact (div_le_iff₀ hXpos).mp hdiv
+    have hmul := (div_le_iff₀ hXpos).mp hdiv
+    linarith
 
 /-- Single-qubit Pauli matrices indexed by `0 = I, 1 = X, 2 = Y, 3 = Z`. -/
 def pauli1 : Fin 4 → Matrix Bool Bool ℂ
@@ -376,7 +378,7 @@ private lemma pauli4_expansion (L : M4) :
     rw [hsum]
     ring
   rw [hlhs]
-  congr 1
+  apply congrArg ((1 / 16 : ℂ) * ·)
   have h1 : ∀ w : W4,
       (∑ x : Q4, ∑ y : Q4, star (pauli4 w x y) * L x y) * pauli4 w x' y' =
         ∑ x : Q4, ∑ y : Q4, L x y * (star (pauli4 w x y) * pauli4 w x' y') := by
@@ -496,9 +498,9 @@ private lemma eigD_pos {p : ℝ} (hp : 0 < p) (j : ℕ) : 0 < eigD p j := by
   match j with
   | 0 => exact hp
   | 1 => exact hc.2.2.2.2.1
-  | 2 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.2.2.1]
-  | 3 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.2.1]
-  | j + 4 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2.1]
+  | 2 => change 0 < c2; linarith [hc.2.1, hc.2.2.2.2.1]
+  | 3 => change 0 < c3; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.2.1]
+  | _ + 4 => change 0 < c4; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2.1]
 
 private lemma eigD_ge_min {p : ℝ} (j : ℕ) : min p c1 ≤ eigD p j := by
   have hc := witness_coeffs_and_threshold_identities
@@ -516,34 +518,32 @@ def Dp (p : ℝ) : M4 →ₗ[ℂ] M4 where
   toFun L := (1 / 16 : ℂ) • ∑ w : W4, ((eigD p (pauliWeight w) : ℂ) * (pauli4 w * L).trace) • pauli4 w
   map_add' X Y := by
     rw [← smul_add, ← Finset.sum_add_distrib]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [mul_add, Matrix.trace_add, mul_add, add_smul]
   map_smul' a X := by
     simp only [RingHom.id_apply]
     rw [smul_comm, Finset.smul_sum]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
-    congr 1
-    ring
+    exact congrArg (· • pauli4 w) (by ring)
 
 /-- Inverse superoperator `E_p = D_p⁻¹` as a `ℂ`-linear map on `M₁₆(ℂ)`. -/
 def Ep (p : ℝ) : M4 →ₗ[ℂ] M4 where
   toFun L := (1 / 16 : ℂ) • ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * L).trace) • pauli4 w
   map_add' X Y := by
     rw [← smul_add, ← Finset.sum_add_distrib]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [mul_add, Matrix.trace_add, mul_add, add_smul]
   map_smul' a X := by
     simp only [RingHom.id_apply]
     rw [smul_comm, Finset.smul_sum]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
-    congr 1
-    ring
+    exact congrArg (· • pauli4 w) (by ring)
 
 private lemma hsInner_pauli4_sum (f : W4 → ℂ) (w₀ : W4) :
     hsInner (pauli4 w₀) ((1 / 16 : ℂ) • ∑ w : W4, f w • pauli4 w) = f w₀ := by
@@ -557,6 +557,7 @@ private lemma hsInner_pauli4_sum (f : W4 → ℂ) (w₀ : W4) :
     · simp [h]
   simp_rw [hterm]
   simp [Finset.sum_ite_eq]
+  ring
 
 private lemma trace_pauli4_Dp (p : ℝ) (w : W4) (L : M4) :
     (pauli4 w * Dp p L).trace = (eigD p (pauliWeight w) : ℂ) * (pauli4 w * L).trace := by
@@ -572,7 +573,7 @@ private lemma hsInner_diag_superop (lam : W4 → ℝ) (X Y : M4) :
     hsInner X ((1 / 16 : ℂ) • ∑ w : W4, ((lam w : ℂ) * (pauli4 w * Y).trace) • pauli4 w) =
       (1 / 16 : ℂ) * ∑ w : W4, (lam w : ℂ) * star ((pauli4 w * X).trace) * (pauli4 w * Y).trace := by
   rw [hsInner_smul_right, hsInner_sum_right]
-  congr 1
+  apply congrArg ((1 / 16 : ℂ) * ·)
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [hsInner_smul_right, ← hsInner_conj_symm (pauli4 w) X, ← pauli4_trace_eq_hsInner]
   ring
@@ -654,30 +655,28 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     conv_rhs => rw [pauli4_expansion L]
     change (1 / 16 : ℂ) • ∑ w : W4,
       ((eigD p (pauliWeight w) : ℂ) * (pauli4 w * Ep p L).trace) • pauli4 w = _
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [trace_pauli4_Ep]
     have hne : (eigD p (pauliWeight w) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (ne_of_gt (eigD_pos hp _))
-    congr 1
-    field_simp [hne]
+    exact congrArg (· • pauli4 w) (by field_simp [hne])
   have hED : ∀ L : M4, Ep p (Dp p L) = L := fun L => by
     conv_rhs => rw [pauli4_expansion L]
     change (1 / 16 : ℂ) • ∑ w : W4,
       (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * Dp p L).trace) • pauli4 w = _
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [trace_pauli4_Dp]
     have hne : (eigD p (pauliWeight w) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (ne_of_gt (eigD_pos hp _))
-    congr 1
-    field_simp [hne]
+    exact congrArg (· • pauli4 w) (by field_simp [hne])
   have hDsa : ∀ X Y : M4, hsInner (Dp p X) Y = hsInner X (Dp p Y) := fun X Y => by
     rw [← hsInner_conj_symm Y (Dp p X), hsInner_Dp, hsInner_Dp]
     simp only [star_mul, star_sum, star_star]
     have h16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
     rw [h16, mul_comm _ (1 / 16 : ℂ)]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) * ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     have hr : star (eigD p (pauliWeight w) : ℂ) = (eigD p (pauliWeight w) : ℂ) :=
       Complex.conj_ofReal _
@@ -688,7 +687,7 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     simp only [star_mul, star_sum, star_star]
     have h16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
     rw [h16, mul_comm _ (1 / 16 : ℂ)]
-    congr 1
+    apply congrArg ((1 / 16 : ℂ) * ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     have hr : star ((eigD p (pauliWeight w))⁻¹ : ℂ) = ((eigD p (pauliWeight w))⁻¹ : ℂ) := by
       rw [← Complex.ofReal_inv, Complex.conj_ofReal]
@@ -1052,7 +1051,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
     exact (div_le_iff₀ (Ep_strictly_pos hp y hyne)).mpr (by linarith)
   have heig : min p c1 * hsNormSq y ≤ (hsInner y z).re := by
     by_cases hy0 : y = 0
-    · subst hy0
+    · rw [hy0]
       simp [hsNormSq, hsInner_zero_left]
     · have hc1pos : 0 < c1 := witness_coeffs_and_threshold_identities.2.2.2.2.1
       have hminpos : 0 < min p c1 := lt_min hp hc1pos

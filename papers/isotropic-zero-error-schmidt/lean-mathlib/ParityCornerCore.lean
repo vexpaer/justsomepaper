@@ -544,11 +544,13 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
       _ ≤ hsNormSq N * hsNormSq (N * H) := hcs
       _ = r2 * (hsNormSq N) ^ 2 := by rw [hNH_norm]; ring
   rw [← hsNormSq_eq_trace_re N]
+  change r2 ≤ (hsNormSq N) ^ 2
   by_cases hr0 : r2 = 0
   · rw [hr0]; exact sq_nonneg _
   · have hr_nn : 0 ≤ r2 := add_nonneg (add_nonneg (sq_nonneg u1) (sq_nonneg u2)) (sq_nonneg u3)
     have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
-    exact le_of_mul_le_mul_left (by rw [← sq]; exact hbound) hrpos
+    rw [sq] at hbound
+    exact le_of_mul_le_mul_left hbound hrpos
 
 /-! ## Section 3: Block Decomposition, Pauli Support Orthogonality & Half-Energy -/
 
@@ -1097,10 +1099,12 @@ theorem direct_A3_lower_bound (P : M4)
       rw [abs_le] at habs; linarith
     have hmax_le : max 0 (m k - 2 * h) ^ 2 ≤ (((P * pauli4 w3).trace).re) ^ 2 := by
       by_cases hm : m k - 2 * h ≤ 0
-      · rw [max_eq_left hm]; exact sq_nonneg _
+      · rw [max_eq_left hm, zero_pow two_ne_zero]; exact sq_nonneg _
       · push Not at hm
         rw [max_eq_right (le_of_lt hm)]
-        nlinarith
+        have hsq_le : ∀ a b : ℝ, 0 ≤ a → a ≤ -b → a ^ 2 ≤ b ^ 2 := fun a b ha hab => by
+          nlinarith
+        exact hsq_le _ _ (le_of_lt hm) hre_ge
     have hnorm_ge : (((P * pauli4 w3).trace).re) ^ 2 ≤ ‖(pauli4 w3 * P).trace‖ ^ 2 := by
       rw [Matrix.trace_mul_comm (pauli4 w3) P, Complex.sq_norm, Complex.normSq_apply, sq]
       exact le_add_of_nonneg_right (mul_self_nonneg _)

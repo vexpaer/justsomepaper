@@ -1001,15 +1001,29 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
 def S_prof (P : M4) : ℝ :=
   ell2 * A_sec 2 P + ell3 * A_sec 3 P + ell4 * A_sec 4 P
 
+private lemma complex_cs_expand (a b : ℝ) (z : ℂ) (ha : 0 < a) :
+    ((b : ℂ) - (z / (a : ℂ)) * star z) -
+      (star (z / (a : ℂ)) * z - star (z / (a : ℂ)) * ((z / (a : ℂ)) * (a : ℂ))) =
+    (b : ℂ) - ((‖z‖ ^ 2 / a : ℝ) : ℂ) := by
+  have hne : (a : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt ha)
+  have hst_a : star (a : ℂ) = (a : ℂ) := by
+    rw [Complex.star_def, Complex.conj_ofReal]
+  have hst : star (z / (a : ℂ)) = star z / (a : ℂ) := by
+    rw [star_div₀, hst_a]
+  have hnorm : ((‖z‖ ^ 2 : ℝ) : ℂ) = star z * z := (star_mul_self_eq_norm_sq z).symm
+  rw [hst, Complex.ofReal_div, hnorm]
+  field_simp [hne]
+  ring
+
 private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
     ‖hsInner u (Ep p v)‖ ^ 2 ≤ (hsInner u (Ep p u)).re * (hsInner v (Ep p v)).re := by
   by_cases hu : u = 0
   · subst hu; simp [hsInner_zero_left]
   · have hupos : 0 < (hsInner u (Ep p u)).re := Ep_strictly_pos hp u hu
-    set α : ℂ := hsInner u (Ep p v) / ((hsInner u (Ep p u)).re : ℂ)
+    let α : ℂ := hsInner u (Ep p v) / ((hsInner u (Ep p u)).re : ℂ)
     have h0 : 0 ≤ (hsInner (v - α • u) (Ep p (v - α • u))).re := by
       by_cases hsub : v - α • u = 0
-      · rw [hsub, map_zero, hsInner_zero_left, Complex.zero_re]
+      · rw [hsub, LinearMap.map_zero, hsInner_zero_left, Complex.zero_re]
       · exact le_of_lt (Ep_strictly_pos hp _ hsub)
     have hu_real : hsInner u (Ep p u) = ((hsInner u (Ep p u)).re : ℂ) := by
       rw [hsInner_self_Ep, Complex.ofReal_re]
@@ -1020,22 +1034,11 @@ private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
     have hexp : hsInner (v - α • u) (Ep p (v - α • u)) =
         ((hsInner v (Ep p v)).re : ℂ) -
           ((‖hsInner u (Ep p v)‖ ^ 2 / (hsInner u (Ep p u)).re : ℝ) : ℂ) := by
-      rw [map_sub, map_smul, hsInner_sub_left, hsInner_sub_right, hsInner_sub_right,
-        hsInner_smul_left, hsInner_smul_right, hsInner_smul_left, hsInner_smul_right,
-        hu_real, hv_real, hvu]
-      simp only [Complex.ofReal_re]
-      have hne : ((hsInner u (Ep p u)).re : ℂ) ≠ 0 :=
-        Complex.ofReal_ne_zero.mpr (ne_of_gt hupos)
-      have hst : star α = star (hsInner u (Ep p v)) / ((hsInner u (Ep p u)).re : ℂ) := by
-        simp [α]
-      rw [hst]
-      have hnorm : ((‖hsInner u (Ep p v)‖ ^ 2 : ℝ) : ℂ) =
-          star (hsInner u (Ep p v)) * hsInner u (Ep p v) :=
-        (star_mul_self_eq_norm_sq _).symm
-      rw [Complex.ofReal_div, hnorm]
-      simp only [α]
-      field_simp [hne]
-      ring
+      rw [LinearMap.map_sub, LinearMap.map_smul, hsInner_sub_left, hsInner_sub_right,
+        hsInner_sub_right, hsInner_smul_left, hsInner_smul_right, hsInner_smul_left,
+        hsInner_smul_right, hu_real, hv_real, hvu]
+      exact complex_cs_expand (hsInner u (Ep p u)).re (hsInner v (Ep p v)).re
+        (hsInner u (Ep p v)) hupos
     have hre := congrArg Complex.re hexp
     rw [Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at hre
     have hdiv : ‖hsInner u (Ep p v)‖ ^ 2 / (hsInner u (Ep p u)).re ≤ (hsInner v (Ep p v)).re := by
@@ -1184,7 +1187,7 @@ theorem leakage_commutator_block_identity (P M : M4)
   have hcomm_decomp : P * M - M * P = P * M * Q - Q * M * P := by
     have h1 : P + Q = 1 := by simp [Q]
     calc P * M - M * P = P * M * (P + Q) - (P + Q) * M * P := by rw [h1, mul_one, one_mul]
-      _ = P * M * Q - Q * M * P := by noncomm_ring
+      _ = P * M * Q - Q * M * P := by rw [mul_add, add_mul, add_mul]; abel
   have horth2 : hsInner (P * M * Q) (Q * M * P) = 0 := by
     rw [hsInner_eq_trace_conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
       hPH, hMH, hQH]

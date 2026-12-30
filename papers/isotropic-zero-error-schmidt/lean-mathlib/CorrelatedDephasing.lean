@@ -783,7 +783,10 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               · have h0 := (Finset.mem_filter.mp hyz).2 i hiS
                 simp only [Pi.sub_apply] at h0
                 simp [sub_eq_zero.mp h0]
-            rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨hyA, hzA, hSA, hyz⟩), hprod1, one_mul]
+            have hcond : (∀ i ∉ A, y i = 0) ∧ (∀ i ∉ A, z i = 0) ∧ S ⊆ A ∧ y - z ∈ coordSubgroup d S :=
+              ⟨hyA, hzA, hSA, hyz⟩
+            rw [ite_eq_left_of_eq_true _ _ (eq_true hSA),
+              ite_eq_left_of_eq_true _ _ (eq_true hcond), hprod1, one_mul]
             dsimp only [c]; ring
           · have hprod0 : ∏ i ∈ A, (if i ∈ S ∨ y i = z i then (1 : ℂ) else 0) = 0 := by
               simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -1381,12 +1384,12 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
 
 /-! ## Section 4: One-block downset upper bound (Theorem `thm:downsets` upper half) -/
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 4 (One-block downset upper bound, Theorem `thm:downsets` upper half)**:
 For any probability law `μ` on masks with `d i ≥ 2`:
 1. There exists an integer `k < 2 L_+` with `HasFactorWidthLe k (maskKernel d μ)`.
 2. For any integer `k ≥ L_+` divisible by every subgroup order `m(V) < L_+` in `supportSet μ`,
    `HasFactorWidthLe k (maskKernel d μ)`. -/
-set_option maxHeartbeats 800000 in
 theorem thm_downsets_upper_bound {n : ℕ}
     (d : Fin n → ℕ) [∀ i, NeZero (d i)] (hd : ∀ i, 2 ≤ d i)
     (μ : Finset (Fin n) → ℝ) (hμ : IsProbLaw μ) :
@@ -3204,7 +3207,7 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
           rw [Finset.prod_congr rfl (fun i _ => h1 i), Finset.prod_congr rfl (fun i _ => h2 i)]
           change (P0 b (tail 0) * ∏ i : Fin m, P0 (tail i.castSucc) (tail i.succ)) *
               ((if tail 0 = true then d else 1) * ∏ i : Fin m, if tail i.succ = true then d else 1) = _
-          cases ht : tail 0 <;> simp [ht] <;> ring
+          cases tail 0 <;> simp <;> ring
         rw [Finset.sum_congr rfl fun tail _ => htail tail]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun c _ => ?_
@@ -3424,7 +3427,8 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
                   ite_eq_right_iff.mpr (fun h => absurd h hwx)]
             rw [Finset.sum_congr rfl fun w _ => hite w]
             rw [Finset.sum_ite_eq']
-            exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ x))
+            rw [ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ x)),
+              ite_eq_left_of_eq_true _ _ (eq_true (rfl : u = u))]
           · rw [ite_eq_right_iff.mpr (fun h => absurd h huy)]
             refine Finset.sum_eq_zero fun w _ => ?_
             rw [ite_eq_right_iff.mpr (fun h => absurd h.2 huy), zero_mul]
@@ -3432,8 +3436,11 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
         rw [Finset.sum_ite_eq']
         exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ y))
       rw [hsum]; ring
-    simp_rw [hrow, Complex.re_sum]
-    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+    rw [Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => hrow x y]
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun y _ => ?_
     rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   -- Key inequality: `|Re(vᴴ ρ^Γ v)| ≤ Re(vᴴ |ρ^Γ| v)`.
   have hdom : ∀ v : D × D → ℂ,

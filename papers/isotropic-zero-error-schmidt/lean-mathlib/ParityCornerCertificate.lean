@@ -467,6 +467,7 @@ private lemma checkProj_sound (l0 l1 h0 h1 h2 h3 a_hi dist sh e e4 eo r_dist q0 
       m0 m1 m2 m3 q A3 hq_nn hA3_nn hA1_hi hdist hB1_hi heR he_ge he4R he4_ge heoR heo_ge
       hrdR hrd_ge hT1 hfail hq0_nn hq0_le hchk
   · simp at hchk
+set_option maxHeartbeats 800000 in
 private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ) (a b c : Fin 8)
     (m0 m1 m2 m3 q A3 : ℝ)
     (hl0 : (l0 : ℝ) ≤ 1024 * m0) (hl1 : (l1 : ℝ) ≤ 1024 * m1)
@@ -581,12 +582,20 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
       (max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) : ℝ) := by
     have h1 := ShiftedSpinFlip.convex_quad_interval_bound (qa : ℝ) (b2 : ℝ) (l2 : ℝ) (h2 : ℝ)
       (1024 * m2) (by exact_mod_cast hqa_nn) hl2 hh2
-    simp only [Int.cast_max, evalQuadZ]; push_cast; linarith
+    have h2 : (max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) : ℝ) =
+        max ((qa : ℝ) * (l2 : ℝ) ^ 2 + (b2 : ℝ) * (l2 : ℝ))
+            ((qa : ℝ) * (h2 : ℝ) ^ 2 + (b2 : ℝ) * (h2 : ℝ)) := by
+      simp only [evalQuadZ]; push_cast; congr 1 <;> ring
+    rw [h2]; exact h1
   have hv3_le : (qa : ℝ) * (1024 * m3) ^ 2 + (b3 : ℝ) * (1024 * m3) ≤
       (max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℝ) := by
     have h1 := ShiftedSpinFlip.convex_quad_interval_bound (qa : ℝ) (b3 : ℝ) (l3 : ℝ) (h3 : ℝ)
       (1024 * m3) (by exact_mod_cast hqa_nn) hl3 hh3
-    simp only [Int.cast_max, evalQuadZ]; push_cast; linarith
+    have h2 : (max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℝ) =
+        max ((qa : ℝ) * (l3 : ℝ) ^ 2 + (b3 : ℝ) * (l3 : ℝ))
+            ((qa : ℝ) * (h3 : ℝ) ^ 2 + (b3 : ℝ) * (h3 : ℝ)) := by
+      simp only [evalQuadZ]; push_cast; congr 1 <;> ring
+    rw [h2]; exact h1
   have hcub_le :
       ((qa : ℝ) * (1024 * m0) ^ 2 + (b0 : ℝ) * (1024 * m0)) +
       ((qa : ℝ) * (1024 * m1) ^ 2 + (b1 : ℝ) * (1024 * m1)) +
@@ -595,7 +604,7 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
       ((pairMaxQuadZ qa b0 b1 l0 h0 l1 h1 +
         max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) +
         max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℤ) : ℝ) := by
-    push_cast; linarith
+    push_cast; linarith only [hpair_le, hv2_le, hv3_le]
   have hineqR : (cTD : ℝ) * ((cHM : ℝ) * (8 * ((pairMaxQuadZ qa b0 b1 l0 h0 l1 h1 +
         max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) +
         max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℤ) : ℝ) +
@@ -610,11 +619,11 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
         cN * cD2 * gSumY Y0 Y1 Y2 Y3 a b c) -
         8 * cM * cHN * cDY * cDY * qf * qf) : ℤ) : ℝ) ≤
         ((cTN * 8 * cM * cHM * cD2 * cDY * cDY : ℤ) : ℝ) := by exact_mod_cast hineq
-    push_cast at h'; nlinarith
+    convert h' using 1 <;> (push_cast; ring)
   have hysum : ∑ k : Fin 4, y k ^ 2 =
       ((Y0 : ℝ) ^ 2 + (Y1 : ℝ) ^ 2 + (Y2 : ℝ) ^ 2 + (Y3 : ℝ) ^ 2) / (128 : ℝ) ^ 2 := by
     rw [Fin.sum_univ_four]; simp only [y, Fin.val_zero, Fin.val_one, Fin.val_two]; norm_num; ring
-  have hqsq : (qf : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by nlinarith
+  have hqsq : (qf : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by nlinarith only [hqf_nn, hqf_le]
   have hbet : betaVal = 434515 / 388476 := rfl
   have hgam : gammaVal = 3672157 / 648000 := rfl
   rw [hysum] at hsh
@@ -646,20 +655,20 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
     rw [hRHS_id]
     have hqterm : 8 * (cM : ℝ) * (cHN : ℝ) * (cDY : ℝ) ^ 2 * (qf : ℝ) ^ 2 ≤
         8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 * (gammaVal * q ^ 2) := by
-      rw [hgam]; simp only [cM, cHN, cHM, cD2, cDY]; push_cast; nlinarith
+      rw [hgam]; simp only [cM, cHN, cHM, cD2, cDY]; push_cast; nlinarith only [hqsq]
     have hpos1 : (0 : ℝ) < 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
       simp only [cM, cHM, cD2, cDY]; norm_num
     have hpos2 : (0 : ℝ) < (cTD : ℝ) := by simp only [cTD]; norm_num
-    nlinarith
+    nlinarith only [hsh, hqterm, hpos1, hpos2]
   have hcomb : (cTD : ℝ) * (8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2) *
       ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - gammaVal * q ^ 2) ≤
       (cTN : ℝ) * 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
     have hHM_nn : (0 : ℝ) ≤ (cHM : ℝ) := by simp only [cHM]; norm_num
     have hTD_nn : (0 : ℝ) ≤ (cTD : ℝ) := by simp only [cTD]; norm_num
-    nlinarith
+    nlinarith only [hsh_sc, hcub_le, hineqR, hHM_nn, hTD_nn]
   simp only [cTD, cTN, cM, cHM, cD2, cDY] at hcomb
   push_cast at hcomb
-  nlinarith
+  linarith only [hcomb]
 
 
 set_option maxHeartbeats 1200000 in
@@ -739,6 +748,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       simp only [a_hi, cD2, Int.cast_min, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
       refine le_min (by nlinarith only [hA1_36]) ?_
       change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
+      simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
       have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
       have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
       nlinarith only [hp01, h2nn, h3nn, hh2', hh3']
@@ -794,6 +804,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         simp only [a_hi, cD2, Int.cast_min, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
         refine le_min (by nlinarith only [hA1_36]) ?_
         change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
+        simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
         have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
         have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
         nlinarith only [hp01, h2nn, h3nn, hh2', hh3']
@@ -801,7 +812,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (by decide) hl0' hh0' hl1' hh1' (by unfold cD; norm_num; linarith only [hc2])
       have hdist_le : (1024 : ℝ) ^ 2 * ((m0 - 4) ^ 2 + (m1 - 4) ^ 2 + m2 ^ 2 + m3 ^ 2) ≤ (dist : ℝ) := by
         simp only [dist, pairDistZ, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
-        simp only [cD, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
+        simp only [cD, Int.cast_one, one_mul, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01 ⊢
         have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
         have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
         nlinarith only [hpd01, h2nn, h3nn, hh2', hh3']
@@ -891,6 +902,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         simp only [a_hi, cD2, Int.cast_min, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
         refine le_min (by nlinarith only [hA1_36]) ?_
         change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
+        simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
         have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
         have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
         nlinarith only [hp01, h2nn, h3nn, hh2', hh3']
@@ -898,7 +910,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (by decide) hl0' hh0' hl1' hh1' (by unfold cD; norm_num; linarith only [hc2])
       have hdist_le : (1024 : ℝ) ^ 2 * ((m0 - 4) ^ 2 + (m1 - 4) ^ 2 + m2 ^ 2 + m3 ^ 2) ≤ (dist : ℝ) := by
         simp only [dist, pairDistZ, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
-        simp only [cD, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
+        simp only [cD, Int.cast_one, one_mul, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01 ⊢
         have h2nn : 0 ≤ 1024 * m2 := by linarith only [hm2, hm3]
         have h3nn : 0 ≤ 1024 * m3 := by linarith only [hm3]
         nlinarith only [hpd01, h2nn, h3nn, hh2', hh3']
@@ -935,15 +947,15 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       exact le_min hh2 (le_min (by linarith only [hh1', hm1]) (by linarith only [hc3, hl0', hl1']))
     have hh3' : 1024 * m3 ≤ (h3' : ℝ) := by simp only [h3', Int.cast_min]; exact le_min hh3 (by linarith only [hh2', hm2])
     fin_cases ax
-    · simp only [Fin.val_zero, Bool.and_eq_true] at hchk
+    · simp only [Bool.and_eq_true] at hchk
       rcases le_total (1024 * m0) (mid : ℝ) with hle | hge
       · exact ihL l0' l1' l2' l3' mid h1' h2' h3' hl0' hl1' hl2' hl3 hle hh1' hh2' hh3' hchk.1
       · exact ihR mid l1' l2' l3' h0' h1' h2' h3' hge hl1' hl2' hl3 hh0' hh1' hh2' hh3' hchk.2
-    · simp only [Fin.val_one, Bool.and_eq_true] at hchk
+    · simp only [Bool.and_eq_true] at hchk
       rcases le_total (1024 * m1) (mid : ℝ) with hle | hge
       · exact ihL l0' l1' l2' l3' h0' mid h2' h3' hl0' hl1' hl2' hl3 hh0' hle hh2' hh3' hchk.1
       · exact ihR l0' mid l2' l3' h0' h1' h2' h3' hl0' hge hl2' hl3 hh0' hh1' hh2' hh3' hchk.2
-    · simp only [Fin.val_two, Bool.and_eq_true] at hchk
+    · simp only [Bool.and_eq_true] at hchk
       rcases le_total (1024 * m2) (mid : ℝ) with hle | hge
       · exact ihL l0' l1' l2' l3' h0' h1' mid h3' hl0' hl1' hl2' hl3 hh0' hh1' hle hh3' hchk.1
       · exact ihR l0' l1' mid l3' h0' h1' h2' h3' hl0' hl1' hge hl3 hh0' hh1' hh2' hh3' hchk.2
@@ -968,7 +980,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
         | _ => decide ((v.1 / 4) % 2 = 1), rfl⟩
       invFun := fun x =>
         ⟨(if x.1 1 then 1 else 0) + (if x.1 2 then 2 else 0) + (if x.1 3 then 4 else 0), by
-          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> omega⟩
+          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide⟩
       left_inv := fun v => by fin_cases v <;> decide
       right_inv := fun x => by
         apply Subtype.ext; funext k
@@ -1007,12 +1019,13 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   have hactInv_neg : ∀ z : Q4, actInv (fun j => !(z j)) = fun k => !(actInv z k) := fun z => by
     funext k; simp only [actInv]; cases z (π k) <;> cases bSgn k <;> rfl
   have hnorm0_self : ∀ x : {x : Q4 // x 0 = false}, norm0 x.1 = x := fun x => by
-    dsimp only [norm0]; rw [dif_pos x.2]
+    dsimp only [norm0]; simp [x.2]
   have hnorm0_neg : ∀ z : Q4, norm0 (fun j => !(z j)) = norm0 z := fun z => by
-    dsimp only [norm0]
-    cases hz : z 0
-    · simp only [Bool.not_false, Bool.true_eq_false, ↓reduceDIte, Bool.not_not]
-    · simp only [Bool.not_true, ↓reduceDIte, Bool.true_eq_false]
+    apply Subtype.ext; dsimp only [norm0]; split_ifs with h1 h2
+    · cases h : z 0 <;> simp_all
+    · rfl
+    · funext j; simp
+    · cases h : z 0 <;> simp_all
   let τ : Fin 8 ≃ Fin 8 :=
     { toFun := τFun
       invFun := τInv
@@ -1031,7 +1044,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   refine ⟨τ, fun v => ?_⟩
   rw [hss_eq y_orig (τ v), hss_eq y_ord v]
   dsimp only [τ, Equiv.coe_fn_mk, τFun]
-  rw [Equiv.apply_symm_apply]
+  simp only [Equiv.apply_symm_apply]
   have hsum_act : ∀ z : Q4,
       |∑ j : Fin 4, y_orig j * (if (norm0 z).1 j then (-1 : ℝ) else 1)| =
       |∑ j : Fin 4, y_orig j * (if z j then (-1 : ℝ) else 1)| := fun z => by
@@ -1055,6 +1068,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
     _ = y_ord k * (if (e8 v).1 k then (-1 : ℝ) else 1) := by rw [hbSgn]
 
 
+set_option maxHeartbeats 1600000 in
 /-- **Theorem 2 (Paper Section 3 Certified Profile Bound)**:
 For every four-qubit rank-five locally `Z`-aligned Hermitian orthogonal projector `P : M4`
 (unconditionally, with zero extra hypotheses), with `β = 434515/388476` and `γ = 3672157/648000`:
@@ -1193,7 +1207,10 @@ theorem thm2_parity_corner_rank5_profile (P : M4)
       have hS1 : ∑ v ∈ ({τ a, τ b, τ c} : Finset (Fin 8)), signedSum4 y_orig v ^ 2 =
           ∑ v ∈ ({a, b, c} : Finset (Fin 8)), signedSum4 y_ord v ^ 2 := by
         have him : ({τ a, τ b, τ c} : Finset (Fin 8)) = ({a, b, c} : Finset (Fin 8)).image τ := by
-          ext v; simp
+          ext v; simp only [Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+          constructor
+          · rintro (rfl | rfl | rfl) <;> exact ⟨_, by simp, rfl⟩
+          · rintro ⟨u, rfl | rfl | rfl, rfl⟩ <;> simp
         rw [him, Finset.sum_image (fun x _ y _ h => τ.injective h)]
         refine Finset.sum_congr rfl fun v _ => by rw [hτ v]
       have hS2 : ∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ τ a ∧ v ≠ τ b ∧ v ≠ τ c),
@@ -1225,11 +1242,14 @@ theorem thm2_parity_corner_rank5_profile (P : M4)
     (m 0) (m 1) (m 2) (m 3) (Real.sqrt (A_sec 4 P)) (A_sec 3 P)
     hm0 hm1 hm2 hm3 (Real.sqrt_nonneg _) hA3_nn
     hpref.2.1 hpref.2.2.1 hpref.2.2.2.2 hA1_36 hbp hA3_lb hT1 hshift
-    (by simp; linarith) (by simp; linarith) (by simp; linarith) (by simp; linarith)
-    (by have := hpref.1; norm_num; linarith)
-    (by have := hpref.1; norm_num; linarith)
-    (by have := hpref.1; norm_num; linarith)
-    (by have := hpref.1; norm_num; linarith)
+    (by norm_num; linarith only [hm0, hm1, hm2, hm3])
+    (by norm_num; linarith only [hm1, hm2, hm3])
+    (by norm_num; linarith only [hm2, hm3])
+    (by norm_num; linarith only [hm3])
+    (by have := hpref.1; norm_num; linarith only [this])
+    (by have := hpref.1; norm_num; linarith only [this, hm0])
+    (by have := hpref.1; norm_num; linarith only [this, hm0, hm1])
+    (by have := hpref.1; norm_num; linarith only [this, hm0, hm1, hm2])
     certTree_valid
   rw [← hA1_eq, Real.sq_sqrt hA4_nn] at hmain
   exact hmain

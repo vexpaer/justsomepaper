@@ -1335,7 +1335,7 @@ private lemma sum_Q4 {α : Type*} [AddCommMonoid α] (f : Q4 → α) :
       invFun := fun x => (x 0, x 1, x 2, x 3)
       left_inv := fun ⟨_, _, _, _⟩ => rfl
       right_inv := fun x => by ext i; fin_cases i <;> rfl }
-  rw [← Fintype.sum_equiv e _ (fun t => f (e t)) (fun _ => rfl)]
+  rw [← Fintype.sum_equiv e (fun t => f (e t)) f (fun _ => rfl)]
   simp only [Fintype.sum_prod_type, e, Equiv.coe_fn_mk]
 
 private lemma sum_Q4_perm {α : Type*} [AddCommMonoid α] (σ : Equiv.Perm (Fin 4)) (f : Q4 → α) :
@@ -1348,10 +1348,10 @@ private lemma sum_Q4_perm {α : Type*} [AddCommMonoid α] (σ : Equiv.Perm (Fin 
       left_inv := fun ⟨_, _, _, _⟩ => by simp only [Equiv.symm_apply_apply]; rfl
       right_inv := fun x => by
         ext k
-        have h : σ (σ.symm k) = k := σ.apply_symm_apply k
-        generalize hj : σ.symm k = j at h ⊢
-        fin_cases j <;> simp only [vec4, ← h] }
-  rw [← Fintype.sum_equiv e _ (fun t => f (e t)) (fun _ => rfl)]
+        set j : Fin 4 := σ.symm k
+        have h : σ j = k := σ.apply_symm_apply k
+        fin_cases j <;> exact congrArg x h }
+  rw [← Fintype.sum_equiv e (fun t => f (e t)) f (fun _ => rfl)]
   simp only [Fintype.sum_prod_type, e, Equiv.coe_fn_mk]
 
 private lemma card_filter_Q4_eq_sum (p : Q4 → Prop) [DecidablePred p] :
@@ -1666,8 +1666,6 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
 private def pauliSite (k : Fin 4) (a : Fin 4) : M4 :=
   pauli4 (Function.update (fun _ => 0) k a)
 
-attribute [semireducible] A_sec
-
 private lemma A_sec_one_eq_sum_sites (P : M4) :
     A_sec 1 P = ∑ k : Fin 4,
       (‖(pauliSite k 1 * P).trace‖ ^ 2 +
@@ -1735,8 +1733,6 @@ private lemma A_sec_one_eq_sum_sites (P : M4) :
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Fin.sum_univ_three]
   rfl
-
-attribute [irreducible] A_sec
 
 private lemma trace_herm_mul_real (A B : M4) (hA : Aᴴ = A) (hB : Bᴴ = B) :
     ((A * B).trace).im = 0 := by

@@ -273,3 +273,8 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 
 [Paper and verification](condensation-anchor-holonomy/). Pure bridges remove all internal sinks in nontrivial strongly connected macro-components; a permutation-consistency criterion for split bridges on the condensation gives full k-dijoin packing for k≥3 under the stated local bounds, and minimum source degree ≥k is necessary and sufficient on tree condensations. Exact verification of 13,303 constructions, 355,979 sinks and 54,407 strong colors, 5,846,918 contracted arc checks; general Woodall remains open, no Lean. Parent E/89 unchanged.
 
+## December 31 — Free terminal rows, all missing-neighbor macrographs
+
+[Proof and exact verification](free-terminal-row-packings/). For all k≥3 and arbitrary weakly connected loopless directed macro-multigraphs in the missing-neighbor bridge family, minimum source degree ≥k is necessary and sufficient for full k-dijoin packing. Terminal row-wise completion eliminates anchor holonomy while preserving tail-star reachability; permits certain colliding terminal missing maps. 21,221 macro instances, 1,033,741 sink partitions, 48,447,660 contracted arcs, 110,383 strong colors; separate 13,856 local terminal instances. General Woodall remains open, no Lean. E/89 provisional unchanged (23/22/15/17/6/6).
+
+

@@ -78,3 +78,5 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 
 December 31: [Scope](condensation-anchor-holonomy/PRIORITY.md). Builds on R464 and previous split-bridge construction. New pure-bridge assignment and permutation-holonomy consistency remove internal-sink requirements in strong macro-components and yield degree-exact tree condensation. No general Woodall claim; established regular instances and ACZ credited.
 
+December 31: [Free terminal row completion](free-terminal-row-packings/PRIORITY.md) bypasses the terminal holonomy restriction for all k≥3 and arbitrary directed macro-multigraphs in the specified missing-neighbor family; permits certain colliding terminal labels. Prior split bridges, ACZ and general quarter bound credited; no general priority or conjecture claim.
+

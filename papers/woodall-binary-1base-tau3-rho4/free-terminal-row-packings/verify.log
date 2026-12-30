@@ -1,0 +1,2 @@
+TERMINAL PASS {'terminal_cases': 13856, 'terminal_strong_colors': 95498, 'terminal_tail_star_checks': 1669308}
+PASS {'all_small_graphs': 19455, 'closed_root_path_components': 766, 'colliding_terminal_bridges': 5067, 'contracted_arc_checks': 48447660, 'free_terminal_pairs': 15159, 'macro_cases': 21221, 'mixed_random_multigraphs': 1000, 'sink_partitions': 1033741, 'strong_colors': 110383, 'terminal_cases': 13856, 'terminal_strong_colors': 95498, 'terminal_tail_star_checks': 1669308}

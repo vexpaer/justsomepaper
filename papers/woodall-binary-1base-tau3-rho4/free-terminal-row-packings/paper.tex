@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Free terminal rows: full dijoin packings for arbitrary missing-neighbor macrographs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Free terminal rows: full dijoin packings for arbitrary missing-neighbor macrographs}}
+\emergencystretch=3em
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}\maketitle
+\begin{abstract}
+For every $k\ge3$ and every weakly connected directed loopless macro-multigraph, we construct a partition into $k$ dijoins of its missing-neighbor bridge expansion whenever every source vertex has degree at least $k$. There is no restriction on the condensation, holonomy, parallel arcs, or the number of internal sinks. The key is to abandon a Latin column constraint on one incoming bridge at a terminal singleton: a row-wise partial bijection covers the head label missed by the first bridge in every color, while preserving the required tail-star reachability. This also permits certain non-permutation missing labels. The theorem resolves the complete specified macro family, not general Woodall.
+\end{abstract}
+\section{Model and theorem}
+Let $H$ be a finite weakly connected, loopless directed multigraph, with every macrovertex $i$ replaced by $k$ source vertices $B_i=\{(i,t):t\in K\}$, $K=\{0,\ldots,k-1\}$. Every macroarc $e:i\to j$ introduces $k$ distinct sinks $s_{e,t}$ of degree $k$. The neighbors of $s_{e,t}$ are $(i,t)$ and $(j,x)$ for all $x\ne\pi_e(t)$, where $\pi_e$ is any independently chosen permutation of $K$. In addition $\ell_i\ge0$ internal sinks at $i$ each have all $k$ neighbors in $B_i$. All arcs point from sources to sinks. Parallel macroarcs introduce distinct sinks. The common degree of the sources in $B_i$ is
+\[
+ d_i=\ell_i+d_H^+(i)+(k-1)d_H^-(i).
+\]
+\begin{theorem}\label{thm:main}
+In this expansion, for every $k\ge3$, the condition $d_i\ge k$ at every macrovertex is necessary and sufficient for a partition of all arcs into $k$ dijoins. In that case the minimum dicut size and the maximum dijoin packing number both equal $k$.
+\end{theorem}
+Necessity follows from the cut of a single source, and the upper bound $k$ follows from the cut of a single sink. To prove sufficiency, we assign each sink's $k$ neighbors bijectively to colors $c\in K$. For color $c$, contract its chosen arc at each sink; on the set of sources the quotient has arcs from the chosen owner to every other neighbor. This is the reversal of the conventional directed contraction, and has the same strong connectivity. If this quotient is strongly connected, the color meets every nonempty dicut: a missed dicut would survive all contractions. Thus it is enough to prove strong connectivity for every color.
+\section{Ordinary bridges and their tail-star property}
+There is an idempotent Latin square $L$ of every order $k\ge3$. For odd $k$ take $L(t,a)=2t-a\pmod{k}$. For even $k$, put $n=k-1$ and extend the odd-order square at its off-diagonal transversal $(t,t+1)$: replace those entries by the new symbol $n$, put the displaced value $t-1$ in the new row and column, and put $n$ at $(n,n)$. Each row and column remains a permutation and the diagonal remains fixed.
+For any anchor permutation $\sigma_e$ (from colors to tail labels), use the following ordinary owner assignment on arc $e:i\to j$:
+\[
+ F_e(c,t)=
+ \begin{cases}
+ (i,t), &t=\sigma_e(c),\\
+ (j,\pi_e(L(t,\sigma_e(c)))), &t\ne\sigma_e(c).
+ \end{cases}
+\]
+For fixed $t$ this assigns all neighbors of the sink once. For fixed color, put $a=\sigma_e(c)$ and $x=\pi_e(a)$. There is exactly one tail owner $(i,a)$, and every head vertex except $(j,x)$ owns exactly one of the other sinks. The tail owner reaches every head vertex except $(j,x)$, and hence all tail vertices via the arcs of the head owners. Call this the tail-star property.
+
+Every right owner reaches its tail vertex as well as all other head vertices except the label omitted by its own sink. In particular it reaches the distinguished missing head $x$. If the tail block has already become strongly connected, all $k-1$ head owners join its strongly connected component and reach $x$. At a singleton with an outgoing ordinary bridge anchored at $x$, or an internal sink owned by $x$, this last vertex can reach all its block, yielding a strong block.
+\section{A free terminal bridge}
+\begin{lemma}\label{lem:terminal}
+Suppose two bridges enter the same head block; each has an independently fixed tail-anchor permutation. Use the ordinary assignment on the first. There is a row-wise assignment on the second, with the same specified tail anchors, such that every color covers every head vertex between the two bridges, and the tail-star property on the second bridge is preserved using only the internal head arcs of the first bridge. If the two predecessor blocks are strong, the entire head block and both predecessors belong to one strong component.
+\end{lemma}
+\begin{proof}
+Let the first missing head as a function of the color be $x_c=\pi_1(\sigma_1(c))$. This is a permutation. On bridge 2, for each color $c$ independently choose a row $t_c$ distinct from $\sigma_2(c)$ and $\pi_2^{-1}(x_c)$; at most two rows are excluded and $k\ge3$. Prescribe owner $(j,x_c)$ at row $t_c$ in color $c$. At any row these prescriptions use distinct colors and distinct head labels, avoid the single omitted head, and do not use the left-owner color. Extend the partial bijection arbitrarily to a bijection between the remaining right colors and the remaining head neighbors. The left owner at $t=\sigma_2(c)$ remains $(i,t)$. This is an exact partition of the second bridge, and every missing head of the first is now owned in the second.
+
+We check the crucial tail-star property without assuming either predecessor already strong. Fix $c$; write $b=\sigma_2(c)$ and $y=\pi_2(b)$. The tail owner $b$ reaches every head except $y$. If any right owner on bridge 2 is different from $y$, then that vertex is reachable and has an arc to $y$ (its row is not $b$, and $\pi_2$ is a permutation). If all right owners equal $y$, the prescribed owner $x_c$ forces $y=x_c$. Each of the $k-1$ other head vertices is an owner on the first bridge, and reaches $x_c$ there, independently of any connectivity in its tail block. Thus in either case the second tail owner reaches every head, and from there every tail vertex through the owners of the remaining rows.
+
+Now suppose the first predecessor is strong. Its ordinary nonmissing head owners join it, and reach $x_c$. The chosen right owner $x_c$ on bridge 2 reaches at least one of these nonmissing heads, since its sink contains $k-2\ge1$ other head vertices. All head vertices therefore join the first predecessor. The second left owner has an arc into this head block, and each of its right owners has an arc back into its predecessor. If that predecessor is strong it too joins the component. The same reasoning works if the predecessors coincide.
+\end{proof}
+\paragraph{Non-permutation missing labels.}
+For $k\ge4$, the second bridge alone may have a missing-label function $g:K\to K$ with each fiber of size at most $k-2$, not necessarily a permutation. The row choice $t_c$ excludes the tail row and all rows with $g(t)=x_c$, hence still exists. The row completion is unchanged. For the tail-star property let $y=g(\sigma_2(c))$. If $y=x_c$, all other heads reach $y$ on the first bridge. If $y\ne x_c$, the nonmissing head vertices of the first bridge form a complete directed graph on $k-1\ge3$ vertices minus loops and a deranged permutation. This graph is strong: every nonempty proper shore has an outgoing arc, since a vertex omits at most one outside vertex and the omitted-neighbor map is injective. The second tail owner reaches some nonmissing head other than $y$, and hence reaches $y$. It then reaches all its tail labels as before. The final connectivity proof is identical.
+\section{Proof for arbitrary condensation}
+Inside each nontrivial strongly connected component of $H$, reserve the following assignment on every internal macroarc: color zero chooses all tail owners; color $c=1,\ldots,k-1$ chooses head $\pi_e(t+c)$ in row $t$, with addition modulo $k$. For color zero the relation across any macroarc is the complete bipartite relation minus a matching. A composition of any two consecutive such relations is full, since $k\ge3$. For every ordered pair of macrovertices in a nontrivial strongly connected component a directed walk of length at least two exists. Thus all its source vertices form a strong component. For a nonzero color the internal relation at every head block is the complete digraph minus loops and a deranged matching, which is strong by the same outgoing-shore argument above. There is also a backward matching to each tail block. The reversed macro component is strongly connected. Consequently all its source blocks are strong in every color. Extra internal sinks may be assigned arbitrarily, once per neighbor.
+
+Assign the cross-component arcs as follows. Only singleton macro-components require special choices.
+\begin{itemize}
+\item At a singleton source, with no entering cross-arc, choose $h=\max(0,k-\ell_i)$ outgoing arcs. The degree condition guarantees $h$ exist. Set their anchor permutations to distinct cyclic shifts of one permutation. Assign the unoccupied shifts to $k-h$ internal sinks (extra sinks receive arbitrary assignments).
+\item At a singleton with entering arcs and $\ell_i>0$, reserve one incoming bridge; assign its missing head permutation to one internal sink, the others arbitrarily.
+\item At a singleton with entering and leaving arcs and $\ell_i=0$, select one incoming arc $e$ and one outgoing arc $f$ and impose $\sigma_f=\pi_e\circ\sigma_e$.
+\item At a singleton terminal, with no leaving arc and $\ell_i=0$, choose two distinct incoming arcs (there must be at least two since $(k-1)d_H^-(i)\ge k$). Use the free-terminal lemma with the first bridge ordinary and the second row-wise. Impose no equation between their anchors.
+\end{itemize}
+All the equalities in the third item link arcs into vertex-disjoint directed paths in the condensation DAG, with at most one predecessor and successor for each arc. A root's chosen outgoing arcs begin different paths. Hence give every unanchored path start any permutation, and propagate along the paths; every equality and every root requirement holds. No holonomy condition remains, even with parallel arcs and cycles in the underlying condensation. At a zero-internal terminal, replacing the assignment on its second arc does not change any transported anchor, and the free-terminal lemma preserves the tail-star property there. All other cross arcs use the ordinary assignment.
+
+Process condensation components in topological order. Every nontrivial strongly connected component is already strong internally. At each singleton source every label is either the owner of an internal sink or the selected tail of one outgoing arc; its owner can reach all labels of its block by the internal star or tail-star property. Thus the source block is strong. At a singleton with entering arcs and an internal sink, the first incoming ordinary bridge puts all nonmissing heads in the strong predecessor component. They reach the missing head, which owns the internal sink and reaches all its peers. At a through singleton the same argument uses its chosen outgoing anchor to reach all peers; this is valid even if the outgoing bridge is the second terminal bridge. Finally at a zero-internal terminal, both predecessor blocks are now strong and Lemma~\ref{lem:terminal} applies. Thus every block is strong. Across each cross bridge there is at least one owner at each end, hence a directed arc in each direction between the two strong blocks. Weak connectivity of $H$ now makes the entire source quotient strong. This proves Theorem~\ref{thm:main}.
+\begin{corollary}
+At any zero-internal terminal singleton of the condensation, one designated second incoming bridge may have a non-permutation missing-label function of minimum head-neighbor multiplicity at least two (each omitted-label fiber has size at most $k-2$), if $k\ge4$. All other bridges remain of the theorem's form. Under the same degree condition at the unchanged blocks the construction still gives $k$ dijoins; at such a terminal the first and second bridge together supply degree at least $(k-1)+2$ to each head label.
+\end{corollary}
+\section{Scope, priority, and audit}
+The December 30 condensation-anchor-holonomy theorem in this repository handled arbitrary strong macro components, tree condensations, and compatible cyclic anchor systems. Its fixed terminal anchor constraints are now unnecessary: the free-terminal row proof covers all condensations, all $k\ge3$, and includes cyclic and incompatible-holonomy instances. The independent integer verifier exhausts relative permutations through order seven, non-permutation terminal missing maps through order four, all labeled simple macrographs on up to four vertices, plus randomized larger directed multigraphs and closed root-path families. All checks passed; the analytic construction, not finite sampling, establishes the theorem.
+
+The parent question is Woodall's unweighted dijoin packing conjecture. Abdi--Cornu\'ejols--Zlatin, \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392v5}, SIAM J. Discrete Math. 37 (2023), study sink-regular bipartite reductions; Peng--Wu, \emph{A universal quarter bound for packing dijoins}, December 14, 2026, establish a distinct reported general lower bound. The current construction requires the specified missing-neighbor block structure and is not a reduction of arbitrary sink-regular graphs to that structure. The general conjecture remains open. Gemini2 R464/R465 and earlier dot macro work are credited; this independent row-completion proof does not assert the finite regular R465 cases as new general results. Priority is provisional, no Lean or external peer review.
+\end{document}

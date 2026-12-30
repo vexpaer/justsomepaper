@@ -61,7 +61,7 @@ lemma flipBit_involutive (x : Fin 16) (j : Fin 4) : flipBit (flipBit x j) j = x 
   congr 1
   funext k
   rw [cubeBit_flipBit, cubeBit_flipBit]
-  split_ifs <;> simp
+  by_cases h : k = j <;> simp [h]
 
 /-- One-body Pauli `Z` eigenvalue `z_j(x) = (-1)^{x_j}`. -/
 def zVec (x : Fin 16) (j : Fin 4) : ℝ :=
@@ -92,7 +92,7 @@ def signedParity (p : Fin 16 → ℝ) : ℝ :=
   ∑ x : Fin 16, paritySign x * p x
 
 /-- Exact three-piece quadratic diagonal parity envelope `F(t)` on `[0, 5]`. -/
-def diagEnvelope (t : ℝ) : ℝ :=
+noncomputable def diagEnvelope (t : ℝ) : ℝ :=
   if t ≤ 1 then 35 + t ^ 2
   else if t ≤ 3 then 33 + 3 * (t - 2) ^ 2
   else 36 - 18 * (t - 3) + 3 * (t - 3) ^ 2
@@ -103,13 +103,15 @@ def cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) : Equiv.Perm (Fin 
   toFun y := ofBits (fun k => xor (cubeBit y (π.symm k)) (c (π.symm k)))
   invFun x := ofBits (fun j => xor (cubeBit x (π j)) (c j))
   left_inv y := by
-    rw [← ofBits_cubeBit y]
+    dsimp only
+    conv_rhs => rw [← ofBits_cubeBit y]
     congr 1
     funext j
     rw [cubeBit_ofBits, Equiv.symm_apply_apply]
     cases cubeBit y j <;> cases c j <;> rfl
   right_inv x := by
-    rw [← ofBits_cubeBit x]
+    dsimp only
+    conv_rhs => rw [← ofBits_cubeBit x]
     congr 1
     funext k
     rw [cubeBit_ofBits, Equiv.apply_symm_apply]
@@ -140,18 +142,18 @@ lemma cubeAction_flipBit (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (y : Fin
   conv_lhs => rw [hk, cubeBit_cubeAction, cubeBit_flipBit]
   conv_rhs => rw [cubeBit_flipBit, hk, cubeBit_cubeAction]
   by_cases h : π.symm k = j
-  · have h' : π (π.symm k) = π j := congrArg π h
-    simp [h, h']
+  · have hk_eq : k = π j := by rw [hk, h]
+    simp only [h, hk_eq, ↓reduceIte]
     cases cubeBit y j <;> cases c j <;> rfl
-  · have h' : π (π.symm k) ≠ π j := fun heq => h (π.injective heq)
-    simp [h, h']
+  · have hk_ne : k ≠ π j := fun heq => h (by simpa using congrArg π.symm heq)
+    simp only [h, hk_ne, ↓reduceIte]
 
 lemma mag_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool)
     (p : Fin 16 → ℝ) (j : Fin 4) :
     mag (fun y => p (cubeAction π c y)) j = (if c j then -1 else 1) * mag p (π j) := by
   unfold mag
   rw [Finset.mul_sum]
-  rw [← Equiv.sum_comp (cubeAction π c)]
+  conv_rhs => rw [← Equiv.sum_comp (cubeAction π c)]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [zVec_cubeAction]
   cases c j <;> ring
@@ -159,7 +161,7 @@ lemma mag_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool)
 lemma magNormSq_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (p : Fin 16 → ℝ) :
     magNormSq (fun y => p (cubeAction π c y)) = magNormSq p := by
   unfold magNormSq
-  rw [← Equiv.sum_comp π]
+  conv_rhs => rw [← Equiv.sum_comp π]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [mag_comp_cubeAction]
   cases c j <;> ring
@@ -168,7 +170,8 @@ lemma signedParity_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool
     signedParity (fun y => p (cubeAction π c y)) =
       (∏ j : Fin 4, if c j then -1 else 1) * signedParity p := by
   unfold signedParity
-  rw [Finset.mul_sum, ← Equiv.sum_comp (cubeAction π c)]
+  rw [Finset.mul_sum]
+  conv_rhs => rw [← Equiv.sum_comp (cubeAction π c)]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [paritySign_cubeAction]
   have hsq : (∏ j : Fin 4, if c j then (-1 : ℝ) else 1) ^ 2 = 1 := by
@@ -262,10 +265,10 @@ private lemma exists_perm_sort_abs (v : Fin 4 → ℝ) :
     split_ifs with h
     · simp [Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne]
       dsimp [v3, s3] at h ⊢
-      split_ifs at h ⊢ <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne] at h ⊢ <;> linarith
+      split_ifs at h ⊢ <;> simp [Equiv.swap_apply_def] at h ⊢ <;> linarith
     · simp [Equiv.swap_apply_of_ne_of_ne]
       dsimp [v3, s3] at h ⊢
-      split_ifs at h ⊢ <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne] at h ⊢ <;> linarith
+      split_ifs at h ⊢ <;> simp [Equiv.swap_apply_def] at h ⊢ <;> linarith
   let s5 : Equiv.Perm (Fin 4) := if |v4 1| < |v4 2| then Equiv.swap 1 2 else 1
   let v5 := fun i => v4 (s5 i)
   refine ⟨s1 * s2 * s3 * s4 * s5, ?_, ?_, ?_⟩
@@ -275,6 +278,18 @@ private lemma exists_perm_sort_abs (v : Fin 4 → ℝ) :
     dsimp [v5, s5]; split_ifs with h <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right] <;> linarith
   · change |v5 2| ≥ |v5 3|
     dsimp [v5, s5]; split_ifs with h <;> simp [Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne] <;> linarith
+
+private lemma prod4_xor_sign (b0 b1 b2 f : Bool) :
+    (if b0 then (-1 : ℝ) else 1) * (if b1 then -1 else 1) *
+    (if b2 then -1 else 1) * (if xor (xor b0 b1) (xor b2 f) then -1 else 1) =
+    if f then -1 else 1 := by
+  cases b0 <;> cases b1 <;> cases b2 <;> cases f <;> norm_num
+
+private lemma sign_mul_eq_abs (x : ℝ) :
+    (if decide (x < 0) then (-1 : ℝ) else 1) * x = |x| := by
+  by_cases h : x < 0
+  · simp [h, abs_of_neg h]
+  · simp [h, abs_of_nonneg (not_lt.mp h)]
 
 /-- **Theorem 2 (Cube-symmetry canonicalization)**:
 For any diagonal `p : Fin 16 → ℝ`, there exists a cube symmetry `(π, c)` such that
@@ -303,34 +318,24 @@ theorem exists_cube_symm_canonical (p : Fin 16 → ℝ) :
   · rw [signedParity_comp_cubeAction]
     have hprod : (∏ j : Fin 4, if c j then (-1 : ℝ) else 1) = if flipPar then -1 else 1 := by
       rw [Fin.prod_univ_four]
-      change (if b0 then (-1 : ℝ) else 1) * (if b1 then -1 else 1) *
-        (if b2 then -1 else 1) * (if b3 then -1 else 1) = if flipPar then -1 else 1
-      dsimp only [b3]
-      cases b0 <;> cases b1 <;> cases b2 <;> cases flipPar <;> norm_num
+      exact prod4_xor_sign b0 b1 b2 flipPar
     rw [hprod]
-    by_cases hneg : signedParity p < 0
-    · simp [flipPar, hneg, abs_of_neg hneg]
-    · simp [flipPar, hneg, abs_of_nonneg (not_lt.mp hneg)]
+    exact sign_mul_eq_abs (signedParity p)
   · rw [mag_comp_cubeAction, mag_comp_cubeAction]
-    have hm0 : (if c 0 then (-1 : ℝ) else 1) * mag p (π 0) = |mag p (π 0)| := by
-      change (if b0 then (-1 : ℝ) else 1) * mag p (π 0) = |mag p (π 0)|
-      by_cases h : mag p (π 0) < 0 <;> simp [b0, h, abs_of_neg, abs_of_nonneg, not_lt]
-    have hm1 : (if c 1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)| := by
-      change (if b1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)|
-      by_cases h : mag p (π 1) < 0 <;> simp [b1, h, abs_of_neg, abs_of_nonneg, not_lt]
+    have hm0 : (if c 0 then (-1 : ℝ) else 1) * mag p (π 0) = |mag p (π 0)| :=
+      sign_mul_eq_abs (mag p (π 0))
+    have hm1 : (if c 1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)| :=
+      sign_mul_eq_abs (mag p (π 1))
     linarith
   · rw [mag_comp_cubeAction, mag_comp_cubeAction]
-    have hm1 : (if c 1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)| := by
-      change (if b1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)|
-      by_cases h : mag p (π 1) < 0 <;> simp [b1, h, abs_of_neg, abs_of_nonneg, not_lt]
-    have hm2 : (if c 2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)| := by
-      change (if b2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)|
-      by_cases h : mag p (π 2) < 0 <;> simp [b2, h, abs_of_neg, abs_of_nonneg, not_lt]
+    have hm1 : (if c 1 then (-1 : ℝ) else 1) * mag p (π 1) = |mag p (π 1)| :=
+      sign_mul_eq_abs (mag p (π 1))
+    have hm2 : (if c 2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)| :=
+      sign_mul_eq_abs (mag p (π 2))
     linarith
   · rw [mag_comp_cubeAction, mag_comp_cubeAction]
-    have hm2 : (if c 2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)| := by
-      change (if b2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)|
-      by_cases h : mag p (π 2) < 0 <;> simp [b2, h, abs_of_neg, abs_of_nonneg, not_lt]
+    have hm2 : (if c 2 then (-1 : ℝ) else 1) * mag p (π 2) = |mag p (π 2)| :=
+      sign_mul_eq_abs (mag p (π 2))
     have hm3 : |(if c 3 then (-1 : ℝ) else 1) * mag p (π 3)| = |mag p (π 3)| := by
       cases c 3 <;> simp
     linarith
@@ -427,10 +432,9 @@ def oddSet : Finset (Fin 16) := Finset.univ.filter (fun x => isEven x = false)
 
 lemma sum_even_odd (f : Fin 16 → ℝ) :
     ∑ x : Fin 16, f x = ∑ x ∈ evenSet, f x + ∑ x ∈ oddSet, f x := by
-  rw [evenSet, oddSet, Finset.sum_filter_add_sum_filter_not]
-  congr 1
-  refine Finset.sum_congr ?_ fun _ _ => rfl
-  ext x; simp
+  have hodd : oddSet = Finset.univ.filter (fun x : Fin 16 => ¬ isEven x = true) := by
+    ext x; simp [oddSet]
+  rw [evenSet, hodd, Finset.sum_filter_add_sum_filter_not]
 
 lemma even_odd_masses (p : Fin 16 → ℝ) (hsum : ∑ x : Fin 16, p x = 5) :
     ∑ x ∈ evenSet, p x = (5 + signedParity p) / 2 ∧
@@ -457,7 +461,7 @@ lemma even_odd_masses (p : Fin 16 → ℝ) (hsum : ∑ x : Fin 16, p x = 5) :
 /-- Canonical maximizing vertex `p⁰(t)` on `[0, 1]`:
 full on `{0, 12}` (even) and `{8, 4}` (odd), fractional `(1+t)/2` on `10` (even)
 and `(1-t)/2` on `2` (odd). -/
-def p0_Icc01 (t : ℝ) (x : Fin 16) : ℝ :=
+noncomputable def p0_Icc01 (t : ℝ) (x : Fin 16) : ℝ :=
   if x = 0 ∨ x = 12 ∨ x = 8 ∨ x = 4 then 1
   else if x = 10 then (1 + t) / 2
   else if x = 2 then (1 - t) / 2
@@ -480,7 +484,7 @@ lemma mag_p0_Icc01 (t : ℝ) :
   simp [magNormSq, Fin.sum_univ_four, h0, h1, h2, h3]; ring
 
 /-- Outside `ℓ¹`-deviation `η(p, t) = ∑_{x ∉ {2, 10}} |p_x - p⁰_x|`. -/
-def etaDev (p : Fin 16 → ℝ) (t : ℝ) : ℝ :=
+noncomputable def etaDev (p : Fin 16 → ℝ) (t : ℝ) : ℝ :=
   ∑ x ∈ (Finset.univ.erase (10 : Fin 16)).erase 2, |p x - p0_Icc01 t x|
 
 /-- **Theorem 4 (Canonical `[0, 1]` envelope and strict linear rigidity gap, Eq. (3))**:
@@ -628,14 +632,14 @@ private lemma normSq_le_of_dot_ge (m m0 : Fin 4 → ℝ)
   linarith
 
 /-- Canonical maximizing vertex on `[1, 3]` (Case A: `m₀ + m₃ ≥ m₁ + m₂`, fractional even `6`). -/
-def p0_Icc13_A (t : ℝ) (x : Fin 16) : ℝ :=
+noncomputable def p0_Icc13_A (t : ℝ) (x : Fin 16) : ℝ :=
   if x = 0 ∨ x = 12 ∨ x = 10 ∨ x = 8 then 1
   else if x = 6 then (t - 1) / 2
   else if x = 4 then (3 - t) / 2
   else 0
 
 /-- Canonical maximizing vertex on `[1, 3]` (Case B: `m₁ + m₂ ≥ m₀ + m₃`, fractional even `9`, attains `33 + 3(t-2)²`). -/
-def p0_Icc13_B (t : ℝ) (x : Fin 16) : ℝ :=
+noncomputable def p0_Icc13_B (t : ℝ) (x : Fin 16) : ℝ :=
   if x = 0 ∨ x = 12 ∨ x = 10 ∨ x = 8 then 1
   else if x = 9 then (t - 1) / 2
   else if x = 4 then (3 - t) / 2
@@ -647,7 +651,7 @@ For any canonical diagonal `p` with `t = signedParity p ∈ [1, 3]`,
 theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
     (hp0 : ∀ x, 0 ≤ p x) (hp1 : ∀ x, p x ≤ 1)
     (hsum : ∑ x : Fin 16, p x = 5)
-    (ht1 : 1 ≤ signedParity p) (ht3 : signedParity p ≤ 3)
+    (_ht1 : 1 ≤ signedParity p) (_ht3 : signedParity p ≤ 3)
     (hm01 : mag p 0 ≥ mag p 1) (hm12 : mag p 1 ≥ mag p 2) (hm23 : mag p 2 ≥ |mag p 3|) :
     magNormSq p ≤ 33 + 3 * (signedParity p - 2) ^ 2 := by
   set t := signedParity p
@@ -774,14 +778,14 @@ theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
     linarith
 
 /-- Canonical maximizing vertex on `[3, 5]` (Case A: `m₀ + m₃ ≥ m₁ + m₂`, full `{0,12,10,6}`, fractional even `9`). -/
-def p0_Icc35_A (t : ℝ) (x : Fin 16) : ℝ :=
+noncomputable def p0_Icc35_A (t : ℝ) (x : Fin 16) : ℝ :=
   if x = 0 ∨ x = 12 ∨ x = 10 ∨ x = 6 then 1
   else if x = 9 then (t - 3) / 2
   else if x = 8 then (5 - t) / 2
   else 0
 
 /-- Canonical maximizing vertex on `[3, 5]` (Case B: `m₁ + m₂ ≥ m₀ + m₃`, full `{0,12,10,9}`, fractional even `6`, attains envelope). -/
-def p0_Icc35_B (t : ℝ) (x : Fin 16) : ℝ :=
+noncomputable def p0_Icc35_B (t : ℝ) (x : Fin 16) : ℝ :=
   if x = 0 ∨ x = 12 ∨ x = 10 ∨ x = 9 then 1
   else if x = 6 then (t - 3) / 2
   else if x = 8 then (5 - t) / 2
@@ -793,7 +797,7 @@ For any canonical diagonal `p` with `t = signedParity p ∈ [3, 5]`,
 theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
     (hp0 : ∀ x, 0 ≤ p x) (hp1 : ∀ x, p x ≤ 1)
     (hsum : ∑ x : Fin 16, p x = 5)
-    (ht3 : 3 ≤ signedParity p) (ht5 : signedParity p ≤ 5)
+    (_ht3 : 3 ≤ signedParity p) (_ht5 : signedParity p ≤ 5)
     (hm01 : mag p 0 ≥ mag p 1) (hm12 : mag p 1 ≥ mag p 2) (hm23 : mag p 2 ≥ |mag p 3|) :
     magNormSq p ≤ 36 - 18 * (signedParity p - 3) + 3 * (signedParity p - 3) ^ 2 := by
   set t := signedParity p
@@ -817,13 +821,13 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
           rw [hElist] at hx
           simp only [Finset.mem_insert, Finset.mem_singleton] at hx
           rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc35_A t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 8 h8O p (p0_Icc35_A t) wm 0
@@ -875,13 +879,13 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
           rw [hElist] at hx
           simp only [Finset.mem_insert, Finset.mem_singleton] at hx
           rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
-          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four] <;> linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc35_B t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 8 h8O p (p0_Icc35_B t) wm 0
@@ -1031,7 +1035,7 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
             ∑ z : Fin 16, star ((Q.mulVec v) z) * (Q.mulVec v) z := by
           simp only [dotProduct, Matrix.mulVec, Matrix.mul_apply, Matrix.conjTranspose_apply,
             Pi.star_apply, star_sum, star_mul']
-          simp_rw [Finset.mul_sum, Finset.sum_mul]
+          simp_rw [Finset.sum_mul, Finset.mul_sum]
           trans (∑ i : Fin 16, ∑ k : Fin 16, ∑ j : Fin 16, star (v i) * (star (Q k i) * Q k j * v j))
           · refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.sum_comm]
@@ -1068,8 +1072,8 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
       (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH y) x : star (Q x y) = Q y x).symm
     have hsb_mul : star b * Q y x = -(‖Q x y‖ : ℂ) := by
       have h1 : star (b * Q x y) = star (-(‖Q x y‖ : ℂ)) := congrArg star hb_mul
-      rw [star_mul', mul_comm (star (Q x y))] at h1
-      rw [hsym, h1]
+      rw [star_mul'] at h1
+      rw [hsym, mul_comm, h1]
       simp
     rw [hexp, hb_sq, one_mul, hb_mul, hsb_mul] at hpsd
     simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re] at hpsd
@@ -1232,6 +1236,8 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
   have hrow_sum : p 2 * (1 - p 2) + p 10 * (1 - p 10) ≤ (etaDev p t) ^ 2 / 2 + etaDev p t := by
     have hr2 := hbasic.2.2 2
     have hr10 := hbasic.2.2 10
+    change _ = p 2 * (1 - p 2) at hr2
+    change _ = p 10 * (1 - p 10) at hr10
     have h10_in : (10 : Fin 16) ∈ Finset.univ.erase (2 : Fin 16) := by decide
     have h2_in : (2 : Fin 16) ∈ Finset.univ.erase (10 : Fin 16) := by decide
     rw [← Finset.add_sum_erase _ _ h10_in] at hr2
@@ -1269,12 +1275,7 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
       rw [hs2, hs10]
       have hpy_le : p y * (1 - p y) ≤ |p y - p0_Icc01 t y| := by
         have hval : p0_Icc01 t y = 0 ∨ p0_Icc01 t y = 1 := by
-          unfold p0_Icc01
-          split_ifs with h1 h2 h3
-          · right; rfl
-          · exact absurd h2 hy10
-          · exact absurd h3 hy2
-          · left; rfl
+          by_cases h0 : y = 0 ∨ y = 12 ∨ y = 8 ∨ y = 4 <;> simp [p0_Icc01, h0, hy2, hy10]
         rcases hval with h0 | h1
         · rw [h0, sub_zero, abs_of_nonneg (hp0 y)]
           nlinarith [hp0 y, hp1 y]
@@ -1301,7 +1302,7 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
     rw [← Finset.add_sum_erase _ _ h10E] at hdiff
     have hp010 : p0_Icc01 t 10 = (1 + t) / 2 := by simp [p0_Icc01]
     have heq : δe = -(∑ x ∈ evenSet.erase 10, (p x - p0_Icc01 t x)) := by
-      rw [hp010] at hdiff; linarith
+      rw [hp010] at hdiff; dsimp only [δe]; linarith
     rw [heq, abs_neg]
     exact Finset.abs_sum_le_sum_abs _ _
   have hδo_abs : |δo| ≤ ∑ x ∈ oddSet.erase 2, |p x - p0_Icc01 t x| := by
@@ -1310,7 +1311,7 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
     rw [← Finset.add_sum_erase _ _ h2O] at hdiff
     have hp02 : p0_Icc01 t 2 = (1 - t) / 2 := by simp [p0_Icc01]
     have heq : δo = -(∑ x ∈ oddSet.erase 2, (p x - p0_Icc01 t x)) := by
-      rw [hp02] at hdiff; linarith
+      rw [hp02] at hdiff; dsimp only [δo]; linarith
     rw [heq, abs_neg]
     exact Finset.abs_sum_le_sum_abs _ _
   have heta_split : etaDev p t =
@@ -1335,8 +1336,8 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
     linarith
   have hexpand : p 2 * (1 - p 2) + p 10 * (1 - p 10) =
       (1 - t ^ 2) / 2 + t * (δo - δe) - (δe ^ 2 + δo ^ 2) := by
-    have hp10 : p 10 = (1 + t) / 2 + δe := by linarith
-    have hp2' : p 2 = (1 - t) / 2 + δo := by linarith
+    have hp10 : p 10 = (1 + t) / 2 + δe := by dsimp only [δe]; linarith
+    have hp2' : p 2 = (1 - t) / 2 + δo := by dsimp only [δo]; linarith
     rw [hp10, hp2']; ring
   have hlin : -(|δe| + |δo|) ≤ δo - δe := by
     linarith [neg_abs_le δo, le_abs_self δe]
@@ -1442,10 +1443,12 @@ theorem thm_aligned_projector_universal_A4 (P : Matrix (Fin 16) (Fin 16) ℂ)
       (fun x => (hbasic.1 x).2.1) (fun x => (hbasic.1 x).2.2) hsum
     have hF36 : diagEnvelope t ≤ 36 := by
       unfold diagEnvelope
-      split_ifs with h1' h3
-      · exact absurd h1' h1
-      · nlinarith [sq_nonneg (t - 2)]
-      · nlinarith [henv.2.1]
+      rw [if_neg h1]
+      split_ifs with h3
+      · have h1' : 1 < t := not_le.mp h1
+        nlinarith [sq_nonneg (t - 2)]
+      · have h3' : 3 < t := not_le.mp h3
+        nlinarith [henv.2.1]
     have hA1_le_36 : magNormSq p ≤ 36 := le_trans henv.2.2 hF36
     have ht_ge1 : 1 ≤ t := le_of_not_ge h1
     have hsq_ge1 : 1 ≤ A4 := by nlinarith

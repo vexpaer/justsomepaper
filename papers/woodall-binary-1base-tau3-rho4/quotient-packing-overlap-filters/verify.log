@@ -1,0 +1,39 @@
+group 6 subgroups 2 3 bridge quotient 3 2 colors 4 mode normal
+group 12 subgroups 2 3 bridge quotient 6 4 colors 4 mode normal
+group 12 subgroups 3 4 bridge quotient 4 3 colors 4 mode normal
+group 8 subgroups 2 4 bridge quotient 4 2 colors 4 mode gcd
+group 8 subgroups 2 4 bridge quotient 4 2 colors 4 mode normal
+group 9 subgroups 3 3 bridge quotient 3 3 colors 4 mode gcd
+group 9 subgroups 3 3 bridge quotient 3 3 colors 4 mode normal
+group 6 subgroups 1 3 bridge quotient 6 2 colors 3 mode gcd
+group 6 subgroups 2 3 bridge quotient 3 2 colors 5 mode normal
+group 12 subgroups 2 3 bridge quotient 6 4 colors 5 mode normal
+group 12 subgroups 3 4 bridge quotient 4 3 colors 5 mode normal
+group 8 subgroups 2 4 bridge quotient 4 2 colors 5 mode gcd
+group 8 subgroups 2 4 bridge quotient 4 2 colors 5 mode normal
+group 9 subgroups 3 3 bridge quotient 3 3 colors 5 mode gcd
+group 9 subgroups 3 3 bridge quotient 3 3 colors 5 mode normal
+group 6 subgroups 1 3 bridge quotient 6 2 colors 4 mode gcd
+group 6 subgroups 2 3 bridge quotient 3 2 colors 6 mode normal
+group 12 subgroups 2 3 bridge quotient 6 4 colors 6 mode normal
+group 12 subgroups 3 4 bridge quotient 4 3 colors 6 mode normal
+group 8 subgroups 2 4 bridge quotient 4 2 colors 6 mode gcd
+group 8 subgroups 2 4 bridge quotient 4 2 colors 6 mode normal
+group 9 subgroups 3 3 bridge quotient 3 3 colors 6 mode gcd
+group 9 subgroups 3 3 bridge quotient 3 3 colors 6 mode normal
+group 6 subgroups 1 3 bridge quotient 6 2 colors 5 mode gcd
+group 6 subgroups 2 3 bridge quotient 3 2 colors 7 mode normal
+group 12 subgroups 2 3 bridge quotient 6 4 colors 7 mode normal
+group 12 subgroups 3 4 bridge quotient 4 3 colors 7 mode normal
+group 8 subgroups 2 4 bridge quotient 4 2 colors 7 mode gcd
+group 8 subgroups 2 4 bridge quotient 4 2 colors 7 mode normal
+group 9 subgroups 3 3 bridge quotient 3 3 colors 7 mode gcd
+group 9 subgroups 3 3 bridge quotient 3 3 colors 7 mode normal
+group 6 subgroups 1 3 bridge quotient 6 2 colors 6 mode gcd
+group 6 subgroups 2 2 bridge quotient 3 3 colors 4 mode gcd
+group 30 subgroups 6 5 bridge quotient 5 6 colors 4 mode normal
+strengthened necessary-template survivors 5 0
+strengthened necessary-template survivors 6 0
+strengthened necessary-template survivors 7 19
+strengthened necessary-template survivors 8 266
+EXACT ASSERTIONS 2635

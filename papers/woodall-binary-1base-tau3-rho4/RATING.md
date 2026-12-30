@@ -131,3 +131,5 @@ December 30: [Semiregular H24 / zero-slack voltage lifts](semiregular-h24-and-vo
 
 
 December 30: [Dicut coarea and Kempe-rigid cores](voltage-dicut-coarea-kempe-cores/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Scoped general finite-group coarea, component projection, exact two-block minimum cut and prime overlap-three family, 122,880 exact checks. No unrestricted conjecture proof, new Lean or external peer review.
+
+December 30: [Quotient packing and ACZ subset capacities](quotient-packing-overlap-filters/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Actual two-block equality for all abelian groups and normal pairs, gcd or trivial subgroup; finer conditional templates, 2,635 exact checks and complete finite census. No general Woodall, Lean or new O.

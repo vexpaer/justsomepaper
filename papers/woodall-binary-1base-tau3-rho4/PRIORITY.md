@@ -57,3 +57,7 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 ## December 30 — Voltage-dicut coarea and Kempe-rigid overlap-three cores
 
 [Scope and audit](voltage-dicut-coarea-kempe-cores/) credit ordinary voltage connectivity, coset path lifting, and classical cyclic Latin factorizations. The exact coarea, component inverse, bridge obstruction and two-block growth, and minimum-cut splice application are scoped extensions of G2-03 R15/G2-05 R458; targeted search did not locate these specific deductions. Provisional priority, not unrestricted Woodall.
+
+## December 30 — Quotient packing and strengthened overlap filters
+
+[Scope and references](quotient-packing-overlap-filters/PRIORITY.md): earlier coarea, quotient/voltage-cover tools, degree-divisibility and elementary matching bounds are credited. New exact quotient packing and normal-subgroup family (including coprime orders), and finer actual pair/subset capacity census. Scoped novelty only; no general Woodall resolution.

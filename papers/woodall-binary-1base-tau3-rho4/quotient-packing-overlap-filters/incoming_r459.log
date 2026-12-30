@@ -1,0 +1,27 @@
+=== Suite 1: Exact Coarea Identity & Fibre Monotonicity ===
+  k=3, Z_4 (m1=2,m2=1): checked 10 micro dicuts, 0 coarea/monotonicity violations
+  k=3, Z_6 (m1=3,m2=2): checked 11 micro dicuts, 0 coarea/monotonicity violations
+  k=4, Z_4 (m1=2,m2=1): checked 11 micro dicuts, 0 coarea/monotonicity violations
+  total verified dicuts: 32
+  PASS
+=== Suite 2: Coset-Profile Inverse Bridge Budget (k=3,4,5 in Z_4, Z_6) ===
+  k=3, Z_4 (q1=1,q2=1): bridge_cap=12, min_req=4, slack=8, color_br=[3, 3, 3, 3]
+  k=3, Z_4 (q1=2,q2=2): bridge_cap=12, min_req=8, slack=4, color_br=[3, 3, 3, 3]
+  k=3, Z_6 (q1=2,q2=3): bridge_cap=18, min_req=12, slack=6, color_br=[5, 5, 4, 4]
+  k=4, Z_4 (q1=1,q2=2): bridge_cap=16, min_req=10, slack=6, color_br=[4, 3, 3, 3, 3]
+  k=4, Z_6 (q1=2,q2=2): bridge_cap=24, min_req=10, slack=14, color_br=[5, 5, 5, 5, 4]
+  k=5, Z_4 (q1=2,q2=2): bridge_cap=20, min_req=12, slack=8, color_br=[4, 4, 3, 3, 3, 3]
+  k=5, Z_6 (q1=3,q2=1): bridge_cap=30, min_req=18, slack=12, color_br=[5, 5, 5, 5, 5, 5]
+  PASS
+=== Suite 3: Sharp Asymmetric Coset-Profile (K1={0,3} idx 3 vs K2=Z_6 idx 1, k=3) ===
+  n=96, |A|=210, q1=3, q2=1, naive_LB=4, coset_LB=12 (3x stronger!), bridge_cap=18
+  explicit 4-dijoin packing bridge counts per color: [5, 5, 4, 4]
+  PASS
+=== Suite 4: Non-Abelian Coset-Profile Check (S_3 and D_4, k=3) ===
+  S_3: n=96, |A|=210, q1=2, q2=1, coset_LB=8, color_br=[5, 5, 4, 4]
+  D_4: n=128, |A|=280, q1=2, q2=1, coset_LB=8, color_br=[6, 6, 6, 6]
+  PASS
+=== Suite 5: Coarea-Hitting Necessity (Deleting One Coset Exit Breaks Every Color) ===
+  Removing exit arcs of single coset component C_0 broke 4/4 colors (exact coarea necessity)
+  PASS
+ALL 5/5 SUITES PASSED (seed=20270129, elapsed=0.024s)

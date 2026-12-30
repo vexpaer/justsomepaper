@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Quotient Packing in Two-Block Voltage Lifts and Strengthened ACZ Overlap Filters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Quotient Packing in Two-Block Voltage Lifts and Strengthened ACZ Overlap Filters}}
+\begin{document}\maketitle
+\begin{abstract}
+The packing problem in a finite-group lift of two regular bipartite blocks joined by a smaller parallel bundle reduces exactly to a quotient on the internal coset components. We prove Woodall equality in this family whenever the internal monodromy subgroup orders have a common divisor greater than one, whenever either subgroup is trivial, and whenever both subgroups are normal (in particular, for every finite abelian voltage group). Separately, under the stated empty-triple hypotheses of a rank-four ACZ minor obstruction, actual pair-specific incidence and subset capacities reduce the surviving aggregate templates from 171 to 19 and from 2011 to 266 at the next two source sizes. These are restricted advances; general Woodall remains open.
+\end{abstract}
+
+\section{A quotient packing reduction}
+For a finite weakly connected digraph, a dicut is the nonempty outgoing cut of a proper nonempty source-closed set. Write $\tau$ for its minimum size and $\nu$ for the maximum number of pairwise arc-disjoint dijoins. All arcs, including parallel arcs, carry distinct labels.
+
+Fix $k\ge3$ and $b=k+1$. As in the preceding coarea paper, take two consistently oriented copies of $\vec K_{b,b}$ joined by $k$ parallel bridges from a sink of the first to a source of the second. Let $D$ be a weakly connected regular voltage lift over a finite group $\Gamma$ of order $s$. Its two internal monodromy subgroups, based at the bridge endpoints, are $K_1,K_2$. Contract each weak component of the induced lift of either block to one vertex and retain every lifted bridge as a distinct arc. Call this bipartite directed multigraph $Q$.
+\begin{theorem}
+For every such lift,
+\[
+ \tau(D)=\min(b,\tau(Q)),\qquad \nu(D)=\min(b,\nu(Q)).
+\]
+The quotient has $[\Gamma:K_i]$ vertices on side $i$ and side degrees $k|K_i|$. If either $K_i$ is trivial, or $\gcd(|K_1|,|K_2|)>1$, then $\nu(D)=\tau(D)$.
+\end{theorem}
+\begin{proof}
+Every internal weak component is $b$-regular bipartite. In a consistently oriented regular bipartite graph, any proper $b$-edge-coloring consists of perfect matchings. If a source-closed set contains source subset $X$ and sink subset $Y$, a matching crosses it exactly $|X|-|Y|$ times. This equals the cut size divided by $b$, so each matching is a dijoin of a weak component. Each cut splitting an internal component has at least $b$ arcs. A cut splitting none is exactly a quotient dicut. A source star in the first block has $b$ arcs, giving the cut equality. Any packing projects to a quotient packing by restricting to bridges, because every quotient cut pulls back. Conversely, choose $d\le b$ disjoint dijoins in $Q$ and $d$ internal perfect matchings of different colors in each component. A micro cut that splits a component meets the matching there; otherwise it meets the bridge color via $Q$. This gives the packing equality. Coset path lifting gives the component counts and exactly $|K_i|$ copies per endpoint fiber in each component, hence the stated degrees.
+
+As in our earlier macro-divisor-peeling argument (the elementary degree-divisibility method), in any oriented bipartite multigraph whose vertex degrees are positive multiples of $d$, split each vertex into clones of degree $d$ by an arbitrary partition of its incident arcs. The clone graph decomposes into $d$ perfect matchings by the bipartite matching theorem. Every original dicut has a source-closed union of clones as its lift, and each matching contributes $|X'|-|Y'|=|F|/d>0$ on that cut, even if the clone graph is disconnected. Therefore $\nu(Q)\ge k\gcd(|K_1|,|K_2|)$. If the gcd exceeds one this is at least $b$; if a subgroup is trivial, a quotient star has size $k$ and this construction packs $k$. The cut equality and weak duality finish both cases.
+\end{proof}
+This argument gives the bridge-count constraint from G2-05 R459 as a special case: each quotient color must cover every quotient vertex, using at least $\max([\Gamma:K_1],[\Gamma:K_2])$ bridge arcs. The new conclusion is the exact packing reduction, not merely a necessary bridge count.
+
+\begin{theorem}[Normal-subgroup case]
+If both $K_1$ and $K_2$ are normal in $\Gamma$, then $\nu(D)=\tau(D)$ for all internal and bridge voltages. In particular this holds for every finite abelian voltage group.
+\end{theorem}
+\begin{proof}
+By the previous theorem it suffices to consider $|K_i|\ge2$. Let $P=K_1K_2$ and $h=|K_1\cap K_2|$. The internal component vertices can be indexed by cosets of $K_i$. Group the component vertices on each side by their containing coset of $P$. For each labeled macro bridge, its voltage acts by a bijection on the $P$-cosets, since $P$ is normal. Within each resulting pair of $P$-cosets the bridge incidence is the complete bipartite graph on $|P|/|K_1|$ and $|P|/|K_2|$ vertices with multiplicity $h$: each intersecting translated coset pair has exactly $h$ group elements, and every such pair intersects because $P=K_1K_2$ and the subgroups are normal. This also follows by choosing representatives and solving the product equation in $P$.
+
+Such a complete bipartite multigraph has $h\min(|P|/|K_1|,|P|/|K_2|)=\min(|K_1|,|K_2|)\ge2$ disjoint edge covers. For a direct construction label the two vertex sets by consecutive integers, take edges of a fixed index sum modulo the smaller cardinality, and do this separately in each parallel copy. Every one of these classes covers both vertex sets. For every bundle retain two disjoint covers, assigning the first to the color of its labeled macro bridge $j\in\{1,\dots,k\}$ and the second to a common extra color $b$. Every color covers every vertex of $Q$, because each labeled bridge matches the $P$-cosets across the two sides.
+
+Consider a quotient dicut. If a source-side $P$-coset is partially selected, every neighboring sink-side $P$-coset is entirely outside the shore, since its vertices are joined to every source vertex in that bundle. A color arc out of any selected source vertex crosses. If a sink-side $P$-coset is partially selected, every neighboring source-side $P$-coset is fully selected, so a color arc entering any omitted sink vertex crosses. If neither side is partially selected, the cut is a cut of the coarser $k$-regular bipartite multigraph of $P$-cosets whose matchings are the labeled macro bridges. Each matching crosses it, by the regular-bipartite count above. Color $b$ also crosses every such cut. Thus all $b$ colors are disjoint quotient dijoins; the first theorem gives equality in $D$.
+\end{proof}
+This leaves the general nonnormal, coprime-order case unproved. The normal case includes coprime nontrivial subgroup orders, not covered by the degree-divisibility argument.
+
+\section{Individual overlap-capacity obstructions}
+Retain the strict ACZ minor hypotheses and canonical blockers $U_i$ from the parent paper, now for $(4,5)$-bipartite digraphs with $|S|=4m,|T|=5m$, $|C|=m-4,|R|=3(m-1)$, $\tau=4$. The rank-four seven-element minor has nonbases $0145,0246,0123,0356$. Write $P_{ij}=U_i\cap U_j$, $W_l=\bigcap_{i\ne l}U_i$, $Q_0=\bigcap U_i$ and assume $T(W_l)=\varnothing$ for all four $l$. Here $T(X)$ denotes sinks with all predecessors in $X$ and $g(X)=|T(X)|-|X|-|X\cap C|$. The prior strict ceiling is $g(X)\le \min_B|B\cap X|-1$ and the canonical blockers satisfy $g(U_i)=0$, $g(P_{ij})=-1$, $|P_{ij}|\ge4$. All triples have no ground vertex and each pair has one ground vertex.
+ 
+Let $n_r,c_r$ be counts of non-ground vertices belonging to exactly $r$ blockers, respectively all and those in $C$, and $w_r=n_r+c_r$. Let $e,c$ count the private nonground pair vertices and their contractions; $A,C_W$ count the vertices and contracted vertices in its two triple classes and $Q_0$. Therefore $|P_{ij}|=1+e+A$, $|T(P_{ij})|=e+A+c+C_W$. The six sets $T(P_{ij})$ are pairwise disjoint, since every pairwise overlap lies in some $W_l$. Set $W=\bigcup W_l$. For any union $B$ of the five disjoint classes $W_l\setminus Q_0$ and $Q_0$, let $a=|B\cap P_{ij}|$, $c_B=|B\cap P_{ij}\cap C|$ and $r=|P_{ij}|-a$. If $a=0$ there is no incidence; otherwise there are at least
+\[
+ L_{ij}(B)=\max\left\{4|T(P_{ij})|-5r,\ 
+ \begin{cases}
+ (4-r)|T(P_{ij})|,&r<4,\\
+ a+c_B,&r\ge4
+ \end{cases}\right\}
+\]
+arcs from $B$ into these pair sinks. Indeed each sink has four incoming arcs, at most $5r$ total can originate outside $B$, and if $r<4$ each sink uses at least $4-r$ sources of $B$. If $r\ge4$, the remainder contains the sole ground element of the pair, so its strict ceiling is $g\le-1$ (there exists a base omitting that element). Subtract its maximal sink count from $|T(P_{ij})|$. Hence every actual configuration satisfies $\sum_{ij}L_{ij}(B)\le5|B|$ for every such union. For the full $W$ this recovers and strengthens the prior incidence bound: when $e\le2$, the excess over $A+C_W$ is at least $(2-e)A+e(3-e)$, with dropped nonnegative contraction terms. For $e\ge3$ the bound $A+C_W$ suffices.
+
+We additionally use $1+e+A\ge4(c+C_W)$ from the minimum cut of the ideal $P_{ij}\cup T(P_{ij})$. The verifier enumerates the finite aggregate templates using the established inequalities (in particular $w_3+3w_4\ge4$, $3w_3+8w_4\le12+w_1$, $w_2+3w_3+6w_4\ge18$). The extra global bounds follow from $|U_i|\ge4(|C\cap U_i|+1)$, $|P_{ij}|\ge4|C\cap P_{ij}|$, and $|T(\bigcup_iU_i)|\ge12+w_1+w_2-2w_4$ by inclusion-exclusion; applying the source-star capacity to the union with the same lower bound yields $4(6-w_3-3w_4+\sum c_r)\le6+\sum n_r$. In particular $4n_3+9n_4\le5m+1$ bounds the ranges without truncation. For each template the four triple class counts and contractions are distributed exhaustively up to permutation, then six pair-private counts are enumerated with their fixed totals $n_2,c_2$. The first dynamic program uses actual pair $A,C_W$ in the full-$W$ bound; the second checks all unions of triple and quadruple classes and the degree cap. The exact surviving counts are:
+\[
+\begin{array}{r|rrrr}
+m&\text{aggregate before}&\text{R16 bound}&\text{actual pair DP}&\text{all subset caps}\\\hline
+5&110&0&0&0\\
+6&1458&0&0&0\\
+7&7430&171&52&19\\
+8&24197&2011&820&266
+\end{array}
+\]
+The remaining $m=7,8$ templates all have $n_4=0,c_3=0$. They are necessary-condition survivors, not realizations. This neither rules out nonempty triple sink sets nor resolves the full ACZ class or Woodall conjecture.
+
+\paragraph{Evidence and attribution.}
+The G2-01 R16 derivation and three original Gemini verifiers have been independently replayed. The quotient reduction and normal-subgroup packing, and the finer incidence filters, are Dot's extensions of the G2-05 R459 bridge-count and G2-01 R16 results; G2-03 R16's regular-bipartite matching count is classical. The companion independent audit constructs and checks actual lift packings by bidirectional reachability over cyclic and nonabelian groups, including coprime normal orders, and repeats the integer census. See Abdi--Cornu\'ejols--Zlatin, \href{https://arxiv.org/abs/2202.00392}{On Packing Dijoins in Digraphs and Weighted Digraphs}, for the prior 1-base framework; earlier voltage-cover results and ordinary perfect-matching decomposition are credited. AI-assisted research and drafting; no Lean or external peer review.
+\end{document}

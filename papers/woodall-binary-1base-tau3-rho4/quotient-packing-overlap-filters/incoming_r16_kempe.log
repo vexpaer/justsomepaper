@@ -1,0 +1,17 @@
+=== G2-03 W-1976 Round 16 Verification ===
+[PASS] Theorem 1: |M_i cap F| = |X| - |Y| = |F|/k >= 1 across 5 k-regular bipartite cores:
+       K_{3,3}: k=3, n=6, |A|=9, Delta(H)=2, |F_min|=6, |F_>k|=7, total_cols=12, id_checks=14 PASS
+       B_3: k=3, n=10, |A|=15, Delta(H)=3, |F_min|=11, |F_>k|=71, total_cols=24, id_checks=284 PASS
+       Prism_5: k=3, n=10, |A|=15, Delta(H)=2, |F_min|=10, |F_>k|=71, total_cols=36, id_checks=426 PASS
+       Base12_reg: k=3, n=12, |A|=18, Delta(H)=3, |F_min|=13, |F_>k|=185, total_cols=48, id_checks=1480 PASS
+       K_{4,4}: k=4, n=8, |A|=16, Delta(H)=2, |F_min|=8, |F_>k|=21, total_cols=576, id_checks=504 PASS
+[PASS] Theorem 2: D_{12}^+ = Base12_reg + {(0,8)}
+       n=12, |A|=19, tau=3, |F_min|=11, |F_>3|=180, |A_min|=18, |A_free|=1 ([(0, 8)]), Delta(H)=3
+       deg-3 arcs: [(1, 10), (2, 11)]
+       Kempe comps (mod S_3): [(11, 10), (11, 10)] (each 11 orbits = 66 colorings; 1/11 uncompletable)
+       blocking dicut witness: [(0, 6), (0, 7), (0, 8), (0, 9)] (missing=0b101, X=0b1, Y=0b0)
+       +(1,6) and +(2,7) each give |A_free|=4, Delta(H)=3, stats=[(24,24),(24,24)]
+[PASS] Theorem 3: All 17 single-arc additions to D_{12}^+ checked
+       Delta(H)=3 with >=2 Kempe comps: 2 ((1,6) and (2,7)); asymmetric (0/sz, >0/sz): 0
+
+OVERALL: ALL_PASS

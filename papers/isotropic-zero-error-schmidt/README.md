@@ -100,3 +100,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 
 [Paper and exact checks](principal-angle-coherence-rigidity/). Exact independent rounding deficit: any local basis with rank≤1 offdiagonal block satisfies the classical-site witness bound. In aligned axes, if nonleading squared singular values sum to at most 1/41 of the largest, the witness is strictly below this bound. Thus >9/196 total ensemble weight and >1/26 double-branch weight must have genuine multi-angle coherence on every site. 60,672 exact checks including full rank-five rounding examples. PC-91399 remains open, O/91 unchanged, no new Lean or release.
 
+## December 30 — Transition-sector variance and spin-flip rigidity
+
+[Paper and exact checks](transition-sector-angle-rigidity/). Sharp one-body Pauli transition length ≤3; leading-row spectral variance sharpens aligned nonleading/leading squared-singular-value thresholds to 1/21, 1/28, 1/31 and 1/33 for ranks 2–5, respectively. Rank-two coherence with weighted spin-flip overlap ≥19/20 in arbitrary axes or ≥15/16 in aligned axes independently excluded, including equal-angle examples. The required ensemble fractions >9/196 overall and >1/26 double-branch must satisfy all stronger restrictions. 47,650 exact assertions; PC-91399 remains open, O/91 unchanged, no new Lean or release.
+

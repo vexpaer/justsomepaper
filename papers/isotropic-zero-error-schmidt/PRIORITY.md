@@ -169,3 +169,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 
 [Supplement](principal-angle-coherence-rigidity/PRIORITY.md) proves the exact independent rounding defect and quantitative dominant-angle witness, with prior Pauli transform, principal-angle decomposition and project witness credited. Targeted search did not locate the specific inequality; priority provisional. Unrestricted PC-91399 remains open.
 
+## 2026-12-30 — Transition-sector variance and spin-flip rigidity
+
+[Supplement](transition-sector-angle-rigidity/PRIORITY.md) uses standard Pauli swap and spin-flip identities, Bessel and secular concavity, and the previous principal-angle witness. New quantitative rank-dependent variance and spin-flip exclusion certificates; targeted search did not locate the precise endpoint inequalities. Priority provisional; unrestricted PC-91399 remains open.
+

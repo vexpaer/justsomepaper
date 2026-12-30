@@ -128,3 +128,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New exact audit](principal-angle-coherence-rigidity/AUDIT.md) excludes every single-angle case and quantitatively dominant angle (nonleading energy ≤1/41 of leading in an aligned basis) from high-witness projectors, strengthening the structure of the required ensemble fraction. Substantive finite-slice progress, not an unrestricted endpoint proof or separate O gate. No new Lean or external review.
 
+## 2026-12-30 reassessment after transition-sector variance and spin-flip rigidity
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact audit](transition-sector-angle-rigidity/AUDIT.md) strengthens the prior dominant-angle ratios and additionally excludes a high-spin-flip two-angle class without dominance. This is substantive finite-slice progress rather than an unrestricted endpoint proof or new O gate. Original exact regularized laws retain the existing provisional basis; no score inflation, new Lean or external review.
+

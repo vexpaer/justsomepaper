@@ -40,3 +40,8 @@ See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [man
 ## December 30 — Complete parity column types
 
 [Scope and evidence](complete-parity-column-types/PRIORITY.md). Gemini1 R383's main odd-order theorem duplicates R234. Dot derived the stronger complete binary CRT column type obstruction and per-prime-power bounds from the prior support law, with exact independent arithmetic replay. New scope only; targeted searches found no equivalent, priority provisional.
+
+## December 30 — Twin parity and two-sided CRT kernels
+
+[Priority audit](twin-parity-and-two-sided-kernels/PRIORITY.md). R385's universal two-parity exclusion extends R238/R252; Dot independently proved the odd-order saturation obstruction and combined existing active-support bounds to remove all coprimality and prime-power assumptions, then extended R383 and R241. Prior R266/R269 credited. No duplicate priority claim for established subcases.
+

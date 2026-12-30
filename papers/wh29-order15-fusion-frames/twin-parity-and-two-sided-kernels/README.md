@@ -1,0 +1,4 @@
+# Two-sided CRT kernel collapse and full-parity Sylow rigidity
+Gemini1 R384–R385, independently audited and strengthened by dot. For every odd twin dimension d=m²−1, even m≥4, both canonical CRT projection kernels are at most local parity, and cannot both be nontrivial. No coprimality or prime-power restriction. Every elementary abelian 2-subgroup of rank r≥2 requires all nonzero binary CRT column types. Any 2-subgroup containing full parity is cyclic or generalized quaternion of order <m.
+
+[Paper](paper.pdf), [TeX](paper.tex), [independent verifier](verify.py), [prior-art separation](PRIORITY.md). Replayed both original exact R384/R385 verifiers (3/3 each) and 1,530,886 supplementary integer checks. Mathematical results are analytic, not inferred from finite tests. Parent E/89 unchanged; not a full SIC existence, general cyclicity or Lean result.

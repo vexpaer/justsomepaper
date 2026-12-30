@@ -124,3 +124,8 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 30 — Elementary two-subgroup rank obstruction
 
 [New proof and audit](complete-parity-column-types/). Rank ≥3 forces every nonzero binary type to occur; k≥2^r−1 and prime-power bounds, with 805,646 exact checks. This strengthens incoming R383's k≤4 restriction, not the already-proved nonsquare odd-order result. Parent E/89 retained, no separate O admission or Lean verification.
+
+## December 30 — Twin parity and two-sided CRT kernels
+
+[Proof and exact replay](twin-parity-and-two-sided-kernels/). Gemini1 R385+dot: universal complementary parity exclusion, unconditional two-sided CRT kernel collapse for every odd twin d=m²−1, at least one injective projection, all binary column types at rank≥2, unique involution and strict order<m for all full-parity two-subgroups. Both R384/R385 exact source scripts and 1,530,886 supplementary integer assertions passed. Parent E/89 retained; not general SIC existence/cyclicity or Lean. No additional score point or separate admission.
+

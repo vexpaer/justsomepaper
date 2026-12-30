@@ -1001,50 +1001,60 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
 def S_prof (P : M4) : ℝ :=
   ell2 * A_sec 2 P + ell3 * A_sec 3 P + ell4 * A_sec 4 P
 
-private lemma complex_cs_expand (a b : ℝ) (z : ℂ) (ha : 0 < a) :
-    ((b : ℂ) - (z / (a : ℂ)) * star z) -
-      (star (z / (a : ℂ)) * z - star (z / (a : ℂ)) * ((z / (a : ℂ)) * (a : ℂ))) =
-    (b : ℂ) - ((‖z‖ ^ 2 / a : ℝ) : ℂ) := by
-  have hne : (a : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt ha)
-  have hst_a : star (a : ℂ) = (a : ℂ) := by
-    rw [Complex.star_def, Complex.conj_ofReal]
-  have hst : star (z / (a : ℂ)) = star z / (a : ℂ) := by
-    rw [star_div₀, hst_a]
-  have hnorm : ((‖z‖ ^ 2 : ℝ) : ℂ) = star z * z := (star_mul_self_eq_norm_sq z).symm
-  rw [hst, Complex.ofReal_div, hnorm]
-  field_simp [hne]
-  ring
+private lemma weighted_cauchy_schwarz {ι : Type*} (s : Finset ι)
+    (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) (a b : ι → ℂ) :
+    ‖∑ i ∈ s, (w i : ℂ) * star (a i) * b i‖ ^ 2 ≤
+      (∑ i ∈ s, w i * ‖a i‖ ^ 2) * (∑ i ∈ s, w i * ‖b i‖ ^ 2) := by
+  have h1 : ‖∑ i ∈ s, (w i : ℂ) * star (a i) * b i‖ ≤
+      ∑ i ∈ s, Real.sqrt (w i) * ‖a i‖ * (Real.sqrt (w i) * ‖b i‖) := by
+    calc ‖∑ i ∈ s, (w i : ℂ) * star (a i) * b i‖
+        ≤ ∑ i ∈ s, ‖(w i : ℂ) * star (a i) * b i‖ := norm_sum_le _ _
+      _ = ∑ i ∈ s, Real.sqrt (w i) * ‖a i‖ * (Real.sqrt (w i) * ‖b i‖) := by
+          refine Finset.sum_congr rfl fun i hi => ?_
+          rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hw i hi), norm_star]
+          have hsq : Real.sqrt (w i) * Real.sqrt (w i) = w i := Real.mul_self_sqrt (hw i hi)
+          calc w i * ‖a i‖ * ‖b i‖
+              = (Real.sqrt (w i) * Real.sqrt (w i)) * ‖a i‖ * ‖b i‖ := by rw [hsq]
+            _ = Real.sqrt (w i) * ‖a i‖ * (Real.sqrt (w i) * ‖b i‖) := by ring
+  have h2 : (∑ i ∈ s, Real.sqrt (w i) * ‖a i‖ * (Real.sqrt (w i) * ‖b i‖)) ^ 2 ≤
+      (∑ i ∈ s, (Real.sqrt (w i) * ‖a i‖) ^ 2) * (∑ i ∈ s, (Real.sqrt (w i) * ‖b i‖) ^ 2) :=
+    Finset.sum_mul_sq_le_sq_mul_sq s
+      (fun i => Real.sqrt (w i) * ‖a i‖)
+      (fun i => Real.sqrt (w i) * ‖b i‖)
+  have ha : ∑ i ∈ s, (Real.sqrt (w i) * ‖a i‖) ^ 2 = ∑ i ∈ s, w i * ‖a i‖ ^ 2 := by
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [mul_pow, Real.sq_sqrt (hw i hi)]
+  have hb : ∑ i ∈ s, (Real.sqrt (w i) * ‖b i‖) ^ 2 = ∑ i ∈ s, w i * ‖b i‖ ^ 2 := by
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [mul_pow, Real.sq_sqrt (hw i hi)]
+  rw [ha, hb] at h2
+  exact le_trans (pow_le_pow_left₀ (norm_nonneg _) h1 2) h2
 
 private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
     ‖hsInner u (Ep p v)‖ ^ 2 ≤ (hsInner u (Ep p u)).re * (hsInner v (Ep p v)).re := by
-  by_cases hu : u = 0
-  · subst hu; simp [hsInner_zero_left]
-  · have hupos : 0 < (hsInner u (Ep p u)).re := Ep_strictly_pos hp u hu
-    let α : ℂ := hsInner u (Ep p v) / ((hsInner u (Ep p u)).re : ℂ)
-    have h0 : 0 ≤ (hsInner (v - α • u) (Ep p (v - α • u))).re := by
-      by_cases hsub : v - α • u = 0
-      · rw [hsub, LinearMap.map_zero, hsInner_zero_left, Complex.zero_re]
-      · exact le_of_lt (Ep_strictly_pos hp _ hsub)
-    have hu_real : hsInner u (Ep p u) = ((hsInner u (Ep p u)).re : ℂ) := by
-      rw [hsInner_self_Ep, Complex.ofReal_re]
-    have hv_real : hsInner v (Ep p v) = ((hsInner v (Ep p v)).re : ℂ) := by
-      rw [hsInner_self_Ep, Complex.ofReal_re]
-    have hvu : hsInner v (Ep p u) = star (hsInner u (Ep p v)) := by
-      rw [← (superop_Dp_Ep_properties hp).2.2.2.1 v u, hsInner_conj_symm]
-    have hexp : hsInner (v - α • u) (Ep p (v - α • u)) =
-        ((hsInner v (Ep p v)).re : ℂ) -
-          ((‖hsInner u (Ep p v)‖ ^ 2 / (hsInner u (Ep p u)).re : ℝ) : ℂ) := by
-      rw [LinearMap.map_sub, LinearMap.map_smul, hsInner_sub_left, hsInner_sub_right,
-        hsInner_sub_right, hsInner_smul_left, hsInner_smul_right, hsInner_smul_left,
-        hsInner_smul_right, hu_real, hv_real, hvu]
-      exact complex_cs_expand (hsInner u (Ep p u)).re (hsInner v (Ep p v)).re
-        (hsInner u (Ep p v)) hupos
-    have hre := congrArg Complex.re hexp
-    rw [Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at hre
-    have hdiv : ‖hsInner u (Ep p v)‖ ^ 2 / (hsInner u (Ep p u)).re ≤ (hsInner v (Ep p v)).re := by
-      linarith
-    have hmul := (div_le_iff₀ hupos).mp hdiv
-    linarith
+  rw [hsInner_Ep, hsInner_self_Ep, hsInner_self_Ep, Complex.ofReal_re, Complex.ofReal_re,
+    ← sum_weighted_pauli_sectors, ← sum_weighted_pauli_sectors]
+  rw [norm_mul, mul_pow]
+  have h16 : ‖(1 / 16 : ℂ)‖ ^ 2 = (1 / 16 : ℝ) * (1 / 16 : ℝ) := by
+    have hcast : ((1 / 16 : ℝ) : ℂ) = (1 / 16 : ℂ) := by push_cast; rfl
+    rw [← hcast, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    ring
+  rw [h16]
+  have hcs := weighted_cauchy_schwarz Finset.univ
+    (fun w : W4 => (eigD p (pauliWeight w))⁻¹)
+    (fun w _ => le_of_lt (inv_pos.mpr (eigD_pos hp _)))
+    (fun w => (pauli4 w * u).trace)
+    (fun w => (pauli4 w * v).trace)
+  calc (1 / 16 : ℝ) * (1 / 16 : ℝ) *
+        ‖∑ w : W4, (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) *
+          star ((pauli4 w * u).trace) * (pauli4 w * v).trace‖ ^ 2
+      ≤ (1 / 16 : ℝ) * (1 / 16 : ℝ) *
+        ((∑ w : W4, (eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * u).trace‖ ^ 2) *
+         (∑ w : W4, (eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * v).trace‖ ^ 2)) :=
+        mul_le_mul_of_nonneg_left hcs (by positivity)
+    _ = ((∑ w : W4, (eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * u).trace‖ ^ 2) / 16) *
+        ((∑ w : W4, (eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * v).trace‖ ^ 2) / 16) := by
+        ring
 
 private lemma hsInner_P_Ep_P_rank5 {p : ℝ} (hp : 0 < p) (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5) :

@@ -55,12 +55,11 @@ private lemma orthoProj_offdiag_sq_le_mul_aux (Q : Matrix (Fin 16) (Fin 16) ℂ)
   have hxim : (Q x x).im = 0 := (hbasic.1 x).1
   have hyim : (Q y y).im = 0 := (hbasic.1 y).1
   have hx0 : 0 ≤ (Q x x).re := (hbasic.1 x).2.1
-  have hy0 : 0 ≤ (Q y y).re := (hbasic.1 y).2.1
   by_cases hax : (Q x x).re = 0
   · have hrow := hbasic.2.2 x
     have hy_in : y ∈ Finset.univ.erase x := Finset.mem_erase.mpr ⟨hxy.symm, Finset.mem_univ y⟩
     have hle : ‖Q x y‖ ^ 2 ≤ ∑ z ∈ Finset.univ.erase x, ‖Q x z‖ ^ 2 :=
-      Finset.single_le_sum (fun _ _ => sq_nonneg _) hy_in
+      Finset.single_le_sum (f := fun z => ‖Q x z‖ ^ 2) (fun _ _ => sq_nonneg _) hy_in
     rw [hrow, hax] at hle
     nlinarith [sq_nonneg ‖Q x y‖]
   · have hxpos : 0 < (Q x x).re := lt_of_le_of_ne hx0 (Ne.symm hax)
@@ -81,7 +80,9 @@ private lemma orthoProj_offdiag_sq_le_mul_aux (Q : Matrix (Fin 16) (Fin 16) ℂ)
           _ = dotProduct (Q.vecMul (star v)) (Q.mulVec v) := by rw [Matrix.dotProduct_mulVec]
           _ = dotProduct (star (Qᴴ.mulVec v)) (Q.mulVec v) := by
                 congr 1; ext z
-                simp [Matrix.vecMul, Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply]
+                simp only [Matrix.vecMul, Matrix.mulVec, dotProduct, Pi.star_apply,
+                  Matrix.conjTranspose_apply, star_sum, star_mul', star_star]
+                refine Finset.sum_congr rfl fun i _ => mul_comm _ _
           _ = dotProduct (star (Q.mulVec v)) (Q.mulVec v) := by rw [hH]
       rw [h1, dotProduct, Complex.re_sum]
       refine Finset.sum_nonneg fun z _ => ?_
@@ -118,11 +119,14 @@ private lemma orthoProj_offdiag_sq_le_mul_aux (Q : Matrix (Fin 16) (Fin 16) ℂ)
         simp_rw [hst]; simp
       rw [h1, h2]
     rw [hexp, hmul_x, mul_zero, zero_add, hmul_y] at hpsd
+    have hnsq : (Complex.normSq c : ℂ) = ((‖c‖ ^ 2 : ℝ) : ℂ) := by
+      rw [Complex.normSq_eq_norm_sq]
     have hre : ((a : ℂ) * (-((Complex.normSq c : ℂ)) + (a : ℂ) * (b : ℂ))).re =
         a * (a * b - ‖c‖ ^ 2) := by
-      rw [Complex.normSq_eq_norm_sq]
-      simp [Complex.mul_re, Complex.add_re, Complex.neg_re]
-      ring
+      rw [hnsq]
+      have hcast : (a : ℂ) * (-((‖c‖ ^ 2 : ℝ) : ℂ) + (a : ℂ) * (b : ℂ)) =
+          ((a * (a * b - ‖c‖ ^ 2) : ℝ) : ℂ) := by push_cast; ring
+      rw [hcast, Complex.ofReal_re]
     rw [hre] at hpsd
     have hdiff : 0 ≤ a * b - ‖c‖ ^ 2 := nonneg_of_mul_nonneg_right hpsd hxpos
     linarith
@@ -144,29 +148,6 @@ theorem orthoProj_offdiag_sq_le_mul (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hb := orthoProj_offdiag_sq_le_mul_aux Q hQH hQ2 x y hxy
   rw [hQxy, norm_neg, hQxx, hQyy] at hb
   exact hb
-
-/-- Cauchy–Schwarz helper for 2 nonnegative pairs: `√(a₁ b₁) + √(a₂ b₂) ≤ √((a₁+a₂)(b₁+b₂))`. -/
-private lemma sqrt_cs_two {a1 b1 a2 b2 : ℝ}
-    (ha1 : 0 ≤ a1) (hb1 : 0 ≤ b1) (ha2 : 0 ≤ a2) (hb2 : 0 ≤ b2) :
-    Real.sqrt (a1 * b1) + Real.sqrt (a2 * b2) ≤ Real.sqrt ((a1 + a2) * (b1 + b2)) := by
-  have hnn : 0 ≤ Real.sqrt (a1 * b1) + Real.sqrt (a2 * b2) := by positivity
-  rw [← Real.sqrt_sq hnn]
-  apply Real.sqrt_le_sqrt
-  have h1 : Real.sqrt (a1 * b1) ^ 2 = a1 * b1 := Real.sq_sqrt (mul_nonneg ha1 hb1)
-  have h2 : Real.sqrt (a2 * b2) ^ 2 = a2 * b2 := Real.sq_sqrt (mul_nonneg ha2 hb2)
-  have hcross : 2 * Real.sqrt (a1 * b1) * Real.sqrt (a2 * b2) ≤ a1 * b2 + a2 * b1 := by
-    have hprod : Real.sqrt (a1 * b1) * Real.sqrt (a2 * b2) =
-        Real.sqrt ((a1 * b2) * (a2 * b1)) := by
-      rw [← Real.sqrt_mul (mul_nonneg ha1 hb1)]
-      congr 1; ring
-    rw [mul_assoc, hprod]
-    have hsq : 0 ≤ (Real.sqrt (a1 * b2) - Real.sqrt (a2 * b1)) ^ 2 := sq_nonneg _
-    have h12 : Real.sqrt (a1 * b2) ^ 2 = a1 * b2 := Real.sq_sqrt (mul_nonneg ha1 hb2)
-    have h21 : Real.sqrt (a2 * b1) ^ 2 = a2 * b1 := Real.sq_sqrt (mul_nonneg ha2 hb1)
-    have hmul : Real.sqrt ((a1 * b2) * (a2 * b1)) = Real.sqrt (a1 * b2) * Real.sqrt (a2 * b1) :=
-      Real.sqrt_mul (mul_nonneg ha1 hb2) _
-    rw [hmul]; nlinarith
-  nlinarith
 
 /-- Cauchy–Schwarz helper for `Fin n` nonnegative pairs:
 `∑ i, √(a i * b i) ≤ √((∑ i, a i) * (∑ i, b i))`. -/
@@ -223,23 +204,23 @@ theorem outside_pair_energy_Q_bound
   have hy0 : 0 ≤ y := Finset.sum_nonneg fun i _ => hbF i
   have hu0 : 0 ≤ u := Finset.sum_nonneg fun i _ => haE i
   have hv0 : 0 ≤ v := Finset.sum_nonneg fun i _ => hbE i
-  -- Step 1: Monotonicity of `(∑ c)² - ∑ c²` in `0 ≤ c ≤ r` for the 7 outside pairs.
-  let c7 : Fin 7 → ℝ := Fin.append cF cE
-  let r7 : Fin 7 → ℝ := Fin.append (fun i => Real.sqrt (aF i * bF i))
+  -- Step 1: Monotonicity of `(∑ c)² - ∑ c²` in `0 ≤ c ≤ r` on `Fin 2 ⊕ Fin 5`.
+  let c7 : Fin 2 ⊕ Fin 5 → ℝ := Sum.elim cF cE
+  let r7 : Fin 2 ⊕ Fin 5 → ℝ := Sum.elim (fun i => Real.sqrt (aF i * bF i))
       (fun i => Real.sqrt (aE i * bE i))
-  have hc7_le : ∀ k : Fin 7, 0 ≤ c7 k ∧ c7 k ≤ r7 k := by
-    intro k
-    refine Fin.addCases (fun i => ?_) (fun i => ?_) k
-    · simpa [c7, r7] using And.intro (hcF0 i) (hcF i)
-    · simpa [c7, r7] using And.intro (hcE0 i) (hcE i)
-  have hmono : (∑ k : Fin 7, c7 k) ^ 2 - ∑ k : Fin 7, c7 k ^ 2 ≤
-      (∑ k : Fin 7, r7 k) ^ 2 - ∑ k : Fin 7, r7 k ^ 2 := by
-    have hsplit : ∀ f : Fin 7 → ℝ, (∑ k : Fin 7, f k) ^ 2 - ∑ k : Fin 7, f k ^ 2 =
-        ∑ k : Fin 7, ∑ l ∈ Finset.univ.erase k, f k * f l := by
+  have hc7_le : ∀ k : Fin 2 ⊕ Fin 5, 0 ≤ c7 k ∧ c7 k ≤ r7 k := by
+    rintro (i | i)
+    · exact ⟨hcF0 i, hcF i⟩
+    · exact ⟨hcE0 i, hcE i⟩
+  have hmono : (∑ k : Fin 2 ⊕ Fin 5, c7 k) ^ 2 - ∑ k : Fin 2 ⊕ Fin 5, c7 k ^ 2 ≤
+      (∑ k : Fin 2 ⊕ Fin 5, r7 k) ^ 2 - ∑ k : Fin 2 ⊕ Fin 5, r7 k ^ 2 := by
+    have hsplit : ∀ f : Fin 2 ⊕ Fin 5 → ℝ,
+        (∑ k : Fin 2 ⊕ Fin 5, f k) ^ 2 - ∑ k : Fin 2 ⊕ Fin 5, f k ^ 2 =
+        ∑ k : Fin 2 ⊕ Fin 5, ∑ l ∈ Finset.univ.erase k, f k * f l := by
       intro f
       rw [sq, Finset.sum_mul]
-      have h1 : ∑ k : Fin 7, f k * ∑ l : Fin 7, f l =
-          ∑ k : Fin 7, (f k ^ 2 + ∑ l ∈ Finset.univ.erase k, f k * f l) := by
+      have h1 : ∑ k : Fin 2 ⊕ Fin 5, f k * ∑ l : Fin 2 ⊕ Fin 5, f l =
+          ∑ k : Fin 2 ⊕ Fin 5, (f k ^ 2 + ∑ l ∈ Finset.univ.erase k, f k * f l) := by
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [Finset.mul_sum, ← Finset.add_sum_erase _ _ (Finset.mem_univ k), sq]
       rw [h1, Finset.sum_add_distrib]
@@ -248,26 +229,20 @@ theorem outside_pair_energy_Q_bound
     refine Finset.sum_le_sum fun k _ => Finset.sum_le_sum fun l _ => ?_
     exact mul_le_mul (hc7_le k).2 (hc7_le l).2 (hc7_le l).1
       (le_trans (hc7_le k).1 (hc7_le k).2)
-  have hsum_c7 : ∑ k : Fin 7, c7 k = ∑ i : Fin 2, cF i + ∑ i : Fin 5, cE i := by
-    simpa [c7] using Fin.sum_univ_add cF cE
-  have hsum_c7_sq : ∑ k : Fin 7, c7 k ^ 2 = ∑ i : Fin 2, cF i ^ 2 + ∑ i : Fin 5, cE i ^ 2 := by
-    have h := Fin.sum_univ_add (fun i : Fin 2 => cF i ^ 2) (fun i : Fin 5 => cE i ^ 2)
-    refine Eq.trans ?_ h
-    refine Finset.sum_congr rfl fun k _ => ?_
-    refine Fin.addCases (fun i => by simp [c7]) (fun i => by simp [c7]) k
-  have hsum_r7 : ∑ k : Fin 7, r7 k =
-      ∑ i : Fin 2, Real.sqrt (aF i * bF i) + ∑ i : Fin 5, Real.sqrt (aE i * bE i) := by
-    simpa [r7] using Fin.sum_univ_add
-      (fun i : Fin 2 => Real.sqrt (aF i * bF i))
-      (fun i : Fin 5 => Real.sqrt (aE i * bE i))
-  have hsum_r7_sq : ∑ k : Fin 7, r7 k ^ 2 =
+  have hsum_c7 : ∑ k : Fin 2 ⊕ Fin 5, c7 k = ∑ i : Fin 2, cF i + ∑ i : Fin 5, cE i :=
+    Fintype.sum_sum_type c7
+  have hsum_c7_sq : ∑ k : Fin 2 ⊕ Fin 5, c7 k ^ 2 =
+      ∑ i : Fin 2, cF i ^ 2 + ∑ i : Fin 5, cE i ^ 2 :=
+    Fintype.sum_sum_type (fun k => c7 k ^ 2)
+  have hsum_r7 : ∑ k : Fin 2 ⊕ Fin 5, r7 k =
+      ∑ i : Fin 2, Real.sqrt (aF i * bF i) + ∑ i : Fin 5, Real.sqrt (aE i * bE i) :=
+    Fintype.sum_sum_type r7
+  have hsum_r7_sq : ∑ k : Fin 2 ⊕ Fin 5, r7 k ^ 2 =
       ∑ i : Fin 2, aF i * bF i + ∑ i : Fin 5, aE i * bE i := by
-    have h := Fin.sum_univ_add (fun i : Fin 2 => aF i * bF i) (fun i : Fin 5 => aE i * bE i)
-    refine Eq.trans ?_ h
-    refine Finset.sum_congr rfl fun k _ => ?_
-    refine Fin.addCases
-      (fun i => by simp [r7, Real.sq_sqrt (mul_nonneg (haF i) (hbF i))])
-      (fun i => by simp [r7, Real.sq_sqrt (mul_nonneg (haE i) (hbE i))]) k
+    rw [Fintype.sum_sum_type]
+    congr 1
+    · refine Finset.sum_congr rfl fun i _ => Real.sq_sqrt (mul_nonneg (haF i) (hbF i))
+    · refine Finset.sum_congr rfl fun i _ => Real.sq_sqrt (mul_nonneg (haE i) (hbE i))
   rw [hsum_c7, hsum_c7_sq, hsum_r7, hsum_r7_sq] at hmono
   -- Step 2: Cauchy–Schwarz on `2` full pairs and `5` empty pairs.
   have hcsF := sqrt_cs_fin aF bF haF hbF
@@ -280,18 +255,18 @@ theorem outside_pair_energy_Q_bound
   have hsqF : (1 / 2 : ℝ) * (x + y) ^ 2 ≤ ∑ i : Fin 2, (aF i + bF i) ^ 2 := by
     have hcs := Finset.sum_mul_sq_le_sq_mul_sq (s := (Finset.univ : Finset (Fin 2)))
       (f := fun _ => (1 : ℝ)) (g := fun i => aF i + bF i)
-    have hsum1 : ∑ i : Fin 2, (aF i + bF i) = x + y := by
-      rw [Finset.sum_add_distrib]
+    have hsum1 : ∑ i : Fin 2, (aF i + bF i) = x + y := Finset.sum_add_distrib
     simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, mul_one, hsum1] at hcs
+    norm_num at hcs
     linarith
   have hsqE : (1 / 5 : ℝ) * (u + v) ^ 2 ≤ ∑ i : Fin 5, (aE i + bE i) ^ 2 := by
     have hcs := Finset.sum_mul_sq_le_sq_mul_sq (s := (Finset.univ : Finset (Fin 5)))
       (f := fun _ => (1 : ℝ)) (g := fun i => aE i + bE i)
-    have hsum1 : ∑ i : Fin 5, (aE i + bE i) = u + v := by
-      rw [Finset.sum_add_distrib]
+    have hsum1 : ∑ i : Fin 5, (aE i + bE i) = u + v := Finset.sum_add_distrib
     simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, mul_one, hsum1] at hcs
+    norm_num at hcs
     linarith
   have hexpF : ∑ i : Fin 2, (aF i ^ 2 + bF i ^ 2 + 2 * cF i ^ 2) +
       2 * ∑ i : Fin 2, aF i * bF i - 2 * ∑ i : Fin 2, cF i ^ 2 =
@@ -301,7 +276,7 @@ theorem outside_pair_energy_Q_bound
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
     have h2 : ∑ i : Fin 2, (aF i + bF i) ^ 2 =
         ∑ i : Fin 2, (aF i ^ 2 + bF i ^ 2) + 2 * ∑ i : Fin 2, aF i * bF i := by
-      rw [← Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
     linarith
   have hexpE : ∑ i : Fin 5, (aE i ^ 2 + bE i ^ 2 + 2 * cE i ^ 2) +
@@ -312,7 +287,7 @@ theorem outside_pair_energy_Q_bound
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
     have h2 : ∑ i : Fin 5, (aE i + bE i) ^ 2 =
         ∑ i : Fin 5, (aE i ^ 2 + bE i ^ 2) + 2 * ∑ i : Fin 5, aE i * bE i := by
-      rw [← Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
     linarith
   -- Step 3: Exact algebraic cancellation `(x-u)² + (y-v)² + 2(√(xy)+√(uv))² - ...`.
@@ -324,22 +299,31 @@ theorem outside_pair_energy_Q_bound
       Real.sqrt (x * u) * Real.sqrt (y * v) := by
     rw [← Real.sqrt_mul (mul_nonneg hx0 hy0), ← Real.sqrt_mul (mul_nonneg hx0 hu0)]
     congr 1; ring
+  have hsq_sum : (Real.sqrt (x * y) + Real.sqrt (u * v)) ^ 2 =
+      x * y + 2 * (Real.sqrt (x * y) * Real.sqrt (u * v)) + u * v := by
+    rw [add_sq, hsq_xy, hsq_uv]
+  have hsq_dif : (Real.sqrt (x * u) - Real.sqrt (y * v)) ^ 2 =
+      x * u - 2 * (Real.sqrt (x * u) * Real.sqrt (y * v)) + y * v := by
+    rw [sub_sq, hsq_xu, hsq_yv]
   have hcore : (x - u) ^ 2 + (y - v) ^ 2 + 2 * (Real.sqrt (x * y) + Real.sqrt (u * v)) ^ 2 -
       (1 / 2) * (x + y) ^ 2 - (1 / 5) * (u + v) ^ 2 =
       (1 / 2) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 -
       2 * (Real.sqrt (x * u) - Real.sqrt (y * v)) ^ 2 := by
-    nlinarith [hsq_xy, hsq_uv, hsq_xu, hsq_yv, hcross_eq]
+    rw [hsq_sum, hsq_dif, hcross_eq]; ring
+  have hdiff_nn : 0 ≤ (Real.sqrt (x * u) - Real.sqrt (y * v)) ^ 2 := sq_nonneg _
   have hmain1 : (x - u) ^ 2 + (y - v) ^ 2 +
       2 * (∑ i : Fin 2, cF i + ∑ i : Fin 5, cE i) ^ 2 -
       ∑ i : Fin 2, (aF i ^ 2 + bF i ^ 2 + 2 * cF i ^ 2) -
       ∑ i : Fin 5, (aE i ^ 2 + bE i ^ 2 + 2 * cE i ^ 2) ≤
       (1 / 2) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 := by
-    nlinarith [sq_nonneg (Real.sqrt (x * u) - Real.sqrt (y * v))]
+    linarith
   refine ⟨hmain1, ?_⟩
   have h2 : (1 / 2 : ℝ) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 ≤ (4 / 5) * η ^ 2 := by
     have hη_eq : η = (x + y) + (u + v) := by ring
     rw [hη_eq]
-    nlinarith [sq_nonneg (x + y), mul_nonneg (add_nonneg hx0 hy0) (add_nonneg hu0 hv0)]
+    have hprod : 0 ≤ (x + y) * (u + v) := mul_nonneg (add_nonneg hx0 hy0) (add_nonneg hu0 hv0)
+    have hsq1 : 0 ≤ (x + y) ^ 2 := sq_nonneg _
+    nlinarith
   exact le_trans hmain1 h2
 
 /-! ## Section 2: Sharper transverse row deficit and Theorem 1 -/
@@ -379,11 +363,12 @@ we have `(1 - t²) / 2 ≤ (1 + t) η + (4/5) η²`. -/
 theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
     (hH : Pᴴ = P) (hP2 : P * P = P) (hTr : Matrix.trace P = 5)
     (hTrans : HasZeroTransverseTraces P)
-    (_ht0 : 0 ≤ signedParity (fun x => (P x x).re))
+    (ht0 : 0 ≤ signedParity (fun x => (P x x).re))
     (_ht1 : signedParity (fun x => (P x x).re) ≤ 1) :
     let p : Fin 16 → ℝ := fun x => (P x x).re
     let t := signedParity p
     (1 - t ^ 2) / 2 ≤ (1 + t) * etaDev p t + (4 / 5) * (etaDev p t) ^ 2 := by
+  dsimp only
   set p : Fin 16 → ℝ := fun x => (P x x).re
   set t := signedParity p
   have hbasic := projector_entry_bounds_and_row_eq P hH hP2
@@ -410,6 +395,7 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hcF0 : ∀ i, 0 ≤ cF i := fun i => norm_nonneg _
   have hcF : ∀ i, cF i ≤ Real.sqrt (aF i * bF i) := by
     intro i
+    dsimp only [cF, aF, bF]
     have hne : eF i ≠ oF i := by fin_cases i <;> decide
     have hsq := (orthoProj_offdiag_sq_le_mul P hH hP2 (eF i) (oF i) hne).2
     rw [← Real.sqrt_sq (norm_nonneg _)]
@@ -419,6 +405,7 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hcE0 : ∀ i, 0 ≤ cE i := fun i => norm_nonneg _
   have hcE : ∀ i, cE i ≤ Real.sqrt (aE i * bE i) := by
     intro i
+    dsimp only [cE, aE, bE]
     have hne : eE i ≠ oE i := by fin_cases i <;> decide
     have hsq := (orthoProj_offdiag_sq_le_mul P hH hP2 (eE i) (oE i) hne).1
     rw [← Real.sqrt_sq (norm_nonneg _)]
@@ -454,11 +441,8 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
           have hf5 : flipBit 5 3 = 13 := by decide
           have hf6 : flipBit 6 3 = 14 := by decide
           have hf7 : flipBit 7 3 = 15 := by decide
-          simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-            Finset.sum_singleton, Fin.sum_univ_two, Fin.sum_univ_five,
-            cF, cE, eF, oF, eE, oE, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.cons_val, hf0, hf1, hf3, hf4, hf5, hf6, hf7]
-          norm_num
+          simp [Fin.sum_univ_two, Fin.sum_univ_five, cF, cE, eF, oF, eE, oE,
+            hf0, hf1, hf3, hf4, hf5, hf6, hf7]
           rw [hnorm_sym 1 9, hnorm_sym 4 12, hnorm_sym 7 15]
           ring
   -- Step 2: Row energy helper for any outside pair `(e, o)` with `e ≠ 2, 10`, `o ≠ 2, 10`, `e ≠ o`.
@@ -519,10 +503,7 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
         ∑ i : Fin 5, ((‖P 2 (eE i)‖ ^ 2 + ‖P 10 (eE i)‖ ^ 2) +
                       (‖P 2 (oE i)‖ ^ 2 + ‖P 10 (oE i)‖ ^ 2)) := by
       rw [h14]
-      simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-        Finset.sum_singleton, Fin.sum_univ_two, Fin.sum_univ_five,
-        eF, oF, eE, oE, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      norm_num
+      simp [Fin.sum_univ_two, Fin.sum_univ_five, eF, oF, eE, oE]
       ring
     have hF_le : ∑ i : Fin 2, ((‖P 2 (eF i)‖ ^ 2 + ‖P 10 (eF i)‖ ^ 2) +
         (‖P 2 (oF i)‖ ^ 2 + ‖P 10 (oF i)‖ ^ 2)) ≤
@@ -577,9 +558,6 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
     have h14 : (Finset.univ.erase (10 : Fin 16)).erase 2 =
         ({0, 8, 12, 4, 9, 1, 3, 11, 5, 13, 6, 14, 15, 7} : Finset (Fin 16)) := by decide
     rw [h14]
-    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-      Finset.sum_singleton, x, y, u, v, Fin.sum_univ_two, Fin.sum_univ_five,
-      aF, bF, aE, bE, eF, oF, eE, oE, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     have hp0_0 : p0_Icc01 t 0 = 1 := by simp [p0_Icc01]
     have hp0_8 : p0_Icc01 t 8 = 1 := by simp [p0_Icc01]
     have hp0_12 : p0_Icc01 t 12 = 1 := by simp [p0_Icc01]
@@ -594,13 +572,11 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
     have hp0_14 : p0_Icc01 t 14 = 0 := by simp [p0_Icc01]
     have hp0_15 : p0_Icc01 t 15 = 0 := by simp [p0_Icc01]
     have hp0_7 : p0_Icc01 t 7 = 0 := by simp [p0_Icc01]
-    norm_num
-    rw [hp0_0, hp0_8, hp0_12, hp0_4, hp0_9, hp0_1, hp0_3, hp0_11, hp0_5, hp0_13,
-        hp0_6, hp0_14, hp0_15, hp0_7]
+    simp [x, y, u, v, Fin.sum_univ_two, Fin.sum_univ_five, aF, bF, aE, bE, eF, oF, eE, oE,
+      hp0_0, hp0_8, hp0_12, hp0_4, hp0_9, hp0_1, hp0_3, hp0_11, hp0_5, hp0_13,
+      hp0_6, hp0_14, hp0_15, hp0_7]
     rw [abs_of_nonpos (by linarith [hp1 0]), abs_of_nonpos (by linarith [hp1 8]),
         abs_of_nonpos (by linarith [hp1 12]), abs_of_nonpos (by linarith [hp1 4]),
-        sub_zero, sub_zero, sub_zero, sub_zero, sub_zero, sub_zero, sub_zero, sub_zero,
-        sub_zero, sub_zero,
         abs_of_nonneg (hp0 9), abs_of_nonneg (hp0 1), abs_of_nonneg (hp0 3),
         abs_of_nonneg (hp0 11), abs_of_nonneg (hp0 5), abs_of_nonneg (hp0 13),
         abs_of_nonneg (hp0 6), abs_of_nonneg (hp0 14), abs_of_nonneg (hp0 15),
@@ -612,20 +588,14 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hδe : p 10 - (1 + t) / 2 = x - u := by
     have h1 := hmasses.1
     rw [hE_set] at h1
-    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-      Finset.sum_singleton] at h1
-    simp only [x, u, Fin.sum_univ_two, Fin.sum_univ_five, aF, aE, eF, eE,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    norm_num at h1 ⊢
+    simp at h1
+    simp [x, u, Fin.sum_univ_two, Fin.sum_univ_five, aF, aE, eF, eE]
     linarith
   have hδo : p 2 - (1 - t) / 2 = y - v := by
     have h2 := hmasses.2
     rw [hO_set] at h2
-    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-      Finset.sum_singleton] at h2
-    simp only [y, v, Fin.sum_univ_two, Fin.sum_univ_five, bF, bE, oF, oE,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    norm_num at h2 ⊢
+    simp at h2
+    simp [y, v, Fin.sum_univ_two, Fin.sum_univ_five, bF, bE, oF, oE]
     linarith
   have hexpand : p 2 * (1 - p 2) + p 10 * (1 - p 10) =
       (1 - t ^ 2) / 2 + t * ((y - v) - (x - u)) - ((x - u) ^ 2 + (y - v) ^ 2) := by
@@ -637,9 +607,10 @@ theorem sharper_transverse_row_deficit (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hy0 : 0 ≤ y := Finset.sum_nonneg fun i _ => hbF i
   have hu0 : 0 ≤ u := Finset.sum_nonneg fun i _ => haE i
   have hv0 : 0 ≤ v := Finset.sum_nonneg fun i _ => hbE i
-  have hlin : -(x + y + u + v) ≤ (y - v) - (x - u) := by linarith
+  have htlin : t * (-(x + y + u + v)) ≤ t * ((y - v) - (x - u)) :=
+    mul_le_mul_of_nonneg_left (by linarith) ht0
   rw [heta_eq]
-  nlinarith
+  linarith
 
 /-- **Theorem 4 (Exact solution of sharper quadratic deficit with `(19/50, 3/25)`)**:
 For `t ∈ [0, 1]` and `η ≥ 0`, if `(1 - t²)/2 ≤ (1 + t) η + (4/5) η²`, then
@@ -783,7 +754,8 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1) ≤
         if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0 := by
       intro x
-      fin_cases x <;> simp [zVec, cubeBit] <;> linarith [hp0 _]
+      have hx0 := hp0 x
+      fin_cases x <;> simp [zVec, cubeBit] <;> linarith
     have hsum_le : mag p 0 + mag p 1 ≤ ∑ x : Fin 16,
         if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0 := by
       have h1 : mag p 0 + mag p 1 = ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1) := by
@@ -793,14 +765,15 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have h4 : ∑ x : Fin 16, (if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0) =
         2 * (p 0 + p 4 + p 8 + p 12) := by
       rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
-      simp [Finset.sum_insert, Finset.sum_singleton]; ring
+      simp; ring
     linarith [hp1 0, hp1 4, hp1 8, hp1 12]
   -- 2b. `mag p 0 + mag p 1 ≤ 9 - t` (both `+ signedParity p` and `- signedParity p` bounded by `9`).
   have hm01_plus : mag p 0 + mag p 1 + signedParity p ≤ 9 := by
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + paritySign x) ≤
         p x + (if x ∈ ({0, 12} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith [hp0 _]
+      have hx0 := hp0 x
+      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith
     have h1 : mag p 0 + mag p 1 + signedParity p =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + paritySign x) := by
       unfold mag signedParity; rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -809,14 +782,15 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
         5 + 2 * (p 0 + p 12) := by
       rw [Finset.sum_add_distrib, hsum, ← Finset.sum_filter, Finset.filter_mem_eq_inter,
           Finset.univ_inter]
-      simp [Finset.sum_insert, Finset.sum_singleton]; ring
+      simp; ring
     have hle := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     linarith [hp1 0, hp1 12]
   have hm01_minus : mag p 0 + mag p 1 - signedParity p ≤ 9 := by
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 - paritySign x) ≤
         p x + (if x ∈ ({4, 8} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith [hp0 _]
+      have hx0 := hp0 x
+      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith
     have h1 : mag p 0 + mag p 1 - signedParity p =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 - paritySign x) := by
       unfold mag signedParity; rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
@@ -825,7 +799,7 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
         5 + 2 * (p 4 + p 8) := by
       rw [Finset.sum_add_distrib, hsum, ← Finset.sum_filter, Finset.filter_mem_eq_inter,
           Finset.univ_inter]
-      simp [Finset.sum_insert, Finset.sum_singleton]; ring
+      simp; ring
     have hle := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     linarith [hp1 4, hp1 8]
   have hm01_t : mag p 0 + mag p 1 ≤ 9 - t := by
@@ -837,7 +811,8 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2) ≤
         p x + (if x ∈ ({0, 8} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      fin_cases x <;> simp [zVec, cubeBit] <;> linarith [hp0 _]
+      have hx0 := hp0 x
+      fin_cases x <;> simp [zVec, cubeBit] <;> linarith
     have h1 : mag p 0 + mag p 1 + mag p 2 =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2) := by
       unfold mag; rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -846,7 +821,7 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
         5 + 2 * (p 0 + p 8) := by
       rw [Finset.sum_add_distrib, hsum, ← Finset.sum_filter, Finset.filter_mem_eq_inter,
           Finset.univ_inter]
-      simp [Finset.sum_insert, Finset.sum_singleton]; ring
+      simp; ring
     have hle := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     linarith [hp1 0, hp1 8]
   -- 4. `mag p 0 + mag p 1 + mag p 2 + mag p 3 ≤ 9 + t`.
@@ -854,7 +829,8 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2 + zVec x 3) ≤
         (if isEven x then 0 else 2 * p x) + (if x = 0 then 4 * p x else 0) := by
       intro x
-      fin_cases x <;> simp [zVec, isEven, cubeBit] <;> linarith [hp0 _]
+      have hx0 := hp0 x
+      fin_cases x <;> simp [zVec, isEven, cubeBit] <;> linarith
     have h1 : mag p 0 + mag p 1 + mag p 2 + mag p 3 =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2 + zVec x 3) := by
       unfold mag
@@ -889,11 +865,31 @@ private lemma star_quad_reduction {m1 m2 m3 m4 : ℝ}
   have hprod : 0 ≤ (m1 - m2) * (m2 - m3) := mul_nonneg (by linarith) (by linarith)
   nlinarith
 
+/-- Helper for convex interpolation of `(9 + t - m4)²/3 + (5/3) m4²` on `m4 ∈ [t, (9 + t)/5]`. -/
+private lemma star_convex_interp_le {t m4 B : ℝ}
+    (hmt : t ≤ m4) (hm5 : 5 * m4 ≤ 9 + t) (hlen : 0 < (9 + t) / 5 - t)
+    (hB1 : 27 + (5 / 3) * t ^ 2 ≤ B) (hB2 : (7 / 25) * (9 + t) ^ 2 ≤ B) :
+    (9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2 ≤ B := by
+  have hprod : 0 ≤ (m4 - t) * ((9 + t) / 5 - m4) := mul_nonneg (by linarith) (by linarith)
+  have hid : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
+      (m4 - t) * ((7 / 25) * (9 + t) ^ 2) -
+      ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) =
+      2 * ((9 + t) / 5 - t) * ((m4 - t) * ((9 + t) / 5 - m4)) := by ring
+  have hnonneg : 0 ≤ 2 * ((9 + t) / 5 - t) * ((m4 - t) * ((9 + t) / 5 - m4)) :=
+    mul_nonneg (by linarith) hprod
+  have hA : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) ≤ ((9 + t) / 5 - m4) * B :=
+    mul_le_mul_of_nonneg_left hB1 (by linarith)
+  have hB : (m4 - t) * ((7 / 25) * (9 + t) ^ 2) ≤ (m4 - t) * B :=
+    mul_le_mul_of_nonneg_left hB2 (by linarith)
+  have hcomb : ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) ≤
+      ((9 + t) / 5 - t) * B := by linarith
+  exact le_of_mul_le_mul_left hcomb hlen
+
 /-- **Theorem 8 (Star polytope quadratic bound on `t ∈ [0, 1]`)**:
 On the star polytope `m₁ ≥ m₂ ≥ m₃ ≥ m₄ ≥ 0`, `m₁ ≤ m₃ + m₄`, `m₁ + m₂ + m₃ ≤ 9`,
 `m₁ + m₂ + m₃ + m₄ ≤ 9 + t` with `0 ≤ t ≤ 1`, we have `‖m‖² ≤ 27 + (5/3) t²`. -/
 theorem star_polytope_quad_Icc01 {m1 m2 m3 m4 t : ℝ}
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (_ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (hm4 : 0 ≤ m4) (h34 : m4 ≤ m3) (h23 : m3 ≤ m2) (h12 : m2 ≤ m1)
     (hstar : m1 ≤ m3 + m4) (hS9 : m1 + m2 + m3 ≤ 9) (hS4 : m1 + m2 + m3 + m4 ≤ 9 + t) :
     m1 ^ 2 + m2 ^ 2 + m3 ^ 2 + m4 ^ 2 ≤ 27 + (5 / 3) * t ^ 2 := by
@@ -902,53 +898,25 @@ theorem star_polytope_quad_Icc01 {m1 m2 m3 m4 t : ℝ}
   set d := m1 - m3
   have hS0 : 0 ≤ S := by linarith
   by_cases hm4t : m4 ≤ t
-  · have h1 : S ^ 2 ≤ 9 ^ 2 := by nlinarith
-    have h2 : d ^ 2 ≤ m4 ^ 2 := by nlinarith
-    have h3 : m4 ^ 2 ≤ t ^ 2 := by nlinarith
-    nlinarith
+  · have h1 : S ^ 2 ≤ 9 ^ 2 := pow_le_pow_left₀ hS0 hS9 2
+    have h2 : d ^ 2 ≤ m4 ^ 2 := pow_le_pow_left₀ hd0 hdm4 2
+    have h3 : m4 ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ hm4 hm4t 2
+    linarith
   · push Not at hm4t
     have hSu : S ≤ 9 + t - m4 := by linarith
-    have hS_sq : S ^ 2 ≤ (9 + t - m4) ^ 2 := by nlinarith
+    have hS_sq : S ^ 2 ≤ (9 + t - m4) ^ 2 := pow_le_pow_left₀ hS0 hSu 2
     have h725 : (7 / 25 : ℝ) * (9 + t) ^ 2 ≤ 27 + (5 / 3) * t ^ 2 := by
       have hid : 27 + (5 / 3) * t ^ 2 - (7 / 25) * (9 + t) ^ 2 =
           (50 + (1 - t) * (274 - 104 * t)) / 75 := by ring
       have hpos : 0 ≤ (1 - t) * (274 - 104 * t) := mul_nonneg (by linarith) (by linarith)
       linarith
     by_cases h5 : 5 * m4 ≤ 9 + t
-    · -- Convex quadratic `(9 + t - m4)²/3 + (5/3) m4²` on `m4 ∈ [t, (9 + t)/5]`.
-      have h2 : d ^ 2 ≤ m4 ^ 2 := by nlinarith
-      have hconv : (9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2 ≤
-          max (27 + (5 / 3) * t ^ 2) ((7 / 25) * (9 + t) ^ 2) := by
-        have hdiff : (m4 - t) * ((9 + t) / 5 - m4) ≥ 0 := mul_nonneg (by linarith) (by linarith)
-        -- Linear interpolation on `[t, (9+t)/5]` lies above the convex quadratic.
-        have hpos_len : 0 < (9 + t) / 5 - t := by linarith
-        have hlin : ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) ≤
-            ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-            (m4 - t) * ((7 / 25) * (9 + t) ^ 2) := by
-          have hid : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-              (m4 - t) * ((7 / 25) * (9 + t) ^ 2) -
-              ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) =
-              2 * ((9 + t) / 5 - t) * (m4 - t) * ((9 + t) / 5 - m4) := by ring
-          nlinarith
-        have hmax : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-            (m4 - t) * ((7 / 25) * (9 + t) ^ 2) ≤
-            ((9 + t) / 5 - t) * max (27 + (5 / 3) * t ^ 2) ((7 / 25) * (9 + t) ^ 2) := by
-          have hA : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) ≤
-              ((9 + t) / 5 - m4) * max (27 + (5 / 3) * t ^ 2) ((7 / 25) * (9 + t) ^ 2) :=
-            mul_le_mul_of_nonneg_left (le_max_left _ _) (by linarith)
-          have hB : (m4 - t) * ((7 / 25) * (9 + t) ^ 2) ≤
-              (m4 - t) * max (27 + (5 / 3) * t ^ 2) ((7 / 25) * (9 + t) ^ 2) :=
-            mul_le_mul_of_nonneg_left (le_max_right _ _) (by linarith)
-          linarith
-        nlinarith
-      have hmax_eq : max (27 + (5 / 3) * t ^ 2) ((7 / 25) * (9 + t) ^ 2) = 27 + (5 / 3) * t ^ 2 :=
-        max_eq_left h725
-      rw [hmax_eq] at hconv
-      nlinarith
-    · -- `9 + t < 5 m4` and `4 m4 ≤ 9 + t`: use `d ≤ 9 + t - 4 m4`.
-      push Not at h5
+    · have h2 : d ^ 2 ≤ m4 ^ 2 := pow_le_pow_left₀ hd0 hdm4 2
+      have hconv := star_convex_interp_le (le_of_lt hm4t) h5 (by linarith) le_rfl h725
+      linarith
+    · push Not at h5
       have hd_le : d ≤ 9 + t - 4 * m4 := by linarith
-      have hd_sq : d ^ 2 ≤ (9 + t - 4 * m4) ^ 2 := by nlinarith
+      have hd_sq : d ^ 2 ≤ (9 + t - 4 * m4) ^ 2 := pow_le_pow_left₀ hd0 hd_le 2
       have hsub : (9 + t - m4) ^ 2 / 3 + (2 / 3) * (9 + t - 4 * m4) ^ 2 + m4 ^ 2 ≤
           (7 / 25) * (9 + t) ^ 2 := by
         have hid : (7 / 25) * (9 + t) ^ 2 -
@@ -958,13 +926,13 @@ theorem star_polytope_quad_Icc01 {m1 m2 m3 m4 t : ℝ}
         have hpos : 0 ≤ (5 * m4 - (9 + t)) * (3 * (9 + t) - 10 * m4) :=
           mul_nonneg (by linarith) (by linarith)
         linarith
-      nlinarith
+      linarith
 
 /-- **Theorem 9 (Star polytope quadratic bound on `t ∈ [1, 3]`)**:
 On the star polytope `m₁ ≥ m₂ ≥ m₃ ≥ m₄ ≥ 0`, `m₁ ≤ m₃ + m₄`, `m₁ + m₂ + m₃ ≤ 9`,
 `m₁ + m₂ + m₃ + m₄ ≤ 9 + t` with `1 ≤ t ≤ 3`, we have `‖m‖² ≤ 27 + (7/4) t²`. -/
 theorem star_polytope_quad_Icc13 {m1 m2 m3 m4 t : ℝ}
-    (ht1 : 1 ≤ t) (ht3 : t ≤ 3)
+    (_ht1 : 1 ≤ t) (_ht3 : t ≤ 3)
     (hm4 : 0 ≤ m4) (h34 : m4 ≤ m3) (h23 : m3 ≤ m2) (h12 : m2 ≤ m1)
     (hstar : m1 ≤ m3 + m4) (hS9 : m1 + m2 + m3 ≤ 9) (hS4 : m1 + m2 + m3 + m4 ≤ 9 + t) :
     m1 ^ 2 + m2 ^ 2 + m3 ^ 2 + m4 ^ 2 ≤ 27 + (7 / 4) * t ^ 2 := by
@@ -973,59 +941,40 @@ theorem star_polytope_quad_Icc13 {m1 m2 m3 m4 t : ℝ}
   set d := m1 - m3
   have hS0 : 0 ≤ S := by linarith
   by_cases hm4t : m4 ≤ t
-  · have h1 : S ^ 2 ≤ 9 ^ 2 := by nlinarith
+  · have h1 : S ^ 2 ≤ 9 ^ 2 := pow_le_pow_left₀ hS0 hS9 2
+    have h3 : m4 ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ hm4 hm4t 2
     by_cases h94 : 4 * m4 ≤ 9
-    · have h2 : d ^ 2 ≤ m4 ^ 2 := by nlinarith
-      have h3 : m4 ^ 2 ≤ t ^ 2 := by nlinarith
-      nlinarith
+    · have h2 : d ^ 2 ≤ m4 ^ 2 := pow_le_pow_left₀ hd0 hdm4 2
+      have hm4_sq_nn : 0 ≤ m4 ^ 2 := sq_nonneg m4
+      linarith
     · push Not at h94
       have hd_le : d ≤ 9 - 3 * m4 := by linarith
-      have hd_sq : d ^ 2 ≤ (9 - 3 * m4) ^ 2 := by nlinarith
+      have hd_sq : d ^ 2 ≤ (9 - 3 * m4) ^ 2 := pow_le_pow_left₀ hd0 hd_le 2
       have hm4_le3 : m4 ≤ 3 := by linarith
       have hconc : (27 : ℝ) + (2 / 3) * (9 - 3 * m4) ^ 2 + m4 ^ 2 ≤ 27 + (7 / 4) * m4 ^ 2 := by
         have hid : (27 + (7 / 4) * m4 ^ 2) - (27 + (2 / 3) * (9 - 3 * m4) ^ 2 + m4 ^ 2) =
-            (1 / 4) * (4 * m4 - 9) * (3 - m4) * 0 +
-            ((3 - m4) * (27 / 64) + (4 * m4 - 9) * (9 / 4) +
-             (21 / 16) * (4 * m4 - 9) * (3 - m4)) := by ring
-        have hpos : 0 ≤ (4 * m4 - 9) * (3 - m4) := mul_nonneg (by linarith) (by linarith)
+            (9 / 16) * (3 - m4) + 9 * (m4 - 9 / 4) + (21 / 4) * ((m4 - 9 / 4) * (3 - m4)) := by ring
+        have hpos : 0 ≤ (m4 - 9 / 4) * (3 - m4) := mul_nonneg (by linarith) (by linarith)
         linarith
-      have h3 : m4 ^ 2 ≤ t ^ 2 := by nlinarith
-      nlinarith
+      linarith
   · push Not at hm4t
     have hSu : S ≤ 9 + t - m4 := by linarith
-    have hS_sq : S ^ 2 ≤ (9 + t - m4) ^ 2 := by nlinarith
-    -- Exact tangent square `(3/100)(7 t - 12)² ≥ 0`!
+    have hS_sq : S ^ 2 ≤ (9 + t - m4) ^ 2 := pow_le_pow_left₀ hS0 hSu 2
     have h725 : (7 / 25 : ℝ) * (9 + t) ^ 2 ≤ 27 + (7 / 4) * t ^ 2 := by
       have hid : 27 + (7 / 4) * t ^ 2 - (7 / 25) * (9 + t) ^ 2 =
           (3 / 100) * (7 * t - 12) ^ 2 := by ring
-      nlinarith [sq_nonneg (7 * t - 12)]
+      have hsq : 0 ≤ (7 * t - 12) ^ 2 := sq_nonneg _
+      linarith
     by_cases h5 : 5 * m4 ≤ 9 + t
-    · have h2 : d ^ 2 ≤ m4 ^ 2 := by nlinarith
-      have hpos_len : 0 < (9 + t) / 5 - t := by linarith
-      have hlin : ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) ≤
-          ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-          (m4 - t) * ((7 / 25) * (9 + t) ^ 2) := by
-        have hid : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-            (m4 - t) * ((7 / 25) * (9 + t) ^ 2) -
-            ((9 + t) / 5 - t) * ((9 + t - m4) ^ 2 / 3 + (5 / 3) * m4 ^ 2) =
-            2 * ((9 + t) / 5 - t) * (m4 - t) * ((9 + t) / 5 - m4) := by ring
-        have hprod : 0 ≤ (m4 - t) * ((9 + t) / 5 - m4) := mul_nonneg (by linarith) (by linarith)
-        nlinarith
-      have h53 : 27 + (5 / 3) * t ^ 2 ≤ 27 + (7 / 4) * t ^ 2 := by nlinarith [sq_nonneg t]
-      have hbound : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) +
-          (m4 - t) * ((7 / 25) * (9 + t) ^ 2) ≤
-          ((9 + t) / 5 - t) * (27 + (7 / 4) * t ^ 2) := by
-        have hA : ((9 + t) / 5 - m4) * (27 + (5 / 3) * t ^ 2) ≤
-            ((9 + t) / 5 - m4) * (27 + (7 / 4) * t ^ 2) :=
-          mul_le_mul_of_nonneg_left h53 (by linarith)
-        have hB : (m4 - t) * ((7 / 25) * (9 + t) ^ 2) ≤
-            (m4 - t) * (27 + (7 / 4) * t ^ 2) :=
-          mul_le_mul_of_nonneg_left h725 (by linarith)
+    · have h2 : d ^ 2 ≤ m4 ^ 2 := pow_le_pow_left₀ hd0 hdm4 2
+      have h53 : 27 + (5 / 3) * t ^ 2 ≤ 27 + (7 / 4) * t ^ 2 := by
+        have ht_sq : 0 ≤ t ^ 2 := sq_nonneg t
         linarith
-      nlinarith
+      have hconv := star_convex_interp_le (le_of_lt hm4t) h5 (by linarith) h53 h725
+      linarith
     · push Not at h5
       have hd_le : d ≤ 9 + t - 4 * m4 := by linarith
-      have hd_sq : d ^ 2 ≤ (9 + t - 4 * m4) ^ 2 := by nlinarith
+      have hd_sq : d ^ 2 ≤ (9 + t - 4 * m4) ^ 2 := pow_le_pow_left₀ hd0 hd_le 2
       have hsub : (9 + t - m4) ^ 2 / 3 + (2 / 3) * (9 + t - 4 * m4) ^ 2 + m4 ^ 2 ≤
           (7 / 25) * (9 + t) ^ 2 := by
         have hid : (7 / 25) * (9 + t) ^ 2 -
@@ -1035,7 +984,7 @@ theorem star_polytope_quad_Icc13 {m1 m2 m3 m4 t : ℝ}
         have hpos : 0 ≤ (5 * m4 - (9 + t)) * (3 * (9 + t) - 10 * m4) :=
           mul_nonneg (by linarith) (by linarith)
         linarith
-      nlinarith
+      linarith
 
 /-- **Theorem 10 (Paper Theorem 2 — Star-branch `A₁` upper bound for all `t ∈ [0, 5]`)**:
 For any diagonal contraction `p : Fin 16 → ℝ` (`0 ≤ p x ≤ 1`, `∑ p x = 5`) whose ordered
@@ -1076,6 +1025,7 @@ theorem thm2_star_branch_A1_bound (p : Fin 16 → ℝ)
         nlinarith
   exact ⟨hbound, by linarith⟩
 
+set_option maxHeartbeats 400000 in
 /-- **Theorem 11 (Paper Theorem 2 — Double-branch maximal magnetization lower bound)**:
 For any diagonal contraction `p : Fin 16 → ℝ` (`0 ≤ p x ≤ 1`, `∑ p x = 5`) with ordered
 nonnegative magnetizations `m 0 ≥ m 1 ≥ m 2 ≥ m 3 ≥ 0` in the double branch (`m 0 ≥ m 2 + m 3`),
@@ -1115,7 +1065,8 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
     have hdiff : ∑ x ∈ S5, score x - ∑ x : Fin 16, p x * score x =
         ∑ x ∈ S5, (1 - p x) * (score x - M) +
         ∑ x ∈ Finset.univ \ S5, p x * (M - score x) := by
-      have hcard : (S5.card : ℝ) = 5 := by decide
+      have hcard_nat : S5.card = 5 := by decide
+      have hcard : (S5.card : ℝ) = 5 := by exact_mod_cast hcard_nat
       have hsum_split : ∑ x : Fin 16, p x * score x =
           ∑ x ∈ S5, p x * score x + ∑ x ∈ Finset.univ \ S5, p x * score x :=
         (Finset.sum_sdiff (Finset.subset_univ S5)).symm
@@ -1146,39 +1097,38 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
     have h1 : ∑ x : Fin 16, p x * score x =
         m0 * mag p 0 + m1 * mag p 1 + m2 * mag p 2 + m3 * mag p 3 := by
       unfold mag
-      simp only [score, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-      congr 1; · congr 1; · congr 1
-        · refine Finset.sum_congr rfl fun x _ => by ring
-        · refine Finset.sum_congr rfl fun x _ => by ring
-        · refine Finset.sum_congr rfl fun x _ => by ring
-      · refine Finset.sum_congr rfl fun x _ => by ring
+      have ha : ∑ x : Fin 16, p x * score x =
+          ∑ x : Fin 16, (m0 * (p x * zVec x 0) + m1 * (p x * zVec x 1) +
+            m2 * (p x * zVec x 2) + m3 * (p x * zVec x 3)) :=
+        Finset.sum_congr rfl fun x _ => by dsimp [score]; ring
+      rw [ha, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+          ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
     rw [h1]; unfold magNormSq; simp [Fin.sum_univ_four, m0, m1, m2, m3]; ring
   have hRHS : ∑ x ∈ S5, score x = 5 * m0 + 3 * m1 + m2 + m3 := by
-    simp only [S5, Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-      Finset.sum_singleton, score, zVec, cubeBit]
-    norm_num; ring
+    simp [S5, score, zVec, cubeBit]
+    ring
   have hdot_ge : magNormSq p ≤ 5 * m0 + 3 * m1 + m2 + m3 := by linarith
   -- Step 2: `36 - (5 m0 + 3 m1 + m2 + m3) ≥ 2 (5 - m0)`.
   let s : Fin 16 → ℝ := fun x => 5 * zVec x 0 + 3 * zVec x 1 + zVec x 2 + zVec x 3
   have hs_dot : ∑ x : Fin 16, p x * s x = 5 * m0 + 3 * m1 + m2 + m3 := by
     unfold mag
-    simp only [s, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    have h0 : ∑ x : Fin 16, p x * (5 * zVec x 0) = 5 * ∑ x : Fin 16, p x * zVec x 0 := by
-      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
-    have h1 : ∑ x : Fin 16, p x * (3 * zVec x 1) = 3 * ∑ x : Fin 16, p x * zVec x 1 := by
-      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
-    rw [h0, h1]
+    have ha : ∑ x : Fin 16, p x * s x =
+        ∑ x : Fin 16, (5 * (p x * zVec x 0) + 3 * (p x * zVec x 1) +
+          p x * zVec x 2 + p x * zVec x 3) :=
+      Finset.sum_congr rfl fun x _ => by dsimp [s]; ring
+    rw [ha, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.mul_sum]
   have hs_S5 : ∑ x ∈ S5, s x = 36 := by
-    simp only [S5, Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-      Finset.sum_singleton, s, zVec, cubeBit]
+    simp [S5, s, zVec, cubeBit]
     norm_num
   have hpt_gap : ∀ x : Fin 16,
       (if x ∈ S5 then (1 - p x) * s x else -p x * s x) ≥
       (if x ∈ S5 then 4 * (1 - p x) else
         if cubeBit x 0 then 0 else -2 * p x) := by
     intro x
-    fin_cases x <;>
-      simp [S5, s, zVec, cubeBit] <;> linarith [hp0 _, hp1 _]
+    have hx0 := hp0 x
+    have hx1 := hp1 x
+    fin_cases x <;> simp [S5, s, zVec, cubeBit] <;> linarith
   have hgap_eq : 36 - (5 * m0 + 3 * m1 + m2 + m3) =
       ∑ x : Fin 16, (if x ∈ S5 then (1 - p x) * s x else -p x * s x) := by
     rw [← hs_S5, ← hs_dot]
@@ -1200,11 +1150,24 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
   have hlow_sum : ∑ x : Fin 16,
       (if x ∈ S5 then 4 * (1 - p x) else if cubeBit x 0 then 0 else -2 * p x) =
       2 * (5 - m0) + 2 * (p 6 + p 10 + p 14) := by
-    have hm0_exp : m0 = ∑ x : Fin 16, p x * zVec x 0 := rfl
-    have htot := hsum
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, S5, cubeBit, zVec] at hm0_exp htot ⊢
-    norm_num at hm0_exp htot ⊢
-    linarith
+    have hpt_id : ∀ x : Fin 16,
+        (if x ∈ S5 then 4 * (1 - p x) else if cubeBit x 0 then 0 else -2 * p x) =
+        (if x ∈ S5 then (4 : ℝ) else 0) - 2 * p x - 2 * (p x * zVec x 0) +
+        (if x ∈ ({6, 10, 14} : Finset (Fin 16)) then 2 * p x else 0) := by
+      intro x
+      fin_cases x <;> simp [S5, cubeBit, zVec] <;> ring
+    simp_rw [hpt_id]
+    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib,
+        ← Finset.mul_sum, ← Finset.mul_sum]
+    have hA : ∑ x : Fin 16, (if x ∈ S5 then (4 : ℝ) else 0) = 20 := by
+      rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      simp [S5]; norm_num
+    have hB : ∑ x : Fin 16, (if x ∈ ({6, 10, 14} : Finset (Fin 16)) then 2 * p x else 0) =
+        2 * (p 6 + p 10 + p 14) := by
+      rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      simp; ring
+    have hC : ∑ x : Fin 16, p x * zVec x 0 = m0 := rfl
+    rw [hA, hB, hC, hsum]; ring
   have hge := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt_gap x
   linarith [hp0 6, hp0 10, hp0 14]
 
@@ -1317,7 +1280,7 @@ For the Bell-endpoint parameter `f > 0` with `(2 f)⁴ = 5`, setting
    `5 - d_B / 2 > 18/5`. -/
 theorem cor_bell_endpoint_branch_weights_and_m1 {f w dB : ℝ}
     (hf0 : 0 < f) (hf4 : (2 * f) ^ 4 = 5)
-    (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (_hw0 : 0 ≤ w) (hw1 : w ≤ 1)
     (hconv : 9 * w + (57 / 40 : ℝ) * (1 - w) ≤
       (36 - 320 * f ^ 3 * (1 - f)) + (91 / 50) * (80 * (1 - f) ^ 4))
     (hdB : (1 - w) * dB ≤ 36 - 320 * f ^ 3 * (1 - f)) :

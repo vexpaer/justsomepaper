@@ -486,8 +486,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     have htr : ((Q - cornerP0)ᴴ * (Q - cornerP0)).trace = 8 - 2 * (P * cornerP0).trace := by
       rw [Matrix.conjTranspose_sub, hQH, hc0.1, sub_mul, mul_sub Q Q cornerP0,
         mul_sub cornerP0 Q cornerP0, hQ2, hc0.2.1,
-        Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub, hQtr, hc0.2.2.1,
-        Matrix.trace_mul_comm cornerP0 Q, hQP0_tr]; ring
+        Matrix.trace_sub (Q - Q * cornerP0), Matrix.trace_sub Q, Matrix.trace_sub (cornerP0 * Q),
+        hQtr, hc0.2.2.1, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr]; ring
     rw [htr, Complex.sub_re]
     have h8 : ((8 : ℂ)).re = 8 := rfl
     have h2 : (2 * (P * cornerP0).trace).re = 2 * ((P * cornerP0).trace).re := by
@@ -556,7 +556,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
         rw [hC, Complex.ofReal_re]
         exact Finset.sum_le_sum fun y _ => by split_ifs <;> [exact le_refl _; exact sq_nonneg _]
-      · simp
+      · simp [hx]
     dsimp only [w]
     linarith [hw_eq, hle_q33, hq33_le_pm]
   -- Bounds on `T23, T13, T12` Frobenius norms
@@ -858,8 +858,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       rw [← hpm_eq] at hct
       have h1_le := le_trans hcs12 (le_trans (Real.sqrt_le_sqrt hsingle_prod) (le_of_eq hrt1))
       have h2_le := le_trans hcs3 (le_trans (Real.sqrt_le_sqrt hdouble_prod) (le_of_eq hrt2))
-      change pauliEnergy S (B + T) ≤ _
-      unfold pauliEnergy at hsum ⊢
+      unfold pauliEnergy
       linarith [hsum, hcs1, hcs2, h1_le, h2_le, hct]
     exact ⟨hEB_le, hEBT_le⟩
   -- Apply `hBT_sector` to `S4` and `Sodd`
@@ -873,12 +872,23 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
   -- Bound `pauliEnergy Sodd T ≤ 16 * (lam + δ * pm)` via `spinFlipN 4`
   have hETo : pauliEnergy Sodd T ≤ 16 * (lam + δ * pm) := by
     have hTH : Tᴴ = T := by
-      ext x y; simp only [Matrix.conjTranspose_apply, T, T00, Xmat, maskMat, Matrix.add_apply,
-        Matrix.sub_apply, cornerP0, Matrix.diagonal_apply]
-      have hq := congr_fun (congr_fun hQH x) y
-      rw [Matrix.conjTranspose_apply] at hq
-      by_cases hx : isCore x = true <;> by_cases hy : isCore y = true <;>
-        by_cases hxy : x = y <;> simp_all
+      ext x y
+      have hq : star (Q y x) = Q x y := by
+        have h := congr_fun (congr_fun hQH x) y
+        simpa [Matrix.conjTranspose_apply] using h
+      simp only [Matrix.conjTranspose_apply, T, T00, Xmat, maskMat, Matrix.add_apply,
+        Matrix.sub_apply, cornerP0, Matrix.diagonal_apply, isCore, Bool.and_eq_true,
+        Bool.not_eq_true']
+      by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
+        by_cases hxy : x = y
+      · subst hxy; simp [hx, hq]
+      · simp [hx, hy, hxy, Ne.symm hxy, hq]
+      · simp [hx, hy, hq]
+      · simp [hx, hy, hq]
+      · subst hxy; simp [hx, hy, hq]
+      · simp [hx, hy, hq]
+      · subst hxy; simp [hx, hq]
+      · simp [hx, hy, hq]
     have hTsp_H : (spinFlipN 4 T)ᴴ = spinFlipN 4 T := by
       unfold spinFlipN
       have hYH : (Y_all 4)ᴴ = Y_all 4 := pauliN_herm 4 _
@@ -982,7 +992,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hA_psd : Amat = GAᴴ * GA := by
         dsimp only [Amat, T00, GA]
         have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
-          rw [sub_mul, mul_sub, mul_sub, Matrix.one_mul, Matrix.mul_one, hQ2]; abel
+          rw [sub_mul, Matrix.one_mul, mul_sub Q 1 Q, Matrix.mul_one, hQ2]; abel
         rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
         have h1 : cornerP0 * (1 - Q) * ((1 - Q) * cornerP0) = cornerP0 * (1 - Q) * cornerP0 := by
           calc cornerP0 * (1 - Q) * ((1 - Q) * cornerP0)
@@ -990,8 +1000,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
             _ = cornerP0 * (1 - Q) * cornerP0 := by rw [h1mQ2]
         rw [h1]
         ext x y
-        simp only [Matrix.neg_apply, maskMat, Matrix.sub_apply, Matrix.mul_apply, cornerP0,
-          Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
+        simp only [Matrix.neg_apply, maskMat, Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply,
+          cornerP0, Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
         rw [Finset.sum_eq_single y]
         · rw [Finset.sum_eq_single x]
           · by_cases hx : x 0 = false ∧ x 1 = false
@@ -1046,7 +1056,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         refine ⟨M, ?_, ?_⟩
         · unfold spinFlipN
           dsimp only [M]
-          rw [h1, Matrix.conjTranspose_mul, hYH, h2, Matrix.mul_assoc]
+          rw [h1, Matrix.conjTranspose_mul, hYH, h2]
+          simp only [Matrix.mul_assoc]
         · dsimp only [M]
           have htr : ((Nbar * Y_all 4)ᴴ * (Nbar * Y_all 4)).trace = (Nᴴ * N).trace := by
             rw [Matrix.conjTranspose_mul, hYH, h2]
@@ -1112,41 +1123,41 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           · intro h; exact absurd (Finset.mem_univ x) h
         · intro z _ hz; simp [hz]
         · intro h; exact absurd (Finset.mem_univ y) h
+      have hAX_entry : ∀ x y : Q4, isCore x = true → isCore y = true →
+          spinFlipN 4 Xmat y x = spinFlipN 4 (G3ᴴ * G3) y x := by
+        intro x y hx hy
+        unfold spinFlipN
+        simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        refine Finset.sum_congr rfl fun u _ => ?_
+        by_cases hY2 : Y_all 4 u x = 0
+        · simp [hY2]
+        · refine congrArg (· * Y_all 4 u x) ?_
+          refine Finset.sum_congr rfl fun v _ => ?_
+          by_cases hY1 : Y_all 4 y v = 0
+          · simp [hY1]
+          · refine congrArg (Y_all 4 y v * ·) ?_
+            have hu := hY_entry u x hY2
+            have hv := hY_entry y v hY1
+            rw [hQ33_eq]
+            simp only [Xmat, maskMat, isCore, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hx hy ⊢
+            have hu0 : u 0 = true := by
+              have h0 := hu 0; rw [hx.1] at h0; simpa using h0.symm
+            have hu1 : u 1 = true := by
+              have h1 := hu 1; rw [hx.2] at h1; simpa using h1.symm
+            have hv0 : v 0 = true := by
+              have h0 := hv 0; rw [hy.1] at h0; simpa using h0
+            have hv1 : v 1 = true := by
+              have h1 := hv 1; rw [hy.2] at h1; simpa using h1
+            simp [hu0, hu1, hv0, hv1]
       have hAX_eq : (Amat * spinFlipN 4 Xmat).trace = (Amat * spinFlipN 4 (G3ᴴ * G3)).trace := by
         simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
         refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-        by_cases hA : Amat x y = 0
-        · simp [hA]
-        · congr 1
-          have hxy : isCore x = true ∧ isCore y = true := by
-            simp only [Amat, T00, maskMat, Matrix.neg_apply] at hA
-            by_contra hc; simp only [Bool.and_eq_true, not_and] at hc
-            by_cases hx : isCore x = true
-            · simp [hx, hc hx] at hA
-            · simp [hx] at hA
-          unfold spinFlipN
-          simp only [Matrix.mul_apply, Matrix.transpose_apply]
-          refine Finset.sum_congr rfl fun u _ => ?_
-          by_cases hY2 : Y_all 4 u x = 0
-          · simp [hY2]
-          · congr 1
-            refine Finset.sum_congr rfl fun v _ => ?_
-            by_cases hY1 : Y_all 4 y v = 0
-            · simp [hY1]
-            · congr 1
-              have hu := hY_entry u x hY2
-              have hv := hY_entry y v hY1
-              rw [hQ33_eq]
-              simp only [Xmat, maskMat, isCore, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hxy ⊢
-              have hu0 : u 0 = true := by
-                have h0 := hu 0; rw [hxy.1.1] at h0; simpa using h0.symm
-              have hu1 : u 1 = true := by
-                have h1 := hu 1; rw [hxy.1.2] at h1; simpa using h1.symm
-              have hv0 : v 0 = true := by
-                have h0 := hv 0; rw [hxy.2.1] at h0; simpa using h0
-              have hv1 : v 1 = true := by
-                have h1 := hv 1; rw [hxy.2.2] at h1; simpa using h1
-              simp [hu0, hu1, hv0, hv1]
+        by_cases hxy : isCore x = true ∧ isCore y = true
+        · rw [hAX_entry x y hxy.1 hxy.2]
+        · have hA0 : Amat x y = 0 := by
+            simp only [Amat, T00, maskMat, Matrix.neg_apply, Bool.and_eq_true]
+            rw [if_neg hxy, neg_zero]
+          rw [hA0, zero_mul, zero_mul]
       have hXA_eq : (Xmat * spinFlipN 4 Amat).trace = (Amat * spinFlipN 4 Xmat).trace := by
         unfold spinFlipN
         have hYt : (Y_all 4)ᵀ = Y_all 4 := by

@@ -61,7 +61,7 @@ lemma flipBit_involutive (x : Fin 16) (j : Fin 4) : flipBit (flipBit x j) j = x 
   congr 1
   funext k
   rw [cubeBit_flipBit, cubeBit_flipBit]
-  by_cases h : k = j <;> simp [h]
+  by_cases h : k = j <;> simp [h, cubeBit_ofBits]
 
 /-- One-body Pauli `Z` eigenvalue `z_j(x) = (-1)^{x_j}`. -/
 def zVec (x : Fin 16) (j : Fin 4) : ℝ :=
@@ -138,15 +138,12 @@ lemma cubeAction_flipBit (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (y : Fin
   rw [← ofBits_cubeBit (cubeAction π c (flipBit y j)), ← ofBits_cubeBit (flipBit (cubeAction π c y) (π j))]
   congr 1
   funext k
-  have hk : k = π (π.symm k) := (Equiv.apply_symm_apply π k).symm
-  conv_lhs => rw [hk, cubeBit_cubeAction, cubeBit_flipBit]
-  conv_rhs => rw [cubeBit_flipBit, hk, cubeBit_cubeAction]
-  by_cases h : π.symm k = j
-  · have hk_eq : k = π j := by rw [hk, h]
-    simp only [h, hk_eq, ↓reduceIte]
-    cases cubeBit y j <;> cases c j <;> rfl
-  · have hk_ne : k ≠ π j := fun heq => h (by simpa using congrArg π.symm heq)
-    simp only [h, hk_ne, ↓reduceIte]
+  obtain ⟨i, rfl⟩ := π.surjective k
+  rw [cubeBit_cubeAction, cubeBit_flipBit, cubeBit_flipBit, cubeBit_cubeAction]
+  by_cases h : i = j
+  · subst h; simp only [↓reduceIte]; cases cubeBit y i <;> cases c i <;> rfl
+  · have h' : π i ≠ π j := fun heq => h (π.injective heq)
+    simp only [h, h', ↓reduceIte]
 
 lemma mag_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool)
     (p : Fin 16 → ℝ) (j : Fin 4) :
@@ -156,7 +153,9 @@ lemma mag_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool)
   conv_rhs => rw [← Equiv.sum_comp (cubeAction π c)]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [zVec_cubeAction]
-  cases c j <;> ring
+  cases c j
+  · simp only [Bool.false_eq_true, ↓reduceIte]; ring
+  · simp only [↓reduceIte]; ring
 
 lemma magNormSq_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (p : Fin 16 → ℝ) :
     magNormSq (fun y => p (cubeAction π c y)) = magNormSq p := by
@@ -164,7 +163,9 @@ lemma magNormSq_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (
   conv_rhs => rw [← Equiv.sum_comp π]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [mag_comp_cubeAction]
-  cases c j <;> ring
+  cases c j
+  · simp only [Bool.false_eq_true, ↓reduceIte]; ring
+  · simp only [↓reduceIte]; ring
 
 lemma signedParity_comp_cubeAction (π : Equiv.Perm (Fin 4)) (c : Fin 4 → Bool) (p : Fin 16 → ℝ) :
     signedParity (fun y => p (cubeAction π c y)) =
@@ -266,7 +267,7 @@ private lemma exists_perm_sort_abs (v : Fin 4 → ℝ) :
     · simp [Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne]
       dsimp [v3, s3] at h ⊢
       split_ifs at h ⊢ <;> simp [Equiv.swap_apply_def] at h ⊢ <;> linarith
-    · simp [Equiv.swap_apply_of_ne_of_ne]
+    · simp
       dsimp [v3, s3] at h ⊢
       split_ifs at h ⊢ <;> simp [Equiv.swap_apply_def] at h ⊢ <;> linarith
   let s5 : Equiv.Perm (Fin 4) := if |v4 1| < |v4 2| then Equiv.swap 1 2 else 1
@@ -813,7 +814,7 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
     have hE0 : ∑ x ∈ evenSet, p0_Icc35_A t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_A]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc35_A t x = (5 - t) / 2 := by
-      simp [oddSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_A]; ring
+      simp [oddSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_A]
     have hbatE : 0 ≤ ∑ x ∈ evenSet, (p0_Icc35_A t x - p x) * wm x := by
       have h := bathtub_linear_gap evenSet 9 h9E p (p0_Icc35_A t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
@@ -871,7 +872,7 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
     have hE0 : ∑ x ∈ evenSet, p0_Icc35_B t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_B]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc35_B t x = (5 - t) / 2 := by
-      simp [oddSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_B]; ring
+      simp [oddSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_B]
     have hbatE : 0 ≤ ∑ x ∈ evenSet, (p0_Icc35_B t x - p x) * wm x := by
       have h := bathtub_linear_gap evenSet 6 h6E p (p0_Icc35_B t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
@@ -1039,7 +1040,6 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
           trans (∑ i : Fin 16, ∑ k : Fin 16, ∑ j : Fin 16, star (v i) * (star (Q k i) * Q k j * v j))
           · refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
           · rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
         rw [hH, hQ2] at h1
@@ -1073,7 +1073,7 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
     have hsb_mul : star b * Q y x = -(‖Q x y‖ : ℂ) := by
       have h1 : star (b * Q x y) = star (-(‖Q x y‖ : ℂ)) := congrArg star hb_mul
       rw [star_mul'] at h1
-      rw [hsym, mul_comm, h1]
+      rw [hsym, h1]
       simp
     rw [hexp, hb_sq, one_mul, hb_mul, hsb_mul] at hpsd
     simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re] at hpsd
@@ -1285,6 +1285,7 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
     have hsq210 : ‖P 2 10‖ ^ 2 ≤ (etaDev p t / 2) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) hnorm_P2_10 2
     rw [Finset.sum_add_distrib] at hrest
+    rw [hsym210] at hr10
     nlinarith
   -- Step 3: Expand `p 2 (1 - p 2) + p 10 (1 - p 10)` around `((1-t)/2, (1+t)/2)`.
   have hmasses := even_odd_masses p hsum
@@ -1443,7 +1444,7 @@ theorem thm_aligned_projector_universal_A4 (P : Matrix (Fin 16) (Fin 16) ℂ)
       (fun x => (hbasic.1 x).2.1) (fun x => (hbasic.1 x).2.2) hsum
     have hF36 : diagEnvelope t ≤ 36 := by
       unfold diagEnvelope
-      rw [if_neg h1]
+      simp only [h1, ↓reduceIte]
       split_ifs with h3
       · have h1' : 1 < t := not_le.mp h1
         nlinarith [sq_nonneg (t - 2)]

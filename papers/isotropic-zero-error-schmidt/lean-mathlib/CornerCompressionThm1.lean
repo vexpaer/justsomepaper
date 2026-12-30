@@ -76,7 +76,7 @@ private lemma pauli4_diag_eq_zero_of_xy (w : W4) (k : Fin 4) (hk : w k = 1 ∨ w
     pauli4 w x x = 0 := by
   unfold pauli4
   refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
-  rcases hk with h1 | h2 <;> cases x k <;> simp [h1, h2, pauli1]
+  rcases hk with h | h <;> cases x k <;> simp [h, pauli1]
 
 /-- **Lemma 1 (Exact algebraic properties of the `++` corner projector `P₀`)**:
 1. `P₀` is a rank-4 Hermitian orthoprojector with `hsNormSq P₀ = 4`.
@@ -154,6 +154,7 @@ theorem cornerP0_properties :
       cornerP0, trace_diag_mul_pauli4]
     refine Finset.sum_congr rfl fun x _ => ?_
     congr 1
+    change pauliN 4 (Function.update (fun _ => 0) k 3) x x = _
     simpa [pauliSiteN] using pauliSite4_Z_apply k x x
   have hm0 : ((cornerP0 * pauliSiteN 4 0 3).trace).re = 4 := by
     rw [hdiagZ 0, Complex.re_sum]
@@ -200,7 +201,8 @@ theorem cornerP0_properties :
     have hre := congrArg Complex.re hneg
     have him := congrArg Complex.im hneg
     simp only [Complex.neg_re, Complex.neg_im] at hre him
-    exact Complex.ext (by linarith) (by linarith)
+    exact Complex.ext (by simp only [Complex.zero_re]; linarith)
+      (by simp only [Complex.zero_im]; linarith)
   have hm2 : ((cornerP0 * pauliSiteN 4 2 3).trace).re = 0 := by
     rw [hm23 2 (Or.inl rfl)]; simp
   have hm3 : ((cornerP0 * pauliSiteN 4 3 3).trace).re = 0 := by
@@ -262,7 +264,7 @@ theorem cornerP0_properties :
           rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k),
               ← Finset.mul_prod_erase _ (fun j => pauli1 (w j) (x j) (x j)) (Finset.mem_univ k)]
           have hrest : ∏ j ∈ Finset.univ.erase k,
-                pauli1 (w j) (Function.update x k !(x k) j) (Function.update x k !(x k) j) =
+                pauli1 (w j) ((Function.update x k !(x k)) j) ((Function.update x k !(x k)) j) =
               ∏ j ∈ Finset.univ.erase k, pauli1 (w j) (x j) (x j) := by
             refine Finset.prod_congr rfl fun j hj => ?_
             rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
@@ -272,7 +274,8 @@ theorem cornerP0_properties :
       have hre := congrArg Complex.re hneg
       have him := congrArg Complex.im hneg
       simp only [Complex.neg_re, Complex.neg_im] at hre him
-      exact Complex.ext (by linarith) (by linarith)
+      exact Complex.ext (by simp only [Complex.zero_re]; linarith)
+        (by simp only [Complex.zero_im]; linarith)
   have hA3 : A_sec 3 cornerP0 = 0 := by
     unfold A_sec
     refine Finset.sum_eq_zero fun w hw => ?_
@@ -299,8 +302,10 @@ theorem exists_unit_in_range_inter_ker (P : M4)
   have hspec : P = U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) * Uᴴ := by
     simpa [U, Matrix.star_eq_conjTranspose, Function.comp_def] using hP.spectral_theorem
   have hPU : P * U = U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) := by
-    calc P * U = U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) * (Uᴴ * U) := by
-          rw [hspec, Matrix.mul_assoc]
+    calc P * U = (U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) * Uᴴ) * U :=
+          congrArg (· * U) hspec
+      _ = U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) * (Uᴴ * U) := by
+          rw [Matrix.mul_assoc]
       _ = U * Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) := by rw [hU_left, Matrix.mul_one]
   have hdiag : Uᴴ * P * U = Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ)) := by
     calc Uᴴ * P * U = Uᴴ * (P * U) := by rw [Matrix.mul_assoc]
@@ -335,15 +340,17 @@ theorem exists_unit_in_range_inter_ker (P : M4)
             rw [← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc]
         _ = (Matrix.diagonal (fun i => (hP.eigenvalues i : ℂ))).trace := by rw [hdiag]
         _ = ∑ i : Q4, (hP.eigenvalues i : ℂ) := by simp [Matrix.trace]
-    rw [hPtr] at htr_eig
+    have h5 : (5 : ℂ) = ((5 : ℝ) : ℂ) := by norm_num
+    rw [hPtr, h5] at htr_eig
     have hre := congrArg Complex.re htr_eig
-    simp only [Complex.re_sum, Complex.ofReal_re, Complex.ofNat_re] at hre
+    simp only [Complex.re_sum, Complex.ofReal_re] at hre
     have hsumS : ∑ i : Q4, hP.eigenvalues i = (S.card : ℝ) := by
       have hite : ∀ i : Q4, hP.eigenvalues i = if hP.eigenvalues i = 1 then (1 : ℝ) else 0 := by
         intro i; rcases heig01 i with h0 | h1
         · rw [h0]; norm_num
         · rw [h1]; simp
-      simp_rw [hite, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
+      rw [Finset.sum_congr rfl fun i _ => hite i, ← Finset.sum_filter, Finset.sum_const,
+        nsmul_eq_mul, mul_one]
     rw [hsumS] at hre
     exact_mod_cast hre.symm
   let C4 : Finset Q4 := Finset.univ.filter (fun x : Q4 => x 0 = false ∧ x 1 = false)
@@ -358,7 +365,8 @@ theorem exists_unit_in_range_inter_ker (P : M4)
   have hker_ne : LinearMap.ker T ≠ ⊥ := by
     intro hbot
     have hrk := LinearMap.finrank_range_add_finrank_ker T
-    rw [hbot, Submodule.finrank_bot, add_zero] at hrk
+    have hbot0 : Module.finrank ℂ (⊥ : Submodule ℂ ({i : Q4 // i ∈ S} → ℂ)) = 0 := by simp
+    rw [hbot, hbot0, add_zero] at hrk
     have hle : Module.finrank ℂ (LinearMap.range T) ≤ Module.finrank ℂ ({x : Q4 // x ∈ C4} → ℂ) :=
       Submodule.finrank_le _
     have hd1 : Module.finrank ℂ ({i : Q4 // i ∈ S} → ℂ) = 5 := by
@@ -382,8 +390,11 @@ theorem exists_unit_in_range_inter_ker (P : M4)
                 ∑ i : {i : Q4 // i ∈ S}, ∑ j : {i : Q4 // i ∈ S},
                   star (c i) * c j * (star (U x i.1) * U x j.1) := by
               intro x
-              simp only [u, star_sum, star_mul', Finset.sum_mul, Finset.mul_sum]
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+              simp only [u, star_sum, star_mul']
+              rw [Finset.sum_mul]
+              refine Finset.sum_congr rfl fun i _ => ?_
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun j _ => by ring
             simp_rw [hpt]
             rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun i _ => ?_
@@ -428,7 +439,7 @@ theorem exists_unit_in_range_inter_ker (P : M4)
     refine Finset.sum_congr rfl fun i _ => ?_
     have hcol : ∑ y : Q4, P x y * U y i.1 = U x i.1 := by
       have h1 := congr_fun (congr_fun hPU x) i.1
-      simp only [Matrix.mul_apply, Matrix.mul_diagonal] at h1
+      rw [Matrix.mul_apply, Matrix.mul_diagonal] at h1
       have hi1 : hP.eigenvalues i.1 = 1 := (Finset.mem_filter.mp i.2).2
       rw [hi1] at h1; simpa using h1
     calc ∑ y : Q4, P x y * (U y i.1 * c i)
@@ -447,7 +458,7 @@ theorem exists_unit_in_range_inter_ker (P : M4)
     ext x
     simp only [cornerP0, Matrix.mulVec_diagonal, Pi.zero_apply]
     by_cases hx : x 0 = false ∧ x 1 = false
-    · simp only [hx, ↓reduceIte, one_mul, v]
+    · simp only [hx.1, hx.2, and_self, ↓reduceIte, one_mul, v]
       have hxC4 : x ∈ C4 := Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx⟩
       have hTx := congr_fun (LinearMap.mem_ker.mp hc_ker) ⟨x, hxC4⟩
       simp only [T, LinearMap.coe_mk, AddHom.coe_mk, Pi.zero_apply] at hTx
@@ -484,6 +495,7 @@ private def splitSiteQ4 (k : Fin 4) : Q4 ≃ Bool × (Fin 3 → Bool) where
       congr 1
       revert j; fin_cases k <;> intro j <;> fin_cases j <;> decide
 
+set_option maxHeartbeats 800000 in
 /-- **Lemma 3 (Pure-state complementary purity and Pauli sector identities)**:
 For any four-qubit unit vector `v : Q4 → ℂ` (`∑ x, ‖v x‖² = 1`) and rank-one projector
 `R = v v*`:
@@ -491,7 +503,6 @@ For any four-qubit unit vector `v : Q4 → ℂ` (`∑ x, ‖v x‖² = 1`) and r
 2. `A₁(R) ≤ 4` and `A₁(R) + A₃(R) ≤ 8`.
 3. `A₃(R) = 12 + A₁(R) - 2 A₂(R)` (from complementary 1- and 3-qubit purity `Tr(ρ_k²) = Tr(ρ_{\k}²)`).
 4. `A₄(R) = 9 - A₁(R) - (A₁(R) + A₃(R)) / 2 ≥ 1`. -/
-set_option maxHeartbeats 800000 in
 theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v x‖ ^ 2 = 1) :
     let R : M4 := fun x y => v x * star (v y)
     Rᴴ = R ∧ R * R = R ∧ R.trace = 1 ∧ hsNormSq R = 1 ∧
@@ -688,7 +699,7 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
                   exact congr_fun this i
                 rw [he1, he2]; cases y0 i <;> simp [pauli1]
               rw [hrest, mul_one]
-            rw [hpk]; rfl
+            rw [hpk]
           · intro y _ hy
             have hzero : pauliSiteN 4 k a (e (b, y)) (e (b0, y0)) = 0 := by
               have hex : ∃ i : Fin 3, y i ≠ y0 i := by
@@ -733,9 +744,15 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
                   ∑ x : Bool, ∑ y : Bool, ∑ x' : Bool, ∑ y' : Bool,
                     star (rho1 x y) * rho1 x' y' * (star (pauli1 a y x) * pauli1 a y' x') := by
                 intro a
-                simp only [star_sum, star_mul', Finset.sum_mul, Finset.mul_sum]
-                refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
-                  Finset.sum_congr rfl fun x' _ => Finset.sum_congr rfl fun y' _ => by ring
+                simp only [star_sum, star_mul']
+                rw [Finset.sum_mul]
+                refine Finset.sum_congr rfl fun x _ => ?_
+                rw [Finset.sum_mul]
+                refine Finset.sum_congr rfl fun y _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun x' _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun y' _ => by ring
               simp_rw [hpt]
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun x _ => ?_
@@ -744,7 +761,7 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun x' _ => ?_
               rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun y' _ => by rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun y' _ => by rw [← Finset.mul_sum]
           _ = 2 * ∑ x : Bool, ∑ y : Bool, star (rho1 x y) * rho1 x y := by
               simp_rw [hpauli1_comp]
               rw [Finset.mul_sum]
@@ -787,11 +804,12 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
           refine ⟨fun i => w (k.succAbove i), Finset.mem_univ _, ?_⟩
           funext j
           by_cases hjk : j = k
-          · subst hjk; rw [hins_k, hwk0]
+          · subst hjk; exact (hins_k _).trans hwk0.symm
           · obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hjk
-            rw [hins_succ]
+            exact hins_succ _ i
         · intro w3 _
-          congr 2
+          suffices htr_eq3 : (rho3 * pauliN 3 w3).trace = (R * pauli4 (insW w3)).trace by
+            rw [htr_eq3]
           simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
           rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
           rw [Finset.sum_comm]
@@ -868,9 +886,15 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
                   ∑ y : Fin 3 → Bool, ∑ z : Fin 3 → Bool, ∑ y' : Fin 3 → Bool, ∑ z' : Fin 3 → Bool,
                     star (rho3 y z) * rho3 y' z' * (star (pauliN 3 w3 z y) * pauliN 3 w3 z' y') := by
                 intro w3
-                simp only [star_sum, star_mul', Finset.sum_mul, Finset.mul_sum]
-                refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun z _ =>
-                  Finset.sum_congr rfl fun y' _ => Finset.sum_congr rfl fun z' _ => by ring
+                simp only [star_sum, star_mul']
+                rw [Finset.sum_mul]
+                refine Finset.sum_congr rfl fun y _ => ?_
+                rw [Finset.sum_mul]
+                refine Finset.sum_congr rfl fun z _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun y' _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun z' _ => by ring
               simp_rw [hpt]
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun y _ => ?_
@@ -879,7 +903,7 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun y' _ => ?_
               rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun z' _ => by rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun z' _ => by rw [← Finset.mul_sum]
           _ = 8 * ∑ y : Fin 3 → Bool, ∑ z : Fin 3 → Bool, star (rho3 y z) * rho3 y z := by
               have hcomp3 : ∀ z y z' y' : Fin 3 → Bool,
                   (∑ w3 : WN 3, star (pauliN 3 w3 z y) * pauliN 3 w3 z' y') =
@@ -1253,6 +1277,7 @@ private lemma trace_mul_cornerPmm_nonneg (P : M4) (hPH : Pᴴ = P) (hP2 : P * P 
   · simpa using hdiag_nn x
   · simp
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 1 (Rank-five corner compression, Paper Eq. (1))**:
 Let `P : M4` be a rank-five locally `Z`-aligned Hermitian orthogonal projector with
 `m_k = Re Tr(P Z_k)`, `s = m_0 + m_1`, `E = 4 √(8 - s)`,
@@ -1333,7 +1358,7 @@ theorem thm1_rank_five_corner_compression (P : M4)
   have hRtr : R.trace = 1 := hR.2.2.1
   have hPR : P * R = R := by
     ext x y
-    simp only [Matrix.mul_apply, R]
+    rw [Matrix.mul_apply]; dsimp only [R]
     have h1 := congr_fun hPv x
     simp only [Matrix.mulVec, dotProduct] at h1
     calc ∑ z : Q4, P x z * (v z * star (v y))
@@ -1347,7 +1372,7 @@ theorem thm1_rank_five_corner_compression (P : M4)
       _ = R := hR.1
   have hP0R : cornerP0 * R = 0 := by
     ext x y
-    simp only [Matrix.mul_apply, R, Matrix.zero_apply]
+    rw [Matrix.mul_apply]; dsimp only [R]; simp only [Matrix.zero_apply]
     have h1 := congr_fun hP0v x
     simp only [Matrix.mulVec, dotProduct, Pi.zero_apply] at h1
     calc ∑ z : Q4, cornerP0 x z * (v z * star (v y))
@@ -1381,7 +1406,8 @@ theorem thm1_rank_five_corner_compression (P : M4)
         mul_sub Q Q cornerP0,
         mul_sub cornerP0 Q cornerP0,
         hQ2, hc0.2.1,
-        Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub, hQtr, hc0.2.2.1,
+        Matrix.trace_sub (Q - Q * cornerP0) _, Matrix.trace_sub Q _,
+        Matrix.trace_sub (cornerP0 * Q) _, hQtr, hc0.2.2.1,
         Matrix.trace_mul_comm cornerP0 Q, hQP0_tr]
       norm_num; ring
     rw [htr_exp] at hC
@@ -1477,7 +1503,7 @@ theorem thm1_rank_five_corner_compression (P : M4)
     have hL : ∑ w ∈ Sodd, ‖(pauli4 w * (P - cornerP0)).trace - (pauli4 w * (Q - cornerP0)).trace‖ ^ 2 =
         A_sec 1 R + A_sec 3 R := by
       rw [Finset.sum_union hdisj]
-      congr 1
+      refine congrArg₂ (· + ·) ?_ ?_
       · unfold A_sec
         refine Finset.sum_congr rfl fun w _ => ?_
         rw [← Matrix.trace_sub, ← mul_sub, ← hR_eq_sub]
@@ -1603,7 +1629,7 @@ theorem thm1_corner_compression_permuted (P : M4)
         simpa [σ, signedPermQ4] using hpauli1_xor (w k) (b k) (y (π k)) (x (π k))
       simp_rw [h1, Finset.prod_mul_distrib]
       congr 1
-      rw [← Equiv.prod_comp π]
+      conv_rhs => rw [← Equiv.prod_comp π]
       refine Finset.prod_congr rfl fun k _ => by simp
     rw [hp]; ring
   have hP'align : ∀ k : Fin 4,
@@ -1691,10 +1717,10 @@ theorem thm1_corner_compression_permuted (P : M4)
   simp_rw [hP'm, hP'A 3, hP'A 4] at h1
   exact h1
 
+set_option maxHeartbeats 800000 in
 /-- **Unconditional `M4` bridge for `BranchParityRigidity.thm1_sharper_universal_A4`**:
 For any four-qubit locally `Z`-aligned rank-five Hermitian orthogonal projector `P : M4`,
 `A₁(P) ≤ 856/25 + (32/25) √(A₄(P)) + (18/25) A₄(P)`. -/
-set_option maxHeartbeats 800000 in
 theorem m4_sharper_universal_A4_bound (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
     (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0) :
@@ -1757,7 +1783,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           · subst h; simp
           · simp [h]
         rw [Finset.sum_eq_single (e16 fx)]
-        · rw [hpauliX, if_pos hfx, mul_one]; rfl
+        · rw [hpauliX, ite_eq_left.mpr (fun h => absurd hfx h), mul_one]
         · intro z _ hz; rw [hpauliX, ← hfx]; simp [hz]
         · intro h; exact absurd (Finset.mem_univ _) h
       simp_rw [hterm]
@@ -1826,7 +1852,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           · subst h; simp
           · simp [h]
         rw [Finset.sum_eq_single (e16 fx)]
-        · rw [hpauliY, if_pos hfx]; rfl
+        · rw [hpauliY, ite_eq_left.mpr (fun h => absurd hfx h)]; rfl
         · intro z _ hz; rw [hpauliY, ← hfx]; simp [hz]
         · intro h; exact absurd (Finset.mem_univ _) h
       simp_rw [hterm]
@@ -1920,12 +1946,13 @@ theorem m4_sharper_universal_A4_bound (P : M4)
           rw [Complex.ofReal_prod]
           refine Finset.prod_congr rfl fun k _ => by
             simp only [e16, Equiv.coe_fn_mk]
-            cases ParityConditionedRigidity.cubeBit x k <;> simp
-        rw [hps, Complex.re_ofReal_mul]; rfl
+            rcases hcb : ParityConditionedRigidity.cubeBit x k with _ | _ <;> simp [hcb]
+        rw [hps, Complex.re_ofReal_mul]
       · intro z _ hz; rw [hdiag4]; simp [Ne.symm hz]
       · intro h; exact absurd (Finset.mem_univ _) h
     have hre_le : ((pauli4 wZ4 * P).trace).re ^ 2 ≤ ‖(pauli4 wZ4 * P).trace‖ ^ 2 := by
-      rw [Complex.sq_norm, Complex.normSq_apply]; nlinarith
+      rw [Complex.sq_norm, Complex.normSq_apply, sq]
+      exact le_add_of_nonneg_right (mul_self_nonneg _)
     rw [htrZ4] at hre_le
     linarith
   -- Show `magNormSq (fun x => (P16 x x).re) = A_sec 1 P`
@@ -1945,7 +1972,7 @@ theorem m4_sharper_universal_A4_bound (P : M4)
       rw [Finset.sum_eq_single (e16 x)]
       · rw [pauliSite4_Z_apply]; simp only [↓reduceIte]
         simp only [P16, e16, Equiv.coe_fn_mk, ParityConditionedRigidity.zVec]
-        cases ParityConditionedRigidity.cubeBit x k <;> simp
+        rcases hcb : ParityConditionedRigidity.cubeBit x k with _ | _ <;> simp [hcb]
       · intro z _ hz; rw [pauliSite4_Z_apply]; simp [hz]
       · intro h; exact absurd (Finset.mem_univ _) h
     have hreZ : ((P * pauliSiteN 4 k 3).trace).re =

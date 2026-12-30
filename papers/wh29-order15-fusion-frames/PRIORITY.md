@@ -51,4 +51,6 @@ December 31: [Exact cyclic diagonal Weil and cyclotomic collapse (R391)](diagona
 
 December 31: [Positive Case-II axis-defect rigidity (R392)](case-ii-axis-defect-rigidity/PRIORITY.md). R390 already treats negative complementary parity for the prime p≡3 mod 4 case; the positive-parity axis quantization and both-sign consequences are the added scope. Targeted literature checks found no identical statement; scope-specific priority remains provisional.
 
+December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-quaternion-injection/PRIORITY.md). Earlier R385/R386 CRT and parity bounds, R390 prime-side and R391/R392 axis constraints are credited. The new scope concerns composite active/passive sides and explicit kernel/order restrictions, not SIC existence, the general odd-order claim, or established Sylow classifications. Targeted priority screening is provisional.
+
 

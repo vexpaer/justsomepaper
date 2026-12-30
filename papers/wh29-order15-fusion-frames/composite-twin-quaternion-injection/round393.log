@@ -1,0 +1,17 @@
+ROUND 393 EXACT VERIFICATION: PASS
+Exact integer assertions passed: 64357
+Composite-composite odd twins (4 <= m <= 20000): 5744
+Distinct projective proper-split C2^2 subgroups E: 17520
+Case I projective exclusions (S+T >= U+V): 8751/17520
+Case I twins with ALL proper splits excluded: 1690/5744
+Case I omega(M_-)=2 twins collapsed to |Z_2(H)| | 4: 1426/3781
+Case I explicit M_-=3q family in range (0 exceptions): 620
+Case II (sigma=-1) projective exclusions (T-S >= U+V+1): 7907/17520
+Case II (sigma=+1) projective exclusions: 8062/17520
+Case II UNCONDITIONAL projective exclusions: 7907/17520
+Case II UNCONDITIONAL twins with ALL proper splits excluded: 1458/5744
+Case II UNCONDITIONAL omega(M_+)=2 twins collapsed to |Z_2(H)| | 4: 1338/3785
+Case II UNCONDITIONAL explicit M_+=3q (m >= 58) family in range (0 exceptions): 599
+Sharpness witness m=56 (A=55*57=3135): |11*(19-3)-56| = 120 = 11^2 - 1
+High-k Case I witness: m=409003594, k=9 (2^8=256 -> 4), 63/63 proper splits excluded
+High-k Case II witness: m=1375739366, k=10 (2^9=512 -> 4), 127/127 proper splits excluded

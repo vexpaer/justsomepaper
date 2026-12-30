@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Composite twin dimensions: sign-sum exclusion and quaternion-kernel injection for WH-SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd twin dimension $A=(m-1)(m+1)$, assume a Weyl--Heisenberg SIC has the projective twin-side involution in its Clifford stabilizer. We extend the parity sign-sum restrictions to composite--composite twins, and propagate them through the entire Sylow two-subgroup of the lift. The kernel on the active twin side is unconditionally trivial when global parity is absent, and otherwise injects into every passive prime-power factor. For an active side with two prime-power factors and the stated mixed-split exclusion, projecting onto two factors gives an improved order bound. In particular, the explicit $3q$ families with a passive prime $3$ or $5$ modulo eight have projective Sylow two-subgroup order dividing $64$, independent of the number of factors or the large prime's two-adic valuation. General odd-order cyclicity and SIC existence are not resolved.
+\end{abstract}
+
+\section{Conventions and one-sided obstruction}
+Write $M_-=m-1,M_+=m+1$ with $m$ even. A WH-SIC fiducial $\rho$ satisfies $|\tr(\rho D_x)|=1/m$ for every nonzero displacement. We use the conventions of the \href{https://github.com/vexpaer/justsomepaper/tree/f7f070fd/papers/wh29-order15-fusion-frames/prime-side-cyclotomic-two-rigidity}{prime-side baseline}; in particular on any odd factor $B$ with parity $P_B$, $\tr(D_x^\dagger P_B)=1$. CRT tensor factors are identified with pairwise coprime prime powers. Let $g_X$ be the sign-diagonal matrix $-I$ on the coprime divisor $X$ and $+I$ elsewhere. Its projective class agrees with $g_{A/X}$. The lift group $H_{\rm lift}$ consists of the linear symplectic parts of Clifford stabilizers (allowing displacements). It is a subgroup; no nonidentity displacement fixes $\rho$, since $1/m<1$.
+Let $P$ be a Sylow two-subgroup of $H_{\rm lift}$. We assume one of the lifts $g_{M_-}$, $g_{M_+}$ fixes $\rho$ up to displacement; call the corresponding side $M$ active, the other $N$ passive. The central involution $g_M$ belongs to $P$. Denote the projective image by $H$; the image of $P$ is a Sylow two-subgroup, of order $|P|$ or $|P|/2$ according as $-I_A\notin P$ or $-I_A\in P$.
+
+If an actual lift $g_X$ is present, centering the associated displacement by its half on $X$ makes its stabilizer parity $P_X\otimes I$. The square forces zero displacement on the complementary factors. The reduced characteristic coefficients on $X$ are then real, namely $\pm1/m$ off the origin. Therefore
+\[
+ \pm1=\tr(\rho_XP_X)=\frac{1}{X}(1+J_X/m),\qquad |J_X|\le X^2-1.
+\]
+It follows that $m(X-1)\le X^2-1$, hence $X+1\ge m$. In particular no actual lift supported on a nonempty proper coprime divisor of either twin side exists (such a divisor is at most $(m+1)/3$). This statement concerns the actual lift, not automatically its other projective representative.
+
+\section{Mixed-split exclusion}
+Suppose $M=ST$, $N=UV$ are proper coprime splits, with $S<T$, $U<V$. If $g_{SU}$ is present, simultaneously center it and $g_M$: after centering the latter, squaring $g_{SU}$ forces zero displacement on $T,V$, commuting forces zero on $S$, and a displacement on $U$ alone centers the rest. In this gauge $P_SP_U$ fixes the line with parity $\sigma=\pm1$. Consequently
+\[
+ d=\tr(\rho_M(P_S\otimes I_T))
+   =\sigma\tr(\rho_UP_U)
+   =\frac{\sigma}{U}(1+J_U/m),\qquad |J_U|\le U^2-1.
+\tag{1}
+\]
+The complementary lift $g_{TV}$ yields the same calculation with $V$ and the active $T$-trace. The active parity makes the latter equal to $d$ up to sign, absorbed in $\sigma$.
+
+If $M=M_-=m-1$, the parity sign must be $+1$ and all active nonzero characteristics are $+1/m$ (the sign-sum upper bound is saturated). Thus $\rho_M=(I+P_M)/m$ and $md=S+T$.
+If $M=M_+=m+1$ and the parity is $-1$, all active signs are $-1$ and $\rho_M=(I-P_M)/m$, giving $md=T-S$.
+In the active $M_+$, positive-parity branch, exactly $m$ nonzero active coefficients are negative. Let $n_S,n_T$ count those on the two coordinate axes. Pairing $x,-x$ shows both are even. Equality of the two partial parity expectations gives
+\[
+ md=S+T-2h,\qquad h=(n_S+1)/S=(n_T+1)/T,
+\]
+where coprimality makes $h$ an odd positive integer and $h(S+T)-2\le m$.
+These identities use only CRT and the centered parity sign convention.
+
+Equation (1) with either $U$ or $V$ implies
+\[
+ |md|\le U+V-1\quad (M=M_-),\qquad
+ |md|\le U+V\quad(M=M_+)
+\tag{2}
+\]
+whenever either of the complementary mixed lifts is possible: e.g. $|J_U|\le U^2-1$ gives $U|md|\le m+U^2-1$, and insert $m=UV-1$ or $UV+1$; similarly for $V$. Thus $S+T\ge U+V$ excludes both lifts in Case I, $T-S\ge U+V+1$ in Case II negative parity, and $|S+T-2h|\ge U+V+1$ for every admissible odd $h$ in the positive branch. The conditions only identify exclusion by this scalar inequality, not actual existence of a stabilizer when it fails. The other mixed pairing $g_{SV},g_{TU}$ follows either by multiplying with $g_M$ or by interchanging $U,V$.
+
+\section{Quaternion kernel injection}
+For $p^e$ odd, reduction from $\mathrm{SL}_2(\mathbb Z/p^e)$ to $\mathrm{SL}_2(\mathbb F_p)$ has odd-order kernel, so a Sylow two-subgroup is generalized quaternion of order $2^{b_p}$, $b_p=v_2(p^2-1)$, with unique involution $-I$. This prime-based valuation, not $v_2((p^e)^2-1)$, is the exact order exponent. Thus every involution in a lift two-subgroup is a sign vector.
+\begin{theorem}
+Write $B_M=\sum_{p\mid M}b_p$ and $b_N=\min_{p\mid N} b_p$.
+For every such twin-side stabilizer, without any mixed-split exclusion,
+\[
+ -I_A\notin P\Longrightarrow |H[2]|\mid2^{B_M},\qquad
+ -I_A\in P\Longrightarrow |H[2]|\mid2^{B_M+b_N-1}.
+\]
+In the first case $P$ injects into the active side alone; in both cases it injects into the product of the whole active side and any single passive prime-power factor.
+\end{theorem}
+\begin{proof}
+Any nontrivial kernel of a homomorphism of finite two-groups contains an involution. In the kernel on the whole active side, such a sign vector is supported only on the passive side; its support cannot be a proper divisor by the one-sided obstruction, so it must be all of $N$. If $-I_A$ is absent, $g_N=(-I_A)g_M$ is absent too, proving injectivity into $M$. If any passive factor is retained, $g_N$ cannot be in the kernel, proving joint injectivity always. Count Sylow orders by CRT, and divide by two in the second branch.
+\end{proof}
+
+\begin{theorem}
+Assume $M=ST$ has exactly two distinct prime factors, with $S,T$ their full prime powers, and all proper passive splits are excluded for this active split by (2) and the relevant parity criterion. Let $b_S,b_T$ be the prime-based exponents and let $e_1\le e_2\le e_3$ be the sorted values of $b_S,b_T,b_N$. Then
+\[
+ |H[2]|\mid2^{e_1+e_2}\quad(-I_A\notin P),\qquad
+ |H[2]|\mid2^{\min(b_S,b_T)+b_N-1}\quad(-I_A\in P).
+\]
+\end{theorem}
+\begin{proof}
+Every involution is sign-uniform on the passive side, since a proper passive support only, or mixed with both active factors or exactly one active factor, is excluded (multiply by $g_M$ in the both-active case). One-sided actual lifts $g_S,g_T$ are also excluded. With global parity absent, the only possibilities are $g_M,g_{SN},g_{TN}$, whose restrictions to any two of the three factor positions $(S,T,N_j)$ are not both positive. With global parity present, the one-sided exclusions also exclude their complementary lifts; hence only $g_M,g_N,-I_A$ remain. Their restrictions to either active factor with any passive factor are not both positive. Thus these pairwise projection kernels are trivial by the involution criterion. Counting orders and dividing as appropriate gives the result.
+\end{proof}
+
+\section{Explicit constant families}
+Let $q$ be an odd prime power not divisible by three, $S=3,T=q$. In Case I $M_-=3q$, $q\ge11$, $N=3q+2$ composite, every proper split $UV=N$ has $U\ge5$ and
+$U+V\le5+N/5\le3+q$. In Case II $M_+=3q$, $q\ge23$, $N=3q-2$ composite, the odd defect parameter $h$ in the positive branch can only be one because $3(3+q)>m+2$; thus $|md|=q+1$. In the negative branch $|md|=q-3$. Both are at least $U+V+1$ by $U+V\le5+(3q-2)/5$ and $q\ge23$. Hence the hypotheses of the two-factor theorem hold in both cases.
+If $N$ has a prime factor congruent to $3$ or $5$ modulo $8$, then $b_S=b_N=3$, and
+\[
+ |H[2]|\mid64,\quad\text{or}\quad |H[2]|\mid32
+ \text{ if global parity is present.}
+\]
+There are arithmetic families with arbitrarily many passive primes: prescribe any finite collection of distinct primes other than $2,3$ (including $5$) to divide $3q\pm2$, and prescribe $q\equiv1\bmod 2^h$. The CRT residue is coprime to the product modulus, so Dirichlet's theorem supplies infinitely many primes $q$ in the resulting progression, with unbounded $h$ if desired. This asserts arithmetic families of dimensions, not existence of SIC fiducials in them.
+
+\paragraph{Verification and scope.}
+Gemini R393/R394 supplied the mixed-split and quaternion ideas and finite verification; their original scripts and logs are retained as provenance. The present reproof corrects prime-power valuation notation, distinguishes lift from projective membership, removes the unnecessary mixed hypothesis for the active-side kernel, and explicitly separates scalar exclusion from actual realizability. Exact sign subgroup enumeration and independent arithmetic checks support the result. The Clifford/WH theory follows Appleby (2005), Scott--Grassl (2010), Appleby--Bengtsson--Dumitru--Flammia (2017), and the pinned twin-parity and cyclotomic baseline. This does not settle general odd-order stabilizer cyclicity, the unrestricted SIC conjecture, or external priority. No Lean or external peer review; AI-assisted.
+\end{document}

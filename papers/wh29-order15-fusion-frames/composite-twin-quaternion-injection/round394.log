@@ -1,0 +1,16 @@
+ROUND 394 EXACT VERIFICATION: PASS
+Exact integer assertions passed: 131136
+Composite-composite odd twins (4 <= m <= 20000): 5744
+Case I general passive-side H[2] collapse twins: 1690/5744
+Case I omega(M_-)=2 two-factor injection twins: 1426
+Case I twins collapsed unconditionally to |H[2]| | 64: 1216
+Case I explicit M_-=3q with b_min(M_+)=3 in range (all |H[2]| | 64): 535
+Case I max 2-power drop in range: 2^17 at m=4990 (2^24 -> 2^7)
+Case II UNCOND general passive-side H[2] collapse twins: 1458/5744
+Case II UNCOND omega(M_+)=2 two-factor injection twins: 1338
+Case II UNCOND twins collapsed unconditionally to |H[2]| | 64: 1142
+Case II UNCOND explicit M_+=3q (m>=58) with b_min(M_-)=3 in range (all |H[2]| | 64): 520
+Case II UNCOND max 2-power drop in range: 2^18 at m=16706 (2^24 -> 2^6)
+Witness 1 (Case I, k=9): m=409003594, |S_2|=2^30 -> |H[2]| | 2^6=64 (drop 2^24)
+Witness 2 (Case II UNCOND, k=10): m=1375739366, |S_2|=2^33 -> |H[2]| | 2^6=64 (drop 2^27)
+Witness 3 (Fermat bypass, Case II UNCOND, k=4): m=196610, q=65537 (b_q=17 bypassed), |S_2|=2^27 -> |H[2]| | 2^7=128 (drop 2^20)

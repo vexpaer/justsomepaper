@@ -99,21 +99,25 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       · left; exact congrArg Subtype.val h
       · right; exact congrArg Subtype.val h
       · right; ext k; have hk := congr_fun (congrArg Subtype.val h) k; dsimp only at hk
-        cases h1 : toQN j₁ k <;> cases h2 : toQN j₂ k <;> simp_all
+        have hnot_eq : ∀ x y : Bool, !x = y → x = !y := by decide
+        exact hnot_eq _ _ hk
       · left; ext k; have hk := congr_fun (congrArg Subtype.val h) k; dsimp only at hk
-        cases h1 : toQN j₁ k <;> cases h2 : toQN j₂ k <;> simp_all
+        have hnot_inj : ∀ x y : Bool, !x = !y → x = y := by decide
+        exact hnot_inj _ _ hk
     rcases hx_eq with heq | heq
     · have hs : signs8 j₁ = signs8 j₂ := by
         ext a
         have hk := congr_fun heq (π a)
         simp only [toQN, Equiv.symm_apply_apply] at hk
-        cases h1 : signs8 j₁ a <;> cases h2 : signs8 j₂ a <;> cases h3 : bitOf (sgn a) <;> simp_all
+        have hxor_cancel : ∀ x y z : Bool, xor x z = xor y z → x = y := by decide
+        exact hxor_cancel _ _ _ hk
       have hsigns_inj : ∀ a b : Fin 8, signs8 a = signs8 b → a = b := by decide
       exact hsigns_inj j₁ j₂ hs
     · have hs : signs8 j₁ 0 = !(signs8 j₂ 0) := by
         have hk := congr_fun heq (π 0)
         simp only [toQN, Equiv.symm_apply_apply] at hk
-        cases h1 : signs8 j₁ 0 <;> cases h2 : signs8 j₂ 0 <;> cases h3 : bitOf (sgn 0) <;> simp_all
+        have hxor_not : ∀ x y z : Bool, xor x z = !(xor y z) → x = !y := by decide
+        exact hxor_not _ _ _ hk
       have hsigns_0 : ∀ a : Fin 8, signs8 a 0 = false := by decide
       have h01 := hsigns_0 j₁; have h02 := hsigns_0 j₂
       simp [h01, h02] at hs
@@ -132,7 +136,7 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       · rfl
       · rw [← abs_neg, ← Finset.sum_neg_distrib]
         congr 1; refine Finset.sum_congr rfl fun k _ => ?_
-        cases hjk : toQN j k <;> simp [hjk]
+        cases hjk : toQN j k <;> simp
     rw [h1, h2, ← Equiv.sum_comp π]
     have hterm : ∀ a : Fin 4,
         m (π a) * (if toQN j (π a) then (-1 : ℝ) else 1) =
@@ -338,17 +342,17 @@ theorem hypercube_sum_sq_bounds :
         (n + (S.card : ℤ)) % 2 = 0 := by
     intro S j
     refine ⟨∑ v ∈ S, if v j then (-1 : ℤ) else 1, ?_, ?_, ?_⟩
-    · push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv, zVec]
+    · push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [zVec]
     · calc |∑ v ∈ S, if v j then (-1 : ℤ) else 1|
           ≤ ∑ v ∈ S, |if v j then (-1 : ℤ) else 1| := Finset.abs_sum_le_sum_abs _ _
-        _ = ∑ _v ∈ S, (1 : ℤ) := Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv]
+        _ = ∑ _v ∈ S, (1 : ℤ) := Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp
         _ = (S.card : ℤ) := by simp
     · have hadd : (∑ v ∈ S, if v j then (-1 : ℤ) else 1) + (S.card : ℤ) =
           2 * ((S.filter (fun v => v j = false)).card : ℤ) := by
         have h1 : (S.card : ℤ) = ∑ _v ∈ S, (1 : ℤ) := by simp
         rw [h1, ← Finset.sum_add_distrib, Finset.card_filter]
         push_cast; rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv]
+        refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp
       rw [hadd]; omega
   -- Helper: fixing k distinct coordinates leaves at most 2^(4-k) vertices in Q4
   have hfix2 : ∀ (a b : Fin 4) (sa sb : Bool), a ≠ b →
@@ -368,7 +372,7 @@ theorem hypercube_sum_sq_bounds :
     intro S j s n hn
     have hnZ : (∑ v ∈ S, if v j then (-1 : ℤ) else 1) = n := by
       have h1 : (∑ v ∈ S, zVec v j) = ((∑ v ∈ S, if v j then (-1 : ℤ) else 1 : ℤ) : ℝ) := by
-        push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv, zVec]
+        push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [zVec]
       rw [h1] at hn; exact_mod_cast hn
     have hcard : (S.card : ℤ) = ∑ _v ∈ S, (1 : ℤ) := by simp
     rw [Finset.card_filter, ← hnZ, hcard]
@@ -376,10 +380,22 @@ theorem hypercube_sum_sq_bounds :
     rw [Finset.mul_sum]
     cases s
     · simp only [Bool.false_eq_true, ↓reduceIte, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv]
+      refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp
     · simp only [↓reduceIte]
       rw [← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv]
+      refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp
+  have hcard_of_abs : ∀ (S : Finset Q4) (j : Fin 4) (n k : ℤ),
+      (∑ v ∈ S, zVec v j) = (n : ℝ) → 0 < k → |n| = k →
+      (2 * ((S.filter (fun v => v j = decide (n < 0))).card : ℤ)) = (S.card : ℤ) + k := by
+    intro S j n k hn hk habs
+    have hc := hcount_sign S j (decide (n < 0)) n hn
+    rcases (abs_eq (le_of_lt hk)).mp habs with h | h
+    · have hs : decide (n < 0) = false := by rw [h]; simp [not_lt.mpr (le_of_lt hk)]
+      have hcond : (if decide (n < 0) = true then -n else n) = k := by rw [hs, h]; simp
+      rw [hcond] at hc; exact hc
+    · have hs : decide (n < 0) = true := by rw [h]; simp [hk]
+      have hcond : (if decide (n < 0) = true then -n else n) = k := by rw [hs, h]; simp
+      rw [hcond] at hc; exact hc
   -- Part 1b: For S.card = 5, ∑ j, (∑ v ∈ S, zVec v j)^2 ≤ 36
   have hcard5 : ∀ S : Finset Q4, S.card = 5 → ∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ 36 := by
     intro S hS5
@@ -396,21 +412,11 @@ theorem hypercube_sum_sq_bounds :
         let sa : Bool := decide (n a < 0)
         let sb : Bool := decide (n b < 0)
         have hca : (S.filter (fun v => v a = sa)).card = 5 := by
-          have hc := hcount_sign S a sa (n a) (hn a)
-          rw [hS5] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 5) |>.mp ha5 with h | h
-          · have hsa : sa = false := by dsimp [sa]; rw [h]; decide
-            simp [hsa, h] at hc; omega
-          · have hsa : sa = true := by dsimp [sa]; rw [h]; decide
-            simp [hsa, h] at hc; omega
+          have hc := hcard_of_abs S a (n a) 5 (hn a) (by norm_num) ha5
+          rw [hS5] at hc; omega
         have hcb : (S.filter (fun v => v b = sb)).card = 5 := by
-          have hc := hcount_sign S b sb (n b) (hn b)
-          rw [hS5] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 5) |>.mp hb5 with h | h
-          · have hsb : sb = false := by dsimp [sb]; rw [h]; decide
-            simp [hsb, h] at hc; omega
-          · have hsb : sb = true := by dsimp [sb]; rw [h]; decide
-            simp [hsb, h] at hc; omega
+          have hc := hcard_of_abs S b (n b) 5 (hn b) (by norm_num) hb5
+          rw [hS5] at hc; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hS5, hca])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
@@ -428,29 +434,14 @@ theorem hypercube_sum_sq_bounds :
         let sb : Bool := decide (n b < 0)
         let sc : Bool := decide (n c < 0)
         have hca' : (S.filter (fun v => v a = sa)).card = 5 := by
-          have hc := hcount_sign S a sa (n a) (hn a)
-          rw [hS5] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 5) |>.mp ha5 with h | h
-          · have hsa : sa = false := by dsimp [sa]; rw [h]; decide
-            simp [hsa, h] at hc; omega
-          · have hsa : sa = true := by dsimp [sa]; rw [h]; decide
-            simp [hsa, h] at hc; omega
+          have hc := hcard_of_abs S a (n a) 5 (hn a) (by norm_num) ha5
+          rw [hS5] at hc; omega
         have hcb' : (S.filter (fun v => v b = sb)).card = 4 := by
-          have hc := hcount_sign S b sb (n b) (hn b)
-          rw [hS5] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 3) |>.mp hb3 with h | h
-          · have hsb : sb = false := by dsimp [sb]; rw [h]; decide
-            simp [hsb, h] at hc; omega
-          · have hsb : sb = true := by dsimp [sb]; rw [h]; decide
-            simp [hsb, h] at hc; omega
+          have hc := hcard_of_abs S b (n b) 3 (hn b) (by norm_num) hb3
+          rw [hS5] at hc; omega
         have hcc' : (S.filter (fun v => v c = sc)).card = 4 := by
-          have hc := hcount_sign S c sc (n c) (hn c)
-          rw [hS5] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 3) |>.mp hc3 with h | h
-          · have hsc : sc = false := by dsimp [sc]; rw [h]; decide
-            simp [hsc, h] at hc; omega
-          · have hsc : sc = true := by dsimp [sc]; rw [h]; decide
-            simp [hsc, h] at hc; omega
+          have hc := hcard_of_abs S c (n c) 3 (hn c) (by norm_num) hc3
+          rw [hS5] at hc; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hS5, hca'])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
@@ -476,7 +467,11 @@ theorem hypercube_sum_sq_bounds :
       have hsq : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 = (((|n j| : ℤ) : ℝ) ^ 2) := by
         intro j; rw [hn j, ← sq_abs, ← Int.cast_abs]
       simp_rw [hsq, Fin.sum_univ_four]
-      have h0 := hodd 0; have h1 := hodd 1; have h2 := hodd 2; have h3 := hodd 3
+      have hdrop5 : ∀ j : Fin 4, j ≠ a → |n j| = 1 ∨ |n j| = 3 := fun j hj => by
+        rcases hodd j with h | h | h
+        · exact Or.inl h
+        · exact Or.inr h
+        · exact absurd h (hno2_five j hj)
       have hbound4 : ∀ x y z : ℤ, (x = 1 ∨ x = 3) → (y = 1 ∨ y = 3) → (z = 1 ∨ z = 3) →
           ¬ (x = 3 ∧ y = 3) → ¬ (x = 3 ∧ z = 3) → ¬ (y = 3 ∧ z = 3) →
           (5 : ℝ) ^ 2 + ((x : ℝ) ^ 2) + ((y : ℝ) ^ 2) + ((z : ℝ) ^ 2) ≤ 36 := by
@@ -484,37 +479,29 @@ theorem hypercube_sum_sq_bounds :
         rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;>
           norm_num at *
       fin_cases a
-      · have h1' : |n 1| = 1 ∨ |n 1| = 3 := h1.resolve_right (hno2_five 1 (by decide))
-        have h2' : |n 2| = 1 ∨ |n 2| = 3 := h2.resolve_right (hno2_five 2 (by decide))
-        have h3' : |n 3| = 1 ∨ |n 3| = 3 := h3.resolve_right (hno2_five 3 (by decide))
-        have hb := hbound4 |n 1| |n 2| |n 3| h1' h2' h3'
+      · have hb := hbound4 |n 1| |n 2| |n 3|
+          (hdrop5 1 (by decide)) (hdrop5 2 (by decide)) (hdrop5 3 (by decide))
           (hno2_three 1 2 (by decide) (by decide) (by decide))
           (hno2_three 1 3 (by decide) (by decide) (by decide))
           (hno2_three 2 3 (by decide) (by decide) (by decide))
         have ha5R : ((|n 0| : ℤ) : ℝ) = 5 := by exact_mod_cast ha5
         rw [ha5R]; linarith
-      · have h0' : |n 0| = 1 ∨ |n 0| = 3 := h0.resolve_right (hno2_five 0 (by decide))
-        have h2' : |n 2| = 1 ∨ |n 2| = 3 := h2.resolve_right (hno2_five 2 (by decide))
-        have h3' : |n 3| = 1 ∨ |n 3| = 3 := h3.resolve_right (hno2_five 3 (by decide))
-        have hb := hbound4 |n 0| |n 2| |n 3| h0' h2' h3'
+      · have hb := hbound4 |n 0| |n 2| |n 3|
+          (hdrop5 0 (by decide)) (hdrop5 2 (by decide)) (hdrop5 3 (by decide))
           (hno2_three 0 2 (by decide) (by decide) (by decide))
           (hno2_three 0 3 (by decide) (by decide) (by decide))
           (hno2_three 2 3 (by decide) (by decide) (by decide))
         have ha5R : ((|n 1| : ℤ) : ℝ) = 5 := by exact_mod_cast ha5
         rw [ha5R]; linarith
-      · have h0' : |n 0| = 1 ∨ |n 0| = 3 := h0.resolve_right (hno2_five 0 (by decide))
-        have h1' : |n 1| = 1 ∨ |n 1| = 3 := h1.resolve_right (hno2_five 1 (by decide))
-        have h3' : |n 3| = 1 ∨ |n 3| = 3 := h3.resolve_right (hno2_five 3 (by decide))
-        have hb := hbound4 |n 0| |n 1| |n 3| h0' h1' h3'
+      · have hb := hbound4 |n 0| |n 1| |n 3|
+          (hdrop5 0 (by decide)) (hdrop5 1 (by decide)) (hdrop5 3 (by decide))
           (hno2_three 0 1 (by decide) (by decide) (by decide))
           (hno2_three 0 3 (by decide) (by decide) (by decide))
           (hno2_three 1 3 (by decide) (by decide) (by decide))
         have ha5R : ((|n 2| : ℤ) : ℝ) = 5 := by exact_mod_cast ha5
         rw [ha5R]; linarith
-      · have h0' : |n 0| = 1 ∨ |n 0| = 3 := h0.resolve_right (hno2_five 0 (by decide))
-        have h1' : |n 1| = 1 ∨ |n 1| = 3 := h1.resolve_right (hno2_five 1 (by decide))
-        have h2' : |n 2| = 1 ∨ |n 2| = 3 := h2.resolve_right (hno2_five 2 (by decide))
-        have hb := hbound4 |n 0| |n 1| |n 2| h0' h1' h2'
+      · have hb := hbound4 |n 0| |n 1| |n 2|
+          (hdrop5 0 (by decide)) (hdrop5 1 (by decide)) (hdrop5 2 (by decide))
           (hno2_three 0 1 (by decide) (by decide) (by decide))
           (hno2_three 0 2 (by decide) (by decide) (by decide))
           (hno2_three 1 2 (by decide) (by decide) (by decide))
@@ -527,7 +514,7 @@ theorem hypercube_sum_sq_bounds :
         have hj : |n j| ≤ 3 := by rcases hodd j with h | h | h <;> [omega; omega; exact absurd h (h5 j)]
         have hjR : (|n j| : ℝ) ≤ 3 := by exact_mod_cast hj
         have hnn : (0 : ℝ) ≤ (|n j| : ℝ) := by exact_mod_cast abs_nonneg (n j)
-        have : ((n j : ℝ) ^ 2) = (|n j| : ℝ) ^ 2 := by rw [← sq_abs]; norm_cast
+        have : ((n j : ℝ) ^ 2) = (|n j| : ℝ) ^ 2 := by rw [← sq_abs]
         nlinarith
       calc ∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ ∑ _j : Fin 4, (9 : ℝ) :=
             Finset.sum_le_sum fun j _ => hle3 j
@@ -543,7 +530,7 @@ theorem hypercube_sum_sq_bounds :
         obtain ⟨n, hn, hle, _⟩ := hint S j
         rw [hn]
         have h1 : (|n| : ℝ) ≤ (S.card : ℝ) := by exact_mod_cast hle
-        have h2 : (n : ℝ) ^ 2 = (|n| : ℝ) ^ 2 := by rw [← sq_abs]; norm_cast
+        have h2 : (n : ℝ) ^ 2 = (|n| : ℝ) ^ 2 := by rw [← sq_abs]
         have h3 : (0 : ℝ) ≤ (|n| : ℝ) := by exact_mod_cast abs_nonneg n
         nlinarith
       have hsum : ∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ 4 * (S.card : ℝ) ^ 2 := by
@@ -555,35 +542,41 @@ theorem hypercube_sum_sq_bounds :
       nlinarith
     · choose n hn hle hpar using fun j => hint S j
       have hodd : ∀ j : Fin 4, |n j| = 1 ∨ |n j| = 3 := by
-        intro j; have := hle j; have := hpar j; rw [hc3] at *; omega
+        intro j; have := hle j; have := hpar j; rw [hc3] at *
+        rcases abs_cases (n j) with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
       have hnotall3 : ¬ (∀ j : Fin 4, |n j| = 3) := by
         intro hall
         let s : Q4 := fun j => decide (n j < 0)
         have hall_eq : ∀ v ∈ S, v = s := by
           intro v hv
           ext j
-          have hcj := hcount_sign S j (s j) (n j) (hn j)
-          rw [hc3] at hcj
           have h3 : (S.filter (fun u => u j = s j)).card = 3 := by
-            rcases abs_eq (by norm_num : (0 : ℤ) ≤ 3) |>.mp (hall j) with h | h <;>
-              simp [s, h] at hcj <;> omega
-          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by omega)
+            have hcj := hcard_of_abs S j (n j) 3 (hn j) (by norm_num) (hall j)
+            rw [hc3] at hcj; omega
+          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hc3, h3])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
         have hsub : S ⊆ {s} := fun v hv => Finset.mem_singleton.mpr (hall_eq v hv)
         have hc := Finset.card_le_card hsub
         rw [hc3, Finset.card_singleton] at hc; omega
       have hsum_le : ∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ 28 := by
-        have hsq : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 = ((|n j| : ℝ) ^ 2) := by
-          intro j; rw [hn j, ← sq_abs]; norm_cast
+        have hsq : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 = (((|n j| : ℤ) : ℝ) ^ 2) := by
+          intro j; rw [hn j, ← sq_abs, ← Int.cast_abs]
         simp_rw [hsq, Fin.sum_univ_four]
-        rcases hodd 0 with h0 | h0 <;> rcases hodd 1 with h1 | h1 <;>
-          rcases hodd 2 with h2 | h2 <;> rcases hodd 3 with h3 | h3
-        all_goals try (simp [h0, h1, h2, h3]; norm_num)
-        exfalso; apply hnotall3; intro j; fin_cases j <;> assumption
+        have hle28 : ∀ a b c d : ℤ,
+            (a = 1 ∨ a = 3) → (b = 1 ∨ b = 3) → (c = 1 ∨ c = 3) → (d = 1 ∨ d = 3) →
+            ¬ (a = 3 ∧ b = 3 ∧ c = 3 ∧ d = 3) →
+            (a : ℝ) ^ 2 + (b : ℝ) ^ 2 + (c : ℝ) ^ 2 + (d : ℝ) ^ 2 ≤ 28 := by
+          intro a b c d ha hb hc hd hnot
+          rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
+            rcases hc with rfl | rfl <;> rcases hd with rfl | rfl <;>
+            first | (exfalso; exact hnot ⟨rfl, rfl, rfl, rfl⟩) | norm_num
+        exact hle28 |n 0| |n 1| |n 2| |n 3| (hodd 0) (hodd 1) (hodd 2) (hodd 3) (fun ⟨h0, h1, h2, h3⟩ =>
+          hnotall3 fun j => by fin_cases j <;> [exact h0; exact h1; exact h2; exact h3])
       rw [hc3]; push_cast; linarith
     · choose n hn hle hpar using fun j => hint S j
       have heven : ∀ j : Fin 4, |n j| = 0 ∨ |n j| = 2 ∨ |n j| = 4 := by
-        intro j; have := hle j; have := hpar j; rw [hc4] at *; omega
+        intro j; have := hle j; have := hpar j; rw [hc4] at *
+        rcases abs_cases (n j) with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
       -- If two coordinates a ≠ b have |n a| = |n b| = 4, then S is ALL 4 vertices with those two signs,
       -- so the remaining two coordinates sum to 0!
       have htwo4 : ∀ a b : Fin 4, a ≠ b → |n a| = 4 → |n b| = 4 →
@@ -592,20 +585,16 @@ theorem hypercube_sum_sq_bounds :
         let sa : Bool := decide (n a < 0)
         let sb : Bool := decide (n b < 0)
         have hca' : (S.filter (fun v => v a = sa)).card = 4 := by
-          have hc := hcount_sign S a sa (n a) (hn a)
-          rw [hc4] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 4) |>.mp ha4 with h | h <;>
-            simp [sa, h] at hc <;> omega
+          have hc := hcard_of_abs S a (n a) 4 (hn a) (by norm_num) ha4
+          rw [hc4] at hc; omega
         have hcb' : (S.filter (fun v => v b = sb)).card = 4 := by
-          have hc := hcount_sign S b sb (n b) (hn b)
-          rw [hc4] at hc
-          rcases abs_eq (by norm_num : (0 : ℤ) ≤ 4) |>.mp hb4 with h | h <;>
-            simp [sb, h] at hc <;> omega
+          have hc := hcard_of_abs S b (n b) 4 (hn b) (by norm_num) hb4
+          rw [hc4] at hc; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
-          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by omega)
+          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hc4, hca'])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
         have hall_b : ∀ v ∈ S, v b = sb := fun v hv => by
-          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by omega)
+          have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hc4, hcb'])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
         have hS_eq : S = Finset.univ.filter (fun v : Q4 => v a = sa ∧ v b = sb) :=
           Finset.eq_of_subset_of_card_le
@@ -617,30 +606,52 @@ theorem hypercube_sum_sq_bounds :
             first | exact absurd rfl hab | exact absurd rfl hca | exact absurd rfl hcb | decide
         have hnZ : (∑ v ∈ S, if v c then (-1 : ℤ) else 1) = n c := by
           have h1 : (∑ v ∈ S, zVec v c) = ((∑ v ∈ S, if v c then (-1 : ℤ) else 1 : ℤ) : ℝ) := by
-            push_cast; refine Finset.sum_congr rfl fun v _ => by cases v c <;> simp [zVec]
-          rw [h1] at hn; exact_mod_cast hn c
+            push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v c <;> simp [zVec]
+          have hnc := hn c
+          rw [h1] at hnc; exact_mod_cast hnc
         rw [← hnZ, hS_eq, hsum0]
       have hsum_le : ∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 ≤ 32 := by
-        have hsq : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 = ((|n j| : ℝ) ^ 2) := by
-          intro j; rw [hn j, ← sq_abs]; norm_cast
+        have hsq : ∀ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2 = (((|n j| : ℤ) : ℝ) ^ 2) := by
+          intro j; rw [hn j, ← sq_abs, ← Int.cast_abs]
         simp_rw [hsq, Fin.sum_univ_four]
-        rcases heven 0 with h0 | h0 | h0 <;> rcases heven 1 with h1 | h1 | h1 <;>
-          rcases heven 2 with h2 | h2 | h2 <;> rcases heven 3 with h3 | h3 | h3
-        all_goals try (simp [h0, h1, h2, h3]; norm_num)
-        · have := htwo4 2 3 (by decide) h2 h3 0 (by decide) (by decide); simp [this] at h0
-        · have := htwo4 2 3 (by decide) h2 h3 1 (by decide) (by decide); simp [this] at h1
-        · have := htwo4 1 3 (by decide) h1 h3 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 1 2 (by decide) h1 h2 3 (by decide) (by decide); simp [this] at h3
-        · have := htwo4 1 2 (by decide) h1 h2 3 (by decide) (by decide); simp [this] at h3
-        · have := htwo4 0 3 (by decide) h0 h3 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 0 2 (by decide) h0 h2 3 (by decide) (by decide); simp [this] at h3
-        · have := htwo4 0 2 (by decide) h0 h2 3 (by decide) (by decide); simp [this] at h3
-        · have := htwo4 0 1 (by decide) h0 h1 3 (by decide) (by decide); simp [this] at h3
-        · have := htwo4 0 1 (by decide) h0 h1 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 0 1 (by decide) h0 h1 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 0 1 (by decide) h0 h1 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 0 1 (by decide) h0 h1 2 (by decide) (by decide); simp [this] at h2
-        · have := htwo4 0 1 (by decide) h0 h1 2 (by decide) (by decide); simp [this] at h2
+        have hpair : ∀ a b : Fin 4, a ≠ b → |n a| = 4 → |n b| = 4 →
+            ∀ c : Fin 4, c ≠ a → c ≠ b → |n c| = 0 := by
+          intro a b hab ha4 hb4 c hca hcb
+          rw [htwo4 a b hab ha4 hb4 c hca hcb]; simp
+        have hle32 : ∀ a b c d : ℤ,
+            (a = 0 ∨ a = 2 ∨ a = 4) → (b = 0 ∨ b = 2 ∨ b = 4) →
+            (c = 0 ∨ c = 2 ∨ c = 4) → (d = 0 ∨ d = 2 ∨ d = 4) →
+            (a = 4 → b = 4 → c = 0 ∧ d = 0) →
+            (a = 4 → c = 4 → b = 0 ∧ d = 0) →
+            (a = 4 → d = 4 → b = 0 ∧ c = 0) →
+            (b = 4 → c = 4 → a = 0 ∧ d = 0) →
+            (b = 4 → d = 4 → a = 0 ∧ c = 0) →
+            (c = 4 → d = 4 → a = 0 ∧ b = 0) →
+            (a : ℝ) ^ 2 + (b : ℝ) ^ 2 + (c : ℝ) ^ 2 + (d : ℝ) ^ 2 ≤ 32 := by
+          intro a b c d ha hb hc hd h01 h02 h03 h12 h13 h23
+          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
+            rcases hc with rfl | rfl | rfl <;> rcases hd with rfl | rfl | rfl <;>
+            first
+            | norm_num
+            | (have := h01 rfl rfl; omega)
+            | (have := h02 rfl rfl; omega)
+            | (have := h03 rfl rfl; omega)
+            | (have := h12 rfl rfl; omega)
+            | (have := h13 rfl rfl; omega)
+            | (have := h23 rfl rfl; omega)
+        exact hle32 |n 0| |n 1| |n 2| |n 3| (heven 0) (heven 1) (heven 2) (heven 3)
+          (fun h0 h1 => ⟨hpair 0 1 (by decide) h0 h1 2 (by decide) (by decide),
+                         hpair 0 1 (by decide) h0 h1 3 (by decide) (by decide)⟩)
+          (fun h0 h2 => ⟨hpair 0 2 (by decide) h0 h2 1 (by decide) (by decide),
+                         hpair 0 2 (by decide) h0 h2 3 (by decide) (by decide)⟩)
+          (fun h0 h3 => ⟨hpair 0 3 (by decide) h0 h3 1 (by decide) (by decide),
+                         hpair 0 3 (by decide) h0 h3 2 (by decide) (by decide)⟩)
+          (fun h1 h2 => ⟨hpair 1 2 (by decide) h1 h2 0 (by decide) (by decide),
+                         hpair 1 2 (by decide) h1 h2 3 (by decide) (by decide)⟩)
+          (fun h1 h3 => ⟨hpair 1 3 (by decide) h1 h3 0 (by decide) (by decide),
+                         hpair 1 3 (by decide) h1 h3 2 (by decide) (by decide)⟩)
+          (fun h2 h3 => ⟨hpair 2 3 (by decide) h2 h3 0 (by decide) (by decide),
+                         hpair 2 3 (by decide) h2 h3 1 (by decide) (by decide)⟩)
       rw [hc4]; push_cast; linarith
     · have h5 := hcard5 S hc5
       rw [hc5]; push_cast; linarith

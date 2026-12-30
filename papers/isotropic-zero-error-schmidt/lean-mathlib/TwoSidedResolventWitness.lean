@@ -33,6 +33,8 @@ separate external attribution for the paired-block threshold and algebraic seed.
 open scoped Matrix
 open Matrix
 
+noncomputable section
+
 namespace IsotropicZeroErrorSchmidt.TwoSidedResolventWitness
 
 /-! ## Section 0: Exact Rational Witness Constants -/
@@ -64,7 +66,7 @@ theorem witness_coeffs_and_threshold_identities :
     p0 = 423 / 200 ∧ c1 < p0 ∧
     256 / (p0 + dVal) - 25 / p0 = 121 / dVal ∧
     T_cert = 22000 / 18189 := by
-  unfold c0 c1 c2 c3 c4 dVal p0 ell2 ell3 ell4 T_cert
+  simp only [c0, c1, c2, c3, c4, dVal, p0, ell2, ell3, ell4, T_cert]
   norm_num
 
 /-! ## Section 1: Four-Qubit Hilbert–Schmidt Space, Pauli Basis, and Superoperators -/
@@ -83,20 +85,20 @@ def hsNormSq (X : M4) : ℝ :=
 
 private lemma star_mul_self_eq_norm_sq (z : ℂ) :
     star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
-  rw [Complex.star_def, Complex.conj_mul', Complex.normSq_eq_norm_sq]
+  rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
 
 private lemma hsInner_eq_trace_conjTranspose_mul (X Y : M4) :
     hsInner X Y = (Xᴴ * Y).trace := by
   unfold hsInner
-  rw [Matrix.trace, Matrix.diag]
-  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
   rw [Finset.sum_comm]
 
 private lemma hsInner_self (X : M4) : hsInner X X = (hsNormSq X : ℂ) := by
   unfold hsInner hsNormSq
-  push_cast
-  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-  exact star_mul_self_eq_norm_sq (X x y)
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun y _ => star_mul_self_eq_norm_sq (X x y)
 
 private lemma hsInner_self_re (X : M4) : (hsInner X X).re = hsNormSq X := by
   rw [hsInner_self, Complex.ofReal_re]
@@ -120,7 +122,13 @@ private lemma hsNormSq_eq_zero_iff (X : M4) : hsNormSq X = 0 ↔ X = 0 := by
 
 private lemma hsInner_conj_symm (X Y : M4) : star (hsInner X Y) = hsInner Y X := by
   unfold hsInner
-  simp only [map_sum, map_mul, star_star, mul_comm]
+  simp only [star_sum, star_mul, star_star]
+
+private lemma hsInner_zero_left (Y : M4) : hsInner 0 Y = 0 := by
+  simp [hsInner]
+
+private lemma hsInner_zero_right (X : M4) : hsInner X 0 = 0 := by
+  simp [hsInner]
 
 private lemma hsInner_add_left (X₁ X₂ Y : M4) :
     hsInner (X₁ + X₂) Y = hsInner X₁ Y + hsInner X₂ Y := by
@@ -154,6 +162,20 @@ private lemma hsInner_smul_right (a : ℂ) (X Y : M4) :
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   ring
 
+private lemma hsInner_sum_left {α : Type*} [DecidableEq α] (s : Finset α) (f : α → M4) (Y : M4) :
+    hsInner (∑ i ∈ s, f i) Y = ∑ i ∈ s, hsInner (f i) Y := by
+  induction s using Finset.induction_on with
+  | empty => simp [hsInner_zero_left]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, hsInner_add_left, ih, Finset.sum_insert ha]
+
+private lemma hsInner_sum_right {α : Type*} [DecidableEq α] (s : Finset α) (X : M4) (g : α → M4) :
+    hsInner X (∑ i ∈ s, g i) = ∑ i ∈ s, hsInner X (g i) := by
+  induction s using Finset.induction_on with
+  | empty => simp [hsInner_zero_right]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, hsInner_add_right, ih, Finset.sum_insert ha]
+
 private lemma hsInner_mul_left_adj (A X Y : M4) :
     hsInner (A * X) Y = hsInner X (Aᴴ * Y) := by
   rw [hsInner_eq_trace_conjTranspose_mul, hsInner_eq_trace_conjTranspose_mul,
@@ -180,14 +202,15 @@ private lemma hsInner_cauchy_schwarz (X Y : M4) :
         hsInner_self, hsInner_self, ← hsInner_conj_symm X Y]
       have hXne : (hsNormSq X : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hX
       have hstar : star α = star (hsInner X Y) / (hsNormSq X : ℂ) := by
-        simp [α, map_div₀]
+        simp [α]
       rw [hstar]
       have hnorm : star (hsInner X Y) * hsInner X Y = ((‖hsInner X Y‖ ^ 2 : ℝ) : ℂ) :=
         star_mul_self_eq_norm_sq _
-      push_cast
+      rw [Complex.ofReal_div]
       field_simp [hXne]
       linear_combination -hnorm * (hsNormSq X : ℂ)
-    rw [hexp, Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at h0
+    have hre := congrArg Complex.re hexp
+    rw [Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at hre
     have hdiv : ‖hsInner X Y‖ ^ 2 / hsNormSq X ≤ hsNormSq Y := by linarith
     exact (div_le_iff₀ hXpos).mp hdiv
 
@@ -205,8 +228,8 @@ def pauli1 : Fin 4 → Matrix Bool Bool ℂ
     | _, _ => 0
 
 private lemma pauli1_hermitian (a : Fin 4) : (pauli1 a)ᴴ = pauli1 a := by
-  fin_cases a <;> ext i j <;> cases i <;> cases j <;>
-    simp [pauli1, Matrix.conjTranspose_apply]
+  fin_cases a <;> ext i j <;> rw [Matrix.conjTranspose_apply] <;> cases i <;> cases j <;>
+    simp [pauli1]
 
 private lemma pauli1_ortho (a b : Fin 4) :
     (∑ i : Bool, ∑ j : Bool, star (pauli1 a i j) * pauli1 b i j) =
@@ -236,7 +259,9 @@ private lemma pauliWeight_lt_five (w : W4) : pauliWeight w < 5 := by
 
 private lemma pauli4_hermitian (w : W4) : (pauli4 w)ᴴ = pauli4 w := by
   ext x y
-  simp only [Matrix.conjTranspose_apply, pauli4, map_prod]
+  rw [Matrix.conjTranspose_apply]
+  unfold pauli4
+  rw [star_prod]
   refine Finset.prod_congr rfl fun k _ => ?_
   have h := congr_fun (congr_fun (pauli1_hermitian (w k)) (x k)) (y k)
   simpa [Matrix.conjTranspose_apply] using h
@@ -249,7 +274,7 @@ private lemma pauli4_zero : pauli4 (fun _ => 0) = 1 := by
   · simp only [pauli4, Matrix.one_apply, hxy, ↓reduceIte]
     have hex : ∃ k : Fin 4, x k ≠ y k := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hxy (funext h)
     rcases hex with ⟨k, hk⟩
     exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1, hk])
@@ -267,17 +292,25 @@ private lemma pauliWeight_eq_zero_iff (w : W4) : pauliWeight w = 0 ↔ w = fun _
 
 private lemma hsInner_pauli4 (w₁ w₂ : W4) :
     hsInner (pauli4 w₁) (pauli4 w₂) = if w₁ = w₂ then 16 else 0 := by
+  let e : Q4 × Q4 ≃ (Fin 4 → Bool × Bool) :=
+    { toFun := fun p k => (p.1 k, p.2 k)
+      invFun := fun f => (fun k => (f k).1, fun k => (f k).2)
+      left_inv := fun ⟨_, _⟩ => rfl
+      right_inv := fun _ => rfl }
   have h1 : hsInner (pauli4 w₁) (pauli4 w₂) =
       ∑ xy : Fin 4 → Bool × Bool,
         ∏ k : Fin 4, star (pauli1 (w₁ k) (xy k).1 (xy k).2) *
           pauli1 (w₂ k) (xy k).1 (xy k).2 := by
     unfold hsInner pauli4
     rw [← Fintype.sum_prod_type']
-    refine Fintype.sum_equiv (Equiv.arrowProdEquivProdArrow Bool Bool (Fin 4)).symm _ _ ?_
+    refine Fintype.sum_equiv e _ _ ?_
     intro ⟨x, y⟩
-    simp only [map_prod, ← Finset.prod_mul_distrib]
+    rw [star_prod, ← Finset.prod_mul_distrib]
     rfl
-  rw [h1, ← Fintype.prod_sum]
+  rw [h1]
+  have hps := (Fintype.prod_sum (fun k (p : Bool × Bool) =>
+      star (pauli1 (w₁ k) p.1 p.2) * pauli1 (w₂ k) p.1 p.2)).symm
+  rw [hps]
   have hfac : ∀ k : Fin 4,
       (∑ p : Bool × Bool, star (pauli1 (w₁ k) p.1 p.2) * pauli1 (w₂ k) p.1 p.2) =
         if w₁ k = w₂ k then 2 else 0 := fun k => by
@@ -291,7 +324,7 @@ private lemma hsInner_pauli4 (w₁ w₂ : W4) :
   · simp only [h, ↓reduceIte]
     have hex : ∃ k : Fin 4, w₁ k ≠ w₂ k := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       exact h (funext hall)
     rcases hex with ⟨k, hk⟩
     exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])
@@ -303,7 +336,8 @@ private lemma pauli4_complete (x y x' y' : Q4) :
       ∏ k : Fin 4, ∑ a : Fin 4, star (pauli1 a (x k) (y k)) * pauli1 a (x' k) (y' k) := by
     rw [Fintype.prod_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
-    simp only [pauli4, map_prod, ← Finset.prod_mul_distrib]
+    unfold pauli4
+    rw [star_prod, ← Finset.prod_mul_distrib]
   rw [h1]
   simp_rw [pauli1_complete]
   by_cases h : x = x' ∧ y = y'
@@ -313,7 +347,7 @@ private lemma pauli4_complete (x y x' y' : Q4) :
   · simp only [h, ↓reduceIte]
     have hex : ∃ k : Fin 4, ¬ (x k = x' k ∧ y k = y' k) := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       exact h ⟨funext fun k => (hall k).1, funext fun k => (hall k).2⟩
     rcases hex with ⟨k, hk⟩
     exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])
@@ -327,9 +361,9 @@ private lemma pauli4_expansion (L : M4) :
   ext x' y'
   simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, pauli4_trace_eq_hsInner]
   unfold hsInner
-  trans ((1 / 16 : ℂ) * ∑ x : Q4, ∑ y : Q4,
-      L x y * ∑ w : W4, star (pauli4 w x y) * pauli4 w x' y')
-  · simp_rw [pauli4_complete]
+  have hlhs : L x' y' = (1 / 16 : ℂ) * ∑ x : Q4, ∑ y : Q4,
+      L x y * ∑ w : W4, star (pauli4 w x y) * pauli4 w x' y' := by
+    simp_rw [pauli4_complete]
     have hsum : (∑ x : Q4, ∑ y : Q4, L x y * (if x = x' ∧ y = y' then (16 : ℂ) else 0)) =
         L x' y' * 16 := by
       trans (∑ x : Q4, if x = x' then L x y' * 16 else 0)
@@ -341,14 +375,22 @@ private lemma pauli4_expansion (L : M4) :
       · simp [Finset.sum_ite_eq']
     rw [hsum]
     ring
-  · congr 1
-    simp_rw [Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun w _ => ?_
-    rw [Finset.sum_comm]
+  rw [hlhs]
+  congr 1
+  have h1 : ∀ w : W4,
+      (∑ x : Q4, ∑ y : Q4, star (pauli4 w x y) * L x y) * pauli4 w x' y' =
+        ∑ x : Q4, ∑ y : Q4, L x y * (star (pauli4 w x y) * pauli4 w x' y') := by
+    intro w
+    rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun x _ => ?_
-    refine Finset.sum_congr rfl fun y _ => ?_
-    ring
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun y _ => by ring
+  simp_rw [h1]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  rw [Finset.mul_sum]
 
 /-- Pauli weight-`j` sector weight `A_j(L) = ∑_{wt(W)=j} |Tr(W L)|²`. -/
 def A_sec (j : ℕ) (L : M4) : ℝ :=
@@ -373,6 +415,7 @@ private lemma sum_A_sec_eq_sum_all (L : M4) :
     simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨fun _ => trivial, fun _ => ⟨pauliWeight w, pauliWeight_lt_five w, rfl⟩⟩
   · intro i _ j _ hij
+    change Disjoint _ _
     rw [Finset.disjoint_left]
     intro w hwi hwj
     simp only [Finset.mem_filter] at hwi hwj
@@ -384,9 +427,10 @@ def qWit (L : M4) : ℝ :=
 
 private lemma pauli4_trace_conjTranspose (w : W4) (L : M4) :
     (pauli4 w * Lᴴ).trace = star ((pauli4 w * L).trace) := by
-  have h : (pauli4 w * Lᴴ)ᴴ = L * pauli4 w := by
-    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, pauli4_hermitian]
-  rw [← Matrix.trace_conjTranspose, h, Matrix.trace_mul_comm]
+  calc (pauli4 w * Lᴴ).trace
+      = (L * pauli4 w)ᴴ.trace := by rw [Matrix.conjTranspose_mul, pauli4_hermitian]
+    _ = star (L * pauli4 w).trace := Matrix.trace_conjTranspose _
+    _ = star (pauli4 w * L).trace := by rw [Matrix.trace_mul_comm]
 
 /-- **Theorem (Four-qubit Pauli orthonormality, Parseval, and adjoint invariance)**:
 `pauli4 w` are Hermitian and orthogonal with norm squared `16`, satisfy Parseval
@@ -404,40 +448,31 @@ theorem pauli4_orthonormal_and_parseval (L : M4) :
       have hhs : hsInner L L = (1 / 16 : ℂ) * ∑ w : W4,
           star ((pauli4 w * L).trace) * (pauli4 w * L).trace := by
         conv_lhs => rw [hexp]
-        rw [hsInner_smul_left, hsInner_smul_right]
-        have hsum_left : ∀ (f : W4 → M4) (Y : M4),
-            hsInner (∑ w : W4, f w) Y = ∑ w : W4, hsInner (f w) Y := by
-          intro f Y
-          unfold hsInner
-          simp_rw [Matrix.sum_apply, map_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun x _ => ?_
-          rw [Finset.sum_comm]
-        have hsum_right : ∀ (X : M4) (g : W4 → M4),
-            hsInner X (∑ w : W4, g w) = ∑ w : W4, hsInner X (g w) := by
-          intro X g
-          unfold hsInner
-          simp_rw [Matrix.sum_apply, Finset.mul_sum]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun x _ => ?_
-          rw [Finset.sum_comm]
-        rw [hsum_left]
-        simp_rw [hsum_right, hsInner_smul_left, hsInner_smul_right, hsInner_pauli4]
-        simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+        rw [hsInner_smul_left, hsInner_smul_right, hsInner_sum_left]
+        have hterm : ∀ w : W4,
+            hsInner ((pauli4 w * L).trace • pauli4 w) (∑ w' : W4, (pauli4 w' * L).trace • pauli4 w') =
+              16 * (star (pauli4 w * L).trace * (pauli4 w * L).trace) := by
+          intro w
+          rw [hsInner_sum_right]
+          have hsub : ∀ w' : W4,
+              hsInner ((pauli4 w * L).trace • pauli4 w) ((pauli4 w' * L).trace • pauli4 w') =
+                if w = w' then 16 * (star (pauli4 w * L).trace * (pauli4 w * L).trace) else 0 := by
+            intro w'
+            rw [hsInner_smul_left, hsInner_smul_right, hsInner_pauli4]
+            by_cases hww : w = w'
+            · subst hww; simp; ring
+            · simp [hww]
+          simp_rw [hsub]
+          simp [Finset.sum_ite_eq]
+        simp_rw [hterm]
         have hstar16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
         rw [hstar16, ← Finset.mul_sum]
-        have hsimp : ∑ w : W4, star (pauli4 w * L).trace * ((pauli4 w * L).trace * 16) =
-            16 * ∑ w : W4, star (pauli4 w * L).trace * (pauli4 w * L).trace := by
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun w _ => by ring
-        rw [hsimp]
         ring
       rw [hsInner_self] at hhs
       have h16 : (16 : ℂ) * (hsNormSq L : ℂ) =
           ∑ w : W4, star ((pauli4 w * L).trace) * (pauli4 w * L).trace := by
         rw [hhs]; ring
-      push_cast
-      rw [h16]
+      rw [Complex.ofReal_sum, h16]
       refine Finset.sum_congr rfl fun w _ => (star_mul_self_eq_norm_sq _).symm
     exact_mod_cast hc
   have hadj : ∀ j : ℕ, A_sec j Lᴴ = A_sec j L := fun j => by
@@ -461,9 +496,9 @@ private lemma eigD_pos {p : ℝ} (hp : 0 < p) (j : ℕ) : 0 < eigD p j := by
   match j with
   | 0 => exact hp
   | 1 => exact hc.2.2.2.2.1
-  | 2 => linarith [hc.2.1, hc.2.2.2.2.1]
-  | 3 => linarith [hc.2.1, hc.2.2.1, hc.2.2.2.2.1]
-  | j + 4 => linarith [hc.2.1, hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2.1]
+  | 2 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.2.2.1]
+  | 3 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.2.1]
+  | j + 4 => dsimp only [eigD]; linarith [hc.2.1, hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2.1]
 
 private lemma eigD_ge_min {p : ℝ} (j : ℕ) : min p c1 ≤ eigD p j := by
   have hc := witness_coeffs_and_threshold_identities
@@ -480,14 +515,16 @@ private lemma eigD_ge_min {p : ℝ} (j : ℕ) : min p c1 ≤ eigD p j := by
 def Dp (p : ℝ) : M4 →ₗ[ℂ] M4 where
   toFun L := (1 / 16 : ℂ) • ∑ w : W4, ((eigD p (pauliWeight w) : ℂ) * (pauli4 w * L).trace) • pauli4 w
   map_add' X Y := by
-    simp only [mul_add, Matrix.trace_add, mul_add, add_smul, Finset.sum_add_distrib, smul_add]
-  map_smul' a X := by
-    simp only [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, RingHom.id_apply]
-    rw [smul_comm]
+    rw [← smul_add, ← Finset.sum_add_distrib]
     congr 1
-    rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
-    rw [smul_smul]
+    rw [mul_add, Matrix.trace_add, mul_add, add_smul]
+  map_smul' a X := by
+    simp only [RingHom.id_apply]
+    rw [smul_comm, Finset.smul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
     congr 1
     ring
 
@@ -495,34 +532,31 @@ def Dp (p : ℝ) : M4 →ₗ[ℂ] M4 where
 def Ep (p : ℝ) : M4 →ₗ[ℂ] M4 where
   toFun L := (1 / 16 : ℂ) • ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * L).trace) • pauli4 w
   map_add' X Y := by
-    simp only [mul_add, Matrix.trace_add, mul_add, add_smul, Finset.sum_add_distrib, smul_add]
-  map_smul' a X := by
-    simp only [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, RingHom.id_apply]
-    rw [smul_comm]
+    rw [← smul_add, ← Finset.sum_add_distrib]
     congr 1
-    rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
-    rw [smul_smul]
+    rw [mul_add, Matrix.trace_add, mul_add, add_smul]
+  map_smul' a X := by
+    simp only [RingHom.id_apply]
+    rw [smul_comm, Finset.smul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
     congr 1
     ring
 
 private lemma hsInner_pauli4_sum (f : W4 → ℂ) (w₀ : W4) :
     hsInner (pauli4 w₀) ((1 / 16 : ℂ) • ∑ w : W4, f w • pauli4 w) = f w₀ := by
-  rw [hsInner_smul_right]
-  have hsum : hsInner (pauli4 w₀) (∑ w : W4, f w • pauli4 w) =
-      ∑ w : W4, f w * hsInner (pauli4 w₀) (pauli4 w) := by
-    unfold hsInner
-    simp_rw [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun y _ => ?_
-    refine Finset.sum_congr rfl fun w _ => ?_
-    ring
-  rw [hsum]
-  simp_rw [hsInner_pauli4]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-  ring
+  rw [hsInner_smul_right, hsInner_sum_right]
+  have hterm : ∀ w : W4, hsInner (pauli4 w₀) (f w • pauli4 w) =
+      if w₀ = w then f w₀ * 16 else 0 := by
+    intro w
+    rw [hsInner_smul_right, hsInner_pauli4]
+    by_cases h : w₀ = w
+    · subst h; simp
+    · simp [h]
+  simp_rw [hterm]
+  simp [Finset.sum_ite_eq]
 
 private lemma trace_pauli4_Dp (p : ℝ) (w : W4) (L : M4) :
     (pauli4 w * Dp p L).trace = (eigD p (pauliWeight w) : ℂ) * (pauli4 w * L).trace := by
@@ -537,21 +571,10 @@ private lemma trace_pauli4_Ep (p : ℝ) (w : W4) (L : M4) :
 private lemma hsInner_diag_superop (lam : W4 → ℝ) (X Y : M4) :
     hsInner X ((1 / 16 : ℂ) • ∑ w : W4, ((lam w : ℂ) * (pauli4 w * Y).trace) • pauli4 w) =
       (1 / 16 : ℂ) * ∑ w : W4, (lam w : ℂ) * star ((pauli4 w * X).trace) * (pauli4 w * Y).trace := by
-  rw [hsInner_smul_right]
+  rw [hsInner_smul_right, hsInner_sum_right]
   congr 1
-  have hsum : hsInner X (∑ w : W4, ((lam w : ℂ) * (pauli4 w * Y).trace) • pauli4 w) =
-      ∑ w : W4, ((lam w : ℂ) * (pauli4 w * Y).trace) * hsInner X (pauli4 w) := by
-    unfold hsInner
-    simp_rw [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun y _ => ?_
-    refine Finset.sum_congr rfl fun w _ => ?_
-    ring
-  rw [hsum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [← hsInner_conj_symm (pauli4 w) X, ← pauli4_trace_eq_hsInner]
+  rw [hsInner_smul_right, ← hsInner_conj_symm (pauli4 w) X, ← pauli4_trace_eq_hsInner]
   ring
 
 private lemma hsInner_Dp (p : ℝ) (X Y : M4) :
@@ -572,6 +595,7 @@ private lemma sum_weighted_pauli_sectors (f : ℕ → ℝ) (L : M4) :
   have hdisj : Set.PairwiseDisjoint (Finset.range 5 : Set ℕ)
       (fun j => Finset.univ.filter (fun w : W4 => pauliWeight w = j)) := by
     intro i _ j _ hij
+    change Disjoint _ _
     rw [Finset.disjoint_left]
     intro w hwi hwj
     simp only [Finset.mem_filter] at hwi hwj
@@ -592,13 +616,11 @@ private lemma sum_weighted_pauli_sectors (f : ℕ → ℝ) (L : M4) :
 private lemma hsInner_self_Dp (p : ℝ) (L : M4) :
     hsInner L (Dp p L) =
       (((∑ j ∈ Finset.range 5, eigD p j * A_sec j L) / 16 : ℝ) : ℂ) := by
-  rw [hsInner_Dp]
-  rw [← sum_weighted_pauli_sectors]
-  push_cast
+  rw [hsInner_Dp, ← sum_weighted_pauli_sectors, Complex.ofReal_div, Complex.ofReal_sum]
   have h : ∑ w : W4, (eigD p (pauliWeight w) : ℂ) * star (pauli4 w * L).trace * (pauli4 w * L).trace =
-      ∑ w : W4, (eigD p (pauliWeight w) : ℂ) * ((‖(pauli4 w * L).trace‖ ^ 2 : ℝ) : ℂ) := by
+      ∑ w : W4, ((eigD p (pauliWeight w) * ‖(pauli4 w * L).trace‖ ^ 2 : ℝ) : ℂ) := by
     refine Finset.sum_congr rfl fun w _ => ?_
-    rw [mul_assoc, star_mul_self_eq_norm_sq]
+    rw [mul_assoc, star_mul_self_eq_norm_sq, Complex.ofReal_mul]
   rw [h]
   push_cast
   ring
@@ -606,36 +628,14 @@ private lemma hsInner_self_Dp (p : ℝ) (L : M4) :
 private lemma hsInner_self_Ep (p : ℝ) (L : M4) :
     hsInner L (Ep p L) =
       (((∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j L) / 16 : ℝ) : ℂ) := by
-  rw [hsInner_Ep]
-  rw [← sum_weighted_pauli_sectors]
-  push_cast
+  rw [hsInner_Ep, ← sum_weighted_pauli_sectors, Complex.ofReal_div, Complex.ofReal_sum]
   have h : ∑ w : W4, ((eigD p (pauliWeight w))⁻¹ : ℂ) * star (pauli4 w * L).trace * (pauli4 w * L).trace =
-      ∑ w : W4, ((eigD p (pauliWeight w))⁻¹ : ℂ) * ((‖(pauli4 w * L).trace‖ ^ 2 : ℝ) : ℂ) := by
+      ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * L).trace‖ ^ 2 : ℝ) : ℂ) := by
     refine Finset.sum_congr rfl fun w _ => ?_
-    rw [mul_assoc, star_mul_self_eq_norm_sq]
+    rw [mul_assoc, star_mul_self_eq_norm_sq, Complex.ofReal_mul]
   rw [h]
   push_cast
   ring
-
-private lemma Ep_hermitian (p : ℝ) (M : M4) (hMH : Mᴴ = M) : (Ep p M)ᴴ = Ep p M := by
-  change ((1 / 16 : ℂ) • ∑ w : W4,
-      (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * M).trace) • pauli4 w)ᴴ = _
-  rw [Matrix.conjTranspose_smul]
-  have h16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
-  rw [h16]
-  congr 1
-  ext x y
-  simp only [Matrix.conjTranspose_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
-    map_sum, map_mul]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  have htr : star ((pauli4 w * M).trace) = (pauli4 w * M).trace := by
-    rw [← pauli4_trace_conjTranspose, hMH]
-  have hp4 : star (pauli4 w y x) = pauli4 w x y := by
-    have h := congr_fun (congr_fun (pauli4_hermitian w) x) y
-    simpa [Matrix.conjTranspose_apply] using h
-  have hreal : star (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) = (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) :=
-    Complex.conj_ofReal _
-  rw [hreal, htr, hp4]
 
 /-- **Theorem (Superoperators `D_p` and `E_p` properties)**:
 For `p > 0`, `D_p` and `E_p` are mutually inverse, self-adjoint, strictly positive,
@@ -674,18 +674,26 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     field_simp [hne]
   have hDsa : ∀ X Y : M4, hsInner (Dp p X) Y = hsInner X (Dp p Y) := fun X Y => by
     rw [← hsInner_conj_symm Y (Dp p X), hsInner_Dp, hsInner_Dp]
-    simp only [map_mul, map_sum, Complex.conj_ofReal, star_star]
+    simp only [star_mul, star_sum, star_star]
     have h16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
-    rw [h16]
+    rw [h16, mul_comm _ (1 / 16 : ℂ)]
     congr 1
-    refine Finset.sum_congr rfl fun w _ => by ring
+    refine Finset.sum_congr rfl fun w _ => ?_
+    have hr : star (eigD p (pauliWeight w) : ℂ) = (eigD p (pauliWeight w) : ℂ) :=
+      Complex.conj_ofReal _
+    rw [hr]
+    ring
   have hEsa : ∀ X Y : M4, hsInner (Ep p X) Y = hsInner X (Ep p Y) := fun X Y => by
     rw [← hsInner_conj_symm Y (Ep p X), hsInner_Ep, hsInner_Ep]
-    simp only [map_mul, map_sum, Complex.conj_ofReal, star_star]
+    simp only [star_mul, star_sum, star_star]
     have h16 : star (1 / 16 : ℂ) = (1 / 16 : ℂ) := by norm_num
-    rw [h16]
+    rw [h16, mul_comm _ (1 / 16 : ℂ)]
     congr 1
-    refine Finset.sum_congr rfl fun w _ => by ring
+    refine Finset.sum_congr rfl fun w _ => ?_
+    have hr : star ((eigD p (pauliWeight w))⁻¹ : ℂ) = ((eigD p (pauliWeight w))⁻¹ : ℂ) := by
+      rw [← Complex.ofReal_inv, Complex.conj_ofReal]
+    rw [hr]
+    ring
   have hq : ∀ L : M4, qWit L = (hsInner L (Dp p L)).re - tVal p * ‖L.trace‖ ^ 2 := fun L => by
     rw [hsInner_self_Dp, Complex.ofReal_re]
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add, eigD]
@@ -722,7 +730,7 @@ def compressMap (T : M4 →ₗ[ℂ] M4) (P : M4) (hP2 : P * P = P) :
     leftSubspace P →ₗ[ℂ] leftSubspace P where
   toFun X := ⟨P * T X.1, by change P * (P * T X.1) = P * T X.1; rw [← Matrix.mul_assoc, hP2]⟩
   map_add' X Y := by ext; simp [mul_add]
-  map_smul' a X := by ext; simp [Matrix.mul_smul]
+  map_smul' a X := by ext; simp
 
 private lemma compressMap_bijective_of_pos (T : M4 →ₗ[ℂ] M4) (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P)
@@ -738,7 +746,7 @@ private lemma compressMap_bijective_of_pos (T : M4 →ₗ[ℂ] M4) (P : M4)
         _ = hsInner X (Pᴴ * T X) := hsInner_mul_left_adj P X (T X)
         _ = hsInner X (P * T X) := by rw [hPH]
         _ = hsInner X 0 := by rw [hPTX]
-        _ = 0 := by simp [hsInner]
+        _ = 0 := hsInner_zero_right X
     have hX0 : X = 0 := by
       by_contra hne
       have hpos := hTpos X hne
@@ -823,7 +831,7 @@ theorem lemma1_compression_bound_and_sharpness {p : ℝ} (hp : 0 < p)
     set α : ℂ := L.trace / (a : ℂ)
     have h0 : 0 ≤ (hsInner (L - α • X₀) (Dp p (L - α • X₀))).re := by
       by_cases hsub : L - α • X₀ = 0
-      · rw [hsub, map_zero]; simp [hsInner]
+      · rw [hsub, map_zero, hsInner_zero_left, Complex.zero_re]
       · exact le_of_lt (Dp_strictly_pos hp _ hsub)
     have hLDX₀ : hsInner L (Dp p X₀) = star L.trace := by
       calc hsInner L (Dp p X₀) = hsInner (P * L) (Dp p X₀) := by rw [hPL]
@@ -840,14 +848,15 @@ theorem lemma1_compression_bound_and_sharpness {p : ℝ} (hp : 0 < p)
         hsInner_smul_left, hsInner_smul_right, hsInner_smul_left, hsInner_smul_right,
         hLDX₀, hX₀DL, ← hinner_eq, ha_real]
       have hane : (a : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt ha_pos)
-      have hstarα : star α = star L.trace / (a : ℂ) := by simp [α, map_div₀]
+      have hstarα : star α = star L.trace / (a : ℂ) := by simp [α]
       rw [hstarα]
       have hnorm : star L.trace * L.trace = ((‖L.trace‖ ^ 2 : ℝ) : ℂ) :=
         star_mul_self_eq_norm_sq _
-      push_cast
+      rw [Complex.ofReal_div]
       field_simp [hane]
       linear_combination -hnorm * (a : ℂ)
-    rw [hexp, Complex.sub_re, Complex.ofReal_re] at h0
+    have hre := congrArg Complex.re hexp
+    rw [Complex.sub_re, Complex.ofReal_re] at hre
     have hinv : a⁻¹ * ‖L.trace‖ ^ 2 ≤ (hsInner L (Dp p L)).re := by
       have : ‖L.trace‖ ^ 2 / a = a⁻¹ * ‖L.trace‖ ^ 2 := by ring
       linarith
@@ -864,7 +873,7 @@ theorem lemma1_compression_bound_and_sharpness {p : ℝ} (hp : 0 < p)
         ((‖α‖ ^ 2 * (hsInner P X₀).re : ℝ) : ℂ) := by
       rw [map_smul, hsInner_smul_left, hsInner_smul_right, ← hinner_eq, ha_real]
       have hst : star α * α = ((‖α‖ ^ 2 : ℝ) : ℂ) := star_mul_self_eq_norm_sq α
-      push_cast
+      rw [Complex.ofReal_mul]
       linear_combination hst * ((hsInner P X₀).re : ℂ)
     rw [hDα, Complex.ofReal_re, htrα, norm_mul, Complex.norm_of_nonneg (le_of_lt ha_pos)]
     have hane : (hsInner P X₀).re ≠ 0 := ne_of_gt ha_pos
@@ -891,8 +900,7 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
   set Q : M4 := 1 - P
   set y : M4 := Q * Ep p P
   have hQH : Qᴴ = Q := by simp [Q, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPH]
-  have hQ2 : Q * Q = Q := by
-    simp [Q, mul_sub, sub_mul, hP2]
+  have hQ2 : Q * Q = Q := by simp [Q, mul_sub, sub_mul, hP2]
   have hPQ : P * Q = 0 := by simp [Q, mul_sub, hP2]
   have hQy : Q * y = y := by simp [y, ← Matrix.mul_assoc, hQ2]
   have hbij := compressMap_bijective_of_pos (Ep p) Q hQH hQ2 (Ep_strictly_pos hp)
@@ -900,7 +908,6 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
   have hQz : Q * z = z := hzmem
   have hQEz : Q * Ep p z = y := congrArg Subtype.val hzeq
   have hPz : P * z = 0 := by rw [← hQz, ← Matrix.mul_assoc, hPQ, zero_mul]
-  -- Show `U := Ep p (P - z)` solves `P * U = U` and `P * Dp p U = P`.
   set U : M4 := Ep p (P - z)
   have hQU : Q * U = 0 := by
     simp only [U, map_sub, mul_sub, hQEz]
@@ -941,12 +948,12 @@ def S_prof (P : M4) : ℝ :=
 private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
     ‖hsInner u (Ep p v)‖ ^ 2 ≤ (hsInner u (Ep p u)).re * (hsInner v (Ep p v)).re := by
   by_cases hu : u = 0
-  · subst hu; simp [hsInner]
+  · subst hu; simp [hsInner_zero_left]
   · have hupos : 0 < (hsInner u (Ep p u)).re := Ep_strictly_pos hp u hu
     set α : ℂ := hsInner u (Ep p v) / ((hsInner u (Ep p u)).re : ℂ)
     have h0 : 0 ≤ (hsInner (v - α • u) (Ep p (v - α • u))).re := by
       by_cases hsub : v - α • u = 0
-      · rw [hsub, map_zero]; simp [hsInner]
+      · rw [hsub, map_zero, hsInner_zero_left, Complex.zero_re]
       · exact le_of_lt (Ep_strictly_pos hp _ hsub)
     have hu_real : hsInner u (Ep p u) = ((hsInner u (Ep p u)).re : ℂ) := by
       rw [hsInner_self_Ep, Complex.ofReal_re]
@@ -963,14 +970,15 @@ private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
       have hne : ((hsInner u (Ep p u)).re : ℂ) ≠ 0 :=
         Complex.ofReal_ne_zero.mpr (ne_of_gt hupos)
       have hst : star α = star (hsInner u (Ep p v)) / ((hsInner u (Ep p u)).re : ℂ) := by
-        simp [α, map_div₀]
+        simp [α]
       rw [hst]
       have hnorm : star (hsInner u (Ep p v)) * hsInner u (Ep p v) =
           ((‖hsInner u (Ep p v)‖ ^ 2 : ℝ) : ℂ) := star_mul_self_eq_norm_sq _
-      push_cast
+      rw [Complex.ofReal_div]
       field_simp [hne]
       linear_combination -hnorm * ((hsInner u (Ep p u)).re : ℂ)
-    rw [hexp, Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at h0
+    have hre := congrArg Complex.re hexp
+    rw [Complex.sub_re, Complex.ofReal_re, Complex.ofReal_re] at hre
     have hdiv : ‖hsInner u (Ep p v)‖ ^ 2 / (hsInner u (Ep p u)).re ≤ (hsInner v (Ep p v)).re := by
       linarith
     have hmul := (div_le_iff₀ hupos).mp hdiv
@@ -1034,7 +1042,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
       _ = hsInner z (Q * Ep p z) := by rw [hQH]
       _ = hsInner z y := by rw [hQEz]
   have hyz_eq : (hsInner y z).re = (hsInner z (Ep p z)).re := by
-    rw [hzEz, ← hsInner_conj_symm y z, Complex.conj_re]
+    rw [hzEz, ← hsInner_conj_symm y z, Complex.star_def, Complex.conj_re]
   have hcs : hsNormSq y ^ 2 ≤ (hsInner y (Ep p y)).re * (hsInner y z).re := by
     have h := Ep_inner_pos_cauchy_schwarz hp y z
     rw [hyEz, Complex.norm_of_nonneg (hsNormSq_nonneg y), ← hyz_eq] at h
@@ -1045,7 +1053,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
   have heig : min p c1 * hsNormSq y ≤ (hsInner y z).re := by
     by_cases hy0 : y = 0
     · subst hy0
-      simp [hsNormSq, hsInner]
+      simp [hsNormSq, hsInner_zero_left]
     · have hc1pos : 0 < c1 := witness_coeffs_and_threshold_identities.2.2.2.2.1
       have hminpos : 0 < min p c1 := lt_min hp hc1pos
       have hEub := (superop_Dp_Ep_properties hp).2.2.2.2.2.2 y
@@ -1054,7 +1062,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
       have hyz_nn : 0 ≤ (hsInner y z).re := by
         rw [hyz_eq]
         by_cases hz0 : z = 0
-        · subst hz0; simp [hsInner]
+        · subst hz0; simp [hsInner_zero_left]
         · exact le_of_lt (Ep_strictly_pos hp z hz0)
       have hmul : hsNormSq y ^ 2 ≤ (min p c1)⁻¹ * hsNormSq y * (hsInner y z).re :=
         le_trans hcs (mul_le_mul_of_nonneg_right hEub hyz_nn)
@@ -1063,7 +1071,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
       have hfin := mul_le_mul_of_nonneg_left hcancel (le_of_lt hminpos)
       rwa [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hminpos), one_mul] at hfin
   have hschur : (hsInner P X₀).re = (hsInner P (Ep p P)).re - (hsInner y z).re := by
-    obtain ⟨z', ⟨hQz', hQEz', hsc⟩, huniq⟩ :=
+    obtain ⟨z', ⟨hQz', hQEz', hsc⟩, _⟩ :=
       lemma1_schur_complement_identity hp P X₀ hPH hP2 hPX₀ hPDX₀
     have hzz' : z = z' := by
       have hbij := compressMap_bijective_of_pos (Ep p) Q hQH hQ2 (Ep_strictly_pos hp)
@@ -1089,7 +1097,6 @@ theorem leakage_commutator_block_identity (P M : M4)
   dsimp only
   set Q : M4 := 1 - P
   have hQH : Qᴴ = Q := by simp [Q, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPH]
-  have hQ2 : Q * Q = Q := by simp [Q, mul_sub, sub_mul, hP2]
   have hPQ : P * Q = 0 := by simp [Q, mul_sub, hP2]
   have hQP : Q * P = 0 := by simp [Q, sub_mul, hP2]
   have hdecomp : Q * M = Q * M * P + Q * M * Q := by
@@ -1098,8 +1105,7 @@ theorem leakage_commutator_block_identity (P M : M4)
       _ = Q * M * P + Q * M * Q := by rw [mul_add]
   have horth1 : hsInner (Q * M * P) (Q * M * Q) = 0 := by
     rw [hsInner_eq_trace_conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
-      hPH, hMH, hQH]
-    rw [Matrix.trace_mul_comm]
+      hPH, hMH, hQH, Matrix.trace_mul_comm]
     have hzero : Q * M * Q * (P * (M * Q)) = 0 := by
       calc Q * M * Q * (P * (M * Q)) = Q * M * (Q * P) * (M * Q) := by simp [Matrix.mul_assoc]
         _ = 0 := by rw [hQP]; simp
@@ -1109,7 +1115,7 @@ theorem leakage_commutator_block_identity (P M : M4)
         hsInner (Q * M * Q) (Q * M * Q) := by
       conv_lhs => rw [hdecomp]
       rw [hsInner_add_left, hsInner_add_right, hsInner_add_right, horth1,
-        ← hsInner_conj_symm (Q * M * P) (Q * M * Q), horth1, map_zero, add_zero, zero_add]
+        ← hsInner_conj_symm (Q * M * P) (Q * M * Q), horth1, star_zero, add_zero, zero_add]
     have hre := congrArg Complex.re h
     simpa only [hsInner_self_re, Complex.add_re] using hre
   have hcomm_decomp : P * M - M * P = P * M * Q - Q * M * P := by
@@ -1136,7 +1142,7 @@ theorem leakage_commutator_block_identity (P M : M4)
     have h : hsInner (P * M - M * P) (P * M - M * P) =
         hsInner (P * M * Q) (P * M * Q) + hsInner (Q * M * P) (Q * M * P) := by
       rw [hcomm_decomp, hsInner_sub_left, hsInner_sub_right, hsInner_sub_right, horth2,
-        ← hsInner_conj_symm (P * M * Q) (Q * M * P), horth2, map_zero]
+        ← hsInner_conj_symm (P * M * Q) (Q * M * P), horth2, star_zero]
       ring
     have hre := congrArg Complex.re h
     simp only [hsInner_self_re, Complex.add_re] at hre
@@ -1161,11 +1167,11 @@ private lemma left_support_certificate_eq3 (L P : M4)
   rw [hmin] at hEq2
   have ha_le : (hsInner P X₀).re ≤ (tVal p0)⁻¹ := by
     have hident : (25 / p0 + 55 / c1 - T_cert) / 16 = (tVal p0)⁻¹ := by
-      unfold T_cert tVal p0 dVal c0 c1
+      simp only [T_cert, tVal, p0, dVal, c0, c1]
       norm_num
     linarith
   have htpos : 0 < tVal p0 := by
-    unfold tVal p0 dVal c0
+    simp only [tVal, p0, dVal, c0]
     norm_num
   have hinv_ge : tVal p0 ≤ (hsInner P X₀).re⁻¹ := by
     have h := (inv_le_inv₀ (inv_pos.mpr htpos) ha_pos).mpr ha_le
@@ -1210,31 +1216,31 @@ private lemma sorted_marginals_quad_le_36 (m0 m1 m2 m3 : ℝ)
     by_cases hm0 : 1 ≤ m0
     · linarith [hf15 m0 hm0 (by linarith), hf15 m1 (by linarith) (by linarith),
         hf15 m2 (by linarith) (by linarith), hf15 m3 (by linarith) h3]
-    · push_neg at hm0
+    · push Not at hm0
       by_cases hm2 : 2 ≤ m2
       · have hf2 := hf25 m2 hm2 (by linarith)
         have hf3 := hf25 m3 (by linarith) h3
         by_cases hm1 : 1 ≤ m1
         · linarith [hf01 m0 h0 (le_of_lt hm0), hf15 m1 hm1 (by linarith)]
-        · push_neg at hm1
+        · push Not at hm1
           linarith [hf01 m0 h0 (le_of_lt hm0), hf01 m1 (by linarith) (le_of_lt hm1)]
-      · push_neg at hm2
+      · push Not at hm2
         by_cases hm1 : 1 ≤ m1
         · have hf0 := hf01 m0 h0 (le_of_lt hm0)
           have hf1 := hf12 m1 hm1 (by linarith)
           have hf2 := hf12 m2 (by linarith) (le_of_lt hm2)
           by_cases hm3 : 2 ≤ m3
           · linarith [hf25 m3 hm3 h3]
-          · push_neg at hm3
+          · push Not at hm3
             linarith [hf12 m3 (by linarith) (le_of_lt hm3)]
-        · push_neg at hm1
+        · push Not at hm1
           have hf0 := hf01 m0 h0 (le_of_lt hm0)
           have hf1 := hf01 m1 (by linarith) (le_of_lt hm1)
           have hm2_ge1 : 1 ≤ m2 := by linarith
           have hf2 := hf12 m2 hm2_ge1 (le_of_lt hm2)
           by_cases hm3 : 2 ≤ m3
           · linarith [hf25 m3 hm3 h3]
-          · push_neg at hm3
+          · push Not at hm3
             have hf3 := hf12 m3 (by linarith) (le_of_lt hm3)
             linarith
   linarith
@@ -1263,7 +1269,6 @@ private lemma card_filter_weight_zero_one (σ : Equiv.Perm (Fin 4)) :
 private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
     (hd0 : ∀ x, 0 ≤ d x) (hd1 : ∀ x, d x ≤ 1) (hsum : ∑ x : Q4, d x = 5) :
     ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) ^ 2 ≤ 36 := by
-  -- Flip any coordinate where the signed sum is negative so every marginal `m k ≤ 5/2`.
   let flip : Q4 := fun k => decide ((∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) < 0)
   let e : Q4 ≃ Q4 :=
     { toFun := fun x k => xor (x k) (flip k)
@@ -1321,13 +1326,11 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         rw [hfk]; simp; linarith
     rw [hs_eq_m] at hnonneg
     linarith
-  -- Sort the 4 marginals via a permutation `σ : Equiv.Perm (Fin 4)`.
   let σ : Equiv.Perm (Fin 4) := Tuple.sort m
   have hmono : Monotone (m ∘ σ) := Tuple.monotone_sort m
   have hm01 : m (σ 0) ≤ m (σ 1) := hmono (by decide)
   have hm12 : m (σ 1) ≤ m (σ 2) := hmono (by decide)
   have hm23 : m (σ 2) ≤ m (σ 3) := hmono (by decide)
-  -- Hypercube constraint 1: `m (σ 0) + m (σ 1) ≥ 1`.
   have hc1_sum : 1 ≤ m (σ 0) + m (σ 1) := by
     let S := Finset.univ.filter (fun x : Q4 => x (σ 0) = false ∧ x (σ 1) = false)
     have hcard : S.card = 4 :=
@@ -1356,7 +1359,6 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
       simp_rw [add_mul, Finset.sum_add_distrib]
     rw [hS, hm01_eq] at htot
     linarith
-  -- Hypercube constraint 2: `m (σ 0) + m (σ 1) + m (σ 2) ≥ 3`.
   have hc2_sum : 3 ≤ m (σ 0) + m (σ 1) + m (σ 2) := by
     let S := Finset.univ.filter (fun x : Q4 =>
       x (σ 0) = false ∧ x (σ 1) = false ∧ x (σ 2) = false)
@@ -1387,7 +1389,6 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
       simp_rw [add_mul, Finset.sum_add_distrib]
     rw [hS, hm012_eq] at htot
     linarith
-  -- Hypercube constraint 3: `2 m (σ 0) + m (σ 1) + m (σ 2) + m (σ 3) ≥ 5`.
   have hc3_sum : 5 ≤ 2 * m (σ 0) + m (σ 1) + m (σ 2) + m (σ 3) := by
     let wt : Q4 → ℕ := fun x =>
       2 * (if x (σ 0) then 1 else 0) + (if x (σ 1) then 1 else 0) +
@@ -1460,13 +1461,6 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
     have hrne : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hrpos)
     have hrsq : r ^ 2 = 2 * (1 + nz) := Real.sq_sqrt (by linarith)
     set a : ℂ := ((1 + nz : ℝ) : ℂ) / (r : ℂ)
-    set b : ℂ := ((nx : ℂ) + (ny : ℂ) * Complex.I) / (r : ℂ)
-    -- `U = [[a, b], [-star b, star a]]` so `Uᴴ = [[star a, -b], [star b, a]]`
-    -- Wait: rows of `U` are `v₀ᴴ = [a, b]` and `v₁ᴴ = [-star b, a]`:
-    -- Let `U = fun i j => match i, j with | false, false => a | false, true => b | true, false => -star b | true, true => star a`
-    -- Wait: `a` is real so `star a = a`. Let's check `(Uᴴ * Z * U)`:
-    -- `(false, false)`: `|a|^2 - |b|^2 = nz`
-    -- `(false, true)`: `a * b + b * a = 2 a b`? No, with `b = (nx - i ny)/r`, `2 a b = nx - i ny = (nx X + ny Y)_{0,1}`!
     set b' : ℂ := ((nx : ℂ) - (ny : ℂ) * Complex.I) / (r : ℂ)
     let U : Matrix Bool Bool ℂ := fun i j =>
       match i, j with
@@ -1474,9 +1468,9 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
       | false, true => b'
       | true, false => -star b'
       | true, true => a
-    have ha_star : star a = a := by simp [a, map_div₀]
+    have ha_star : star a = a := by simp [a]
     have hstar_b' : star b' = ((nx : ℂ) + (ny : ℂ) * Complex.I) / (r : ℂ) := by
-      simp [b', map_div₀, map_sub, map_mul]
+      simp [b']
     have hab_sum : a * a + b' * star b' = 1 := by
       rw [hstar_b']
       simp only [a, b']
@@ -1606,7 +1600,7 @@ private lemma trace_herm_mul_real (A B : M4) (hA : Aᴴ = A) (hB : Bᴴ = B) :
   have h : star ((A * B).trace) = (A * B).trace := by
     rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, hA, hB, Matrix.trace_mul_comm]
   have him := congrArg Complex.im h
-  simp only [Complex.conj_im] at him
+  simp only [Complex.star_def, Complex.conj_im] at him
   linarith
 
 private lemma norm_sq_of_im_zero (z : ℂ) (hz : z.im = 0) : ‖z‖ ^ 2 = z.re ^ 2 := by
@@ -1629,7 +1623,8 @@ private lemma tensor_unitary_conjTranspose (U : Fin 4 → Matrix Bool Bool ℂ) 
     (fun x y : Q4 => ∏ k : Fin 4, U k (x k) (y k))ᴴ =
       (fun x y : Q4 => ∏ k : Fin 4, (U k)ᴴ (x k) (y k)) := by
   ext x y
-  simp [Matrix.conjTranspose_apply, map_prod]
+  rw [Matrix.conjTranspose_apply, star_prod]
+  rfl
 
 private lemma tensor_one :
     (fun x y : Q4 => ∏ k : Fin 4, (1 : Matrix Bool Bool ℂ) (x k) (y k)) = (1 : M4) := by
@@ -1639,7 +1634,7 @@ private lemma tensor_one :
     simp [Matrix.one_apply]
   · simp only [Matrix.one_apply, hxy, ↓reduceIte]
     have hex : ∃ k : Fin 4, x k ≠ y k := by
-      by_contra h; push_neg at h; exact hxy (funext h)
+      by_contra h; push Not at h; exact hxy (funext h)
     rcases hex with ⟨k, hk⟩
     exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [Matrix.one_apply, hk])
 
@@ -1663,7 +1658,7 @@ private lemma pauliSite_Z_trace_diag (k : Fin 4) (P' : M4) :
       cases x k <;> simp [pauli1]
     · simp only [hxy, ↓reduceIte]
       have hex : ∃ j : Fin 4, x j ≠ y j := by
-        by_contra h; push_neg at h; exact hxy (funext h)
+        by_contra h; push Not at h; exact hxy (funext h)
       rcases hex with ⟨j, hj⟩
       refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
       by_cases hjk : j = k
@@ -1676,9 +1671,8 @@ private lemma pauliSite_Z_trace_diag (k : Fin 4) (P' : M4) :
         · exact absurd (h1.trans h2.symm) hj
       · rw [Function.update_of_ne hjk]
         simp [pauli1, hj]
-  rw [Matrix.trace, Matrix.diag]
-  simp only [Matrix.mul_apply, hdiag, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
-    ↓reduceIte, Complex.re_sum]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, hdiag, ite_mul, zero_mul,
+    Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Complex.re_sum]
   refine Finset.sum_congr rfl fun x _ => ?_
   cases x k <;> simp
 
@@ -1728,10 +1722,6 @@ theorem universal_rank5_A1_le_36 :
         rw [mul_div_cancel₀ _ hrne, mul_div_cancel₀ _ hrne, mul_div_cancel₀ _ hrne]
     choose Uf hUf1 hUf2 hUfZ using hUk
     let U : M4 := fun x y => ∏ k : Fin 4, Uf k (x k) (y k)
-    have hUUh : U * Uᴴ = 1 := by
-      rw [tensor_unitary_conjTranspose, tensor_unitary_mul]
-      simp_rw [hUf1]
-      exact tensor_one
     have hUhU : Uᴴ * U = 1 := by
       rw [tensor_unitary_conjTranspose, tensor_unitary_mul]
       simp_rw [hUf2]
@@ -1748,7 +1738,6 @@ theorem universal_rank5_A1_le_36 :
         _ = ((Uᴴ * U) * P).trace := by rw [Matrix.mul_assoc]
         _ = P.trace := by rw [hUhU, one_mul]
         _ = 5 := hPtr
-    -- Diagonal entries of `P'` lie in `[0, 1]` and sum to `5`.
     have hd0 : ∀ x : Q4, 0 ≤ (P' x x).re := by
       intro x
       have h : P' x x = ∑ y : Q4, ((‖P' y x‖ ^ 2 : ℝ) : ℂ) := by
@@ -1783,8 +1772,7 @@ theorem universal_rank5_A1_le_36 :
       linarith
     have hdsum : ∑ x : Q4, (P' x x).re = 5 := by
       have h := congrArg Complex.re hP'tr
-      simpa [Matrix.trace, Matrix.diag, Complex.re_sum] using h
-    -- Show `r k ^ 2 ≤ ((pauliSite k 3 * P').trace).re ^ 2` (in fact equality when `r k > 0`).
+      simpa [Matrix.trace, Matrix.diag_apply, Complex.re_sum] using h
     have hsite_sq : ∀ k : Fin 4, r k ^ 2 ≤ ((pauliSite k 3 * P').trace).re ^ 2 := by
       intro k
       by_cases hr0 : r k = 0
@@ -1851,12 +1839,12 @@ theorem universal_rank5_A1_le_36 :
       _ = ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * (P' x x).re) ^ 2 := by
           simp_rw [pauliSite_Z_trace_diag]
       _ ≤ 36 := diag_polytope_A1_le_36 (fun x => (P' x x).re) hd0 hd1 hdsum
-  · -- Sharpness witness: diagonal projection on `{0000, 0001, 0010, 0100, 1000}` (Hamming weight ≤ 1).
-    let S : Q4 → Bool := fun x => decide ((Finset.univ.filter (fun k : Fin 4 => x k = true)).card ≤ 1)
+  · let S : Q4 → Bool := fun x => decide ((Finset.univ.filter (fun k : Fin 4 => x k = true)).card ≤ 1)
     let P₀ : M4 := fun x y => if x = y ∧ S x = true then 1 else 0
     have hP₀H : P₀ᴴ = P₀ := by
       ext x y
-      simp only [P₀, Matrix.conjTranspose_apply]
+      rw [Matrix.conjTranspose_apply]
+      simp only [P₀]
       by_cases h : x = y
       · subst h; split_ifs <;> simp
       · have hyx : y ≠ x := Ne.symm h
@@ -1879,8 +1867,7 @@ theorem universal_rank5_A1_le_36 :
         · simp [hxz]
     have hScard : (Finset.univ.filter (fun x : Q4 => S x = true)).card = 5 := by decide
     have hP₀tr : P₀.trace = 5 := by
-      rw [Matrix.trace, Matrix.diag]
-      simp only [P₀, true_and]
+      simp only [Matrix.trace, Matrix.diag_apply, P₀, true_and]
       rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero]
       change ((Finset.univ.filter (fun x : Q4 => S x = true)).card : ℂ) * 1 = 5
       rw [hScard]; norm_num
@@ -1888,7 +1875,7 @@ theorem universal_rank5_A1_le_36 :
       rw [A_sec_one_eq_sum_sites]
       have hXY : ∀ k : Fin 4, ∀ a ∈ ({1, 2} : Finset (Fin 4)), (pauliSite k a * P₀).trace = 0 := by
         intro k a ha
-        rw [Matrix.trace, Matrix.diag]
+        simp only [Matrix.trace, Matrix.diag_apply]
         refine Finset.sum_eq_zero fun x _ => ?_
         simp only [Matrix.mul_apply, P₀]
         rw [Finset.sum_eq_single x]
@@ -1950,10 +1937,10 @@ theorem failed_certificate_A3_A4_bounds (P : M4)
     have h1 : 0 < ell2 := hc.2.2.2.2.2.1
     nlinarith
   have h3_test : T_cert < 19 * ell2 + (ell3 - ell2) * (25 / 2) := by
-    unfold T_cert ell2 ell3 c0 c1 c2 c3 dVal
+    simp only [T_cert, ell2, ell3, c0, c1, c2, c3, dVal]
     norm_num
   have h4_test : T_cert < 19 * ell2 + (ell4 - ell2) * (123 / 50) := by
-    unfold T_cert ell2 ell4 c0 c1 c2 c4 dVal
+    simp only [T_cert, ell2, ell4, c0, c1, c2, c4, dVal]
     norm_num
   have hA3 : A_sec 3 P < 25 / 2 := by
     have h3pos : 0 < ell3 - ell2 := sub_pos.mpr hc.2.2.2.2.2.2.1
@@ -1996,10 +1983,10 @@ theorem completing_square_S_min_and_C (P : M4)
   set b : ℝ := (32 / 25) * ell2
   set a : ℝ := ell4 - (43 / 25) * ell2
   have ha_pos : 0 < a := by
-    unfold a ell2 ell4 c1 c2 c4
+    simp only [a, ell2, ell4, c1, c2, c4]
     norm_num
   have hquad_ident : u - b ^ 2 / (4 * a) = sStar := by
-    unfold u b a sStar ell2 ell4 c1 c2 c4
+    simp only [u, b, a, sStar, ell2, ell4, c1, c2, c4]
     norm_num
   have hS_ge : sStar ≤ S_prof P := by
     have hA2 : 55 - (856 / 25 + (32 / 25) * x + (18 / 25) * x ^ 2) - A_sec 3 P - x ^ 2 ≤
@@ -2020,7 +2007,7 @@ theorem completing_square_S_min_and_C (P : M4)
       linarith
     linarith [hquad_ident]
   have hCeq : CVal = 374142194591960 / 14142590685271 := by
-    unfold CVal sStar c1
+    simp only [CVal, sStar, c1]
     norm_num
   have ha_ub : ∀ p : ℝ, 0 < p → ∀ X₀ : M4, P * X₀ = X₀ → P * Dp p X₀ = P →
       (hsInner P X₀).re ≤ (25 / p + CVal) / 16 := by
@@ -2040,9 +2027,9 @@ private lemma left_support_uniform_lower_eq4 (L P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5) (hPL : P * L = L)
     (hbp : A_sec 1 P ≤ 856 / 25 + (32 / 25) * Real.sqrt (A_sec 4 P) + (18 / 25) * A_sec 4 P) :
     mVal * hsNormSq L ≤ qWit L := by
-  have hCeq : CVal = 374142194591960 / 14142590685271 := by unfold CVal sStar c1; norm_num
+  have hCeq : CVal = 374142194591960 / 14142590685271 := by simp only [CVal, sStar, c1]; norm_num
   have hCpos : 0 < CVal := by rw [hCeq]; norm_num
-  have hm_neg : mVal < 0 := by unfold mVal CVal sStar dVal c0 c1; norm_num
+  have hm_neg : mVal < 0 := by simp only [mVal, CVal, sStar, dVal, c0, c1]; norm_num
   set p1 : ℝ := 55 / CVal
   have hp1_pos : 0 < p1 := div_pos (by norm_num) hCpos
   have hPne : P ≠ 0 := by
@@ -2092,7 +2079,7 @@ theorem uniform_rank5_lower_bound_eq4 :
       A_sec 1 P ≤ 856 / 25 + (32 / 25) * Real.sqrt (A_sec 4 P) + (18 / 25) * A_sec 4 P →
       mVal * hsNormSq L ≤ qWit L) := by
   have hm_eq : mVal = -185188490741243 / 7482843891839200 := by
-    unfold mVal CVal sStar dVal c0 c1
+    simp only [mVal, CVal, sStar, dVal, c0, c1]
     norm_num
   refine ⟨hm_eq, by rw [hm_eq]; norm_num, ?_⟩
   intro L P hPH hP2 hPtr hside hbp
@@ -2138,8 +2125,8 @@ theorem rank_le_four_witness_nonneg (L P : M4)
     have h1 := hsInner_cauchy_schwarz P L
     rw [hsInner_herm_left_eq_trace P L hPH hPL] at h1
     exact le_trans h1 (mul_le_mul_of_nonneg_right hnormP (hsNormSq_nonneg L))
-  have htpos : 0 ≤ tVal c1 := by unfold tVal dVal c0 c1; norm_num
-  have hmargin : 0 ≤ c1 - 4 * tVal c1 := by unfold tVal dVal c0 c1; norm_num
+  have htpos : 0 ≤ tVal c1 := by simp only [tVal, dVal, c0, c1]; norm_num
+  have hmargin : 0 ≤ c1 - 4 * tVal c1 := by simp only [tVal, dVal, c0, c1]; norm_num
   nlinarith [hsNormSq_nonneg L]
 
 /-! ## Section 6: Bernstein Expectation `g(F)` and Main Two-Sided Probability Obstruction -/
@@ -2203,7 +2190,7 @@ theorem bernstein_mean_antitone_and_F0_ratio :
         exact hneg x ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
     exact hstrict ⟨le_rfl, le_of_lt h12⟩ ⟨le_of_lt h12, le_rfl⟩ h12
   have hgF0 : gBernstein F0 = -118256394478751 / 39062500000000000 := by
-    unfold gBernstein F0 c0 c1 c2 c3 c4
+    simp only [gBernstein, F0, c0, c1, c2, c3, c4]
     norm_num
   have hratio : gBernstein F0 / mVal = 1106117673870311019883386049 / 9042406774474755859375000000 := by
     rw [hgF0, uniform_rank5_lower_bound_eq4.1]
@@ -2264,7 +2251,6 @@ theorem thm_two_sided_resolvent_obstruction {ι : Type*} [DecidableEq ι]
     have hL34 := failed_certificate_A3_A4_bounds (PL i) hPLH hPL2 hPLtr hSL
     have hR34 := failed_certificate_A3_A4_bounds (PR i) hPRH hPR2 hPRtr hSR
     exact ⟨hL34.2.1, hL34.2.2, hR34.2.1, hR34.2.2⟩
-  -- For every `i ∈ s`, `w i * q(L i) ≥ if i ∈ Bad then mVal * w i else 0`.
   have hpt : ∀ i ∈ s, (if i ∈ Bad then mVal * w i else 0) ≤ w i * qWit (L i) := by
     intro i his
     by_cases hiBad : i ∈ Bad
@@ -2283,7 +2269,7 @@ theorem thm_two_sided_resolvent_obstruction {ι : Type*} [DecidableEq ι]
           have hcert : S_prof (PL i) + 16 * c1 * hsNormSq ((1 - PL i) * Ep p0 (PL i)) ≥ T_cert ∨
               S_prof (PR i) + 16 * c1 * hsNormSq ((1 - PR i) * Ep p0 (PR i)) ≥ T_cert := by
             by_contra h
-            push_neg at h
+            push Not at h
             exact hnotboth h
           exact two_sided_support_certificate_eq3 (L i) (PL i) (PR i)
             hPLH hPL2 hPLtr hPLL hPRH hPR2 hPRtr hLPR hcert

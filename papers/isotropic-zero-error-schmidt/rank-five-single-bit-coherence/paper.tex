@@ -1,0 +1,123 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=.83in,vmargin=.53in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{A quantitative single-bit coherence obstruction at the four-copy rank-five Bell endpoint}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an arbitrary complex rank-five projector on four qubits, in \emph{every} local product basis a signed Pauli profile is bounded by $22+80E_1$, where $E_1$ measures exactly the squared matrix entries at Hamming distance one. In a basis diagonalizing the local reductions the coefficient improves to $48$, with additional nonnegative sector penalties in both cases. Thus a hypothetical rank-five preparation at the four-copy Bell-saturation endpoint requires mean $E_1>0.05826$ in arbitrary componentwise bases and $E_1>0.09711$ in componentwise marginal-aligned bases. A robust normalized local-commutator obstruction follows. The restricted family in which each component has a product-unitary support symmetry with four nonscalar factors satisfies $F<5^{1/4}/2-5\cdot10^{-6}$. The general endpoint remains open.
+\end{abstract}
+\section{Arbitrary bases and the signed enumerator}
+Let $P=P^*=P^2$ have rank five on $(\mathbb C^2)^{\otimes4}$. Fix an arbitrary orthonormal product basis, indexed by $x\in\{0,1\}^4$, and use its local Pauli coordinates. For Pauli words $W$ without phases, write
+\[
+ A_k=\sum_{\operatorname{wt} W=k}|\tr(PW)|^2,
+ \qquad \Psi=A_1-A_3-10A_4.
+\]
+The $A_k$ are invariant under local changes of basis. Let $A_{k,j}$ restrict the sum to words with exactly $j$ factors $X$ or $Y$ (the flip count), so $A_k=\sum_j A_{k,j}$. Put
+\[
+ E_j=\sum_{\{x,y\}:d_H(x,y)=j}|P_{xy}|^2\quad(1\le j\le4),
+ \qquad B=A_{1,1}.
+\]
+Pairs in this definition are unordered. The distinction between $A_{1,1}$ (transverse one-body Pauli energy) and $E_1$ (all single-bit matrix coherence, including conditional coherences that cancel in the one-body trace) is essential.
+\begin{theorem}[Single-bit coherence bound]
+For every such $P$ and every product basis,
+\[
+ \Psi\le22+B+48E_1-\mathcal R,\qquad 0\le B\le32E_1,
+\]
+where the nonnegative remainder is
+\[
+ \mathcal R=A_{3,1}+A_{3,2}+10(A_{4,1}+A_{4,2})+9A_{4,3}+320E_4.
+\]
+In particular $\Psi\le22+80E_1-\mathcal R$. If the basis diagonalizes the four individual one-qubit reduced operators, $B=0$, so $\Psi\le22+48E_1-\mathcal R$.
+\end{theorem}
+\begin{proof}
+First, a diagonal rank-five projector $P_I$ is specified by five distinct four-bit vertices $I$. The four single-site diagonal traces are odd integers of magnitude at most five. If all magnitudes are at most three their squared sum is at most 36. If any magnitude is five, all five vertices lie in one three-dimensional cube facet. Each other trace has magnitude at most three, since a further fixed-coordinate slice has four vertices. Two of these other magnitudes cannot both be three: after sign flips their two positive half-facets would each contain at least four of the five vertices, with an intersection containing at least three, whereas the intersection has only two vertices. Thus the squared sum is at most $25+9+1+1=36$. The four diagonal triple traces and the full-parity trace are odd, giving $A_3(P_I)\ge4$ and $A_4(P_I)\ge1$. Hence
+\[
+ \Psi(P_I)\le36-4-10=22. \tag{1}
+\]
+
+Choose a $16\times5$ orthonormal matrix $V$ with $VV^*=P$. Sample a five-element subset $I$ with probability $|\det V_I|^2$; by Cauchy--Binet its generating polynomial is $\det(V^*\operatorname{diag}(z)V)$, which is 1 at $z=\mathbf 1$. Differentiation gives $\Pr(x\in I)=P_{xx}$ and $\Pr(x,y\in I)=P_{xx}P_{yy}-|P_{xy}|^2$ for distinct $x,y$. Using $P^2=P$, for any real diagonal observable $h$ its sample sum has variance
+\[
+ \operatorname{Var}\sum_{x\in I}h_x=\sum_{\{x,y\}}|P_{xy}|^2(h_x-h_y)^2.
+\]
+For a pair at distance $j$, the number of diagonal single words changing sign is $j$, of diagonal triple words is $j$ for even $j$ and $4-j$ for odd $j$, and of full-parity words is $j\bmod2$. Each squared sign change is four. Taking expectations in (1) and moving the variance to the right gives
+\[
+ A_{1,0}-A_{3,0}-10A_{4,0}\le22+48E_1+32E_3. \tag{2}
+\]
+Indeed the variance coefficient at distances $1,2,3,4$ is respectively $48,0,32,0$.
+
+For each nonzero flip mask $u$, the sixteen Pauli words realizing the pattern are an orthogonal basis for the subspace of matrices supported on entries $(x,x\oplus u)$, each of squared Frobenius norm 16. Parseval therefore gives
+\[
+ \sum_{k=j}^4 A_{k,j}=32E_j\quad (j\ge1). \tag{3}
+\]
+A pair at distance $j$ is counted in both orientations in the Frobenius norm, explaining the factor 32. In particular $B\le32E_1$, $A_{3,3}+A_{4,3}=32E_3$, and $A_{4,4}=32E_4$. Add the off-diagonal terms to (2); the $32E_3$ cancels against $A_{3,3}+A_{4,3}$, and $10A_{4,4}=320E_4$. The remaining terms are exactly $-\mathcal R$ as claimed. Finally, the two transverse single Pauli traces per site vanish when that site's reduced operator is diagonal, giving $B=0$. No reality or symmetry hypothesis was used.
+\end{proof}
+
+\section{Endpoint and quantitative commutator tests}
+Let $\Phi$ be the two-qubit Bell projector, $\rho(F)=F\Phi+(1-F)(I-\Phi)/3$, and $f=5^{1/4}/2$. Write a pure state across the four-copy bipartition as the vectorization of $X$ with $\|X\|_F=1$ and $\operatorname{rank}X\le5$. Its Pauli Bell measurement has weight probabilities
+\[
+ p_k(X)=\frac1{16}\sum_{\operatorname{wt} W=k}|\tr(XW)|^2.
+\]
+The ensemble mean for $\rho(F)^{\otimes4}$ is $\binom4k F^{4-k}(1-F)^k$. If $P$ is any rank-five projector extending the column support of $X$, then
+\[
+ |\langle P/\sqrt5,X\rangle_F|^2=|\tr X|^2/5\le1.
+\]
+The equality uses $PX=X$ and the bound is ordinary Cauchy--Schwarz. Averaging gives $F\le f$. At $F=f$ all components saturate, so up to phase $X=P/\sqrt5$. In particular their mean $A_k$ is $25\binom4k x^k$, where $x=1/f-1$. The required signed mean is
+\[
+ \E\Psi=100x-100x^3-250x^4>L
+ =\frac{106645540825836065619679}{4000000000000000000000}>26.66138,
+\]
+using $0.337480<x<0.337481$, checked by fourth powers. The bound on $L$ follows by using the lower endpoint in the positive term and the upper endpoint in both negative terms.
+\begin{corollary}[Uniform coherence necessity]
+At the hypothetical endpoint, in every componentwise choice of local product bases, $\E E_1>0.05826$. If the chosen bases diagonalize the individual marginals, $\E E_1>0.09711$. More generally, including the remainder, $80\E E_1> L-22+\E\mathcal R$ in arbitrary bases and $48\E E_1>L-22+\E\mathcal R$ in marginal-aligned bases.
+\end{corollary}
+This follows directly from Theorem 1. In particular the first assertion constrains the componentwise minimum of $E_1$ over bases, not just a convenient fixed basis. The minimum exists by compactness; for finite ensembles choose minimizing bases independently (the same uniform bound extends to arbitrary ensembles by continuous approximation).
+
+For a product unitary $U=\bigotimes_{i=1}^4 U_i$ with all four factors nonscalar let $\delta(U)=\min_i|u_{i0}-u_{i1}|>0$, with $u_{ib}$ its local eigenvalues. Define $r_U(P)=\|[U,P]\|_F/\delta(U)$. In a product eigenbasis of $U$, entries at distance one have differences of unitary eigenvalues of magnitude at least $\delta(U)$. Consequently $r_U(P)^2\ge2E_1$ and
+\[
+ \Psi(P)\le22+40r_U(P)^2.
+\]
+This holds even when distinct product eigenvalues are degenerate, since only one-bit differences matter. It does not require a global spectral gap. At the endpoint every componentwise choice of four-nonscalar-factor $U$ must satisfy $\E r_U(P)^2>0.11653$. The class of projectors commuting with such a $U$ has $E_1=B=0$ and $\Psi\le22$, an exact analytic consequence. This is not a bound on product symmetries with only one, two, or three nonscalar factors.
+
+\section{A finite fidelity gap and approximate symmetry}
+Consider $F\le f$ and choose any rank-five extension $P$ for each pure component, on the left or on the right separately. For a right-column extension use $X^*$; the weight probabilities are unchanged. In the Bell basis the statistic $80(p_1-p_3-10p_4)$ has range length 880. Its value on $P/\sqrt5$ is $\Psi(P)$, and its expectation on $X$ differs by at most
+\[
+ 880\sqrt{1-|\tr X|^2/5}.
+\]
+This is the pure-state trace-distance inequality (diagonalize the difference of the two unit rank-one projectors on their span). Jensen's inequality and the mean Bell probability give an average error at most $880\sqrt{1-(F/f)^4}$. The target expectation
+\[
+ g(F)=80\left[4F^3(1-F)-4F(1-F)^3-10(1-F)^4\right]
+\]
+changes by at most $3520|F-f|$: couple four independent Bernoulli trials with common uniform variables, so the probability of any difference is no more than $4|F-f|$, and use the statistic's range length. Thus whenever $F\ge f-\varepsilon$,
+\[
+ g(F)>L-3520\varepsilon,\qquad
+ \E\Psi(P)>L-3520\varepsilon-880\sqrt{4\varepsilon/f}.
+\]
+Since $f>0.74$, exact rational bounds for the last square root are $0.002326$ for $\varepsilon=10^{-6}$ and $0.0052$ for $\varepsilon=5\cdot10^{-6}$. The resulting coherence thresholds are:
+\[
+ \begin{array}{c|c|c}
+ \varepsilon&\E E_1\text{ in arbitrary bases}&\E E_1\text{ in marginal-aligned bases}\\\hline
+ 10^{-6}&>0.03263&>0.05439\\
+ 5\cdot10^{-6}&>0.00084&>0.0014
+ \end{array}
+\]
+At the first fidelity range also $\E r_U(P)^2>0.06527$. All these are necessary conditions for a rank-at-most-five preparation, for the indicated arbitrary choices of extensions.
+
+\begin{corollary}[Restricted finite separation]
+If each pure component has Schmidt rank at most five and its support on at least one party is invariant under a product unitary whose four factors are nonscalar, then the preparation must have
+\[
+ F<f-5\cdot10^{-6}.
+\]
+\end{corollary}
+Indeed extend the invariant support to rank five by eigenvectors from its orthogonal complement. For a support on the right use the adjoint matrix, conjugating the unitary if required by the vectorization convention. Then choose the product eigenbasis and get $\Psi(P)\le22$. This contradicts $\E\Psi(P)>22.06778$ at $F\ge f-5\cdot10^{-6}$. The symmetry and party may vary with the component. This restricted gap is not an unrestricted upper bound on the endpoint.
+
+\paragraph{Scope, verification, and attribution.}
+The Bell-saturation argument and signed-profile program are part of the prior rank-five isotropic work. The determinantal diagonal rounding technique in the four-active-site exact symmetry case was given by Jiarong Ma, OpenRSI \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15494}{\#15494}, with pinned \href{https://github.com/JRMark-Lab/openphysics/tree/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399}{proof materials}, December 30, 2026. Ma uses $A_1-1.1A_3-4A_4$ and proves an obstruction for all nontrivial local symmetries. Here the new bound retains the distance-one variance and all flip-sector energies, uses the distinct profile $A_1-A_3-10A_4$ to cancel the distance-three term, and gives quantitative near-symmetry constraints with no symmetry hypothesis on $P$. The stronger restricted fidelity gap applies only to four active factors; the separate all-symmetry claim is not appropriated. Exact Gaussian-integer verification checks all 4,368 diagonal supports, 120 sign-change pairs and 125,568 assertions on complex projectors; independent explicit probability replay checks 13,824 DPP outcomes/moments. The general bounds are analytic, not inferred from samples. No Lean or external peer review is claimed. AI-assisted.
+\end{document}

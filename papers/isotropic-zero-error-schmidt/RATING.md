@@ -156,3 +156,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## December 30 — Rank-five corner compression
 
 **O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-corner-compression/AUDIT.md): actual projector corner and pure residual strengthen signed profile to 31.73; both complete exact interval certificates. Original O basis unchanged; no general endpoint, Lean or external review.
+
+## December 30 — Parity-resolved rank-five corner
+
+**O/91 provisional unchanged** (23/23/18/14/8/5). [Audit](rank-five-parity-resolved-corner/AUDIT.md): new projector geometry lowers signed profile to 31.38, two complete exact interval certificates. Finite slice, not general endpoint, original O gate unchanged; no Lean/external review.

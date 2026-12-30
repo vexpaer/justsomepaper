@@ -1,0 +1,8 @@
+Python exact clipped-polygon traversal:
+PASS target=3138/100, 1279423 nodes; direct=112, projector=1142, shift=638458, empty=0
+Independent C++ endpoint traversal, g++ -O2 -fsanitize=undefined -fno-sanitize-recover=undefined:
+Independent direct dyadic proof PASS 2281031 nodes; 0 A1, 0 odd, 1139187 rank, 1328 projector, 1 empty
+Witness replay:
+0.7476 mass strictly exceeds 0.1602 exact ratio 85912206281262292741/535966238403320312500
+0.74765 mass strictly exceeds 0.1911 exact ratio 419639123187275822999701/2195317712500000000000000
+0.74767 mass strictly exceeds 0.2034 exact ratio 279212288756357676879868341/1372073570312500000000000000

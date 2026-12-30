@@ -193,3 +193,7 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 ## December 30 — Actual rank-five corner compression
 
 [Scope](rank-five-corner-compression/PRIORITY.md). Standard complementary purity and earlier clipping/resolvent credited; new rank-four approximation and rank-one residual support constraint. Distinct Cao result unchanged and credited.
+
+## December 30 — Parity-resolved corner error
+
+[Scope](rank-five-parity-resolved-corner/PRIORITY.md). New Pauli sector overlap control, intrinsic residual Bloch and direct three-body inequalities; prior corner compression and spectral bounds credited. Cao #14740 remains distinct, reviewed prior-factor recombination unchanged. No new fidelity threshold.

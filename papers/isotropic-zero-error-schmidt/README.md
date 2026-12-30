@@ -128,3 +128,7 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 ## Rank-four corner compression (December 30)
 
 [Paper and exact certificates](rank-five-corner-compression/): rank-one residual of the joint two-site corner yields new four-body lower bound; universal signed profile upper 31.73. Two complete interval proofs, 574891/815739 nodes. Necessary mass >15.45%, >18.43%, >19.62% at the three stated fidelities; no endpoint solution.
+
+## December 30 — Parity-resolved corner error and intrinsic residual Bloch bounds
+
+[Paper and exact certificates](rank-five-parity-resolved-corner/): sector-controlled single/double flips, cross-term bound, intrinsic pure residual Bloch and direct three-body constraints. Universal signed profile upper 31.38, two complete integer traversals (1,279,423/2,281,031 nodes). Necessary simultaneous failure mass >16.02%, >19.11%, >20.34% at the three fidelities. Unrestricted endpoint open.

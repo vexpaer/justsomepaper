@@ -1,0 +1,73 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.7in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},colorlinks=true}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Parity-resolved corner error and intrinsic residual Bloch bounds for rank-five isotropic witnesses}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The Pauli odd and four-body components of the rank-four corner error admit sharper bounds by separating single and double flips of the two aligned sites. A pure residual constrained to the exterior corner further bounds its Bloch weights through the diagonal probabilities. Exact integer certificates lower the signed rank-five profile from 31.73 to 31.38. The four-copy rank-five Bell endpoint remains open.
+\end{abstract}
+\section{Sharper corner geometry}
+As in the \href{https://github.com/vexpaer/justsomepaper/tree/8f3d26c0ee1fed77846cab0cd19233a6f3ee672c/papers/isotropic-zero-error-schmidt/rank-five-corner-compression}{previous corner compression}, $P$ is a rank-five projector on four qubits, $A_j$ are unnormalized squared Pauli coefficients, $m_1\ge\cdots\ge m_4\ge0$ the aligned one-body lengths, $s=m_1+m_2\le8$, $h=(8-s)/2$, $z=\|m-(4,4,0,0)\|$. Let $P_0$ be the rank-four $++$ corner, $R=vv^*$ with unit $v\in\operatorname{ran}P\cap\ker P_0$, and $Q=P-R$. Denote the first-two-qubit blocks by $0,1,2,3=++,+-,-+,--$. Set $\delta=4-\tr P P_0\le h$, $p_-=\tr P_{--}P=h-\delta$; put $X=Q_{\rm ext}$, the exterior principal block, and $\lambda=\tr X^2\le\delta^2$. Write $Q-P_0=B+T$, where $B$ has only core/exterior off-diagonal blocks and $T$ comprises $Q_{00}-I$ and $X$.
+From $Q^2=Q$,
+\[
+ \sum_{a=1}^3\|Q_{0a}\|_F^2=\delta-\lambda,\qquad
+ \|Q_{00}-I\|_F^2=\lambda,\qquad \|T\|_F^2=2\lambda.
+\]
+In the Hilbert--Schmidt Pauli orthogonal projections $\Pi_4,\Pi_o$ onto weight four and odd weights, the coefficient energy from either single flip $0\leftrightarrow1,2$ is at most half the original Frobenius energy. Indeed the unchanged first or second site is $|+\rangle\langle+|=(I+Z)/2$, so $I,Z$ partners have equal magnitude; weight four selects at most one partner, whereas odd weight selects exactly one. Double flips contribute at most their full energy, and $w=\|Q_{03}\|_F^2\le\tr Q_{33}\le p_-$ by projection. Orthogonality between flip patterns yields, for $j=4,o$,
+\[
+ \|\Pi_j B\|_F^2\le\delta-\lambda+\min(\delta-\lambda,p_-)\le h-\lambda.
+\]
+For the odd sector, spin reversal sends the core to the opposite corner. The negative core block of $T$ has absolute trace $\delta$ and exterior $X\succeq0$; consequently $\tr(T\widetilde T)\ge-2\delta p_-$: the positive--positive term is nonnegative, the core--core term zero, and each cross term has magnitude at most $\delta\tr Q_{33}$. Hence
+\[
+ \|\Pi_o T\|_F^2\le\lambda+\delta p_-\le h^2.
+\]
+For weight four $\|\Pi_4 T\|_F^2\le2\lambda$. Triangle inequalities give additional bounds $\sqrt{h-h^2}+\sqrt2h$ and $\sqrt{h-3h^2/4}+h$ respectively for the two projected norms when $h\le1/4$: maximize the sum of square roots using $\lambda\le h^2$ in the first case and total squared norm at most $h+h^2/4$, second summand at most $h$ in the second case.
+
+\paragraph{Cross-term control.}
+Only the off-diagonal exterior blocks $Q_{23},Q_{13}$ match the single-flip patterns of $B$, and $Q_{12}$ matches the double flip. Positivity implies $\|Q_{ab}\|_F^2\le\tr Q_{aa}\tr Q_{bb}$. The two single-flip exterior blocks again have at most half their energy in each selected sector. Their summed squared contribution is at most $\delta p_-$, while the double-flip block contributes at most $2\|Q_{12}\|_F^2\le\delta^2/2$. Thus in either sector the absolute cross term in the projected norm squared is bounded by
+\[
+ 2\sqrt{(\delta-w)\delta p_-}+2\delta\sqrt w,
+ \qquad 0\le w\le\min(p_-,\delta).
+\]
+It is at most $(11/8)h^{3/2}$. To see this, set $t=\delta/h$ for $h>0$. If $t\le5/8$, Cauchy bounds it by $2\delta\sqrt h\le(5/4)h^{3/2}$. Otherwise the unconstrained maximizing $w=\delta^2/h$ exceeds $p_-$, so the maximum over the allowed interval is at $p_-$. Squaring the normalized expression gives at most $8t(1-t)(3t-1)$ by AM--GM. Its maximum on $[5/8,1]$ is $8(20+14\sqrt7)/243<1376/729<121/64$. The case $h=0$ is trivial.
+
+In coefficient-vector units (a factor four relative to Frobenius norm), define $E=4\sqrt{2h}$,
+\[
+ E_4=4\min\left\{\sqrt{2h},\sqrt{h+h^2+\tfrac{11}{8}h^{3/2}}\right\},\quad
+ E_o=4\min\left\{\sqrt{2h},\sqrt{h+\tfrac14h^2+\tfrac{11}{8}h^{3/2}}\right\},
+\]
+further minimized with the triangle bounds times four above when $h\le1/4$. The claims follow by adding the squared bounds and cross-term estimate ($\lambda\le h^2$, $\delta p_-\le h^2/4$).
+
+\section{Intrinsic residual one-body restriction}
+The pure residual has no $++$ block. Let its first-two-site populations in $+-$, $-+$, $--$ be $a,b,p$. Then $p\le h-\delta$. Write $d=m_1-m_2$. The two $Z$ expectations on $R$ are $a-b-p$ and $b-a-p$. The difference of the corresponding $Q$ coefficients is at most $2\delta$ in magnitude (difference of the $+-$ and $-+$ trace masses). Thus $|a-b|\le d/2+\delta$. The summed transverse squared norms on sites 1 and 2 are at most $4p(a+b)$ by Cauchy between their residual vector blocks, so their total squared Bloch norms are bounded by $2(d/2+\delta)^2+4p-2p^2$. On either of the last sites, the reduced $Q-P_0$ is the sum of a positive and a negative operator both of absolute trace $\delta$; every Bloch-vector difference has norm at most $2\delta$. Thus
+\[
+ A_1(R)\le2(d/2+\delta)^2+4(h-\delta)+(m_3+2\delta)^2+(m_4+2\delta)^2.
+\]
+Maximize the convex quadratic over $0\le\delta\le h$, giving
+\[
+ B_1=\max\{d^2/2+4h+m_3^2+m_4^2,\; 2(d/2+h)^2+(m_3+2h)^2+(m_4+2h)^2\}.
+\]
+Another sector restriction follows directly from $P$: for $k=3,4$, the Bloch vectors of $\tr(P\sigma_k)$ and $\tr(PZ_1Z_2\sigma_k)$ sum to twice the last-site vector from the $++$ and $--$ blocks. The $++$ block differs from the identity by a negative operator of absolute trace $\delta$, and the opposite block has trace $p_-$. Thus the sum has norm at most $2h$, and
+\[
+ A_3(P)\ge \sum_{k=3}^4\max(0,m_k-2h)^2.
+\]
+
+\section{Certified profile and witness}
+Use the earlier pure identity $A_4(R)=9-A_1(R)-O_R/2\ge1$, $O_R=A_1(R)+A_3(R)\le8$. The tightened corner inequality is
+\[
+ U_o=\min(8,(\sqrt{z^2+A_3(P)}+E_o)^2),\quad
+ U_1=\min(4,U_o,B_1,(z+E)^2),\qquad
+ \sqrt{A_4(P)}\ge\max(0,\sqrt{\max(1,9-U_1-U_o/2)}-E_4).
+\]
+Retain the exact previous parity, prefix and shifted-spin-flip bounds. For $\beta=434515/388476$, $\gamma=3672157/648000$, the two independent integer interval traversals establish
+\[
+              A_1-\beta A_3-\gamma A_4\le 3138/100.
+\]
+They use dyadic boxes of denominator $D=2^{20}$, six (Python) or four (C++) iterations conditional on a hypothetical violation, and the existing fixed-reference list. The new corner errors use integer square-root ceilings. At the upper gap $g=D(8-s)$, the additional cross-bound numerator (coefficient squared times $D^2$) is $\lceil11g\lceil\sqrt{2gD}\rceil/2\rceil$. All error bounds are nondecreasing on the relevant ranges. Python maximizes $B_1$ and the residual and $A_1$ on the clipped rectangle vertices, C++ uses conservative individual endpoint bounds for $B_1$ and residual; both use the new $A_3$ lower bound for contradiction before falling back to the previous shifted bound. Both check complete binary trees and abort on unresolved intervals; exact counts in verification.log. 
+For the unchanged witness $c=(-4.653,2.021,2.183,2.398,4)$, $S_{\min}\ge3826440/4411843$, $C=116238560/4411843$, $p=48530273/23247712$, $m_*= -175625417/9299084800$ via the previous resolvent. The necessary mass of simultaneous support-test failures is strictly greater than $16.02\%$, $19.11\%$, $20.34\%$ at fidelities at least $0.7476,0.74765,0.74767$ (exact witness.py). The endpoint remains unresolved. Standard Pauli orthogonality, spin-flip identities and previous corner compression are credited, as are Cao's block/local-neighborhood result (\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{OpenRSI \#14740}) and the separately documented reviewer recombination. No global solution, Lean verification, or external review is claimed. AI-assisted.
+\end{document}

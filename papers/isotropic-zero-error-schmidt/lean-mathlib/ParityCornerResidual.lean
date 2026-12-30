@@ -75,7 +75,8 @@ private lemma flipK_xk_true_of_b (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
   rcases hk with rfl | rfl <;> simp only [isBlk11] at hx <;>
     cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
 
-private lemma corner_decomp_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy] (q : ℂ) :
+private lemma corner_decomp_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy]
+    (himp : hxy → a0 = b0 ∧ a1 = b1) (q : ℂ) :
     q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) =
     ((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
      (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then q else 0) +
@@ -83,7 +84,7 @@ private lemma corner_decomp_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable h
     ((if ((!a0 && !a1) && (!b0 && !b1)) = true then
         q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) else 0) +
      (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0)) := by
-  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp [h]
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp_all
 
 private lemma maskB_ne01_bool (a0 a1 b0 b1 : Bool) (q : ℂ)
     (h : (if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
@@ -111,7 +112,7 @@ private lemma site01_residual_bound (m0 m1 h δ r1 r2 r3 t0 t1 : ℝ)
     t0 + (r1 - r2 - r3) ^ 2 + (t1 + (r2 - r1 - r3) ^ 2) ≤
     2 * ((m0 - m1) / 2 + δ) ^ 2 + 4 * (h - δ) := by
   have hsq_id : (r1 - r2 - r3) ^ 2 + (r2 - r1 - r3) ^ 2 + 4 * r1 * r3 + 4 * r2 * r3 =
-      2 * (r1 - r2) ^ 2 + 4 * r3 - 2 * r3 ^ 2 := by nlinarith
+      2 * (r1 - r2) ^ 2 + 4 * r3 - 2 * r3 ^ 2 := by linear_combination 4 * r3 * hr_sum
   have hab_sq : (r1 - r2) ^ 2 ≤ ((m0 - m1) / 2 + δ) ^ 2 :=
     sq_le_sq.mpr (by rwa [abs_of_nonneg (by linarith : 0 ≤ (m0 - m1) / 2 + δ)])
   nlinarith [sq_nonneg r3]
@@ -148,7 +149,7 @@ private lemma convex_quad_delta_bound (m0 m1 m2 m3 h δ : ℝ)
 private lemma bool_qdiff_term (a b : Bool) (c : ℝ) :
     (if (!a && b) = true then 2 * c else if (a && !b) = true then -2 * c else 0) =
     2 * (if (!a && b) = true then c else 0) - 2 * (if (a && !b) = true then c else 0) := by
-  cases a <;> cases b <;> simp <;> ring
+  cases a <;> cases b <;> simp
 
 private lemma bool_xtr_term (a b : Bool) (z : ℂ) :
     (if (!(!a && !b)) = true then z else 0).re =
@@ -168,9 +169,9 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     (hm3_nn : 0 ≤ ((P * pauliSiteN 4 3 3).trace).re)
     (hv_unit : ∑ x : Q4, ‖v x‖ ^ 2 = 1)
     (hv_core : ∀ x : Q4, isCore x = true → v x = 0)
-    (hQH : (P - ((fun x y => v x * star (v y)) : M4))ᴴ = P - ((fun x y => v x * star (v y)) : M4))
-    (hQ2 : (P - ((fun x y => v x * star (v y)) : M4)) * (P - ((fun x y => v x * star (v y)) : M4)) =
-           P - ((fun x y => v x * star (v y)) : M4)) :
+    (hQH : (P - Matrix.of (fun x y => v x * star (v y)))ᴴ = P - Matrix.of (fun x y => v x * star (v y)))
+    (hQ2 : (P - Matrix.of (fun x y => v x * star (v y))) * (P - Matrix.of (fun x y => v x * star (v y))) =
+           P - Matrix.of (fun x y => v x * star (v y))) :
     let m : Fin 4 → ℝ := fun k => ((P * pauliSiteN 4 k 3).trace).re
     let h : ℝ := (8 - (m 0 + m 1)) / 2
     let R : M4 := fun x y => v x * star (v y)
@@ -193,7 +194,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
   have hP0R : cornerP0 * R = 0 := by
     ext x y; rw [Matrix.mul_apply]; simp only [cornerP0, Matrix.diagonal_apply, R, Matrix.zero_apply]
     rw [Finset.sum_eq_single x]
-    · split_ifs with hx
+    · simp only [↓reduceIte]
+      split_ifs with hx
       · have hxc : isCore x = true := by simp [isCore, hx.1, hx.2]
         simp [hv_core x hxc]
       · simp
@@ -205,37 +207,15 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
   set δ : ℝ := 4 - ((P * cornerP0).trace).re
   set pm : ℝ := ((P * cornerPmm).trace).re
   have hpm_eq : pm = h - δ := by
-    have hdiff : ((P * cornerP0).trace).re - ((P * cornerPmm).trace).re = (m 0 + m 1) / 2 := by
-      have hsub : (4 : ℂ) • (cornerP0 - cornerPmm) = 2 • (pauliSiteN 4 0 3 + pauliSiteN 4 1 3) := by
-        ext x y; simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply, cornerP0, cornerPmm,
-          Matrix.diagonal_apply, smul_eq_mul]
-        by_cases hxy : x = y
-        · subst hxy; simp only [↓reduceIte]
-          have h0 : pauliSiteN 4 0 3 x x = if x 0 then -1 else 1 := by
-            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 0 <;> simp
-          have h1 : pauliSiteN 4 1 3 x x = if x 1 then -1 else 1 := by
-            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 1 <;> simp
-          rw [h0, h1]; cases x 0 <;> cases x 1 <;> norm_num
-        · simp only [hxy, ↓reduceIte, sub_self, mul_zero]
-          have hz : ∀ k : Fin 4, pauliSiteN 4 k 3 x y = 0 := by
-            intro k; unfold pauliSiteN pauliN
-            have hex : ∃ j : Fin 4, x j ≠ y j := by by_contra hall; push Not at hall; exact hxy (funext hall)
-            rcases hex with ⟨j, hj⟩
-            refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
-            by_cases hjk : j = k
-            · subst hjk; simp [Function.update_self]; cases hx : x j <;> cases hy : y j <;> simp_all [pauli1]
-            · simp [Function.update_of_ne hjk]; cases hx : x j <;> cases hy : y j <;> simp_all [pauli1]
-          rw [hz 0, hz 1]; ring
-      have htr : (4 : ℂ) * ((P * cornerP0).trace - (P * cornerPmm).trace) =
-          2 * ((P * pauliSiteN 4 0 3).trace + (P * pauliSiteN 4 1 3).trace) := by
-        rw [← Matrix.trace_sub, ← mul_sub, ← Matrix.trace_smul, ← Matrix.mul_smul, hsub,
-          Matrix.mul_smul, Matrix.trace_smul, mul_add, Matrix.trace_add]
-        simp [smul_eq_mul]
-      have hre := congrArg Complex.re htr
-      simp only [Complex.mul_re, Complex.sub_re, Complex.add_re, Complex.re_ofNat, Complex.im_ofNat,
-        zero_mul, sub_zero] at hre
-      linarith
-    linarith
+    have hZ := hc0.2.2.2.2.1
+    have hC : (P * pauliSiteN 4 0 3).trace + (P * pauliSiteN 4 1 3).trace =
+        2 * (P * cornerP0).trace - 2 * (P * cornerPmm).trace := by
+      rw [← Matrix.trace_add, ← mul_add, hZ, mul_smul_comm, Matrix.trace_smul, smul_eq_mul,
+        mul_sub, Matrix.trace_sub]; ring
+    have hre := congrArg Complex.re hC
+    simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
+      zero_mul, sub_zero] at hre
+    dsimp only [pm, h, s, m, δ]; linarith
   have hQ_diag_nn : ∀ x : Q4, 0 ≤ (Q x x).re ∧ (Q x x).im = 0 := by
     intro x
     have h := congr_fun (congr_fun hQ2 x) x
@@ -272,7 +252,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
               | false => exact absurd ⟨h0, h1⟩ hx
               | true => rfl
           simp [hx, hxc]
-      · intro y _ hy; rw [if_neg hy, mul_zero, Complex.zero_re]
+      · intro y _ hy; simp only [hy, ↓reduceIte, mul_zero, Complex.zero_re]
       · intro hx; exact absurd (Finset.mem_univ x) hx
     rw [← htr, hQP0_tr]; linarith
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
@@ -304,14 +284,14 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · cases h0 : x 0 <;> cases h1 : x 1 <;> simp [isBlk11, h0, h1]
-      · intro y _ hy; rw [if_neg hy, mul_zero, Complex.zero_re]
+      · intro y _ hy; simp only [hy, ↓reduceIte, mul_zero, Complex.zero_re]
       · intro hx; exact absurd (Finset.mem_univ x) hx
     rw [h1]; simp only [q33, r3, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
     have hPeq : P x x = Q x x + R x x := by simp [Q]
     rw [hPeq, Complex.add_re]
     have hRxx : (R x x).re = ‖v x‖ ^ 2 := by
-      simp only [R, Complex.star_def, Complex.mul_conj']
+      dsimp only [R]; rw [Complex.star_def, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]
     rw [hRxx]
   have hr3_le_pm : r3 ≤ pm := by linarith
   have hpm_nn : 0 ≤ pm := by linarith [Finset.sum_nonneg fun (x : Q4) (_ : x ∈ Finset.univ.filter (fun x : Q4 => isBlk11 x = true)) => sq_nonneg ‖v x‖]
@@ -349,13 +329,13 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
           omega
         refine ⟨(k, ⟨(w k).1 - 1, hlt⟩), ?_⟩
         ext j; by_cases hjk : j = k
-        · subst hjk; simp only [f, Function.update_self]; apply Fin.ext
+        · subst hjk; simp only [f, Function.update_self]
           have h2 : (w j).1 ≠ 0 := fun h => hk_ne (Fin.ext h)
-          dsimp; omega
+          omega
         · simp only [f, Function.update_of_ne hjk]
           by_contra h0
           have : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) :=
-            Finset.mem_filter.mpr ⟨Finset.mem_univ j, Ne.symm h0⟩
+            Finset.mem_filter.mpr ⟨Finset.mem_univ j, fun h => h0 (congrArg Fin.val h.symm)⟩
           rw [hk, Finset.mem_singleton] at this; exact hjk this
       · rintro ⟨⟨k, a⟩, rfl⟩
         unfold pauliWeight
@@ -372,15 +352,18 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       · subst hk
         have h1 := congrFun h k1
         simp only [f, Function.update_self] at h1
-        have h2 := congrArg Fin.val h1; dsimp at h2
+        have h2 : a1.1 + 1 = a2.1 + 1 := congrArg Fin.val h1
         exact Prod.ext rfl (Fin.ext (by omega))
       · have h1 := congrFun h k1
         simp only [f, Function.update_self, Function.update_of_ne hk] at h1
-        have h2 := congrArg Fin.val h1; dsimp at h2; omega
+        have h2 : a1.1 + 1 = 0 := congrArg Fin.val h1
+        omega
     rw [hbij, Finset.sum_image (fun _ _ _ _ h => hinj h), Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Fin.sum_univ_three]
-    simp only [f]
+    change ‖(pauli4 (Function.update (fun _ => 0) k 1) * R).trace‖ ^ 2 +
+           ‖(pauli4 (Function.update (fun _ => 0) k 2) * R).trace‖ ^ 2 +
+           ‖(pauli4 (Function.update (fun _ => 0) k 3) * R).trace‖ ^ 2 = _
     rw [hre_norm k 1, hre_norm k 2, hre_norm k 3]
   -- Sites 0 and 1: `Z_0(R) = r1 - r2 - r3`, `Z_1(R) = r2 - r1 - r3`,
   -- `X_0(R)^2 + Y_0(R)^2 ≤ 4 r1 r3`, `X_1(R)^2 + Y_1(R)^2 ≤ 4 r2 r3`
@@ -691,7 +674,6 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         dsimp only [q11, q22]; simp only [Finset.sum_filter, Finset.mul_sum]
         rw [← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
-        simp only [isBlk01, isBlk10]
         exact bool_qdiff_term (x 0) (x 1) (Q x x).re
       have hRdiff : ((R * (pauliSiteN 4 0 3 - pauliSiteN 4 1 3)).trace).re = 2 * (r1 - r2) := by
         rw [mul_sub, Matrix.trace_sub, Complex.sub_re, hZ0R, hZ1R]; ring
@@ -711,7 +693,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     ext x y
     simp only [Matrix.sub_apply, Matrix.add_apply, B, B01, B02, B03, T, T00, Xmat, maskMat,
       cornerP0, Matrix.diagonal_apply, isCore, isBlk01, isBlk10, isBlk11]
-    exact corner_decomp_entry (x 0) (x 1) (y 0) (y 1) (x = y) (Q x y)
+    exact corner_decomp_entry (x 0) (x 1) (y 0) (y 1) (x = y) (fun h => ⟨congrFun h 0, congrFun h 1⟩) (Q x y)
   -- Sites 2 and 3: `‖r_k(R)‖ ≤ m k + 2 δ` via `psd_bloch_norm_le_trace` on `Xmat` and `Amat`
   have hsite23_R : ∀ k : Fin 4, k = 2 ∨ k = 3 →
       (((R * pauliSiteN 4 k 1).trace).re) ^ 2 +
@@ -844,18 +826,22 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     have hX_bloch := psd_bloch_norm_le_trace GX k
     have hA_bloch := psd_bloch_norm_le_trace GA k
     rw [hX_tr] at hX_bloch; rw [hA_tr] at hA_bloch
-    set x1 := ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
-    set x2 := ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
-    set x3 := ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
-    set a1 := ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
-    set a2 := ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
-    set a3 := ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
-    rw [hR_tr_eq 1 (Or.inl rfl), hR_tr_eq 2 (Or.inr (Or.inl rfl)),
-      hR_tr_eq 3 (Or.inr (Or.inr rfl)), (halign k).1, (halign k).2]
-    simp only [Complex.zero_re, zero_sub]
+    have hR1 := hR_tr_eq 1 (Or.inl rfl)
+    have hR2 := hR_tr_eq 2 (Or.inr (Or.inl rfl))
+    have hR3 := hR_tr_eq 3 (Or.inr (Or.inr rfl))
+    rw [(halign k).1, Complex.zero_re, zero_sub] at hR1
+    rw [(halign k).2, Complex.zero_re, zero_sub] at hR2
+    rw [hR1, hR2, hR3]
     -- Triangle inequality in `ℝ³`: `‖(0,0,m k) - (x - a)‖ ≤ m k + ‖x‖ + ‖a‖ ≤ m k + 2δ`
     have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl <;> assumption
-    exact site23_bloch_bound (m k) δ x1 x2 x3 a1 a2 a3 hmk_nn hδ_nn hX_bloch hA_bloch
+    exact site23_bloch_bound (m k) δ
+      ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
+      ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
+      ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
+      ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
+      ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
+      ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
+      hmk_nn hδ_nn hX_bloch hA_bloch
   -- Sum all 4 sites and maximize the convex quadratic in `δ ∈ [0, h]`!
   rw [hA1_split, Fin.sum_univ_four]
   have ht0 := htrans_R 0 (Or.inl rfl); simp only [↓reduceIte] at ht0

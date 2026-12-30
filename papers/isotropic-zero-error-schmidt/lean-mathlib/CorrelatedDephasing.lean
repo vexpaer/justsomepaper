@@ -3409,12 +3409,15 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
     simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Fintype.sum_prod_type]
     have hrow : ∀ x y : D,
         star (v (x, y)) *
-          (∑ u : D, ∑ w : D, (if x = w ∧ u = y then (K x u : ℂ) else 0) * v (u, w)) =
+          (∑ u : D, ∑ w : D, partialTranspose (mcEmbed fun x y => (K x y : ℂ)) (x, y) (u, w) * v (u, w)) =
         (K x y : ℂ) * (star (v (x, y)) * v (y, x)) := fun x y => by
-      have hsum : ∑ u : D, ∑ w : D, (if x = w ∧ u = y then (K x u : ℂ) else 0) * v (u, w) =
+      have hsum : ∑ u : D, ∑ w : D,
+          partialTranspose (mcEmbed fun x y => (K x y : ℂ)) (x, y) (u, w) * v (u, w) =
           (K x y : ℂ) * v (y, x) := by
-        have hinner : ∀ u : D, ∑ w : D, (if x = w ∧ u = y then (K x u : ℂ) else 0) * v (u, w) =
+        have hinner : ∀ u : D,
+            ∑ w : D, partialTranspose (mcEmbed fun x y => (K x y : ℂ)) (x, y) (u, w) * v (u, w) =
             if u = y then (K x y : ℂ) * v (y, x) else 0 := fun u => by
+          change ∑ w : D, (if x = w ∧ u = y then (K x u : ℂ) else 0) * v (u, w) = _
           by_cases huy : u = y
           · subst huy
             have hite : ∀ w : D, (if x = w ∧ u = u then (K x u : ℂ) else 0) * v (u, w) =

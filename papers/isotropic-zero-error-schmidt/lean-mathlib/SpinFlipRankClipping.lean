@@ -24,6 +24,7 @@ For all real `m₀ ≥ m₁ ≥ m₂ ≥ m₃ ≥ 0`, `q ≥ 0`, and `A₃ ≥ 0
 `(5, 8, 9, 12)`, parity prefix `∑ m_i ≤ 9 + q`, branch-parity rigidity
 `a ≤ 856/25 + (32/25) q + (18/25) q²` (`a = ∑ m_i²`), and `m₀ ≥ m₂ + m₃ → G_rank5_closed ≤ A₃`,
 we have `a - betaVal * A₃ - gammaVal * q² ≤ 3308 / 100`. -/
+set_option maxHeartbeats 1200000 in
 theorem sos_certificate_small_m0_and_three_regimes
     (m0 m1 m2 m3 q A3 : ℝ)
     (hm0 : m0 ≥ m1) (hm1 : m1 ≥ m2) (hm2 : m2 ≥ m3) (hm3 : m3 ≥ 0)
@@ -70,7 +71,7 @@ theorem sos_certificate_small_m0_and_three_regimes
       simp only [t, d, p, r]; ring
     set g_bp : ℝ := 856 / 25 + (32 / 25) * q + (18 / 25) * q ^ 2 -
         ((8 - t) ^ 2 + d ^ 2 + p ^ 2 + r ^ 2) / 2
-    have hgbp_nn : 0 ≤ g_bp := by linarith [hbp, ha_eq]
+    have hgbp_nn : 0 ≤ g_bp := by unfold g_bp; linarith [hbp, ha_eq]
     have hG_eq : G_rank5_closed m0 m1 m2 m3 =
         (3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p +
           (max 0 (p - t)) ^ 2 + (max 0 (r - t)) ^ 2) / 8 := by
@@ -102,7 +103,9 @@ theorem sos_certificate_small_m0_and_three_regimes
       have hnn1 : 0 ≤ (3308 / 100 : ℝ) - (((8 - t) ^ 2 + d ^ 2 + p ^ 2 + r ^ 2) / 2 -
           betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p) / 8) - gammaVal * q ^ 2) := by
         rw [hid1]; positivity
-      nlinarith
+      have hmul1 : betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p) / 8) ≤ betaVal * A3 :=
+        mul_le_mul_of_nonneg_left (le_trans hG_lb hG_le) (le_of_lt hbeta_pos)
+      linarith only [ha_eq, hnn1, hmul1]
     · push Not at hpt
       have hpmt : 0 ≤ p - t := by linarith
       by_cases hrt : r ≤ t
@@ -128,7 +131,9 @@ theorem sos_certificate_small_m0_and_three_regimes
         have hnn2 : 0 ≤ (3308 / 100 : ℝ) - (((8 - t) ^ 2 + d ^ 2 + p ^ 2 + r ^ 2) / 2 -
             betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p + (p - t) ^ 2) / 8) - gammaVal * q ^ 2) := by
           rw [hid2]; positivity
-        nlinarith
+        have hmul2 : betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p + (p - t) ^ 2) / 8) ≤ betaVal * A3 :=
+          mul_le_mul_of_nonneg_left (le_trans hG_lb hG_le) (le_of_lt hbeta_pos)
+        linarith only [ha_eq, hnn2, hmul2]
       · -- Case 3: t < r ≤ p (exact rational degree-2 SOS+RLT identity)
         push Not at hrt
         have hrmt : 0 ≤ r - t := by linarith
@@ -152,8 +157,11 @@ theorem sos_certificate_small_m0_and_three_regimes
         have hnn3 : 0 ≤ (3308 / 100 : ℝ) - (((8 - t) ^ 2 + d ^ 2 + p ^ 2 + r ^ 2) / 2 -
             betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p + (p - t) ^ 2 + (r - t) ^ 2) / 8) - gammaVal * q ^ 2) := by
           rw [hid3]; positivity
-        nlinarith
+        have hmul3 : betaVal * ((3 * d ^ 2 + 2 * r ^ 2 + p ^ 2 - 2 * d * p + (p - t) ^ 2 + (r - t) ^ 2) / 8) ≤ betaVal * A3 :=
+          mul_le_mul_of_nonneg_left (le_trans hG_lb hG_le) (le_of_lt hbeta_pos)
+        linarith only [ha_eq, hnn3, hmul3]
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 3 (Paper Theorem 3, Eq. (2) — Universal combined four-qubit rank-five profile)**:
 Every four-qubit rank-five orthogonal projector `P ∈ M₁₆(ℂ)` (locally aligned on the `Z` axes
 and obeying the branch-parity rigidity inequality `A₁(P) ≤ 856/25 + (32/25) √A₄(P) + (18/25) A₄(P)`)
@@ -179,9 +187,9 @@ theorem thm3_combined_profile_inequality (P : M4)
     intro a b hab
     rw [hm_abs a, hm_abs b]
     exact Tuple.monotone_sort absRaw (Fin.rev_le_rev.mpr hab)
-  have hm0 : m 0 ≥ m 1 := hm_anti (by decide)
-  have hm1 : m 1 ≥ m 2 := hm_anti (by decide)
-  have hm2 : m 2 ≥ m 3 := hm_anti (by decide)
+  have hm0 : m 0 ≥ m 1 := hm_anti (show (0 : Fin 4) ≤ 1 by decide)
+  have hm1 : m 1 ≥ m 2 := hm_anti (show (1 : Fin 4) ≤ 2 by decide)
+  have hm2 : m 2 ≥ m 3 := hm_anti (show (2 : Fin 4) ≤ 3 by decide)
   have hm3 : m 3 ≥ 0 := by rw [hm_abs 3]; exact abs_nonneg _
   have hperm : ∃ (π' : Equiv.Perm (Fin 4)) (sgn' : Fin 4 → ℝ),
       (∀ k, sgn' k = 1 ∨ sgn' k = -1) ∧
@@ -332,24 +340,18 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
         ext w; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
           pauliWeight, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
         constructor
-        · intro h; ext k; by_contra hne; exact h (Finset.mem_univ k) hne
+        · intro h; ext k; by_contra hne; exact h trivial hne
         · intro h k _; rw [h]; simp
       rw [hfilt, Finset.sum_singleton]
-      have h1 : hsInner (pauli4 (fun _ => 0)) P = 5 := by
-        have htr : hsInner (pauli4 (fun _ => 0)) P = ((pauli4 (fun _ => 0))ᴴ * P).trace := by
-          unfold hsInner
-          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-          rw [Finset.sum_comm]
-        have h01 : pauli4 (fun _ => 0) = (1 : M4) := by
-          ext x y; by_cases hxy : x = y
-          · subst hxy; simp [pauli4, pauli1]
-          · simp only [pauli4, Matrix.one_apply, hxy, ↓reduceIte]
-            have hex : ∃ k : Fin 4, x k ≠ y k := by
-              by_contra hall; push Not at hall; exact hxy (funext hall)
-            rcases hex with ⟨k, hk⟩
-            exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1, hk])
-        rw [htr, h01, Matrix.conjTranspose_one, Matrix.one_mul, hPtr]
-      rw [h1]; norm_num
+      have h01 : pauli4 (fun _ => 0) = (1 : M4) := by
+        ext x y; by_cases hxy : x = y
+        · subst hxy; simp [pauli4, pauli1]
+        · simp only [pauli4, Matrix.one_apply, hxy, ↓reduceIte]
+          have hex : ∃ k : Fin 4, x k ≠ y k := by
+            by_contra hall; push Not at hall; exact hxy (funext hall)
+          rcases hex with ⟨k, hk⟩
+          exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1, hk])
+      rw [h01, Matrix.one_mul, hPtr]; norm_num
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
       Finset.sum_range_succ, Finset.sum_range_one] at hpars
     linarith
@@ -415,8 +417,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
             have hxy : ‖M x y‖ ^ 2 = 0 :=
               (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp hx y (Finset.mem_univ y)
             exact norm_eq_zero.mp (sq_eq_zero_iff.mp hxy)
-          rw [hMz, Matrix.trace_zero] at hPM_inner
-          rw [hPM_inner]; simp
+          rw [hMz, hPM_inner, hM0]; simp
         · have hnormP : hsNormSq P = 5 := by
             have h : hsInner P P = (5 : ℂ) := by
               have htr : hsInner P P = (Pᴴ * P).trace := by
@@ -443,7 +444,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
                 star (M x y) * M x y - α * (star (M x y) * P x y) -
                 star α * (star (P x y) * M x y) + (star α * α) * (star (P x y) * P x y) := by
               intro x y
-              rw [← Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def]
+              rw [Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def]
               simp only [star_sub, star_mul']; ring
             rw [Complex.ofReal_sum]
             simp_rw [Complex.ofReal_sum, hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib,
@@ -462,7 +463,8 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
             have hMP : ∑ x : Q4, ∑ y : Q4, star (M x y) * P x y = star (hsInner P M) := by
               unfold hsInner; simp only [star_sum, star_mul', star_star]
               refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => mul_comm _ _
-            have hPM' : ∑ x : Q4, ∑ y : Q4, star (P x y) * M x y = hsInner P M := rfl
+            have hPM' : ∑ x : Q4, ∑ y : Q4, star (P x y) * M x y = hsInner P M := by
+              unfold hsInner; simp only [Complex.star_def]
             rw [hMM, hPP, hMP, hPM']
             have hnorm_sq : ((‖hsInner P M‖ ^ 2 : ℝ) : ℂ) = star (hsInner P M) * hsInner P M := by
               rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]

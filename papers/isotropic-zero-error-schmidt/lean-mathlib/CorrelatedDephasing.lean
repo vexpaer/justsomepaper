@@ -1611,10 +1611,14 @@ theorem thm_downsets_upper_bound {n : ℕ}
             rw [hN_eq]; push_cast; ring
           have hL_eq : L = q * (subgroupOrder d V.1 : ℝ) := by
             dsimp only [q]; field_simp [ne_of_gt hmV_posR]
-          dsimp only [w_tot, wV, wW]
-          rw [hW_eq, hL_eq] at *
           have hf_ne : f V W ≠ 0 := ne_of_gt hfpos
-          field_simp [h1, h2, hN_sub1, ne_of_gt hmV_posR, hf_ne]
+          have hstep1 : wW / w_tot = (L - (subgroupOrder d V.1 : ℝ)) /
+              ((subgroupOrder d W.1 : ℝ) - (subgroupOrder d V.1 : ℝ)) := by
+            dsimp only [w_tot, wV, wW]
+            field_simp [h1, h2, h3, hf_ne]
+            ring
+          rw [hstep1, hW_eq, hL_eq]
+          field_simp [hN_sub1, ne_of_gt hmV_posR]
           ring
         -- Express `K_pair V W` as a convex combination of `cosetAvgKernel d V.1 W.1 t` and `t + 1`.
         have hcoset_t := coset_union_avg_kernel_eq_and_fw d hd hVW ht1 htN
@@ -1634,12 +1638,13 @@ theorem thm_downsets_upper_bound {n : ℕ}
               intro i hi; exact hx i (fun h => hi (hVW.subset h))
             by_cases hxV : x - y ∈ coordSubgroup d V.1
             · have hxW := hsubV hxV
-              simp only [hxV, hxW, ↓reduceIte, mul_one, w_tot]
+              simp only [hxV, hxW, ↓reduceIte, mul_one, w_tot, wV, wW]
               push_cast; ring
             · by_cases hxW : x - y ∈ coordSubgroup d W.1
               · simp only [hxV, hxW, ↓reduceIte, mul_zero, zero_add, mul_one]
                 have hcoeff : wW = w_tot * (((t : ℝ) - 1) / ((N : ℝ) - 1)) := by
                   rw [← hq_int, ← hratio]; field_simp [ne_of_gt hw_tot_pos]
+                dsimp only [wW] at hcoeff
                 rw [hcoeff]; push_cast; ring
               · simp [hxV, hxW]
           rw [hEq_mat]
@@ -1668,7 +1673,7 @@ theorem thm_downsets_upper_bound {n : ℕ}
               intro i hi; exact hx i (fun h => hi (hVW.subset h))
             by_cases hxV : x - y ∈ coordSubgroup d V.1
             · have hxW := hsubV hxV
-              simp only [hxV, hxW, ↓reduceIte, mul_one, w_tot]
+              simp only [hxV, hxW, ↓reduceIte, mul_one, w_tot, wV, wW]
               push_cast; ring
             · by_cases hxW : x - y ∈ coordSubgroup d W.1
               · simp only [hxV, hxW, ↓reduceIte, mul_zero, zero_add, mul_one]
@@ -1678,6 +1683,7 @@ theorem thm_downsets_upper_bound {n : ℕ}
                   have h1 : wW = w_tot * ((q - 1) / ((N : ℝ) - 1)) := by
                     rw [← hratio]; field_simp [ne_of_gt hw_tot_pos]
                   rw [h1]; dsimp only [lam]; push_cast; field_simp [hN_sub1]; ring
+                dsimp only [wW] at hcoeff
                 rw [hcoeff]; push_cast; ring
               · simp [hxV, hxW]
           rw [hEq_mat]
@@ -1745,12 +1751,12 @@ theorem thm_downsets_upper_bound {n : ℕ}
     split_ifs with hq_int
     · have hfl_le : Nat.floor (L / (subgroupOrder d V.1 : ℝ)) ≤ c :=
         Nat.floor_le_of_le hq_le_c
-      rw [hc, mul_comm]; exact Nat.mul_le_mul_right _ hfl_le
+      rw [hc, Nat.mul_comm (subgroupOrder d V.1) c]; exact Nat.mul_le_mul_right _ hfl_le
     · have hfl_lt : (Nat.floor (L / (subgroupOrder d V.1 : ℝ)) : ℝ) < (c : ℝ) := by
-        have hfl_le := Nat.floor_le (div_nonneg (by linarith) (le_of_lt hmV_posR))
+        have hfl_le := Nat.floor_le (div_nonneg (by linarith : (0 : ℝ) ≤ L) (le_of_lt hmV_posR))
         exact lt_of_lt_of_le (lt_of_le_of_ne hfl_le (Ne.symm hq_int)) hq_le_c
       have hfl_lt' : Nat.floor (L / (subgroupOrder d V.1 : ℝ)) < c := by exact_mod_cast hfl_lt
-      rw [hc, mul_comm]; exact Nat.mul_le_mul_right _ hfl_lt'
+      rw [hc, Nat.mul_comm (subgroupOrder d V.1) c]; exact Nat.mul_le_mul_right _ hfl_lt'
 
 /-! ## Section 5: Multiplicativity of `L_-` and `L_+` and Regularized Rate -/
 
@@ -1789,7 +1795,7 @@ private def maskPairEquiv {n₁ n₂ : ℕ} :
       constructor
       · rintro (⟨a, _, h⟩ | ⟨b, hb, h⟩)
         · exfalso; have := congrArg Fin.val h; simp at this; omega
-        · have : b = i := Fin.natAdd_injective n₁ n₂ h; rwa [← this]
+        · have : b = i := Fin.natAdd_injective n₂ n₁ h; rwa [← this]
       · intro hi; right; exact ⟨i, hi, rfl⟩
   right_inv S := by
     ext x
@@ -1806,7 +1812,7 @@ private def maskPairEquiv {n₁ n₂ : ℕ} :
       constructor
       · rintro (⟨a, _, h⟩ | ⟨b, hb, h⟩)
         · exfalso; have := congrArg Fin.val h; simp at this; omega
-        · have : b = j := Fin.natAdd_injective n₁ n₂ h; rwa [← this]
+        · have : b = j := Fin.natAdd_injective n₂ n₁ h; rwa [← this]
       · intro hj; right; exact ⟨j, hj, rfl⟩
 
 private lemma joinMask_subset_iff {n₁ n₂ : ℕ} (S₁ T₁ : Finset (Fin n₁)) (S₂ T₂ : Finset (Fin n₂)) :
@@ -1829,7 +1835,7 @@ private lemma joinMask_subset_iff {n₁ n₂ : ℕ} (S₁ T₁ : Finset (Fin n�
       · rcases Finset.mem_map.mp h1 with ⟨a, _, heq⟩
         exfalso; have := congrArg Fin.val heq; simp at this; omega
       · rcases Finset.mem_map.mp h2 with ⟨b, hb, heq⟩
-        have : b = j := Fin.natAdd_injective n₁ n₂ heq; rwa [← this]
+        have : b = j := Fin.natAdd_injective n₂ n₁ heq; rwa [← this]
   · rintro ⟨h1, h2⟩
     exact Finset.union_subset_union (Finset.map_subset_map.mpr h1) (Finset.map_subset_map.mpr h2)
 
@@ -2005,7 +2011,9 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
         S₁ ∈ supportSet μ₁ ∧ S₂ ∈ supportSet μ₂ := fun S₁ S₂ => by
     have hlr : leftMask (joinMask S₁ S₂) = S₁ ∧ rightMask (joinMask S₁ S₂) = S₂ :=
       Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
-    simp only [supportSet, Finset.mem_filter, Finset.mem_univ, true_and, prodMaskLaw, hlr.1, hlr.2]
+    rw [supportSet, supportSet, supportSet, Finset.mem_filter, Finset.mem_filter, Finset.mem_filter]
+    simp only [Finset.mem_univ, true_and]
+    rw [prodMaskLaw, hlr.1, hlr.2]
     constructor
     · intro hpos
       refine ⟨?_, ?_⟩
@@ -2028,14 +2036,16 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
         (∑ S₂ ∈ I₂, μ₂ S₂ * (subgroupOrder d₂ S₂ : ℝ)) := by
       rw [Finset.sum_mul_sum]
       refine Finset.sum_congr rfl fun S₁ _ => Finset.sum_congr rfl fun S₂ _ => ?_
-      have hlr := Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
+      have hlr : leftMask (joinMask S₁ S₂) = S₁ ∧ rightMask (joinMask S₁ S₂) = S₂ :=
+        Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
       rw [prodMaskLaw, hlr.1, hlr.2, subgroupOrder_append_join]; push_cast; ring
     have hden :
         ∑ S₁ ∈ I₁, ∑ S₂ ∈ I₂, prodMaskLaw μ₁ μ₂ (joinMask S₁ S₂) =
         (∑ S₁ ∈ I₁, μ₁ S₁) * (∑ S₂ ∈ I₂, μ₂ S₂) := by
       rw [Finset.sum_mul_sum]
       refine Finset.sum_congr rfl fun S₁ _ => Finset.sum_congr rfl fun S₂ _ => ?_
-      have hlr := Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
+      have hlr : leftMask (joinMask S₁ S₂) = S₁ ∧ rightMask (joinMask S₁ S₂) = S₂ :=
+        Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
       rw [prodMaskLaw, hlr.1, hlr.2]
     rw [hnum, hden, mul_div_mul_comm]
   constructor
@@ -2114,8 +2124,7 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
     · have hneD := validDownsets_nonempty hμ12
       unfold maskLPlus; simp only [hneD, ↓reduceDIte]
       refine Finset.sup'_le hneD _ fun I hI => ?_
-      simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-      rcases hI with ⟨_, hIne, hIdown⟩
+      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
       have hmass_pos : 0 < ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S := sum_pos_of_mem_support hIne hIdown.1
       unfold condAvg
       rw [div_le_iff₀ hmass_pos]
@@ -2261,9 +2270,8 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
       obtain ⟨I₂, hI₂, hEq2⟩ := Finset.exists_mem_eq_sup' hne2 (fun I => condAvg d₂ μ₂ I)
       have hL1 : maskLPlus d₁ μ₁ = condAvg d₁ μ₁ I₁ := by unfold maskLPlus; simp only [hne1, ↓reduceDIte]; exact hEq1
       have hL2 : maskLPlus d₂ μ₂ = condAvg d₂ μ₂ I₂ := by unfold maskLPlus; simp only [hne2, ↓reduceDIte]; exact hEq2
-      simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI₁ hI₂
-      rcases hI₁ with ⟨_, hneI₁, hdown₁⟩
-      rcases hI₂ with ⟨_, hneI₂, hdown₂⟩
+      rcases Finset.mem_filter.mp hI₁ with ⟨_, hneI₁, hdown₁⟩
+      rcases Finset.mem_filter.mp hI₂ with ⟨_, hneI₂, hdown₂⟩
       let I₁₂ := (I₁ ×ˢ I₂).image (fun p => joinMask p.1 p.2)
       have hneI₁₂ : I₁₂.Nonempty := by
         rcases hneI₁ with ⟨S₁, hS₁⟩; rcases hneI₂ with ⟨S₂, hS₂⟩
@@ -2339,28 +2347,33 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
     have hLm0 : maskLMinus (iterDim d 0) (iterMaskLaw μ 0) = 1 := by
       have hne := validPrincipals_nonempty hprob0
       unfold maskLMinus; simp only [hne, ↓reduceDIte]
+      have hflt0 : (supportSet (iterMaskLaw μ 0)).filter (fun S => S ⊆ ∅) = {∅} := by
+        rw [hsupp]; ext S; simp
       apply le_antisymm
       · refine Finset.sup'_le hne _ fun A _ => ?_
-        rw [hemp A, hsupp]
+        rw [hemp A, hflt0]
         simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : (∅ : Finset (Fin (0 * n))) ∈ validPrincipals (iterMaskLaw μ 0) := by
           simp [validPrincipals, hsupp]
         have hle := Finset.le_sup' (f := fun A => condAvg (iterDim d 0) (iterMaskLaw μ 0)
           ((supportSet (iterMaskLaw μ 0)).filter (fun S => S ⊆ A))) h0mem
-        simpa [hsupp, condAvg, iterMaskLaw, subgroupOrder] using hle
+        rw [hflt0] at hle
+        simpa [condAvg, iterMaskLaw, subgroupOrder] using hle
     have hLp0 : maskLPlus (iterDim d 0) (iterMaskLaw μ 0) = 1 := by
       have hne := validDownsets_nonempty hprob0
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       apply le_antisymm
       · refine Finset.sup'_le hne _ fun I hI => ?_
-        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-        rcases hI with ⟨hsub, hneI, _⟩
+        rcases Finset.mem_filter.mp hI with ⟨hpow, hneI, _⟩
+        have hsub := Finset.mem_powerset.mp hpow
         rw [hsupp] at hsub
         have hIeq : I = {∅} := (Finset.Nonempty.subset_singleton_iff.mp hneI).mp hsub
         rw [hIeq]; simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : ({∅} : Finset (Finset (Fin (0 * n)))) ∈ validDownsets (iterMaskLaw μ 0) := by
-          rw [validDownsets, Finset.mem_filter, Finset.mem_powerset, hsupp]
-          exact ⟨Finset.Subset.rfl, Finset.singleton_nonempty _, Finset.Subset.rfl, fun _ _ _ h _ => h⟩
+          refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (by rw [hsupp]),
+            Finset.singleton_nonempty _, ?_⟩
+          rw [hsupp]
+          exact ⟨Finset.Subset.rfl, fun _ _ _ h _ => h⟩
         have hle := Finset.le_sup' (f := fun I => condAvg (iterDim d 0) (iterMaskLaw μ 0) I) h0mem
         simpa [condAvg, iterMaskLaw, subgroupOrder] using hle
     exact ⟨hprob0, by simpa using hLm0, by simpa using hLp0⟩
@@ -2390,12 +2403,14 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
     have hord_eq : ∀ S : Finset (Fin ((N + 1) * n)),
         subgroupOrder (iterDim d (N + 1)) S = subgroupOrder (Fin.append (iterDim d N) d) (eMask S) := by
       intro S; unfold subgroupOrder
-      change ∏ i ∈ S, (Fin.append (iterDim d N) d) (eFin i) = _
+      dsimp only [eMask]
       rw [Finset.prod_map]; rfl
     have hsub_iff : ∀ S T : Finset (Fin ((N + 1) * n)), S ⊆ T ↔ eMask S ⊆ eMask T := fun S T =>
       (Finset.map_subset_map (f := eFin.toEmbedding)).symm
-    have hsupp_eq : ∀ S, S ∈ supportSet (iterMaskLaw μ (N + 1)) ↔ eMask S ∈ supportSet (prodMaskLaw (iterMaskLaw μ N) μ) :=
-      fun S => by simp [supportSet, iterMaskLaw, eMask, eFin]
+    have hsupp_eq : ∀ S, S ∈ supportSet (iterMaskLaw μ (N + 1)) ↔ eMask S ∈ supportSet (prodMaskLaw (iterMaskLaw μ N) μ) := fun S => by
+      rw [supportSet, supportSet, Finset.mem_filter, Finset.mem_filter]
+      simp only [Finset.mem_univ, true_and]
+      rfl
     have hlaw_symm : ∀ T, iterMaskLaw μ (N + 1) (eMask.symm T) = prodMaskLaw (iterMaskLaw μ N) μ T := fun T => by
       change prodMaskLaw (iterMaskLaw μ N) μ (eMask (eMask.symm T)) = _
       rw [eMask.apply_symm_apply]
@@ -2616,8 +2631,7 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-      rcases hI with ⟨_, hIne, hIdown⟩
+      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
       exact (div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1)).mpr (hdom I hIdown)
     · intro hEq I hIdown
       by_cases hIne : I.Nonempty
@@ -2640,7 +2654,7 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
       rw [hprops.2.2] at hVlt
       -- Every coordinate of `iterDim d N` is a power of 2, so `subgroupOrder (iterDim d N) V = 2^e`.
       have hiter_pow2 : ∀ i : Fin (N * n), ∃ e : ℕ, iterDim d N i = 2 ^ e := by
-        clear hprops hle hVlt hN
+        clear hprops hle hVlt hN V
         induction N with
         | zero => intro i; exact Fin.elim0 (Fin.cast (Nat.zero_mul n) i)
         | succ M ihM =>
@@ -3125,10 +3139,11 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
                (∏ i : Fin m, if tail i.succ then d else 1))
             else 0 := by
           intro tail
+          have hcons0 : Fin.cons (α := fun _ => Bool) b tail 0 = b := rfl
           have hcons : ∀ i : Fin (m + 1), Fin.cons (α := fun _ => Bool) b tail i.succ = tail i :=
             fun i => Fin.cons_succ b tail i
           rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-          simp_rw [Fin.castSucc_zero, Fin.cons_zero, Fin.castSucc_succ, hcons]
+          simp_rw [Fin.castSucc_zero, Fin.castSucc_succ, hcons0, hcons]
           cases ht : tail 0 <;> simp [ht] <;> ring
         simp_rw [htail]
         rw [Finset.sum_comm]
@@ -3179,8 +3194,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
     have hne := validDownsets_nonempty hμ
     unfold maskLPlus; simp only [hne, ↓reduceDIte]
     refine Finset.sup'_le hne _ fun I hI => ?_
-    rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-    rcases hI with ⟨_, hIne, hIdown⟩
+    rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
     obtain ⟨A, hAeq⟩ := hprin I hIne hIdown
     rw [hAeq]
     exact condAvg_principal_le_maskLMinus d hμ A (by rw [← hAeq]; exact hIne)
@@ -3203,8 +3217,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-      rcases hI with ⟨_, hIne, hIdown⟩
+      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
       unfold condAvg
       rw [div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1), Finset.mul_sum]
       refine Finset.sum_le_sum fun S hS => ?_
@@ -3344,11 +3357,14 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
             have hite : ∀ w : D, (if x = w ∧ u = u then (K x u : ℂ) else 0) * v (u, w) =
                 if w = x then (K x u : ℂ) * v (u, x) else 0 := fun w => by
               by_cases hwx : w = x
-              · subst hwx; simp
-              · have hxw : x ≠ w := Ne.symm hwx; simp [hwx, hxw]
-            simp_rw [hite]; simp
-          · simp [huy]
-        simp_rw [hinner]; simp
+              · subst hwx; simp only [and_self, ↓reduceIte]
+              · have hxw : x ≠ w := Ne.symm hwx
+                simp only [hwx, hxw, false_and, ↓reduceIte, zero_mul]
+            simp_rw [hite]
+            simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          · simp only [huy, and_false, ↓reduceIte, zero_mul, Finset.sum_const_zero]
+        simp_rw [hinner]
+        simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
       rw [hsum]; ring
     simp_rw [hrow, Complex.re_sum]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
@@ -4099,8 +4115,7 @@ theorem six_qubit_nonmatching_downset_example :
     unfold maskLPlus; simp only [hneD, ↓reduceDIte]
     apply le_antisymm
     · refine Finset.sup'_le hneD _ fun I hI => ?_
-      rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
-      rcases hI with ⟨_, hIne, hIdown⟩
+      rcases Finset.mem_filter.mp hI with ⟨_, hIne, hIdown⟩
       have h0I : ex6M0 ∈ I := by
         rcases hIne with ⟨S, hSI⟩
         exact hIdown.2 S hSI ex6M0 (by rw [hsupp]; simp) (Finset.empty_subset S)

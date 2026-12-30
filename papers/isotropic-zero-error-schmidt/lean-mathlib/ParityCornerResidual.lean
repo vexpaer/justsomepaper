@@ -723,7 +723,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       · rw [Finset.sum_eq_single x]
         · by_cases hx : x 0 = false ∧ x 1 = false
           · by_cases hy : y 0 = false ∧ y 1 = false
-            · by_cases hxy : x = y <;> simp [hx, hy, hxy] <;> ring
+            · by_cases hxy : x = y <;> simp [hx, hy, hxy]
             · simp [hx, hy]
           · simp [hx]
         · intro z _ hz; simp [Ne.symm hz]

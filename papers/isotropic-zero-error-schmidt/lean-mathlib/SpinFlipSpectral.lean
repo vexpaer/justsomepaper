@@ -88,15 +88,15 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
       intro c
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
       congr 1
-      have hsub : Finset.univ.filter (fun i : Fin N => i.1 ≤ c.1) =
-          (Finset.range (c.1 + 1)).attach.image (fun p => ⟨p.1, by
-            have hp := Finset.mem_range.mp p.2; omega⟩) := by
-        ext i
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
-          Finset.mem_attach, Subtype.exists, Finset.mem_range]
-        constructor
-        · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
-        · rintro ⟨m, hm, rfl⟩; omega
+        have hsub : Finset.univ.filter (fun i : Fin N => i.1 ≤ c.1) =
+            (Finset.range (c.1 + 1)).attach.image (fun p => ⟨p.1, by
+              have hp := Finset.mem_range.mp p.2; omega⟩) := by
+          ext i
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+            Finset.mem_attach, Subtype.exists, Finset.mem_range]
+          constructor
+          · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
+          · rintro ⟨m, hm, rfl⟩; dsimp; omega
       rw [hsub, Finset.card_image_of_injective]
       · simp
       · intro p q hpq
@@ -159,11 +159,9 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
               rw [Finset.sum_comm]
             rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun a _ => ?_
-            rw [Finset.mul_sum]
+            rw [Finset.sum_comm, Finset.mul_sum]
             refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.mul_sum]
-            rw [Finset.sum_comm]
-            rfl
         _ = l last * ∑ a : Fin (N - 1), dx a * ((a.1 + 1 : ℕ) : ℝ) := by
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun a _ => ?_
@@ -187,7 +185,7 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
               rw [Finset.sum_comm]
             rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun b _ => ?_
-            rw [Finset.mul_sum]
+            rw [Finset.sum_comm, Finset.mul_sum]
             refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.mul_sum]
         _ = x last * ∑ b : Fin (N - 1), dl b * ((b.1 + 1 : ℕ) : ℝ) := by
@@ -205,7 +203,7 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
           ∑ a : Fin (N - 1), ∑ b : Fin (N - 1),
             dx a * dl b * (if i.1 ≤ a.1 ∧ j.1 ≤ b.1 then M i j else 0) := by
         intro i j
-        rw [Finset.mul_sum, Finset.sum_mul]
+        rw [Finset.mul_sum (a := M i j), Finset.sum_mul]
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun b _ => ?_
@@ -272,22 +270,23 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
             Finset.mem_attach, Subtype.exists, Finset.mem_range]
           constructor
           · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
-          · rintro ⟨m, hm, rfl⟩; omega
+          · rintro ⟨m, hm, rfl⟩; dsimp; omega
         rw [hsub, Finset.card_image_of_injective]
         · simp
         · intro p q hpq; exact Subtype.ext (congrArg Fin.val hpq)
       rw [hcard_min]
       by_cases hab : a.1 ≤ b.1
-      · simp [min_eq_left hab, min_eq_left (show ((a.1 + 1 : ℕ) : ℝ) ≤ ((b.1 + 1 : ℕ) : ℝ) by exact_mod_cast Nat.add_le_add_right hab 1)]
+      · rw [min_eq_left hab, min_eq_left (show ((a.1 + 1 : ℕ) : ℝ) ≤ ((b.1 + 1 : ℕ) : ℝ) by exact_mod_cast Nat.add_le_add_right hab 1)]
       · have hba : b.1 ≤ a.1 := le_of_not_ge hab
-        simp [min_eq_right hba, min_eq_right (show ((b.1 + 1 : ℕ) : ℝ) ≤ ((a.1 + 1 : ℕ) : ℝ) by exact_mod_cast Nat.add_le_add_right hba 1)]
+        rw [min_eq_right hba, min_eq_right (show ((b.1 + 1 : ℕ) : ℝ) ≤ ((a.1 + 1 : ℕ) : ℝ) by exact_mod_cast Nat.add_le_add_right hba 1)]
     rw [hIab]
     apply le_min
     · calc ∑ i : Fin N, ∑ j : Fin N, (if i.1 ≤ a.1 ∧ j.1 ≤ b.1 then W i j else 0)
           ≤ ∑ i : Fin N, ∑ j : Fin N, (if i.1 ≤ a.1 then W i j else 0) := by
             refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
-            split_ifs
+            split_ifs with h1 h2
             · exact le_rfl
+            · exact absurd h1.1 h2
             · exact hW_nn i j
             · exact le_rfl
         _ = ∑ i : Fin N, (if i.1 ≤ a.1 then (1 : ℝ) else 0) := by
@@ -304,7 +303,7 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
                 Finset.mem_attach, Subtype.exists, Finset.mem_range]
               constructor
               · intro hi; exact ⟨i.1, by omega, Fin.ext rfl⟩
-              · rintro ⟨m, hm, rfl⟩; omega
+              · rintro ⟨m, hm, rfl⟩; dsimp; omega
             rw [hsub, Finset.card_image_of_injective]
             · simp
             · intro p q hpq; exact Subtype.ext (congrArg Fin.val hpq)
@@ -312,8 +311,9 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
       calc ∑ j : Fin N, ∑ i : Fin N, (if i.1 ≤ a.1 ∧ j.1 ≤ b.1 then W i j else 0)
           ≤ ∑ j : Fin N, ∑ i : Fin N, (if j.1 ≤ b.1 then W i j else 0) := by
             refine Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun i _ => ?_
-            split_ifs
+            split_ifs with h1 h2
             · exact le_rfl
+            · exact absurd h1.2 h2
             · exact hW_nn i j
             · exact le_rfl
         _ = ∑ j : Fin N, (if j.1 ≤ b.1 then (1 : ℝ) else 0) := by
@@ -330,7 +330,7 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
                 Finset.mem_attach, Subtype.exists, Finset.mem_range]
               constructor
               · intro hj; exact ⟨j.1, by omega, Fin.ext rfl⟩
-              · rintro ⟨m, hm, rfl⟩; omega
+              · rintro ⟨m, hm, rfl⟩; dsimp; omega
             rw [hsub, Finset.card_image_of_injective]
             · simp
             · intro p q hpq; exact Subtype.ext (congrArg Fin.val hpq)
@@ -366,12 +366,11 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
     exact Tuple.monotone_sort fL hrev
   refine ⟨eX, eL, hAntiX, hAntiL, ?_⟩
   let U : Matrix ι ι ℂ := (hX.eigenvectorUnitary : Matrix ι ι ℂ)
-  have hU_left : Uᴴ * U = 1 := by
-    simpa [U] using (Matrix.mem_unitaryGroup_iff'.mp hX.eigenvectorUnitary.2)
-  have hU_right : U * Uᴴ = 1 := by
-    simpa [U] using (Matrix.mem_unitaryGroup_iff.mp hX.eigenvectorUnitary.2)
+  have hU_left : Uᴴ * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hX.eigenvectorUnitary.2
+  have hU_right : U * Uᴴ = 1 := Matrix.mem_unitaryGroup_iff.mp hX.eigenvectorUnitary.2
   have hspec : X = U * Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ)) * Uᴴ := by
-    simpa [U, Unitary.conjStarAlgAut_apply, Matrix.mul_assoc] using hX.spectral_theorem
+    rw [Matrix.mul_assoc]
+    simpa [U, Matrix.star_eq_conjTranspose, Function.comp_def] using hX.spectral_theorem
   let D_X : Matrix ι ι ℂ := Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ))
   let D_L : Matrix ι ι ℂ := Matrix.diagonal (fun u => (l u : ℂ))
   let W : Fin N → Fin N → ℝ := fun i j => ‖U (eL j) (eX i)‖ ^ 2
@@ -382,7 +381,7 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
       have hentry := congr_fun (congr_fun hU_left (eX i)) (eX i)
       simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at hentry
       have hre := congrArg Complex.re hentry
-      simp only [Complex.one_re, map_sum] at hre
+      simp only [Complex.one_re, Complex.re_sum] at hre
       rw [← hre]
       refine Finset.sum_congr rfl fun u _ => ?_
       have hsq : star (U u (eX i)) * U u (eX i) = ((‖U u (eX i)‖ ^ 2 : ℝ) : ℂ) := by
@@ -395,7 +394,7 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
       have hentry := congr_fun (congr_fun hU_right (eL j)) (eL j)
       simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at hentry
       have hre := congrArg Complex.re hentry
-      simp only [Complex.one_re, map_sum] at hre
+      simp only [Complex.one_re, Complex.re_sum] at hre
       rw [← hre]
       refine Finset.sum_congr rfl fun u _ => ?_
       have hsq : U (eL j) u * star (U (eL j) u) = ((‖U (eL j) u‖ ^ 2 : ℝ) : ℂ) := by
@@ -422,7 +421,7 @@ theorem hermitian_trace_rearrangement_and_hw {ι : Type*} [Fintype ι] [Decidabl
           ∑ y : ι, ∑ z : ι, ‖A y z‖ ^ 2 = ((Aᴴ * A).trace).re := by
         intro A
         simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
-          map_sum]
+          Complex.re_sum]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun z _ => ?_
         have hsq : star (A y z) * A y z = ((‖A y z‖ ^ 2 : ℝ) : ℂ) := by
@@ -508,7 +507,7 @@ theorem paired_spectrum_rank_clipping_min {h : ℕ} (hh : 0 < h) (r' : ℕ)
     · simp only [hir, ↓reduceIte]
       by_cases hcap : lam i ≤ D / 2
       · have hmax : max 0 (lam i - D / 2) = 0 := max_eq_left (by linarith)
-        rw [hmax]; positivity
+        rw [hmax, zero_pow (by norm_num), mul_zero]; positivity
       · have hcap' : D / 2 < lam i := lt_of_not_ge hcap
         have hmax : max 0 (lam i - D / 2) = lam i - D / 2 := max_eq_right (by linarith)
         rw [hmax]
@@ -536,7 +535,7 @@ theorem paired_spectrum_rank_clipping_min {h : ℕ} (hh : 0 < h) (r' : ℕ)
     rw [add_comm]
     have hcomp : Finset.univ.filter (fun i : Fin h => r' ≤ i.1) =
         Finset.univ.filter (fun i : Fin h => ¬ (i.1 < r')) := by
-      ext i; simp [Nat.not_lt]
+      ext i; simp
     rw [hcomp, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     split_ifs <;> ring

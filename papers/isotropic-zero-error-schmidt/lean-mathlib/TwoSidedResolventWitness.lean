@@ -772,7 +772,8 @@ private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
   have hpos : 0 < min p c1 * (16 * hsNormSq X) :=
     mul_pos hminpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
-  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num : (0 : ℝ) < 16)
+  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, eigD p j * A_sec j X := by linarith
+  exact div_pos hsum_pos (by norm_num)
 
 private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     0 < (hsInner X (Ep p X)).re := by
@@ -798,7 +799,8 @@ private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
   have hinvpos : 0 < (max p c4)⁻¹ := inv_pos.mpr hmaxpos
   have hpos : 0 < (max p c4)⁻¹ * (16 * hsNormSq X) :=
     mul_pos hinvpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
-  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num : (0 : ℝ) < 16)
+  have hsum_pos : 0 < ∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j X := by linarith
+  exact div_pos hsum_pos (by norm_num)
 
 /-- **Lemma 1 (Part 1 — Positive compression bound and sharpness)**:
 For any `p > 0`, any nonzero Hermitian orthogonal projection `P` (`Pᴴ = P`, `P² = P`),
@@ -874,8 +876,8 @@ theorem lemma1_compression_bound_and_sharpness {p : ℝ} (hp : 0 < p)
       ((hsInner P X₀).re⁻¹ - tVal p) * ‖(α • X₀).trace‖ ^ 2 := by
     intro α
     rw [(superop_Dp_Ep_properties hp).2.2.2.2.1 (α • X₀)]
-    have htrX₀ : X₀.trace = ((hsInner P X₀).re : ℂ) := by
-      rw [← hsInner_herm_left_eq_trace P X₀ hPH hPX₀, ha_real]
+    have htrX₀ : X₀.trace = ((hsInner P X₀).re : ℂ) :=
+      (hsInner_herm_left_eq_trace P X₀ hPH hPX₀).symm.trans ha_real
     have htrα : (α • X₀).trace = α * ((hsInner P X₀).re : ℂ) := by
       rw [Matrix.trace_smul, smul_eq_mul, htrX₀]
     have hDα : hsInner (α • X₀) (Dp p (α • X₀)) =
@@ -977,6 +979,7 @@ private lemma Ep_inner_pos_cauchy_schwarz {p : ℝ} (hp : 0 < p) (u v : M4) :
       rw [map_sub, map_smul, hsInner_sub_left, hsInner_sub_right, hsInner_sub_right,
         hsInner_smul_left, hsInner_smul_right, hsInner_smul_left, hsInner_smul_right,
         hu_real, hv_real, hvu]
+      simp only [Complex.ofReal_re]
       have hne : ((hsInner u (Ep p u)).re : ℂ) ≠ 0 :=
         Complex.ofReal_ne_zero.mpr (ne_of_gt hupos)
       have hst : star α = star (hsInner u (Ep p v)) / ((hsInner u (Ep p u)).re : ℂ) := by
@@ -1402,7 +1405,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hx
         cases h0 : x (σ 0) <;> cases h1 : x (σ 1) <;> cases h2 : x (σ 2)
         · exact absurd ⟨h0, h1, h2⟩ hx
-        all_goals simp
+        all_goals (simp; first | done | linarith [hd'0 x])
     have htot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     rw [hsum', Finset.sum_add_distrib] at htot
     have hS : ∑ x : Q4, (if x ∈ S then (1 : ℝ) else 0) = 2 := by simp [hcard]
@@ -1658,7 +1661,7 @@ private lemma tensor_unitary_mul (U V : Fin 4 → Matrix Bool Bool ℂ) :
   simp only [tensorMat]
   trans (∏ k : Fin 4, ∑ b : Bool, U k (x k) b * V k b (y k))
   · symm
-    rw [Fintype.prod_sum (α := Fin 4) (β := fun _ => Bool) (M := ℂ)
+    rw [Fintype.prod_sum (ι := Fin 4) (κ := fun _ => Bool) (R := ℂ)
       (fun k b => U k (x k) b * V k b (y k))]
     refine Finset.sum_congr rfl fun z _ => ?_
     exact Finset.prod_mul_distrib
@@ -1675,8 +1678,8 @@ private lemma tensor_one :
   ext x y
   by_cases hxy : x = y
   · subst hxy
-    simp
-  · simp only [Matrix.one_apply, hxy, ↓reduceIte]
+    simp [tensorMat]
+  · simp only [tensorMat, Matrix.one_apply, hxy, ↓reduceIte]
     have hex : ∃ k : Fin 4, x k ≠ y k := by
       by_contra h; push Not at h; exact hxy (funext h)
     rcases hex with ⟨k, hk⟩
@@ -1916,7 +1919,7 @@ theorem universal_rank5_A1_le_36 :
       · subst h
         trans (if S x = true then (1 : ℂ) else 0)
         · rw [Finset.sum_eq_single x]
-          · split_ifs <;> simp
+          · by_cases hs : S x = true <;> simp [hs]
           · intro z _ hzx; simp [Ne.symm hzx]
           · intro hx; exact absurd (Finset.mem_univ x) hx
         · simp
@@ -1928,7 +1931,8 @@ theorem universal_rank5_A1_le_36 :
     have hScard : (Finset.univ.filter (fun x : Q4 => S x = true)).card = 5 := by decide
     have hP₀tr : P₀.trace = 5 := by
       rw [Matrix.trace]
-      simp only [Matrix.diag_apply, P₀, true_and]
+      simp only [Matrix.diag_apply]
+      simp only [P₀, true_and]
       rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
       change ((Finset.univ.filter (fun x : Q4 => S x = true)).card : ℂ) * 1 = 5
       rw [hScard]; norm_num

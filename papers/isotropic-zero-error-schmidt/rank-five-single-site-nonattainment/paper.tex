@@ -1,0 +1,104 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Quantitative nonattainment of single-site Pauli-profile bounds for rank-five projectors}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For rank-five projectors on four qubits commuting with any nonscalar product unitary, we strengthen the prior signed Pauli-profile bound by $17/5000$. The improvement is structural: in both nontrivial single-site rank splits, near equality would force a three-qubit projection to have a nonintegral parity trace despite being close to a diagonal projection. The rank-two/rank-three split uses stability of a three-vertex cube corner and an exact complementary rank-one obstruction. The improved all-symmetry restricted fidelity gap is $F<5^{1/4}/2-1.98\cdot10^{-7}$; the unrestricted four-copy rank-five endpoint remains open.
+\end{abstract}
+\section{Notation and quantitative slack}
+For an orthogonal projector $P$ on four qubits let $A_j(P)$ be the sum of $|\tr(PW)|^2$ over all phase-free Hermitian Pauli words of weight $j$. Use the previous \href{https://github.com/vexpaer/justsomepaper/tree/d10fbdf34cee33c5c1172eb6673c9ed2113c6a95/papers/isotropic-zero-error-schmidt/rank-five-reweighted-symmetry-gap}{reweighted symmetry bound}, which adapted Jiarong Ma's independently established \href{https://github.com/JRMark-Lab/openphysics/tree/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399}{local-symmetry proof}:
+\[
+ b=9/8,\ c=87/20,\ p=1+b,\quad
+ K=4cp/(p+c),\quad a=(c-p)/(c+p)=89/259,
+ \quad M=37-3b-K=57839/2072.
+\]
+The profile is $\Psi=A_1-bA_3-cA_4$. Set $\varepsilon=17/5000$ and $M'=M-\varepsilon$.
+\begin{theorem}
+Every rank-five projector classical at any one site satisfies $\Psi<M'$. Consequently every rank-five projector commuting with a nonscalar product unitary satisfies $\Psi\le M'$.
+\end{theorem}
+Write the classical projector $R\oplus S$ with three-qubit block ranks $r\le s$, $r+s=5$. Denote the spin flip by $\widetilde S$ and its largest principal cosine with $S$ by $z$. Write $d_L$ for the squared three-body trace vector norm of $L$, $o_L$ for its odd Pauli energy, and $L_3$ for its three-body trace vector. The prior identity (Ma (2), reweighted) contains the cross term
+\[
+ C=8\tr R[(b+1)S+(b-1)\widetilde S]-2brs
+ \le C_{\max}=8r[b+\sqrt{1+(b^2-1)z^2}]-2brs .
+\]
+The three-body penalty equals $-K d_R-(p+c)\|S_3-aR_3\|^2$, or symmetrically with $R,S$ exchanged. The prior proof used this square completion, $\sqrt{1+x}\le1+x/2$, $o_R\le4r$, $o_S\le4s-8z^2$, and $d_R\ge1$ for $r=1$ or $d_S\ge1-2z^2$ for $s=3$. Retaining all slacks gives, when $(r,s)=(1,4)$,
+\[
+ M-\Psi\ge C_1 z^2+K(d_R-1)+(p+c)\|S_3-aR_3\|^2+C_{\max}-C,\quad C_1=8p-4(b^2-1).
+\tag{1}
+\]
+For $(2,3)$ it gives
+\[
+ M-\Psi\ge C_2 z^2+K(d_S-1+2z^2)+(p+c)\|R_3-aS_3\|^2+C_{\max}-C,
+ \quad C_2=8p-2K-8(b^2-1).
+\tag{2}
+\]
+All terms are nonnegative; $C_1,C_2>0$. For $(0,5)$ the previous bound $36-4b-c=27.15<M'$ suffices. Suppose henceforth $\Psi\ge M'$. Define $t=\|(I-S)R\|_F$, so $\tr RS=r-t^2$. Since $\|\widetilde S S\|_{op}=z$, the triangle inequality gives $\sqrt{\tr R\widetilde S}\le z\sqrt r+t$. The last slack of (1) or (2) implies $C\ge 8r(b+1)-2brs-\varepsilon$. Substitution and $2z\sqrt r\,t\le rz^2+t^2$ yield
+\[
+ (3-b)t^2\le \varepsilon/8+2r(b-1)z^2.\tag{3}
+\]
+\section{The rank-one/rank-four split}
+Let $\delta=d_R-1\le\varepsilon/K$. Because $R$ is pure on three qubits, $d_R=4-s_1(R)$, where $s_1$ is the one-body energy. Choose the product vector $|000\rangle$ from the larger eigenvectors of its individual reductions. The union bound on three commuting failure projections gives $1-\langle000|R|000\rangle\le\delta/2$. Hence for $R_0=|000\rangle\langle000|$, $\|R-R_0\|_F\le\sqrt\delta$, and the underlying unit vectors can be phase-aligned within $\sqrt\delta$. Its three-body trace vector is the unit coordinate $ZZZ$. Parseval and (1) give
+\[
+ \|S_3-a(R_0)_3\|\le q=\sqrt{\varepsilon/(p+c)}+a\sqrt{8\delta},
+ \qquad \|(I-S)|000\rangle\|\le \rho=t+\sqrt\delta .
+\]
+For rank four, $S+\widetilde S-I$ has eigenvalues $\pm$ the four principal cosines (with multiplicities); its weight-two energy is therefore $s_2(S)\le16z^2$. Expand $S$ as $I/2$ plus one-body terms, $aZZZ/8$, and a remainder of Frobenius norm at most $e=\sqrt{(16z^2+q^2)/8}$. The transverse one-body terms acting on $|000\rangle$ give three orthogonal one-flip coordinates, whose joint squared norm is the transverse one-body coefficient sum divided by $64$. This is at most $(\rho+e)^2$ by the projection of $(S-I)|000\rangle$ onto those coordinates. Pauli orthogonality then bounds the squared off-diagonal Frobenius norm by
+\[
+ \|S-\operatorname{diag}S\|_F^2\le L=8(\rho+e)^2+e^2.
+\]
+Round the diagonal entries to the nearest of $0,1$. For a projection, their total absolute rounding error is at most $2\sum_i S_{ii}(1-S_{ii})=2\|S-\operatorname{diag}S\|_F^2$. The resulting parity trace is an integer $n$, with $|n-a|\le2L+q$. The exact rational bounds in the accompanying verifier give $q<0.0467$, $\rho<0.0404$, $e<0.0265$, $L<0.0366$ and $2L+q<0.12<a<1/2$. This contradicts integer $n$.
+\section{The rank-two/rank-three split}
+For rank three the principal cosines are $z,z,0$, so $o_S=12-8z^2$. Equation (2) implies
+\[
+ 11-s_1(S)\le e_1=6\varepsilon/C_2+\varepsilon/K.
+\]
+Choose axes with the nonnegative one-body lengths $m_1\ge m_2\ge m_3$. For $H=\sum m_i Z_i$ the top three eigenvalues sum to $m\cdot m_* $ with $m_*=(3,1,1)$, and $\tr SH=\|m\|^2$. Thus $\|m-m_*\|^2\le11-\|m\|^2\le e_1$. The gap from the third to fourth eigenvalue is at least $g=2-2\sqrt{e_1}>0$ (the two differences are $2m_3$ and $2(m_1-m_2)$). The corresponding top-three projector $S_0$ has support $000,001,010$. From the spectral gap and the rearrangement deficit,
+\[
+ g\tr[(I-S_0)S]\le m\cdot m_*-\|m\|^2\le e_1/2,
+ \qquad s_0=e_1/(2g).
+\]
+In particular $\|(I-S_0)R\|_F\le t+\sqrt{s_0}$, by splitting $R$ through $S$ and $I-S$ and using the Frobenius norm of $(I-S_0)S$. This squared leakage is less than one, so the image of the range of $R$ under $S_0$ has rank two; let $R_0$ be its orthogonal projector. Principal-angle identities (or $\tr RR_0=\tr RS_0$) give $\|R-R_0\|_F\le\sqrt2(t+\sqrt{s_0})$. Parseval and (2) imply
+\[
+ \|(R_0)_3-a(S_0)_3\|
+ \le q_2=\sqrt{\varepsilon/(p+c)}+4(t+\sqrt{s_0})+4a\sqrt{s_0}<0.338<a .
+\tag{4}
+\]
+For the opposite bound write $R_0=S_0-|v\rangle\langle v|$ with $v$ supported on its three vertices and squared amplitudes $l_0,l_1,l_2$. The $ZZZ$ coefficient of $S_0$ is $-1$ and that of $R_0$ is $-2l_0$. The three unordered pairs of distinct support vertices have distinct flip masks, so there is no cancellation of their off-diagonal weight-three Pauli traces. For either one-flip pair with endpoint $000$, the two words with $X$ or $Y$ on the flipped bit and $Z$ elsewhere give squared sum $4l_0l_i$. Consequently
+\[
+ \|(R_0)_3-a(S_0)_3\|^2\ge (a-2l_0)^2+4l_0(l_1+l_2)
+ =a^2+4(1-a)l_0\ge a^2.
+\]
+This contradicts (4), closing the one-site theorem.
+\section{All product symmetries and Bell transfer}
+The preceding reweighted symmetry proof reduces two-site parity with singular blocks by principal-angle rounding to classical-at-one-site projectors with no loss in $\Psi$. Its full-rank cases have bounds $18$, $2+2(6/5)^2+16\sqrt2$, $26+2(4/5)^2$, and $160867/5800$, all below $M'$. The three-site parity proof already gives $27.91$ in high-polarization cases, $27.9$ in the other reduced cases and $36-9b$ at rank imbalance; all are below $M'$. The general phase rounding for three active sites and the four-active bound $32-c$ are unchanged. Thus the improved one-site bound propagates to all nonscalar product symmetries without altering Ma's geometric estimates or the two prior exact covers.
+\par
+The previous positive-weight transfer and pinching lemma give $\Psi(P)\le M'+16(1+c)\sigma$, where $\sigma=\|P-\sum_j\Pi_jP\Pi_j\|_F^2$ is squared full-product spectral pinching leakage. With $f=5^{1/4}/2$, $v=(0,1,0,-b,-c)$, $\lambda=1612/10^6$, $\eta=819/10^6$ and
+\[
+ w_j=1+\lambda(v_j-M'/80)+\eta(\mathbf1_{j=0}-5/16),
+\]
+the same Cauchy--Schwarz calculation gives for a rank-at-most-five preparation
+\[
+ \E\sigma\ge\frac{5\min_j w_j}{\lambda(1+c)}
+ \left[\frac{16}{5}F^4-\sum_{j=0}^4\binom4j F^{4-j}(1-F)^j/w_j\right].
+\]
+The bracket is increasing as certified by the Bernstein coefficient differences; exact rational fourth-power brackets for $f$ and rational comparisons establish
+\[
+\begin{array}{c|ccccc}
+f-F\ \text{at most}&0&10^{-7}&1.5\cdot10^{-7}&1.8\cdot10^{-7}&1.98\cdot10^{-7}\\\hline
+\E\sigma>&.000612&.000304&.000150&.0000579&.0000025
+\end{array}
+\]
+\begin{corollary}
+If each pure component has nontrivial product-unitary symmetry on at least one party's support, then $F<f-1.98\cdot10^{-7}$. The party and symmetry may vary independently.
+\end{corollary}
+The improvement from $1.8\cdot10^{-7}$ uses the same weights apart from updating the justified cap; it is not a parameter retuning. The unrestricted four-copy endpoint remains open. Ma's independent original local symmetry obstruction, structural estimates and principal-angle rounding are credited; the new contribution is the quantitative single-site nonattainment and its propagated gap. Exact rational verifier accompanies this supplement. No Lean or independent external peer review is claimed. AI-assisted research.
+\end{document}

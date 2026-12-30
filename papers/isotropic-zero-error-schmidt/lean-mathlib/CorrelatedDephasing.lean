@@ -83,6 +83,7 @@ def condAvg {n : ℕ} (d : Fin n → ℕ) (μ : Finset (Fin n) → ℝ)
 def validPrincipals {n : ℕ} (μ : Finset (Fin n) → ℝ) : Finset (Finset (Fin n)) :=
   Finset.univ.filter (fun A => ((supportSet μ).filter (fun S => S ⊆ A)).Nonempty)
 
+open Classical in
 /-- Nonempty downsets `I ⊆ supportSet μ`. -/
 def validDownsets {n : ℕ} (μ : Finset (Fin n) → ℝ) : Finset (Finset (Finset (Fin n))) :=
   (supportSet μ).powerset.filter (fun I => I.Nonempty ∧ IsDownsetOn (supportSet μ) I)
@@ -780,7 +781,9 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
               · have h0 := (Finset.mem_filter.mp hyz).2 i hiS
                 simp only [Pi.sub_apply] at h0
                 simp [sub_eq_zero.mp h0]
-            simp only [hyA, hzA, hSA, hyz, and_self, ↓reduceIte, hprod1, one_mul, c]
+            have hcond : (∀ i ∉ A, y i = 0) ∧ (∀ i ∉ A, z i = 0) ∧ S ⊆ A ∧ y - z ∈ coordSubgroup d S :=
+              ⟨hyA, hzA, hSA, hyz⟩
+            simp only [hcond, ↓reduceIte, hprod1, one_mul, c]
             ring
           · have hprod0 : ∏ i ∈ A, (if i ∈ S ∨ y i = z i then (1 : ℂ) else 0) = 0 := by
               simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -793,8 +796,8 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
                 exact hne rfl
               have hne' : y i0 ≠ z i0 := fun h => hne (sub_eq_zero.mpr h)
               exact Finset.prod_eq_zero hi0A (by simp [hi0S, hne'])
-            simp [hyA, hzA, hSA, hyz, hprod0]
-        · simp [hyA, hzA, hSA]
+            simp only [hSA, hyz, and_false, ↓reduceIte, hprod0, mul_zero, zero_mul]
+        · simp only [hSA, false_and, and_false, ↓reduceIte, mul_zero]
       · simp only [hzA, false_and, and_false, ↓reduceIte]
         refine Finset.sum_eq_zero fun x₂ _ => ?_
         have hne : z ≠ projMask d A x₂ := by
@@ -893,13 +896,14 @@ theorem maskKernel_principal_restriction_lower {n k : ℕ}
             if y ∈ coordSubgroup d A then (subgroupOrder d S : ℂ) * c else 0 := fun y => by
           by_cases hyA : y ∈ coordSubgroup d A
           · have hyA' : ∀ i ∉ A, y i = 0 := (Finset.mem_filter.mp hyA).2
-            simp only [hyA, hyA', true_and, ↓reduceIte]
+            simp only [hyA, ↓reduceIte]
             have hiff : ∀ z : ProdGroup d,
-                ((∀ i ∉ A, z i = 0) ∧ y - z ∈ coordSubgroup d S) ↔ y - z ∈ coordSubgroup d S := fun z => by
+                ((∀ i ∉ A, y i = 0) ∧ (∀ i ∉ A, z i = 0) ∧ y - z ∈ coordSubgroup d S) ↔
+                  y - z ∈ coordSubgroup d S := fun z => by
               constructor
-              · exact And.right
+              · exact fun h => h.2.2
               · intro hyz
-                refine ⟨fun i hi => ?_, hyz⟩
+                refine ⟨hyA', fun i hi => ?_, hyz⟩
                 have hiS : i ∉ S := fun h => hi (hSA h)
                 have h0 := (Finset.mem_filter.mp hyz).2 i hiS
                 simp only [Pi.sub_apply] at h0
@@ -1012,7 +1016,7 @@ private lemma isAltPath_get {U V : Type*} {f : U → V → ℝ} {E : U → V →
 
 private lemma altPathEnd_eq_take {U V : Type*} (v₀ : V) (L : List (U × V)) (i : ℕ) (hi : i ≤ L.length) :
     altPathEnd v₀ (L.take i) =
-      if h0 : i = 0 then v₀ else (L[i - 1]'(by omega)).2 := by
+      if _h0 : i = 0 then v₀ else (L[i - 1]'(by omega)).2 := by
   induction L generalizing v₀ i with
   | nil =>
     have : i = 0 := by simpa using hi
@@ -1078,7 +1082,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
       rw [this]
       exact isClosed_iInter fun v =>
         isClosed_le (by fun_prop) continuous_const
-    exact ((h1.inter h2).inter h3).inter h4
+    exact h1.inter (h2.inter (h3.inter h4))
   have hbox_compact : IsCompact (Set.pi Set.univ (fun _ : U => Set.pi Set.univ (fun v : V => Set.Icc (0 : ℝ) (b v)))) :=
     isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
   have hF_compact : IsCompact F := hbox_compact.of_isClosed_subset hF_closed hF_sub
@@ -1110,9 +1114,11 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
       altPathEnd_eq_take v₀ L i.1 (by omega)
     have hvs_end : vs ⟨k, Nat.lt_succ_self k⟩ = altPathEnd v₀ L := by
       have htk := hvs_take ⟨k, Nat.lt_succ_self k⟩
+      have htake : L.take k = L := by
+        have hlen_k : L.length = k := hlen
+        rw [← hlen_k, List.take_length]
       change altPathEnd v₀ (L.take k) = vs ⟨k, Nat.lt_succ_self k⟩ at htk
-      have hlen_k : L.length = k := hlen
-      rw [← hlen_k, List.take_length] at htk
+      rw [htake] at htk
       exact htk.symm
     have hstep : ∀ i : Fin k, E (us i) (vs ⟨i.1, by omega⟩) ∧ 0 < f (us i) (vs ⟨i.1 + 1, by omega⟩) := by
       intro i
@@ -1148,7 +1154,7 @@ theorem capacitated_bipartite_flow_of_hall {U V : Type*}
       have hEi : E uStar (altPathEnd v₀ (L.take i.1)) := by
         rw [hvs_take ⟨i.1, by omega⟩, ← heq]; exact (hstep i).1
       have hlen' : (L.take i.1).length < k := by
-        rw [List.length_take, hlen]; exact Nat.min_lt_of_left_lt i.2
+        rw [List.length_take, hlen]; exact lt_of_le_of_lt (Nat.min_le_left _ _) i.2
       exact hk_min _ hlen' ⟨L.take i.1, uStar, rfl, hL1, hEi, huStar_lt⟩
     have hus_inj : Function.Injective us := by
       intro i j hij
@@ -1666,7 +1672,6 @@ theorem thm_downsets_upper_bound {n : ℕ}
             linarith [hL_eq]
           rw [hstep1, hW_eq, hnum]
           field_simp [hN_sub1, ne_of_gt hmV_posR]
-          ring
         -- Express `K_pair V W` as a convex combination of `cosetAvgKernel d V.1 W.1 t` and `t + 1`.
         have hcoset_t := coset_union_avg_kernel_eq_and_fw d hd hVW ht1 htN
         by_cases hq_int : q = (t : ℝ)
@@ -2194,7 +2199,6 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
           ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S * (subgroupOrder (Fin.append d₁ d₂) S : ℝ) =
           ∑ S₁ ∈ supportSet μ₁, μ₁ S₁ * (subgroupOrder d₁ S₁ : ℝ) *
             (∑ S₂ ∈ I_sec S₁, μ₂ S₂ * (subgroupOrder d₂ S₂ : ℝ)) := by
-        rw [← Equiv.sum_comp (Equiv.refl _)]
         have h1 : ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S * (subgroupOrder (Fin.append d₁ d₂) S : ℝ) =
             ∑ S : Finset (Fin (n₁ + n₂)),
               if S ∈ I then prodMaskLaw μ₁ μ₂ S * (subgroupOrder (Fin.append d₁ d₂) S : ℝ) else 0 := by
@@ -2211,33 +2215,37 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
                 (subgroupOrder (Fin.append d₁ d₂) (joinMask S₁ S₂) : ℝ) := by
           symm
           rw [← Finset.sum_subset (Finset.subset_univ (supportSet μ₁))]
-          · refine Finset.sum_congr rfl fun S₁ _ => ?_
-            by_cases hS₁ : S₁ ∈ supportSet μ₁
-            · rw [← Finset.sum_subset (Finset.subset_univ (I_sec S₁))]
-              · refine Finset.sum_congr rfl fun S₂ hS₂ => by
-                  simp [(Finset.mem_filter.mp hS₂).2]
-              · intro S₂ _ hnot
-                by_cases hmem : joinMask S₁ S₂ ∈ I
-                · exfalso
-                  have hS₂P := ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).2
-                  exact hnot (Finset.mem_filter.mpr ⟨hS₂P, hmem⟩)
-                · simp [hmem]
-            · symm
-              refine Finset.sum_eq_zero fun S₂ _ => ?_
+          · refine Finset.sum_congr rfl fun S₁ hS₁ => ?_
+            rw [← Finset.sum_subset (Finset.subset_univ (I_sec S₁))]
+            · refine Finset.sum_congr rfl fun S₂ hS₂ => by
+                simp [(Finset.mem_filter.mp hS₂).2]
+            · intro S₂ _ hnot
               by_cases hmem : joinMask S₁ S₂ ∈ I
-              · exfalso; exact hS₁ ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).1
+              · exfalso
+                have hS₂P := ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).2
+                exact hnot (Finset.mem_filter.mpr ⟨hS₂P, hmem⟩)
               · simp [hmem]
           · intro S₁ _ hS₁
             refine Finset.sum_eq_zero fun S₂ _ => ?_
             by_cases hmem : joinMask S₁ S₂ ∈ I
             · exfalso; exact hS₁ ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).1
             · simp [hmem]
-        dsimp only [maskPairEquiv, Equiv.coe_fn_mk] at houter ⊢
+        have hbody : ∀ S₁ S₂,
+            (if maskPairEquiv (S₁, S₂) ∈ I then
+              prodMaskLaw μ₁ μ₂ (maskPairEquiv (S₁, S₂)) *
+                (subgroupOrder (Fin.append d₁ d₂) (maskPairEquiv (S₁, S₂)) : ℝ)
+            else 0) =
+            (if joinMask S₁ S₂ ∈ I then
+              prodMaskLaw μ₁ μ₂ (joinMask S₁ S₂) *
+                (subgroupOrder (Fin.append d₁ d₂) (joinMask S₁ S₂) : ℝ)
+            else 0) := fun _ _ => rfl
+        simp_rw [hbody]
         rw [houter]
         refine Finset.sum_congr rfl fun S₁ _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun S₂ _ => ?_
-        have hlr := Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
+        have hlr : leftMask (joinMask S₁ S₂) = S₁ ∧ rightMask (joinMask S₁ S₂) = S₂ :=
+          Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
         rw [prodMaskLaw, hlr.1, hlr.2, subgroupOrder_append_join]; push_cast; ring
       have hRHS : ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S = ∑ S₁ ∈ supportSet μ₁, μ₁ S₁ * g S₁ := by
         have h1 : ∑ S ∈ I, prodMaskLaw μ₁ μ₂ S =
@@ -2250,32 +2258,30 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
             ∑ S₁ ∈ supportSet μ₁, ∑ S₂ ∈ I_sec S₁, prodMaskLaw μ₁ μ₂ (joinMask S₁ S₂) := by
           symm
           rw [← Finset.sum_subset (Finset.subset_univ (supportSet μ₁))]
-          · refine Finset.sum_congr rfl fun S₁ _ => ?_
-            by_cases hS₁ : S₁ ∈ supportSet μ₁
-            · rw [← Finset.sum_subset (Finset.subset_univ (I_sec S₁))]
-              · refine Finset.sum_congr rfl fun S₂ hS₂ => by simp [(Finset.mem_filter.mp hS₂).2]
-              · intro S₂ _ hnot
-                by_cases hmem : joinMask S₁ S₂ ∈ I
-                · exfalso
-                  have hS₂P := ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).2
-                  exact hnot (Finset.mem_filter.mpr ⟨hS₂P, hmem⟩)
-                · simp [hmem]
-            · symm
-              refine Finset.sum_eq_zero fun S₂ _ => ?_
+          · refine Finset.sum_congr rfl fun S₁ hS₁ => ?_
+            rw [← Finset.sum_subset (Finset.subset_univ (I_sec S₁))]
+            · refine Finset.sum_congr rfl fun S₂ hS₂ => by simp [(Finset.mem_filter.mp hS₂).2]
+            · intro S₂ _ hnot
               by_cases hmem : joinMask S₁ S₂ ∈ I
-              · exfalso; exact hS₁ ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).1
+              · exfalso
+                have hS₂P := ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).2
+                exact hnot (Finset.mem_filter.mpr ⟨hS₂P, hmem⟩)
               · simp [hmem]
           · intro S₁ _ hS₁
             refine Finset.sum_eq_zero fun S₂ _ => ?_
             by_cases hmem : joinMask S₁ S₂ ∈ I
             · exfalso; exact hS₁ ((hsupp_prod S₁ S₂).mp (hIdown.1 hmem)).1
             · simp [hmem]
-        dsimp only [maskPairEquiv, Equiv.coe_fn_mk] at houter ⊢
+        have hbody : ∀ S₁ S₂,
+            (if maskPairEquiv (S₁, S₂) ∈ I then prodMaskLaw μ₁ μ₂ (maskPairEquiv (S₁, S₂)) else 0) =
+            (if joinMask S₁ S₂ ∈ I then prodMaskLaw μ₁ μ₂ (joinMask S₁ S₂) else 0) := fun _ _ => rfl
+        simp_rw [hbody]
         rw [houter]
         refine Finset.sum_congr rfl fun S₁ _ => ?_
         dsimp only [g]; rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun S₂ _ => ?_
-        have hlr := Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
+        have hlr : leftMask (joinMask S₁ S₂) = S₁ ∧ rightMask (joinMask S₁ S₂) = S₂ :=
+          Prod.mk.inj (maskPairEquiv.left_inv (S₁, S₂))
         rw [prodMaskLaw, hlr.1, hlr.2]
       -- Bound each inner section by `maskLPlus d₂ μ₂ * g S₁`.
       have hsec_le : ∀ S₁ ∈ supportSet μ₁,
@@ -2289,7 +2295,7 @@ theorem downset_bounds_multiplicative {n₁ n₂ : ℕ}
               ((joinMask_subset_iff _ _ _ _).mpr ⟨Finset.Subset.rfl, hTS⟩)⟩
           exact (div_le_iff₀ (sum_pos_of_mem_support hne2 hdown2.1)).mp
             (condAvg_downset_le_maskLPlus d₂ hμ₂ (I_sec S₁) hne2 hdown2)
-        · rw [Finset.not_nonempty_iff_eq_empty.mp hne2]; simp [g]
+        · dsimp only [g]; rw [Finset.not_nonempty_iff_eq_empty.mp hne2]; simp
       have hstep1 :
           ∑ S₁ ∈ supportSet μ₁, μ₁ S₁ * (subgroupOrder d₁ S₁ : ℝ) *
             (∑ S₂ ∈ I_sec S₁, μ₂ S₂ * (subgroupOrder d₂ S₂ : ℝ)) ≤
@@ -2414,7 +2420,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       · refine Finset.sup'_le hne _ fun I hI => ?_
         rcases mem_validDownsets.mp hI with ⟨hsub, hneI, _⟩
         rw [hsupp] at hsub
-        have hIeq : I = {∅} := (Finset.Nonempty.subset_singleton_iff.mp hneI).mp hsub
+        have hIeq : I = {∅} := (Finset.subset_singleton_iff.mp hsub).resolve_left hneI.ne_empty
         rw [hIeq]; simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : ({∅} : Finset (Finset (Fin (0 * n)))) ∈ validDownsets (iterMaskLaw μ 0) := by
           refine mem_validDownsets.mpr ⟨by rw [hsupp], Finset.singleton_nonempty _, ?_⟩
@@ -3185,11 +3191,14 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
             else 0 := by
           intro tail
           rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-          have h1 : ∀ i : Fin m, P0 ((Fin.cons b tail) i.succ.castSucc) ((Fin.cons b tail) i.succ.succ) =
+          have h1 : ∀ i : Fin m,
+              P0 ((Fin.cons (α := fun _ => Bool) b tail) i.succ.castSucc)
+                 ((Fin.cons (α := fun _ => Bool) b tail) i.succ.succ) =
               P0 (tail i.castSucc) (tail i.succ) := fun i => by
             rw [Fin.castSucc_succ]; rfl
-          have h2 : ∀ i : Fin m, (if (Fin.cons b tail) i.succ.succ then d else (1 : ℝ)) =
-              (if tail i.succ then d else 1) := fun i => rfl
+          have h2 : ∀ i : Fin m,
+              (if ((Fin.cons (α := fun _ => Bool) b tail) i.succ.succ = true) then d else (1 : ℝ)) =
+              (if (tail i.succ = true) then d else 1) := fun i => rfl
           simp_rw [Fin.castSucc_zero, h1, h2]
           change (P0 b (tail 0) * ∏ i : Fin m, P0 (tail i.castSucc) (tail i.succ)) *
               ((if tail 0 then d else 1) * ∏ i : Fin m, if tail i.succ then d else 1) = _
@@ -3272,7 +3281,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
       refine Finset.sum_le_sum fun S hS => ?_
       have hm_le : (subgroupOrder d S : ℝ) ≤ (M : ℝ) := by
         exact_mod_cast Finset.le_sup' (f := subgroupOrder d) (hIdown.1 hS)
-      rw [mul_comm]
+      rw [mul_comm (M : ℝ) (μ S)]
       exact mul_le_mul_of_nonneg_left hm_le (hμ.1 S)
     have hfw : HasFactorWidthLe M (maskKernel d μ) := by
       have hEq : maskKernel d μ = ∑ S ∈ supportSet μ, (μ S : ℂ) • subgroupKernel d S := by
@@ -3408,14 +3417,18 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
               by_cases hwx : w = x
               · subst hwx; simp only [and_self, ↓reduceIte]
               · have hxw : x ≠ w := Ne.symm hwx
-                simp only [hwx, hxw, false_and, ↓reduceIte, zero_mul]
+                have hcond : ¬ (x = w ∧ u = u) := fun h => hxw h.1
+                rw [ite_eq_right_iff.mpr (fun h => absurd h hcond), zero_mul,
+                  ite_eq_right_iff.mpr (fun h => absurd h hwx)]
             simp_rw [hite]
             rw [Finset.sum_ite_eq']
-            exact ite_cond_eq_true _ _ (eq_true (Finset.mem_univ x))
-          · simp only [huy, and_false, ↓reduceIte, zero_mul, Finset.sum_const_zero]
+            exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ x))
+          · rw [ite_eq_right_iff.mpr (fun h => absurd h huy)]
+            refine Finset.sum_eq_zero fun w _ => ?_
+            rw [ite_eq_right_iff.mpr (fun h => absurd h.2 huy), zero_mul]
         simp_rw [hinner]
         rw [Finset.sum_ite_eq']
-        exact ite_cond_eq_true _ _ (eq_true (Finset.mem_univ y))
+        exact ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ y))
       rw [hsum]; ring
     simp_rw [hrow, Complex.re_sum]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
@@ -4225,7 +4238,7 @@ theorem six_qubit_nonmatching_downset_example :
           · simp only [Finset.mem_insert, Finset.mem_singleton]
             rintro (rfl | rfl) <;> assumption
         rw [hIeq, condAvg]
-        simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
+        simp only [Finset.sum_insert, Finset.mem_singleton, Finset.sum_singleton,
           show ex6M0 ≠ ex6M1 by decide, not_false_eq_true, ex6Law, hord0, hord1, ↓reduceIte, true_or, or_true]
         norm_num
       · have hIeq : I = {ex6M0, ex6M2, ex6M3} := by
@@ -4254,7 +4267,7 @@ theorem six_qubit_nonmatching_downset_example :
           · simp only [Finset.mem_insert, Finset.mem_singleton]
             rintro (rfl | rfl) <;> assumption
         rw [hIeq, condAvg]
-        simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
+        simp only [Finset.sum_insert, Finset.mem_singleton, Finset.sum_singleton,
           show ex6M0 ≠ ex6M2 by decide, not_false_eq_true, ex6Law, hord0, hord2, ↓reduceIte, true_or, or_true]
         norm_num
       · have hIeq : I = {ex6M0, ex6M3} := by
@@ -4268,7 +4281,7 @@ theorem six_qubit_nonmatching_downset_example :
           · simp only [Finset.mem_insert, Finset.mem_singleton]
             rintro (rfl | rfl) <;> assumption
         rw [hIeq, condAvg]
-        simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
+        simp only [Finset.sum_insert, Finset.mem_singleton, Finset.sum_singleton,
           show ex6M0 ≠ ex6M3 by decide, not_false_eq_true, ex6Law, hord0, hord3, ↓reduceIte, true_or, or_true]
         norm_num
       · have hIeq : I = {ex6M0} := by
@@ -4285,7 +4298,7 @@ theorem six_qubit_nonmatching_downset_example :
         norm_num
     · let I0 : Finset (Finset (Fin 6)) := {ex6M0, ex6M1, ex6M2}
       have hI0_mem : I0 ∈ validDownsets ex6Law := by
-        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset]
+        rw [mem_validDownsets]
         refine ⟨?_, ⟨ex6M0, by simp [I0]⟩, ?_, ?_⟩
         · rw [hsupp]; intro S hS; simp [I0] at hS; rcases hS with rfl | rfl | rfl <;> simp
         · rw [hsupp]; intro S hS; simp [I0] at hS; rcases hS with rfl | rfl | rfl <;> simp

@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate"]
 
 [[require]]
 name = "mathlib"
@@ -120,3 +120,6 @@ name = "SpinFlipRankClipping"
 
 [[lean_lib]]
 name = "ShiftedSpinFlipThm1"
+
+[[lean_lib]]
+name = "ShiftedSpinFlipCertificate"

@@ -124,7 +124,7 @@ private lemma trace_mul_pauliSiteZ {n : ℕ} (M : MN n) (k : Fin n) :
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.sum_eq_single x]
   · rw [hZ_diag x x]; simp
-  · intro y _ hy; rw [hZ_diag y x, if_neg hy, mul_zero]
+  · intro y _ hy; rw [hZ_diag y x]; simp [hy]
   · intro h; exact absurd (Finset.mem_univ x) h
 
 /-- **Shifted Frobenius identity (Paper Eq. in Proof of Theorem 1)**:
@@ -158,8 +158,11 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
   have hAH : Aᴴ = A := by
     have hdiagH : (Matrix.diagonal (fun x : QN n => (diagLOf n m x : ℂ)))ᴴ =
         Matrix.diagonal (fun x : QN n => (diagLOf n m x : ℂ)) := by
-      ext x x'; by_cases h : x = x' <;> simp [Matrix.conjTranspose_apply, h]
-    simp only [A, Matrix.conjTranspose_sub, hexp.2.1.1, hdiagH]
+      ext x x'; by_cases h : x = x'
+      · subst h; simp [Matrix.conjTranspose_apply]
+      · simp [Matrix.conjTranspose_apply, h, Ne.symm h]
+    have hXH : Xᴴ = X := hexp.2.1.1
+    simp only [A, Matrix.conjTranspose_sub, hXH, hdiagH]
   have hA_diag_im : ∀ x : QN n, (A x x).im = 0 := by
     intro x
     have h := congrArg Complex.im (congr_fun (congr_fun hAH x) x)
@@ -170,7 +173,7 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
     unfold hsNormSqN
     have hrow : ∀ x : QN n,
         ∑ x' : QN n, ‖(A + Matrix.diagonal (fun z => (d z : ℂ))) x x'‖ ^ 2 =
-        (∑ x' : QN n, ‖A x x'‖ ^ 2) + 2 * (A x x).re * d x + d x ^ 2 := by
+        (∑ x' : QN n, ‖A x x'‖ ^ 2) + 2 * ((A x x).re * d x) + d x ^ 2 := by
       intro x
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ x),
           ← Finset.add_sum_erase _ (fun x' => ‖A x x'‖ ^ 2) (Finset.mem_univ x)]
@@ -213,16 +216,16 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
         have h1 : ∑ x : QN n, (spinFlipN n P x x).re * (if x k then (-1 : ℝ) else 1) =
             ∑ x : QN n, (P (complE x) (complE x)).re * (if x k then (-1 : ℝ) else 1) := by
           refine Finset.sum_congr rfl fun x _ => ?_
-          rw [spinFlipN_diag_apply P x]
+          rw [spinFlipN_diag_apply P x]; rfl
         rw [h1, ← hP_re, ← Finset.sum_neg_distrib]
         conv_lhs => rw [← Equiv.sum_comp complE]
         refine Finset.sum_congr rfl fun x _ => ?_
         have hcc : complE (complE x) = x := complE.left_inv x
         rw [hcc]
         simp only [complE, Equiv.coe_fn_mk]
-        cases x k <;> norm_num
+        cases hxk : x k <;> simp [hxk]
       have hL_re : ∑ x : QN n, diagLOf n m x * (if x k then (-1 : ℝ) else 1) = 2 * m k := by
-        simp only [diagLOf, D]
+        simp only [diagLOf]
         have h1 : ∑ x : QN n, (2 / D * ∑ j : Fin n, m j * (if x j then (-1 : ℝ) else 1)) *
             (if x k then (-1 : ℝ) else 1) =
             (2 / D) * ∑ j : Fin n, m j *
@@ -250,7 +253,7 @@ theorem shifted_diag_frobenius_eq {n : ℕ} (P : MN n)
           simp_rw [Finset.mul_sum]
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun x _ => by ring
-      _ = 0 := by simp [hre_orth]
+      _ = 0 := by simp_rw [hre_orth]; simp
   -- Compute ∑ x, d x ^ 2 = (4 / D) * ∑ k, (m k - y k) ^ 2
   have hd_sq : ∑ x : QN n, d x ^ 2 = (4 / D) * ∑ k : Fin n, (m k - y k) ^ 2 := by
     have hd_eq : ∀ x : QN n, d x = (2 / D) * ∑ k : Fin n, (m k - y k) * (if x k then (-1 : ℝ) else 1) := by
@@ -306,7 +309,7 @@ lemma A_secN_one_eq_sum_sq {n : ℕ} (P : MN n) (hPH : Pᴴ = P)
       ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
       by_cases hjk : j = k
       · subst hjk; simp
-      · simp [Function.update_of_ne hjk, hjk]
+      · simp [hjk]
     rw [hfilt, Finset.card_singleton]
   have hzero_out : ∀ w ∈ Finset.univ.filter (fun w : WN n => pauliWeightN n w = 1),
       w ∉ WZ1 → ‖(P * pauliN n w).trace‖ ^ 2 = 0 := by
@@ -549,12 +552,12 @@ theorem thm1_shifted_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           Finset.univ.filter (fun j : Fin M => j.1 < k.1) := by
         intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
         by_contra hge
-        have h1le := h1 (Fin.mk_le_mk.mpr (Nat.le_of_not_lt hge))
-        dsimp only [Function.comp_apply] at h1le; linarith
+        have h1le : f (e₁ j) ≤ f (e₁ k) := h1 (show k ≤ j from Fin.le_def.mpr (Nat.le_of_not_lt hge))
+        linarith
       have hsub2 : Finset.univ.filter (fun j : Fin M => j.1 ≤ k.1) ⊆
           Finset.univ.filter (fun j : Fin M => f (e₁ k) < f (e₂ j)) := by
         intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
-        exact lt_of_lt_of_le hlt (h2 (Fin.mk_le_mk.mpr hj))
+        exact lt_of_lt_of_le hlt (h2 (show j ≤ k from Fin.le_def.mpr hj))
       have hle1 := Finset.card_le_card hsub1
       have hle2 := Finset.card_le_card hsub2
       rw [hgt (f (e₁ k))] at hle1
@@ -564,12 +567,12 @@ theorem thm1_shifted_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           Finset.univ.filter (fun j : Fin M => j.1 < k.1) := by
         intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
         by_contra hge
-        have h2le := h2 (Fin.mk_le_mk.mpr (Nat.le_of_not_lt hge))
-        dsimp only [Function.comp_apply] at h2le; linarith
+        have h2le : f (e₂ j) ≤ f (e₂ k) := h2 (show k ≤ j from Fin.le_def.mpr (Nat.le_of_not_lt hge))
+        linarith
       have hsub2 : Finset.univ.filter (fun j : Fin M => j.1 ≤ k.1) ⊆
           Finset.univ.filter (fun j : Fin M => f (e₂ k) < f (e₁ j)) := by
         intro j hj; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
-        exact lt_of_lt_of_le hgt' (h1 (Fin.mk_le_mk.mpr hj))
+        exact lt_of_lt_of_le hgt' (h1 (show j ≤ k from Fin.le_def.mpr hj))
       have hle1 := Finset.card_le_card hsub1
       have hle2 := Finset.card_le_card hsub2
       rw [← hgt (f (e₂ k))] at hle1
@@ -813,7 +816,9 @@ theorem thm1_shifted_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           ((Finset.univ.filter (fun i : QN n => hQh.eigenvalues i = 1)).card : ℝ) := by
         rw [Finset.card_filter]; push_cast
         refine Finset.sum_congr rfl fun i _ => ?_
-        rcases h01 i with h0 | h1 <;> simp [h0, h1]
+        rcases h01 i with h0 | h1
+        · simp [h0]
+        · simp [h1]
       rw [hsum_eq] at htr_sum; exact_mod_cast htr_sum
     have hs_le : s ≤ 2 ^ n := by
       rw [← hc1, ← hcardQN]; exact Finset.card_filter_le _ _
@@ -826,7 +831,9 @@ theorem thm1_shifted_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       have hneg : Finset.univ.filter (fun i : QN n => ¬ hQh.eigenvalues i = 0) =
           Finset.univ.filter (fun i : QN n => hQh.eigenvalues i = 1) := by
         ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        rcases h01 i with h0 | h1 <;> simp [h0, h1]
+        rcases h01 i with h0 | h1
+        · simp [h0]
+        · simp [h1]
       rw [hneg, hc1] at htot; omega
     have hker0 := hermitian_eig_count_eq_finrank_ker Q hQh 0
     rw [Complex.ofReal_zero, zero_smul, sub_zero] at hker0
@@ -1055,7 +1062,7 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
           | ⟨3, _⟩ => decide ((v.1 / 4) % 2 = 1), rfl⟩
       invFun := fun x =>
         ⟨(if x.1 1 then 1 else 0) + 2 * (if x.1 2 then 1 else 0) + 4 * (if x.1 3 then 1 else 0), by
-          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> omega⟩
+          cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide⟩
       left_inv := fun v => by fin_cases v <;> rfl
       right_inv := fun ⟨x, hx⟩ => by
         apply Subtype.ext; ext k
@@ -1069,7 +1076,8 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     intro v
     rw [Fin.sum_univ_four]
     unfold signedSum4
-    fin_cases v <;> simp [e8] <;> congr 1 <;> ring
+    fin_cases v <;> dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two] <;>
+      norm_num <;> congr 1 <;> ring
   -- Show G4_triple y a b c equals the sorted G(y) from Theorem 1
   set lam : Fin 8 → ℝ := fun i =>
     |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|
@@ -1184,6 +1192,7 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     linarith
   have hA1_eq : A_sec 1 P = ∑ k : Fin 4, m k ^ 2 := by
     rw [hA_eq 1]; exact A_secN_one_eq_sum_sq P hPH halign
+  dsimp only [lam] at hG_eq
   rw [hO_eq, ← hG_eq] at h2
   have hmul : β * (2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c) ≤
       β * (A_sec 1 P + A_sec 3 P) :=

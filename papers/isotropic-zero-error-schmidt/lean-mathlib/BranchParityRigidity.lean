@@ -60,7 +60,9 @@ private lemma orthoProj_offdiag_sq_le_mul_aux (Q : Matrix (Fin 16) (Fin 16) ℂ)
     have hy_in : y ∈ Finset.univ.erase x := Finset.mem_erase.mpr ⟨hxy.symm, Finset.mem_univ y⟩
     have hle : ‖Q x y‖ ^ 2 ≤ ∑ z ∈ Finset.univ.erase x, ‖Q x z‖ ^ 2 :=
       Finset.single_le_sum (f := fun z => ‖Q x z‖ ^ 2) (fun _ _ => sq_nonneg _) hy_in
-    rw [hrow, hax] at hle
+    rw [hrow] at hle
+    dsimp only at hle
+    rw [hax] at hle
     nlinarith [sq_nonneg ‖Q x y‖]
   · have hxpos : 0 < (Q x x).re := lt_of_le_of_ne hx0 (Ne.symm hax)
     let a : ℝ := (Q x x).re
@@ -258,7 +260,7 @@ theorem outside_pair_energy_Q_bound
     have hsum1 : ∑ i : Fin 2, (aF i + bF i) = x + y := Finset.sum_add_distrib
     simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, mul_one, hsum1] at hcs
-    norm_num at hcs
+    push_cast at hcs
     linarith
   have hsqE : (1 / 5 : ℝ) * (u + v) ^ 2 ≤ ∑ i : Fin 5, (aE i + bE i) ^ 2 := by
     have hcs := Finset.sum_mul_sq_le_sq_mul_sq (s := (Finset.univ : Finset (Fin 5)))
@@ -266,7 +268,7 @@ theorem outside_pair_energy_Q_bound
     have hsum1 : ∑ i : Fin 5, (aE i + bE i) = u + v := Finset.sum_add_distrib
     simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, mul_one, hsum1] at hcs
-    norm_num at hcs
+    push_cast at hcs
     linarith
   have hexpF : ∑ i : Fin 2, (aF i ^ 2 + bF i ^ 2 + 2 * cF i ^ 2) +
       2 * ∑ i : Fin 2, aF i * bF i - 2 * ∑ i : Fin 2, cF i ^ 2 =
@@ -323,7 +325,10 @@ theorem outside_pair_energy_Q_bound
     rw [hη_eq]
     have hprod : 0 ≤ (x + y) * (u + v) := mul_nonneg (add_nonneg hx0 hy0) (add_nonneg hu0 hv0)
     have hsq1 : 0 ≤ (x + y) ^ 2 := sq_nonneg _
-    nlinarith
+    have hid : (4 / 5 : ℝ) * ((x + y) + (u + v)) ^ 2 -
+        ((1 / 2) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2) =
+        (3 / 10) * (x + y) ^ 2 + (8 / 5) * ((x + y) * (u + v)) := by ring
+    linarith only [hid, hprod, hsq1]
   exact le_trans hmain1 h2
 
 /-! ## Section 2: Sharper transverse row deficit and Theorem 1 -/
@@ -1106,7 +1111,9 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
             ∑ x ∈ Finset.univ \ S5, (M * p x - p x * score x) :=
           Finset.sum_congr rfl fun x _ => by ring
         rw [h1, Finset.sum_sub_distrib, ← Finset.mul_sum]
-      linarith
+      have hM : M * (5 - ∑ x ∈ S5, p x) = M * ∑ x ∈ Finset.univ \ S5, p x := by
+        rw [← hp_split]; ring
+      linarith only [hA, hB, hsum_split, hM]
     have h1 : 0 ≤ ∑ x ∈ S5, (1 - p x) * (score x - M) :=
       Finset.sum_nonneg fun x hx => mul_nonneg (by linarith [hp1 x]) (by linarith [hS5_ge x hx])
     have h2 : 0 ≤ ∑ x ∈ Finset.univ \ S5, p x * (M - score x) :=
@@ -1141,7 +1148,6 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
         ← Finset.mul_sum, ← Finset.mul_sum]
   have hs_S5 : ∑ x ∈ S5, s x = 36 := by
     simp [S5, s, zVec, cubeBit]
-    norm_num
   have hpt_gap : ∀ x : Fin 16,
       (if x ∈ S5 then (1 - p x) * s x else -p x * s x) ≥
       (if x ∈ S5 then 4 * (1 - p x) else

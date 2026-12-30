@@ -32,10 +32,10 @@ namespace IsotropicZeroErrorSchmidt.ParityCorner
 
 /-! ## Section 1: Pure Real-Algebraic Bounds (Cross Term & `h ≤ 1/4` Triangle Bounds) -/
 
+set_option maxHeartbeats 800000 in
 /-- **Section 1a (Cross-term bound)**:
 For `0 ≤ δ ≤ h`, `p_m = h - δ`, and `0 ≤ w ≤ min(p_m, δ)`,
 `2 √((δ - w) δ p_m) + 2 δ √w ≤ (11 / 8) h √h`. -/
-set_option maxHeartbeats 800000 in
 theorem cross_term_bound (h δ w : ℝ)
     (hh : 0 ≤ h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h)
     (hw0 : 0 ≤ w) (hwp : w ≤ h - δ) (hwδ : w ≤ δ) :
@@ -176,7 +176,7 @@ theorem cross_term_bound (h δ w : ℝ)
       have hV_sq : V ^ 2 ≤ 8 * t * (1 - t) * (3 * t - 1) := by
         have hr1 : Real.sqrt ((2 * t - 1) * t * (1 - t)) =
             Real.sqrt ((2 * t - 1) * t) * Real.sqrt (1 - t) :=
-          Real.sqrt_mul (by nlinarith)
+          Real.sqrt_mul (by nlinarith : 0 ≤ (2 * t - 1) * t) (1 - t)
         have hVeq : V = 2 * Real.sqrt (1 - t) * (Real.sqrt ((2 * t - 1) * t) + t) := by
           dsimp only [V]; rw [hr1]; ring
         rw [hVeq, mul_pow, mul_pow, Real.sq_sqrt h1mt_nn]
@@ -196,7 +196,8 @@ theorem cross_term_bound (h δ w : ℝ)
         linarith
       have hV_le : V ≤ 11 / 8 := by nlinarith [hV_sq, hcubic, hV_nn]
       linarith [hstep_u, hV_le]
-  exact mul_le_mul_of_nonneg_right hnorm_le (by positivity)
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_right hnorm_le (mul_nonneg hh (Real.sqrt_nonneg h))
 
 /-- **Section 1b (`h ≤ 1/4` triangle-inequality bounds for `E_4` and `E_o`)**:
 For `0 ≤ δ ≤ h ≤ 1/4`, `p_m = h - δ`, and `0 ≤ lam ≤ δ^2`:
@@ -279,10 +280,15 @@ theorem triangle_E4_Eo_bounds (h δ lam : ℝ)
         Real.sq_sqrt (by nlinarith)
       have hrt_le : Real.sqrt (h + (1 / 4 : ℝ) * h ^ 2 - b) * Real.sqrt b ≤
           Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) * h := by
-        rw [← Real.sqrt_mul (by nlinarith)]
-        conv_rhs => rw [← Real.sqrt_sq hh0]
-        rw [← Real.sqrt_mul (by nlinarith)]
-        exact Real.sqrt_le_sqrt hprod_le
+        calc Real.sqrt (h + (1 / 4 : ℝ) * h ^ 2 - b) * Real.sqrt b
+            = Real.sqrt ((h + (1 / 4 : ℝ) * h ^ 2 - b) * b) :=
+              (Real.sqrt_mul (by nlinarith) _).symm
+          _ ≤ Real.sqrt ((h - (3 / 4 : ℝ) * h ^ 2) * h ^ 2) :=
+              Real.sqrt_le_sqrt hprod_le
+          _ = Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) * Real.sqrt (h ^ 2) :=
+              Real.sqrt_mul (by nlinarith) _
+          _ = Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) * h := by
+              rw [Real.sqrt_sq hh0]
       nlinarith
     have hRHS_nn : 0 ≤ Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) + h := by positivity
     have hMid_le : Real.sqrt (h + (1 / 4 : ℝ) * h ^ 2 - b) + Real.sqrt b ≤
@@ -333,7 +339,8 @@ lemma trace_conjTranspose_mul_norm_le (A B : M4) :
   rw [hA, hB] at h2
   have hsq : ‖∑ p : Q4 × Q4, star (A p.1 p.2) * B p.1 p.2‖ ^ 2 ≤
       (∑ p : Q4 × Q4, ‖A p.1 p.2‖ * ‖B p.1 p.2‖) ^ 2 := by
-    nlinarith [norm_nonneg (∑ p : Q4 × Q4, star (A p.1 p.2) * B p.1 p.2), h1]
+    rw [sq, sq]
+    exact mul_self_le_mul_self (norm_nonneg _) h1
   exact le_trans hsq h2
 
 /-- For any two PSD matrices `U = Gᴴ G` and `V = Hᴴ H`:
@@ -376,9 +383,9 @@ lemma trace_mul_psd_bounds (G H : M4) :
   rw [← hsNormSq_eq_trace_re G, ← hsNormSq_eq_trace_re H]
   exact ⟨hnn, hub⟩
 
+set_option maxHeartbeats 600000 in
 /-- Single-site Pauli algebra on site `k`: for any `u1, u2, u3 : ℝ`,
 `H = u1 X_k + u2 Y_k + u3 Z_k` satisfies `Hᴴ = H` and `H * H = (u1^2 + u2^2 + u3^2) • 1`. -/
-set_option maxHeartbeats 600000 in
 lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     let H : M4 := (u1 : ℂ) • pauliSiteN 4 k 1 + (u2 : ℂ) • pauliSiteN 4 k 2 +
       (u3 : ℂ) • pauliSiteN 4 k 3
@@ -410,7 +417,7 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     rw [hmul]
     refine Finset.prod_congr rfl fun j _ => ?_
     by_cases hjk : j = k
-    · subst hjk; simp [Matrix.mul_apply]
+    · subst hjk; simp
     · simp only [hjk, ↓reduceIte, Function.update_of_ne hjk, Fintype.sum_bool]
       cases x j <;> cases y j <;> simp [pauli1]
   have hsq1 : pauliSiteN 4 k 1 * pauliSiteN 4 k 1 = 1 := by
@@ -454,7 +461,10 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     intro a b hab
     rw [h1sq a b, h1sq b a]
     ext x y
-    simp only [Pi.add_apply, Matrix.zero_apply]
+    change (∏ j : Fin 4,
+        if j = k then (pauli1 a * pauli1 b) (x j) (y j) else if x j = y j then (1 : ℂ) else 0) +
+      (∏ j : Fin 4,
+        if j = k then (pauli1 b * pauli1 a) (x j) (y j) else if x j = y j then (1 : ℂ) else 0) = 0
     have h1 : (pauli1 a * pauli1 b) (x k) (y k) + (pauli1 b * pauli1 a) (x k) (y k) = 0 := by
       rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
         simp only [Matrix.mul_apply, Fintype.sum_bool] <;>
@@ -536,7 +546,7 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
   rw [← hsNormSq_eq_trace_re N]
   by_cases hr0 : r2 = 0
   · rw [hr0]; exact sq_nonneg _
-  · have hr_nn : 0 ≤ r2 := by dsimp only [r2]; positivity
+  · have hr_nn : 0 ≤ r2 := add_nonneg (add_nonneg (sq_nonneg u1) (sq_nonneg u2)) (sq_nonneg u3)
     have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
     nlinarith
 
@@ -888,11 +898,11 @@ lemma Z0Z1_add_site_eq (k : Fin 4) (hk : k = 2 ∨ k = 3) (a : Fin 4) :
   rw [hfac]
   cases x 0 <;> cases x 1 <;> simp <;> ring
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 2b (Direct three-body lower bound from `P_{00}` and `P_{33}`)**:
 For any rank-five Hermitian orthogonal projector `P`, locally `Z`-aligned with
 `m k = ((P * Z_k).trace).re` and `h = (8 - (m 0 + m 1)) / 2`,
 `max 0 (m 2 - 2 * h) ^ 2 + max 0 (m 3 - 2 * h) ^ 2 ≤ A_sec 3 P`. -/
-set_option maxHeartbeats 800000 in
 theorem direct_A3_lower_bound (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) :
     let m : Fin 4 → ℝ := fun k => ((P * pauliSiteN 4 k 3).trace).re
@@ -1009,7 +1019,8 @@ theorem direct_A3_lower_bound (P : M4)
           (2 : ℂ) * (P * ((cornerP0 + cornerPmm) * pauliSiteN 4 k 3)).trace := by
         rw [h1, mul_smul_comm, Matrix.trace_smul, smul_eq_mul]
       rw [mul_add, Matrix.trace_add] at h2
-      rw [h2]; congr 1
+      rw [h2]
+      apply congrArg ((2 : ℂ) * ·)
       have ht0 : (G0ᴴ * G0 * pauliSiteN 4 k 3).trace =
           (cornerP0 * pauliSiteN 4 k 3).trace - (P * cornerP0 * pauliSiteN 4 k 3).trace := by
         rw [hG0, Matrix.mul_assoc cornerP0, hcomm0 k hk 3,
@@ -1120,7 +1131,7 @@ lemma Z0_sub_Z1_apply (x y : Q4) :
   rw [Matrix.sub_apply, hZ 0, hZ 1]
   by_cases hxy : x = y
   · subst hxy; clear hZ; simp only [↓reduceIte, isBlk01, isBlk10]
-    cases x 0 <;> cases x 1 <;> norm_num
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp [hx0, hx1]
   · simp [hxy]
 
 end IsotropicZeroErrorSchmidt.ParityCorner

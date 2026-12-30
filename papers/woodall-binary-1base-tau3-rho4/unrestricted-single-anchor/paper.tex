@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Unrestricted single-anchor extensions of dijoin packings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Unrestricted single-anchor extensions of dijoin packings\\\large A monotone multicolour exchange for Woodall's conjecture}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an extension theorem for every integer $k\ge2$: attach arbitrarily many new source vertices to an existing $k$-dijoin-packed block by sinks of indegree $k$, each with at least one neighbour in the old block and with at least $k$ distinct incident sinks at each new source. There is a packing of $k$ disjoint dijoins of the enlarged graph. No constraint on the number of old neighbours per sink, their distribution, or the new-source block size is needed. The proof uses a multicolour owner-to-tail exchange whose reachability potential strictly increases. It also gives a polynomial-time construction and explicit examples requiring arbitrarily long exchanges within this rule. This settles the sink-regular bipartite family with a universal source; general Woodall remains open.
+\end{abstract}
+
+\section{The extension theorem}
+A dijoin of a weakly connected digraph is a set of arcs meeting every nonempty directed cut. Equivalently, adding the reverses of all its arcs makes the digraph strongly connected: a failure of strong connectivity gives a nontrivial source component and hence a missed directed cut. We use the reversal of this augmented digraph, which has the same strong components.
+
+\begin{theorem}[Unrestricted anchor]\label{thm:main}
+Let $k\ge2$. Suppose a nonempty weakly connected base digraph on vertices $P$ has $k$ pairwise disjoint dijoins (a single vertex is allowed). Add a finite set $X$ of new sources and a nonempty set $T$ of new sinks, with precisely $k$ incoming arcs at each $t\in T$, all from $P\cup X$. At least one incoming arc at each sink has tail in $P$. The incoming arcs from $X$ have pairwise distinct tails at each sink, and every $x\in X$ has at least $k$ incident new sinks. Then the enlarged graph has $k$ pairwise disjoint dijoins; its minimum nonempty dicut has size $k$. The base packing need not be changed.
+\end{theorem}
+
+A sink with no new-source neighbour causes no difficulty: its $k$ arcs can receive distinct colours and it joins the base in every augmented digraph. For the proof, contract the already strong base to a point $p$. At a new sink, allocate its $k$ incoming arcs bijectively to the $k$ colours. For a fixed colour, call the tail of the allocated arc its \emph{owner}. The reversed augmented graph has reachability on source vertices equivalent to the digraph with arcs from the owner to every tail at that sink. We call a colour owned in the base a \emph{tail colour} of the row. Every row has at least one tail colour; several base arcs may share a vertex, but the arc assignments remain distinct.
+
+\begin{lemma}[Initial allocation]\label{lem:init}
+There is an allocation in which every $x\in X$ owns at least one row of every colour.
+\end{lemma}
+\begin{proof}
+Consider the bipartite incidence graph between rows and new sources. Split each new source into clones with $k$ incident rows each and at most one remainder clone. The clones have degree at most $k$, as do the rows (in fact at most $k-1$). K\"onig's line-colouring theorem properly colours the incidence edges with $k$ colours. A full-degree clone sees every colour, as required. Complete each row to a bijection by arbitrarily assigning its missing colours to its old-base arcs.
+\end{proof}
+
+\section{Repair by a multicolour chain}
+For each colour $a$, let $R_a$ be the vertices of $X\cup\{p\}$ reachable from $p$ in the owner digraph. By Lemma~\ref{lem:init}, each new source has an owner row in every colour and therefore reaches $p$. Thus all colour digraphs are strong exactly when every $R_a$ is full. We will preserve the owner condition while increasing $\sum_a |R_a|$.
+
+Fix a deficient colour $c$ and put $U=X\setminus R_c$. Every row incident to $U$ is owned in colour $c$ by a member of $U$: otherwise a reachable owner would reach a vertex of $U$. Write $N(U)$ for these rows. Counting new incidences gives
+\[
+ k|U|\le \sum_{x\in U}d(x)\le(k-1)|N(U)|,
+\]
+so $|N(U)|>|U|$. Since each such row has exactly one owner in colour $c$, there is an $x\in U$ owning at least two rows in colour $c$. Moreover no row incident to $x$ has $c$ as a tail colour.
+
+Form an auxiliary digraph on the $k$ colours: include an edge $a\to b$ for every row incident to $x$ whose colour-$a$ owner is $x$ and whose colour $b$ is a tail colour; label the edge by the row. Each colour has at least one outgoing edge, since $x$ owns a row of every colour. Define a colour to be \emph{repeated} if it is a tail colour of at least two distinct rows incident to $x$.
+
+\begin{lemma}[Existence of a short repair chain]
+A repeated colour can be reached from $c$ in the auxiliary digraph by a simple colour path of length at most $k-1$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the set of colours reachable from $c$. Choose one owner row of $x$ for each colour in $S$, and one tail colour at each chosen row. Chosen rows are distinct: the incoming arc from $x$ in a given row has just one colour. By closure, each chosen tail colour belongs to $S$. None equals $c$, since $x$ is unreachable in colour $c$. There are $|S|$ chosen rows and at most $|S|-1$ possible tail colours, so a repeated colour lies in $S$. Delete cycles from any path to it.
+\end{proof}
+
+Write the path as $c=a_0,a_1,\ldots,a_\ell=d$, with distinct colours and edge rows $t_0,\ldots,t_{\ell-1}$. The rows are distinct because their owners at $x$ have different colours. At each $t_i$, exchange the assignments of colours $a_i$ and $a_{i+1}$. This is a legal simultaneous set of row-wise transpositions. In colour $c$, $x$ loses one of at least two owner rows; in each intermediate colour it gains the previous row and loses the following row; in the final colour $d$ it gains one owner row. No other new-source owner count changes.
+
+Compare old and new reachability:
+\begin{itemize}
+\item In colour $c$, only an old owner $x\notin R_c$ is replaced by $p$. No old reachable vertex can be lost; $x$ is newly reachable using $t_0$.
+\item In colour $a_i$ ($1\le i<\ell$), the previous row changes from a tail to an $x$-owned row, and the following row changes from an $x$-owned row to a tail. The new tail reaches $x$ and all tails of the following row; $x$ reaches $p$ and every tail of the previous row. Consequently every old outgoing arc from $p$ or $x$ in either modified row is replaced by a directed walk with the same ends.
+\item In colour $d$, the final row changes from a tail to an $x$-owned row. Some other row incident to $x$ still has tail colour $d$, since $d$ is repeated and no earlier exchange removes colour $d$ from any row. This yields a new path $p\to x$, then $x$ reaches all tails of the final row. All old reachability from $p$ is retained.
+\end{itemize}
+Every other colour is unchanged. The potential strictly increases, and is bounded by $k(|X|+1)$, so there are at most $k|X|$ repairs. Every head still reaches the base, hence all final colour digraphs are strong. Expanding the strong base and restoring the sink vertices preserves strong connectivity (each restored sink is linked in both directions via its selected owner). This proves Theorem~\ref{thm:main}; the cut into any new sink gives the matching upper bound. The construction uses only bipartite edge colouring, directed reachability and breadth-first search on $k$ colours, with at most $k-1$ swaps per repair, so it is polynomial time.
+
+\section{Consequences and verification}
+\begin{corollary}
+Let $D$ be a simple bipartite digraph oriented from sources to sinks, with all sinks of indegree $k\ge2$ and a source adjacent to every sink. If all sources have degree at least $k$, then the packing number of $D$ equals its minimum dicut size $k$.
+\end{corollary}
+Use that source as the singleton base. The condition is weaker than source--sink connectivity, which would require \emph{every} source to be adjacent to every sink. For example, with $n\ge k$ ordinary sources on a cycle, add two distinct sinks for each cyclic $(k-1)$-window, each adjacent to that window and the universal source. The ordinary degrees are $2(k-1)$ and no ordinary source is universal. Further, the theorem can be applied successively to arbitrary already packed bases, preserving all earlier assignments. It also applies if a larger sink contains a chosen set of exactly $k$ arcs satisfying the hypotheses, with unused arcs assigned arbitrarily afterwards; no general existence of such a selection is claimed.
+
+The exchange length can be unbounded as $k$ varies. For $L\ge2$ let $k=2L+1$. At a distinguished new source $x$ arrange the owner-to-tail graph as two internally disjoint directed paths of length $L$ from colour $0$ to a common end $d$, plus the two-cycle between $d$ and the last unused colour. For each edge create a distinct row containing $x$, $k-2$ fixed other heads and one base arc; assign the edge's first colour to $x$, the second to the base, and the remaining colours bijectively to the other heads. Add rows avoiding $x$, containing $k-1$ other heads, with all nonzero colours as tails in turn and cyclically permuted head assignments. This ensures each other head owns every colour, no row has tail colour $0$, and $x$ owns two rows in colour $0$. Exactly the common end is repeated, and its shortest colour path from $0$ has length $L$. This is a lower bound on this specified local repair rule, not on arbitrary global recolourings.
+
+The accompanying exact Python verifier constructs clone edge colourings and checks every repair for monotone reachability and preservation of every owner count. It includes 3,371 graphs, 209,259 sink rows, 33,869 final strong colours and 311 repairs; 5,701 initial reachability deficits are eliminated. In seven deliberately constructed tests with $k=5,7,\ldots,17$, the first shortest owner-to-repeated-tail route has length $2,3,\ldots,8$ respectively; no one-swap repair is available for the chosen $x$. Another 352 full original seed-plus-extension graphs verify forward and reverse augmented reachability without relying on contraction (22,046 rows, 2,464 strong colours, 1,885,322 augmented arcs). The finite tests supplement, not replace, the proof.
+
+\paragraph{Scope and prior work.}
+The known source--sink-connected and series-parallel cases and the $k=2$ case are credited to Schrijver, Feofiloff--Younger, Lee--Wakabayashi and classical strong orientations. Abdi--Cornu\'ejols--Zambelli's sink-regular reduction and rounded-factor framework are the relevant general background. A recently published balanced single-sink interface theorem has a different capped-piece gluing hypothesis. Our conclusion is a restricted, explicit anchor extension, not Guenin's more general supersource/supersink DAG conjecture, a weighted packing theorem, or a proof of unrestricted Woodall. Anchor tails may be arbitrarily distributed, but incoming incidences from a particular new source into a row must be distinct. No Lean formalization or external peer review is asserted. AI assistance: OpenAI dot; preceding joint Woodall work with Google Gemini is credited in the parent project's records.
+
+\begin{thebibliography}{9}
+\bibitem{woodall} D. R. Woodall, A minimax theorem for directed graphs, 1978; \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Other/WoodallConjecture/}{public formulation}.
+\bibitem{fy} P. Feofiloff and D. H. Younger, Directed cut transversal packing for source-sink connected graphs, 1987.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols and M. Zlatin, On packing dijoins in digraphs and weighted digraphs, \href{https://doi.org/10.1137/22M1506511}{SIAM J. Discrete Math.}
+\bibitem{flip} A. Abdi, G. Cornu\'ejols and G. Zambelli, Arc connectivity and submodular flows in digraphs, \href{https://doi.org/10.1007/s00493-024-00108-0}{Combinatorica (2024).}
+\bibitem{quarter} Peng and Wu, A universal quarter bound for packing dijoins, \href{https://hexagonmath.org/pdf/2612.01911v1}{preprint (2026).}
+\bibitem{balanced} Balanced single-sink interfaces, \href{https://itsdavis.com/solved-conjectures/results/woodall-balanced-sink-interfaces/proof/}{public proof (2026).}
+\end{thebibliography}
+\end{document}

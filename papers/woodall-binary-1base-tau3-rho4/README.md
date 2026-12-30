@@ -281,4 +281,9 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 
 [Proof and exact verification](irregular-two-bridge-extensions/). New local BKW list-edge coloring with one dummy vertex allows arbitrary variable tail counts and nonregular head omission patterns under the stated row/column bounds, with already-strong predecessors. Regular missing counts a,b satisfy a+b<k, including equal a with k≥2a+1. Recursively extend seed blocks and freely add further nonempty-sided bridges. 11,560 bridge pairs (6,372 irregular), 64,952 strong colors, 7,284,089 contracted arcs; 320 full macrographs, 30,087 sink bijections and 2,080 full strong contractions. General Woodall remains open; E/89 retained (23/22/15/17/6/6), no Lean.
 
+## December 31 — Unrestricted single-anchor extension
+
+[Proof and exact verification](unrestricted-single-anchor/). Any k≥2, arbitrary number of new heads, each new sink of indegree k with an anchor neighbour and distinct new-source neighbours, each new head degree≥k. No tail counts or omission constraints. Multicolour owner-to-repeated-tail path makes all colours strong without altering the base; polynomial, at most k|X| repairs. Includes all sink-regular simple bipartite graphs with a universal source. Exact 3,371 graphs/209,259 sinks/33,869 colours, 311 repairs, and seven depth-2..8 cases; 352 full original-graph seed extensions with 2,464 strong colours. General Woodall still open, no Lean. Parent E/89 retained.
+
+
 

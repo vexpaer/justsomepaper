@@ -1,0 +1,10 @@
+# Mathematical audit
+
+- Initial owner assignment: proper k-edge colouring of the incidence graph after degree-k clone splitting, completion by unused colours on the actual old-base arcs. Counts checked explicitly.
+- Deficient colour: every row incident to an unreachable head is owned in the same colour by an unreachable head. The incidence bound k|U| ≤ (k−1)|N(U)| gives a multiply owning head x.
+- Colour graph: each colour has an x-owned row and at least one tail colour therein. Chosen owner rows are distinct across colours because the incidence from x appears only once per row. No reachable-path destination is c as c is never a tail at x. Pigeonhole forces a reachable repeated tail. The chain is simple, so swapped rows are distinct and the final colour's other tail survives.
+- Swap invariant: deficient colour gains x; intermediates preserve reachability through the new tail row and previous newly x-owned row; terminal colour retains a separate tail reaching x. All owner counts stay positive. Strict potential descent of total deficit; at most k|X| chains.
+- Explicit chain-length construction has two disjoint branches to a common repeated tail and a final two-cycle; shortest path L within the chosen-head exchange rule for k=2L+1. Does not purport to establish global recolouring lower bound.
+- All finite checks exact reachability and Python integer/set operations, no floating-point optimization. Independent full-digraph forward and reverse BFS checks restore actual anchor vertices, sinks and selected reverse arcs; paper proof is not inferred from tests.
+- PDF first page and metadata author Ximing Wang; 4 rendered pages checked.
+- OWL policy v1.3 re-evaluation: parent components difficulty 23, originality 22, importance 15, reach 17, history/attention 6, method innovation 6 (total 89), E provisional retained. The new closure is a reusable structural theorem but does not justify the O gate for general Woodall. No new O entry, Lean or external verification. Anchor-tail distinctness and all hypotheses retained.

@@ -82,3 +82,6 @@ December 31: [Free terminal row completion](free-terminal-row-packings/PRIORITY.
 
 December 31: [Irregular two-bridge extension](irregular-two-bridge-extensions/PRIORITY.md), new dummy-vertex application of BKW (1997), arbitrary nonregular omissions and general seed recursion. Prior Woodall families credited; provisional scope only.
 
+December 31: [Unrestricted single-anchor extension](unrestricted-single-anchor/PRIORITY.md). Monotone colour-chain removes prior tail multiplicity restriction; targeted comparison with SSC, ACZ, Guenin and balanced single-sink interfaces; provisional new restricted scope only.
+
+

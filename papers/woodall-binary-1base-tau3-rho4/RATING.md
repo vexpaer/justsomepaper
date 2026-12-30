@@ -154,4 +154,7 @@ December 31: [Condensation and anchor holonomy](condensation-anchor-holonomy/AUD
 
 [Proof and exact verification](irregular-two-bridge-extensions/). New local BKW list-edge coloring with one dummy vertex allows arbitrary variable tail counts and nonregular head omission patterns under the stated row/column bounds, with already-strong predecessors. Regular missing counts a,b satisfy a+b<k, including equal a with k≥2a+1. Recursively extend seed blocks and freely add further nonempty-sided bridges. 11,560 bridge pairs (6,372 irregular), 64,952 strong colors, 7,284,089 contracted arcs; 320 full macrographs, 30,087 sink bijections and 2,080 full strong contractions. General Woodall remains open; E/89 retained (23/22/15/17/6/6), no Lean.
 
+December 31: [Unrestricted single-anchor extension](unrestricted-single-anchor/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6); arbitrary k≥2 and distinct new-source incidences, no tail bound, monotone multicolour repair verified, no general Woodall, Lean or new O.
+
+
 

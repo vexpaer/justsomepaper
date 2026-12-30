@@ -1,0 +1,3 @@
+# Scope and priority
+
+Prior spin-flip and Pauli sector-length tools, Hermitian spectral rearrangement, and the preceding branch-parity and two-sided resolvent results are reused and credited. Shor–Laflamme arXiv:quant-ph/9610040 and Wyderka–Gühne arXiv:1905.06928 give prior sector-length frameworks; scoped search did not locate the exact rank-clipping/diagonal-envelope/combined restriction. Cao's accepted independent partial result #14740 (https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) is not this result. The rational coefficients are unchanged from the previous paper; new proof is a profile tightening, not a claim of global positivity or rank-five endpoint closure. Priority provisional; no Lean, external expert review or new O result.

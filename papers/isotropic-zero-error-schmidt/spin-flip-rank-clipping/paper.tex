@@ -1,0 +1,101 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Spin-Flip Rank Clipping and Improved Two-Sided Support Bounds for Four Isotropic Pairs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Spin-Flip Rank Clipping and Improved Two-Sided Support Bounds for Four Isotropic Pairs}}
+\begin{document}\maketitle
+\begin{abstract}
+We derive a rank-dependent lower bound on the higher odd Pauli sectors of an arbitrary multiqubit projector in terms of its aligned one-body biases. For four-qubit rank-five projectors a separate exact diagonal argument proves $A_1-A_3\le34$. Combining these with the preceding parity bound yields a rigorously certified signed profile inequality. Applied to the rational resolvent witness of the prior supplement, it increases the necessary probability of simultaneous two-sided support obstruction at equal fidelity $0.7476$ from $12.2\%$ to over $13.58\%$. These necessary conditions do not resolve the unrestricted four-copy rank-five threshold.
+\end{abstract}
+
+\section{An odd-sector spectral rank constraint}
+Let $P$ be a rank-$r$ orthogonal projector on $n$ qubits, $D=2^n$, and write $A_j(P)=\sum_{\mathrm{wt}(W)=j}|\tr(PW)|^2$ using unnormalized Hermitian Pauli words. Set $O=\sum_{j\text{ odd}}A_j$. By local conjugation align its one-body coefficients $m_i$ on the $Z$ axes, so $A_1=\|m\|^2$. List the $D/2$ nonnegative paired magnitudes $\lambda_1\ge\dots\ge\lambda_{D/2}$ of the signed sums $\sum_i m_i(-1)^{x_i}$; each computational complement pair contributes one magnitude, allowing zero and multiplicities.
+\begin{theorem}
+With $r'=\min(r,D-r)$ one has
+\[
+ O-A_1\ge\frac2D\left(\sum_{i>r'}\lambda_i^2+
+ \sum_{i\le r'}(\lambda_i-D/2)_+^2\right). \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Use the spin flip $\widetilde P$ and put $X=P-\widetilde P$, $L=(2/D)\sum_i m_iZ_i$. The odd Pauli expansion gives $\|X-L\|_F^2=(4/D)(O-A_1)$. The difference of projectors has operator norm at most one and rank at most $2r'$ (complementation gives the alternative bound). Spin flip maps $X$ to $-X$, so its nonzero eigenvalues are paired as $s_i,-s_i$, with $0\le s_i\le1$ and at most $r'$ pairs. For fixed eigenvalues the Hermitian trace rearrangement inequality minimizes the squared distance to $L$ by pairing ordered eigenvalues. Allowing any such $s_i$, the optimal list is obtained by retaining the largest $r'$ magnitudes $2\lambda_i/D$, clipping at one, and setting the others to zero. Its squared residual is $8/D^2$ times the parenthesized sum, proving (1). We do not assume every clipped list is realized by an actual projector.
+\end{proof}
+This uses rank rather than only the norm cap of the odd part, and applies whether $n$ is even or odd.
+
+\section{A rank-five diagonal odd-sector envelope}
+\begin{lemma}
+Every four-qubit trace-five positive contraction, expressed in its locally aligned one-body axes, satisfies $A_1-A_3\le34$.
+\end{lemma}
+\begin{proof}
+For each of the eight computational complement pairs choose the label of larger diagonal entry and let $d_x\in[0,1]$ be the difference between its diagonal entry and the complementary entry. Then $\sum_x d_x\le5$. Let $z_x=((-1)^{x_i})_i$ and $m=\sum d_x z_x$. The eight odd diagonal Pauli characters on one representative per complement pair form an orthogonal sign matrix, up to column sign flips. Thus the sum of the four diagonal weight-three squares is $8\sum d_x^2-\|m\|^2$. The full $A_3$ is at least this sum, so
+\[
+ A_1-A_3\le2\|m\|^2-8\sum_x d_x^2
+ =4\sum_{x<y}d_xd_y (z_x\cdot z_y).
+\]
+For each choice of eight representatives choose a maximizer of this quadratic on the indicated box with the fewest fractional coordinates. If the sum constraint is slack, any interior coordinate may be decreased to zero without changing the objective: it enters affinely and at an interior maximizer its slope vanishes. If the sum equals five, a single fractional coordinate is impossible. For two fractional coordinates with $z_x\cdot z_y\le0$, vary them in opposite directions: the objective is convex or affine along the interval, so an endpoint attains a maximum and reduces the fractional count. Hence every pair of fractional labels must be adjacent in the four-cube (their dot product is positive and representatives have no complements). The cube is triangle-free, so there are at most two fractional labels. In the two-label case there are four full coordinates, and the adjacent fractional weights sum to one.
+
+The exact finite verifier enumerates all 3,489 possible full supports of size at most five without complementary pairs, and all pairs of adjacent fractional labels outside each four-element full support, excluding complementary labels. It compares the resulting univariate quadratics at endpoints and any internal maximum. There are 18,240 such point comparisons. The maximum is 34, attained by the diagonal pattern with full labels $0,1,2,3$ and weights $1/2,1/2$ at $4,5$ (binary encoding). The contraction envelope is exact; its attainment need not be an actual rank-five projector.
+\end{proof}
+
+\section{Certified combined profile inequality}
+Use $n=4,r=5$, and put
+\[
+ \beta=434515/388476,\qquad \gamma=3672157/648000.
+\]
+\begin{theorem}
+Every four-qubit rank-five orthoprojector obeys
+\[
+                 A_1-\beta A_3-\gamma A_4\le 3308/100.\tag{2}
+\]
+\end{theorem}
+\begin{proof}
+Order aligned biases $m_1\ge m_2\ge m_3\ge m_4\ge0$. The preceding diagonal hypersimplex argument gives $a=\sum m_i^2\le36$. Moreover $\sum_{i=1}^j m_i\le5,8,9,12$ for $j=1,2,3,4$, respectively, by the sums of the five largest eigenvalues of $Z_1+\cdots+Z_j$. Let $q=\sqrt{A_4}$. The previous branch-parity rigidity inequality is
+\[
+ a\le856/25+(32/25)q+(18/25)q^2,\qquad \sum_i m_i\le9+q.\tag{3}
+\]
+For the second inequality, put $t=|\tr(PZ_1Z_2Z_3Z_4)|\le q$. For $t\le3$, even and odd parity masses are $(5\pm t)/2$ in some order. Their largest scores for $\sum_i Z_i$ are respectively $4,0,\ldots,0$ and $2,2,2,2,\ldots$, giving $\sum_i m_i\le9+t$; for $t\ge3$ the universal prefix bound 12 suffices. This is the prior parity prefix bound. Equation (1) specializes to $A_3\ge G(m)$ with
+\[
+ G(m)=\frac18\left(\sum_{i=6}^8\lambda_i^2+\sum_{i=1}^5(\lambda_i-8)_+^2\right).
+\]
+The diagonal envelope also gives $A_3\ge a-34$. The following exact dyadic box certificate covers the entire four-variable region, including boundaries and ties; it does not assume a numerical optimizer.
+
+Start with $[0,5]^4$; propagate order and prefix constraints by interval endpoints. Remove boxes excluded by these constraints or $a\le36$. For any remaining closed box, let $a_-,a_+$ be lower and upper bounds from the squared endpoints (upper capped at 36). For each of eight signed representatives, compute its linear sum interval and its smallest possible absolute value; sort these eight lower magnitudes. Expression $G$ is coordinatewise nondecreasing in the sorted magnitudes, so the same expression evaluated on these lower magnitudes is a valid $G_-$. Let $q_-$ be the largest dyadic test value, capped at two, satisfying the right side of (3) at most $a_-$, or zero if none; also maximize this lower bound with the sum of the lower bias endpoints minus nine and zero. Then $A_4\ge q_-^2$ because (3) is increasing in $q\ge0$. For any rational $\theta\ge0$ with $\gamma>18\theta/25$, completing a scalar square in (3) also implies
+\[
+ a-\gamma A_4\le(1-\theta)a+
+ \frac{856\theta}{25}+\frac{(32\theta/25)^2}{4(\gamma-18\theta/25)}.
+\]
+Bound the remaining $a$ by its appropriate endpoint according to the sign of $1-\theta$. Taking the minimum of these upper bounds and $a_+-\gamma q_-^2$, then subtracting $\beta G_-$, gives one certified upper bound for (2). The independent bound from $A_3\ge a-34$ is $34\beta+(1-\beta)a_--\gamma q_-^2$. A box is closed if any bound is at most $3308/100$. Otherwise bisect its widest coordinate at a dyadic midpoint (both children include the midpoint).
+
+The Python certificate uses denominator $16384$ and rational candidate tangents. It closes the initial box after 606,601 nodes (302,292 spectral, 786 direct, and 223 diagonal leaves). A separate C++ implementation, with denominator $32768$, omits the tangent bounds entirely and uses the direct endpoint bounds only; it independently closes all 3,801,087 nodes (1,899,201 spectral, 414 diagonal, 927 direct, 2 empty leaves). Both use exact integer/rational comparisons and explicitly fail on an unresolved indivisible interval. This is a finite exhaustive certificate of the universal inequality, not sampled data.
+\end{proof}
+
+\section{Improved necessary rank-five support probability}
+Retain the rational witness $c=(-4.653,2.021,2.183,2.398,4)$ and notation $d=-c_0$, $\ell_j=c_1^{-1}-c_j^{-1}$. Then $\beta=(\ell_3-\ell_2)/\ell_2$ and $\gamma=(\ell_4-\ell_2)/\ell_2$. For a rank-five support, Pauli Parseval and (2) imply
+\[
+ S(P)=\sum_{j=2}^4\ell_j A_j(P)\ge\ell_2(55-33.08)=3551040/4411843.
+\]
+The previous two-sided resolvent proof therefore applies with $C=55/c_1-3551040/4411843=116513960/4411843$, choosing the positive regularizer $p=55/C$. It gives, for any unit Schmidt-rank-at-most-five seed $L$,
+\[
+ q(L)\ge m_*=\frac5{16}(121/C-d)=-103830661/4660558400 .
+\]
+No change is made to the previous witness, support test or the rank-four nonnegativity proof. A negative seed necessarily has rank five and both its row and column projections fail the preceding certificate $S(P)+16c_1\|(I-P)E_{423/200}(P)\|_F^2\ge22000/18189$, where $E_p$ acts diagonally on Pauli weight by reciprocals $(1/p,1/c_1,\ldots,1/c_4)$.
+
+For equal fidelity $F$ the witness expectation is the decreasing Bernstein polynomial $g(F)=\sum_{j=0}^4c_j\binom4jF^{4-j}(1-F)^j$. Hence if a rank-at-most-five decomposition exists, its mass $w$ on seeds failing both support tests satisfies $w\ge g(F)/m_*$. Exact rational comparisons yield
+\[
+\begin{array}{cc}
+F\text{ at least}&w\text{ strictly greater than}\\\hline
+0.7476&0.1358\\
+0.74765&0.1620\\
+0.74767&0.1725
+\end{array}
+\]
+The first improves the previous lower bound $61/500$. These are necessary restrictions, not an exclusion of the entire rank-five class or an achieved fidelity claim.
+
+\paragraph{Scope and evidence.}
+Standard spin flip, spectral rearrangement, Pauli weight enumerators, and the preceding parity and resolvent results are credited, including Shor--Laflamme (arXiv:quant-ph/9610040) and Wyderka--G\"uhne (arXiv:1905.06928). Cao's distinct accepted PC-91399 partial result \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{\#14740} remains attributed; the present witness is the same rational form introduced in the prior supplement, not Cao's exact algebraic witness. The new work is the odd-sector rank-clipping constraint, exact diagonal optimization and independent interval certificates of the combined support bound. No general endpoint solution, Lean, or external review; AI-assisted research.
+\end{document}

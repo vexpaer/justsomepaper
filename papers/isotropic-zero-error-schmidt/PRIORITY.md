@@ -175,5 +175,9 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 
 ## 2026-12-30 — External PC-91399 paired-block threshold
 
-[Issue #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) by 曹皓玮 (gitchw) reports a higher equal-fidelity rank-five preparation (0.74736336186027887816...) and exact three-site paired-local-basis block threshold with an existential open neighborhood. [Pinned verifier](https://github.com/gitchw/physics-commons-contributions/tree/d66e64e188e340dbff3809836e0b0799e6c4494b/pc91399) independently replayed successfully. Platform review remains pending; credit the external contribution separately, not to Wang. The submission explicitly credits Wang's prior proposal, 0.7473632 lower preparation and restricted projector work. Wang's unequal-fidelity surfaces and endpoint-only exclusions remain distinct; unrestricted PC-91399 is open.
+[Issue #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) by 曹皓玮 (gitchw) reports a higher equal-fidelity rank-five preparation (0.74736336186027887816...) and exact three-site paired-local-basis block threshold with an existential open neighborhood. [Pinned verifier](https://github.com/gitchw/physics-commons-contributions/tree/d66e64e188e340dbff3809836e0b0799e6c4494b/pc91399) independently replayed successfully. Platform accepted the scoped result AI-checked at 08:34 UTC; credit the external contribution separately, not to Wang. The submission explicitly credits Wang's prior proposal, 0.7473632 lower preparation and restricted projector work. Wang's unequal-fidelity surfaces and endpoint-only exclusions remain distinct; unrestricted PC-91399 is open.
 
+
+## 2026-12-30 — Rank clipping and improved two-sided support certificate
+
+[Scope and audit](spin-flip-rank-clipping/PRIORITY.md). The new odd-sector rank clipping and exact diagonal/interval profile tightening reuse classical Hermitian rearrangement, the previous branch-parity and rational resolvent witness. Cao's distinct partial #14740 accepted AI-checked at 08:34 UTC, not expert-reviewed or a general solution; separate external credit preserved. Priority provisional.

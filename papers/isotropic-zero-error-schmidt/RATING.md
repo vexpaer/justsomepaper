@@ -140,3 +140,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact audit](two-sided-resolvent-witness/AUDIT.md) supplies a new below-Bell two-sided probability obstruction and exact positive-compression reduction, with 35,300 exact checks. This strengthens the restricted structural constraints but does not close the unrestricted endpoint. Cao's external paired-block threshold and seed retain separate credit, and the original exact regularized-law evidence remains the provisional O basis. No component increase, new Lean, release or external peer review.
 
+
+## 2026-12-30 reassessment after spin-flip rank clipping
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Audit](spin-flip-rank-clipping/AUDIT.md): exact general odd-sector clipping and signed-profile tightening, two independent interval proofs 606,601 and 3,801,087 nodes, stronger below-Bell support weight >13.58%. General PC-91399 open; original O-basis remains unchanged and external #14740 accepted scoped result is distinct. No component increase, new Lean, release or expert review.

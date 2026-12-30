@@ -214,8 +214,10 @@ theorem coherenceKernel_trace_and_allOnes_quadForm {n : ℕ}
       rw [Nat.cast_sub hdi, Nat.cast_one]
     simp only [coherenceKernel]
     simp_rw [← Finset.mul_sum, hrow]
-    simp only [Finset.sum_const, Finset.card_univ, card_prodGroup, nsmul_eq_mul,
-      ← mul_assoc, mul_inv_cancel₀ hD, one_mul]
+    simp only [Finset.sum_const, Finset.card_univ, card_prodGroup, nsmul_eq_mul]
+    have hD' : (prodDim d : ℂ) ≠ 0 := by simpa using hD
+    push_cast
+    field_simp [hD']
 
 /-- 2. Cauchy–Schwarz lower bound: `HasFactorWidthLe k (coherenceKernel d r) → Q ≤ k`. -/
 theorem coherenceKernel_factorWidth_lower {n k : ℕ}
@@ -670,7 +672,7 @@ private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [Part
       rcases hp with ⟨hab, htail⟩
       unfold pathEdgeCount
       by_cases hxy : a = x ∧ b = y
-      · simp only [hxy, ↓reduceIte]
+      · simp only [hxy]
         have hzero : pathEdgeCount (b :: tail) x y = 0 := by
           have hgt : ∀ z ∈ b :: tail, x < z := by
             intro z hz
@@ -687,7 +689,8 @@ private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [Part
             have hbx : b ≠ x := ne_of_gt (hgt b List.mem_cons_self)
             simp only [hbx, false_and, ↓reduceIte, zero_add]
             exact iht c hrest (fun z hz => hgt z (List.mem_cons_of_mem b hz))
-        omega
+        rw [hzero]
+        simp
       · simp only [hxy, ↓reduceIte, zero_add]
         exact ih htail x y
 
@@ -706,7 +709,7 @@ private lemma pathEdgeCount_pos_iff {α : Type*} [DecidableEq α] :
         Prod.mk.injEq]
       specialize ih x y
       by_cases h : a = x ∧ b = y
-      · simp only [h, ↓reduceIte]; simp [h.1.symm, h.2.symm]
+      · simp [h, h.1.symm, h.2.symm]
       · simp only [h, ↓reduceIte, zero_add]
         constructor
         · intro hpos; exact Or.inr (ih.mp hpos)
@@ -859,7 +862,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         · have hc1 : pathEdgeCount p a b = 1 := by omega
           rw [hc1, Nat.cast_one, mul_one]
           have hmem : (a, b) ∈ E :=
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp [hc1]⟩
           linarith [hδ_e (a, b) hmem]
       have hf'_le : ∀ a b, f' a b ≤ f a b := fun a b => by
         dsimp only [f']
@@ -876,7 +879,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         dsimp only [f']
         simp_rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
         have hpc := pathEdgeCount_netFlow p u w hhead hlast z
-        linarith
+        linear_combination -δ * hpc
       have hnet'_u : netFlow f' u = netFlow f u - δ := by
         rw [hnet' u]; simp only [↓reduceIte, ne_of_lt huw]; ring
       have hnet'_w : netFlow f' w = netFlow f w + δ := by
@@ -935,7 +938,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
           have hf'0 : f' e0.1 e0.2 = 0 := by
             dsimp only [f']
             rw [hc0, Nat.cast_one, mul_one, h3]
-            exact sub_eq_zero.mpr hfe0
+            exact sub_eq_zero.mpr hfe0.symm
           have hss : Finset.univ.filter (fun e : α × α => 0 < f' e.1 e.2) ⊂
               Finset.univ.filter (fun e : α × α => 0 < f e.1 e.2) := by
             rw [Finset.ssubset_iff_of_subset hsub_edges]
@@ -950,7 +953,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         dsimp only [π]
         split_ifs
         · linarith [hπ'_nn a b]
-        · exact hπ'_nn a b
+        · simpa using hπ'_nn a b
       · intro a b hne
         dsimp only [π] at hne
         by_cases hab : a = u ∧ b = w
@@ -1123,6 +1126,11 @@ private lemma choose_two_identity (N t : ℕ) (ht : 2 ≤ t) (htN : t ≤ N) :
       _ = (t - 1) * (N * (N - 1).choose (t - 1)) := by ring
       _ = (t - 1) * (t * N.choose t) := by rw [h2]
       _ = t * (t - 1) * N.choose t := by ring
+  have hN1 : ((N - 1 : ℕ) : ℝ) = (N : ℝ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ N), Nat.cast_one]
+  have ht1' : ((t - 1 : ℕ) : ℝ) = (t : ℝ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ t), Nat.cast_one]
+  rw [← hN1, ← ht1']
   exact_mod_cast hnat
 
 private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
@@ -1130,7 +1138,7 @@ private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
     ((Q.powersetCard t).filter (fun U => a ∈ U ∧ b ∈ U)).card =
       if 2 ≤ t then (Q.card - 2).choose (t - 2) else 0 := by
   by_cases ht : 2 ≤ t
-  · rw [if_pos ht]
+  · simp only [ht, ↓reduceIte]
     let Q' : Finset α := (Q.erase a).erase b
     have hQ'_card : Q'.card = Q.card - 2 := by
       have hb' : b ∈ Q.erase a := Finset.mem_erase.mpr ⟨Ne.symm hab, hb⟩
@@ -1144,7 +1152,7 @@ private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
       rw [Finset.mem_powersetCard]
       refine ⟨?_, ?_⟩
       · intro x hx
-        simp only [Finset.mem_erase] at hx ⊢
+        simp only [Q', Finset.mem_erase] at hx ⊢
         exact ⟨hx.1, hx.2.1, hUQ hx.2.2⟩
       · have hbU' : b ∈ U.erase a := Finset.mem_erase.mpr ⟨Ne.symm hab, hbU⟩
         rw [Finset.card_erase_of_mem hbU', Finset.card_erase_of_mem haU, hUc]
@@ -1162,8 +1170,10 @@ private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
           rw [← h1, ← h2, hEq]
     · intro V hV
       rcases Finset.mem_powersetCard.mp hV with ⟨hVQ', hVc⟩
-      have haV : a ∉ V := fun h => (Finset.mem_erase.mp (hVQ' h)).2.1 rfl
-      have hbV : b ∉ V := fun h => (Finset.mem_erase.mp (hVQ' h)).1 rfl
+      have hVQ'' : ∀ x ∈ V, x ≠ b ∧ x ≠ a ∧ x ∈ Q := fun x hx => by
+        simpa [Q', Finset.mem_erase] using hVQ' hx
+      have haV : a ∉ V := fun h => (hVQ'' a h).2.1 rfl
+      have hbV : b ∉ V := fun h => (hVQ'' b h).1 rfl
       refine ⟨insert a (insert b V), ?_, ?_⟩
       · rw [Finset.mem_filter, Finset.mem_powersetCard]
         refine ⟨⟨?_, ?_⟩, Finset.mem_insert_self _ _,
@@ -1173,7 +1183,7 @@ private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
           · exact ha
           · rcases Finset.mem_insert.mp hx' with rfl | hx''
             · exact hb
-            · exact (Finset.mem_erase.mp (hVQ' hx'')).2.2
+            · exact (hVQ'' x hx'').2.2
         · have ha_ins : a ∉ insert b V := by simp [hab, haV]
           rw [Finset.card_insert_of_notMem ha_ins, Finset.card_insert_of_notMem hbV, hVc]
           omega
@@ -1186,7 +1196,7 @@ private lemma card_powersetCard_pair {α : Type*} [DecidableEq α]
           · exact hxV
         · intro hxV
           exact ⟨fun h => hbV (h ▸ hxV), fun h => haV (h ▸ hxV), Or.inr (Or.inr hxV)⟩
-  · rw [if_neg ht]
+  · simp only [ht, ↓reduceIte]
     refine Finset.card_eq_zero.mpr (Finset.eq_empty_iff_forall_notMem.mpr fun U hU => ?_)
     rcases Finset.mem_filter.mp hU with ⟨hUp, haU, hbU⟩
     have hcard := (Finset.mem_powersetCard.mp hUp).2
@@ -1259,7 +1269,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
     calc 2 ≤ d i0 := hd i0
       _ = d i0 * 1 := (mul_one _).symm
       _ ≤ d i0 * ∏ i ∈ (W \ V).erase i0, d i :=
-          Nat.mul_le_mul_left _ (Finset.one_le_prod' fun i _ => hd1 i)
+          Nat.mul_le_mul_left _ (Finset.one_le_prod fun i _ => hd1 i)
       _ = N := by
           dsimp only [N, subgroupOrder]
           exact Finset.mul_prod_erase (W \ V) d hi0
@@ -1270,6 +1280,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
   have hD_pos : 0 < prodDim d := prodDim_pos d hd1
   constructor
   · unfold cosetAvgKernel
+    rw [← Complex.ofReal_inv]
     refine hasFactorWidthLe_smul (inv_nonneg.mpr (Nat.cast_nonneg _)) ?_
     have hterm : ∀ U ∈ Q.powersetCard t,
         HasFactorWidthLe (t * subgroupOrder d V) (transAvgKernel d (liftCosetUnion d V W U)) := by
@@ -1278,6 +1289,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
       have hcardA : (liftCosetUnion d V W U).card = t * subgroupOrder d V := by
         rw [card_liftCosetUnion d hVW.subset hUQ, hUc]
       unfold transAvgKernel
+      rw [← Complex.ofReal_inv]
       refine hasFactorWidthLe_smul (inv_nonneg.mpr (by positivity)) ?_
       have h1 : ∑ g : ProdGroup d,
           pureState (fun x => if x - g ∈ liftCosetUnion d V W U then (1 : ℂ) else 0) =
@@ -1312,7 +1324,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
       have hcardA : (liftCosetUnion d V W U).card = t * subgroupOrder d V := by
         rw [card_liftCosetUnion d hVW.subset hUQ, hUc]
       unfold transAvgKernel
-      simp only [Matrix.smul_apply, Matrix.sum_apply, pureState, smul_eq_mul, hcardA]
+      simp only [Matrix.smul_apply, Matrix.sum_apply, pureState, smul_eq_mul, hcardA, Nat.cast_mul]
       congr 1
       have hbij : ∑ g : ProdGroup d,
           (if x - g ∈ liftCosetUnion d V W U then (1 : ℂ) else 0) *
@@ -1321,7 +1333,9 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
             if a ∈ liftCosetUnion d V W U ∧ a - h ∈ liftCosetUnion d V W U then (1 : ℂ) else 0 := by
         refine Fintype.sum_equiv (Equiv.subLeft x) _ _ fun g => ?_
         have hsub : x - g - h = y - g := by dsimp only [h]; abel
-        dsimp only [Equiv.subLeft_apply]
+        change (if x - g ∈ liftCosetUnion d V W U then (1 : ℂ) else 0) *
+            star (if y - g ∈ liftCosetUnion d V W U then (1 : ℂ) else 0) =
+          if x - g ∈ liftCosetUnion d V W U ∧ x - g - h ∈ liftCosetUnion d V W U then (1 : ℂ) else 0
         rw [hsub]
         by_cases h1 : x - g ∈ liftCosetUnion d V W U <;>
         by_cases h2 : y - g ∈ liftCosetUnion d V W U <;> simp [h1, h2]
@@ -1352,10 +1366,10 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
         rw [← Finset.sum_subset (Finset.subset_univ (coordSubgroup d W))]
         · refine Finset.sum_congr rfl fun a ha => ?_
           by_cases hah : a - h ∈ coordSubgroup d W
-          · rw [if_pos hah]
+          · simp only [hah, ↓reduceIte]
             refine Finset.sum_congr rfl fun U _ => ?_
             simp [liftCosetUnion, ha, hah]
-          · rw [if_neg hah]
+          · simp only [hah, ↓reduceIte]
             refine Finset.sum_eq_zero fun U _ => ?_
             simp [liftCosetUnion, hah]
         · intro a _ ha
@@ -1384,7 +1398,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
         simp only [Q, coordSubgroup, projCoord, Finset.mem_filter, Finset.mem_univ, true_and]
         intro i hi; simp [hi]
       by_cases hhV : h ∈ coordSubgroup d V
-      · rw [if_pos hhV]
+      · simp only [hhV, ↓reduceIte]
         have hproj_eq : ∀ a : ProdGroup d, projCoord d (W \ V) (a - h) = projCoord d (W \ V) a := by
           intro a; ext i
           by_cases hi : i ∈ W \ V
@@ -1404,7 +1418,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
                   projCoord d (W \ V) a ∈ U ∧ projCoord d (W \ V) (a - h) ∈ U)).card : ℂ)
               else 0) = (((N - 1).choose (t - 1) : ℕ) : ℂ) := by
             intro a ha
-            rw [if_pos (hah_in a ha), hproj_eq a]
+            simp only [hah_in a ha, ↓reduceIte, hproj_eq a]
             have hf : (Q.powersetCard t).filter (fun U =>
                 projCoord d (W \ V) a ∈ U ∧ projCoord d (W \ V) a ∈ U) =
               (Q.powersetCard t).filter (fun U => projCoord d (W \ V) a ∈ U) := by
@@ -1421,17 +1435,14 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
             rw [hN1, ht1'] at this
             linarith
           exact_mod_cast hnat
+        have hD' : (prodDim d : ℂ) ≠ 0 := by simpa using hD_ne
+        have ht' : (t : ℂ) ≠ 0 := by simpa using ht_ne
+        have hmV' : (subgroupOrder d V : ℂ) ≠ 0 := by simpa using hmV_ne
+        have hch' : (N.choose t : ℂ) ≠ 0 := by simpa using hch_ne
         push_cast
-        have hnorm : ((prodDim d : ℂ) * ((t : ℂ) * (subgroupOrder d V : ℂ)))⁻¹ =
-            (prodDim d : ℂ)⁻¹ * ((t : ℂ)⁻¹ * (subgroupOrder d V : ℂ)⁻¹) := by
-          simp [mul_inv]
-        rw [hnorm]
-        field_simp [hD_ne, ht_ne, hmV_ne, hch_ne]
-        calc (subgroupOrder d V : ℂ) * (N : ℂ) * ((N - 1).choose (t - 1) : ℂ)
-            = (subgroupOrder d V : ℂ) * ((N : ℂ) * ((N - 1).choose (t - 1) : ℂ)) := by ring
-          _ = (subgroupOrder d V : ℂ) * ((t : ℂ) * (N.choose t : ℂ)) := by rw [hch1]
-          _ = (N.choose t : ℂ) * ((t : ℂ) * (subgroupOrder d V : ℂ)) := by ring
-      · rw [if_neg hhV, if_pos hhW]
+        field_simp [hD', ht', hmV', hch']
+        linear_combination (subgroupOrder d V : ℂ) * hch1
+      · simp only [hhV, hhW, ↓reduceIte]
         have hproj_ne : ∀ a : ProdGroup d, projCoord d (W \ V) a ≠ projCoord d (W \ V) (a - h) := by
           intro a heq
           apply hhV
@@ -1441,7 +1452,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
           · have hiS : i ∈ W \ V := Finset.mem_sdiff.mpr ⟨hiW, hiV⟩
             have hi_eq := congr_fun heq i
             simp only [projCoord, hiS, ↓reduceIte, Pi.sub_apply] at hi_eq
-            exact sub_eq_zero.mp (by rw [sub_eq_self.mp hi_eq.symm])
+            exact sub_eq_self.mp hi_eq.symm
           · exact (Finset.mem_filter.mp hhW).2 i hiW
         have hsum_val :
             ∑ a ∈ coordSubgroup d W,
@@ -1456,13 +1467,13 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
                   projCoord d (W \ V) a ∈ U ∧ projCoord d (W \ V) (a - h) ∈ U)).card : ℂ)
               else 0) = (((if 2 ≤ t then (N - 2).choose (t - 2) else 0) : ℕ) : ℂ) := by
             intro a ha
-            rw [if_pos (hah_in a ha),
-              card_powersetCard_pair Q (hproj_in a) (hproj_in (a - h)) (hproj_ne a) t, hQcard]
+            simp only [hah_in a ha, ↓reduceIte]
+            rw [card_powersetCard_pair Q (hproj_in a) (hproj_in (a - h)) (hproj_ne a) t, hQcard]
           rw [Finset.sum_congr rfl hterm_eq, Finset.sum_const, card_coordSubgroup, hmW, nsmul_eq_mul]
           push_cast; ring
         rw [hsum_val]
         by_cases ht2 : 2 ≤ t
-        · rw [if_pos ht2]
+        · simp only [ht2, ↓reduceIte]
           have hch2 : ((N : ℂ) * ((N : ℂ) - 1) * ((N - 2).choose (t - 2) : ℂ)) =
               (t : ℂ) * ((t : ℂ) - 1) * (N.choose t : ℂ) := by
             have hr := choose_two_identity N t ht2 htN
@@ -1474,20 +1485,22 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
                 rw [Nat.cast_sub (by omega : 1 ≤ t), Nat.cast_one]
               simpa [hN1, ht1'] using hr
             exact_mod_cast hr'
+          have hD' : (prodDim d : ℂ) ≠ 0 := by simpa using hD_ne
+          have ht' : (t : ℂ) ≠ 0 := by simpa using ht_ne
+          have hmV' : (subgroupOrder d V : ℂ) ≠ 0 := by simpa using hmV_ne
+          have hch' : (N.choose t : ℂ) ≠ 0 := by simpa using hch_ne
+          have hN1' : ((N : ℂ) - 1) ≠ 0 := by simpa using hN1_ne
           push_cast
-          field_simp [hD_ne, ht_ne, hmV_ne, hch_ne, hN1_ne]
-          calc (subgroupOrder d V : ℂ) * (N : ℂ) * ((N - 2).choose (t - 2) : ℂ) * ((N : ℂ) - 1)
-              = (subgroupOrder d V : ℂ) * ((N : ℂ) * ((N : ℂ) - 1) * ((N - 2).choose (t - 2) : ℂ)) := by ring
-            _ = (subgroupOrder d V : ℂ) * ((t : ℂ) * ((t : ℂ) - 1) * (N.choose t : ℂ)) := by rw [hch2]
-            _ = ((t : ℂ) - 1) * ((N.choose t : ℂ) * ((t : ℂ) * (subgroupOrder d V : ℂ))) := by ring
+          field_simp [hD', ht', hmV', hch', hN1']
+          linear_combination (subgroupOrder d V : ℂ) * hch2
         · have ht_eq1 : t = 1 := by omega
-          rw [if_neg ht2, ht_eq1]
+          simp only [ht2, ↓reduceIte, ht_eq1]
           simp
     · have hhV : h ∉ coordSubgroup d V := fun hv =>
         hhW (by
           simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
           intro i hiW; exact hv i (fun hiV => hiW (hVW.subset hiV)))
-      rw [if_neg hhV, if_neg hhW, mul_zero]
+      simp only [hhV, hhW, ↓reduceIte, mul_zero]
       have h0 : ∀ a ∈ coordSubgroup d W, a - h ∉ coordSubgroup d W := by
         intro a ha hah
         apply hhW
@@ -1502,7 +1515,7 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
             (((Q.powersetCard t).filter (fun U =>
               projCoord d (W \ V) a ∈ U ∧ projCoord d (W \ V) (a - h) ∈ U)).card : ℂ)
           else 0) = 0 :=
-        Finset.sum_eq_zero fun a ha => if_neg (h0 a ha)
+        Finset.sum_eq_zero fun a ha => by simp [h0 a ha]
       rw [hsum0, mul_zero, mul_zero]
 
 /-! ### Part 5: Divisible-Budget Exact Factor Width & Uniform `< 2Q` Overhead -/

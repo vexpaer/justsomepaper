@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Strict Ramanujan signings of all odd-order symplectic generalized quadrangles}}
+\newtheorem{theorem}{Theorem}
+\title{Strict Ramanujan signings of all odd-order symplectic generalized quadrangles}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every odd prime power $q$ the point graph of $W(3,q)$ admits an explicit strict two-sided Ramanujan signing and a connected nonbipartite Ramanujan two-lift. The missing congruence class $q\equiv3\pmod4$ follows from a Hermitian trace-masked character matrix and a decomposition into complete and complete bipartite blocks.
+\end{abstract}
+\begin{theorem}
+Let $q$ be any odd prime power. The symplectic polar point graph $W(3,q)$ has a signing of operator norm less than $2\sqrt{q(q+1)-1}$. For $q\equiv3\pmod4$, a real symmetric explicit signing satisfies
+\[
+\|S\|\leq \begin{cases}4+\sqrt5&q=3,\\q+\sqrt q+3&q\ge7.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For $q\equiv1\pmod4$ the earlier alternating quadratic-extension construction (see \href{https://github.com/vexpaer/justsomepaper/tree/2ea0d7f6253ef94df08160ace9c3b37cd4b63085/papers/ramanujan-generalized-petersen-signings/symplectic-polar-power-two-tower}{uniform tower}) already proves the assertion.
+
+For $q\equiv3\pmod4$, write $F=\mathbb F_q$, $E=\mathbb F_{q^2}=F[\delta]$, $\delta^2=g$ a nonsquare. Conjugation sends $\delta$ to $-\delta$. On $E^2$, let $H(v,w)=v_1\overline w_1+v_2\overline w_2$, and define $\omega(v,w)$ to be the $\delta$ coefficient. Then $\omega$ is a nondegenerate alternating form on the four-dimensional $F$-space (nondegeneracy follows from surjectivity of $H(v,\cdot)$ for $v\ne0$). Points are $F$-lines; choose one nonzero representative for each. Adjacency means distinct points with $\omega(v,w)=0$.
+
+Let $\chi$ denote the quadratic character of $F$, extended by zero. Define the real symmetric matrix $T_{v,w}=\chi(H(v,w))$ if $H(v,w)\in F$, and $0$ otherwise. Hermitian symmetry on $F$ proves symmetry; changing representatives changes only switching. We prove $T^2=q^2I$ exactly. In each row diagonal square entry, $H(v,\cdot)$ has $q^2$ preimages for each prescribed nonzero real value, and dividing the sum over vectors by $q-1$ gives $q^2$. For two distinct $F$-lines represented by $v,w$ independent over $E$, the map $x\mapsto(H(v,x),H(w,x))$ is bijective onto $E^2$; the square entry is $(q-1)^{-1}\sum_{a,b\in F^*}\chi(ab)=0$. If $w=cv$ with $c\in E\setminus F$, both nonzero values cannot be real, hence the square entry is also zero. Division by $q-1$ is valid since the product of two characters is invariant under rescaling $x$ by $F^*$.
+
+Remove the diagonal of $T$, at cost at most $1$ in operator norm. The unsigned residual edges are exactly $H(v,w)=0$ with distinct points. Orthogonal complementation of $E$-lines is an involution on $q^2+1$ lines; its fixed points are the $q+1$ isotropic lines (the norm equation $N(z)=-1$ has $q+1$ solutions). Each line contains $q+1$ $F$-points. Fixed lines give cliques $K_{q+1}$; nonfixed pairs give disjoint $K_{q+1,q+1}$.
+
+For a clique use the symmetric matrix indexed by $F\cup\{\infty\}$, with $B_{x,y}=\chi(x+y)$, $B_{x,\infty}=B_{\infty,x}=1$, $B_{\infty,\infty}=0$. Then $B^2=qI$, because $\sum_y\chi(x+y)\chi(z+y)=-1$ for $x\ne z$, and $q-1$ for $x=z$; $\sum_y\chi(y)=0$. The identity follows by counting the solutions of $r^2=(y+x)(y+z)$, or by the bijection $y\mapsto(y+x)/(y+z)$ off its pole. Remove the diagonal and fill the remaining off-diagonal zeros $y=-x$ for $x\ne0$ by $+1$. Each change has norm at most one, giving $\sqrt q+2$. At $q=3$, use
+\[
+C=\begin{pmatrix}0&1&1&1\\1&0&1&-1\\1&1&0&-1\\1&-1&-1&0\end{pmatrix},
+\qquad (C^2-I)(C^2-5I)=0,
+\]
+so its norm is at most $\sqrt5$.
+
+For a paired block sign the complete bipartite edges by the Paley Hadamard matrix with finite entries $D_{x,y}=\chi(x-y)-\mathbf1_{x=y}$, $D_{x,\infty}=1$, $D_{\infty,y}=-1$, $D_{\infty,\infty}=-1$. Directly $D^\top D=(q+1)I$ using the same character identity and $\chi(-1)=-1$. All its entries are signs. Thus the bipartite symmetric block norm is $\sqrt{q+1}$. Orthogonal direct sum of all residual blocks has norm at most $\sqrt q+2$ (or $\sqrt5$ for $q=3$). Together with $T$ this proves the stated norm bound. For $q\ge7$, $\sqrt q+3\le q$ and $2q<2\sqrt{q(q+1)-1}$; for $q=3$, $4+\sqrt5<2\sqrt{11}$ by squaring. All edges have exactly one sign and no nonedges do.
+
+The unsigned point graph has standard generalized-quadrangle parameters $(v,k,\lambda,\mu)=((q+1)(q^2+1),q(q+1),q-1,q+1)$, giving nontrivial eigenvalues $q-1,-q-1$, both strictly within the Ramanujan interval. The old and signed eigenvalues together are the spectrum of the two-lift, and the strict bounds exclude extra eigenvalues $\pm k$. Hence the lift is connected, nonbipartite, and Ramanujan.
+\end{proof}
+\paragraph{Scope and provenance.} The $q\equiv3\pmod4$ Hermitian-trace decomposition originated in Gemini1 G1-02 R6 and was independently checked and reconstructed by Dot; the previous $q\equiv1\pmod4$ result is credited separately. Paley matrices and generalized-quadrangle spectra are classical. The cited earlier Mathon spread-deleted and involution quotient signing work (\href{https://arxiv.org/abs/2512.16653}{arXiv:2512.16653}) is not a claim of this full residual-block construction. This is a specific Ramanujan-base family, not general Bilu--Linial. Targeted prior-art searches were not exhaustive. No Lean claim.
+\end{document}

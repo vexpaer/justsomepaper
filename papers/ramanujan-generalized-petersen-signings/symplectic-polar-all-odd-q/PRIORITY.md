@@ -1,0 +1,6 @@
+# Scope and priority
+- G1-02 R6 Gemini1 private handoff on December 31, 2026 Beijing; original script SHA-256 0c44d2f5d9357496ff947d08fee71b29a82acf6121164e6c2cbfab5cd3a7a738, all six listed finite checks independently replayed. Dot reconstructed the all-prime-power Hermitian proof and independent integer verifier, including exact q=3 bound.
+- The December 30 alternating quadratic-extension tower already covers all q≡1 mod 4; the new claim is q≡3 mod 4 without any lower-field exception in W(3,q).
+- Paley conference/Hadamard identities and generalized quadrangle spectra are classical. Prior [Mathon spread-deleted and involution quotient signings](https://arxiv.org/abs/2512.16653) and the earlier large-q caterpillar theorem are distinct.
+- December 30 UTC targeted searches for symplectic generalized quadrangle W(3,q), signed Ramanujan 2-lifts and Hermitian Paley signing found no identical full construction; results included Moorhouse's polar-space two-graphs and standard incidence geometry, not this residual-block theorem. No exhaustive global claim.
+- General Ramanujan-base Bilu–Linial remains open; no claim about all even dimensions at small q≡3 mod 4, no Lean, no new separate rating or release.

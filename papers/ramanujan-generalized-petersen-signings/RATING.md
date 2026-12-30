@@ -66,4 +66,8 @@ Four exact finite LPS strict signings (p,q)=(13,17),(17,13),(29,13),(53,17) with
 
 [PDF](symplectic-polar-power-two-tower/paper.pdf) · [Source](symplectic-polar-power-two-tower/paper.tex) · [Exact verification](symplectic-polar-power-two-tower/). Independently verified W(3,q), then generalized by alternating quadratic-extension recursion to every vector dimension N=2^a≥4 and every odd prime power q≡1 mod 4, uniformly down to q=5. The signed norm is <2√(d−1), and the base and connected nonbipartite two-lift are Ramanujan. 4,452,692 integer/rational checks. Distinct uniform small-field improvement of the Dec 28 large-q theorem; no general Bilu–Linial solution or Lean. Parent E/88 retained.
 
+## December 31 — Strict signings for every odd-order W(3,q)
+
+[PDF](symplectic-polar-all-odd-q/paper.pdf) · [TeX](symplectic-polar-all-odd-q/paper.tex) · [Exact verification](symplectic-polar-all-odd-q/). Gemini1 G1-02 R6 Hermitian trace-mask extension independently reconstructed: all odd prime powers q≡3 mod 4, including q=3, yield strict Ramanujan signings and connected nonbipartite Ramanujan two-lifts of W(3,q). Together with the prior alternating tower this closes all odd q in dimension 4. 2,304,896 exact square entries plus block and Paley identities. General Ramanujan-base Bilu–Linial remains open; E/88 retained, no Lean.
+
 

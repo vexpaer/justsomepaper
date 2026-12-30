@@ -1,0 +1,4 @@
+q=3 vertices=40 exact square entries=1600 cliques=4 paired_blocks=3 Paley identities=PASS
+q=7 vertices=400 exact square entries=160000 cliques=8 paired_blocks=21 Paley identities=PASS
+q=11 vertices=1464 exact square entries=2143296 cliques=12 paired_blocks=55 Paley identities=PASS
+PASS

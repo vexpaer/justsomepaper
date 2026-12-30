@@ -1264,15 +1264,48 @@ private lemma sorted_marginals_quad_le_36 (m0 m1 m2 m3 : ℝ)
             linarith
   linarith
 
+private lemma sum_Q4 {α : Type*} [AddCommMonoid α] (f : Q4 → α) :
+    ∑ x : Q4, f x =
+      ∑ b0 : Bool, ∑ b1 : Bool, ∑ b2 : Bool, ∑ b3 : Bool, f ![b0, b1, b2, b3] := by
+  let e : (Bool × Bool × Bool × Bool) ≃ Q4 :=
+    { toFun := fun ⟨b0, b1, b2, b3⟩ => ![b0, b1, b2, b3]
+      invFun := fun x => (x 0, x 1, x 2, x 3)
+      left_inv := fun ⟨_, _, _, _⟩ => rfl
+      right_inv := fun x => by ext i; fin_cases i <;> rfl }
+  rw [← Fintype.sum_equiv e _ (fun t => f (e t)) (fun _ => rfl)]
+  simp only [Fintype.sum_prod_type, e, Equiv.coe_fn_mk]
+
+private lemma sum_Q4_perm {α : Type*} [AddCommMonoid α] (σ : Equiv.Perm (Fin 4)) (f : Q4 → α) :
+    ∑ x : Q4, f x =
+      ∑ b0 : Bool, ∑ b1 : Bool, ∑ b2 : Bool, ∑ b3 : Bool,
+        f (fun k => ![b0, b1, b2, b3] (σ.symm k)) := by
+  let e : (Bool × Bool × Bool × Bool) ≃ Q4 :=
+    { toFun := fun ⟨b0, b1, b2, b3⟩ => fun k => ![b0, b1, b2, b3] (σ.symm k)
+      invFun := fun x => (x (σ 0), x (σ 1), x (σ 2), x (σ 3))
+      left_inv := fun ⟨_, _, _, _⟩ => by simp
+      right_inv := fun x => by
+        ext k
+        have h : σ (σ.symm k) = k := σ.apply_symm_apply k
+        generalize hj : σ.symm k = j at h ⊢
+        fin_cases j <;> simp [h] }
+  rw [← Fintype.sum_equiv e _ (fun t => f (e t)) (fun _ => rfl)]
+  simp only [Fintype.sum_prod_type, e, Equiv.coe_fn_mk]
+
+private lemma card_filter_Q4_eq_sum (p : Q4 → Prop) [DecidablePred p] :
+    (Finset.univ.filter p).card = ∑ x : Q4, if p x then 1 else 0 := by
+  rw [Finset.card_filter]
+
 private lemma card_filter_two_false (i j : Fin 4) (hij : i ≠ j) :
     (Finset.univ.filter (fun x : Q4 => x i = false ∧ x j = false)).card = 4 := by
-  revert i j hij
-  decide
+  rw [card_filter_Q4_eq_sum, sum_Q4]
+  fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | simp [Fintype.sum_bool]
 
 private lemma card_filter_three_false (i j k : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     (Finset.univ.filter (fun x : Q4 => x i = false ∧ x j = false ∧ x k = false)).card = 2 := by
-  revert i j k hij hik hjk
-  decide
+  rw [card_filter_Q4_eq_sum, sum_Q4]
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    first | exact absurd rfl hij | exact absurd rfl hik | exact absurd rfl hjk |
+      simp [Fintype.sum_bool]
 
 private lemma card_filter_weight_zero_one (σ : Equiv.Perm (Fin 4)) :
     (Finset.univ.filter (fun x : Q4 =>
@@ -1281,8 +1314,7 @@ private lemma card_filter_weight_zero_one (σ : Equiv.Perm (Fin 4)) :
     (Finset.univ.filter (fun x : Q4 =>
       (2 * (if x (σ 0) then 1 else 0) + (if x (σ 1) then 1 else 0) +
        (if x (σ 2) then 1 else 0) + (if x (σ 3) then 1 else 0) : ℕ) = 1)).card = 3 := by
-  revert σ
-  decide
+  constructor <;> (rw [card_filter_Q4_eq_sum, sum_Q4_perm σ]; simp [Fintype.sum_bool])
 
 /-- Hypercube `[0, 1]¹⁶` sum-5 bound: `∑_{k=0}^3 (∑_x (-1)^{x_k} d_x)² ≤ 36`. -/
 private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
@@ -1901,7 +1933,10 @@ theorem universal_rank5_A1_le_36 :
       _ = ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * (P' x x).re) ^ 2 := by
           simp_rw [pauliSite_Z_trace_diag]
       _ ≤ 36 := diag_polytope_A1_le_36 (fun x => (P' x x).re) hd0 hd1 hdsum
-  · let S : Q4 → Bool := fun x => decide ((Finset.univ.filter (fun k : Fin 4 => x k = true)).card ≤ 1)
+  · let wt4 : Q4 → ℕ := fun x =>
+      (if x 0 then 1 else 0) + (if x 1 then 1 else 0) +
+      (if x 2 then 1 else 0) + (if x 3 then 1 else 0)
+    let S : Q4 → Bool := fun x => decide (wt4 x ≤ 1)
     let P₀ : M4 := fun x y => if x = y ∧ S x = true then 1 else 0
     have hP₀H : P₀ᴴ = P₀ := by
       ext x y
@@ -1928,14 +1963,13 @@ theorem universal_rank5_A1_le_36 :
         by_cases hxz : x = z
         · subst hxz; simp [h]
         · simp [hxz]
-    have hScard : (Finset.univ.filter (fun x : Q4 => S x = true)).card = 5 := by decide
     have hP₀tr : P₀.trace = 5 := by
       rw [Matrix.trace]
       simp only [Matrix.diag_apply]
       simp only [P₀, true_and]
-      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
-      change ((Finset.univ.filter (fun x : Q4 => S x = true)).card : ℂ) * 1 = 5
-      rw [hScard]; norm_num
+      rw [sum_Q4]
+      simp [S, wt4, Fintype.sum_bool]
+      norm_num
     have hA1_36 : A_sec 1 P₀ = 36 := by
       rw [A_sec_one_eq_sum_sites]
       have hXY : ∀ k : Fin 4, ∀ a ∈ ({1, 2} : Finset (Fin 4)), (pauliSite k a * P₀).trace = 0 := by
@@ -1959,16 +1993,8 @@ theorem universal_rank5_A1_le_36 :
         have hdiag_re : ∀ x : Q4, (P₀ x x).re = if S x = true then 1 else 0 := fun x => by
           simp only [P₀, true_and]; split_ifs <;> simp
         simp_rw [hdiag_re]
-        have hsum_k : ∀ k : Fin 4,
-            (∑ x : Q4, if S x = true then (if x k then (-1 : ℤ) else 1) else 0) = 3 := by decide
-        have hk3 := hsum_k k
-        have hcast : (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * (if S x = true then 1 else 0)) =
-            ((∑ x : Q4, if S x = true then (if x k then (-1 : ℤ) else 1) else 0 : ℤ) : ℝ) := by
-          push_cast
-          refine Finset.sum_congr rfl fun x _ => ?_
-          cases S x <;> cases x k <;> simp
-        rw [hcast, hk3]
-        norm_num
+        rw [sum_Q4]
+        fin_cases k <;> (simp [S, wt4, Fintype.sum_bool]; norm_num)
       have hterm : ∀ k : Fin 4,
           ‖(pauliSite k 1 * P₀).trace‖ ^ 2 + ‖(pauliSite k 2 * P₀).trace‖ ^ 2 +
             ‖(pauliSite k 3 * P₀).trace‖ ^ 2 = 9 := by

@@ -109,7 +109,7 @@ private lemma pauli1_Y_transpose (i j : Fin 2) :
 
 private lemma pauli1_Y_mul_Y (i k : Fin 2) :
     ∑ j : Fin 2, pauli1Entry 2 i j * pauli1Entry 2 j k = if i = k then 1 else 0 := by
-  fin_cases i <;> fin_cases k <;> simp [Fin.sum_univ_two, pauli1Entry]
+  fin_cases i <;> fin_cases k <;> simp [pauli1Entry]
 
 private lemma pauli3_star_Y (x y : Fin 3 → Fin 2) :
     star (pauli3Entry (fun _ => 2) x y) = -pauli3Entry (fun _ => 2) x y := by
@@ -141,13 +141,13 @@ private lemma pauli3_parseval_kernel (x₁ y₁ x₂ y₂ : Fin 3 → Fin 2) :
   · rcases h with ⟨rfl, rfl⟩
     simp
     norm_num
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ k : Fin 3, ¬ (x₁ k = x₂ k ∧ y₁ k = y₂ k) := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       exact h ⟨funext (fun k => (hall k).1), funext (fun k => (hall k).2)⟩
     rcases hex with ⟨k, hk⟩
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk)
 
 private lemma neg_one_pow_wt3 (σ : Fin 3 → Fin 4) :
     ((-1 : ℂ) ^ wt3 σ) = ∏ k : Fin 3, if σ k = 0 then (1 : ℂ) else -1 := by
@@ -338,11 +338,11 @@ private lemma spinFlip3_ip_eq (u v : (Fin 3 → Fin 2) → ℂ) :
     simp_rw [pauli1_Y_mul_Y]
     by_cases h : y₁ = y₂
     · subst h; simp
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hex : ∃ k : Fin 3, y₁ k ≠ y₂ k := by
         by_contra hall; push Not at hall; exact h (funext hall)
       rcases hex with ⟨k, hk⟩
-      exact Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)
+      exact Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk)
   have hexp : ∑ x : Fin 3 → Fin 2,
       star (∑ y₁, pauli3Entry (fun _ => 2) x y₁ * star (u y₁)) *
         (∑ y₂, pauli3Entry (fun _ => 2) x y₂ * star (v y₂)) =
@@ -496,10 +496,10 @@ private lemma sum_bool_sign_eq (δ : Fin 3 → Bool) :
   · subst h
     simp
     norm_num
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ k : Fin 3, δ k = true := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       exact h (funext (fun k => Bool.eq_false_iff.mpr (hall k)))
     rcases hex with ⟨k, hk⟩
     apply Finset.prod_eq_zero (Finset.mem_univ k)
@@ -851,14 +851,14 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
           rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) x₂ y₁)]
           · rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) y₁ x₂)]
             · simp only [↓reduceIte, star_mul']; ring
-            · intro y₂ _ hy₂; exact ite_eq_right hy₂
+            · intro y₂ _ hy₂; rw [ite_eq_left rfl, ite_eq_right hy₂]
             · intro h; exact absurd (Finset.mem_univ _) h
           · intro x₁ _ hx₁; simp only [ite_eq_right hx₁, Finset.sum_const_zero]
           · intro h; exact absurd (Finset.mem_univ _) h
         simp_rw [h1, ← Finset.mul_sum]
       exact hcoll
-    · simp only [ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq',
-        Finset.mem_univ, ↓reduceIte]
+    · simp only [ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
       have hfac : ∑ x₁, ∑ x₂, v x₁ * star (u x₁) * star (v x₂) * u x₂ =
           ip3 u v * star (ip3 u v) := by
         unfold ip3
@@ -1180,7 +1180,8 @@ private lemma swapSector_s1_coeff_k (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin 
     have hsub_eq : ∀ {a b c d : ℂ}, a = c → b = d → a - b = c - d := by
       intro a b c d h1 h2; rw [h1, h2]
     apply hsub_eq
-    · rw [← Finset.mul_sum]
+    · simp_rw [mul_assoc]
+      rw [← Finset.mul_sum]
       have h1 : ∀ ε : Fin 3 → Bool,
           (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) *
           (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =

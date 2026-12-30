@@ -1,0 +1,8 @@
+# Priority and scope
+
+Mathematical priority of the new two-sided certificate is provisional. The Pauli-weight representation, trace Cauchy–Schwarz, positive compression and Schur complement are standard; the branch-parity inequality was already established in this project. The new contribution is their explicit rational specialization to the arbitrary rank-five support optimization and quantitative below-Bell two-sided probability obstruction. This is not a claim of global witness nonnegativity.
+
+- Original problem: [PC-91399](https://github.com/OpenRSI-Foundation/physics-commons/issues/13865).
+- Closest related new result: [Cao #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740), posted 2026-12-30 05:19 UTC; [pinned proof](https://github.com/gitchw/physics-commons-contributions/tree/d66e64e188e340dbff3809836e0b0799e6c4494b/pc91399). The rational coefficients here are inspired by Cao's distinct algebraic witness. Cao's exact seed, paired-block threshold and local-neighborhood result retain external attribution; no inclusion or stronger general cutoff claim is made.
+- Parent's branch-parity result: [fixed source](https://github.com/vexpaer/justsomepaper/tree/33c2f8a5c6e82484ff8cb01ab459dca7c670347c/papers/isotropic-zero-error-schmidt/branch-parity-projector-rigidity). Used, not re-counted as new.
+- Targeted comparison of recent rank-five isotropic Pauli-sector results with the public sources and current repository found no identical explicit two-sided certificate. No exhaustive priority or independent peer-review assertion. Full PC-91399 remains open.

@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Two-sided subspace and resolvent restrictions for four isotropic pairs of Schmidt rank five}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Two-sided subspace and resolvent restrictions for four isotropic pairs of Schmidt rank five}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For all rank-five preparations of four isotropic qubit pairs with equal fidelity at least $0.7476$, more than $12.2\%$ of the probability must be concentrated on seeds satisfying simultaneous, quantitative Pauli-profile and resolvent-leakage restrictions on both their row and column spaces. The restrictions are invariant under local unitary conjugation and do not suppose Bell-bound saturation or a fixed paired local basis. A positive compressed quadratic form reduces the unrestricted sign problem for a rational Pauli witness to an exact optimization over rank-five projections. We combine this reduction with the previously proved branch-parity inequality and explicit rational certificates. The unrestricted rank-five threshold remains open.
+\end{abstract}
+\section{Witness and subspace reduction}
+Vectorize matrices $L\in M_{16}(\mathbb C)$ on the cut between all four Alice qubits and all four Bob qubits. Let
+\[
+ A_j(L)=\sum_{\mathrm{wt}(W)=j}|\tr(WL)|^2,
+ \qquad \sum_{j=0}^4 A_j(L)=16\|L\|_{\HS}^2,
+\]
+where $W$ is a Hermitian four-qubit Pauli word. Choose the rational coefficients
+\[
+ (c_0,c_1,c_2,c_3,c_4)=(-4.653,2.021,2.183,2.398,4)
+\]
+(exact terminating decimals), write $d=-c_0$, and set $q(L)=\sum_j c_j A_j(L)/16$. The coefficients are a rational choice motivated by the algebraic paired-block witness of Cao~\cite{cao}; none of that author's threshold or lower-bound results is claimed here. We study this rational form on unrestricted seeds, not the paired-block class.
+
+For $p>0$, let $D_p$ be the strictly positive superoperator diagonal in the orthonormal Pauli basis $W/4$, with eigenvalues $(p,c_1,c_2,c_3,c_4)$ by weight. Put $t_p=(p+d)/16$, so
+\[
+ q(L)=\langle L,D_p L\rangle_{\HS}-t_p|\tr L|^2.
+\]
+For a rank-five orthogonal projection $P$ define $\Pi(X)=PX$, $Q=1-\Pi$, $E_p=D_p^{-1}$, and $B_p=\Pi D_p\Pi|_{\operatorname{ran}\Pi}$. Inverses of compressions below are taken on the indicated ranges.
+\begin{lemma}
+If $PL=L$, then, writing $a_p(P)=\langle P,B_p^{-1}P\rangle_{\HS}$,
+\[
+ q(L)\ge (a_p(P)^{-1}-t_p)|\tr L|^2.
+\]
+The inequality is sharp for a prescribed trace, and
+\[
+ a_p(P)=\langle P,E_p P\rangle_{\HS}-
+ \langle y,(QE_pQ|_{\operatorname{ran}Q})^{-1}y\rangle_{\HS},
+ \qquad y=(I-P)E_p(P). \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Since $PL=L$, $\tr L=\langle P,L\rangle_{\HS}$. Apply Cauchy--Schwarz to $B_p^{-1/2}P$ and $B_p^{1/2}L$; equality holds for $L$ proportional to $B_p^{-1}P$. The Schur complement of the $Q$-block of $E_p$ is precisely $B_p^{-1}$, giving (1). Every matrix of rank at most five has a left support extendible to a rank-five projection.
+\end{proof}
+In particular, nonnegativity of $q$ on every rank-at-most-five matrix is equivalent to $a_p(P)\le t_p^{-1}$ on every rank-five $P$. By the same argument applied to $L^*$, $q(L)$ obeys every bound furnished by a right support of rank five. There is no assumption that $L$ is Hermitian.
+\section{Profile and leakage certificates}
+Put $\ell_j=c_1^{-1}-c_j^{-1}$ for $j=2,3,4$ and $S(P)=\sum_{j=2}^4\ell_j A_j(P)$. Since $A_0(P)=25$ and $\sum A_j(P)=80$, equation (1) implies
+\[
+ a_p(P)\le \frac{25/p+55/c_1-S(P)}{16}
+          -\lambda_{\min}(D_p)\|y\|_{\HS}^2. \tag{2}
+\]
+This follows because $QE_pQ\preceq \lambda_{\min}(D_p)^{-1}I$ on its range. A sharper, directly computable correction is $\|y\|_{\HS}^4/\langle y,E_p y\rangle_{\HS}$ if $y\ne0$, by Cauchy--Schwarz; it may replace the last correction in (2) whenever larger. These are lower bounds for the leakage in (1), not upper bounds.
+
+Choose $p=5d/11=423/200>c_1$. For this choice,
+\[
+ \frac{256}{p+d}-\frac{25}{p}=\frac{121}{d},
+ \qquad T=55/c_1-121/d=22000/18189.
+\]
+Thus $q(L)\ge0$ whenever a rank-five left or right support $P$ satisfies
+\[
+ S(P)+16c_1\|(I-P)E_p(P)\|_{\HS}^2\ge T. \tag{3}
+\]
+As $E_p(P)$ is Hermitian, the squared norm of $y$ is half the squared Hilbert--Schmidt norm of $[P,E_p(P)]$ plus $\|(I-P)E_p(P)(I-P)\|_{\HS}^2$. The latter term cannot in general be dropped as an equality. Formula (3) is a basis-independent condition on the actual support, with independently checkable finite-dimensional quantities. It holds for an entire class of matrices, including ones with no paired-block representation. We make no inclusion claim between this class and the open neighborhood in~\cite{cao}.
+
+For later explicit consequences, $A_1(P)\le36$. Indeed, diagonalize the four one-qubit Bloch directions by local conjugations. The diagonal of $P$ now lies in the polytope $[0,1]^{16}$ of sum five. The sum of the four squared signed coordinate sums is convex, so its maximum is attained at a five-element subset of the four-cube. Enumerating the $\binom{16}{5}=4368$ subsets gives maximum 36 (attained at $\{0,1,2,3,4\}$); the exact enumeration is included. In particular $A_2+A_3+A_4\ge19$, and
+\[
+ S(P)\ge19\ell_2+(\ell_3-\ell_2)A_3(P)+(\ell_4-\ell_2)A_4(P).
+\]
+Direct rational comparison shows that $S(P)<T$ requires $A_3(P)<25/2$ and $A_4(P)<123/50$. The stronger condition of strict failure of (3) also restricts the noncommuting leakage.
+
+\section{A uniform lower bound and a probability obstruction}
+Use the earlier rank-five branch-parity inequality~\cite{wang}
+\[
+ A_1(P)\le 856/25+(32/25)\sqrt{A_4(P)}+(18/25)A_4(P).
+\]
+It applies to arbitrary complex orthogonal rank-five projections, and concerns actual projections rather than a relaxed Pauli moment polytope. With $x=\sqrt{A_4(P)}$ and $A_3(P)\ge0$ we obtain
+\[
+ S(P)\ge u-bx+ax^2\ge u-b^2/(4a)=s_*,
+\]
+where $u=\ell_2(55-856/25)$, $b=(32/25)\ell_2$, $a=\ell_4-(43/25)\ell_2>0$. The exact rational value is
+\[
+ s_*=\frac{10737809213040}{14142590685271},\qquad
+ C=55/c_1-s_*=\frac{374142194591960}{14142590685271}.
+\]
+Consequently $a_p(P)\le(25/p+C)/16$ for all $p>0$. In the trace-minimization lemma choose $p=55/C$ (a different positive regularization, not a change of the witness). Then for unit $L$ of rank at most five,
+\[
+ q(L)\ge m=\frac5{16}\left(\frac{121}{C}-d\right)
+ =-\frac{185188490741243}{7482843891839200}.
+ \tag{4}
+\]
+Here $m<0$, and $|\tr L|^2\le5$ by the singular-value Cauchy--Schwarz inequality. The choice of $p$ maximizes the corresponding scalar lower bound. Moreover all seeds of rank at most four have nonnegative witness value: use $p=c_1$ and $q(L)\ge c_1\|L\|^2-(c_1+d)|\tr L|^2/16$.
+
+\begin{theorem}
+Suppose $\rho(F)^{\otimes4}$, where $\rho(F)=F\Phi+(1-F)(I-\Phi)/3$, has a decomposition of Schmidt rank at most five, and $F\ge1869/2500=0.7476$. More than $61/500$ of its probability consists of rank-five seeds whose \emph{both} rank-five support projections strictly fail (3). On each such support,
+\[
+ A_3<25/2,\qquad A_4<123/50.
+\]
+\end{theorem}
+\begin{proof}
+The expectation of $q$ in any decomposition is $g(F)=\sum_j c_j\binom 4j F^{4-j}(1-F)^j$, because the normalized vectorized Pauli words are an orthonormal product Bell basis. The coefficients strictly increase with $j$; therefore $g$ decreases as $F$ increases (equivalently, differentiate the Bernstein polynomial). At $F_0=1869/2500$,
+\[
+ g(F_0)=-\frac{118256394478751}{39062500000000000}<0.
+\]
+The complement of the asserted class has nonnegative witness by (3) on one support or by the rank-four bound. If $w$ denotes the probability of the asserted class, then $g(F)\ge mw$ by (4). Hence
+\[
+ w\ge g(F)/m\ge g(F_0)/m
+   =\frac{1106117673870311019883386049}{9042406774474755859375000000}>61/500 .
+\]
+This is necessary for a decomposition, not a claim of existence at $F_0$ or a strict upper bound on the unrestricted threshold.
+\end{proof}
+\paragraph{Scope.} The exact resolvent reduction, rational subspace certificate and two-sided probability obstruction concern arbitrary seeds, even below the joint Bell endpoint. The underlying Pauli twirl, Cauchy--Schwarz and Schur complement are standard tools; the prior branch-parity bound is reused, not claimed newly. Cao's contemporaneous threshold, exact seed, and local paired-block result remain separately attributed. The unrestricted value of $F_*$ is open; no Lean formalization or external peer review is claimed. AI-assisted research and exact audit were used.
+\begin{thebibliography}{9}
+\bibitem{cao} H. Cao (gitchw), \emph{Four isotropic pairs at rank five}, December 30, 2026, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14740}{Physics Commons \#14740}, \href{https://github.com/gitchw/physics-commons-contributions/tree/d66e64e188e340dbff3809836e0b0799e6c4494b/pc91399}{fixed manuscript}. Preprint claim, review pending at comparison.
+\bibitem{wang} X. Wang, \emph{Branch-resolved parity rigidity}, December 30, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/33c2f8a5c6e82484ff8cb01ab459dca7c670347c/papers/isotropic-zero-error-schmidt/branch-parity-projector-rigidity}{fixed repository proof}, Theorem 1; also \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13865}{PC-91399}.
+\end{thebibliography}
+\end{document}

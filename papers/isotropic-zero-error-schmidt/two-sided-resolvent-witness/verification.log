@@ -1,0 +1,4 @@
+4368 diagonal supports, 20 profiles, A1 maximum 36 negative compression witnesses 0
+24 complex rational projection/seed pairs, exact Pauli and leakage checks
+S_min = 10737809213040/14142590685271 global lower = -185188490741243/7482843891839200 target mean = -118256394478751/39062500000000000 outside mass > 61/500
+PASS 35216 exact assertions

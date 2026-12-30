@@ -136,3 +136,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [External #14740](https://github.com/OpenRSI-Foundation/physics-commons/issues/14740) reports a stronger equal four-copy rank-five lower bound and scoped paired-block threshold; exact verifier independently passed, platform review pending. No credit is awarded to the parent for that external improvement. The original exact regularized laws and distinct finite-resource theorems remain the existing O gate basis; no new Lean, external peer review, or unrestricted endpoint claim.
 
+## 2026-12-30 reassessment after two-sided resolvent witness
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact audit](two-sided-resolvent-witness/AUDIT.md) supplies a new below-Bell two-sided probability obstruction and exact positive-compression reduction, with 35,300 exact checks. This strengthens the restricted structural constraints but does not close the unrestricted endpoint. Cao's external paired-block threshold and seed retain separate credit, and the original exact regularized-law evidence remains the provisional O basis. No component increase, new Lean, release or external peer review.
+

@@ -83,6 +83,22 @@ private lemma blk_BT_norm_sq (a0 a1 b0 b1 : Bool) (z w : ℂ) :
      (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then z else 0)‖ ^ 2 := by
   cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp
 
+private lemma sqrt_mul_add_sqrt_mul_le (a1 a2 b1 b2 : ℝ)
+    (ha1 : 0 ≤ a1) (ha2 : 0 ≤ a2) (hb1 : 0 ≤ b1) (hb2 : 0 ≤ b2) :
+    Real.sqrt (a1 * b1) + Real.sqrt (a2 * b2) ≤ Real.sqrt ((a1 + a2) * (b1 + b2)) := by
+  have hsq : (Real.sqrt (a1 * b1) + Real.sqrt (a2 * b2)) ^ 2 ≤ (a1 + a2) * (b1 + b2) := by
+    rw [add_sq, Real.sq_sqrt (mul_nonneg ha1 hb1), Real.sq_sqrt (mul_nonneg ha2 hb2)]
+    have h1 : Real.sqrt (a1 * b1) * Real.sqrt (a2 * b2) =
+        Real.sqrt (a1 * b2) * Real.sqrt (a2 * b1) := by
+      rw [← Real.sqrt_mul (mul_nonneg ha1 hb1), ← Real.sqrt_mul (mul_nonneg ha1 hb2)]
+      congr 1; ring
+    have h2 : 2 * (Real.sqrt (a1 * b2) * Real.sqrt (a2 * b1)) ≤ a1 * b2 + a2 * b1 := by
+      nlinarith [sq_nonneg (Real.sqrt (a1 * b2) - Real.sqrt (a2 * b1)),
+        Real.sq_sqrt (mul_nonneg ha1 hb2), Real.sq_sqrt (mul_nonneg ha2 hb1)]
+    linarith [h1, h2]
+  rw [← Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
+  exact Real.sqrt_le_sqrt hsq
+
 set_option maxHeartbeats 2400000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
@@ -582,9 +598,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         refine Finset.sum_le_sum fun y _ => ?_
         by_cases hpx : p x = true <;> by_cases h3y : isBlk11 y = true
         · simp only [hpx, h3y, ↓reduceIte]; exact hQ_minor x y
-        · simp
-        · simp
-        · simp
+        · simp [h3y]
+        · simp [hpx]
+        · simp [h3y]
       linarith
     have h23 := hsub isBlk10 (fun _ hx => Or.inr hx)
     have h13 := hsub isBlk01 (fun _ hx => Or.inl hx)
@@ -625,9 +641,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       refine Finset.sum_le_sum fun y _ => ?_
       by_cases h1 : isBlk01 x = true <;> by_cases h2 : isBlk10 y = true
       · simp only [h1, h2, ↓reduceIte]; exact hQ_minor x y
-      · simp
-      · simp
-      · simp
+      · simp [h2]
+      · simp [h1]
+      · simp [h2]
     have ham : 2 * (q11 * q22) ≤ (q11 + q22) ^ 2 / 2 := by nlinarith [sq_nonneg (q11 - q22)]
     have hq12 : q11 + q22 ≤ δ := by linarith [hq_ext_sum, hq33_nn]
     nlinarith [hsplit, hswap, hle, ham, hq12, hq11_nn, hq22_nn]
@@ -811,30 +827,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hcs12 : Real.sqrt (pauliEnergy S B01 * pauliEnergy S T23) +
           Real.sqrt (pauliEnergy S B02 * pauliEnergy S T13) ≤
           Real.sqrt ((pauliEnergy S B01 + pauliEnergy S B02) *
-                     (pauliEnergy S T23 + pauliEnergy S T13)) := by
-        have ha1 := pauliEnergy_nonneg S B01; have ha2 := pauliEnergy_nonneg S B02
-        have hb1 := pauliEnergy_nonneg S T23; have hb2 := pauliEnergy_nonneg S T13
-        have hsq : (Real.sqrt (pauliEnergy S B01 * pauliEnergy S T23) +
-            Real.sqrt (pauliEnergy S B02 * pauliEnergy S T13)) ^ 2 ≤
-            (pauliEnergy S B01 + pauliEnergy S B02) * (pauliEnergy S T23 + pauliEnergy S T13) := by
-          rw [add_sq, Real.sq_sqrt (mul_nonneg ha1 hb1), Real.sq_sqrt (mul_nonneg ha2 hb2)]
-          have h2ab : 2 * Real.sqrt (pauliEnergy S B01 * pauliEnergy S T23) *
-              Real.sqrt (pauliEnergy S B02 * pauliEnergy S T13) ≤
-              pauliEnergy S B01 * pauliEnergy S T13 + pauliEnergy S B02 * pauliEnergy S T23 := by
-            have h1 : Real.sqrt (pauliEnergy S B01 * pauliEnergy S T23) *
-                Real.sqrt (pauliEnergy S B02 * pauliEnergy S T13) =
-                Real.sqrt (pauliEnergy S B01 * pauliEnergy S T13) *
-                Real.sqrt (pauliEnergy S B02 * pauliEnergy S T23) := by
-              rw [← Real.sqrt_mul (mul_nonneg ha1 hb1), ← Real.sqrt_mul (mul_nonneg ha1 hb2)]
-              congr 1; ring
-            rw [mul_assoc, h1]
-            nlinarith [sq_nonneg (Real.sqrt (pauliEnergy S B01 * pauliEnergy S T13) -
-              Real.sqrt (pauliEnergy S B02 * pauliEnergy S T23)),
-              Real.sq_sqrt (mul_nonneg ha1 hb2), Real.sq_sqrt (mul_nonneg ha2 hb1)]
-          linarith
-        rw [← Real.sqrt_sq (by positivity : 0 ≤ Real.sqrt (pauliEnergy S B01 * pauliEnergy S T23) +
-          Real.sqrt (pauliEnergy S B02 * pauliEnergy S T13))]
-        exact Real.sqrt_le_sqrt hsq
+                     (pauliEnergy S T23 + pauliEnergy S T13)) :=
+        sqrt_mul_add_sqrt_mul_le _ _ _ _ (pauliEnergy_nonneg _ _) (pauliEnergy_nonneg _ _)
+          (pauliEnergy_nonneg _ _) (pauliEnergy_nonneg _ _)
       have hsingle_prod : (pauliEnergy S B01 + pauliEnergy S B02) *
           (pauliEnergy S T23 + pauliEnergy S T13) ≤
           (16 * (δ - w)) * (16 * (δ * pm)) := by

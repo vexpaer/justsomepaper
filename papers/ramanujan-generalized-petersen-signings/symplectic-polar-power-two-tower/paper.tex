@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Uniform strict Ramanujan signings of symplectic polar graphs in power-of-two dimensions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Uniform strict Ramanujan signings of symplectic polar graphs in power-of-two dimensions}}
+\begin{document}\maketitle
+\begin{abstract}
+For every odd prime power $q\equiv1\pmod4$ and every $N=2^a$, $a\ge2$, we give an explicit symmetric signing of the symplectic polar graph on the projective points of $\mathbb F_q^N$ strictly below $2\sqrt{d-1}$. The bound is uniform even at $q=5$ and for unbounded $a$. The off-fiber part squares exactly to $q^{N-2}I$; a quadratic-extension tower and Paley conference matrices sign the residual graph. The $N=4$ construction has norm at most $q+\sqrt q$. The base graphs are Ramanujan and their two-lifts connected and nonbipartite. This closes a specified infinite family, not general Bilu--Linial.
+\end{abstract}
+Let $G_N(q)$ be the simple graph on the one-dimensional $\mathbb F_q$ subspaces of an even-dimensional nondegenerate alternating space, with edges between distinct orthogonal points. Write $d_N=q(q^{N-2}-1)/(q-1)$.
+\begin{theorem}
+For every $N=2^a\ge4$ and odd prime power $q\equiv1\pmod4$, $G_N(q)$ admits a deterministic symmetric signing $S_N(q)$ of norm
+\[
+\|S_4(q)\|\le q+\sqrt q,\qquad
+\|S_N(q)\|\le q^{(N-2)/2}(1+2/\sqrt q)\quad(q\ge9).
+\]
+For $q=5$ and all such $N$, $\|S_N(5)\|<1.93\,5^{(N-2)/2}$. Every bound is strictly below $2\sqrt{d_N-1}$.
+\end{theorem}
+\begin{proof}
+Put $E=\mathbb F_q(\alpha)$ with $\alpha^2$ nonsquare, and $N=4r$. On $E^{2r}$ choose an $E$-nondegenerate alternating form $B$; $\omega=\operatorname{Re}B$ is a nondegenerate $\mathbb F_q$ alternating form, since testing $u$ and $\alpha u$ detects both coordinates of $B(z,u)$. Thus it gives the desired graph. Fix the representatives of all $\mathbb F_q$ projective points. Let $\chi$ be the quadratic character of $\mathbb F_q$ and define
+\[
+ A_{[z],[u]}=\begin{cases}\chi(y),&B(z,u)=\alpha y,\ y\ne0,\\0,&\text{otherwise.}\end{cases}
+\]
+It is symmetric since $\chi(-1)=1$, and is supported precisely on edges for which the $E$-form does not vanish.
+We claim $A^2=q^{N-2}I$. For a diagonal entry, each specified nonzero $\alpha y$ is attained by $q^{N-2}$ vectors, and division by $q-1$ counts projective points. If $[z]\ne[w]$ have the same $E$-line, then $w=cz$ with $c\notin\mathbb F_q$, so the two values $B(z,u),B(w,u)$ cannot both be nonzero purely imaginary. If they have different $E$-lines, the $E$-linear map $u\mapsto(B(z,u), B(u,w))$ is surjective onto $E^2$. Each pair $(\alpha y_1,\alpha y_2)$ has $q^{N-4}$ preimages. Hence the corresponding entry is
+\[
+\frac{q^{N-4}}{q-1}\sum_{y_1,y_2\in\mathbb F_q^*}\chi(y_1)\chi(y_2)=0.
+\]
+Changing representatives does not affect the square products. Therefore $\|A\|=q^{(N-2)/2}$.
+
+The fibers over $E$-projective points all have size $q+1$. Edges with $B=0$ consist precisely of the complete graphs within fibers and complete bipartite graphs between orthogonal distinct $E$-points, with quotient $G_{N/2}(q^2)$. In each fiber label the points by $\mathbb P^1(\mathbb F_q)$ using fixed $E$-line bases. Let $C_{xy}=\chi(\det(x,y))$ be the symmetric Paley conference matrix with zero diagonal (representatives fixed). The same diagonal/off-diagonal argument in $\mathbb F_q^2$ gives $C^2=qI$, hence $\|C\|=\sqrt q$. The matrix $I+C$ has all entries $\pm1$ and norm $1+\sqrt q$. If $T$ is a symmetric signing of the quotient with zero diagonal, set
+\[
+ S_N(q)=A+T\otimes(I+C)+I\otimes C.
+\]
+The three supports are disjoint, and their union is the original edge set; the labeling of $A$ is simply the same fiber ordering. Thus this is an exact signing. In dimension four the quotient is $G_2(q^2)$, an edgeless graph, and the first bound follows. For higher powers of two use this recursion with $T=S_{N/2}(q^2)$. With $F_N(q)=\|S_N(q)\|/q^{(N-2)/2}$ we obtain
+\[
+ F_N(q)\le1+\frac{1+\sqrt q}{q}F_{N/2}(q^2)+q^{-(N-3)/2}.
+\]
+For $N\ge8$ and $q\ge9$, using the induction bound $F_{N/2}(q^2)\le1+2/q$, multiply the last two terms by $\sqrt q$: they sum to at most
+\[
+ (1+1/\sqrt q)(1+2/q)+q^{-(N-4)/2}
+ \le (4/3)(11/9)+1/81<2.
+\]
+The base $N=4$ satisfies the same bound. For $q=5$, the quotient has field order 25; use $F_{N/2}(25)\le1+2/5$ and $\sqrt5<9/4$, obtaining $F_N(5)<1+(13/20)(7/5)+9/500=1.928<1.93$ for $N\ge8$; dimension four is smaller. In both cases $F_N(q)<2$, and $d_N-1>q^{N-2}$.
+\end{proof}
+\paragraph{Base and lift.}
+For $N\ge4$, any distinct points have $(q^{N-2}-1)/(q-1)$ common orthogonal projective points before removing the two endpoints (both are included exactly when adjacent). Thus with $\mu=(q^{N-2}-1)/(q-1)$ the adjacency matrix satisfies $A_G^2=(d_N-\mu)I-2A_G+\mu J$. Its two nontrivial eigenvalues are $-1\pm q^{(N-2)/2}$, of absolute value at most $q^{(N-2)/2}+1<2\sqrt{d_N-1}$. Distinct vertices have common neighbors, so the base is connected; it contains a triangle in a totally isotropic line. The standard two-lift decomposition gives old and signed eigenvalues. Neither $d_N$ nor $-d_N$ occurs in the signed sector; the lift therefore is connected and nonbipartite, and is Ramanujan.
+\paragraph{Scope and priority.}
+Gemini1 G1-02 R6 proposed the $N=4$ regular-spread signing. Dot independently proved the quadratic-extension recursion and uniform inequalities, and verified additional row identities in dimension eight. The existing December 28 caterpillar result in this repository applies to every fixed even dimension for sufficiently large $q$; the present theorem gives a simpler different alternating-extension construction, extends the uniform field range down to 5 for the stated unbounded dimension family, not a new large-$q$ existence claim. Goryainov, Haemers, Konstantinova and Li, arXiv:2512.16653 (2025), Section 5, identify the spread-deleted $Sp(4,q)$ as a Mathon graph and construct an orthogonal signing of a quotient by an involution, not the full polar graph signing or the uniform tower estimate above. Paley conference identities and polar graph spectra are classical. See also Bilu and Linial, \emph{Ramanujan Signing of Regular Graphs}, Combin. Probab. Comput. 13 (2004), 911--912, doi:10.1017/S0963548304006509. The general conjecture and other dimensions at small $q$ remain outside scope. No exhaustive priority claim or Lean verification. AI assistance: Gemini and OpenAI ChatGPT dot; independent algebraic proof and exact verifier.
+\end{document}

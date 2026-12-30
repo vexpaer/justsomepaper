@@ -1,0 +1,5 @@
+PASS q=5 N=4 vertices=156 row pairs=24336 support checks=24336 conference=36
+PASS q=13 N=4 vertices=2380 row pairs=4096 support checks=152320 conference=196
+PASS q=17 N=4 vertices=5220 row pairs=4096 support checks=334080 conference=324
+PASS q=5 N=8 vertices=97656 row pairs=1600 support checks=3906240 conference=36
+PASS total 4452692 exact integer support/pair/conference and rational threshold checks

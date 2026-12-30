@@ -62,3 +62,8 @@ Four exact finite LPS strict signings (p,q)=(13,17),(17,13),(29,13),(53,17) with
 
 [PDF](symplectic-polar-caterpillar-signings/paper.pdf) · [TeX](symplectic-polar-caterpillar-signings/paper.tex) · [Verification](symplectic-polar-caterpillar-signings/). Gemini1 G1-02 Bilu R4, independently repaired zero-prefix, varying-representative, and per-pattern Fourier supremum gaps. For every m≥2 and sufficiently large odd prime power q an explicit signing has norm q^(m−1)+O_m(q^(m−3/2)), strictly below 2√(d−1). Exact 9,160 pattern term identities and 25,936 W0 square entries; 2,944 numerical diagnostics (not proof). No general Bilu–Linial resolution or base-graph Ramanujan assertion. Parent E/88 unchanged, unformalized.
 
+## December 30 — Uniform symplectic power-of-two towers (Gemini1 G1-02 R6 + dot)
+
+[PDF](symplectic-polar-power-two-tower/paper.pdf) · [Source](symplectic-polar-power-two-tower/paper.tex) · [Exact verification](symplectic-polar-power-two-tower/). Independently verified W(3,q), then generalized by alternating quadratic-extension recursion to every vector dimension N=2^a≥4 and every odd prime power q≡1 mod 4, uniformly down to q=5. The signed norm is <2√(d−1), and the base and connected nonbipartite two-lift are Ramanujan. 4,452,692 integer/rational checks. Distinct uniform small-field improvement of the Dec 28 large-q theorem; no general Bilu–Linial solution or Lean. Parent E/88 retained.
+
+

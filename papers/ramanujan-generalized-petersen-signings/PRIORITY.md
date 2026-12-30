@@ -21,3 +21,5 @@ Independent R11 reconstruction: every cyclic Latin-square graph of order r≥2 a
 ## Ramanujan Kneser k≥3 (R21) — December 27, 2026
 
 See [scope and references](ramanujan-kneser-k3/PRIORITY.md) and [manuscript](ramanujan-kneser-k3/paper.pdf). K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification controls. Combined previous families closes ordinary Ramanujan Kneser bases k≥2, not general Bilu–Linial. Local P/46; parent E/88 retained. Prior symplectic construction credited. Priority remains provisional, scoped to the explicitly proved results.
+
+December 30: [Uniform alternating-extension tower](symplectic-polar-power-two-tower/PRIORITY.md) distinguishes the R6 G1-02 base, prior sufficiently-large-field caterpillar theorem, and arXiv:2512.16653 quotient signing. No general novelty claim.

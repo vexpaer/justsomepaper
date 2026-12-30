@@ -1,0 +1,6 @@
+# Priority and verification boundary
+- Original question: Bilu–Linial, Ramanujan Signing of Regular Graphs (2004), DOI 10.1017/S0963548304006509. The unrestricted general Ramanujan-base problem remains open.
+- G1-02 R6 W(3,q) proof (private handoff, 2026-12-30) checked independently. Its exact integer script passed q=5,9,13. The paper here reconstructs the character identity and adds the quadratic-extension alternating-form recursion, no private handoff file is published.
+- Existing repository's Dec 28 symplectic-polar-caterpillar-signings covers sufficiently large odd prime powers in every fixed rank; the new uniform bound for N=2^a, q≡1 mod4 closes the small-field gap for that unlimited family.
+- Goryainov–Haemers–Konstantinova–Li, arXiv:2512.16653 (2025), Section 5: the spread-deleted graph is a Mathon graph, and their orthogonal signing is for an involution quotient. This is not the full signed polar graph or the tower bound. Paley identities and polar graph spectra are standard. Current searches did not identify the exact present tower result; this is provisional priority, not exhaustive novelty.
+- Separate R6 Q(4,q) spectral decomposition/cohomology manuscript is not covered by this result. General Bilu–Linial not solved, no Lean or external peer review.

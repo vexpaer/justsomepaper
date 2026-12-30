@@ -740,23 +740,45 @@ private lemma compressMap_bijective_of_pos (T : M4 →ₗ[ℂ] M4) (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P)
     (hTpos : ∀ X : M4, X ≠ 0 → 0 < (hsInner X (T X)).re) :
     Function.Bijective (compressMap T P hP2) := by
-  have hinj : Function.Injective (compressMap T P hP2) := by
-    rw [injective_iff_map_eq_zero]
-    intro ⟨X, hX⟩ h0
-    have hPTX : P * T X = 0 := congrArg Subtype.val h0
+  have hker : ∀ X : M4, P * X = X → P * T X = 0 → X = 0 := by
+    intro X hX hPTX
     have hinner : hsInner X (T X) = 0 := by
-      have hX' : P * X = X := hX
-      calc hsInner X (T X) = hsInner (P * X) (T X) := by rw [hX']
+      calc hsInner X (T X) = hsInner (P * X) (T X) := by rw [hX]
         _ = hsInner X (Pᴴ * T X) := hsInner_mul_left_adj P X (T X)
         _ = hsInner X (P * T X) := by rw [hPH]
         _ = hsInner X 0 := by rw [hPTX]
         _ = 0 := hsInner_zero_right X
-    have hX0 : X = 0 := by
-      by_contra hne
-      have hpos := hTpos X hne
-      rw [hinner, Complex.zero_re] at hpos
-      exact lt_irrefl 0 hpos
-    exact Subtype.ext hX0
+    by_contra hne
+    have hpos := hTpos X hne
+    rw [hinner, Complex.zero_re] at hpos
+    exact lt_irrefl 0 hpos
+  have hinj : Function.Injective (compressMap T P hP2) := by
+    rw [injective_iff_map_eq_zero]
+    intro ⟨X, hX⟩ h0
+    exact Subtype.ext (hker X hX (congrArg Subtype.val h0))
+  refine ⟨hinj, ?_⟩
+  let S : M4 →ₗ[ℂ] M4 :=
+    { toFun := fun X => P * T (P * X) + (1 - P) * X
+      map_add' := fun X Y => by simp only [mul_add, map_add]; abel
+      map_smul' := fun a X => by simp only [Matrix.mul_smul, map_smul, smul_add, RingHom.id_apply] }
+  have hSinj : Function.Injective S := by
+    rw [injective_iff_map_eq_zero]
+    intro X hSX
+    have hP0 : P * T (P * X) = 0 := by
+      have hmul := congrArg (P * ·) hSX
+      have hPsub : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hP2, sub_self]
+      have h1 : P * S X = P * T (P * X) := by
+        change P * (P * T (P * X) + (1 - P) * X) = P * T (P * X)
+        rw [mul_add, ← Matrix.mul_assoc, hP2, ← Matrix.mul_assoc, hPsub, zero_mul, add_zero]
+      rw [h1, mul_zero] at hmul
+      exact hmul
+    have hPX0 : P * X = 0 := hker (P * X) (by rw [← Matrix.mul_assoc, hP2]) hP0
+    have hQX0 : (1 - P) * X = 0 := by
+      change P * T (P * X) + (1 - P) * X = 0 at hSX
+      rw [hP0, zero_add] at hSX
+      exact hSX
+    calc X = P * X + (1 - P) * X := by rw [sub_mul, one_mul, add_sub_cancel]
+      _ = 0 := by rw [hPX0, hQX0, add_zero]
   let eM : M4 ≃ₗ[ℂ] (Q4 × Q4 → ℂ) :=
     { toFun := fun A p => A p.1 p.2
       invFun := fun f x y => f (x, y)
@@ -764,8 +786,22 @@ private lemma compressMap_bijective_of_pos (T : M4 →ₗ[ℂ] M4) (P : M4)
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  haveI : Module.Finite ℂ M4 := Module.Finite.equiv eM.symm
-  exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
+  let S' : (Q4 × Q4 → ℂ) →ₗ[ℂ] (Q4 × Q4 → ℂ) :=
+    eM.toLinearMap.comp (S.comp eM.symm.toLinearMap)
+  have hS'inj : Function.Injective S' :=
+    eM.injective.comp (hSinj.comp eM.symm.injective)
+  have hS'surj : Function.Surjective S' := LinearMap.injective_iff_surjective.mp hS'inj
+  intro ⟨Y, hY⟩
+  obtain ⟨v, hv⟩ := hS'surj (eM Y)
+  have hSX : S (eM.symm v) = Y := eM.injective hv
+  refine ⟨⟨P * eM.symm v, by change P * (P * eM.symm v) = P * eM.symm v; rw [← Matrix.mul_assoc, hP2]⟩, ?_⟩
+  apply Subtype.ext
+  change P * T (P * eM.symm v) = Y
+  have hPsub : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hP2, sub_self]
+  have hmul := congrArg (P * ·) hSX
+  change P * (P * T (P * eM.symm v) + (1 - P) * eM.symm v) = P * Y at hmul
+  rw [mul_add, ← Matrix.mul_assoc, hP2, ← Matrix.mul_assoc, hPsub, zero_mul, add_zero, hY] at hmul
+  exact hmul
 
 private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     0 < (hsInner X (Dp p X)).re := by

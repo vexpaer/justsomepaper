@@ -207,3 +207,7 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 [Scope](rank-five-single-bit-coherence/PRIORITY.md). Quantitative extension of Ma #15494 four-active DPP method; no duplicate priority claim.
 
 
+## December 31 — Positive Bell-weight transfer and symmetry gaps
+
+[Scope and attribution](rank-five-positive-symmetry-transfer/PRIORITY.md). Ma #15494's all-symmetry projector bound explicitly credited; positive-weight transfer, rational fidelity gaps and quadratic pinching extension are the new contributions. No unrestricted endpoint or duplicate priority claim.
+

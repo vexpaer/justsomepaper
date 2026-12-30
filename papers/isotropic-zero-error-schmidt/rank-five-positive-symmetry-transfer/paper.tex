@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Positive Bell-weight transfer and robust local-symmetry gaps at rank five}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A positive diagonal transfer converts a projector Pauli-profile bound into a linear Bell-statistic inequality for arbitrary rank-five seeds, avoiding the earlier trace-distance loss. For four active local symmetry factors, the restricted gap below $f=5^{1/4}/2$ improves from $5\cdot10^{-6}$ to $1.7\cdot10^{-4}$. Applying the transfer to Jiarong Ma's separately credited all-local-symmetry profile gives a gap $1.9\cdot10^{-8}$ instead of $10^{-10}$. A spectral pinching argument extends the all-symmetry obstruction to arbitrary approximately invariant supports, with squared commutator and explicit spectral-spacing dependence. No unrestricted endpoint exclusion is claimed.
+\end{abstract}
+\section{A transfer inequality}
+Use the four-copy bipartition of qubit isotropic states $\rho(F)=F\Phi+(1-F)(I-\Phi)/3$. For a normalized pure seed matrix $X$ of rank at most five, let $P$ be an arbitrary rank-five projection containing its column space. For a Hilbert--Schmidt unit matrix $L$ put
+\[
+ p_k(L)=\frac1{16}\sum_{\operatorname{wt} W=k}|\tr(WL)|^2,
+ \qquad q_k=p_k(P/\sqrt5)=A_k(P)/80 ,
+\]
+where $A_k$ denotes the squared Pauli trace sum. Both distributions sum to one, with $q_0=5/16$. On $X^*$ the weight probabilities are unchanged, so right supports are equally allowed. For any positive real tuple $w=(w_0,\dots,w_4)$, write
+\[
+ a_w(X)=\sum_k p_k(X)/w_k,\qquad b_w(P)=\sum_k w_k q_k.
+\]
+Because $PX=X$, weighted Cauchy--Schwarz on the orthonormal basis $W/4$ gives
+\[
+ \frac{|\tr X|^2}{5}=|\langle P/\sqrt5,X\rangle|^2
+ \le a_w(X)b_w(P).
+\tag{1}
+\]
+Thus no trace-distance approximation, small-perturbation assumption, or equality of the two support projections is needed.
+
+For an ensemble preparing $\rho(F)^{\otimes4}$, set $p_k(F)=\binom4k F^{4-k}(1-F)^k$, and define
+\[
+ H_w(F)=16F^4/5-\sum_{k=0}^4p_k(F)/w_k .
+\tag{2}
+\]
+The mean of the left side of (1) equals $16F^4/5$. If for every selected extension $b_w(P)\le 1+\ell D(P)$ with $D(P)\ge0,\ell>0$, then $a_w(X)\le1/w_{\min}$ and averaging (1) yields
+\[
+ \E D(P)\ge w_{\min} H_w(F)/\ell .
+\tag{3}
+\]
+In particular $H_w(F)>0$ excludes a preparation with $D=0$ on all selected supports. This direct linear witness is a special positive-weight Cauchy--Schwarz transfer; compare the parent's more general compressed resolvent formulation. It avoids bounding the perturbation of a signed statistic by its entire spectral range.
+
+\section{Four active factors and arbitrary single-bit coherence}
+In a componentwise product basis define $E_1$ as the sum of $|P_{xy}|^2$ over unordered pairs of bit strings at Hamming distance one. The previous \href{https://github.com/vexpaer/justsomepaper/tree/9ee18326743680d05f373e73b60a8fbced8f6ec0/papers/isotropic-zero-error-schmidt/rank-five-single-bit-coherence}{single-bit coherence theorem} proves
+\[
+ A_1-A_3-10A_4\le22+80E_1 .
+\]
+Let $v=(0,1,0,-1,-10)$ and take
+\[
+ w_k=1+\frac7{250}(v_k-22/80)
+          +\frac{11}{1000}(\mathbf1_{k=0}-5/16).
+\]
+Explicitly $80000 w=(79989,81349,79109,76869,56709)$. The fixed $q_0$ and the projector inequality give $b_w(P)\le1+(7/250)E_1$ in every product basis. Consequently (3) bounds the mean $E_1$ even below Bell saturation.
+
+For rigor in all scalar comparisons, let $f_l=0.7476743906$ and $f_h=0.7476743907$; fourth powers give $f_l<f<f_h$. Express (2) in the Bernstein basis $p_k(F)$: its coefficient $d_0=16/5-1/w_0$, and $d_k=-1/w_k$ for $k>0$. All four differences $d_k-d_{k+1}$ are positive, so differentiation gives $H_w'(F)=4\sum_{k=0}^3(d_k-d_{k+1})\binom3k F^{3-k}(1-F)^k>0$. The following are exact rational lower bounds, evaluated at $f_l-\epsilon$:
+\[
+\begin{array}{c|r}
+\epsilon & w_{\min}H_w(f_l-\epsilon)/(7/250)\\\hline
+0&>0.02342\\
+5\cdot10^{-5}&>0.01658\\
+10^{-4}&>0.00973\\
+1.5\cdot10^{-4}&>0.00289\\
+1.7\cdot10^{-4}&>0.000154
+\end{array}
+\]
+The endpoint row is weaker than the earlier $0.05826$, but the new finite range is substantially larger. If a product unitary has four nonscalar factors and preserves the support, extend it to an invariant rank-five projector and use its eigenbasis. Then $E_1=0$, since adjacent bit strings have distinct unitary eigenvalues. The party, unitary and basis can vary by component.
+\begin{corollary}
+Every preparation with the four-active support property satisfies
+\[
+ F<f-1.7\cdot10^{-4}.
+\]
+In the general case with $F\ge f-10^{-4}$, every componentwise basis selection gives $\E E_1>0.00973$; in the eigenbasis of any componentwise four-active product unitary $U$, the squared commutator normalized by the squared minimum of the four local eigengaps has mean $>0.01946$.
+\end{corollary}
+The latter follows from the earlier elementary bound that the normalized commutator squared is at least $2E_1$.
+
+\section{All product symmetries, including approximate ones}
+Ma's independent \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15494}{PC-91399 partial solution}, with \href{https://github.com/JRMark-Lab/openphysics/blob/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399/proof.md}{fixed proof}, establishes that if $P$ commutes with any nonscalar product unitary,
+\[
+ A_1-\tfrac{11}{10}A_3-4A_4\le U_*=17197/610.
+\tag{4}
+\]
+We use (4) as an attributed input, not as a new result. In contrast with the previous section, any number of nonscalar factors is allowed.
+
+\begin{theorem}[Quadratic pinching extension]
+Let $U$ be any nonscalar product unitary, with distinct eigenvalues indexed by their spectral projections $\Pi_a$. Put $R=\sum_a\Pi_a P\Pi_a$ and $\sigma_U(P)=\|P-R\|_F^2$. Then
+\[
+ A_1(P)-\tfrac{11}{10}A_3(P)-4A_4(P)\le U_*+80\sigma_U(P).
+\tag{5}
+\]
+If $\delta_U$ is the minimum distance between distinct full product eigenvalues,
+$\sigma_U(P)\le\|[U,P]\|_F^2/\delta_U^2$.
+\end{theorem}
+\begin{proof}
+The signed quadratic Pauli form $\Psi$ in (4) is invariant under conjugation by a product unitary, and its Hilbert--Schmidt superoperator commutes with that conjugation. The pinching is the orthogonal projection onto the commutant (equivalently the finite-dimensional Cesaro mean of the powers of conjugation). Hence $\Psi(P)=\Psi(R)+\Psi(P-R)$ and $\Psi(P-R)\le16\sigma_U(P)$ by Parseval and the maximum coefficient one.
+
+The eigenvalues of $R$ lie in $[0,1]$ and sum to five. The polytope $\{\lambda\in[0,1]^{16}:\sum\lambda_i=5\}$ has only zero-one vertices: two fractional coordinates can be perturbed in opposite directions and exactly one is impossible. Decompose the eigenvalue vector into rank-five zero-one masks in an eigenbasis simultaneously diagonalizing $R$ and $U$. This gives a finite ensemble of rank-five commuting projections $Q$ with $\E Q=R$. The identity $\E\|Q-R\|_F^2=5-\tr R^2=\sigma_U(P)$ follows by expanding the square and using pinching orthogonality. Ma's bound on every $Q$, quadratic expansion, and the minimum coefficient $-4$ give
+\[
+ U_*\ge\E\Psi(Q)=\Psi(R)+\E\Psi(Q-R)\ge\Psi(R)-64\sigma_U(P).
+\]
+Combine the estimates to obtain (5). For the commutator in an eigenbasis, every off-block entry $P_{xy}$ contributes $|u_x-u_y|^2|P_{xy}|^2\ge\delta_U^2|P_{xy}|^2$. This uses the spacing of distinct full product eigenvalues, not a possibly inappropriate local eigengap.
+\end{proof}
+
+Take $v=(0,1,0,-11/10,-4)$, $\ell=53/100000$, and
+\[
+ w_k=1+\ell(v_k-U_*/80)
+              +\frac{27}{100000}(\mathbf1_{k=0}-5/16).
+\]
+The exact integer vector $4880000000w$ is
+\[
+ (4879994409,4881263209,4878676809,4875831769,4868331209).
+\]
+Then (5) implies $b_w(P)\le1+\ell\sigma_U(P)$, for every selected projection and nonscalar product unitary, with arbitrary phase degeneracies. The same monotone Bernstein certificate as above gives
+\[
+\begin{array}{c|r}
+\epsilon &w_{\min}H_w(f_l-\epsilon)/\ell\\\hline
+0&>0.000194\\
+10^{-8}&>0.0000938\\
+1.5\cdot10^{-8}&>0.0000435\\
+1.9\cdot10^{-8}&>0.00000323
+\end{array}
+\]
+By (3) these lower-bound mean $\sigma_U(P)$ and the corresponding mean squared globally normalized commutator whenever $F\ge f-\epsilon$. A componentwise exact symmetry of arbitrary nonzero activity gives $\sigma_U=0$ (take invariant rank-five extensions) and is thus excluded for $F\ge f-1.9\cdot10^{-8}$. This strengthens the finite $10^{-10}$ separation in Ma's report by using the independent transfer; his all-symmetry projector theorem itself is not claimed here. For a product parity, $\delta_U=2$, so at $F\ge f-10^{-8}$ the mean of $\|[U,P]\|_F^2$ must exceed $0.0003752$. The four-active section instead uses only local eigengaps and applies much farther below $f$.
+
+\paragraph{Scope and verification.}
+Both upper bounds are for restricted preparation classes; the unrestricted PC-91399 endpoint remains open. Weighted Cauchy--Schwarz, pinching, and convex decomposition of the hypersimplex are standard. The specific positive Bell-statistic transfers, rational fidelity witnesses and robust all-activity pinching consequences are the additions. The four-active input is the parent's independent single-bit coherence theorem; (4) is separately due to Jiarong Ma, credited above. The exact rational script checks all 4368 diagonal supports, Pauli flip-sector coefficients, rational Bernstein signs and thresholds, and Gaussian integer projector pinching identities (14,109 assertions). These are supporting calculations; proofs are given in the text. Priority remains provisional; no new Lean verification or external peer review is claimed. AI-assisted research.
+\end{document}

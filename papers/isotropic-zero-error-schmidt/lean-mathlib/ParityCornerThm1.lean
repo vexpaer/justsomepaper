@@ -21,23 +21,23 @@ noncomputable section
 
 private lemma corner_QP0_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy]
     (himp : hxy → a0 = b0 ∧ a1 = b1) (q : ℂ) :
-    q - (if hxy then if (!a0 && !a1) = true then (1 : ℂ) else 0 else 0) =
+    q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) =
       (if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
       (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then q else 0) +
       (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then q else 0) +
       ((if ((!a0 && !a1) && (!b0 && !b1)) = true then
-          q - (if hxy then if (!a0 && !a1) = true then 1 else 0 else 0) else 0) +
+          q - (if hxy then if a0 = false ∧ a1 = false then 1 else 0 else 0) else 0) +
        (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0)) := by
   cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp_all
 
 private lemma corner_T_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy]
     (himp : hxy → a0 = b0 ∧ a1 = b1) (q : ℂ) :
     (if ((!a0 && !a1) && (!b0 && !b1)) = true then
-        q - (if hxy then if (!a0 && !a1) = true then (1 : ℂ) else 0 else 0) else 0) +
+        q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) else 0) +
     (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0) =
       (if ((((!a0 && !a1) && (!b0 && !b1) || (!a0 && a1) && (!b0 && b1)) ||
             (a0 && !a1) && (b0 && !b1)) || (a0 && a1) && (b0 && b1)) = true then
-        q - (if hxy then if (!a0 && !a1) = true then 1 else 0 else 0) else 0) +
+        q - (if hxy then if a0 = false ∧ a1 = false then 1 else 0 else 0) else 0) +
       (if ((a0 && !a1) && (b0 && b1) || (a0 && a1) && (b0 && !b1)) = true then q else 0) +
       (if ((!a0 && a1) && (b0 && b1) || (a0 && a1) && (!b0 && b1)) = true then q else 0) +
       (if ((!a0 && a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && b1)) = true then q else 0) := by
@@ -119,6 +119,10 @@ private lemma trace_sub_mul_sub (X A X' A' : M4) :
     ((X - A) * (X' - A')).trace =
       (X * X').trace - (X * A').trace - (A * X').trace + (A * A').trace := by
   rw [sub_mul, mul_sub, mul_sub, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub]; ring
+
+private lemma spinFlipN_sub (A B : M4) :
+    spinFlipN 4 (A - B) = spinFlipN 4 A - spinFlipN 4 B := by
+  unfold spinFlipN; rw [Matrix.transpose_sub, mul_sub, sub_mul]
 
 set_option maxHeartbeats 2400000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)
@@ -370,6 +374,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     dsimp only [q33, r3]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Matrix.add_apply, Complex.add_re]
     dsimp only [R]
     have hvv : (v x * star (v x)).re = ‖v x‖ ^ 2 := by
       rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
@@ -412,11 +417,14 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     have hpt : ∀ x y : Q4, ‖if (!isCore x && !isCore y) = true then Q x y else 0‖ ^ 2 ≤
         (if !isCore x = true then (Q x x).re else 0) * (if !isCore y = true then (Q y y).re else 0) := by
       intro x y
-      by_cases hx : !isCore x = true <;> by_cases hy : !isCore y = true
-      · simp only [hx, hy, ↓reduceIte]; exact hQ_minor x y
-      · simp
-      · simp
-      · simp
+      by_cases hx : isCore x = false <;> by_cases hy : isCore y = false
+      · have hx' : (!decide (isCore x = true)) = true := by simp [hx]
+        have hy' : (!decide (isCore y = true)) = true := by simp [hy]
+        have hxy' : (!isCore x && !isCore y) = true := by simp [hx, hy]
+        simp only [hx', hy', hxy', ↓reduceIte]; exact hQ_minor x y
+      · simp [hx, hy]
+      · simp [hx, hy]
+      · simp [hx, hy]
     calc ∑ x : Q4, ∑ y : Q4, ‖if (!isCore x && !isCore y) = true then Q x y else 0‖ ^ 2
         ≤ ∑ x : Q4, ∑ y : Q4,
             (if !isCore x = true then (Q x x).re else 0) * (if !isCore y = true then (Q y y).re else 0) :=
@@ -430,7 +438,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
             dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
             rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
             refine Finset.sum_congr rfl fun x _ => ?_
-            simp only [isCore, isBlk01, isBlk10, isBlk11]; cases x 0 <;> cases x 1 <;> simp
+            simp only [isCore, isBlk01, isBlk10, isBlk11]
+            exact bool_ext_split (x 0) (x 1) (Q x x).re
           linarith [h1, hq_ext_sum]
   -- Off-diagonal block norm squared `n0a := ∑_{isCore x, isBlka y} |Q x y|^2`, so `hsNormSq B0a = 2 n0a`
   have hQ_sym_norm : ∀ x y : Q4, ‖Q x y‖ ^ 2 = ‖Q y x‖ ^ 2 := by
@@ -460,9 +469,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           refine Finset.sum_congr rfl fun y _ => ?_
           have hyx := congr_fun (congr_fun hQH y) x
           rw [Matrix.conjTranspose_apply] at hyx
-          rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.ofReal_pow, Complex.normSq_eq_norm_sq]
+          rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
         rw [hC, Complex.ofReal_re]
-      · simp
+      · simp [hx]
     have hLHS : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = δ := by
       have h1 : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = q11 + q22 + q33 := by
         dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
@@ -1217,7 +1226,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have hexp : (T * spinFlipN 4 T).trace =
           (Xmat * spinFlipN 4 Xmat).trace - 2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace := by
         have hsf_sub : spinFlipN 4 T = spinFlipN 4 Xmat - spinFlipN 4 Amat := by
-          rw [hT_sub]; unfold spinFlipN; rw [Matrix.transpose_sub, mul_sub, sub_mul]
+          rw [hT_sub, spinFlipN_sub]
         rw [hT_sub, hsf_sub, trace_sub_mul_sub, hAA0, hXA_eq, hAX_eq]; ring
       rw [hexp, Complex.sub_re]
       have h2re : (2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re =

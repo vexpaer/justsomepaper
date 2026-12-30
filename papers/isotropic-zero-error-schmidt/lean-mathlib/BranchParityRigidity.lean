@@ -301,10 +301,10 @@ theorem outside_pair_energy_Q_bound
     congr 1; ring
   have hsq_sum : (Real.sqrt (x * y) + Real.sqrt (u * v)) ^ 2 =
       x * y + 2 * (Real.sqrt (x * y) * Real.sqrt (u * v)) + u * v := by
-    rw [add_sq, hsq_xy, hsq_uv]
+    rw [add_sq, hsq_xy, hsq_uv]; ring
   have hsq_dif : (Real.sqrt (x * u) - Real.sqrt (y * v)) ^ 2 =
       x * u - 2 * (Real.sqrt (x * u) * Real.sqrt (y * v)) + y * v := by
-    rw [sub_sq, hsq_xu, hsq_yv]
+    rw [sub_sq, hsq_xu, hsq_yv]; ring
   have hcore : (x - u) ^ 2 + (y - v) ^ 2 + 2 * (Real.sqrt (x * y) + Real.sqrt (u * v)) ^ 2 -
       (1 / 2) * (x + y) ^ 2 - (1 / 5) * (u + v) ^ 2 =
       (1 / 2) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 -
@@ -316,7 +316,7 @@ theorem outside_pair_energy_Q_bound
       ∑ i : Fin 2, (aF i ^ 2 + bF i ^ 2 + 2 * cF i ^ 2) -
       ∑ i : Fin 5, (aE i ^ 2 + bE i ^ 2 + 2 * cE i ^ 2) ≤
       (1 / 2) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 := by
-    linarith
+    linarith only [hmono, hr_sq, hsqF, hsqE, hexpF, hexpE, hcore, hdiff_nn]
   refine ⟨hmain1, ?_⟩
   have h2 : (1 / 2 : ℝ) * (x + y) ^ 2 + (4 / 5) * (u + v) ^ 2 ≤ (4 / 5) * η ^ 2 := by
     have hη_eq : η = (x + y) + (u + v) := by ring
@@ -754,8 +754,12 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1) ≤
         if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0 := by
       intro x
-      have hx0 := hp0 x
-      fin_cases x <;> simp [zVec, cubeBit] <;> linarith
+      have hr : (if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0) =
+          p x * (if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 else 0) := by
+        split_ifs <;> ring
+      rw [hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;> norm_num [zVec, cubeBit]
     have hsum_le : mag p 0 + mag p 1 ≤ ∑ x : Fin 16,
         if x ∈ ({0, 4, 8, 12} : Finset (Fin 16)) then 2 * p x else 0 := by
       have h1 : mag p 0 + mag p 1 = ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1) := by
@@ -772,8 +776,12 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + paritySign x) ≤
         p x + (if x ∈ ({0, 12} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      have hx0 := hp0 x
-      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith
+      have hr : p x + (if x ∈ ({0, 12} : Finset (Fin 16)) then 2 * p x else 0) =
+          p x * (1 + if x ∈ ({0, 12} : Finset (Fin 16)) then 2 else 0) := by
+        split_ifs <;> ring
+      rw [hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;> norm_num [zVec, paritySign, cubeBit, Fin.prod_univ_four]
     have h1 : mag p 0 + mag p 1 + signedParity p =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + paritySign x) := by
       unfold mag signedParity; rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -789,8 +797,12 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 - paritySign x) ≤
         p x + (if x ∈ ({4, 8} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      have hx0 := hp0 x
-      fin_cases x <;> simp [zVec, paritySign, cubeBit, Fin.prod_univ_four] <;> linarith
+      have hr : p x + (if x ∈ ({4, 8} : Finset (Fin 16)) then 2 * p x else 0) =
+          p x * (1 + if x ∈ ({4, 8} : Finset (Fin 16)) then 2 else 0) := by
+        split_ifs <;> ring
+      rw [hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;> norm_num [zVec, paritySign, cubeBit, Fin.prod_univ_four]
     have h1 : mag p 0 + mag p 1 - signedParity p =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 - paritySign x) := by
       unfold mag signedParity; rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
@@ -811,8 +823,12 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2) ≤
         p x + (if x ∈ ({0, 8} : Finset (Fin 16)) then 2 * p x else 0) := by
       intro x
-      have hx0 := hp0 x
-      fin_cases x <;> simp [zVec, cubeBit] <;> linarith
+      have hr : p x + (if x ∈ ({0, 8} : Finset (Fin 16)) then 2 * p x else 0) =
+          p x * (1 + if x ∈ ({0, 8} : Finset (Fin 16)) then 2 else 0) := by
+        split_ifs <;> ring
+      rw [hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;> norm_num [zVec, cubeBit]
     have h1 : mag p 0 + mag p 1 + mag p 2 =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2) := by
       unfold mag; rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -829,8 +845,12 @@ theorem ordered_mag_four_linear_bounds (p : Fin 16 → ℝ)
     have hpt : ∀ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2 + zVec x 3) ≤
         (if isEven x then 0 else 2 * p x) + (if x = 0 then 4 * p x else 0) := by
       intro x
-      have hx0 := hp0 x
-      fin_cases x <;> simp [zVec, isEven, cubeBit] <;> linarith
+      have hr : (if isEven x then 0 else 2 * p x) + (if x = 0 then 4 * p x else 0) =
+          p x * ((if isEven x then 0 else 2) + (if x = 0 then 4 else 0)) := by
+        split_ifs <;> ring
+      rw [hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;> norm_num [zVec, isEven, cubeBit]
     have h1 : mag p 0 + mag p 1 + mag p 2 + mag p 3 =
         ∑ x : Fin 16, p x * (zVec x 0 + zVec x 1 + zVec x 2 + zVec x 3) := by
       unfold mag
@@ -1068,10 +1088,10 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
       have hcard_nat : S5.card = 5 := by decide
       have hcard : (S5.card : ℝ) = 5 := by exact_mod_cast hcard_nat
       have hsum_split : ∑ x : Fin 16, p x * score x =
-          ∑ x ∈ S5, p x * score x + ∑ x ∈ Finset.univ \ S5, p x * score x :=
-        (Finset.sum_sdiff (Finset.subset_univ S5)).symm
+          ∑ x ∈ S5, p x * score x + ∑ x ∈ Finset.univ \ S5, p x * score x := by
+        rw [add_comm, Finset.sum_sdiff (Finset.subset_univ S5)]
       have hp_split : ∑ x ∈ S5, p x + ∑ x ∈ Finset.univ \ S5, p x = 5 := by
-        rw [Finset.sum_sdiff (Finset.subset_univ S5), hsum]
+        rw [add_comm, Finset.sum_sdiff (Finset.subset_univ S5), hsum]
       have hA : ∑ x ∈ S5, (1 - p x) * (score x - M) =
           ∑ x ∈ S5, score x - ∑ x ∈ S5, p x * score x -
           M * (5 - ∑ x ∈ S5, p x) := by
@@ -1111,6 +1131,7 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
   -- Step 2: `36 - (5 m0 + 3 m1 + m2 + m3) ≥ 2 (5 - m0)`.
   let s : Fin 16 → ℝ := fun x => 5 * zVec x 0 + 3 * zVec x 1 + zVec x 2 + zVec x 3
   have hs_dot : ∑ x : Fin 16, p x * s x = 5 * m0 + 3 * m1 + m2 + m3 := by
+    dsimp only [m0, m1, m2, m3]
     unfold mag
     have ha : ∑ x : Fin 16, p x * s x =
         ∑ x : Fin 16, (5 * (p x * zVec x 0) + 3 * (p x * zVec x 1) +
@@ -1126,26 +1147,39 @@ theorem thm2_double_branch_m1_lower (p : Fin 16 → ℝ)
       (if x ∈ S5 then 4 * (1 - p x) else
         if cubeBit x 0 then 0 else -2 * p x) := by
     intro x
-    have hx0 := hp0 x
-    have hx1 := hp1 x
-    fin_cases x <;> simp [S5, s, zVec, cubeBit] <;> linarith
+    by_cases hx : x ∈ S5
+    · simp only [hx, ↓reduceIte, ge_iff_le]
+      rw [mul_comm (4 : ℝ) (1 - p x)]
+      refine mul_le_mul_of_nonneg_left ?_ (by linarith [hp1 x])
+      simp only [S5, Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl <;> norm_num [s, zVec, cubeBit]
+    · simp only [hx, ↓reduceIte, ge_iff_le]
+      have hl : (if cubeBit x 0 then (0 : ℝ) else -2 * p x) =
+          p x * (if cubeBit x 0 then 0 else -2) := by split_ifs <;> ring
+      have hr : -p x * s x = p x * (-s x) := by ring
+      rw [hl, hr]
+      refine mul_le_mul_of_nonneg_left ?_ (hp0 x)
+      fin_cases x <;>
+        first
+        | exact absurd (by decide : _ ∈ S5) hx
+        | norm_num [s, zVec, cubeBit]
   have hgap_eq : 36 - (5 * m0 + 3 * m1 + m2 + m3) =
       ∑ x : Fin 16, (if x ∈ S5 then (1 - p x) * s x else -p x * s x) := by
     rw [← hs_S5, ← hs_dot]
     have h1 : ∑ x : Fin 16, (if x ∈ S5 then (1 - p x) * s x else -p x * s x) =
         ∑ x ∈ S5, (1 - p x) * s x + ∑ x ∈ Finset.univ \ S5, (-p x * s x) := by
-      rw [← Finset.sum_sdiff (Finset.subset_univ S5)]
+      rw [add_comm, ← Finset.sum_sdiff (Finset.subset_univ S5)]
       congr 1
-      · refine Finset.sum_congr rfl fun x hx => by simp [hx]
       · refine Finset.sum_congr rfl fun x hx => by simp [(Finset.mem_sdiff.mp hx).2]
+      · refine Finset.sum_congr rfl fun x hx => by simp [hx]
     rw [h1]
     have h2 : ∑ x ∈ S5, (1 - p x) * s x = ∑ x ∈ S5, s x - ∑ x ∈ S5, p x * s x := by
       rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun x _ => by ring
     have h3 : ∑ x ∈ Finset.univ \ S5, (-p x * s x) = -(∑ x ∈ Finset.univ \ S5, p x * s x) := by
       rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun x _ => by ring
     have h4 : ∑ x : Fin 16, p x * s x =
-        ∑ x ∈ S5, p x * s x + ∑ x ∈ Finset.univ \ S5, p x * s x :=
-      (Finset.sum_sdiff (Finset.subset_univ S5)).symm
+        ∑ x ∈ S5, p x * s x + ∑ x ∈ Finset.univ \ S5, p x * s x := by
+      rw [add_comm, Finset.sum_sdiff (Finset.subset_univ S5)]
     linarith
   have hlow_sum : ∑ x : Fin 16,
       (if x ∈ S5 then 4 * (1 - p x) else if cubeBit x 0 then 0 else -2 * p x) =

@@ -32,6 +32,7 @@ ordered biases `m₀ ≥ m₁ ≥ m₂ ≥ m₃ ≥ 0` (up to site permutation a
 1. `O_secN 4 P - A_secN 4 1 P = A_secN 4 3 P = A_sec 3 P`.
 2. If `m₀ ≥ m₂ + m₃`, then the 3 smallest paired magnitudes are `{d + r, |d - r|, |d - p|}`,
    the 2 largest are `s + p ≥ s + r`, and hence `A_sec 3 P ≥ G_rank5_closed m0 m1 m2 m3`. -/
+set_option maxHeartbeats 800000 in
 theorem cor_four_qubit_rank5_G_lower (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
     (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
@@ -328,6 +329,7 @@ def zVec (v : Q4) : Fin 4 → ℝ := fun j => if v j then (-1 : ℝ) else 1
    (differing in exactly one coordinate `k : Fin 4`), and any `t ∈ [0, 1]`:
    `2 * ∑ j, ((∑ v ∈ S, zVec v j) + t * zVec x j + (1 - t) * zVec y j)² - 8 * (4 + t² + (1 - t)²) ≤ 34`,
    with exact attainment `34` at `S = {0000, 0001, 0010, 0011}`, `x = 0100`, `y = 0101`, `t = 1/2`. -/
+set_option maxHeartbeats 1000000 in
 theorem hypercube_sum_sq_bounds :
     (∀ S : Finset Q4, S.card ≤ 5 →
       2 * (∑ j : Fin 4, (∑ v ∈ S, zVec v j) ^ 2) - 8 * (S.card : ℝ) ≤ 32) ∧

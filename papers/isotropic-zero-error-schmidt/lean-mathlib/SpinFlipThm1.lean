@@ -112,7 +112,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
     rw [← mul_neg, ← Finset.sum_neg_distrib]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
-    cases x k <;> simp
+    cases hxk : x k <;> simp [hxk]
   let pickPos : { x : QN n // x ⟨0, hn⟩ = false } → QN n := fun u =>
     if 0 ≤ diagL u.1 then u.1 else complQN u.1
   have hpick_val : ∀ u, diagL (pickPos u) =
@@ -138,24 +138,17 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         rw [Fintype.bijective_iff_injective_and_card]
         refine ⟨?_, by simp [hcardQN]⟩
         intro a b hab
-        have hpair : ∀ u : { x : QN n // x ⟨0, hn⟩ = false },
-            (pickPos u) ⟨0, hn⟩ = false ↔ 0 ≤ diagL u.1 := by
-          intro u
-          simp only [pickPos]
-          split_ifs with hpos
-          · simp [u.2, hpos]
-          · simp [complQN, u.2, hpos]
-        have hbase : ∀ x : QN n, (if x ⟨0, hn⟩ = false then x else complQN x) =
-            (if x ⟨0, hn⟩ = false then x else complQN x) := fun _ => rfl
+        dsimp only at hab
         have hnorm_x : ∀ u : { x : QN n // x ⟨0, hn⟩ = false },
             (if (pickPos u) ⟨0, hn⟩ = false then pickPos u else complQN (pickPos u)) = u.1 ∧
             (if (complQN (pickPos u)) ⟨0, hn⟩ = false then complQN (pickPos u) else complQN (complQN (pickPos u))) = u.1 := by
           intro u
           have hcc : ∀ z : QN n, complQN (complQN z) = z := fun z => by ext k; simp [complQN]
-          simp only [pickPos]
-          split_ifs with hpos
-          · simp [complQN]
-          · simp [complQN, hcc]
+          have hu0 : u.1 ⟨0, hn⟩ = false := u.2
+          have hcu0 : complQN u.1 ⟨0, hn⟩ = true := by simp [complQN, hu0]
+          by_cases hpos : 0 ≤ diagL u.1
+          · simp [pickPos, hpos, hu0, hcu0, hcc]
+          · simp [pickPos, hpos, hu0, hcu0, hcc]
         -- Recover the underlying representative u from both sides
         have hu_eq : ∀ k : Fin (2 ^ n),
             (let z := if hk : k.1 < h then pickPos (e_lam ⟨k.1, hk⟩)
@@ -171,7 +164,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         rw [hu_eq a, hu_eq b] at h1
         split_ifs at hab h1 with ha hb hb
         · have heq := e_lam.injective (Subtype.ext h1)
-          exact Fin.ext (congrArg Fin.val heq)
+          exact Fin.ext (by simpa using congrArg Fin.val heq)
         · have heq : (⟨a.1, ha⟩ : Fin h) = ⟨2 ^ n - 1 - b.1, by omega⟩ :=
             e_lam.injective (Subtype.ext h1)
           rw [heq] at hab
@@ -190,7 +183,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             simp [complQN] at this
           exact absurd hab hne
         · have heq := e_lam.injective (Subtype.ext h1)
-          have hval := congrArg Fin.val heq
+          have hval : 2 ^ n - 1 - a.1 = 2 ^ n - 1 - b.1 := congrArg Fin.val heq
           exact Fin.ext (by omega))
   have hdiag_eL : ∀ k : Fin (2 ^ n), diagL (eL_explicit k) = targetL k := by
     intro k
@@ -230,7 +223,9 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
         by_contra hge
         have hle : k ≤ j := Fin.mk_le_mk.mpr (Nat.le_of_not_lt hge)
-        linarith [h1 hle]
+        have h1le := h1 hle
+        dsimp only [Function.comp_apply] at h1le
+        linarith
       have hsub2 : Finset.univ.filter (fun j : Fin M => j.1 ≤ k.1) ⊆
           Finset.univ.filter (fun j : Fin M => f (e₁ k) < f (e₂ j)) := by
         intro j hj
@@ -843,7 +838,6 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             Fin.ext (by simp only [Fin.val_rev]; omega)
           conv_lhs => rw [hk']
           rw [hX_symm]
-          rfl
         have htl : targetL k = -(2 / D * lam ⟨2 ^ n - 1 - k.1, by omega⟩) := by
           simp only [targetL, hge, ↓reduceDIte]
         rw [hsym, htl]; ring

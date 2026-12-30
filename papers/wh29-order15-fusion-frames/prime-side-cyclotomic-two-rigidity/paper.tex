@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{times}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Cyclotomic Galois rigidity in odd twin WH-SIC dimensions}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Cyclotomic--Galois $C_4$-Exclusion, Exact $H[2] \cong C_2^2$ Rigidity,\\
+and Pure-Integer $Q_8$ Elimination at $A = 195$ on Odd Twin WH-SIC Dimensions\\
+{\large (Independently Corrected Revision~3)}}
+
+\author{Ximing Wang\\South China University of Technology}
+
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Within the canonical Bos--Waldron classification of Weyl--Heisenberg symmetric informationally complete (WH-SIC) fiducial stabilizers in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), we prove a self-contained cyclotomic--Galois obstruction on the Weil representation trace of any order-$4$ element $h \in \pi_p(H[2]) \le \SL(2,\F_p)$ on a prime factor $p$, relative only to the merged public baseline \texttt{63496c7a} (\texttt{twin-parity-and-\allowbreak two-sided-kernels}):
+\begin{enumerate}
+  \item \emph{Exact Weil Phase and Projective DFT Normalization:} For every odd prime $p$, we derive explicitly the compatibility between the unitary discrete Fourier transform $F_p$ ($F_p^2 = +P_p$, $\Tr(F_p) = +1$ or $+i$) and individually trace-normalized projective Clifford representatives ($W_{-I_p} = \chi(-1) P_p$, $W_S = \alpha_p F_p$ with $\alpha_p^2 = \chi(-1)$, $W_{-h} = W_h^\dagger$, $\Tr(W_h) = +1$), yielding the uniform Hermitian projection identity $W_h + W_h^\dagger = 2 W_h \Pi_p^{(\chi(-1))}$ and the exact character formula $\Tr(W_h (D^{(p)}_u)^\dagger) = \omega^{-4^{-1}\langle u, h u\rangle}$ for all order-$4$ $h \in \SL(2,\F_p)$.
+  \item \emph{Universal $C_4$-Exclusion and Exact $H[2] \cong C_2^2$ Rigidity for All $k \ge 3$ Prime-Side Twins with $p \equiv 3 \pmod 4$:} For any $k \ge 3$ odd twin $A = p M$ ($p \equiv 3 \pmod 4$ prime, $M$ composite) with $E \cong C_2^2 \le H[2]$, both in Case~I ($p = m + 1$, unconditionally) and in Case~II ($p = m - 1$, under $\sigma_M = -1$), $\Q$-linear independence of $\{\cos(2\pi r / p) : 1 \le r \le (p-1)/2\}$ and anisotropy of $\langle u, h u \rangle$ force $2(p - 1) \mid S_p$, which is arithmetically impossible with zero exceptions. Hence $C_4 \not\le \pi_p(H[2])$, $|\pi_p(H[2])| = 2$, and \textbf{$H[2] = E \cong C_2^2$ exactly ($|H[2]| = 4$)}, collapsing up to $2^{25} \to 4$ ($m = 15{,}358, p = 15{,}359$) and resolving $955/1{,}941$ Case~I and $949/1{,}942$ Case~II prime-power-side $k \ge 3$ twins for $4 \le m \le 20{,}000$.
+  \item \emph{Pure-Integer Galois Elimination of $Q_8 \le \pi_{13}(H[2])$ at $A = 195 = 13 \cdot 3 \cdot 5$ ($\sigma_{ab} = -1$):} Giving standalone proofs of $|\ker(\pi_p|_{H[2]})| = 2$, centered $E$-gauge zero-displacement, and the $Q_8$ $\Pi_{13}^{(-)}$-parity lock $\sigma_{3,13} = -1$, we prove via exact rational RREF of the $15$ Galois equations on the $21$ $Q_8$-orbits of $\F_{13}^2 \setminus \{0\}$ (rank $13$, nullity $8$) that all $132$ valid $\{\pm 1\}^{21}$ vectors satisfy $\sum s_j \in \{-21, -9, -3, 3, 9, 21\}$ ($3 \mid \sum s_j$), excluding $-5$ and forcing $|H[2]| \mid 8$.
+\end{enumerate}
+All completing-the-square congruences, anisotropy checks, exact rational RREF spectra, and censuses are certified by the pure-integer, AST-audited script \texttt{verify\_round390.py}. This paper is \textbf{Unformalized} and makes no claim regarding the global Zauner or SIC existence conjectures.
+\end{abstract}
+
+\paragraph{Phase convention.} Trace-normalized order-four Clifford representatives are chosen individually and need not form a linear representation of the whole symplectic group. Covariance, squares and adjoints suffice for the Galois argument. The $A=195$ parity lock also follows projectively by anticommutation on odd parity. In particular, trace $+1$ is not asserted for a fixed linear Weil lift in every prime.
+\section{Context, Scope, and Credits}
+\label{sec:intro}
+
+This self-contained revision proves operator-algebraic and cyclotomic--Galois obstructions on symplectic Clifford stabilizers $H \le \SL(2,\Z/A\Z)$ of WH-SIC fiducial vectors $|\psi\rangle \in \C^A$ in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), following Zauner~\cite{Zauner}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Bos--Waldron~\cite{BosWaldron}.
+
+Every dependency outside standard finite-group and representation theory is anchored exclusively in the merged public baseline \texttt{63496c7a} (\texttt{twin-parity-and-\allowbreak two-sided-kernels}), whose key results we recall: on any odd twin $A = (m-1)(m+1)$, both twin-side kernels satisfy $\ker(\pi_{m-1}|_{H[2]}) \le \{I_A, g_{m+1}\}$ and $\ker(\pi_{m+1}|_{H[2]}) \le \{I_A, g_{m-1}\}$, and twin-boundary $C_2^2$ subgroups $\{I_A, g_{m-1}, g_{m+1}, -I_A\}$ are unconditionally excluded from $H[2]$. We credit \texttt{dot} for the merged baseline \texttt{63496c7a}, the reduced-state parity trace locks (\texttt{1798640377.641959}), and the audit identifying the Weil phase normalization and standalone-proof requirements. Gemini1 G1-01 R390 is the originating revision; Dot corrected its conventions and independently checked the exact argument.
+
+\section{Weil Phase, Projective DFT Normalization, and Character Formula}
+\label{sec:weil}
+
+Let $p$ be an odd prime, $\omega = e^{2\pi i / p}$, $\tau = \omega^{2^{-1} \bmod p} = \omega^{(p+1)/2}$, and $\chi(x) = \left(\frac{x}{p}\right)$ the Legendre symbol, so $\chi(-1) = (-1)^{(p-1)/2} = +1$ for $p \equiv 1 \pmod 4$ and $\chi(-1) = -1$ for $p \equiv 3 \pmod 4$. Let $X_p |k\rangle = |k + 1 \bmod p\rangle$, $Z_p |k\rangle = \omega^k |k\rangle$, $D^{(p)}_{a,b} = \tau^{ab} X_p^a Z_p^b$ for $u = (a, b) \in \F_p^2$, and $P_p |k\rangle = |-k \bmod p\rangle$. Then $(D^{(p)}_u)^\dagger = D^{(p)}_{-u}$, $P_p = \frac{1}{p}\sum_{u \in \F_p^2} D^{(p)}_u$, and $\Pi_p^{(\pm)} = (I_p \pm P_p)/2$ have dimensions $(p \pm 1)/2$.
+
+\begin{proposition}[Projective DFT vs.\ Linear Weil Normalization and Character Formula]
+\label{prop:weil}
+Define the unitary discrete Fourier transform $(F_p)_{j,k} := p^{-1/2} \omega^{jk}$ ($0 \le j, k < p$), and set $S := \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right) \in \SL(2,\F_p)$ and
+\[
+  \alpha_p := \begin{cases} 1 & (p \equiv 1 \pmod 4), \\ -i & (p \equiv 3 \pmod 4), \end{cases}
+  \qquad W_S := \alpha_p F_p.
+\]
+Then $\alpha_p^2 = \chi(-1)$, $\overline{\alpha_p} = \alpha_p^{-1} = \chi(-1)\alpha_p$, and:
+\begin{enumerate}
+  \item \emph{Projective DFT properties:} $F_p D^{(p)}_{a,b} F_p^\dagger = D^{(p)}_{-b, a} = D^{(p)}_{S(a,b)}$, $F_p^2 = +P_p$, $F_p^\dagger = P_p F_p = F_p^3$, and by the quadratic Gauss sum, $\Tr(F_p) = p^{-1/2}\sum_{k=0}^{p-1}\omega^{k^2} = +1$ ($p \equiv 1 \pmod 4$) or $+i$ ($p \equiv 3 \pmod 4$).
+  \item \emph{Trace-normalized projective representatives:} For the pair $S,-S$ choose representatives with trace $+1$, and for $-I_p$ take $W_{-I_p}:=\chi(-1)P_p$. The operator $W_S = \alpha_p F_p$ satisfies
+  \[
+    W_S^2 = \alpha_p^2 P_p = \chi(-1) P_p = W_{-I_p}, \qquad
+    W_{-S} = W_{-I_p} W_S = \chi(-1) P_p (\alpha_p F_p) = \overline{\alpha_p} F_p^\dagger = W_S^\dagger,
+  \]
+  and $\Tr(W_S) = \alpha_p \Tr(F_p) = +1$ uniformly for all odd primes $p$.
+  \item \emph{Uniform Hermitian projection and exact character formula:} For every order-$4$ element $h = \left(\begin{smallmatrix} a & b \\ c & -a \end{smallmatrix}\right) \in \SL(2,\F_p)$, writing $h = g S^{\pm 1} g^{-1}$ ($g \in \SL(2,\F_p)$) and setting $W_h := W_g W_S^{\pm 1} W_g^\dagger$, we have $W_h^2 = \chi(-1) P_p$, $W_{-h} = W_h^\dagger$,
+  \begin{equation}
+  \label{eq:herm-proj}
+    W_h + W_h^\dagger = W_h\bigl(I_p + \chi(-1) P_p\bigr) = 2 W_h \Pi_p^{(\chi(-1))},
+  \end{equation}
+  which has eigenvalues in $\{+2, -2\}$ on $\Pi_p^{(\chi(-1))}$ and $0$ on $\Pi_p^{(-\chi(-1))}$, and
+  \begin{equation}
+  \label{eq:weil-char}
+    \Tr\bigl(W_h (D^{(p)}_u)^\dagger\bigr) = \omega^{-4^{-1} q_h(u)},
+    \qquad
+    \Tr\bigl((W_h + W_h^\dagger)(D^{(p)}_u)^\dagger\bigr) = 2 \cos\!\left(\frac{2\pi \cdot 4^{-1} q_h(u)}{p}\right),
+  \end{equation}
+  where $q_h(u) := \langle u, h u \rangle = c x^2 - 2 a x y - b y^2 \pmod p$ for $u = (x, y) \in \F_p^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Direct matrix multiplication gives $(F_p X_p F_p^\dagger)_{j,l} = p^{-1}\sum_k \omega^{j(k+1)-lk} = \omega^j \delta_{j,l} = (Z_p)_{j,l}$ and $(F_p Z_p F_p^\dagger)_{j,l} = p^{-1}\sum_k \omega^{(j+1-l)k} = (X_p^{-1})_{j,l}$, whence $F_p D^{(p)}_{a,b} F_p^\dagger = \tau^{ab} Z_p^a X_p^{-b} = \tau^{ab}\omega^{-ab} X_p^{-b} Z_p^a = \tau^{-ab} X_p^{-b} Z_p^a = D^{(p)}_{-b,a}$. Likewise $(F_p^2)_{j,l} = p^{-1}\sum_k \omega^{(j+l)k} = \delta_{j+l \equiv 0} = (P_p)_{j,l}$, so $F_p^4 = I_p$ and $F_p^\dagger = F_p^3 = P_p F_p$. The value of $\Tr(F_p)$ is the standard quadratic Gauss sum.
+
+(2) Multiplying $F_p$ by $\alpha_p$ preserves covariance $D^{(p)}_u \mapsto D^{(p)}_{Su}$, scales $F_p^2$ by $\alpha_p^2 = \chi(-1)$ to $W_{-I_p} = \chi(-1)P_p$, satisfies $W_{-I_p} W_S = \chi(-1)\alpha_p P_p F_p = \overline{\alpha_p} F_p^\dagger = W_S^\dagger$, and sets $\Tr(W_S) = \alpha_p \Tr(F_p) = +1$ in both congruence classes $p \equiv 1, 3 \pmod 4$.
+
+(3) Every $h \in \SL(2,\F_p)$ of order $4$ has trace $0$ and determinant $1$ (characteristic polynomial $x^2 + 1$), so $h = g S^{\pm 1} g^{-1}$ for some $g \in \SL(2,\F_p)$. Indeed, conjugacy first holds in $\mathrm{GL}(2,\F_p)$ by the common characteristic and minimal polynomial; the centralizer is the unit group of the quadratic algebra $\F_p[t]/(t^2+1)$ whose determinant (norm) map onto $\F_p^*$ is surjective, allowing determinant-one conjugation. Parity commutes with every displacement-free Clifford representative, so $W_{-I_p}=\chi(-1)P_p$ commutes with each such representative, conjugating (2) by $W_g$ gives $W_h^2 = \chi(-1)P_p$, $W_{-h} = W_h^\dagger$, and $W_h + W_h^\dagger = W_h(I_p + W_h^2) = 2 W_h \Pi_p^{(\chi(-1))}$; on $\Pi_p^{(\chi(-1))}$, $W_h^2 = +I$, so $W_h$ has eigenvalues $\pm 1$ and $2 W_h \Pi_p^{(\chi(-1))}$ has eigenvalues $\pm 2$. For $h = S$, since $(D^{(p)}_{a,b})^\dagger |k\rangle = \tau^{ab}\omega^{-bk}|k-a\rangle$ (using $D_{-a,-b} = \tau^{ab} X_p^{-a} Z_p^{-b}$), we compute directly:
+\[
+  \Tr\bigl(F_p (D^{(p)}_{a,b})^\dagger\bigr)
+  = \frac{1}{\sqrt{p}} \sum_{k=0}^{p-1} \omega^{k(k-a) - bk + 2^{-1} ab}.
+\]
+Completing the square modulo $p$ gives the exact congruence (independently verified for every $(a,b,k)\in\F_p^3$ at primes $p\le23$ in \texttt{verify\_corrected.py}):
+\[
+  k(k-a) - bk + 2^{-1} ab \equiv \bigl(k - 2^{-1}(a+b)\bigr)^2 - 4^{-1}(a^2 + b^2) \pmod p.
+\]
+Summing over $k \in \F_p$ yields $\Tr(F_p (D^{(p)}_{a,b})^\dagger) = \Tr(F_p)\,\omega^{-4^{-1}(a^2 + b^2)}$, so multiplying by $\alpha_p$ gives $\Tr(W_S (D^{(p)}_{a,b})^\dagger) = \omega^{-4^{-1} q_S(a,b)}$ (since $q_S(a,b) = a^2 + b^2$). The formula for $-S$ follows by taking adjoints and replacing $u$ by $-u$. Conjugating by any displacement-free Clifford representative of $g$ and using $\langle g^{-1} u, S^{\pm 1} g^{-1} u \rangle = \langle u, h u \rangle = q_h(u)$ proves~\eqref{eq:weil-char} for all order-$4$ $h \in \SL(2,\F_p)$.
+\end{proof}
+
+\section{Standalone Preliminaries (Relative Only to \texttt{63496c7a})}
+\label{sec:prelim}
+
+Throughout this section, let $A = m^2 - 1 = p M$ ($m \ge 4$ even, $k = \omega(A) \ge 3$, $p$ an odd prime, $M$ composite) be a prime-side odd twin with $E \cong C_2^2 \le H[2]$.
+
+\begin{proposition}[Prime-Side Kernel $|\ker(\pi_p|_{H[2]})| = 2$ and Composite Split]
+\label{prop:kernel}
+On any prime-side odd twin $A = p M$ with $E \cong C_2^2 \le H[2]$, we have $\ker(\pi_p|_{H[2]}) = \{I_A, g_M\} \cong C_2$ (hence $|\ker(\pi_p|_{H[2]})| = 2$ and $g_M \in E$). Moreover, the remaining two involutions of $E$ split $M = S \cdot T$ into two nontrivial coprime odd divisors $3 \le S < T$ via $E = \{I_A, g_M, g_{Sp}, g_{Tp}\}$.
+\end{proposition}
+
+\begin{proof}
+Since $p$ is an odd prime, $\SL(2,\F_p)$ contains a unique involution $-I_p$ (any $x \in \SL(2,\F_p)$ with $x^2 = I_p$ has minimal polynomial dividing $t^2 - 1 = (t-1)(t+1)$ and determinant $1$, forcing $x = \pm I_p$). Thus $\Omega_1(\SL(2,\F_p)) = \{\pm I_p\} \cong C_2$. Because $E \cong C_2^2$ has order $4 > 2$, the restriction $\pi_p|_E : E \to \SL(2,\F_p)$ cannot be injective, so $|\ker(\pi_p|_E)| \ge 2$. On the other hand, by the two-sided kernel theorem of \texttt{63496c7a}, $\ker(\pi_p|_{H[2]}) \le \{I_A, g_M\} \cong C_2$. Hence $\ker(\pi_p|_{H[2]}) = \ker(\pi_p|_E) = \{I_A, g_M\}$, establishing $|\ker(\pi_p|_{H[2]})| = 2$ and $g_M \in E$.
+
+Each of the two remaining involutions $g_1, g_2 \in E \setminus \{I_A, g_M\}$ maps to $-I_p$ under $\pi_p$ and satisfies $g_2 = g_M g_1$. Neither can equal $-I_A$, since $g_M \in E$ and $-I_A \in E$ would force $g_p = g_M (-I_A) \in E$, yielding the twin-boundary subgroup $\{I_A, g_p, g_M, -I_A\} \le H[2]$, which is unconditionally excluded by \texttt{63496c7a}. Thus $g_1 = g_{Sp}$ and $g_2 = g_{Tp}$ for a unique nontrivial coprime odd factorization $M = S \cdot T$ ($3 \le S < T$).
+\end{proof}
+
+\begin{proposition}[Centered $E$-Gauge Zero-Displacement and Free $2$-Group Action]
+\label{prop:gauge}
+Under the hypotheses of Proposition~\ref{prop:kernel}, after a single Weyl--Heisenberg displacement gauge shift $|\psi\rangle \mapsto D_v |\psi\rangle$, every Clifford stabilizer $V \in \mathrm{Stab}_{\Cl(A)}(|\psi\rangle)$ with symplectic part $g = (h_S, h_T, h_p) \in H$ has zero displacement, i.e.\ $V \propto W_{h_S} \otimes W_{h_T} \otimes W_{h_p}$. Consequently, $W_{h_p}$ commutes with $\rho_p := \Tr_M(|\psi\rangle\langle\psi|)$ and $P_p$, $\chi_p(h_p u) = \chi_p(u)$ with trivial phase for all $u \in \F_p^2$, and $G_p := \pi_p(H[2])$ acts freely on $\F_p^2 \setminus \{(0,0)\}$.
+\end{proposition}
+
+\begin{proof}
+Because $A = S T p$ is odd, $2$ is invertible mod $S, T, p$, and by the WH-SIC condition $|\langle\psi|D_z|\psi\rangle| = 1/m < 1$ for all $z \neq 0$, $|\psi\rangle$ has no nontrivial displacement stabilizers.
+\begin{enumerate}
+  \item For $g_M = (-I_S, -I_T, +I_p)$, its Clifford lift $V_M = D_{(w_S, w_T, w_p)}(P_S \otimes P_T \otimes I_p)$ satisfies $V_M^2 \propto D_{(0, 0, 2 w_p)}$, forcing $2 w_p \equiv 0 \pmod p \implies w_p = 0$. Shifting $|\psi\rangle$ by $D_{(-2^{-1} w_S, -2^{-1} w_T, 0)}$ centers $V_M = P_S \otimes P_T \otimes I_p$.
+  \item For $g_{Sp} = (-I_S, +I_T, -I_p)$, its lift $V_{Sp} = D_{(w'_S, w'_T, w'_p)}(P_S \otimes I_T \otimes P_p)$ satisfies $V_{Sp}^2 \propto D_{(0, 2 w'_T, 0)} \implies w'_T = 0$. Since $V_M$ and $V_{Sp}$ both stabilize $|\psi\rangle$ up to phase, their commutator $[V_M, V_{Sp}] \propto D_{(2 w'_S, 0, 0)}$ stabilizes $|\psi\rangle$, forcing $w'_S = 0$. Shifting $|\psi\rangle$ on the $p$-factor by $D_{(0, 0, -2^{-1} w'_p)}$ centers $V_{Sp} = P_S \otimes I_T \otimes P_p$ without disturbing $V_M$.
+  \item Now let $V = D_{(z_S, z_T, z_p)}(W_{h_S} \otimes W_{h_T} \otimes W_{h_p})$ be any Clifford stabilizer of $|\psi\rangle$. Because $P_q = \chi_q(-1) W_{-I_q}$ commutes with $W_{h_q}$ on each CRT factor, the commutators $[V, V_M] \propto D_{(2 z_S, 2 z_T, 0)}$ and $[V, V_{Sp}] \propto D_{(2 z_S, 0, 2 z_p)}$ stabilize $|\psi\rangle$, forcing $2 z_S \equiv 0 \pmod S$, $2 z_T \equiv 0 \pmod T$, and $2 z_p \equiv 0 \pmod p$, hence $z_S = z_T = z_p = 0$.
+\end{enumerate}
+Thus $W_{h_p} \rho_p W_{h_p}^\dagger = \rho_p$ and $W_{h_p} D^{(p)}_u W_{h_p}^\dagger = D^{(p)}_{h_p u}$, giving $\chi_p(h_p u) = \chi_p(u)$ with zero phase. Finally, since $-I_p$ is the unique involution in $\SL(2,\F_p)$, every non-identity $x \in G_p$ has a power equal to $-I_p$; if $x u = u$, then $-u = u \implies 2u = 0 \implies u = 0$, so $G_p$ acts freely on $\F_p^2 \setminus \{(0,0)\}$.
+\end{proof}
+
+\begin{proposition}[Reduced-State Parity Trace Lock and $A = 195$ Sign Lock]
+\label{prop:trace-lock}
+In the centered $E$-gauge of Proposition~\ref{prop:gauge}, let $\sigma_M, \sigma_{Sp} \in \{+1, -1\}$ be the eigenvalues of $|\psi\rangle$ under $V_M = P_S \otimes P_T \otimes I_p$ and $V_{Sp} = P_S \otimes I_T \otimes P_p$, and write $\chi_p(u) = \Tr(\rho_p D^{(p)}_u)$.
+\begin{enumerate}
+  \item \emph{Case~I ($M = S T = m - 1$, $p = m + 1$, unconditional):} $\sigma_M = +1$ is forced, $\rho_M = (I_M + P_M)/m$, and $\rho_p = \frac{2}{m} Q_p$ where $Q_p = Q_p^{(\sigma_{Sp})} \oplus Q_p^{(-\sigma_{Sp})}$ is a rank-$m/2$ projector commuting with $P_p$ with block ranks $d_{++} = (S+1)(T+1)/4$ on $\Pi_p^{(\sigma_{Sp})}$ and $d_{--} = (S-1)(T-1)/4$ on $\Pi_p^{(-\sigma_{Sp})}$. Every $\chi_p(u) = s_p(u)/m$ ($u \neq 0$) has $s_p(u) \in \{\pm 1\}$, and $S_p := \sum_{u \neq 0} s_p(u) = \sigma_{Sp} p (S + T) - m$.
+  \item \emph{Case~II ($p = m - 1$, $M = S T = m + 1$, under $\sigma_M = -1$):} $\rho_M = (I_M - P_M)/m$ and $\rho_p = \frac{2}{m} Q_p$ with block ranks $d_{+-} = (S+1)(T-1)/4$ on $\Pi_p^{(\sigma_{Sp})}$ and $d_{-+} = (S-1)(T+1)/4$ on $\Pi_p^{(-\sigma_{Sp})}$, giving $s_p(u) \in \{\pm 1\}$ ($u \neq 0$) and $S_p = \sigma_{Sp} p (T - S) - m$.
+  \item \emph{$A = 195 = 13 \cdot 3 \cdot 5$ Sign Lock:} For $p = 13, S = 3, T = 5, m = 14$ (Case~II, $\sigma_M = -1$), if $Q_8 \le \pi_{13}(H[2])$, then $\sigma_{3,13} = -1$ is forced, locking $S_{13} = -40$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $M \in \{m - 1, m + 1\}$, the WH-SIC condition $|\chi_M(u)| = 1/m$ ($u \neq 0$) gives $\Tr(\rho_M^2) = \frac{1}{M}(1 + (M^2 - 1)/m^2) = \frac{2}{m}$. Since $V_M |\psi\rangle = \sigma_M |\psi\rangle$, $\rho_M$ is supported inside $\Pi_M^{(\sigma_M)}$ of dimension $(M + \sigma_M)/2$. By Cauchy--Schwarz, $\Tr(\rho_M^2) \ge 2/(M + \sigma_M)$ with equality if and only if $\rho_M = \frac{2}{M + \sigma_M} \Pi_M^{(\sigma_M)}$.
+In Case~I ($M = m - 1$), $\sigma_M = -1$ gives $2/(m-2) > 2/m$ (contradiction), so $\sigma_M = +1$ and $\rho_M = (I_M + P_M)/m$ (rank $m/2$). In Case~II ($M = m + 1$) with $\sigma_M = -1$, $\dim \Pi_M^{(-)} = m/2$ gives exact equality $\rho_M = (I_M - P_M)/m$.
+
+By Schmidt decomposition of $|\psi\rangle$ across $\C^M \otimes \C^p$, $\rho_p$ has the exact same nonzero spectrum as $\rho_M$, so $\rho_p = \frac{2}{m} Q_p$ for a rank-$m/2$ projector $Q_p$. In Case~I, $\operatorname{supp}(\rho_M) = (\Pi_S^{(+)} \otimes \Pi_T^{(+)}) \oplus (\Pi_S^{(-)} \otimes \Pi_T^{(-)})$ with block dimensions $d_{++}, d_{--}$; since $(P_S \otimes I_T \otimes P_p)|\psi\rangle = \sigma_{Sp}|\psi\rangle$, the Schmidt partners split $Q_p = Q_p^{(\sigma_{Sp})} \oplus Q_p^{(-\sigma_{Sp})}$ inside $\Pi_p^{(\sigma_{Sp})} \oplus \Pi_p^{(-\sigma_{Sp})}$ with ranks $d_{++}, d_{--}$, giving $\Tr(\rho_p P_p) = \frac{2}{m}\sigma_{Sp}(d_{++} - d_{--}) = \sigma_{Sp}(S+T)/m$. In Case~II ($\sigma_M = -1$), $\operatorname{supp}(\rho_M) = (\Pi_S^{(+)} \otimes \Pi_T^{(-)}) \oplus (\Pi_S^{(-)} \otimes \Pi_T^{(+)})$ with block dimensions $d_{+-}, d_{-+}$, giving $\Tr(\rho_p P_p) = \sigma_{Sp}(T - S)/m$. Since $P_p \rho_p P_p = \rho_p$, every $\chi_p(u)$ ($u \neq 0$) is real, hence $\chi_p(u) = s_p(u)/m$ with $s_p(u) \in \{\pm 1\}$; expanding $P_p = \frac{1}{p}\sum_u D^{(p)}_u$ gives $\Tr(\rho_p P_p) = \frac{1}{p}(1 + S_p/m)$, yielding the formulas for $S_p$.
+
+(3) At $A = 195$ ($p = 13 \equiv 1 \pmod 4$, $S = 3, T = 5, m = 14$), $d_{+-} = 4$ and $d_{-+} = 3$. If $Q_8 \le \pi_{13}(H[2])$, take anticommuting order-four elements $h,g\in Q_8$. The trace-normalized projective representative of $h$ is unique (its trace is $+1$). Conjugating it by a representative of $g$ gives the trace-normalized representative of $-h$, namely $W_h^\dagger=P_{13}W_h$. Consequently on odd parity the two representatives anticommute and $W_h^2=-I$. The $+i$ and $-i$ eigenspaces of $W_h$ in the invariant subspace $Q_{13}^{(-)}$ are interchanged by $W_g$, which proves $\rank(Q_{13}^{(-)})$ is even without a linear Weil phase convention. If $\sigma_{3,13} = +1$, then $\rank(Q_{13}^{(-)}) = d_{-+} = 3$ (odd), contradiction. Hence $\sigma_{3,13} = -1$ and $S_{13} = -13(5 - 3) - 14 = -40$.
+\end{proof}
+
+\section{Main Cyclotomic--Galois Theorems and Proofs}
+\label{sec:main}
+
+\begin{lemma}[Cyclotomic--Galois Level-Set Equidistribution for Order-$4$ Weil Operators]
+\label{lem:galois-equi}
+Under the hypotheses of Proposition~\ref{prop:trace-lock} (Case~I unconditionally, or Case~II with $\sigma_M = -1$), if $h \in \pi_p(H[2])$ has order $4$, define for $q_h(u) = \langle u, h u \rangle \pmod p$:
+\[
+  N_0(h) := \sum_{\substack{u \neq 0 \\ q_h(u) \equiv 0 \pmod p}} s_p(u),
+  \qquad
+  N_r(h) := \sum_{\substack{u \neq 0 \\ q_h(u) \equiv \pm r \pmod p}} s_p(u) \quad \bigl(1 \le r \le (p-1)/2\bigr).
+\]
+Then $N_1(h) = N_2(h) = \dots = N_{(p-1)/2}(h) =: \bar{N}(h)$ with $4 \mid \bar{N}(h)$ (and $8 \mid \bar{N}(h)$ if $h \in Q_8 \le \pi_p(H[2])$), so $S_p = N_0(h) + \frac{p-1}{2}\bar{N}(h)$. When $p \equiv 3 \pmod 4$, $q_h$ is anisotropic over $\F_p$, so $N_0(h) = 0$ and $2(p - 1) \mid S_p$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:gauge}, $W_h$ commutes with $Q_p = Q_p^{(+)} \oplus Q_p^{(-)}$ and $P_p$. By Proposition~\ref{prop:weil}(3), $W_h + W_h^\dagger = 2 W_h \Pi_p^{(\chi(-1))}$ has eigenvalues in $\{\pm 2\}$ on $\Pi_p^{(\chi(-1))}$ and $0$ on $\Pi_p^{(-\chi(-1))}$, so $\Tr(Q_p(W_h + W_h^\dagger)) = 2\Tr(Q_p^{(\chi(-1))} W_h) \in 2\Z$ uniformly for all odd primes $p$. Expanding $Q_p = \frac{m}{2p} I_p + \frac{1}{2p}\sum_{u \neq 0} s_p(u) (D^{(p)}_u)^\dagger$ and substituting~\eqref{eq:weil-char} (with $\Tr(W_h + W_h^\dagger) = 2$) yields
+\[
+  m + N_0(h) + \sum_{r = 1}^{(p-1)/2} N_r(h) \cos\!\left(\frac{2\pi \cdot 4^{-1} r}{p}\right) \in 2 p \Z \subset \Q.
+\]
+As $r$ runs over $1, \dots, (p-1)/2$, $\pm 4^{-1} r \pmod p$ permutes $\{\pm 1, \dots, \pm (p-1)/2\}$. Because $p$ is prime, the $(p-1)/2$ numbers $\cos(2\pi k / p)$ ($1 \le k \le (p-1)/2$) are $\Q$-linearly independent with $1 + 2\sum_{k=1}^{(p-1)/2}\cos(2\pi k/p) = 0$; hence a $\Q$-linear combination lies in $\Q$ if and only if $N_1(h) = \dots = N_{(p-1)/2}(h) =: \bar{N}(h)$.
+
+Since $q_h(h u) = q_h(u)$ and $\langle h \rangle \cong C_4$ acts freely on $\F_p^2 \setminus \{0\}$ preserving $s_p$, every level set $\{q_h \equiv \pm r\}$ is a union of $C_4$-orbits of size $4$, so $4 \mid \bar{N}(h)$; if $h \in Q_8$, any anticommuting $h' \in Q_8$ sends $q_h \mapsto -q_h$, so each level set is a union of $Q_8$-orbits of size $8$ and $8 \mid \bar{N}(h)$. Summing over $u \neq 0$ gives $S_p = N_0(h) + \frac{p-1}{2}\bar{N}(h)$. The symmetric matrix $\left(\begin{smallmatrix} c & -a \\ -a & -b \end{smallmatrix}\right)$ of $q_h$ has determinant $-bc - a^2 = \det(h) = 1$, so its discriminant $-1$ is a non-square mod $p$ when $p \equiv 3 \pmod 4$; thus $q_h$ is anisotropic, $N_0(h) = 0$, and $2(p - 1) \mid S_p$.
+\end{proof}
+
+\begin{theorem}[Universal $C_4$-Exclusion and Exact {$H[2] \cong C_2^2$} Rigidity for $p \equiv 3 \pmod 4$]
+\label{thm:p3mod4}
+Let $A = m^2 - 1 = p M$ ($m \ge 4$ even, $k = \omega(A) \ge 3$, $M$ composite, $p \equiv 3 \pmod 4$ prime), and suppose $E \cong C_2^2 \le H[2]$. Both in Case~I ($M = m - 1, p = m + 1$, unconditionally) and in Case~II ($p = m - 1, M = m + 1$, under $\sigma_M = -1$), no order-$4$ element lies in $\pi_p(H[2])$; hence $|\pi_p(H[2])| = 2$ and $H[2] = E \cong C_2^2$ exactly ($|H[2]| = 4$).
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\pi_p(H[2])$ contains an element $h$ of order $4$. By Lemma~\ref{lem:galois-equi}, $(p - 1) \mid S_p$. Let $M = S \cdot T$ ($3 \le S < T$) be the split from Proposition~\ref{prop:kernel}.
+\begin{itemize}
+  \item In Case~I ($S T = m - 1, p = m + 1$), Proposition~\ref{prop:trace-lock}(1) gives $S_p = \sigma_{Sp} p(S + T) - (p - 1)$, so $(p - 1) \mid \sigma_{Sp} p(S + T)$ and hence $(p - 1) \mid (S + T)$ (as $\gcd(p, p-1) = 1$). This is impossible because $S, T \ge 3 \implies 0 < S + T < S T + 1 = p - 1$.
+  \item In Case~II ($p = m - 1, S T = m + 1, \sigma_M = -1$), Proposition~\ref{prop:trace-lock}(2) gives $S_p = \sigma_{Sp} p(T - S) - (p + 1) \equiv \sigma_{Sp}(T - S) - 2 \pmod{p - 1}$. Since $3 \le S < T$, we have $p - 1 = S T - 3 \ge 3 T - 3 > T - 1 \ge |\sigma_{Sp}(T - S) - 2|$, forcing $\sigma_{Sp}(T - S) = 2$, i.e.\ $T = S + 2$. Then $S T = (S + 1)^2 - 1 \equiv 3 \pmod 4$, so $p = S T - 2 \equiv 1 \pmod 4$, contradicting $p \equiv 3 \pmod 4$.
+\end{itemize}
+Thus $\pi_p(H[2])$ has no order-$4$ element. As a $2$-subgroup of $\SL(2,\F_p)$ containing $-I_p$, $\pi_p(H[2])$ has exponent $2$ and unique involution $-I_p$, so $|\pi_p(H[2])| = 2$. Combining with $|\ker(\pi_p|_{H[2]})| = 2$ (Proposition~\ref{prop:kernel}) gives $|H[2]| = 4$ and $H[2] = E \cong C_2^2$.
+\end{proof}
+
+\begin{theorem}[Pure-Integer Galois Elimination of {$Q_8 \le \pi_{13}(H[2])$} at $A = 195$]
+\label{thm:a195}
+Let $p = 13$ and $Q_8 = \langle S, T \rangle \le \SL(2,\F_{13})$ ($S = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$, $T = \left(\begin{smallmatrix} 3 & 4 \\ 4 & -3 \end{smallmatrix}\right)$) act freely on the $21$ orbits of $\F_{13}^2 \setminus \{0\}$.
+\begin{enumerate}
+  \item The $15$ homogeneous integer equations $N_r(h) - N_1(h) = 0$ ($h \in \{S, T, ST\}$, $2 \le r \le 6$) on $s \in \Q^{21}$ have exact rank $13$ and nullity $8$; enumerating all $2^8 = 256$ sign assignments to the $8$ free variables yields exactly $132$ vectors $s \in \{\pm 1\}^{21}$, all satisfying $\sum_{j=1}^{21} s_j \in \{-21, -9, -3, +3, +9, +21\}$ ($3 \mid \sum s_j$).
+  \item On $A = 195 = 13 \cdot 3 \cdot 5$ ($m = 14$, Case~II) under $\sigma_{15} = -1$, Proposition~\ref{prop:trace-lock}(3) forces $S_{13} = -40$, i.e.\ $\sum_{j=1}^{21} s_j = -5 \notin \{-21, -9, -3, +3, +9, +21\}$. Hence $Q_8 \not\le \pi_{13}(H[2])$, forcing $|\pi_{13}(H[2])| \mid 4$ and $|H[2]| \mid 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Syl_2(\SL(2,\F_{13})) \cong Q_8$, any $Q_8 \le \pi_{13}(H[2])$ is $\SL(2,\F_{13})$-conjugate to $\langle S, T \rangle$. Applying Lemma~\ref{lem:galois-equi} to $h \in \{S, T, ST\}$ gives the $15$ exact integer equations certified by exact rational RREF in \texttt{verify\_round390.py}. Combining the resulting allowed sums ($3 \mid \sum s_j$) with Proposition~\ref{prop:trace-lock}(3) ($\sum s_j = -5$) yields the contradiction, so $|\pi_{13}(H[2])| \mid 4$ and $|H[2]| = 2|\pi_{13}(H[2])| \mid 8$.
+\end{proof}
+
+\section{Certified Census and Open Frontiers}
+\label{sec:census}
+
+Table~\ref{tab:census} records the exact pure-integer verification outputs of \texttt{verify\_round390.py} (original script replayed, AST-audited for zero float/complex arithmetic; corrected direct character exponent independently checked).
+
+\begin{table}[h]
+\centering
+\caption{Certified outputs of \texttt{verify\_round390.py} ($4 \le m \le 20{,}000$ and small-$p$ $Q_8$ Galois spectra).}
+\label{tab:census}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
+\toprule
+Result / Quantity & Certified Output & Key Collapse / Spectrum \\
+\midrule
+Weil square identity ($p \le 23$) & $27{,}935$ original triples; $27{,}962$ corrected & exact mod-$p$ + $A=195$ ($d_{+-}=4, d_{-+}=3$) \\
+Case~I $p \equiv 3 \bmod 4$ ($H[2]=C_2^2$) & $955 / 1{,}941$ ($49.20\%$) & $476$ with $p \equiv 7 \bmod 8$; $2^{25} \to 4$ ($m=15{,}358$) \\
+Case~II $p \equiv 3 \bmod 4$ ($\sigma_M=-1$) & $949 / 1{,}942$ ($48.87\%$) & $472$ with $p \equiv 7 \bmod 8$; $2^{22} \to 4$ ($m=8{,}448$) \\
+Galois $Q_8$, $p=5, 7, 11$ & $2$ / $4$ / $8$ sols & $\{-3, 3\}$ / $\{-6, 0, 6\}$ / $\{-15, -5, 5, 15\}$ \\
+Galois $Q_8$, $p=13$ ($21$ orbits) & rank $13$, free $8$, $132$ sols & $\{-21, -9, -3, 3, 9, 21\}$; $-5$ killed \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Remaining Open Frontiers.}
+(1) Extending Lemma~\ref{lem:galois-equi} to prime powers $p^e$ ($e \ge 2$) and Case~II $\sigma_M = +1$; (2) the $24$ remaining mixed/diagonal $C_4$ subgroups at $A = 15$; (3) balanced $k \ge 7$ twins ($\min(k_-, k_+) \ge 3$, starting at $m = 5{,}116$).
+
+\begin{thebibliography}{9}
+\bibitem{Zauner}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999; English translation in Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+
+\bibitem{Appleby2005}
+D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+
+\bibitem{ScottGrassl2010}
+A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+
+\bibitem{ABDF2017}
+M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+
+\bibitem{BosWaldron}
+L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{52} (2019), 105301.
+\end{thebibliography}
+
+\end{document}

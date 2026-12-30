@@ -1,0 +1,6 @@
+AST_AUDIT: PASS (zero float/complex literals, calls, or imports)
+CHECK_1_WEIL_SQUARE_AND_A195_LOCK: PASS (checked_triples=27935, A195_d_pm=4, d_mp=3_odd_locks_sigma_m1)
+CHECK_2_THM5_P3MOD4_C4_EXCLUSION: PASS (c1_killed=955/1941, c1_p7mod8=476, c1_max_amb_v2=(25, (15358, 15359, 3)), c2_killed=949/1942, c2_p7mod8=472, c2_max_amb_v2=(22, (8448, 8447, 4)))
+CHECK_3_THM6_GALOIS_Q8_P13: PASS (p5=(3, 2, 1, 2, [-3, 3]), p7=(6, 4, 2, 4, [-6, 0, 6]), p11=(15, 12, 3, 8, [-15, -5, 5, 15]), p13=(n_orb=21, rank=13, free=8, sols=132, sums=[-21, -9, -3, 3, 9, 21], A195_req=-5_EXCLUDED))
+ALL_CHECKS_PASSED: ROUND 390 (R389 REV 2) VERIFIED
+Corrected direct character exponent: 27962 triples PASS

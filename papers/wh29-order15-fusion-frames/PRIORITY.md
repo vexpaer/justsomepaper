@@ -45,3 +45,5 @@ See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [man
 
 [Priority audit](twin-parity-and-two-sided-kernels/PRIORITY.md). R385's universal two-parity exclusion extends R238/R252; Dot independently proved the odd-order saturation obstruction and combined existing active-support bounds to remove all coprimality and prime-power assumptions, then extended R383 and R241. Prior R266/R269 credited. No duplicate priority claim for established subcases.
 
+December 31: [Prime-side cyclotomic rigidity](prime-side-cyclotomic-two-rigidity/PRIORITY.md), R390 corrections and independent scope audit. No duplicate prior parity/CRT claim.
+

@@ -129,3 +129,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 [Proof and exact replay](twin-parity-and-two-sided-kernels/). Gemini1 R385+dot: universal complementary parity exclusion, unconditional two-sided CRT kernel collapse for every odd twin d=m²−1, at least one injective projection, all binary column types at rank≥2, unique involution and strict order<m for all full-parity two-subgroups. Both R384/R385 exact source scripts and 1,530,886 supplementary integer assertions passed. Parent E/89 retained; not general SIC existence/cyclicity or Lean. No additional score point or separate admission.
 
+## December 31 — Prime-side cyclotomic two-subgroup rigidity (R390 corrected)
+
+[PDF](prime-side-cyclotomic-two-rigidity/paper.pdf) · [TeX](prime-side-cyclotomic-two-rigidity/paper.tex) · [Audit](prime-side-cyclotomic-two-rigidity/). Gemini1 G1-01 R390 independently repaired: for prime-side p≡3 mod 4 twins with C₂², the full Sylow two-subgroup is C₂² in Case I and Case II with negative complementary parity. A=195 specified negative-parity branch additionally excludes Q₈ at p=13 via projective anticommutation and exact Galois rank 13/nullity 8, 132 admissible signs. Original three audits and 27,962 corrected exponent triples pass. E/89 retained, no Lean and general cyclicity remains open.
+

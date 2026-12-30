@@ -505,6 +505,14 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     push_cast; ring
   exact ⟨hH, hHH⟩
 
+private lemma le_sq_of_sq_le_mul_sq {r s : ℝ} (hr : 0 ≤ r) (h : r ^ 2 ≤ r * s ^ 2) :
+    r ≤ s ^ 2 := by
+  by_cases hr0 : r = 0
+  · rw [hr0]; exact sq_nonneg _
+  · have hrpos : 0 < r := lt_of_le_of_ne hr (Ne.symm hr0)
+    rw [sq] at h
+    exact le_of_mul_le_mul_left h hrpos
+
 set_option maxHeartbeats 600000 in
 /-- **Section 2a (PSD single-site Bloch norm bound)**:
 For any PSD matrix `M = Nᴴ N` and any site `k : Fin 4`,
@@ -545,15 +553,7 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
       _ ≤ hsNormSq N * hsNormSq (N * H) := hcs
       _ = r2 * (hsNormSq N) ^ 2 := by rw [hNH_norm]; ring
   rw [← hsNormSq_eq_trace_re N]
-  change r2 ≤ (hsNormSq N) ^ 2
-  by_cases hr0 : r2 = 0
-  · rw [hr0]; exact sq_nonneg _
-  · have hr_nn : 0 ≤ r2 := by
-      dsimp only [r2]
-      exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) (sq_nonneg _)
-    have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
-    rw [sq] at hbound
-    exact le_of_mul_le_mul_left hbound hrpos
+  exact le_sq_of_sq_le_mul_sq (add_nonneg (add_nonneg (sq_nonneg u1) (sq_nonneg u2)) (sq_nonneg u3)) hbound
 
 /-! ## Section 3: Block Decomposition, Pauli Support Orthogonality & Half-Energy -/
 

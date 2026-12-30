@@ -225,7 +225,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     have hsum : ∑ y : Q4, Q x y * Q y x = ∑ y : Q4, ((‖Q x y‖ ^ 2 : ℝ) : ℂ) := by
       refine Finset.sum_congr rfl fun y _ => ?_
       have hxy : Q y x = star (Q x y) := by
-        have := congr_fun (congr_fun hQH' x) y; simpa [Matrix.conjTranspose_apply] using this.symm
+        have := congr_fun (congr_fun hQH' y) x; simpa [Matrix.conjTranspose_apply] using this.symm
       rw [hxy, mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow]
     rw [hsum, ← Complex.ofReal_sum] at h
     constructor
@@ -673,7 +673,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
             split_ifs <;> simp [Complex.mul_re] <;> ring
           · intro y _ hy; rw [Z0_sub_Z1_apply]; simp [hy]
           · intro h; exact absurd (Finset.mem_univ x) h
-        simp_rw [h1]
+        trans (∑ x : Q4, if isBlk01 x = true then 2 * (Q x x).re else if isBlk10 x = true then -2 * (Q x x).re else 0)
+        · exact Finset.sum_congr rfl fun x _ => h1 x
         rw [mul_sub]; dsimp only [q11, q22]
         rw [Finset.sum_filter, Finset.sum_filter, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
@@ -716,8 +717,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
             = cornerP0 * ((1 - Q) * (1 - Q)) * cornerP0 := by simp [Matrix.mul_assoc]
           _ = cornerP0 * (1 - Q) * cornerP0 := by rw [h1mQ2]
       rw [h1]; ext x y
-      simp only [Matrix.neg_apply, maskMat, Matrix.sub_apply, Matrix.mul_apply, cornerP0,
-        Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
+      simp only [Matrix.neg_apply, maskMat, Matrix.sub_apply, Matrix.mul_apply, Matrix.one_apply,
+        cornerP0, Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
       rw [Finset.sum_eq_single y]
       · rw [Finset.sum_eq_single x]
         · by_cases hx : x 0 = false ∧ x 1 = false

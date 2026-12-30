@@ -404,6 +404,7 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
 def betaVal : ℝ := 434515 / 388476
 def gammaVal : ℝ := 3672157 / 648000
 
+set_option maxHeartbeats 1000000 in
 /-- **Theorem 3a (Four-qubit rank-five prefix bounds and parity prefix bound `∑ m_i ≤ 9 + √A₄`)**:
 For any four-qubit rank-five orthogonal projector `P` with locally `Z`-aligned, ordered
 nonnegative biases `m₀ ≥ m₁ ≥ m₂ ≥ m₃ ≥ 0` (up to site permutation and sign flips):
@@ -471,7 +472,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     { toFun := fun x k => xor (x (π k)) (bitOf (sgn k))
       invFun := fun y k => xor (y (π.symm k)) (bitOf (sgn (π.symm k)))
       left_inv := fun x => by
-        ext k; simp only [Equiv.symm_apply_apply]
+        ext k; simp only [Equiv.apply_symm_apply]
         cases x k <;> cases bitOf (sgn (π.symm k)) <;> simp
       right_inv := fun y => by
         ext k; simp only [Equiv.symm_apply_apply]
@@ -539,7 +540,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     have hpt : ∀ y : Q4, p y * zVec y 0 + p y * zVec y 1 ≤
         if y 0 = false ∧ y 1 = false then 2 else 0 := by
       intro y
-      cases h0 : y 0 <;> cases h1 : y 1 <;> simp [zVec] <;> nlinarith [hp0' y, hp1' y]
+      cases h0 : y 0 <;> cases h1 : y 1 <;> simp [zVec, h0, h1] <;> nlinarith [hp0' y, hp1' y]
     calc ∑ y : Q4, (p y * zVec y 0 + p y * zVec y 1)
         ≤ ∑ y : Q4, (if y 0 = false ∧ y 1 = false then (2 : ℝ) else 0) :=
           Finset.sum_le_sum fun y _ => hpt y
@@ -554,7 +555,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     have hpt : ∀ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 - 1) ≤
         if y 0 = false ∧ y 1 = false ∧ y 2 = false then (2 : ℝ) else 0 := by
       intro y
-      cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> simp [zVec] <;>
+      cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> simp [zVec, h0, h1, h2] <;>
         nlinarith [hp0' y, hp1' y]
     have hsum_le : ∑ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 - 1) ≤ 4 := by
       calc ∑ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 - 1)
@@ -578,7 +579,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         if y 0 = false ∧ y 1 = false ∧ y 2 = false ∧ y 3 = false then (2 : ℝ) else 0 := by
       intro y
       cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
-        simp [zVec] <;> nlinarith [hp0' y, hp1' y]
+        simp [zVec, h0, h1, h2, h3] <;> nlinarith [hp0' y, hp1' y]
     have hsum_le : ∑ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3 - 2) ≤ 2 := by
       calc ∑ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3 - 2)
           ≤ ∑ y : Q4, (if y 0 = false ∧ y 1 = false ∧ y 2 = false ∧ y 3 = false then (2 : ℝ) else 0) :=
@@ -590,11 +591,10 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
             rw [hc]; norm_num
     have hexp : ∑ y : Q4, p y * (zVec y 0 + zVec y 1 + zVec y 2 + zVec y 3 - 2) =
         (m0 + m1 + m2 + m3) - 10 := by
-      rw [hm0, hm1, hm2, hm3, ← hpsum']
-      have h2 : ∑ y : Q4, p y * 2 = 2 * ∑ y : Q4, p y := by
-        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun _ _ => by ring
+      have h2 : ∑ y : Q4, p y * 2 = 10 := by
+        rw [← Finset.sum_mul, hpsum']; norm_num
+      rw [hm0, hm1, hm2, hm3]
       simp only [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib, h2]
-      linarith
     linarith
   -- (5) Parity prefix bound: m0 + m1 + m2 + m3 ≤ 9 + √(A_sec 4 P)
   have hb5 : m0 + m1 + m2 + m3 ≤ 9 + Real.sqrt (A_sec 4 P) := by
@@ -648,10 +648,8 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       -- Under e.symm, ∏_k zVec (e.symm y) k = (∏_k sgn k) * (if par4 y then -1 else 1)!
       let sProd : ℝ := sgn 0 * sgn 1 * sgn 2 * sgn 3
       have hsProd_abs : |sProd| = 1 := by
-        simp only [sProd, abs_mul]
-        rcases hsgn 0 with h0 | h0 <;> rcases hsgn 1 with h1 | h1 <;>
-          rcases hsgn 2 with h2 | h2 <;> rcases hsgn 3 with h3 | h3 <;>
-          simp [h0, h1, h2, h3]
+        have habs : ∀ k, |sgn k| = 1 := fun k => by rcases hsgn k with h | h <;> simp [h]
+        simp only [sProd, abs_mul, habs]; norm_num
       have hre_eq : ((P * pauli4 Z4).trace).re = sProd * (E_mass - O_mass) := by
         rw [hdiagZ4, ← Equiv.sum_comp e.symm]
         have hprod_y : ∀ y : Q4,

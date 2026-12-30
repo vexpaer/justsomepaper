@@ -628,7 +628,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       have hpart := Finset.sum_filter_add_sum_filter_not Finset.univ (fun y : Q4 => par4 y = false) p
       have hT : Finset.univ.filter (fun y : Q4 => ¬ par4 y = false) =
           Finset.univ.filter (fun y : Q4 => par4 y = true) := by
-        ext y; simp; cases par4 y <;> simp
+        ext y; simp
       rw [hT, hpsum'] at hpart; exact hpart
     have hZ4_diff : |E_mass - O_mass| = |((P * pauli4 Z4).trace).re| := by
       have hdiagZ4 : ((P * pauli4 Z4).trace).re =
@@ -672,11 +672,14 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
           simp_rw [hfactor, Finset.prod_mul_distrib, Fin.prod_univ_four]
           have hzy : zVec y 0 * zVec y 1 * zVec y 2 * zVec y 3 =
               if par4 y = false then (1 : ℝ) else -1 := by
-            simp only [zVec, par4]
-            cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
-              simp only [h0, h1, h2, h3, Bool.xor_false, Bool.xor_true, Bool.false_eq_true,
-                Bool.true_eq_false, ite_true, ite_false] <;> norm_num
-          rw [hzy]; rfl
+            have haux : ∀ b0 b1 b2 b3 : Bool,
+                (if b0 = true then (-1 : ℝ) else 1) * (if b1 = true then -1 else 1) *
+                (if b2 = true then -1 else 1) * (if b3 = true then -1 else 1) =
+                if xor (xor b0 b1) (xor b2 b3) = false then 1 else -1 := by
+              intro b0 b1 b2 b3
+              cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> norm_num
+            exact haux (y 0) (y 1) (y 2) (y 3)
+          rw [hzy]
         simp_rw [hprod_y]
         have hsplit : ∑ y : Q4, p y * (sProd * (if par4 y = false then (1 : ℝ) else -1)) =
             sProd * ((∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false), p y) -
@@ -737,7 +740,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       simp only [par4, zVec] at hpo ⊢
       cases h0 : y 0 <;> cases h1 : y 1 <;> cases h2 : y 2 <;> cases h3 : y 3 <;>
         simp only [h0, h1, h2, h3, Bool.xor_false, Bool.xor_true, Bool.false_eq_true,
-          Bool.true_eq_false, ite_true, ite_false] at hpo ⊢ <;>
+          ite_true, ite_false] at hpo ⊢ <;>
         first | exact absurd hpo (by decide) | linarith only [hp0y]
     have htot_m : m0 + m1 + m2 + m3 =
         (∑ y ∈ Finset.univ.filter (fun y : Q4 => par4 y = false),

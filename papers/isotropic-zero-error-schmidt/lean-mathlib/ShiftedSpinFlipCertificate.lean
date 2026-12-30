@@ -110,6 +110,7 @@ def qCheckZ (q l0 l1 l2 l3 : ℤ) : Bool :=
   decide (0 ≤ q) && ((q == 0) || decide (q ≤ l0 + l1 + l2 + l3 - 9 * certD))
 
 def checkTree (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) : Bool :=
+  let l3' := l3
   let l2' := max l2 l3
   let l1' := max l1 l2'
   let l0' := max l0 l1'
@@ -375,6 +376,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
   | triv q_int =>
     unfold checkTree at hchk
     dsimp only at hchk
+    set l3' : ℤ := l3
     set l2' : ℤ := max l2 l3
     set l1' : ℤ := max l1 l2'
     set l0' : ℤ := max l0 l1'
@@ -411,6 +413,9 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
           ((certTN * certHM * certD2 : ℤ) : ℝ) := by exact_mod_cast hineq
       simp only [certTD, certHM, certD2, certHN, certTN] at h'
       push_cast at h'
+      have hsq : ∀ x : ℝ, x * x = x ^ 2 := fun x => (sq x).symm
+      simp only [mul_assoc, hsq] at h'
+      norm_num at h' ⊢
       linarith
     have hsum_le : (512 * m0) ^ 2 + (512 * m1) ^ 2 + (512 * m2) ^ 2 + (512 * m3) ^ 2 ≤
         min (36 * 262144) ((h0' : ℝ) ^ 2 + (h1' : ℝ) ^ 2 + (h2' : ℝ) ^ 2 + (h3' : ℝ) ^ 2) := by
@@ -429,6 +434,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
   | shift t q_int a b c =>
     unfold checkTree at hchk
     dsimp only at hchk
+    set l3' : ℤ := l3
     set l2' : ℤ := max l2 l3
     set l1' : ℤ := max l1 l2'
     set l0' : ℤ := max l0 l1'
@@ -455,7 +461,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       simp only [h3', Int.cast_min]; exact le_min hh3 (by linarith)
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
     rcases hchk with ⟨⟨⟨ht_pos, hqchk⟩, hminchk⟩, hineq⟩
-    have htR_pos : (0 : ℝ) < (t : ℝ) := by exact_mod_cast ht_pos
+    have htR_pos : (0 : ℝ) < (t : ℝ) := Int.cast_pos.mpr ht_pos
     have ⟨hqR_nn, hqR_le⟩ := qCheckZ_sound q_int l0' l1' l2' l3' m0 m1 m2 m3 q
       hq_nn hl0' hl1' hl2' hl3 hc_par hqchk
     set u0 : ℤ := l0' + h0'
@@ -733,6 +739,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
   | split ax mid L R ihL ihR =>
     unfold checkTree at hchk
     dsimp only at hchk
+    set l3' : ℤ := l3
     set l2' : ℤ := max l2 l3
     set l1' : ℤ := max l1 l2'
     set l0' : ℤ := max l0 l1'
@@ -757,7 +764,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       exact le_min hh2 (le_min (by linarith) (by linarith))
     have hh3' : 512 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', Int.cast_min]; exact le_min hh3 (by linarith)
-    fin_cases ax <;> simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Bool.and_eq_true] at hchk
+    fin_cases ax <;> simp only [Bool.and_eq_true] at hchk
     · rcases le_total (512 * m0) (mid : ℝ) with hle | hge
       · exact ihL l0' l1' l2' l3' mid h1' h2' h3' hl0' hl1' hl2' hl3 hle hh1' hh2' hh3' hchk.1
       · exact ihR mid l1' l2' l3' h0' h1' h2' h3' hge hl1' hl2' hl3 hh0' hh1' hh2' hh3' hchk.2
@@ -802,14 +809,15 @@ private lemma signedSum4_perm_equiv (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 → ℝ)
     intro y v
     rw [Fin.sum_univ_four]
     unfold signedSum4
-    fin_cases v <;> dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two] <;>
-      norm_num <;> congr 1 <;> ring
+    fin_cases v <;>
+      (dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two]; congr 1;
+        simp only [ite_true, ite_false]; ring)
   let bSgn : Fin 4 → Bool := fun k => decide (sgn k = -1)
   have hbSgn : ∀ (k : Fin 4) (b : Bool),
       sgn k * (if xor b (bSgn k) then (-1 : ℝ) else 1) = (if b then (-1 : ℝ) else 1) := by
     intro k b
     rcases hsgn k with h1 | hm1
-    · have hf : bSgn k = false := by simp [bSgn, h1]
+    · have hf : bSgn k = false := by simp [bSgn, h1]; norm_num
       rw [h1, hf]; cases b <;> norm_num
     · have ht : bSgn k = true := by simp [bSgn, hm1]
       rw [hm1, ht]; cases b <;> norm_num
@@ -834,7 +842,7 @@ private lemma signedSum4_perm_equiv (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 → ℝ)
           -(∑ k : Fin 4, y k * (if x k then (-1 : ℝ) else 1)) := by
         rw [← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun k _ => ?_
-        simp only [complQ]; cases x k <;> ring
+        simp only [complQ]; by_cases hxk : x k = true <;> simp [hxk]
       rw [hneg, abs_neg]
   let actH : { x : QN 4 // x 0 = false } → { x : QN 4 // x 0 = false } := fun u => normH (actQ u.1)
   have hactH_inj : Function.Injective actH := by
@@ -843,6 +851,7 @@ private lemma signedSum4_perm_equiv (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 → ℝ)
       have hv := congrArg Subtype.val heq
       simp only [actH, normH] at hv
       split_ifs at hv with h1 h2 h2
+      all_goals dsimp only at hv
       · exact Or.inl hv
       · exact Or.inr hv
       · refine Or.inr ?_
@@ -894,16 +903,17 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
   let sgn : Fin 4 → ℝ := fun k => if 0 ≤ raw (π k) then 1 else -1
   have hsgn_pm : ∀ k : Fin 4, sgn k = 1 ∨ sgn k = -1 := fun k => by
     simp only [sgn]; split_ifs <;> simp
-  have hm_sgn : ∀ k : Fin 4, m k = sgn k * raw (π k) := fun k => by
-    simp only [m, absRaw, sgn]
+  have hm_sgn : ∀ k : Fin 4, m k = sgn k * ((P * pauliSiteN 4 (π k) 3).trace).re := fun k => by
+    change absRaw (π k) = sgn k * raw (π k)
+    simp only [absRaw, sgn]
     split_ifs with h
     · rw [abs_of_nonneg h, one_mul]
     · rw [abs_of_neg (lt_of_not_ge h)]; ring
   have hm_anti : Antitone m := fun a b hab =>
     Tuple.monotone_sort absRaw (Fin.rev_le_rev.mpr hab)
-  have hm0 : m 1 ≤ m 0 := hm_anti (by decide)
-  have hm1 : m 2 ≤ m 1 := hm_anti (by decide)
-  have hm2 : m 3 ≤ m 2 := hm_anti (by decide)
+  have hm0 : m 1 ≤ m 0 := hm_anti (by decide : (0 : Fin 4) ≤ 1)
+  have hm1 : m 2 ≤ m 1 := hm_anti (by decide : (1 : Fin 4) ≤ 2)
+  have hm2 : m 3 ≤ m 2 := hm_anti (by decide : (2 : Fin 4) ≤ 3)
   have hm3 : 0 ≤ m 3 := abs_nonneg _
   have hperm : ∃ (e : Fin 4 ≃ Fin 4) (s : Fin 4 → ℝ),
       (∀ k, s k = 1 ∨ s k = -1) ∧

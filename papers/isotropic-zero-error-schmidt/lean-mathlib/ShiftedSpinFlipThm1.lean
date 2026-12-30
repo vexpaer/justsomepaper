@@ -1186,8 +1186,9 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     intro v
     rw [Fin.sum_univ_four]
     unfold signedSum4
-    fin_cases v <;> dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two] <;>
-      norm_num <;> congr 1 <;> ring
+    fin_cases v <;>
+      (dsimp only [e8, Equiv.coe_fn_mk, Fin.val_zero, Fin.val_one, Fin.val_two]; congr 1;
+        simp only [ite_true, ite_false]; ring)
   -- Show G4_triple y a b c equals the sorted G(y) from Theorem 1
   set lam : Fin 8 → ℝ := fun i =>
     |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|

@@ -99,10 +99,10 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       · left; exact congrArg Subtype.val h
       · right; exact congrArg Subtype.val h
       · right; ext k; have hk := congr_fun (congrArg Subtype.val h) k; dsimp only at hk
-        have hnot_eq : ∀ x y : Bool, !x = y → x = !y := by decide
+        have hnot_eq : ∀ x y : Bool, (!x) = y → x = !y := by decide
         exact hnot_eq _ _ hk
       · left; ext k; have hk := congr_fun (congrArg Subtype.val h) k; dsimp only at hk
-        have hnot_inj : ∀ x y : Bool, !x = !y → x = y := by decide
+        have hnot_inj : ∀ x y : Bool, (!x) = (!y) → x = y := by decide
         exact hnot_inj _ _ hk
     rcases hx_eq with heq | heq
     · have hs : signs8 j₁ = signs8 j₂ := by
@@ -136,7 +136,9 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       · rfl
       · rw [← abs_neg, ← Finset.sum_neg_distrib]
         congr 1; refine Finset.sum_congr rfl fun k _ => ?_
-        cases hjk : toQN j k <;> simp
+        have hsign : ∀ b : Bool, -(if !b then (-1 : ℝ) else 1) = (if b then (-1 : ℝ) else 1) := by
+          intro b; cases b <;> norm_num
+        rw [← mul_neg, hsign]
     rw [h1, h2, ← Equiv.sum_comp π]
     have hterm : ∀ a : Fin 4,
         m (π a) * (if toQN j (π a) then (-1 : ℝ) else 1) =
@@ -144,7 +146,11 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       intro a
       simp only [toQN, Equiv.symm_apply_apply]
       rw [← hbit a]
-      cases signs8 j a <;> cases bitOf (sgn a) <;> simp <;> ring
+      have hmul : ∀ b c : Bool,
+          (if xor b c then (-1 : ℝ) else 1) =
+          (if c then (-1 : ℝ) else 1) * (if b then (-1 : ℝ) else 1) := by
+        intro b c; cases b <;> cases c <;> norm_num
+      rw [hmul]; ring
     simp_rw [hterm, Fin.sum_univ_four, ← hm0_eq, ← hm1_eq, ← hm2_eq, ← hm3_eq]
     fin_cases j <;> simp only [signs8, u8, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, s, d, p, r]
@@ -342,7 +348,7 @@ theorem hypercube_sum_sq_bounds :
         (n + (S.card : ℤ)) % 2 = 0 := by
     intro S j
     refine ⟨∑ v ∈ S, if v j then (-1 : ℤ) else 1, ?_, ?_, ?_⟩
-    · push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [zVec]
+    · push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv, zVec]
     · calc |∑ v ∈ S, if v j then (-1 : ℤ) else 1|
           ≤ ∑ v ∈ S, |if v j then (-1 : ℤ) else 1| := Finset.abs_sum_le_sum_abs _ _
         _ = ∑ _v ∈ S, (1 : ℤ) := Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp
@@ -372,7 +378,7 @@ theorem hypercube_sum_sq_bounds :
     intro S j s n hn
     have hnZ : (∑ v ∈ S, if v j then (-1 : ℤ) else 1) = n := by
       have h1 : (∑ v ∈ S, zVec v j) = ((∑ v ∈ S, if v j then (-1 : ℤ) else 1 : ℤ) : ℝ) := by
-        push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [zVec]
+        push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v j <;> simp [hv, zVec]
       rw [h1] at hn; exact_mod_cast hn
     have hcard : (S.card : ℤ) = ∑ _v ∈ S, (1 : ℤ) := by simp
     rw [Finset.card_filter, ← hnZ, hcard]
@@ -413,10 +419,10 @@ theorem hypercube_sum_sq_bounds :
         let sb : Bool := decide (n b < 0)
         have hca : (S.filter (fun v => v a = sa)).card = 5 := by
           have hc := hcard_of_abs S a (n a) 5 (hn a) (by norm_num) ha5
-          rw [hS5] at hc; omega
+          rw [hS5] at hc; dsimp only [sa]; omega
         have hcb : (S.filter (fun v => v b = sb)).card = 5 := by
           have hc := hcard_of_abs S b (n b) 5 (hn b) (by norm_num) hb5
-          rw [hS5] at hc; omega
+          rw [hS5] at hc; dsimp only [sb]; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hS5, hca])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
@@ -435,13 +441,13 @@ theorem hypercube_sum_sq_bounds :
         let sc : Bool := decide (n c < 0)
         have hca' : (S.filter (fun v => v a = sa)).card = 5 := by
           have hc := hcard_of_abs S a (n a) 5 (hn a) (by norm_num) ha5
-          rw [hS5] at hc; omega
+          rw [hS5] at hc; dsimp only [sa]; omega
         have hcb' : (S.filter (fun v => v b = sb)).card = 4 := by
           have hc := hcard_of_abs S b (n b) 3 (hn b) (by norm_num) hb3
-          rw [hS5] at hc; omega
+          rw [hS5] at hc; dsimp only [sb]; omega
         have hcc' : (S.filter (fun v => v c = sc)).card = 4 := by
           have hc := hcard_of_abs S c (n c) 3 (hn c) (by norm_num) hc3
-          rw [hS5] at hc; omega
+          rw [hS5] at hc; dsimp only [sc]; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hS5, hca'])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
@@ -552,7 +558,7 @@ theorem hypercube_sum_sq_bounds :
           ext j
           have h3 : (S.filter (fun u => u j = s j)).card = 3 := by
             have hcj := hcard_of_abs S j (n j) 3 (hn j) (by norm_num) (hall j)
-            rw [hc3] at hcj; omega
+            rw [hc3] at hcj; dsimp only [s]; omega
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hc3, h3])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
         have hsub : S ⊆ {s} := fun v hv => Finset.mem_singleton.mpr (hall_eq v hv)
@@ -586,10 +592,10 @@ theorem hypercube_sum_sq_bounds :
         let sb : Bool := decide (n b < 0)
         have hca' : (S.filter (fun v => v a = sa)).card = 4 := by
           have hc := hcard_of_abs S a (n a) 4 (hn a) (by norm_num) ha4
-          rw [hc4] at hc; omega
+          rw [hc4] at hc; dsimp only [sa]; omega
         have hcb' : (S.filter (fun v => v b = sb)).card = 4 := by
           have hc := hcard_of_abs S b (n b) 4 (hn b) (by norm_num) hb4
-          rw [hc4] at hc; omega
+          rw [hc4] at hc; dsimp only [sb]; omega
         have hall_a : ∀ v ∈ S, v a = sa := fun v hv => by
           have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ S) (by rw [hc4, hca'])
           rw [← heq] at hv; exact (Finset.mem_filter.mp hv).2
@@ -606,7 +612,7 @@ theorem hypercube_sum_sq_bounds :
             first | exact absurd rfl hab | exact absurd rfl hca | exact absurd rfl hcb | decide
         have hnZ : (∑ v ∈ S, if v c then (-1 : ℤ) else 1) = n c := by
           have h1 : (∑ v ∈ S, zVec v c) = ((∑ v ∈ S, if v c then (-1 : ℤ) else 1 : ℤ) : ℝ) := by
-            push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v c <;> simp [zVec]
+            push_cast; refine Finset.sum_congr rfl fun v _ => by cases hv : v c <;> simp [hv, zVec]
           have hnc := hn c
           rw [h1] at hnc; exact_mod_cast hnc
         rw [← hnZ, hS_eq, hsum0]
@@ -652,7 +658,7 @@ theorem hypercube_sum_sq_bounds :
                     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a)]
                     simp only [↓reduceIte]
                     congr 1
-                    exact Finset.sum_congr rfl fun j hj => if_neg (Finset.ne_of_mem_erase hj)
+                    exact Finset.sum_congr rfl fun j hj => by simp [Finset.ne_of_mem_erase hj]
               _ = 28 := by simp; norm_num
               _ ≤ 32 := by norm_num
           · push Not at h1
@@ -666,7 +672,7 @@ theorem hypercube_sum_sq_bounds :
               rcases hle2 with h | h <;> rw [h] <;> norm_num
             calc ∑ j : Fin 4, (((|n j| : ℤ) : ℝ) ^ 2)
                 ≤ ∑ _j : Fin 4, (4 : ℝ) := Finset.sum_le_sum fun j _ => hterm j
-              _ = 16 := by norm_num
+              _ = 16 := by simp; norm_num
               _ ≤ 32 := by norm_num
       rw [hc4]; push_cast; linarith
     · have h5 := hcard5 S hc5
@@ -685,7 +691,7 @@ theorem hypercube_sum_sq_bounds :
       simp [zVec, hxy j hj]
     have hz_opp : zVec y k = - zVec x k := by
       cases hx : x k <;> cases hy : y k <;> simp_all [zVec]
-    have hz_sq : zVec x k ^ 2 = 1 := by cases x k <;> simp [zVec]
+    have hz_sq : zVec x k ^ 2 = 1 := by cases hx : x k <;> simp [hx, zVec]
     -- Compute the exact quadratic in u = 2t - 1!
     have hquad_u :
         2 * (∑ j : Fin 4, (M j + t * zVec x j + (1 - t) * zVec y j) ^ 2) -

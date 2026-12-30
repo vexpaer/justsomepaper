@@ -1542,8 +1542,8 @@ theorem coherenceKernel_eq_subgroup_avg {n : ℕ}
   refine Finset.prod_congr rfl fun i _ => ?_
   by_cases h : x i = y i
   · simp [h, Pi.sub_apply]
-  · have hne : (x - y) i ≠ 0 := by simp [Pi.sub_apply, sub_ne_zero.mpr h]
-    simp [h, hne]
+  · have hne : x i - y i ≠ 0 := sub_ne_zero.mpr h
+    simp [h, Pi.sub_apply, hne]
 
 private lemma subgroupKernel_hasFactorWidthLe {n : ℕ}
     (d : Fin n → ℕ) [∀ i, NeZero (d i)] (hd : ∀ i, 1 ≤ d i) (S : Finset (Fin n)) :
@@ -1563,13 +1563,15 @@ private lemma subgroupKernel_hasFactorWidthLe {n : ℕ}
           if a ∈ coordSubgroup d S ∧ a - (x - y) ∈ coordSubgroup d S then (1 : ℂ) else 0 := by
       refine Fintype.sum_equiv (Equiv.subLeft x) _ _ fun g => ?_
       have hsub : x - g - (x - y) = y - g := by abel
-      dsimp only [Equiv.subLeft_apply]
+      change (if x - g ∈ coordSubgroup d S then (1 : ℂ) else 0) *
+          star (if y - g ∈ coordSubgroup d S then (1 : ℂ) else 0) =
+        if x - g ∈ coordSubgroup d S ∧ x - g - (x - y) ∈ coordSubgroup d S then (1 : ℂ) else 0
       rw [hsub]
       by_cases h1 : x - g ∈ coordSubgroup d S <;>
       by_cases h2 : y - g ∈ coordSubgroup d S <;> simp [h1, h2]
     rw [hbij]
     by_cases hxy : x - y ∈ coordSubgroup d S
-    · rw [if_pos hxy]
+    · simp only [hxy, ↓reduceIte]
       have hsub_in : ∀ a : ProdGroup d, a ∈ coordSubgroup d S → a - (x - y) ∈ coordSubgroup d S := by
         intro a ha
         simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and] at ha hxy ⊢
@@ -1577,15 +1579,17 @@ private lemma subgroupKernel_hasFactorWidthLe {n : ℕ}
       have hsum : ∑ a : ProdGroup d,
           (if a ∈ coordSubgroup d S ∧ a - (x - y) ∈ coordSubgroup d S then (1 : ℂ) else 0) =
           (subgroupOrder d S : ℂ) := by
-        rw [← hcard, ← Finset.sum_boole]
-        refine Finset.sum_congr rfl fun a _ => ?_
-        by_cases ha : a ∈ coordSubgroup d S
-        · simp [ha, hsub_in a ha]
-        · simp [ha]
+        rw [Finset.sum_boole, ← hcard]
+        congr 1
+        ext a
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        exact ⟨fun h => h.1, fun ha => ⟨ha, hsub_in a ha⟩⟩
       rw [hsum]
+      have hD' : (prodDim d : ℂ) ≠ 0 := by simpa using hD_ne
+      have hm' : (subgroupOrder d S : ℂ) ≠ 0 := by simpa using hm_ne
       push_cast
-      field_simp [hD_ne, hm_ne]
-    · rw [if_neg hxy, mul_zero]
+      field_simp [hD', hm']
+    · simp only [hxy, ↓reduceIte, mul_zero]
       have hsum0 : ∑ a : ProdGroup d,
           (if a ∈ coordSubgroup d S ∧ a - (x - y) ∈ coordSubgroup d S then (1 : ℂ) else 0) = 0 := by
         refine Finset.sum_eq_zero fun a _ => ?_
@@ -1603,6 +1607,7 @@ private lemma subgroupKernel_hasFactorWidthLe {n : ℕ}
       rw [hsum0, mul_zero]
   rw [heq]
   unfold transAvgKernel
+  rw [← Complex.ofReal_inv]
   refine hasFactorWidthLe_smul (inv_nonneg.mpr (by positivity)) ?_
   have h1 : ∑ g : ProdGroup d,
       pureState (fun x => if x - g ∈ coordSubgroup d S then (1 : ℂ) else 0) =
@@ -1649,17 +1654,23 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
     have hout : ∑ B : Finset (Fin n), f S B = bernoulliLaw r S - monotoneCoupling d r S S := by
       have h1 : ∑ B : Finset (Fin n), f S B + monotoneCoupling d r S S =
           ∑ B : Finset (Fin n), monotoneCoupling d r S B := by
-        rw [← Finset.sum_erase_add _ _ (Finset.mem_univ S)]
-        congr 1
-        rw [← Finset.sum_erase_add _ _ (Finset.mem_univ S)]
+        have hlhs : ∑ B : Finset (Fin n), f S B =
+            (∑ B ∈ Finset.univ.erase S, f S B) + f S S :=
+          (Finset.sum_erase_add Finset.univ (fun B => f S B) (Finset.mem_univ S)).symm
+        have hrhs : ∑ B : Finset (Fin n), monotoneCoupling d r S B =
+            (∑ B ∈ Finset.univ.erase S, monotoneCoupling d r S B) + monotoneCoupling d r S S :=
+          (Finset.sum_erase_add Finset.univ (fun B => monotoneCoupling d r S B) (Finset.mem_univ S)).symm
         have hself : f S S = 0 := by simp [f]
-        rw [hself, add_zero]
+        rw [hlhs, hrhs, hself, add_zero]
+        congr 1
         refine Finset.sum_congr rfl fun B hB => ?_
         have hne : B ≠ S := Finset.ne_of_mem_erase hB
         dsimp only [f]
         by_cases hsub : S ⊆ B
-        · rw [if_pos (lt_of_le_of_ne hsub (Ne.symm hne))]
-        · rw [if_neg (fun h => hsub h.subset)]
+        · have hlt : S ⊂ B := lt_of_le_of_ne hsub (Ne.symm hne)
+          simp only [hlt, ↓reduceIte]
+        · have hnot : ¬(S ⊂ B) := fun h => hsub h.subset
+          simp only [hnot, ↓reduceIte]
           symm
           by_contra hc
           exact hsub (hγ_sub S B hc)
@@ -1667,17 +1678,23 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
     have hin : ∑ A : Finset (Fin n), f A S = tiltedLaw d r S - monotoneCoupling d r S S := by
       have h1 : ∑ A : Finset (Fin n), f A S + monotoneCoupling d r S S =
           ∑ A : Finset (Fin n), monotoneCoupling d r A S := by
-        rw [← Finset.sum_erase_add _ _ (Finset.mem_univ S)]
-        congr 1
-        rw [← Finset.sum_erase_add _ _ (Finset.mem_univ S)]
+        have hlhs : ∑ A : Finset (Fin n), f A S =
+            (∑ A ∈ Finset.univ.erase S, f A S) + f S S :=
+          (Finset.sum_erase_add Finset.univ (fun A => f A S) (Finset.mem_univ S)).symm
+        have hrhs : ∑ A : Finset (Fin n), monotoneCoupling d r A S =
+            (∑ A ∈ Finset.univ.erase S, monotoneCoupling d r A S) + monotoneCoupling d r S S :=
+          (Finset.sum_erase_add Finset.univ (fun A => monotoneCoupling d r A S) (Finset.mem_univ S)).symm
         have hself : f S S = 0 := by simp [f]
-        rw [hself, add_zero]
+        rw [hlhs, hrhs, hself, add_zero]
+        congr 1
         refine Finset.sum_congr rfl fun A hA => ?_
         have hne : A ≠ S := Finset.ne_of_mem_erase hA
         dsimp only [f]
         by_cases hsub : A ⊆ S
-        · rw [if_pos (lt_of_le_of_ne hsub hne)]
-        · rw [if_neg (fun h => hsub h.subset)]
+        · have hlt : A ⊂ S := lt_of_le_of_ne hsub hne
+          simp only [hlt, ↓reduceIte]
+        · have hnot : ¬(A ⊂ S) := fun h => hsub h.subset
+          simp only [hnot, ↓reduceIte]
           symm
           by_contra hc
           exact hsub (hγ_sub A S hc)
@@ -1715,7 +1732,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
       ∑ W : Finset (Fin n), α V W = bernoulliLaw r V := by
     intro V hV
     have hden : 0 < Q - (subgroupOrder d V : ℝ) := sub_pos.mpr hV
-    simp only [α, if_pos hV, ← Finset.sum_div, ← Finset.mul_sum]
+    simp only [α, hV, ↓reduceIte, ← Finset.sum_div, ← Finset.mul_sum]
     by_cases hμ0 : bernoulliLaw r V = 0
     · have hnet0 : netFlow f V = 0 := by rw [hnet_eq V, hμ0, zero_mul]
       have hπ0 : ∑ W, π V W = 0 := Finset.sum_eq_zero fun W _ => by
@@ -1731,7 +1748,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
       ∑ V : Finset (Fin n), β V W = bernoulliLaw r W := by
     intro W hW
     have hden : 0 < (subgroupOrder d W : ℝ) - Q := sub_pos.mpr hW
-    simp only [β, if_pos hW, ← Finset.sum_div, ← Finset.mul_sum]
+    simp only [β, hW, ↓reduceIte, ← Finset.sum_div, ← Finset.mul_sum]
     by_cases hμ0 : bernoulliLaw r W = 0
     · have hnet0 : netFlow f W = 0 := by rw [hnet_eq W, hμ0, zero_mul]
       have hπ0 : ∑ V, π V W = 0 := Finset.sum_eq_zero fun V _ => by
@@ -1781,8 +1798,8 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
         (coset_union_avg_kernel_eq_and_fw d hd hVW (le_trans ht_lo_ge1 ht_lo_le_hi) ht_hi_leN).1
       have hfw_lo := hasFactorWidthLe_mono ht_lo_leM
         (coset_union_avg_kernel_eq_and_fw d hd hVW ht_lo_ge1 (le_trans ht_lo_le_hi ht_hi_leN)).1
-      have hα_val : α V W = Q * π V W / (Q - (subgroupOrder d V : ℝ)) := if_pos hVQ
-      have hβ_val : β V W = Q * π V W / ((subgroupOrder d W : ℝ) - Q) := if_pos hQW
+      have hα_val : α V W = Q * π V W / (Q - (subgroupOrder d V : ℝ)) := by simp [α, hVQ]
+      have hβ_val : β V W = Q * π V W / ((subgroupOrder d W : ℝ) - Q) := by simp [β, hQW]
       have hπ_pos : 0 < π V W := lt_of_le_of_ne (hπ_nn V W) (Ne.symm hπ0)
       have hα_pos : 0 < α V W := by rw [hα_val]; exact div_pos (mul_pos hQ_pos hπ_pos) (sub_pos.mpr hVQ)
       have hβ_pos : 0 < β V W := by rw [hβ_val]; exact div_pos (mul_pos hQ_pos hπ_pos) (sub_pos.mpr hQW)
@@ -1814,7 +1831,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
         · have hWmem : x - y ∈ coordSubgroup d W := by
             simp only [coordSubgroup, Finset.mem_filter, Finset.mem_univ, true_and] at hVmem ⊢
             intro i hiW; exact hVmem i (fun hiV => hiW (hVW.subset hiV))
-          rw [if_pos hVmem, if_pos hWmem]
+          simp only [hVmem, hWmem, ↓reduceIte]
           have h1 : (((α V W + β V W) * p : ℝ) : ℂ) + (((α V W + β V W) * q : ℝ) : ℂ) =
               ((α V W : ℝ) : ℂ) + ((β V W : ℝ) : ℂ) := by
             rw [← Complex.ofReal_add, ← Complex.ofReal_add]
@@ -1827,7 +1844,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
             _ = (((α V W + β V W) * p : ℝ) : ℂ) * (((prodDim d : ℝ) : ℂ)⁻¹ * 1) +
                 (((α V W + β V W) * q : ℝ) : ℂ) * (((prodDim d : ℝ) : ℂ)⁻¹ * 1) := by ring
         · by_cases hWmem : x - y ∈ coordSubgroup d W
-          · rw [if_neg hVmem, if_pos hWmem]
+          · simp only [hVmem, hWmem, ↓reduceIte]
             have hmid :
                 ((α V W + β V W) * p) * (((t_lo : ℝ) - 1) / ((N : ℝ) - 1)) +
                 ((α V W + β V W) * q) * (((t_hi : ℝ) - 1) / ((N : ℝ) - 1)) = β V W := by
@@ -1857,7 +1874,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
                     ((((t_hi : ℝ) - 1) / ((N : ℝ) - 1) : ℝ) : ℂ)) *
                   ((prodDim d : ℝ) : ℂ)⁻¹ := by rw [hmidC]
               _ = _ := by ring
-          · rw [if_neg hVmem, if_neg hWmem]; simp
+          · simp only [hVmem, hWmem, ↓reduceIte, mul_zero, add_zero]
       by_cases heq : t_lo = t_hi
       · have hmean : (t_lo : ℝ) = Q / (subgroupOrder d V : ℝ) := by
           have h1 : (t_lo : ℝ) ≤ Q / (subgroupOrder d V : ℝ) := Nat.floor_le (by linarith)
@@ -1876,7 +1893,7 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
             have hcl : t_hi ≤ t_lo := Nat.ceil_le.mpr (le_of_eq hfl.symm)
             exact heq (le_antisymm ht_lo_le_hi hcl)
           have h2 : Q / (subgroupOrder d V : ℝ) < (t_lo : ℝ) + 1 := Nat.lt_floor_add_one _
-          have h3 : t_hi ≤ t_lo + 1 := Nat.ceil_le.mpr (le_of_lt h2)
+          have h3 : t_hi ≤ t_lo + 1 := Nat.ceil_le.mpr (by push_cast; exact le_of_lt h2)
           have h4 : t_lo + 1 ≤ t_hi := by omega
           exact_mod_cast le_antisymm h3 h4
         let q := Q / (subgroupOrder d V : ℝ) - (t_lo : ℝ)
@@ -1909,10 +1926,9 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun S _ => ?_
       rcases lt_trichotomy (subgroupOrder d S : ℝ) Q with hlt | heq | hgt
-      · rw [if_neg (ne_of_lt hlt), if_pos hlt, if_neg (not_lt.mpr (le_of_lt hlt))]; simp
-      · rw [if_pos heq, if_neg (lt_irrefl _ ∘ fun h => by linarith),
-          if_neg (lt_irrefl _ ∘ fun h => by linarith)]; simp
-      · rw [if_neg (ne_of_gt hgt), if_neg (not_lt.mpr (le_of_lt hgt)), if_pos hgt]; simp
+      · simp only [ne_of_lt hlt, hlt, not_lt.mpr (le_of_lt hlt), ↓reduceIte, zero_add, add_zero]
+      · simp only [heq, lt_irrefl, ↓reduceIte, add_zero]
+      · simp only [ne_of_gt hgt, not_lt.mpr (le_of_lt hgt), hgt, ↓reduceIte, zero_add]
     rw [hsplit, add_assoc]
     congr 1
     simp_rw [Finset.sum_add_distrib]
@@ -1920,16 +1936,18 @@ private lemma coherenceKernel_transport_fw {n : ℕ}
     · rw [Finset.sum_filter]
       refine Finset.sum_congr rfl fun V _ => ?_
       by_cases hV : (subgroupOrder d V : ℝ) < Q
-      · rw [if_pos hV, ← hα_sum V hV, Complex.ofReal_sum, Finset.sum_smul]
-      · rw [if_neg hV]
+      · simp only [hV, ↓reduceIte]
+        rw [← hα_sum V hV, Complex.ofReal_sum, Finset.sum_smul]
+      · simp only [hV, ↓reduceIte]
         symm
         refine Finset.sum_eq_zero fun W _ => ?_
         simp [α, hV]
     · rw [Finset.sum_comm, Finset.sum_filter]
       refine Finset.sum_congr rfl fun W _ => ?_
       by_cases hW : Q < (subgroupOrder d W : ℝ)
-      · rw [if_pos hW, ← hβ_sum W hW, Complex.ofReal_sum, Finset.sum_smul]
-      · rw [if_neg hW]
+      · simp only [hW, ↓reduceIte]
+        rw [← hβ_sum W hW, Complex.ofReal_sum, Finset.sum_smul]
+      · simp only [hW, ↓reduceIte]
         symm
         refine Finset.sum_eq_zero fun V _ => ?_
         simp [β, hW]
@@ -1992,11 +2010,11 @@ private lemma zmodRoot_sum {m : ℕ} [NeZero m] (hm : 1 ≤ m) (c : ZMod m) :
     ∑ a : ZMod m, zmodRoot m a c = if c = 0 then (m : ℂ) else 0 := by
   by_cases hc : c = 0
   · subst hc
-    rw [if_pos rfl]
+    simp only [↓reduceIte]
     have h1 : ∀ a : ZMod m, zmodRoot m a 0 = 1 := fun a => by
       unfold zmodRoot; simp
     simp [h1, ZMod.card]
-  · rw [if_neg hc]
+  · simp only [hc, ↓reduceIte]
     let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (c.val : ℂ) / (m : ℂ))
     have hterm : ∀ a : ZMod m, zmodRoot m a c = ζ ^ a.val := by
       intro a
@@ -2037,7 +2055,7 @@ private lemma zmodRoot_sum {m : ℕ} [NeZero m] (hm : 1 ≤ m) (c : ZMod m) :
       have hpos : 0 < c.val := by
         by_contra h0
         have hval0 : c.val = 0 := by omega
-        exact hc (ZMod.val_eq_zero.mp hval0)
+        exact hc (by rw [← ZMod.natCast_zmod_val c, hval0, Nat.cast_zero])
       have hdiv : (m : ℤ) ∣ (c.val : ℤ) := ⟨k, by linarith⟩
       have hle : (m : ℤ) ≤ (c.val : ℤ) := Int.le_of_dvd (by exact_mod_cast hpos) hdiv
       omega
@@ -2046,7 +2064,7 @@ private lemma zmodRoot_sum {m : ℕ} [NeZero m] (hm : 1 ≤ m) (c : ZMod m) :
       rw [← Complex.exp_nat_mul]
       have hm_ne : (m : ℂ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
       have heq : (m : ℂ) * (2 * Real.pi * Complex.I * (c.val : ℂ) / (m : ℂ)) =
-          (c.val : ℂ) * (2 * Real.pi * Complex.I) := by field_simp [hm_ne]; ring
+          (c.val : ℂ) * (2 * Real.pi * Complex.I) := by field_simp [hm_ne]
       rw [heq]
       exact Complex.exp_nat_mul_two_pi_mul_I c.val
     have hgeom := geom_sum_mul ζ m
@@ -2088,14 +2106,15 @@ private lemma coord_dephase_preserves_fw {n k : ℕ}
             have hconj_arg :
                 starRingEnd ℂ (2 * Real.pi * Complex.I * ((a.val * (y i₀).val : ℕ) : ℂ) / (d i₀ : ℂ)) =
                 -(2 * Real.pi * Complex.I * ((a.val * (y i₀).val : ℕ) : ℂ) / (d i₀ : ℂ)) := by
-              simp [map_div₀, map_mul, Complex.conj_I, Complex.conj_ofReal]
+              simp [map_div₀, map_mul, Complex.conj_I, Complex.conj_ofReal,
+                Complex.conj_natCast, map_ofNat]
             rw [hconj_arg]
             rw [Complex.exp_eq_exp_iff_exists_int]
             have hmod : (a.val * (x i₀).val : ℤ) - (a.val * (y i₀).val : ℤ) ≡
                 (a.val * (x i₀ - y i₀).val : ℤ) [ZMOD (d i₀ : ℤ)] := by
               rw [← ZMod.intCast_eq_intCast_iff]
               push_cast
-              simp [ZMod.natCast_zmod_val, mul_sub]
+              simp [mul_sub]
             rcases Int.modEq_iff_dvd.mp hmod.symm with ⟨q, hq⟩
             refine ⟨q, ?_⟩
             have hdi_ne : (d i₀ : ℂ) ≠ 0 := by exact_mod_cast (by have := hd i₀; omega : d i₀ ≠ 0)
@@ -2103,15 +2122,7 @@ private lemma coord_dephase_preserves_fw {n k : ℕ}
                 ((a.val * (x i₀ - y i₀).val : ℕ) : ℂ) = (d i₀ : ℂ) * (q : ℂ) := by
               exact_mod_cast hq
             field_simp [hdi_ne]
-            calc 2 * Real.pi * Complex.I * ((a.val * (x i₀).val : ℕ) : ℂ) +
-                  -(2 * Real.pi * Complex.I * ((a.val * (y i₀).val : ℕ) : ℂ))
-                = 2 * Real.pi * Complex.I *
-                    (((a.val * (x i₀).val : ℕ) : ℂ) - ((a.val * (y i₀).val : ℕ) : ℂ)) := by ring
-              _ = 2 * Real.pi * Complex.I *
-                    (((a.val * (x i₀ - y i₀).val : ℕ) : ℂ) + (d i₀ : ℂ) * (q : ℂ)) := by
-                    congr 1; linear_combination hqC
-              _ = 2 * Real.pi * Complex.I * ((a.val * (x i₀ - y i₀).val : ℕ) : ℂ) +
-                    (q : ℂ) * (2 * Real.pi * Complex.I) * (d i₀ : ℂ) := by ring
+            linear_combination hqC
           calc zmodRoot (d i₀) a (x i₀) * K x y * star (zmodRoot (d i₀) a (y i₀))
               = (zmodRoot (d i₀) a (x i₀) * star (zmodRoot (d i₀) a (y i₀))) * K x y := by ring
             _ = zmodRoot (d i₀) a (x i₀ - y i₀) * K x y := by rw [hconj]
@@ -2121,15 +2132,15 @@ private lemma coord_dephase_preserves_fw {n k : ℕ}
         refine Finset.sum_eq_zero fun x₂ _ => ?_
         simp [Ne.symm hx₁]
       · intro h; exact absurd (Finset.mem_univ _) h
-    simp_rw [hterm, ← Finset.sum_mul, zmodRoot_sum (hd i₀)]
-    have hdi_ne : ((d i₀ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by have := hd i₀; omega : d i₀ ≠ 0)
+    rw [Finset.sum_congr rfl fun a _ => hterm a, ← Finset.sum_mul, zmodRoot_sum (hd i₀)]
+    have hdi_ne : (d i₀ : ℂ) ≠ 0 := by exact_mod_cast (by have := hd i₀; omega : d i₀ ≠ 0)
     by_cases hxy : x i₀ = y i₀
-    · rw [if_pos hxy, if_pos (sub_eq_zero.mpr hxy)]
+    · simp only [hxy, sub_eq_zero.mpr hxy, ↓reduceIte]
+      push_cast
       field_simp [hdi_ne]
-    · rw [if_neg hxy, if_neg (sub_ne_zero.mpr hxy)]
-      simp
+    · simp only [hxy, sub_ne_zero.mpr hxy, ↓reduceIte, zero_mul, mul_zero]
   have hdiag_fw : HasFactorWidthLe k K_diag := by
-    rw [hdiag_eq]
+    rw [hdiag_eq, ← Complex.ofReal_inv]
     refine hasFactorWidthLe_smul (inv_nonneg.mpr (Nat.cast_nonneg _)) ?_
     have h1 : ∀ a : ZMod (d i₀),
         HasFactorWidthLe k (Matrix.diagonal (fun x : ProdGroup d => zmodRoot (d i₀) a (x i₀)) * K *
@@ -2163,10 +2174,11 @@ private lemma coord_dephase_preserves_fw {n k : ℕ}
   have hcomb : (fun x y => (if x i₀ = y i₀ then (1 : ℂ) else (p : ℂ)) * K x y) =
       ((p : ℝ) : ℂ) • K + (((1 - p : ℝ) : ℂ) • K_diag) := by
     ext x y
-    simp only [K_diag, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    change (if x i₀ = y i₀ then (1 : ℂ) else (p : ℂ)) * K x y =
+      ((p : ℝ) : ℂ) * K x y + ((1 - p : ℝ) : ℂ) * ((if x i₀ = y i₀ then (1 : ℂ) else 0) * K x y)
     by_cases h : x i₀ = y i₀
-    · rw [if_pos h, if_pos h]; push_cast; ring
-    · rw [if_neg h, if_neg h]; ring
+    · simp only [h, ↓reduceIte]; push_cast; ring
+    · simp only [h, ↓reduceIte]; ring
   rw [hcomb]
   exact hasFactorWidthLe_add (hasFactorWidthLe_smul hp0 hK)
     (hasFactorWidthLe_smul (sub_nonneg.mpr hp1) hdiag_fw)
@@ -2205,7 +2217,7 @@ theorem coherenceKernel_dephasing_preserves_fw {n k : ℕ}
       by_cases hxy : x i = y i
       · simp [hxy]
       · simp only [hxy, ↓reduceIte, ← Complex.ofReal_mul]
-        rw [mul_comm, hpr i]
+        rw [show r' i * p i = r i by rw [mul_comm, hpr i]]
     rwa [heq] at hfull
   intro S
   induction S using Finset.induction_on with
@@ -2237,8 +2249,7 @@ theorem thm_divisible_coherence_iff {n k : ℕ}
     let f : ℝ → ℝ := fun t => coherenceQ d (fun i => (1 - t) * r i + t)
     have hf_cont : ContinuousOn f (Set.Icc 0 1) := by
       unfold f coherenceQ
-      refine continuousOn_finset_prod _ fun i _ => ?_
-      fun_prop
+      exact ContinuousOn.finset_prod fun i _ => by fun_prop
     have hf0 : f 0 = coherenceQ d r := by
       unfold f coherenceQ
       refine Finset.prod_congr rfl fun i _ => by ring
@@ -2289,15 +2300,14 @@ theorem thm_overhead_coherence {n : ℕ}
         if (subgroupOrder d S : ℝ) < coherenceQ d r then
           subgroupOrder d S * Nat.ceil (coherenceQ d r / (subgroupOrder d S : ℝ))
         else 0) (Finset.mem_univ S)
-      rwa [if_pos hS] at hle
+      simpa [hS] using hle
   · unfold overheadBound
     rw [Nat.cast_max, max_lt_iff]
     constructor
     · have hceil_lt : (Nat.ceil (coherenceQ d r) : ℝ) < coherenceQ d r + 1 :=
         Nat.ceil_lt_add_one (by linarith)
       linarith
-    · rw [Nat.cast_lt]
-      have hsup : ∀ S : Finset (Fin n),
+    · have hsup : ∀ S : Finset (Fin n),
           ((if (subgroupOrder d S : ℝ) < coherenceQ d r then
               subgroupOrder d S * Nat.ceil (coherenceQ d r / (subgroupOrder d S : ℝ))
             else 0 : ℕ) : ℝ) < 2 * coherenceQ d r := by
@@ -2315,11 +2325,6 @@ theorem thm_overhead_coherence {n : ℕ}
             field_simp [ne_of_gt hm_pos]
           linarith
         · push_cast; linarith
-      suffices h_real : ((Finset.univ.sup fun S : Finset (Fin n) =>
-          if (subgroupOrder d S : ℝ) < coherenceQ d r then
-            subgroupOrder d S * Nat.ceil (coherenceQ d r / (subgroupOrder d S : ℝ))
-          else 0 : ℕ) : ℝ) < 2 * coherenceQ d r by
-        exact_mod_cast h_real
       by_cases h0 : (Finset.univ.sup fun S : Finset (Fin n) =>
           if (subgroupOrder d S : ℝ) < coherenceQ d r then
             subgroupOrder d S * Nat.ceil (coherenceQ d r / (subgroupOrder d S : ℝ))
@@ -2346,7 +2351,7 @@ theorem cor_regularized_coherence_cost (d : ℕ) (hd : 2 ≤ d) (r : ℝ)
       Filter.Tendsto (fun n : ℕ => Real.logb 2 (fw n : ℝ) / (n : ℝ))
         Filter.atTop (nhds (Real.logb 2 (1 + ((d : ℝ) - 1) * r))) := by
   classical
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hex : ∀ n : ℕ, ∃ k : ℕ,
       HasFactorWidthLe k (coherenceKernel (fun _ : Fin n => d) (fun _ => r)) := fun n =>
     ⟨overheadBound (fun _ : Fin n => d) (fun _ => r),
@@ -2393,7 +2398,7 @@ theorem cor_regularized_coherence_cost (d : ℕ) (hd : 2 ≤ d) (r : ℝ)
     · rw [le_div_iff₀ hn_pos]; linarith
     · rw [div_le_iff₀ hn_pos]; field_simp [ne_of_gt hn_pos]; linarith
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-    (by simpa using tendsto_const_nhds.add (tendsto_one_div_atTop_nhds_zero_nat)) ?_ ?_
+    (by simpa using tendsto_const_nhds.add (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ))) ?_ ?_
   · exact Filter.eventually_atTop.mpr ⟨1, fun n hn => (hbounds n hn).1⟩
   · exact Filter.eventually_atTop.mpr ⟨1, fun n hn => (hbounds n hn).2⟩
 

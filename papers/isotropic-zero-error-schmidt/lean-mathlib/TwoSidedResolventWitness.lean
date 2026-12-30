@@ -1348,9 +1348,10 @@ private lemma sum_Q4_perm {α : Type*} [AddCommMonoid α] (σ : Equiv.Perm (Fin 
       left_inv := fun ⟨_, _, _, _⟩ => by simp only [Equiv.symm_apply_apply]; rfl
       right_inv := fun x => by
         ext k
-        set j : Fin 4 := σ.symm k
-        have h : σ j = k := σ.apply_symm_apply k
-        fin_cases j <;> exact congrArg x h }
+        dsimp only
+        have h : ∀ j : Fin 4, vec4 (x (σ 0)) (x (σ 1)) (x (σ 2)) (x (σ 3)) j = x (σ j) := by
+          intro j; fin_cases j <;> rfl
+        rw [h, σ.apply_symm_apply] }
   rw [← Fintype.sum_equiv e (fun t => f (e t)) f (fun _ => rfl)]
   simp only [Fintype.sum_prod_type, e, Equiv.coe_fn_mk]
 

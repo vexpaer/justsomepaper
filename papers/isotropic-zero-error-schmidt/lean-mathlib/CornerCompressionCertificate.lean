@@ -547,6 +547,7 @@ private lemma qCheckZ_sound (q_int l0 l1 l2 l3 : ℤ) (m0 m1 m2 m3 q : ℝ)
 /-- **Soundness of witness-verified corner-compression projector steps**:
 If `checkProjStepList a_hi dist e r_dist q_cur steps = some qf` and the point violates the
 target bound `3173/100`, then every Theorem 1 step produces a valid lower bound `0 ≤ qf ≤ 1024 * q`. -/
+set_option maxHeartbeats 600000 in
 theorem checkProjSteps_sound (a_hi dist e r_dist : ℤ) (steps : List (ℤ × ℤ)) (q_cur qf : ℤ)
     (m0 m1 m2 m3 q A3 : ℝ)
     (hq_nn : 0 ≤ q) (hA3_nn : 0 ≤ A3)
@@ -588,7 +589,8 @@ theorem checkProjSteps_sound (a_hi dist e r_dist : ℤ) (steps : List (ℤ × �
           have h' : ((cM * (cTD * cHM * a_hi - cTN * cHM * cD2 - cTD * cHN * q_cur * q_cur) : ℤ) : ℝ) ≤
               ((cTD * cHM * cN * (r_odd * r_odd - dist) : ℤ) : ℝ) := by exact_mod_cast ha3_ineq
           simp only [cM, cTD, cHM, cTN, cD2, cHN, cN] at h'
-          push_cast at h'; nlinarith
+          push_cast at h'
+          convert h' using 1 <;> ring
         have hqsq : (q_cur : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by nlinarith
         have hA3_lt : (1024 : ℝ) ^ 2 * A3 ≤ (r_odd : ℝ) ^ 2 - (dist : ℝ) := by
           have hbet : betaVal = 434515 / 388476 := rfl
@@ -633,7 +635,9 @@ theorem checkProjSteps_sound (a_hi dist e r_dist : ℤ) (steps : List (ℤ × �
           have h' : ((2 * (q_new + e) * (q_new + e) : ℤ) : ℝ) ≤
               ((max (2 * cD2) (18 * cD2 - 2 * u_1 - u_o) : ℤ) : ℝ) := by exact_mod_cast hcond2
           simp only [cD2, Int.cast_max, Int.cast_sub, Int.cast_mul, Int.cast_add, Int.cast_ofNat] at h'
-          nlinarith
+          convert h' using 1
+          · ring
+          · congr 1 <;> norm_num
         have hmax_le : max (2 * (1024 : ℝ) ^ 2) (18 * (1024 : ℝ) ^ 2 - 2 * (u_1 : ℝ) - (u_o : ℝ)) ≤
             2 * (1024 : ℝ) ^ 2 * max 1 (9 - U_1 - U_o / 2) := by
           refine max_le ?_ ?_
@@ -893,10 +897,34 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
       (cTN : ℝ) * 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
     have hHM_nn : (0 : ℝ) ≤ (cHM : ℝ) := by simp only [cHM]; norm_num
     have hTD_nn : (0 : ℝ) ≤ (cTD : ℝ) := by simp only [cTD]; norm_num
-    nlinarith
+    have hstep :
+        (cTD : ℝ) * ((cHM : ℝ) * (8 * (((qa : ℝ) * (1024 * m0) ^ 2 + (b0 : ℝ) * (1024 * m0)) +
+            ((qa : ℝ) * (1024 * m1) ^ 2 + (b1 : ℝ) * (1024 * m1)) +
+            ((qa : ℝ) * (1024 * m2) ^ 2 + (b2 : ℝ) * (1024 * m2)) +
+            ((qa : ℝ) * (1024 * m3) ^ 2 + (b3 : ℝ) * (1024 * m3))) +
+          8 * (cN : ℝ) * (cD2 : ℝ) * ((Y0 : ℝ) ^ 2 + (Y1 : ℝ) ^ 2 + (Y2 : ℝ) ^ 2 + (Y3 : ℝ) ^ 2) -
+          (cN : ℝ) * (cD2 : ℝ) * (gSumY Y0 Y1 Y2 Y3 a b c : ℝ)) -
+          8 * (cM : ℝ) * (cHN : ℝ) * (cDY : ℝ) ^ 2 * (qf : ℝ) ^ 2) ≤
+        (cTD : ℝ) * ((cHM : ℝ) * (8 * ((pairMaxQuadZ qa b0 b1 l0 h0 l1 h1 +
+            max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) +
+            max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℤ) : ℝ) +
+          8 * (cN : ℝ) * (cD2 : ℝ) * ((Y0 : ℝ) ^ 2 + (Y1 : ℝ) ^ 2 + (Y2 : ℝ) ^ 2 + (Y3 : ℝ) ^ 2) -
+          (cN : ℝ) * (cD2 : ℝ) * (gSumY Y0 Y1 Y2 Y3 a b c : ℝ)) -
+          8 * (cM : ℝ) * (cHN : ℝ) * (cDY : ℝ) ^ 2 * (qf : ℝ) ^ 2) := by
+      have hdiff : 0 ≤ (cTD : ℝ) * (cHM : ℝ) * 8 *
+          (((pairMaxQuadZ qa b0 b1 l0 h0 l1 h1 +
+            max (evalQuadZ qa b2 l2) (evalQuadZ qa b2 h2) +
+            max (evalQuadZ qa b3 l3) (evalQuadZ qa b3 h3) : ℤ) : ℝ) -
+           (((qa : ℝ) * (1024 * m0) ^ 2 + (b0 : ℝ) * (1024 * m0)) +
+            ((qa : ℝ) * (1024 * m1) ^ 2 + (b1 : ℝ) * (1024 * m1)) +
+            ((qa : ℝ) * (1024 * m2) ^ 2 + (b2 : ℝ) * (1024 * m2)) +
+            ((qa : ℝ) * (1024 * m3) ^ 2 + (b3 : ℝ) * (1024 * m3)))) :=
+        mul_nonneg (mul_nonneg (mul_nonneg hTD_nn hHM_nn) (by norm_num)) (sub_nonneg.mpr hcub_le)
+      linarith
+    exact le_trans hsh_sc (le_trans hstep hineqR)
   simp only [cTD, cTN, cM, cHM, cD2, cDY] at hcomb
   push_cast at hcomb
-  nlinarith
+  linarith
 
 set_option maxHeartbeats 1200000 in
 /-- **Soundness of `checkTree`**: If `checkTree tree l0 l1 l2 l3 h0 h1 h2 h3 = true`, then
@@ -1019,12 +1047,13 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         change _ ≤ (pairMaxQuadZ 1 0 0 l0' h0' l1' h1' : ℝ) + (h2' : ℝ) * (h2' : ℝ) + (h3' : ℝ) * (h3' : ℝ)
         have h2nn : 0 ≤ 1024 * m2 := by linarith
         have h3nn : 0 ≤ 1024 * m3 := by linarith
+        simp only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] at hp01
         nlinarith
       have hpd01 := pairMaxQuadZ_sound 1 (-8 * cD) (-8 * cD) l0' h0' l1' h1' (1024 * m0) (1024 * m1)
         (by decide) hl0' hh0' hl1' hh1' (by unfold cD; norm_num; linarith)
       have hdist_le : (1024 : ℝ) ^ 2 * ((m0 - 4) ^ 2 + (m1 - 4) ^ 2 + m2 ^ 2 + m3 ^ 2) ≤ (dist : ℝ) := by
-        simp only [dist, pairDistZ, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
-        simp only [cD, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
+        simp only [dist, pairDistZ, cD, cD2, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
+        simp only [cD, Int.cast_one, one_mul, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] at hpd01
         have h2nn : 0 ≤ 1024 * m2 := by linarith
         have h3nn : 0 ≤ 1024 * m3 := by linarith
         nlinarith
@@ -1037,11 +1066,12 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         have hineqR : (100 : ℝ) * (648000 * (a_hi : ℝ) - 3672157 * (qf : ℝ) ^ 2) ≤ 3173 * 648000 * 1048576 := by
           have h' : ((cTD * (cHM * a_hi - cHN * qf * qf) : ℤ) : ℝ) ≤ ((cTN * cHM * cD2 : ℤ) : ℝ) := by
             exact_mod_cast hprojchk
-          simp only [cTD, cHM, cHN, cTN, cD2] at h'; push_cast at h'; nlinarith
+          simp only [cTD, cHM, cHN, cTN, cD2] at h' ⊢; push_cast at h' ⊢
+          convert h' using 1 <;> ring
         have hqsq : (qf : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by nlinarith
         have hbeta_nn : 0 ≤ betaVal * A3 := by unfold betaVal; positivity
         have hgam : gammaVal = 3672157 / 648000 := rfl
-        rw [hgam]; nlinarith
+        rw [hgam]; linarith
   | shift q0 Y0 Y1 Y2 Y3 a b c =>
     unfold checkTree at hchk; dsimp only at hchk
     set l3' : ℤ := l3
@@ -1193,9 +1223,9 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
         have h0 : x.1 0 = false := x.2
         fin_cases k
         · exact h0.symm
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide }
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3]
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3]
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3] }
   have hss_eq : ∀ (y : Fin 4 → ℝ) (v : Fin 8),
       signedSum4 y v = |∑ k : Fin 4, y k * (if (e8 v).1 k then (-1 : ℝ) else 1)| := by
     intro y v
@@ -1268,7 +1298,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   simp only [y_orig, act, Equiv.symm_apply_apply]
   have hbSgn : sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1) =
       (if (e8 v).1 k then (-1 : ℝ) else 1) := by
-    rcases hsgn k with hk | hk <;> cases (e8 v).1 k <;> simp [bSgn, hk]
+    rcases hsgn k with hk | hk <;> cases (e8 v).1 k <;> simp [bSgn, hk] <;> norm_num
   calc sgn k * y_ord k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)
       = y_ord k * (sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)) := by ring
     _ = y_ord k * (if (e8 v).1 k then (-1 : ℝ) else 1) := by rw [hbSgn]

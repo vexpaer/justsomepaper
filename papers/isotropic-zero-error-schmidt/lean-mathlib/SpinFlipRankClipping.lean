@@ -19,12 +19,12 @@ noncomputable section
 
 namespace IsotropicZeroErrorSchmidt.SpinFlipRankClipping
 
+set_option maxHeartbeats 1200000 in
 /-- **Theorem 3b (Exact-rational degree-2 SOS+RLT certificates for Theorem 3)**:
 For all real `m₀ ≥ m₁ ≥ m₂ ≥ m₃ ≥ 0`, `q ≥ 0`, and `A₃ ≥ 0` satisfying the prefix caps
 `(5, 8, 9, 12)`, parity prefix `∑ m_i ≤ 9 + q`, branch-parity rigidity
 `a ≤ 856/25 + (32/25) q + (18/25) q²` (`a = ∑ m_i²`), and `m₀ ≥ m₂ + m₃ → G_rank5_closed ≤ A₃`,
 we have `a - betaVal * A₃ - gammaVal * q² ≤ 3308 / 100`. -/
-set_option maxHeartbeats 1200000 in
 theorem sos_certificate_small_m0_and_three_regimes
     (m0 m1 m2 m3 q A3 : ℝ)
     (hm0 : m0 ≥ m1) (hm1 : m1 ≥ m2) (hm2 : m2 ≥ m3) (hm3 : m3 ≥ 0)
@@ -34,6 +34,7 @@ theorem sos_certificate_small_m0_and_three_regimes
     (hbp : m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2 ≤ 856 / 25 + (32 / 25) * q + (18 / 25) * q ^ 2)
     (hG : m2 + m3 ≤ m0 → G_rank5_closed m0 m1 m2 m3 ≤ A3) :
     (m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - gammaVal * q ^ 2 ≤ 3308 / 100 := by
+  let _ := hc1
   have hbeta_pos : 0 < betaVal := by unfold betaVal; norm_num
   have hgamma_eq : gammaVal = 3672157 / 648000 := rfl
   -- Branch 1: m0 ≤ m2 + m3 (4-line elementary bound without even needing A3!)
@@ -203,20 +204,15 @@ theorem thm3_combined_profile_inequality (P : M4)
     have hA1N : A_sec 1 P = A_secN 4 1 P := by
       unfold A_sec A_secN
       refine Finset.sum_congr rfl fun w _ => ?_
-      have htr : hsInner (pauli4 w) P = (P * pauliN 4 w).trace := by
-        unfold hsInner
-        have h1 : ∑ x : Q4, ∑ y : Q4, star (pauli4 w x y) * P x y = ((pauli4 w)ᴴ * P).trace := by
-          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-          rw [Finset.sum_comm]
-        rw [h1, show pauli4 w = pauliN 4 w from rfl, pauliN_herm, Matrix.trace_mul_comm]
-      rw [htr]
+      rw [show pauli4 w = pauliN 4 w from rfl, Matrix.trace_mul_comm]
     rw [hA1N]
     unfold A_secN
     let WZ1 : Finset W4 := Finset.univ.image (fun k : Fin 4 => Function.update (fun _ => 0) k 3)
     have hsub : WZ1 ⊆ Finset.univ.filter (fun w : W4 => pauliWeightN 4 w = 1) := by
       intro w hw
       rcases Finset.mem_image.mp hw with ⟨k, _, rfl⟩
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, pauliWeightN]
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, ?_⟩
       fin_cases k <;> decide
     have hzero_out : ∀ w ∈ Finset.univ.filter (fun w : W4 => pauliWeightN 4 w = 1),
         w ∉ WZ1 → ‖(P * pauliN 4 w).trace‖ ^ 2 = 0 := by
@@ -263,8 +259,8 @@ theorem thm3_combined_profile_inequality (P : M4)
       by_contra hne
       have := congr_fun h a
       simp [Function.update_self, Function.update_of_ne hne] at this
-  have hA3_nn : 0 ≤ A_sec 3 P := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hA4_nn : 0 ≤ A_sec 4 P := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hA3_nn : 0 ≤ A_sec 3 P := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hA4_nn : 0 ≤ A_sec 4 P := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hpref := rank5_ordered_prefix_and_parity_bounds P hPH hP2 hPtr (m 0) (m 1) (m 2) (m 3) hperm
   have hG : m 2 + m 3 ≤ m 0 → G_rank5_closed (m 0) (m 1) (m 2) (m 3) ≤ A_sec 3 P :=
     cor_four_qubit_rank5_G_lower P hPH hP2 hPtr halign (m 0) (m 1) (m 2) (m 3) hm0 hm1 hm2 hm3 hperm
@@ -340,7 +336,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
         ext w; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
           pauliWeight, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
         constructor
-        · intro h; ext k; by_contra hne; exact h trivial hne
+        · intro h; funext k; by_contra hne; exact h trivial hne
         · intro h k _; rw [h]; simp
       rw [hfilt, Finset.sum_singleton]
       have h01 : pauli4 (fun _ => 0) = (1 : M4) := by
@@ -417,7 +413,7 @@ theorem improved_uniform_rank5_lower_bound (L P : M4)
             have hxy : ‖M x y‖ ^ 2 = 0 :=
               (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp hx y (Finset.mem_univ y)
             exact norm_eq_zero.mp (sq_eq_zero_iff.mp hxy)
-          rw [hMz, hPM_inner, hM0]; simp
+          rw [hM0, hMz]; simp [hsInner]
         · have hnormP : hsNormSq P = 5 := by
             have h : hsInner P P = (5 : ℂ) := by
               have htr : hsInner P P = (Pᴴ * P).trace := by

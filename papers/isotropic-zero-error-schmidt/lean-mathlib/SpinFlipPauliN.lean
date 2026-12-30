@@ -171,9 +171,16 @@ private lemma pauliN_parseval (n : ℕ) (A : MN n) :
           ∑ x : QN n, ∑ y : QN n, ∑ x' : QN n, ∑ y' : QN n,
             star (A x y) * A x' y' * (star (pauliN n w y x) * pauliN n w y' x') := by
         intro w
-        simp only [star_sum, star_mul', Finset.sum_mul, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
-          Finset.sum_congr rfl fun x' _ => Finset.sum_congr rfl fun y' _ => by ring
+        rw [star_sum]
+        simp_rw [star_sum, star_mul']
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun x _ => ?_
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun y _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun x' _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun y' _ => by ring
       simp_rw [hterm]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun x _ => ?_
@@ -409,11 +416,10 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
       have hXv : X.mulVec v = (hX.eigenvalues i : ℂ) • v := by
         ext x
         have hspec' : X * U = U * Matrix.diagonal (fun j => (hX.eigenvalues j : ℂ)) := by
-          calc X * U
-              = U * Matrix.diagonal (fun j => (hX.eigenvalues j : ℂ)) * (Uᴴ * U) := by
-                rw [hU, Matrix.mul_assoc]
-            _ = U * Matrix.diagonal (fun j => (hX.eigenvalues j : ℂ)) := by
-                rw [hU_left, Matrix.mul_one]
+          have hmul := congrArg (fun M => M * U) hU
+          rw [Matrix.mul_assoc (U * Matrix.diagonal (fun j => (hX.eigenvalues j : ℂ))),
+            hU_left, Matrix.mul_one] at hmul
+          exact hmul
         have hentry := congr_fun (congr_fun hspec' x) i
         rw [Matrix.mul_diagonal] at hentry
         simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct, v, U,
@@ -485,7 +491,7 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
         _ = (P * (((-1 : ℂ) ^ pauliWeightN n w) • pauliN n w)).trace := by
             rw [← spinFlipN, pauliN_spinFlip]
         _ = ((-1 : ℂ) ^ pauliWeightN n w) * (P * pauliN n w).trace := by
-            simp [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+            simp [Matrix.trace_smul, smul_eq_mul]
     have hL_eq_sum : L = ((2 / (2 : ℝ) ^ n : ℝ) : ℂ) •
         ∑ k : Fin n, (m k : ℂ) • pauliSiteN n k 3 := by
       ext x y
@@ -611,6 +617,7 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
             have htr_real : (P * pauliSiteN n k₀ 3).trace = (m k₀ : ℂ) := by
               have hP_re : ((P * pauliSiteN n k₀ 3).trace).im = 0 := by
                 have hconj : star ((P * pauliSiteN n k₀ 3).trace) = (P * pauliSiteN n k₀ 3).trace := by
+                  unfold pauliSiteN
                   rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliN_herm, hPH,
                     Matrix.trace_mul_comm]
                 have him := congrArg Complex.im hconj
@@ -642,7 +649,7 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
             simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
             by_cases hjk : j = k
             · subst hjk; simp
-            · simp [Function.update_of_ne hjk, hjk]
+            · simp [hjk]
           rw [hfilt, Finset.card_singleton]
         simp [hno3]
     have htr_XL : ∀ w : WN n,
@@ -659,8 +666,9 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
       · have hneg1 : (-1 : ℂ) ^ pauliWeightN n w = -1 := Odd.neg_one_pow hodd
         rw [hneg1]
         by_cases h1 : pauliWeightN n w = 1
-        · simp [hodd, h1]; ring_nf; simp
-        · simp only [hodd, h1, not_false_eq_true, and_self, ↓reduceIte]
+        · simp [h1]
+        · have hne1 : pauliWeightN n w ≠ 1 := h1
+          simp only [hodd, h1, hne1, and_self, ↓reduceIte]
           have : (P * pauliN n w).trace - -1 * (P * pauliN n w).trace - 0 =
               2 * (P * pauliN n w).trace := by ring
           rw [this, norm_mul, mul_pow]
@@ -694,6 +702,7 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
             simp only [Finset.card_univ, Fintype.card_fin] at hle
             omega
         · intro j₁ _ j₂ _ hne
+          dsimp only [Function.onFun]
           rw [Finset.disjoint_left]
           intro w hw1 hw2
           simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw1 hw2
@@ -740,8 +749,8 @@ lemma hermitian_eig_count_eq_finrank_ker {ι : Type*} [Fintype ι] [DecidableEq 
   -- Conjugation by U gives a linear equivalence ker(D) ≃ₗ[ℂ] ker(X - μ • 1)
   let eU : (ι → ℂ) ≃ₗ[ℂ] (ι → ℂ) :=
     LinearEquiv.ofLinearMap (Matrix.toLin' U) (Matrix.toLin' Uᴴ)
-      (by ext v; simp [Matrix.toLin'_apply, Matrix.mulVec_mulVec, hU_right])
-      (by ext v; simp [Matrix.toLin'_apply, Matrix.mulVec_mulVec, hU_left])
+      (by rw [← Matrix.toLin'_mul, hU_right, Matrix.toLin'_one])
+      (by rw [← Matrix.toLin'_mul, hU_left, Matrix.toLin'_one])
   have hker_eq : LinearMap.ker (Matrix.toLin' (X - (μ : ℂ) • 1)) =
       (LinearMap.ker (Matrix.toLin' D)).map eU.toLinearMap := by
     ext v
@@ -759,8 +768,8 @@ lemma hermitian_eig_count_eq_finrank_ker {ι : Type*} [Fintype ι] [DecidableEq 
           _ = 0 := by rw [h1, Matrix.mulVec_zero]
       · rw [Matrix.mulVec_mulVec, hU_right, Matrix.one_mulVec]
     · rintro ⟨w, hw, rfl⟩
-      rw [hconj, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
-        hU_left, Matrix.one_mulVec, hw, Matrix.mulVec_zero]
+      rw [hconj, ← Matrix.mulVec_mulVec, Matrix.mulVec_mulVec Uᴴ U,
+        hU_left, Matrix.one_mulVec, ← Matrix.mulVec_mulVec, hw, Matrix.mulVec_zero]
   have hfr_map : Module.finrank ℂ ((LinearMap.ker (Matrix.toLin' D)).map eU.toLinearMap) =
       Module.finrank ℂ (LinearMap.ker (Matrix.toLin' D)) :=
     (eU.submoduleMap _).finrank_eq.symm

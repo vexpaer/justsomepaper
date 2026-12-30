@@ -459,7 +459,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       exact le_min hh2 (le_min (by linarith) (by linarith))
     have hh3' : 512 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', Int.cast_min]; exact le_min hh3 (by linarith)
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+    simp only [Bool.and_eq_true, decide_eq_true_eq, and_assoc] at hchk
     rcases hchk with ⟨ht_pos, hqchk, hminchk, hineq⟩
     have htR_pos : (0 : ℝ) < (t : ℝ) := Int.cast_pos.mpr ht_pos
     have ⟨hqR_nn, hqR_le⟩ := qCheckZ_sound q_int l0' l1' l2' l3' m0 m1 m2 m3 q
@@ -930,12 +930,12 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
     rw [hA1N, A_secN_one_eq_sum_sq P hPH halign, ← Equiv.sum_comp π, Fin.sum_univ_four]
     have hsq : ∀ k : Fin 4, raw (π k) ^ 2 = m k ^ 2 := fun k => by
       simp [m, absRaw, sq_abs]
-    simp_rw [hsq]
+    simp only [raw] at hsq; simp_rw [hsq]
   have hA3_nn : 0 ≤ A_sec 3 P := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hA4_nn : 0 ≤ A_sec 4 P := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hpref := rank5_ordered_prefix_and_parity_bounds P hPH hP2 hPtr (m 0) (m 1) (m 2) (m 3) hperm
   have hA1_36 : m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2 ≤ 36 := by
-    rw [← hA1_eq]; exact universal_rank5_A1_le_36 P hPH hP2 hPtr
+    rw [← hA1_eq]; exact universal_rank5_A1_le_36.1 P hPH hP2 hPtr
   have hshift : ∀ (y_ord : Fin 4 → ℝ) (a b c : Fin 8), a ≠ b → a ≠ c → b ≠ c →
       (∀ v : Fin 8, v ≠ a → v ≠ b → v ≠ c →
         signedSum4 y_ord a ≤ signedSum4 y_ord v ∧
@@ -982,7 +982,7 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
       rw [← Equiv.sum_comp π]
       refine Finset.sum_congr rfl fun k _ => ?_
       simp only [y_orig, Equiv.symm_apply_apply, mul_pow]
-      rcases hsgn_pm k with h1 | hm1 <;> rw [h1] <;> norm_num
+      rcases hsgn_pm k with h | h <;> rw [h] <;> norm_num
     have hG_eq : G4_triple y_orig (τ a) (τ b) (τ c) = G4_triple y_ord a b c := by
       unfold G4_triple
       congr 1
@@ -1014,6 +1014,7 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
             rw [← hτ (τ.symm v), τ.apply_symm_apply]
           rw [hv_eq]
       rw [hS1, hS2]
+    dsimp only at hcor
     rw [hA1_eq, hsum_raw_sq, hsum_dot, hsum_ysq, hG_eq] at hcor
     exact hcor
   have hmain := checkTree_sound certTree 0 0 0 0 2560 2560 2560 2560

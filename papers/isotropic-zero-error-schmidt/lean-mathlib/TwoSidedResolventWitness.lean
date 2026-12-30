@@ -715,6 +715,8 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     linarith
   exact ⟨hDE, hED, hDsa, hEsa, hq, hEre, hEub⟩
 
+attribute [irreducible] Dp Ep
+
 /-! ## Section 2: Lemma 1 (Positive Compression, Sharpness, and Schur Complement Eq. (1)) -/
 
 /-- Left-support subspace `{X ∈ M₁₆(ℂ) | P X = X}`. -/
@@ -765,7 +767,9 @@ private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
   rw [← Finset.mul_sum, (pauli4_orthonormal_and_parseval X).2.2.1] at hge
   have hnormpos : 0 < hsNormSq X :=
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
-  nlinarith
+  have hpos : 0 < min p c1 * (16 * hsNormSq X) :=
+    mul_pos hminpos (mul_pos (by norm_num) hnormpos)
+  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num)
 
 private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     0 < (hsInner X (Ep p X)).re := by
@@ -789,7 +793,9 @@ private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
   have hnormpos : 0 < hsNormSq X :=
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
   have hinvpos : 0 < (max p c4)⁻¹ := inv_pos.mpr hmaxpos
-  nlinarith
+  have hpos : 0 < (max p c4)⁻¹ * (16 * hsNormSq X) :=
+    mul_pos hinvpos (mul_pos (by norm_num) hnormpos)
+  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num)
 
 /-- **Lemma 1 (Part 1 — Positive compression bound and sharpness)**:
 For any `p > 0`, any nonzero Hermitian orthogonal projection `P` (`Pᴴ = P`, `P² = P`),
@@ -1070,7 +1076,11 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
       have hmul : hsNormSq y ^ 2 ≤ (min p c1)⁻¹ * hsNormSq y * (hsInner y z).re :=
         le_trans hcs (mul_le_mul_of_nonneg_right hEub hyz_nn)
       have hcancel : hsNormSq y ≤ (min p c1)⁻¹ * (hsInner y z).re := by
-        nlinarith
+        have hmul' : hsNormSq y * hsNormSq y ≤ hsNormSq y * ((min p c1)⁻¹ * (hsInner y z).re) := by
+          calc hsNormSq y * hsNormSq y = hsNormSq y ^ 2 := (sq _).symm
+            _ ≤ (min p c1)⁻¹ * hsNormSq y * (hsInner y z).re := hmul
+            _ = hsNormSq y * ((min p c1)⁻¹ * (hsInner y z).re) := by ring
+        exact le_of_mul_le_mul_left hmul' hynorm
       have hfin := mul_le_mul_of_nonneg_left hcancel (le_of_lt hminpos)
       rwa [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hminpos), one_mul] at hfin
   have hschur : (hsInner P X₀).re = (hsInner P (Ep p P)).re - (hsInner y z).re := by
@@ -1085,7 +1095,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
     exact hsc
   have hEq2 : (hsInner P X₀).re ≤ (25 / p + 55 / c1 - S_prof P) / 16 - min p c1 * hsNormSq y := by
     rw [hschur, (hsInner_P_Ep_P_rank5 hp P hPH hP2 hPtr).2.2]
-    linarith
+    exact sub_le_sub_left heig _
   exact ⟨hsharp_cs, heig, hEq2⟩
 
 /-- **Theorem (Commutator + complement-block leakage identity)**:
@@ -1276,8 +1286,8 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
   let e : Q4 ≃ Q4 :=
     { toFun := fun x k => xor (x k) (flip k)
       invFun := fun x k => xor (x k) (flip k)
-      left_inv := fun x => funext fun k => by cases x k <;> cases flip k <;> rfl
-      right_inv := fun x => funext fun k => by cases x k <;> cases flip k <;> rfl }
+      left_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl
+      right_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl }
   let d' : Q4 → ℝ := fun x => d (e x)
   have hd'0 : ∀ x, 0 ≤ d' x := fun x => hd0 (e x)
   have hd'1 : ∀ x, d' x ≤ 1 := fun x => hd1 (e x)
@@ -1324,9 +1334,13 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
       rw [h1]
       by_cases hneg : ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x < 0
       · have hfk : flip k = true := decide_eq_true hneg
-        rw [hfk]; simp; linarith
+        rw [hfk]
+        simp only [↓reduceIte, neg_mul, one_mul]
+        linarith
       · have hfk : flip k = false := decide_eq_false hneg
-        rw [hfk]; simp; linarith
+        rw [hfk]
+        simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
+        linarith
     rw [hs_eq_m] at hnonneg
     linarith
   let σ : Equiv.Perm (Fin 4) := Tuple.sort m
@@ -1350,8 +1364,8 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hx
         cases h0 : x (σ 0) <;> cases h1 : x (σ 1)
         · exact absurd ⟨h0, h1⟩ hx
-        · simp [hd'0 x]
-        · simp [hd'0 x]
+        · simp
+        · simp
         · simp; linarith [hd'0 x]
     have htot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     rw [hsum', Finset.sum_add_distrib] at htot
@@ -1360,6 +1374,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
     have hm01_eq : ∑ x : Q4, ((if x (σ 0) then (1 : ℝ) else 0) +
         (if x (σ 1) then (1 : ℝ) else 0)) * d' x = m (σ 0) + m (σ 1) := by
       simp_rw [add_mul, Finset.sum_add_distrib]
+      rfl
     rw [hS, hm01_eq] at htot
     linarith
   have hc2_sum : 3 ≤ m (σ 0) + m (σ 1) + m (σ 2) := by
@@ -1382,7 +1397,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hx
         cases h0 : x (σ 0) <;> cases h1 : x (σ 1) <;> cases h2 : x (σ 2)
         · exact absurd ⟨h0, h1, h2⟩ hx
-        all_goals (simp; linarith [hd'0 x])
+        all_goals (simp; try linarith [hd'0 x])
     have htot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     rw [hsum', Finset.sum_add_distrib] at htot
     have hS : ∑ x : Q4, (if x ∈ S then (1 : ℝ) else 0) = 2 := by simp [hcard]
@@ -1390,6 +1405,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         (if x (σ 1) then (1 : ℝ) else 0) + (if x (σ 2) then (1 : ℝ) else 0)) * d' x =
         m (σ 0) + m (σ 1) + m (σ 2) := by
       simp_rw [add_mul, Finset.sum_add_distrib]
+      rfl
     rw [hS, hm012_eq] at htot
     linarith
   have hc3_sum : 5 ≤ 2 * m (σ 0) + m (σ 1) + m (σ 2) + m (σ 3) := by
@@ -1412,11 +1428,11 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
     have htot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hsum', Finset.sum_add_distrib] at htot
     have hS0 : ∑ x : Q4, (if wt x = 0 then (2 : ℝ) else 0) = 2 := by
-      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero]
+      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
       change ((Finset.univ.filter (fun x : Q4 => wt x = 0)).card : ℝ) * 2 = 2
       rw [hcards.1]; norm_num
     have hS1 : ∑ x : Q4, (if wt x = 1 then (1 : ℝ) else 0) = 3 := by
-      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero]
+      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
       change ((Finset.univ.filter (fun x : Q4 => wt x = 1)).card : ℝ) * 1 = 3
       rw [hcards.2]; norm_num
     have hwt_eq : ∑ x : Q4, (wt x : ℝ) * d' x =
@@ -1431,6 +1447,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         cases x (σ 0) <;> cases x (σ 1) <;> cases x (σ 2) <;> cases x (σ 3) <;>
           simp <;> ring
       simp_rw [hcast, Finset.sum_add_distrib, ← Finset.mul_sum]
+      rfl
     rw [hS0, hS1, hwt_eq] at htot
     linarith
   have hperm : ∑ k : Fin 4, (5 - 2 * m k) ^ 2 =
@@ -1451,10 +1468,20 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
       have : nx ^ 2 + ny ^ 2 = 0 := by nlinarith
       exact ⟨by nlinarith, by nlinarith⟩
     refine ⟨pauli1 1, ?_, ?_, ?_⟩
-    · ext i j; cases i <;> cases j <;> simp [pauli1]
-    · ext i j; cases i <;> cases j <;> simp [pauli1]
+    · ext i j
+      rw [Matrix.mul_apply]
+      simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Fintype.sum_bool]
+      cases i <;> cases j <;> simp [pauli1]
+    · ext i j
+      rw [Matrix.mul_apply]
+      simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Fintype.sum_bool]
+      cases i <;> cases j <;> simp [pauli1]
     · rw [hnz, hxy.1, hxy.2]
-      ext i j; cases i <;> cases j <;> simp [pauli1]
+      ext i j
+      rw [Matrix.mul_apply]
+      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.add_apply,
+        Matrix.smul_apply, smul_eq_mul, Fintype.sum_bool]
+      cases i <;> cases j <;> simp [pauli1]
   · have h1nz : 0 < 1 + nz := by
       have hle : nz ^ 2 ≤ 1 := by nlinarith
       have hge : -1 ≤ nz := by nlinarith
@@ -1478,27 +1505,29 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
       rw [hstar_b']
       simp only [a, b']
       field_simp [hrne]
+      push_cast
       have hc : ((r : ℂ) ^ 2) = 2 * (1 + (nz : ℂ)) := by exact_mod_cast hrsq
       have hu : (nx : ℂ) ^ 2 + (ny : ℂ) ^ 2 + (nz : ℂ) ^ 2 = 1 := by exact_mod_cast hunit
-      linear_combination (1 + (nz : ℂ)) * (hu - hc) -
-        ((nx : ℂ) ^ 2 + (ny : ℂ) ^ 2 - (1 - (nz : ℂ) ^ 2)) * (1 - (nz : ℂ)) +
-        ((ny : ℂ) ^ 2) * (Complex.I_sq + 1)
+      linear_combination hu - hc - (ny : ℂ) ^ 2 * Complex.I_sq
     have hab_diff : a * a - b' * star b' = (nz : ℂ) := by
       rw [hstar_b']
       simp only [a, b']
       field_simp [hrne]
+      push_cast
       have hc : ((r : ℂ) ^ 2) = 2 * (1 + (nz : ℂ)) := by exact_mod_cast hrsq
       have hu : (nx : ℂ) ^ 2 + (ny : ℂ) ^ 2 + (nz : ℂ) ^ 2 = 1 := by exact_mod_cast hunit
-      linear_combination -(nz : ℂ) * hc - hu - ((ny : ℂ) ^ 2) * (Complex.I_sq + 1)
+      linear_combination -hu - (nz : ℂ) * hc + (ny : ℂ) ^ 2 * Complex.I_sq
     have h2ab : 2 * a * b' = (nx : ℂ) - (ny : ℂ) * Complex.I := by
       simp only [a, b']
       field_simp [hrne]
+      push_cast
       have hc : ((r : ℂ) ^ 2) = 2 * (1 + (nz : ℂ)) := by exact_mod_cast hrsq
       linear_combination -((nx : ℂ) - (ny : ℂ) * Complex.I) * hc
     have h2asb : 2 * a * star b' = (nx : ℂ) + (ny : ℂ) * Complex.I := by
       rw [hstar_b']
       simp only [a]
       field_simp [hrne]
+      push_cast
       have hc : ((r : ℂ) ^ 2) = 2 * (1 + (nz : ℂ)) := by exact_mod_cast hrsq
       linear_combination -((nx : ℂ) + (ny : ℂ) * Complex.I) * hc
     refine ⟨U, ?_, ?_, ?_⟩
@@ -1506,23 +1535,25 @@ private lemma exists_unitary_bloch_axis (nx ny nz : ℝ) (hunit : nx ^ 2 + ny ^ 
       rw [Matrix.mul_apply]
       simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Fintype.sum_bool]
       cases i <;> cases j <;> simp only [U, ha_star, star_neg, star_star, ↓reduceIte, Bool.false_eq_true, Bool.true_eq_false]
-      · simpa [add_comm] using hab_sum
+      · linear_combination hab_sum
       · ring
       · ring
-      · simpa [mul_comm, add_comm] using hab_sum
+      · linear_combination hab_sum
     · ext i j
       rw [Matrix.mul_apply]
       simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Fintype.sum_bool]
       cases i <;> cases j <;> simp only [U, ha_star, star_neg, star_star, ↓reduceIte, Bool.false_eq_true, Bool.true_eq_false]
-      · simpa [mul_comm, add_comm] using hab_sum
+      · linear_combination hab_sum
       · ring
       · ring
-      · simpa [add_comm] using hab_sum
+      · linear_combination hab_sum
     · ext i j
       rw [Matrix.mul_apply]
       simp only [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
         Matrix.conjTranspose_apply, Fintype.sum_bool]
-      cases i <;> cases j <;> simp only [U, pauli1, ha_star, star_neg, star_star]
+      cases i <;> cases j <;>
+        simp only [U, pauli1, ha_star, star_neg, star_star, ↓reduceIte,
+          Bool.false_eq_true, Bool.true_eq_false]
       · linear_combination hab_diff
       · linear_combination h2ab
       · linear_combination h2asb
@@ -1564,7 +1595,7 @@ private lemma A_sec_one_eq_sum_sites (P : M4) :
       · simp only [g, Function.update_of_ne hjk]
         by_contra hjne
         have hmem : j ∈ Finset.univ.filter (fun j' : Fin 4 => w j' ≠ 0) :=
-          Finset.mem_filter.mpr ⟨Finset.mem_univ j, hjne.symm⟩
+          Finset.mem_filter.mpr ⟨Finset.mem_univ j, Ne.symm hjne⟩
         rw [hk, Finset.mem_singleton] at hmem
         exact hjk hmem
     · rintro ⟨⟨k, a⟩, rfl⟩
@@ -1619,9 +1650,10 @@ private lemma tensor_unitary_mul (U V : Fin 4 → Matrix Bool Bool ℂ) :
   ext x y
   simp only [Matrix.mul_apply]
   trans (∏ k : Fin 4, ∑ b : Bool, U k (x k) b * V k b (y k))
-  · rw [Fintype.prod_sum (fun k b => U k (x k) b * V k b (y k))]
+  · symm
+    rw [Fintype.prod_sum]
     refine Finset.sum_congr rfl fun z _ => ?_
-    rw [Finset.prod_mul_distrib]
+    exact Finset.prod_mul_distrib
   · rfl
 
 private lemma tensor_unitary_conjTranspose (U : Fin 4 → Matrix Bool Bool ℂ) :
@@ -1739,6 +1771,7 @@ theorem universal_rank5_A1_le_36 :
     choose Uf hUf1 hUf2 hUfZ using hUk
     let U : M4 := fun x y => ∏ k : Fin 4, Uf k (x k) (y k)
     have hUhU : Uᴴ * U = 1 := by
+      dsimp only [U]
       rw [tensor_unitary_conjTranspose, tensor_unitary_mul]
       simp_rw [hUf2]
       exact tensor_one
@@ -1797,7 +1830,8 @@ theorem universal_rank5_A1_le_36 :
             (rx k : ℂ) • pauliSite k 1 + (ry k : ℂ) • pauliSite k 2 + (rz k : ℂ) • pauliSite k 3 := by
           have h1 : Uᴴ * pauliSite k 3 * U =
               fun x y : Q4 => ∏ j : Fin 4,
-                ((Uf j)ᴴ * pauli1 (Function.update (fun _ => 0) k 3 j) * Uf j) (x j) (y j) := by
+                ((Uf j)ᴴ * pauli1 (Function.update (fun _ => (0 : Fin 4)) k 3 j) * Uf j) (x j) (y j) := by
+            dsimp only [U]
             unfold pauliSite pauli4
             rw [tensor_unitary_conjTranspose, tensor_unitary_mul, tensor_unitary_mul]
           rw [h1]
@@ -1844,8 +1878,10 @@ theorem universal_rank5_A1_le_36 :
           Complex.add_re] at hre
         have hsq : r k ^ 2 = rx k ^ 2 + ry k ^ 2 + rz k ^ 2 := Real.sq_sqrt (by positivity)
         have heq : r k * ((pauliSite k 3 * P').trace).re = r k * r k := by
-          change r k * ((pauliSite k 3 * P').trace).re = r k * r k
-          nlinarith
+          have hre' : r k * ((pauliSite k 3 * P').trace).re =
+              rx k * rx k + ry k * ry k + rz k * rz k := hre
+          rw [hre']
+          linear_combination -hsq
         have hval : ((pauliSite k 3 * P').trace).re = r k := mul_left_cancel₀ hr0 heq
         rw [hval]
     rw [hA1_eq]
@@ -1949,28 +1985,40 @@ theorem failed_certificate_A3_A4_bounds (P : M4)
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add] at hsum
   rw [h5.1] at hsum
   have htail : 19 ≤ A_sec 2 P + A_sec 3 P + A_sec 4 P := by linarith only [hsum, hA1]
-  have hS_lb : 19 * ell2 + (ell3 - ell2) * A_sec 3 P + (ell4 - ell2) * A_sec 4 P ≤ S_prof P := by
-    unfold S_prof
+  have hA3nn : 0 ≤ A_sec 3 P := A_sec_nonneg 3 P
+  have hA4nn : 0 ≤ A_sec 4 P := A_sec_nonneg 4 P
+  unfold S_prof at hfail
+  set a2 : ℝ := A_sec 2 P
+  set a3 : ℝ := A_sec 3 P
+  set a4 : ℝ := A_sec 4 P
+  have hS_lb : 19 * ell2 + (ell3 - ell2) * a3 + (ell4 - ell2) * a4 ≤
+      ell2 * a2 + ell3 * a3 + ell4 * a4 := by
     have h1 : 0 < ell2 := hc.2.2.2.2.2.1
-    nlinarith only [h1, htail]
+    have h2 : 19 * ell2 ≤ ell2 * (a2 + a3 + a4) := by
+      rw [mul_comm]
+      exact mul_le_mul_of_nonneg_left htail (le_of_lt h1)
+    linarith only [h2]
   have h3_test : T_cert < 19 * ell2 + (ell3 - ell2) * (25 / 2) := by
     simp only [T_cert, ell2, ell3, c0, c1, c2, c3, dVal]
     norm_num
   have h4_test : T_cert < 19 * ell2 + (ell4 - ell2) * (123 / 50) := by
     simp only [T_cert, ell2, ell4, c0, c1, c2, c4, dVal]
     norm_num
-  have hA3 : A_sec 3 P < 25 / 2 := by
+  have hA3 : a3 < 25 / 2 := by
     have h3pos : 0 < ell3 - ell2 := sub_pos.mpr hc.2.2.2.2.2.2.1
-    have h4nn : 0 ≤ (ell4 - ell2) * A_sec 4 P :=
-      mul_nonneg (le_of_lt (sub_pos.mpr (lt_trans hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1)))
-        (A_sec_nonneg 4 P)
-    nlinarith only [hS_lb, hfail, h3_test, h3pos, h4nn]
-  have hA4 : A_sec 4 P < 123 / 50 := by
+    have h4nn : 0 ≤ (ell4 - ell2) * a4 :=
+      mul_nonneg (le_of_lt (sub_pos.mpr (lt_trans hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1))) hA4nn
+    have hlt : (ell3 - ell2) * a3 < (ell3 - ell2) * (25 / 2) := by
+      linarith only [hS_lb, hfail, h3_test, h4nn]
+    exact lt_of_mul_lt_mul_left hlt (le_of_lt h3pos)
+  have hA4 : a4 < 123 / 50 := by
     have h4pos : 0 < ell4 - ell2 :=
       sub_pos.mpr (lt_trans hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1)
-    have h3nn : 0 ≤ (ell3 - ell2) * A_sec 3 P :=
-      mul_nonneg (le_of_lt (sub_pos.mpr hc.2.2.2.2.2.2.1)) (A_sec_nonneg 3 P)
-    nlinarith only [hS_lb, hfail, h4_test, h4pos, h3nn]
+    have h3nn : 0 ≤ (ell3 - ell2) * a3 :=
+      mul_nonneg (le_of_lt (sub_pos.mpr hc.2.2.2.2.2.2.1)) hA3nn
+    have hlt : (ell4 - ell2) * a4 < (ell4 - ell2) * (123 / 50) := by
+      linarith only [hS_lb, hfail, h4_test, h3nn]
+    exact lt_of_mul_lt_mul_left hlt (le_of_lt h4pos)
   exact ⟨htail, hA3, hA4⟩
 
 /-! ## Section 5: Completing the Square, Uniform Lower Bound Eq. (4), and Rank ≤ 4 -/
@@ -2180,7 +2228,8 @@ theorem bernstein_mean_antitone_and_F0_ratio :
         ((((hasDerivAt_id x).const_mul (4 * c3)).mul (((hasDerivAt_const x 1).sub (hasDerivAt_id x)).pow 3)))).add
         (((((hasDerivAt_const x 1).sub (hasDerivAt_id x)).pow 4).const_mul c4))
       convert h using 1
-      ring
+      · funext F; simp [gBernstein]; ring
+      · simp; ring
     have hneg : ∀ x ∈ Set.Icc F₁ F₂,
         -4 * ((c1 - c0) * x ^ 3 + 3 * (c2 - c1) * x ^ 2 * (1 - x) +
           3 * (c3 - c2) * x * (1 - x) ^ 2 + (c4 - c3) * (1 - x) ^ 3) < 0 := by
@@ -2201,7 +2250,7 @@ theorem bernstein_mean_antitone_and_F0_ratio :
           have t3 : 0 ≤ (c4 - c3) * (1 - x) ^ 3 := by positivity
           linarith
         · have hxzero : x = 0 := le_antisymm (not_lt.mp hxpos) hx0
-          rw [hxzero]; simp; exact hd3
+          rw [hxzero]; simp; exact hc.2.2.2.1
       linarith
     have hstrict := strictAntiOn_of_deriv_neg (convex_Icc F₁ F₂)
       (fun x _ => (hderiv x).continuousAt.continuousWithinAt)
@@ -2264,11 +2313,11 @@ theorem thm_two_sided_resolvent_obstruction {ι : Type*} [DecidableEq ι]
     have hSL : S_prof (PL i) < T_cert := by
       have hnn : 0 ≤ 16 * c1 * hsNormSq ((1 - PL i) * Ep p0 (PL i)) :=
         mul_nonneg (by positivity) (hsNormSq_nonneg _)
-      linarith only [hfailL, hnn]
+      exact lt_of_le_of_lt (le_add_of_nonneg_right hnn) hfailL
     have hSR : S_prof (PR i) < T_cert := by
       have hnn : 0 ≤ 16 * c1 * hsNormSq ((1 - PR i) * Ep p0 (PR i)) :=
         mul_nonneg (by positivity) (hsNormSq_nonneg _)
-      linarith only [hfailR, hnn]
+      exact lt_of_le_of_lt (le_add_of_nonneg_right hnn) hfailR
     have hL34 := failed_certificate_A3_A4_bounds (PL i) hPLH hPL2 hPLtr hSL
     have hR34 := failed_certificate_A3_A4_bounds (PR i) hPRH hPR2 hPRtr hSR
     exact ⟨hL34.2.1, hL34.2.2, hR34.2.1, hR34.2.2⟩
@@ -2280,7 +2329,8 @@ theorem thm_two_sided_resolvent_obstruction {ι : Type*} [DecidableEq ι]
       rcases hR5 i his hr5 with ⟨hPLH, hPL2, hPLtr, hPLL, _, _, _, _, hbp⟩
       have hlb := uniform_rank5_lower_bound_eq4.2.2 (L i) (PL i) hPLH hPL2 hPLtr (Or.inl hPLL) hbp
       rw [hL_unit i his, mul_one] at hlb
-      nlinarith only [hlb, hw_nn i his]
+      rw [mul_comm]
+      exact mul_le_mul_of_nonneg_left hlb (hw_nn i his)
     · simp only [hiBad, ↓reduceIte]
       have hq_nn : 0 ≤ qWit (L i) := by
         by_cases hr5 : isR5 i

@@ -460,7 +460,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hh3' : 512 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', Int.cast_min]; exact le_min hh3 (by linarith)
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
-    rcases hchk with ⟨⟨⟨ht_pos, hqchk⟩, hminchk⟩, hineq⟩
+    rcases hchk with ⟨ht_pos, hqchk, hminchk, hineq⟩
     have htR_pos : (0 : ℝ) < (t : ℝ) := Int.cast_pos.mpr ht_pos
     have ⟨hqR_nn, hqR_le⟩ := qCheckZ_sound q_int l0' l1' l2' l3' m0 m1 m2 m3 q
       hq_nn hl0' hl1' hl2' hl3 hc_par hqchk
@@ -897,7 +897,10 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
     A_sec 1 P - betaVal * A_sec 3 P - gammaVal * A_sec 4 P ≤ 320001 / 10000 := by
   let raw : Fin 4 → ℝ := fun k => ((P * pauliSiteN 4 k 3).trace).re
   let absRaw : Fin 4 → ℝ := fun k => |raw k|
-  let π : Fin 4 ≃ Fin 4 := Fin.revPerm.trans (Tuple.sort absRaw)
+  have hex_π : ∃ π : Fin 4 ≃ Fin 4, Antitone (fun k => absRaw (π k)) :=
+    ⟨Fin.revPerm.trans (Tuple.sort absRaw), fun a b hab =>
+      Tuple.monotone_sort absRaw (Fin.rev_le_rev.mpr hab)⟩
+  obtain ⟨π, hm_anti⟩ := hex_π
   let m : Fin 4 → ℝ := fun k => absRaw (π k)
   let sgn : Fin 4 → ℝ := fun k => if 0 ≤ raw (π k) then 1 else -1
   have hsgn_pm : ∀ k : Fin 4, sgn k = 1 ∨ sgn k = -1 := fun k => by
@@ -908,8 +911,6 @@ theorem thm2_shifted_four_qubit_rank5_profile (P : M4)
     split_ifs with h
     · rw [abs_of_nonneg h, one_mul]
     · rw [abs_of_neg (lt_of_not_ge h)]; ring
-  have hm_anti : Antitone m := fun a b hab =>
-    Tuple.monotone_sort absRaw (Fin.rev_le_rev.mpr hab)
   have hm0 : m 1 ≤ m 0 := hm_anti (by decide : (0 : Fin 4) ≤ 1)
   have hm1 : m 2 ≤ m 1 := hm_anti (by decide : (1 : Fin 4) ≤ 2)
   have hm2 : m 3 ≤ m 2 := hm_anti (by decide : (2 : Fin 4) ≤ 3)

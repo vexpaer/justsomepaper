@@ -119,3 +119,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after parity-conditioned one-body rigidity
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New supplement and exact audit](parity-conditioned-one-body-rigidity/AUDIT.md) adds a universal one-body versus four-body inequality by exploiting true projection constraints, and strengthens the single-site nonclassical ensemble weight lower bound to >1/22. This is substantive partial progress rather than a separate O admission or unrestricted endpoint resolution. The original exact regularized-law and finite-resource evidence remains the O gate basis; no new Lean or external review.
+
+## 2026-12-30 reassessment after branch-resolved parity rigidity
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact new audit](branch-parity-projector-rigidity/AUDIT.md) sharpens the universal parity bound and resolves the conditional star/double-branch witness: >13/16 double-branch weight, >1/26 nonclassical double-branch weight and >9/196 overall nonclassical weight. Substantive necessary structure, not a proof of the unrestricted Bell endpoint or new O gate. No component increase, new Lean or external solution review.

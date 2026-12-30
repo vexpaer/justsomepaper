@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Branch-Resolved Parity Rigidity at the Four-Qubit Rank-Five Bell Boundary}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We strengthen the low-parity one-body bound for rank-five projectors by subtracting the internal energy of the offdiagonal cancellation pairs from the projector row budget. We also separate the two possible maximizing five-label configurations in the aligned one-body basis into a star branch and a double branch. The star branch obeys $A_1\le27+7A_4/4$, and its weight in any Bell-saturating ensemble is strictly less than $3/16$. More than $1/26$ of the whole ensemble must be double-branch projectors that are not classical on any site. The unrestricted endpoint (Physics Commons PC-91399) remains open.
+\end{abstract}
+\section{Sharper projector-row deficit}
+Use the notation of the preceding parity-conditioned one-body rigidity supplement: $P$ is an orthoprojector of rank five on four qubits, $A_j$ are its unnormalized Pauli sector lengths, $p_x=P_{xx}$ in locally aligned axes, $t=|\sum_x(-1)^{|x|}p_x|$, and $A_1=\|m\|^2$ where $m=\sum_xp_x((-1)^{x_i})_{i=1}^4$. In particular $t^2\le A_4$. The preceding exact diagonal envelope gives $A_1\le35+t^2$ on $0\le t\le1$ and $A_1\le36$ universally.
+\begin{theorem}
+For $0\le t\le1$, the sharper aligned deficit is
+\[
+ A_1\le35+t^2-2(1-t)^2(19+6t)/50.
+\]
+Consequently, for every such projector,
+\[
+ A_1\le856/25+(32/25)\sqrt{A_4}+(18/25)A_4.
+\tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Take $t$ nonnegative by a bit flip. Choose a vertex of the parity box maximizing the linear functional given by the magnetization $m$, just as in the preceding supplement. If its norm polynomial is not the maximizing one, the earlier exact comparisons give a gap of at least $2(1-t^2)$ from $35+t^2$ by Cauchy--Schwarz, proving the result. Otherwise the maximizing vertex has two fractional labels $e,o$ differing by one bit $i$, with fractional values $(1+t)/2,(1-t)/2$. All seven other pairs along bit $i$ are either full (two pairs) or empty (five pairs). Put
+\[
+ \eta=\sum_{x\notin\{e,o\}} |p_x-p_x^0|.
+\]
+The earlier linear-score-gap certificate gives $35+t^2-A_1\ge2(1-t)\eta$.
+For each outside pair $j$, let $a_j,b_j\ge0$ be the absolute deviations of its even and odd coordinates from their vertex values and $g_j$ its complex offdiagonal entry oriented from bit zero to bit one. Write $g_0$ for the fractional pair and let $F,E$ denote the full and empty pairs. Positivity of $P$ or $I-P$ gives $|g_j|^2\le a_j b_j$. Let
+\[
+ x=\sum_{F}a_j,\quad y=\sum_Fb_j,\quad
+ u=\sum_E a_j,\quad v=\sum_Eb_j.
+\]
+Then $\eta=x+y+u+v$ and the signed fractional deviations are $\delta_e=x-u$, $\delta_o=y-v$ by parity conservation. The transverse traces vanish, so $g_0=-\sum_{j\ne0}g_j$.
+The projector identity gives each row energy $p_x(1-p_x)$. Unlike the previous estimate we subtract the energy internal to the outside cancellation pairs. The sum of the fractional row energies is at most
+\[
+ 2|g_0|^2+\eta-\sum_{j\ne0}(a_j^2+b_j^2)-2\sum_{j\ne0}|g_j|^2.
+\]
+Indeed each outside row has energy $d-d^2$ where $d$ is its absolute deviation, and twice the indicated outside-pair energies cannot connect to $e,o$. On the other hand the fractional row sum is $(1-t^2)/2+t(\delta_o-\delta_e)-\delta_e^2-\delta_o^2$. Therefore
+\[
+(1-t^2)/2\le(1+t)\eta+Q,
+\]
+where cancellation and the pair capacity bound imply
+\[
+\begin{split}
+Q &\le (x-u)^2+(y-v)^2
++2\left(\sum_{j\ne0}\sqrt{a_jb_j}\right)^2
+-\sum_{j\ne0}(a_j+b_j)^2\\
+&\le (x-u)^2+(y-v)^2+2(\sqrt{xy}+\sqrt{uv})^2
+-\tfrac12(x+y)^2-\tfrac15(u+v)^2\\
+&=\tfrac12(x+y)^2+\tfrac45(u+v)^2
+-2(\sqrt{xu}-\sqrt{yv})^2\le\tfrac45\eta^2.
+\end{split}
+\]
+For the first inequality use $2|\sum g|^2-2\sum|g|^2\le4\sum_{j<k}\sqrt{a_jb_ja_kb_k}$. The second is Cauchy--Schwarz on each full/empty group.
+Let $a=19/50$, $b=3/25$, so $a+b=1/2$. Substitution of $\eta_0=(1-t)(a+bt)$ in $(1+t)\eta+4\eta^2/5\le(1-t^2)/2$ reduces, for $t<1$, to $b(1+t)-4(a+bt)^2/5\ge0$. This is a concave quadratic positive at both endpoints, hence $\eta\ge\eta_0$. The score gap proves the sharper deficit. Expanding gives $856/25+(32/25)t+(18/25)t^2-(6/25)t^3$; drop the cubic and use $t^2\le A_4$. At $t\ge1$, the quadratic already exceeds $36$.
+\end{proof}
+\section{Star and double branches}
+In the aligned basis order the nonnegative local magnetizations as $m_1\ge m_2\ge m_3\ge m_4\ge0$. Call the projector star-branch if $m_1\le m_3+m_4$ (include equality) and double-branch otherwise. The five labels maximizing $m\cdot z(x)$ can be chosen as the empty label and four singletons in the star case, or the empty label, three cheapest singletons and the pair of two cheapest in the double case. This follows by listing the five smallest subset sums of the nonnegative ordered $m_i$; ties admit these choices. Their magnetizations are respectively $(3,3,3,3)$ and $(5,3,1,1)$. The branch names describe the maximizing diagonal support, not an assumption that $P$ itself is diagonal.
+\begin{theorem}
+On the star branch, $A_1\le27+7t^2/4$. On the double branch, writing $d=36-A_1$, one has $m_1\ge5-d/2$. Moreover all projectors satisfy
+\[
+ d+(91/50)A_4\ge57/40;
+\]
+on the star branch this lower bound improves to $9$.
+\end{theorem}
+\begin{proof}
+For $0\le t\le3$, the parity masses $(5\pm t)/2$ lie between one and four. Maximizing sums of one, two, three or four magnetization coordinates separately over those masses gives
+\[
+ m_1\le5,\quad m_1+m_2\le\min(8,9-t),\quad
+ m_1+m_2+m_3\le9,\quad \sum m_i\le9+t.
+\]
+In each parity class there are four labels with the first sign positive, two with both first signs positive, one with all first three signs positive and three with two of the first three signs positive. For the sum of all four, the even class has one label scoring $4$ and six scoring zero; the odd class has four scoring $2$. These elementary counts give the bounds, including the case where the negative signed parity is used. Intersect these four linear inequalities with ordering, nonnegativity and the star inequality. On each interval $[0,1]$ and $[1,3]$, the right hand sides are affine in $t$. Every vertex is the solution of four independent active equalities; the exact rational program lists these solutions, clips their validity intervals by all inequalities, and checks the desired quadratic domination at each endpoint and interior minimum. There are 18 and 43 feasible active-set intervals respectively, including multiplicities. It verifies $\|m\|^2\le27+5t^2/3$ on the first interval and $\le27+7t^2/4$ on the second. The norm square is convex, hence the same holds for every point of the polytope. For $t\ge3$ the prior universal $A_1\le36$ suffices.
+ 
+For the double branch let $P_0$ project onto the maximizing five labels and $m^0=(5,3,1,1)$. Maximality gives $m\cdot m^0\ge A_1$. The five selected scores under $m^0$ are $10,4,8,8,6$; scores of all unselected labels with first bit one are at most zero, and all others at most two. Thus $36-m\cdot m^0\ge4\ell$ where $\ell$ is the diagonal mass with first bit one (leakage there). Since $m_1=5-2\ell$, the bound follows.
+ 
+On the star branch $36-A_1+(91/50)A_4\ge9$. On either branch, for $t\le1$, the first theorem gives
+\[
+d+(91/50)A_4\ge44/25-(32/25)t+(11/10)t^2+(6/25)t^3.
+\]
+This polynomial is strictly convex on $[0,1]$, with its minimum at $t=1/2$ equal to $57/40$. For $t\ge1$ use $d\ge0$ and $A_4\ge t^2$.
+\end{proof}
+\section{Necessary branch weights at the Bell endpoint}
+\begin{corollary}
+Any putative rank-five Bell-saturating ensemble has star-branch weight strictly below $3/16$, double-branch weight strictly above $13/16$, and conditional mean maximum local magnetization on the double branch greater than $18/5$. More than $1/26$ of its total weight is simultaneously double-branch and not classical on any one site. Its total weight outside the single-site-classical union exceeds $9/196$.
+\end{corollary}
+\begin{proof}
+At $f=5^{1/4}/2$, the prescribed means are $A_j^*=80\binom4j f^{4-j}(1-f)^j$ by the earlier Bell-projector reduction. If $w$ is the star weight, the preceding bound implies
+\[
+w\le\frac{36-A_1^*+(91/50)A_4^*-57/40}{9-57/40}<3/16 .
+\]
+Use the exact interval $0.74767439<f<0.74767440$. On the double branch, average $m_1\ge5-d/2$ conditional on its weight $>13/16$, and $d\ge0$ with ensemble mean $36-A_1^*$. This gives the asserted conditional bound.
+ 
+For the existing signed witness $\Psi=100 A_1-131 A_3-514 A_4$, the preceding joint-spin-flip supplement bounds any single-site-classical projector by $U=1988779/745$. On the star branch the new bound gives $\Psi\le2700$. The new universal bound (1), maximizing a scalar quadratic in $\sqrt{A_4}$ and discarding $-131 A_3$, gives $\Psi\le V=758752/221$. If $p$ is the weight of nonclassical double-branch projectors, then
+\[
+\Psi^*\le U+w(2700-U)+p(V-U)
+<U+\tfrac3{16}(2700-U)+p(V-U).
+\]
+The exact rational interval verifies $\Psi^*>2704.599>U+\frac3{16}(2700-U)+\frac{V-U}{26}$; hence $p>1/26$. Without conditioning on branch, $\Psi^*\le U+p_{\rm all}(V-U)$ yields $p_{\rm all}>9/196$. These are necessary restrictions, not a full endpoint exclusion.
+\end{proof}
+\paragraph{Scope.}
+The prior parity box comparisons, Bell projector reduction, single-classical-site witness and Pauli Parseval framework are credited. See Shor--Laflamme (arXiv:quant-ph/9610040) and Wyderka--G\"uhne (arXiv:1905.06928). The new work is the outside-pair energy subtraction, branch-resolved vertex certificate and combined witness. Targeted search found no equivalent branch estimate in the checked sources; priority remains provisional. Exact rational replay is included, not Lean or peer review. AI-assisted research.
+\end{document}

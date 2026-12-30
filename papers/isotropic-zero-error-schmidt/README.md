@@ -91,3 +91,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Parity-conditioned one-body rigidity
 
 [Paper and exact checks](parity-conditioned-one-body-rigidity/). Exact three-piece diagonal magnetization envelope at fixed product parity; actual projection row equations and transverse trace cancellation strengthen it in locally aligned axes. Universal bound A1≤103/3+(101/100)√A4+(49/50)A4, and new signed witness requires >1/22 weight outside every single-site-classical union (previous >1/27). 79,936 exact certificate assertions plus 1,500 aligned rational projector checks. General four-copy rank-five endpoint remains open; O/91 unchanged, no new Lean or release.
+
+## December 30 — Branch-resolved parity rigidity
+
+[Paper and exact checks](branch-parity-projector-rigidity/). Improved universal A1≤856/25+(32/25)√A4+(18/25)A4. Star branch (m1≤m3+m4) obeys A1≤27+7A4/4, weight <3/16 at the Bell target; double branch >13/16, conditional mean largest magnetization >18/5. More than 1/26 of whole ensemble must be double-branch and nonclassical on every individual site; total outside the single-site-classical union >9/196. 15,759 new exact assertions; [PC-91399](https://github.com/OpenRSI-Foundation/physics-commons/issues/13865) accepted as an open problem, not solved. O/91 unchanged; no Lean or release.

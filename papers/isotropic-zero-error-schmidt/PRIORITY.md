@@ -160,3 +160,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Parity-conditioned one-body rigidity
 
 [Supplement](parity-conditioned-one-body-rigidity/PRIORITY.md) gives the exact diagonal parity envelope and offdiagonal cancellation deficit, then strengthens the universal witness upper bound. General Pauli sector/weight enumerator framework, prior resource reduction and previous restricted witness are credited. Targeted literature searches identified related theory, not this precise parity-conditioned estimate; priority provisional. No unrestricted endpoint claim or new Lean.
+
+## 2026-12-30 — Branch-resolved parity rigidity
+
+[Supplement](branch-parity-projector-rigidity/PRIORITY.md) subtracts actual outside-pair energy from the projector-row budget, derives a branch-resolved exact finite polytope certificate and localized ensemble necessity. Prior Pauli geometry and existing projector and witness reductions credited, priority provisional. The unrestricted endpoint PC-91399 remains open; problem-proposer acceptance is not solution acceptance.

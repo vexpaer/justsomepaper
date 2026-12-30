@@ -90,3 +90,6 @@ name = "BranchParityRigidity"
 
 [[lean_lib]]
 name = "PrincipalAngleRigidity"
+
+[[lean_lib]]
+name = "TransitionSectorRigidity"

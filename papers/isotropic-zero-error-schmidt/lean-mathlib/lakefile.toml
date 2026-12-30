@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity"]
 
 [[require]]
 name = "mathlib"
@@ -84,3 +84,6 @@ name = "ParityConditionedRigidity"
 
 [[lean_lib]]
 name = "CorrelatedDephasing"
+
+[[lean_lib]]
+name = "BranchParityRigidity"

@@ -1326,35 +1326,11 @@ private lemma card_filter_weight_zero_one (σ : Equiv.Perm (Fin 4)) :
      simp only [Equiv.symm_apply_apply, Fintype.sum_bool]
      rfl)
 
-/-- Hypercube `[0, 1]¹⁶` sum-5 bound: `∑_{k=0}^3 (∑_x (-1)^{x_k} d_x)² ≤ 36`. -/
-private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
-    (hd0 : ∀ x, 0 ≤ d x) (hd1 : ∀ x, d x ≤ 1) (hsum : ∑ x : Q4, d x = 5) :
-    ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) ^ 2 ≤ 36 := by
-  let flip : Q4 := fun k => decide ((∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) < 0)
-  let e : Q4 ≃ Q4 :=
-    { toFun := fun x k => xor (x k) (flip k)
-      invFun := fun x k => xor (x k) (flip k)
-      left_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl
-      right_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl }
-  let d' : Q4 → ℝ := fun x => d (e x)
-  have hd'0 : ∀ x, 0 ≤ d' x := fun x => hd0 (e x)
-  have hd'1 : ∀ x, d' x ≤ 1 := fun x => hd1 (e x)
-  have hsum' : ∑ x : Q4, d' x = 5 := (Fintype.sum_equiv e _ _ (fun _ => rfl)).trans hsum
-  have hsq_eq : ∀ k : Fin 4,
-      (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) ^ 2 =
-        (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x) ^ 2 := by
-    intro k
-    have h1 : ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x =
-        (if flip k then (-1 : ℝ) else 1) *
-          ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x := by
-      rw [Finset.mul_sum]
-      refine Fintype.sum_equiv e _ _ fun x => ?_
-      change (if x k then (-1 : ℝ) else 1) * d (e x) =
-        (if flip k then (-1 : ℝ) else 1) * ((if xor (x k) (flip k) then (-1 : ℝ) else 1) * d (e x))
-      cases x k <;> cases flip k <;> simp
-    rw [h1, mul_pow]
-    cases flip k <;> norm_num
-  simp_rw [hsq_eq]
+/-- Hypercube `[0, 1]¹⁶` sum-5 bound with non-negative site magnetizations. -/
+private lemma diag_polytope_nonneg_A1_le_36 (d' : Q4 → ℝ)
+    (hd'0 : ∀ x, 0 ≤ d' x) (hd'1 : ∀ x, d' x ≤ 1) (hsum' : ∑ x : Q4, d' x = 5)
+    (hnonneg_all : ∀ k : Fin 4, 0 ≤ ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x) :
+    ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x) ^ 2 ≤ 36 := by
   let m : Fin 4 → ℝ := fun k => ∑ x : Q4, (if x k then (1 : ℝ) else 0) * d' x
   have hs_eq_m : ∀ k : Fin 4,
       ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x = 5 - 2 * m k := by
@@ -1372,25 +1348,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
     Finset.sum_nonneg fun x _ => mul_nonneg (by split_ifs <;> norm_num) (hd'0 x)
   have hm_le : ∀ k : Fin 4, m k ≤ 5 / 2 := by
     intro k
-    have hnonneg : 0 ≤ ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x := by
-      have h1 : ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x =
-          (if flip k then (-1 : ℝ) else 1) *
-            ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x := by
-        rw [Finset.mul_sum]
-        refine Fintype.sum_equiv e _ _ fun x => ?_
-        change (if x k then (-1 : ℝ) else 1) * d (e x) =
-          (if flip k then (-1 : ℝ) else 1) * ((if xor (x k) (flip k) then (-1 : ℝ) else 1) * d (e x))
-        cases x k <;> cases flip k <;> simp
-      rw [h1]
-      by_cases hneg : ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x < 0
-      · have hfk : flip k = true := decide_eq_true hneg
-        rw [hfk]
-        simp only [↓reduceIte, neg_mul, one_mul]
-        linarith
-      · have hfk : flip k = false := decide_eq_false hneg
-        rw [hfk]
-        simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
-        linarith
+    have hnonneg := hnonneg_all k
     rw [hs_eq_m] at hnonneg
     linarith
   let σ : Equiv.Perm (Fin 4) := Tuple.sort m
@@ -1493,11 +1451,13 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
           (if x (σ 2) then (1 : ℝ) else 0) * d' x +
           (if x (σ 3) then (1 : ℝ) else 0) * d' x := by
         intro x
-        simp only [wt]
-        cases x (σ 0) <;> cases x (σ 1) <;> cases x (σ 2) <;> cases x (σ 3) <;>
-          simp <;> ring
+        simp only [wt, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+        have hb : ∀ b : Bool, ((if b then (1 : ℕ) else 0 : ℕ) : ℝ) = if b then 1 else 0 :=
+          fun b => by cases b <;> simp
+        rw [hb, hb, hb, hb]
+        ring
       simp_rw [hcast, Finset.sum_add_distrib, ← Finset.mul_sum]
-      rfl
+      simp only [m]
     rw [hS0, hS1, hwt_eq] at htot
     linarith
   have hperm : ∑ k : Fin 4, (5 - 2 * m k) ^ 2 =
@@ -1507,6 +1467,42 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
   rw [hperm]
   exact sorted_marginals_quad_le_36 (m (σ 0)) (m (σ 1)) (m (σ 2)) (m (σ 3))
     (hm_nonneg (σ 0)) hm01 hm12 hm23 (hm_le (σ 3)) hc1_sum hc2_sum hc3_sum
+
+/-- Hypercube `[0, 1]¹⁶` sum-5 bound: `∑_{k=0}^3 (∑_x (-1)^{x_k} d_x)² ≤ 36`. -/
+private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
+    (hd0 : ∀ x, 0 ≤ d x) (hd1 : ∀ x, d x ≤ 1) (hsum : ∑ x : Q4, d x = 5) :
+    ∑ k : Fin 4, (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) ^ 2 ≤ 36 := by
+  let flip : Q4 := fun k => decide ((∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) < 0)
+  let e : Q4 ≃ Q4 :=
+    { toFun := fun x k => xor (x k) (flip k)
+      invFun := fun x k => xor (x k) (flip k)
+      left_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl
+      right_inv := fun x => funext fun k => by dsimp only; cases x k <;> cases flip k <;> rfl }
+  let d' : Q4 → ℝ := fun x => d (e x)
+  have h1 : ∀ k : Fin 4, ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x =
+      (if flip k then (-1 : ℝ) else 1) *
+        ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x := by
+    intro k
+    rw [Finset.mul_sum]
+    refine Fintype.sum_equiv e _ _ fun x => ?_
+    change (if x k then (-1 : ℝ) else 1) * d (e x) =
+      (if flip k then (-1 : ℝ) else 1) * ((if xor (x k) (flip k) then (-1 : ℝ) else 1) * d (e x))
+    cases x k <;> cases flip k <;> simp
+  have hsq_eq : ∀ k : Fin 4,
+      (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x) ^ 2 =
+        (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d' x) ^ 2 := by
+    intro k
+    rw [h1 k, mul_pow]
+    cases flip k <;> norm_num
+  simp_rw [hsq_eq]
+  refine diag_polytope_nonneg_A1_le_36 d' (fun x => hd0 (e x)) (fun x => hd1 (e x))
+    ((Fintype.sum_equiv e _ _ (fun _ => rfl)).trans hsum) (fun k => ?_)
+  rw [h1 k]
+  by_cases hneg : ∑ x : Q4, (if x k then (-1 : ℝ) else 1) * d x < 0
+  · have hfk : flip k = true := decide_eq_true hneg
+    rw [hfk]; simp only [↓reduceIte, neg_mul, one_mul]; linarith
+  · have hfk : flip k = false := decide_eq_false hneg
+    rw [hfk]; simp only [Bool.false_eq_true, ↓reduceIte, one_mul]; linarith
 
 /-- Explicit single-qubit `2 × 2` unitary `U` satisfying
 `Uᴴ * Z * U = nx • X + ny • Y + nz • Z` for any unit vector `(nx, ny, nz) ∈ ℝ³`. -/
@@ -1797,6 +1793,33 @@ private lemma exists_unitary_for_bloch_vec (x y z : ℝ) :
     simp only [Complex.ofReal_div]
     rw [mul_div_cancel₀ _ hrne, mul_div_cancel₀ _ hrne, mul_div_cancel₀ _ hrne]
 
+private lemma proj_diag_nonneg (P' : M4) (hP'H : P'ᴴ = P') (hP'2 : P' * P' = P') (x : Q4) :
+    0 ≤ (P' x x).re := by
+  have h : P' x x = ∑ y : Q4, ((‖P' y x‖ ^ 2 : ℝ) : ℂ) := by
+    have h1 := congr_fun (congr_fun hP'2 x) x
+    rw [← h1]
+    simp only [Matrix.mul_apply]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    have hxy : P' x y = star (P' y x) := by
+      have := congr_fun (congr_fun hP'H x) y
+      simpa [Matrix.conjTranspose_apply] using this.symm
+    rw [hxy, star_mul_self_eq_norm_sq]
+  rw [h, Complex.re_sum]
+  exact Finset.sum_nonneg fun y _ => by rw [Complex.ofReal_re]; exact sq_nonneg _
+
+private lemma proj_diag_le_one (P' : M4) (hP'H : P'ᴴ = P') (hP'2 : P' * P' = P') (x : Q4) :
+    (P' x x).re ≤ 1 := by
+  have hQ'H : (1 - P')ᴴ = 1 - P' := by simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hP'H]
+  have hQ'2 : (1 - P') * (1 - P') = 1 - P' := by simp [mul_sub, sub_mul, hP'2]
+  have hnn : 0 ≤ ((1 - P') x x).re := proj_diag_nonneg (1 - P') hQ'H hQ'2 x
+  have hQxx : ((1 - P') x x).re = 1 - (P' x x).re := by simp
+  linarith
+
+private lemma proj_diag_sum (P' : M4) (hP'tr : P'.trace = 5) :
+    ∑ x : Q4, (P' x x).re = 5 := by
+  have h := congrArg Complex.re hP'tr
+  simpa [Matrix.trace, Matrix.diag_apply, Complex.re_sum] using h
+
 /-- **Theorem (Universal `A₁(P) ≤ 36` on arbitrary complex rank-five projections & sharpness)**:
 Every complex orthogonal projection `P ∈ M₁₆(ℂ)` of trace `5` obeys `A₁(P) ≤ 36`,
 attained sharply with `A₁(P₀) = 36` on the diagonal 5-element support
@@ -1841,41 +1864,9 @@ private lemma universal_rank5_A1_le_36_upper :
         _ = ((Uᴴ * U) * P).trace := by rw [Matrix.mul_assoc]
         _ = P.trace := by rw [hUhU, one_mul]
         _ = 5 := hPtr
-    have hd0 : ∀ x : Q4, 0 ≤ (P' x x).re := by
-      intro x
-      have h : P' x x = ∑ y : Q4, ((‖P' y x‖ ^ 2 : ℝ) : ℂ) := by
-        have h1 := congr_fun (congr_fun hP'2 x) x
-        rw [← h1]
-        simp only [Matrix.mul_apply]
-        refine Finset.sum_congr rfl fun y _ => ?_
-        have hxy : P' x y = star (P' y x) := by
-          have := congr_fun (congr_fun hP'H x) y
-          simpa [Matrix.conjTranspose_apply] using this.symm
-        rw [hxy, star_mul_self_eq_norm_sq]
-      rw [h, Complex.re_sum]
-      exact Finset.sum_nonneg fun y _ => by rw [Complex.ofReal_re]; exact sq_nonneg _
-    have hd1 : ∀ x : Q4, (P' x x).re ≤ 1 := by
-      intro x
-      let Q' : M4 := 1 - P'
-      have hQ'H : Q'ᴴ = Q' := by simp [Q', Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hP'H]
-      have hQ'2 : Q' * Q' = Q' := by simp [Q', mul_sub, sub_mul, hP'2]
-      have h : Q' x x = ∑ y : Q4, ((‖Q' y x‖ ^ 2 : ℝ) : ℂ) := by
-        have h1 := congr_fun (congr_fun hQ'2 x) x
-        rw [← h1]
-        simp only [Matrix.mul_apply]
-        refine Finset.sum_congr rfl fun y _ => ?_
-        have hxy : Q' x y = star (Q' y x) := by
-          have := congr_fun (congr_fun hQ'H x) y
-          simpa [Matrix.conjTranspose_apply] using this.symm
-        rw [hxy, star_mul_self_eq_norm_sq]
-      have hnn : 0 ≤ (Q' x x).re := by
-        rw [h, Complex.re_sum]
-        exact Finset.sum_nonneg fun y _ => by rw [Complex.ofReal_re]; exact sq_nonneg _
-      have hQxx : (Q' x x).re = 1 - (P' x x).re := by simp [Q']
-      linarith
-    have hdsum : ∑ x : Q4, (P' x x).re = 5 := by
-      have h := congrArg Complex.re hP'tr
-      simpa [Matrix.trace, Matrix.diag_apply, Complex.re_sum] using h
+    have hd0 : ∀ x : Q4, 0 ≤ (P' x x).re := proj_diag_nonneg P' hP'H hP'2
+    have hd1 : ∀ x : Q4, (P' x x).re ≤ 1 := proj_diag_le_one P' hP'H hP'2
+    have hdsum : ∑ x : Q4, (P' x x).re = 5 := proj_diag_sum P' hP'tr
     have hsite_sq : ∀ k : Fin 4, r k ^ 2 ≤ ((pauliSite k 3 * P').trace).re ^ 2 := by
       intro k
       by_cases hr0 : r k = 0
@@ -1980,7 +1971,7 @@ private lemma universal_rank5_A1_le_36_sharp :
         · simp [hxz]
     have hScard : (∑ x : Q4, if S x = true then (1 : ℕ) else 0) = 5 := by
       rw [sum_Q4]
-      simp only [Fintype.sum_bool]
+      simp only [Fintype.sum_bool, S, wt4, vec4]
       rfl
     have hP₀tr : P₀.trace = 5 := by
       rw [Matrix.trace]
@@ -2018,7 +2009,7 @@ private lemma universal_rank5_A1_le_36_sharp :
         simp_rw [hdiag_re]
         have hsum_k : (∑ x : Q4, if S x = true then (if x k then (-1 : ℤ) else 1) else 0) = 3 := by
           rw [sum_Q4]
-          fin_cases k <;> (simp only [Fintype.sum_bool]; rfl)
+          fin_cases k <;> (simp only [Fintype.sum_bool, S, wt4, vec4]; rfl)
         have hcast : (∑ x : Q4, (if x k then (-1 : ℝ) else 1) * (if S x = true then 1 else 0)) =
             ((∑ x : Q4, if S x = true then (if x k then (-1 : ℤ) else 1) else 0 : ℤ) : ℝ) := by
           push_cast

@@ -221,10 +221,14 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         have hx0 : x 0 = false := (Finset.mem_filter.mp hx).2
         have : ∀ b1 b2 b3 : Bool, ∃ i : Fin 8, base8 i = ![false, b1, b2, b3] := by
           intro b1 b2 b3; cases b1 <;> cases b2 <;> cases b3
-          · exact ⟨0, by decide⟩; · exact ⟨1, by decide⟩
-          · exact ⟨2, by decide⟩; · exact ⟨3, by decide⟩
-          · exact ⟨4, by decide⟩; · exact ⟨5, by decide⟩
-          · exact ⟨6, by decide⟩; · exact ⟨7, by decide⟩
+          · exact ⟨0, by decide⟩
+          · exact ⟨1, by decide⟩
+          · exact ⟨2, by decide⟩
+          · exact ⟨3, by decide⟩
+          · exact ⟨4, by decide⟩
+          · exact ⟨5, by decide⟩
+          · exact ⟨6, by decide⟩
+          · exact ⟨7, by decide⟩
         obtain ⟨i, hi⟩ := this (x 1) (x 2) (x 3)
         exact ⟨i, Finset.mem_univ i, by rw [hi]; ext k; fin_cases k <;> simp [hx0]⟩
     have hsumT : ∑ x ∈ Finset.univ.filter (fun x : Q4 => ¬ x 0 = false),
@@ -233,16 +237,23 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
           ∏ k ∈ S_sites, zVec (base8 i) k) := by
       refine (Finset.sum_bij (fun i _ => compl4 (base8 i)) ?_ ?_ ?_ ?_).symm
       · intro i _; fin_cases i <;> decide
-      · intro a _ b _ h; fin_cases a <;> fin_cases b <;> simp [base8, compl4] at h ⊢
+      · intro a _ b _ h
+        have h' : base8 a = base8 b := by
+          ext k; have hk := congr_fun h k; simpa [compl4] using hk
+        fin_cases a <;> fin_cases b <;> first | rfl | exact absurd h' (by decide)
       · intro x hx
         have hx0 : x 0 = true := by
           have := (Finset.mem_filter.mp hx).2; cases h0 : x 0 <;> simp_all
         have : ∀ b1 b2 b3 : Bool, ∃ i : Fin 8, compl4 (base8 i) = ![true, b1, b2, b3] := by
           intro b1 b2 b3; cases b1 <;> cases b2 <;> cases b3
-          · exact ⟨7, by decide⟩; · exact ⟨6, by decide⟩
-          · exact ⟨5, by decide⟩; · exact ⟨4, by decide⟩
-          · exact ⟨3, by decide⟩; · exact ⟨2, by decide⟩
-          · exact ⟨1, by decide⟩; · exact ⟨0, by decide⟩
+          · exact ⟨7, by decide⟩
+          · exact ⟨6, by decide⟩
+          · exact ⟨5, by decide⟩
+          · exact ⟨4, by decide⟩
+          · exact ⟨3, by decide⟩
+          · exact ⟨2, by decide⟩
+          · exact ⟨1, by decide⟩
+          · exact ⟨0, by decide⟩
         obtain ⟨i, hi⟩ := this (x 1) (x 2) (x 3)
         exact ⟨i, Finset.mem_univ i, by rw [hi]; ext k; fin_cases k <;> simp [hx0]⟩
       · intro i _; rw [hcompl_prod]; ring
@@ -257,17 +268,6 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
       8 * ∑ i : Fin 8, d i ^ 2 := by
     have hsq : ∀ i : Fin 8, sgnDiff i ^ 2 = d i ^ 2 := fun i => by simp [d, sgnDiff, sq_abs]
     simp_rw [← hsq]
-    simp only [Fin.sum_univ_four, Fin.sum_univ_eight, base8, zVec]
-    have hprod_eval : ∀ (i : Fin 8) (k : Fin 4),
-        ∏ j ∈ Finset.univ.erase k, zVec (base8 i) j =
-        (∏ j : Fin 4, zVec (base8 i) j) * zVec (base8 i) k := by
-      intro i k
-      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k)]
-      have hzk2 : zVec (base8 i) k * zVec (base8 i) k = 1 := by
-        cases base8 i k <;> simp [zVec]
-      linear_combination (∏ j ∈ Finset.univ.erase k, zVec (base8 i) j) * hzk2
-    -- Simplify explicitly using Fin.sum_univ_four and Fin.sum_univ_eight + ring!
-    -- Rewrite each ∏_{j ∈ univ.erase k} directly by Finset.prod_erase
     have he0 : ∀ f : Fin 4 → ℝ, ∏ j ∈ Finset.univ.erase (0 : Fin 4), f j = f 1 * f 2 * f 3 := by
       intro f; have : Finset.univ.erase (0 : Fin 4) = {1, 2, 3} := by decide
       rw [this]; simp [mul_assoc]
@@ -280,28 +280,33 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     have he3 : ∀ f : Fin 4 → ℝ, ∏ j ∈ Finset.univ.erase (3 : Fin 4), f j = f 0 * f 1 * f 2 := by
       intro f; have : Finset.univ.erase (3 : Fin 4) = {0, 1, 2} := by decide
       rw [this]; simp [mul_assoc]
-    simp only [he0, he1, he2, he3, base8, zVec, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val]
+    have hb0 : base8 0 = ![false, false, false, false] := by decide
+    have hb1 : base8 1 = ![false, false, false, true] := by decide
+    have hb2 : base8 2 = ![false, false, true, false] := by decide
+    have hb3 : base8 3 = ![false, false, true, true] := by decide
+    have hb4 : base8 4 = ![false, true, false, false] := by decide
+    have hb5 : base8 5 = ![false, true, false, true] := by decide
+    have hb6 : base8 6 = ![false, true, true, false] := by decide
+    have hb7 : base8 7 = ![false, true, true, true] := by decide
+    have hq3 : ∀ (a b c d : Bool), (![a, b, c, d] : Q4) 3 = d := fun _ _ _ _ => rfl
+    simp only [Fin.sum_univ_four, Fin.sum_univ_eight, he0, he1, he2, he3,
+      hb0, hb1, hb2, hb3, hb4, hb5, hb6, hb7, zVec,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hq3,
+      Bool.false_eq_true, ↓reduceIte]
     ring
   -- Connect A_sec 1 P and A_sec 3 P to the two sums!
+  have hpauli4_eq : ∀ w : W4, pauli4 w = pauliN 4 w := fun _ => rfl
   have hA1_eq : A_sec 1 P = ∑ k : Fin 4, (∑ i : Fin 8, sgnDiff i * zVec (base8 i) k) ^ 2 := by
     have hA1N : A_sec 1 P = A_secN 4 1 P := by
       unfold A_sec A_secN
       refine Finset.sum_congr rfl fun w _ => ?_
-      have htr : hsInner (pauli4 w) P = (P * pauliN 4 w).trace := by
-        unfold hsInner
-        have h1 : ∑ x : Q4, ∑ y : Q4, star (pauli4 w x y) * P x y = ((pauli4 w)ᴴ * P).trace := by
-          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-          rw [Finset.sum_comm]
-        rw [h1, show pauli4 w = pauliN 4 w from rfl, pauliN_herm, Matrix.trace_mul_comm]
-      rw [htr]
+      rw [hpauli4_eq w, Matrix.trace_mul_comm]
     rw [hA1N]
     unfold A_secN
     let WZ1 : Finset W4 := Finset.univ.image (fun k : Fin 4 => Function.update (fun _ => 0) k 3)
     have hsub : WZ1 ⊆ Finset.univ.filter (fun w : W4 => pauliWeightN 4 w = 1) := by
       intro w hw
       rcases Finset.mem_image.mp hw with ⟨k, _, rfl⟩
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, pauliWeightN]
       fin_cases k <;> decide
     have hzero_out : ∀ w ∈ Finset.univ.filter (fun w : W4 => pauliWeightN 4 w = 1),
         w ∉ WZ1 → ‖(P * pauliN 4 w).trace‖ ^ 2 = 0 := by
@@ -356,19 +361,12 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     have hsub : WZ3 ⊆ Finset.univ.filter (fun w : W4 => pauliWeight w = 3) := by
       intro w hw
       rcases Finset.mem_image.mp hw with ⟨k, _, rfl⟩
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, pauliWeight]
       fin_cases k <;> decide
-    have hsum_WZ3 : ∑ w ∈ WZ3, ‖hsInner (pauli4 w) P‖ ^ 2 =
+    have hsum_WZ3 : ∑ w ∈ WZ3, ‖(pauli4 w * P).trace‖ ^ 2 =
         ∑ k : Fin 4, (∑ i : Fin 8, sgnDiff i * ∏ j ∈ Finset.univ.erase k, zVec (base8 i) j) ^ 2 := by
       rw [Finset.sum_image]
       · refine Finset.sum_congr rfl fun k _ => ?_
         let w : W4 := fun j => if j ∈ Finset.univ.erase k then 3 else 0
-        have htr : hsInner (pauli4 w) P = (P * pauli4 w).trace := by
-          unfold hsInner
-          have h1 : ∑ x : Q4, ∑ y : Q4, star (pauli4 w x y) * P x y = ((pauli4 w)ᴴ * P).trace := by
-            simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-            rw [Finset.sum_comm]
-          rw [h1, show pauli4 w = pauliN 4 w from rfl, pauliN_herm, Matrix.trace_mul_comm]
         have hodd3 : Odd (Finset.univ.erase k : Finset (Fin 4)).card := by
           have : (Finset.univ.erase k : Finset (Fin 4)).card = 3 := by fin_cases k <;> decide
           rw [this]; exact ⟨1, rfl⟩
@@ -376,11 +374,11 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         have him0 : ((P * pauli4 w).trace).im = 0 := by
           have hconj : star ((P * pauli4 w).trace) = (P * pauli4 w).trace := by
             rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul,
-              show pauli4 w = pauliN 4 w from rfl, pauliN_herm, hPH, Matrix.trace_mul_comm]
+              hpauli4_eq w, pauliN_herm, hPH, Matrix.trace_mul_comm]
           have him := congrArg Complex.im hconj
           simp only [Complex.star_def, Complex.conj_im] at him
           linarith
-        rw [htr, Complex.sq_norm, Complex.normSq_apply, him0]
+        rw [Matrix.trace_mul_comm, Complex.sq_norm, Complex.normSq_apply, him0]
         simpa [w] using congrArg (fun x : ℝ => x ^ 2) htr_re
       · intro a _ b _ h
         by_contra hne
@@ -442,7 +440,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     intro x
     have h1PH : (1 - P)ᴴ = 1 - P := by simp [hPH]
     have h1P2 : (1 - P) * (1 - P) = 1 - P := by
-      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel
+      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel
     have h1 : (1 - P) x x = ∑ y : Q4, star ((1 - P) y x) * (1 - P) y x := by
       have hsq := congr_fun (congr_fun h1P2 x) x
       rw [Matrix.mul_apply] at hsq
@@ -467,7 +465,9 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
   rcases hperm with ⟨π, sgn, hsgn, hm0, hm1, hm2, hm3⟩
   let bitOf : ℝ → Bool := fun c => if c = 1 then false else true
   have hbit : ∀ k, (if bitOf (sgn k) then (-1 : ℝ) else 1) = sgn k := fun k => by
-    rcases hsgn k with h | h <;> simp [bitOf, h]
+    rcases hsgn k with h | h
+    · simp [bitOf, h]
+    · simp [bitOf, h]; norm_num
   let e : Q4 ≃ Q4 :=
     { toFun := fun x k => xor (x (π k)) (bitOf (sgn k))
       invFun := fun y k => xor (y (π.symm k)) (bitOf (sgn (π.symm k)))
@@ -498,7 +498,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
               pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) (π k) 3 j) (x j) (x j) = 1 :=
             Finset.prod_eq_one fun j hj => by
               rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]; simp [pauli1]
-          rw [hrest, mul_one]; cases x (π k) <;> simp [pauli1, zVec]
+          rw [hrest, mul_one]; cases hx : x (π k) <;> simp [pauli1, zVec, hx]
         rw [hpk]; simp
       · intro y _ hyx
         have h0 : pauliSiteN 4 (π k) 3 y x = 0 := by
@@ -508,8 +508,8 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
           unfold pauliSiteN pauliN
           refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
           by_cases hjk : j = π k
-          · subst hjk; rw [Function.update_self]
-            cases hy : y j <;> cases hx : x j <;> simp_all [pauli1]
+          · rw [hjk, Function.update_self]; rw [hjk] at hj
+            cases hy : y (π k) <;> cases hx : x (π k) <;> simp_all [pauli1]
           · rw [Function.update_of_ne hjk]; simp [pauli1, hj]
         rw [h0, mul_zero, Complex.zero_re]
       · intro h; exact absurd (Finset.mem_univ x) h
@@ -519,8 +519,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       rw [← hbit k]
       simp only [e, Equiv.coe_fn_symm_mk, Equiv.symm_apply_apply, zVec]
       cases y k <;> cases bitOf (sgn k) <;> simp
-    simp only [p]; linarith [mul_comm (P (e.symm y) (e.symm y)).re (zVec (e.symm y) (π k)),
-      mul_assoc (sgn k) (P (e.symm y) (e.symm y)).re (zVec (e.symm y) (π k))]
+    simp only [p]; rw [← hz]; ring
   rw [htrace_site 0] at hm0
   rw [htrace_site 1] at hm1
   rw [htrace_site 2] at hm2
@@ -530,7 +529,7 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
   have hb1 : m0 ≤ 5 := by
     rw [hm0, ← hpsum']
     refine Finset.sum_le_sum fun y _ => ?_
-    have : zVec y 0 ≤ 1 := by cases y 0 <;> simp [zVec]
+    have : zVec y 0 ≤ 1 := by cases h0 : y 0 <;> simp [zVec, h0]
     nlinarith [hp0' y]
   -- (2) m0 + m1 = ∑ p y * (z0 + z1) ≤ 8:
   --     Only 4 vertices have z0 + z1 = 2; the rest have z0 + z1 ≤ 0!
@@ -604,14 +603,9 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
       have hmem : Z4 ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = 4) := by
         simp [hZ4_wt]
       have hle_sq : ((P * pauli4 Z4).trace).re ^ 2 ≤ A_sec 4 P := by
-        have htr : hsInner (pauli4 Z4) P = (P * pauli4 Z4).trace := by
-          unfold hsInner
-          have h1 : ∑ x : Q4, ∑ y : Q4, star (pauli4 Z4 x y) * P x y = ((pauli4 Z4)ᴴ * P).trace := by
-            simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-            rw [Finset.sum_comm]
-          rw [h1, show pauli4 Z4 = pauliN 4 Z4 from rfl, pauliN_herm, Matrix.trace_mul_comm]
-        have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖hsInner (pauli4 Z4) P‖ ^ 2 := by
-          rw [htr, Complex.sq_norm, Complex.normSq_apply]; nlinarith [sq_nonneg ((P * pauli4 Z4).trace).im]
+        have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖(pauli4 Z4 * P).trace‖ ^ 2 := by
+          rw [Matrix.trace_mul_comm, Complex.sq_norm, Complex.normSq_apply]
+          nlinarith [sq_nonneg ((pauli4 Z4 * P).trace).im]
         exact le_trans hre_le (Finset.single_le_sum (fun _ _ => sq_nonneg _) hmem)
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hle_sq

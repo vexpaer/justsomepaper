@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Axis-Defect Quantization in Case II Odd Twin WH-SIC Dimensions and Unconditional Closures at A = 195 and Mersenne-Prime Twins}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Axis-Defect Quantization in Case~II ($\sigma_M = +1$) Odd Twin WH-SIC Dimensions,\\
+Unconditional $|H[2]| \mid 8$ at $A = 195$, and Unconditional $H[2] \cong C_2^2$ on Mersenne-Prime Twins}
+
+\author{Ximing Wang\\South China University of Technology}
+
+\date{December 30, 2026}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Within the following restricted class of Weyl--Heisenberg symmetric informationally complete (WH-SIC) fiducial stabilizers in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), prior Case~II rigidity results ($q = m - 1$ prime or prime power, $M = S T = m + 1$ composite) in the merged public baseline \texttt{f7f070fd} required the parity sign hypothesis $\sigma_M = -1$ so that $\rho_M$ is a scaled projector. Here we resolve the complementary parity-positive branch $\sigma_M = +1$ using an exact axis-defect quantization identity, building exclusively on the merged public baselines \texttt{63496c7a} and \texttt{f7f070fd}:
+\begin{enumerate}
+  \item \emph{Exact Axis-Defect Quantization (Theorem~\ref{thm:quant}):} On any Case~II prime-power-side odd twin $A = q M$ ($q = m - 1$ an odd prime power, $M = S T = m + 1$ composite with $E = \{I_A, g_M, g_{Sq}, g_{Tq}\} \cong C_2^2 \le H[2]$) under $\sigma_M = +1$, the negative-sign set $\mathcal{N} := \{u \in (\Z/M\Z)^2 \setminus \{0\} : s_M(u) = -1\}$ has exact size $|\mathcal{N}| = m = S T - 1$. Equating the three parity traces $\Tr(\rho_M(P_S \otimes I_T)) = \Tr(\rho_M(I_S \otimes P_T)) = \sigma_{Sq}\Tr(\rho_q P_q)$ forces a unique integer $a \ge 0$ with $(2a + 1)(S + T) - 2 \le S T - 1$ such that the two axis defect counts satisfy $n_S = (2a + 1) S - 1$ and $n_T = (2a + 1) T - 1$, locking $S_q = \sigma_{Sq} q \bigl(S + T - 2(2a + 1)\bigr) - (q + 1)$.
+  \item \emph{Projection-Order Transfer on $k = 3$ Twins (Theorem~\ref{thm:transfer}):} When $S$ and $T$ are odd prime powers ($k = 3$), free $2$-group action on $\mathcal{N}_S, \mathcal{N}_T$ forces $|\pi_S(H[2])| \mid n_S$, $|\pi_T(H[2])| \mid n_T$, and $|\pi_q(H[2])| \mid S_q$. Whenever $n_S \equiv n_T \equiv 2 \pmod 4$, $\exp(\pi_M(H[2])) = 2$ forces $H[2] = E \cong C_2^2$ exactly ($|H[2]| = 4$); whenever exactly one of $n_S, n_T$ is $2 \pmod 4$ (which holds automatically for every $q \equiv 1 \pmod 4$), the other factor $q_2 \in \{S, T\}$ satisfies $|\pi_q(H[2])| = |\pi_{q_2}(H[2])| \mid \gcd(n_{q_2}, S_q)$. Over $4 \le m \le 20{,}000$, this strictly collapses $554/1{,}050$ ($52.8\%$) $k = 3$ Case~II twins under $\sigma_M = +1$.
+  \item \emph{Unconditional Closures Removing $\sigma_M = -1$ (Corollaries~\ref{cor:a195} \&~\ref{cor:mersenne}):} Combining Theorem~\ref{thm:transfer} with \texttt{f7f070fd} eliminates the $\sigma_M$ sign hypothesis completely on:
+  (a) $A = 195 = 13 \cdot 3 \cdot 5$, proving \textbf{$|H[2]| \mid 8$ unconditionally}; and
+  (b) the parametrized Case~II family $A = p \cdot 3 \cdot T$ ($p = 3 T - 2$ prime, $T \equiv 3 \pmod 4$ an odd prime power), proving \textbf{$H[2] = E \cong C_2^2$ ($|H[2]| = 4$) unconditionally}---including $132/501$ ($26.3\%$) $k = 3$ Case~II $p \equiv 3 \pmod 4$ twins for $4 \le m \le 20{,}000$ and the Mersenne-prime twins $p = 2^r - 1$ for $r \in \{5, 7, 13, 17, 19\}$ (collapsing up to $2^{21} = 2{,}097{,}152 \to 4$ at $p = 524{,}287$).
+\end{enumerate}
+All quantization identities, Cauchy--Schwarz checks, Mersenne-prime verifications, and censuses are certified by the pure-integer, AST-audited script \texttt{verify\_round392.py}. This paper is \textbf{Unformalized} (no Lean~4 formalization) and makes no claim regarding the global Zauner or SIC existence conjectures.
+\end{abstract}
+
+\section{Context, Scope, and Credits}
+\label{sec:intro}
+
+This paper advances the classification of symplectic Clifford stabilizers $H \le \SL(2,\Z/A\Z)$ of WH-SIC fiducial vectors $|\psi\rangle \in \C^A$ in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), following Zauner~\cite{Zauner}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Bos--Waldron~\cite{BosWaldron}.
+
+Every prerequisite beyond elementary finite-group and linear-algebra facts is anchored exclusively in the merged public baselines \texttt{63496c7a} and \texttt{f7f070fd}. Recall from \texttt{63496c7a} that on any odd twin $A = (m-1)(m+1)$, both twin-side kernels satisfy $\ker(\pi_{m-1}|_{H[2]}) \le \{I_A, g_{m+1}\}$ and $\ker(\pi_{m+1}|_{H[2]}) \le \{I_A, g_{m-1}\}$, and twin-boundary $C_2^2$ subgroups $\{I_A, g_{m-1}, g_{m+1}, -I_A\}$ are unconditionally excluded from $H[2]$. For any odd prime power $q = p^e$ ($e \ge 1$), $-I_q$ is the unique involution in $\SL(2,\Z/q\Z)$: if $x = \pm I_q + p^r Y$ ($1 \le r < e$) satisfies $x^2 = I_q$, then $I_q \pm 2 p^r Y \equiv I_q \pmod{p^{r+1}}$ forces $Y \equiv 0 \pmod p$ since $p$ is odd. Consequently, Propositions~2 and~3 of \texttt{f7f070fd} hold verbatim for every odd prime power $q = p^e$:
+\begin{itemize}
+  \item on any prime-power-side odd twin $A = q M$ ($M$ composite) with $E \cong C_2^2 \le H[2]$, $\ker(\pi_q|_{H[2]}) = \{I_A, g_M\} \cong C_2$ (so $|H[2]| = 2 |\pi_q(H[2])|$), and $E = \{I_A, g_M, g_{Sq}, g_{Tq}\}$ splits $M = S \cdot T$ into coprime odd divisors $3 \le S < T$;
+  \item in the centered $E$-gauge, every Clifford stabilizer of $|\psi\rangle$ is displacement-free, with $V_M = P_S \otimes P_T \otimes I_q$, $V_{Sq} = P_S \otimes I_T \otimes P_q$, and $V_{Tq} = V_M V_{Sq} = I_S \otimes P_T \otimes P_q$; hence every $(h_S, h_T, h_q) \in H[2]$ preserves the reduced density matrices $\rho_M$ and $\rho_q$ with trivial phase.
+\end{itemize}
+In Case~II ($q = m - 1$, $M = S T = m + 1$), \texttt{f7f070fd} resolved the $\sigma_M = -1$ branch (where $\dim \Pi_M^{(-)} = m/2$ forces $\rho_M = (I_M - P_M)/m$). On the complementary branch $\sigma_M = +1$, $\dim \Pi_M^{(+)} = m/2 + 1 > m/2$, so $\rho_M$ is not forced to be a scaled projector. Here we close that gap by quantizing the negative-sign defect counts on the $S$- and $T$-axes of $(\Z/M\Z)^2$. We credit \texttt{dot} for the merged baselines \texttt{63496c7a} and \texttt{f7f070fd} and the reduced-state parity trace framework. AI assistance (Gemini) was used during mathematical exploration, verification scripting, and drafting, with all proofs and integer certificates independently audited.
+
+\section{Axis-Defect Quantization in Case~II (\texorpdfstring{$\sigma_M = +1$}{sigma\_M = +1})}
+\label{sec:quant}
+
+Throughout this section, let $A = m^2 - 1 = q M$ ($m \ge 4$ even, $q = m - 1$ an odd prime power, $M = S T = m + 1$ with coprime odd divisors $3 \le S < T$) be a Case~II odd twin with $E = \{I_A, g_M, g_{Sq}, g_{Tq}\} \cong C_2^2 \le H[2]$ in the centered $E$-gauge, and assume $V_M |\psi\rangle = +|\psi\rangle$ ($\sigma_M = +1$). Write $V_{Sq} |\psi\rangle = \sigma_{Sq} |\psi\rangle$ ($\sigma_{Sq} \in \{\pm 1\}$); then $V_{Tq} |\psi\rangle = V_M V_{Sq} |\psi\rangle = \sigma_{Sq} |\psi\rangle$ as well.
+
+\begin{theorem}[Exact Axis-Defect Quantization under $\sigma_M = +1$]
+\label{thm:quant}
+Under the Case~II $\sigma_M = +1$ hypotheses above:
+\begin{enumerate}
+  \item Every Weyl--Heisenberg expectation $\chi_M(u) := \Tr(\rho_M D^{(M)}_u)$ ($u \in (\Z/M\Z)^2 \setminus \{0\}$) and $\chi_q(v) := \Tr(\rho_q D^{(q)}_v)$ ($v \in (\Z/q\Z)^2 \setminus \{0\}$) is real, hence $\chi_M(u) = s_M(u)/m$ and $\chi_q(v) = s_q(v)/m$ with $s_M(u), s_q(v) \in \{\pm 1\}$.
+  \item The negative-sign set $\mathcal{N} := \{u \in (\Z/M\Z)^2 \setminus \{0\} : s_M(u) = -1\}$ has exact cardinality $|\mathcal{N}| = m = S T - 1$.
+  \item Define the two axis defect sets $\mathcal{N}_S := \{u_S \in (\Z/S\Z)^2 \setminus \{0\} : s_M(u_S, 0) = -1\}$ and $\mathcal{N}_T := \{u_T \in (\Z/T\Z)^2 \setminus \{0\} : s_M(0, u_T) = -1\}$, with cardinalities $n_S := |\mathcal{N}_S|$ and $n_T := |\mathcal{N}_T|$. There exists a unique integer $a \ge 0$ satisfying $(2a + 1)(S + T) - 2 \le S T - 1$ such that
+  \begin{equation}
+  \label{eq:quant}
+    n_S = (2a + 1) S - 1, \qquad
+    n_T = (2a + 1) T - 1, \qquad
+    K := S + T - 2(2a + 1),
+  \end{equation}
+  and the $q$-factor sign sum $S_q := \sum_{v \neq 0} s_q(v)$ is locked to
+  \begin{equation}
+  \label{eq:Sq}
+    S_q = \sigma_{Sq} q K - (q + 1).
+  \end{equation}
+  Moreover, $0 < K < q - 1$, and the Cauchy--Schwarz purity bound on $\Pi_M^{(+)} = (\Pi_S^{(+)} \otimes \Pi_T^{(+)}) \oplus (\Pi_S^{(-)} \otimes \Pi_T^{(-)})$ requires
+  \begin{equation}
+  \label{eq:cs}
+    (m + K)^2 d_{--} + (m - K)^2 d_{++} \le 8 m\, d_{++} d_{--},
+  \end{equation}
+  where $d_{++} = (S+1)(T+1)/4$ and $d_{--} = (S-1)(T-1)/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Because $V_M = P_M \otimes I_q$ and $V_{Sq} = P_S \otimes I_T \otimes P_q$ stabilize $|\psi\rangle$, we have $P_M \rho_M P_M = \rho_M$ and $P_q \rho_q P_q = \rho_q$. Since $P_M D^{(M)}_u P_M = D^{(M)}_{-u} = (D^{(M)}_u)^\dagger$, taking traces yields $\overline{\chi_M(u)} = \Tr(\rho_M (D^{(M)}_u)^\dagger) = \Tr(P_M \rho_M P_M D^{(M)}_u) = \chi_M(u)$; likewise $\chi_q(v) \in \mathbb{R}$. By the WH-SIC condition, $|\chi_M(u)| = |\chi_q(v)| = 1/m$, so $s_M(u), s_q(v) \in \{\pm 1\}$.
+
+(2) Since $V_M |\psi\rangle = +|\psi\rangle$, we have $\Tr(\rho_M P_M) = \langle \psi | P_M \otimes I_q | \psi \rangle = +1$. Expanding $P_M = M^{-1}\sum_u D^{(M)}_u$ gives
+\[
+  1 = \Tr(\rho_M P_M) = \frac{1}{M}\!\left(1 + \frac{1}{m}\sum_{u \neq 0} s_M(u)\right)
+  \implies \sum_{u \neq 0} s_M(u) = m(M - 1) = m^2.
+\]
+As $|(\Z/M\Z)^2 \setminus \{0\}| = M^2 - 1 = (m + 1)^2 - 1 = m^2 + 2m$, we have $(m^2 + 2m) - 2|\mathcal{N}| = m^2$, hence $|\mathcal{N}| = m = S T - 1$.
+
+(3) Because $V_{Sq} |\psi\rangle = \sigma_{Sq} |\psi\rangle$ and $V_{Tq} |\psi\rangle = \sigma_{Sq} |\psi\rangle$ with $V_{Sq}^2 = V_{Tq}^2 = I_A$,
+\[
+  \Tr\!\bigl(\rho_M (P_S \otimes I_T)\bigr)
+  = \langle \psi | (I_S \otimes I_T \otimes P_q) V_{Sq} | \psi \rangle
+  = \sigma_{Sq} \Tr(\rho_q P_q),
+\]
+and identically $\Tr(\rho_M (I_S \otimes P_T)) = \sigma_{Sq} \Tr(\rho_q P_q)$. Expanding $P_S \otimes I_T = \frac{1}{S}\sum_{u_S} D^{(S)}_{u_S} \otimes I_T$, $I_S \otimes P_T = \frac{1}{T}\sum_{u_T} I_S \otimes D^{(T)}_{u_T}$, and $P_q = \frac{1}{q}\sum_v D^{(q)}_v$, and multiplying by $m$ gives
+\[
+  \frac{m + S^2 - 1 - 2 n_S}{S}
+  = \frac{m + T^2 - 1 - 2 n_T}{T}
+  = \sigma_{Sq} \frac{m + S_q}{q}.
+\]
+Because $S, T, q$ are pairwise coprime integers, this common rational value must be an integer $K \in \Z$. Substituting $m = S T - 1$ gives $m + S^2 - 1 = S(S + T) - 2$, so $K = (S + T) - \frac{2(n_S + 1)}{S} \in \Z$; since $S$ is odd, $S \mid (n_S + 1)$. Because $s_M(-u_S, 0) = s_M(u_S, 0)$ and $S$ is odd, $u_S \mapsto -u_S$ pairs $\mathcal{N}_S$ without fixed points, so $n_S$ is even and $0 \le n_S \le S^2 - 1$. Thus $n_S + 1$ is an odd multiple of $S$ in $[1, S^2]$, i.e.\ $n_S = (2a + 1) S - 1$ for a unique integer $0 \le a \le (S - 1)/2$. Identically $n_T = (2b + 1) T - 1$ for some $0 \le b \le (T - 1)/2$. Equating $K = S + T - 2(2a + 1) = S + T - 2(2b + 1)$ forces $a = b$.
+
+Since the two punctured axes $(\Z/S\Z)^2 \setminus \{0\} \times \{0\}$ and $\{0\} \times (\Z/T\Z)^2 \setminus \{0\}$ are disjoint subsets of $(\Z/M\Z)^2 \setminus \{0\}$, we obtain $n_S + n_T = (2a + 1)(S + T) - 2 \le |\mathcal{N}| = S T - 1$. From this bound, $2(2a + 1) \le 2(ST + 1)/(S + T) < S + T$ (as $(S + T)^2 - 2(ST + 1) = S^2 + T^2 - 2 > 0$), so $0 < K \le S + T - 2 < S T - 3 = q - 1$. Equating $\sigma_{Sq}(m + S_q)/q = K$ yields~\eqref{eq:Sq}. Finally, $\rho_M$ is supported on $\Pi_M^{(+)} = (\Pi_S^{(+)} \otimes \Pi_T^{(+)}) \oplus (\Pi_S^{(-)} \otimes \Pi_T^{(-)})$ with block weights $w_\pm = (1 \pm \Tr(\rho_M(P_S \otimes I_T)))/2 = (m \pm K)/(2m)$ and purity $\Tr(\rho_M^2) = 2/m$; Cauchy--Schwarz on each block gives $w_+^2/d_{++} + w_-^2/d_{--} \le 2/m$, which clears denominators to~\eqref{eq:cs}.
+\end{proof}
+
+\section{Projection-Order Transfer and Unconditional Closures}
+\label{sec:transfer}
+
+\begin{theorem}[Projection-Order Transfer on $k = 3$ Case~II $\sigma_M = +1$ Twins]
+\label{thm:transfer}
+Under the hypotheses of Theorem~\ref{thm:quant}, suppose in addition that $S$ and $T$ are odd prime powers ($k = \omega(A) = 3$). Then:
+\begin{enumerate}
+  \item $|\pi_S(H[2])| \mid n_S$, $|\pi_T(H[2])| \mid n_T$, and $|\pi_q(H[2])| \mid S_q$.
+  \item \emph{Double-$2\pmod 4$ Rigidity:} If $n_S \equiv n_T \equiv 2 \pmod 4$, then $|\pi_S(H[2])| = |\pi_T(H[2])| = 2$ and \textbf{$H[2] = E \cong C_2^2$ exactly ($|H[2]| = 4$)}.
+  \item \emph{Single-$2\pmod 4$ Exact Transfer:} If exactly one of $n_S, n_T$ is $\equiv 2 \pmod 4$ (which holds automatically whenever $q \equiv 1 \pmod 4$), let $q_1 \in \{S, T\}$ be that factor and $q_2 \in \{S, T\}$ the other. Then $|\pi_{q_1}(H[2])| = 2$, $\ker(\pi_{q_2}|_{H[2]}) = \{I_A, g_{q_1 q}\} \cong C_2$, and
+  \begin{equation}
+  \label{eq:transfer}
+    |\pi_q(H[2])| = |\pi_{q_2}(H[2])| \;\Big|\; \gcd\!\bigl(n_{q_2},\; S_q,\; |\Syl_2(\SL(2,\Z/q_2\Z))|,\; |\Syl_2(\SL(2,\Z/q\Z))|\bigr).
+  \end{equation}
+  \item \emph{General Exponent Transfer:} In all remaining cases ($4 \mid n_S, n_T$), let $s_r := |\Syl_2(\SL(2,\Z/r\Z))|$ and $v_r := \min(v_2(n_r), v_2(s_r))$ for $r \in \{S, T\}$; then $\exp(\pi_q(H[2])) \mid 2^{\max(v_S, v_T)}$ and
+  \[ |\pi_q(H[2])| \;\Big|\; \gcd\bigl(S_q,\, 2^{\max(v_S, v_T) + 1},\, |\Syl_2(\SL(2,\Z/q\Z))|\bigr). \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In the centered $E$-gauge, every $g = (h_S, h_T, h_q) \in H[2]$ acts on $\rho_M$ by $W_{h_S} \otimes W_{h_T}$ with trivial phase, so $s_M(h_S u_S, h_T u_T) = s_M(u_S, u_T)$. Setting $u_T = 0$ shows that $\mathcal{N}_S$ is $\pi_S(H[2])$-invariant. Since $S$ is an odd prime power, $-I_S$ is the unique involution in $\SL(2,\Z/S\Z)$, so every non-identity $2$-element of $\pi_S(H[2])$ has a power equal to $-I_S$ and fixes no nonzero $u_S \in (\Z/S\Z)^2$. Thus $\pi_S(H[2])$ acts freely on $\mathcal{N}_S$, forcing $|\pi_S(H[2])| \mid n_S$. The same argument gives $|\pi_T(H[2])| \mid n_T$ and $|\pi_q(H[2])| \mid S_q$ (since $s_q$ is constant on each free $\pi_q(H[2])$-orbit).
+
+(2) If $n_S \equiv n_T \equiv 2 \pmod 4$, then $|\pi_S(H[2])| = |\pi_T(H[2])| = 2$, so $\pi_M(H[2]) \le \pi_S(H[2]) \times \pi_T(H[2]) \cong C_2^2$ has exponent $2$. If any $x \in H[2]$ had $\ord(\pi_q(x)) \ge 4$, then $y := x^{\ord(\pi_q(x))/2}$ would satisfy $\pi_q(y) = -I_q$ and $\pi_M(y) = +I_M$, i.e.\ $y = g_q \in H[2]$, contradicting \texttt{63496c7a}. Hence $\pi_q(H[2])$ has exponent $2$, so $|\pi_q(H[2])| = 2$ and $|H[2]| = 2|\pi_q(H[2])| = 4$, i.e.\ $H[2] = E \cong C_2^2$.
+
+(3) When $q \equiv 1 \pmod 4$, $S T = q + 2 \equiv 3 \pmod 4$, so $S \not\equiv T \pmod 4$, and for every odd $2a + 1$ exactly one of $n_S = (2a+1)S - 1$ and $n_T = (2a+1)T - 1$ is $\equiv 2 \pmod 4$. Let $q_1$ be that factor; by~(1), $|\pi_{q_1}(H[2])| = 2$. Consider any $x \in \ker(\pi_{q_2}|_{H[2]})$. If $\ord(\pi_q(x)) \ge 4$, then $y := x^{\ord(\pi_q(x))/2}$ has $\pi_q(y) = -I_q$, $\pi_{q_2}(y) = +I_{q_2}$, and $\pi_{q_1}(y) = +I_{q_1}$ (since $\exp(\pi_{q_1}(H[2])) = 2$), giving $y = g_q \in H[2]$, contradicting \texttt{63496c7a}. Hence $\pi_q(\ker(\pi_{q_2}|_{H[2]})) \le \{\pm I_q\}$. Moreover, $\ker(\pi_q|_{H[2]}) \cap \ker(\pi_{q_2}|_{H[2]}) = \{I_A\}$ since $\ker(\pi_q|_{H[2]}) = \{I_A, g_M\}$ and $\pi_{q_2}(g_M) = -I_{q_2} \neq +I_{q_2}$. Thus $|\ker(\pi_{q_2}|_{H[2]})| \le 2$; as $g_{q_1 q} \in E$ lies in $\ker(\pi_{q_2}|_{H[2]})$, we get $\ker(\pi_{q_2}|_{H[2]}) = \{I_A, g_{q_1 q}\} \cong C_2$ and $|\pi_q(H[2])| = |H[2]|/2 = |\pi_{q_2}(H[2])|$, yielding~\eqref{eq:transfer}.
+
+(4) Set $E_M := \max(v_S, v_T)$. By~(1), $\exp(\pi_M(H[2]))$ divides $\max(|\pi_S(H[2])|, |\pi_T(H[2])|)$, hence divides $2^{E_M}$. Any $x \in H[2]$ with $\ord(\pi_q(x)) \ge 2^{E_M + 1}$ satisfies $x^{\ord(\pi_q(x))/2} = g_q \in H[2]$, contradicting \texttt{63496c7a}. Reduction modulo the odd prime dividing $q$ is injective on $2$-subgroups because its kernel is a group of odd prime-power order. As every $2$-subgroup $G_q \le \SL(2,\Z/q\Z)$ is cyclic or generalized quaternion, $|G_q| \le 2 \exp(G_q)$ gives $|G_q| \mid 2^{E_M + 1}$.
+\end{proof}
+
+\begin{corollary}[Unconditional {$|H[2]| \mid 8$} at $A = 195 = 13 \cdot 3 \cdot 5$]
+\label{cor:a195}
+On $A = 195 = 13 \cdot 3 \cdot 5$ ($m = 14$, Case~II) with $E \cong C_2^2 \le H[2]$, we have $|H[2]| \mid 8$ \textbf{unconditionally} (for both $\sigma_{15} = -1$ and $\sigma_{15} = +1$).
+\end{corollary}
+
+\begin{proof}
+For $\sigma_{15} = -1$, \texttt{f7f070fd} (Theorem~6) proves $Q_8 \not\le \pi_{13}(H[2])$, hence $|H[2]| \mid 8$. For $\sigma_{15} = +1$, $S = 3, T = 5, m = 14$ satisfies $3(3 + 5) - 2 = 22 > 14$, so $a = 0$ is the unique admissible value in Theorem~\ref{thm:quant}(3). Thus $n_3 = 2 \equiv 2 \pmod 4$ and $n_5 = 4$; Theorem~\ref{thm:transfer}(3) yields $|\pi_{13}(H[2])| = |\pi_5(H[2])| \mid 4$, so $|H[2]| = 2 |\pi_{13}(H[2])| \mid 8$.
+\end{proof}
+
+\begin{corollary}[Parametrized Unconditional {$H[2] = E \cong C_2^2$} Family and Mersenne-Prime Twins]
+\label{cor:mersenne}
+Let $A = p \cdot 3 \cdot T$ be any $k = 3$ Case~II odd twin where $p = 3 T - 2$ is prime and $T \equiv 3 \pmod 4$ is an odd prime power (so $p \equiv 3 \pmod 4$ automatically). If $E \cong C_2^2 \le H[2]$, then \textbf{$H[2] = E \cong C_2^2$ ($|H[2]| = 4$) unconditionally} (for both $\sigma_M = -1$ and $\sigma_M = +1$). In particular, for every Mersenne prime $p = 2^r - 1$ ($r \ge 5$ odd) whose companion $T = (2^r + 1)/3$ is a prime power---including $r \in \{5, 7, 13, 17, 19\}$ ($p \in \{31, 127, 8{,}191, 131{,}071, 524{,}287\}$)---$H[2] = E \cong C_2^2$ unconditionally, collapsing $2^{r+2} \to 4$ (up to $2^{21} = 2{,}097{,}152 \to 4$ at $p = 524{,}287$).
+\end{corollary}
+
+\begin{proof}
+For $\sigma_M = -1$, \texttt{f7f070fd} (Theorem~5) proves $H[2] = E \cong C_2^2$ since $p \equiv 3 \pmod 4$. For $\sigma_M = +1$, $S = 3$ and $m = 3 T - 1$ satisfy $3(3 + T) - 2 = 3 T + 7 > 3 T - 1$, forcing $a = 0$ uniquely in Theorem~\ref{thm:quant}(3). Hence $n_3 = 2 \equiv 2 \pmod 4$ and $n_T = T - 1 \equiv 2 \pmod 4$, so Theorem~\ref{thm:transfer}(2) yields $H[2] = E \cong C_2^2$. For any Mersenne prime $p = 2^r - 1$ with $r \ge 5$ odd, $2^r + 1 \equiv 0 \pmod 3$ and $T = (2^r + 1)/3 \equiv 3 \pmod 4$; primality of $p$ and $T$ for $r \in \{5, 7, 13, 17, 19\}$ is certified in \texttt{verify\_round392.py}.
+\end{proof}
+
+We assert the formula for every parameter satisfying the primality hypotheses, not infinitude of such parameters or of the Mersenne primes. Both sign-branch closures require the stated $E\cong C_2^2$ stabilizer hypothesis.
+
+\section{Certified Pure-Integer Census and Open Frontiers}
+\label{sec:census}
+
+Table~\ref{tab:census} summarizes the deterministic pure-integer outputs of \texttt{verify\_round392.py} (AST-audited for zero floating-point or complex arithmetic; verified byte-identical across three independent runs).
+
+\begin{table}[h]
+\centering
+\caption{Certified pure-integer outputs of \texttt{verify\_round392.py} ($4 \le m \le 20{,}000$ and Mersenne-prime twins).}
+\label{tab:census}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
+\toprule
+Check / Regime & Certified Output & Key Collapse / Verification \\
+\midrule
+Check~1: $A = 195$ (uncond.) & $a = 0$ unique, $n_3 = 2, n_5 = 4$ & $|H[2]| \mid 8$ for both $\sigma_{15} = \pm 1$ \\
+Check~1: Mersenne $p = 2^r - 1$ & $r \in \{5, 7, 13, 17, 19\}$ all prime $T$ & uncond.\ $H[2] = C_2^2$: $2^{r+2} \to 4$ ($2^{21} \to 4$ at $r=19$) \\
+Check~2: $k=3$ Case~II ($\sigma_M=+1$) & $554 / 1{,}050$ ($52.8\%$) strict ($7{,}234$ $a$'s) & $133$ to $|H[2]|=4$, $235$ to $|H[2]| \mid 8$ \\
+Check~2: Uncond.\ $H[2] = C_2^2$ ($p \equiv 3 \bmod 4$) & $132 / 501$ ($26.3\%$) both $\sigma_M = \pm 1$ & max in range: $m=8{,}192, p=8{,}191$ ($2^{15} \to 4$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Remaining Open Frontiers.}
+(1) Extending projection-order transfers to $k \ge 4$ Case~II twins ($\omega(M) \ge 3$) under $\sigma_M = +1$; (2) closing $C_4$ vs.\ $C_2$ at $A = 195$ and the $24$ remaining mixed/diagonal $C_4$ subgroups at $A = 15$; (3) prime-power-side $q = p^e$ ($e \ge 2$) cyclotomic obstructions and balanced $k \ge 7$ twins ($\min(k_-, k_+) \ge 3$, starting at $m = 5{,}116$).
+
+\begin{thebibliography}{9}
+\bibitem{Zauner}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999; English translation in Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+
+\bibitem{Appleby2005}
+D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+
+\bibitem{ScottGrassl2010}
+A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+
+\bibitem{ABDF2017}
+M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+
+\bibitem{BosWaldron}
+L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A: Math.\ Theor.\ \textbf{52} (2019), 105301.
+\end{thebibliography}
+
+\end{document}

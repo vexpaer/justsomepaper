@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact Cyclic Diagonal Weil Operators and Higher-Order Sylow Collapse on p == 1 (mod 8) Odd Twin WH-SIC Dimensions}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Exact Cyclic Diagonal Weil Operators, Cyclotomic Disjointness,\\
+and Higher-Order $C_{2^r}/Q_{2^{r+1}}$ Sylow Collapse on $p \equiv 1 \pmod 8$ Odd Twin WH-SIC Dimensions}
+
+\author{Ximing Wang\\South China University of Technology}
+
+\date{December 30, 2026}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Within the restricted odd-twin stabilizer class of Weyl--Heisenberg symmetric informationally complete (WH-SIC) fiducial stabilizers in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), we give new restrictions in the complementary unbounded-Sylow prime-side regime $p \equiv 1 \pmod 8$ ($|\Syl_2(\SL(2,\F_p))| = 2^{v_2(p-1)+1} \ge 16$), building exclusively on the merged public baselines \texttt{63496c7a} (\texttt{twin-parity-and-\allowbreak two-sided-kernels}) and \texttt{f7f070fd} (\texttt{prime-side-\allowbreak cyclotomic-\allowbreak two-rigidity}):
+\begin{enumerate}
+  \item \emph{Exact Cyclic Diagonal Weil Representative and Cyclotomic Disjointness (Proposition~\ref{prop:diag-weil} \& Lemma~\ref{lem:fourier}):} Every element $h \in \SL(2,\F_p)$ of order $2^r \ge 4$ with $2^r \mid (p-1)$ is $\SL(2,\F_p)$-conjugate to $\operatorname{diag}(\lambda, \lambda^{-1})$ and has an \emph{exact linear} Clifford lift $W_h := W_g W_\lambda W_g^\dagger$ ($W_\lambda |k\rangle = |\lambda k \bmod p\rangle$) satisfying $W_h^{2^r} = I_p$, $W_h^{2^{r-1}} = P_p$, and $\Tr(W_h^j (D^{(p)}_u)^\dagger) = \omega_p^{c_{\lambda^j} q_h(u)}$ ($c_\mu = -(\mu+1)/(2(\mu-1)) \in \F_p^\times$, $q_h(u) = (g^{-1}u)_1(g^{-1}u)_2$) with zero projective phase ambiguity. Linear disjointness $\Q(\zeta_{2^r}) \cap \Q(\zeta_p) = \Q$ forces $\Tr(Q_p W_h^j) = t_0 \in \Z$ independently of $j \notin \{0, 2^{r-1}\}$, uniform level-set equidistribution $S_p \equiv N_0(h) \pmod{2^r(p-1)}$ ($|N_0(h)| \le 2(p-1)$), and exact discrete-Fourier parity-block divisibility $2^{r-1} \mid \rank(Q_p^{(-)})$ and $2^{r-1} \mid (\rank(Q_p^{(+)}) - t_0)$.
+  \item \emph{Unconditional Case~I $p \equiv 1 \pmod 8$ Collapse and $\{3,5\} \pmod 8$ Double-Kill (Theorem~\ref{thm:case1} \& Corollary~\ref{cor:35}):} For every $k \ge 3$ Case~I prime-side twin $A = p M$ ($p = m+1 \equiv 1 \pmod 8$, $M = ST$ composite) with $E \cong C_2^2 \le H[2]$, $C_{2^r} \le \pi_p(H[2])$ ($r \ge 3$) forces $t_0 = 0$, $N_0(h) = -(p-1) + \sigma_{Sp}(S+T)$, and $S \equiv \pm 1 \pmod{2^r}$, bounding $\exp(\pi_p(H[2])) \mid 2^{\min(v_2(p-1), r^*)}$ where $r^* = \max(v_2(S-1), v_2(S+1))$. Whenever $\{S, T\} \equiv \{3, 5\} \pmod 8$ ($r^* = 2$), \emph{both} $C_8$ (via $d_{++} \equiv d_{--} \equiv 2 \pmod 4$) and $Q_8$ (via the exact identity $S_p \equiv 8 \pmod{16}$ vs.\ $16 \mid S_p$) are unconditionally excluded, forcing $|\pi_p(H[2])| \mid 4$ and $|H[2]| \mid 8$. Over $4 \le m \le 20{,}000$, this strictly collapses $293/484$ ($60.5\%$) Case~I $p \equiv 1 \pmod 8$ twins and forces $|H[2]| \mid 8$ on $176/484$ (including $A = 255 = 17 \cdot 3 \cdot 5$: $2^6 \to 8$, and $m = 12{,}288, p = 12{,}289 = 3 \cdot 2^{12} + 1$: $2^{14} \to 8$, a $2048\times$ collapse).
+  \item \emph{Case~II $p \equiv 1 \pmod 8$ Higher-Order Collapse under $\sigma_M = -1$ (Theorem~\ref{thm:case2}):} For every $k \ge 3$ Case~II prime-side twin ($p = m-1 \equiv 1 \pmod 8$, $M = ST = m+1$, $\sigma_M = -1$), $C_{2^r} \le \pi_p(H[2])$ ($r \ge 3$) forces $\sigma_{Sp}(T-S) \equiv +2 \pmod{2^r}$, $t_0 = +1$, $2^{r-1} \mid \rank(Q_p^{(-)})$, and $2^{r-1} \mid (\rank(Q_p^{(+)}) - 1)$, uniquely locking $\sigma_{Sp}$ even for cyclic $C_8$ and strictly collapsing $51/465$ ($11.0\%$) Case~II twins for $4 \le m \le 20{,}000$ (up to $2^{11} \to 2^5$ at $m = 13{,}314, p = 13{,}313$).
+\end{enumerate}
+All modular exponent identities, uniqueness checks, Fourier divisibility equivalences, and censuses are certified by the pure-integer, AST-audited script \texttt{verify\_round391.py}. This paper is \textbf{Unformalized} (no Lean~4 formalization) and makes no claim regarding the global Zauner or SIC existence conjectures.
+\end{abstract}
+
+\section{Context, Scope, and Credits}
+\label{sec:intro}
+
+This paper advances the operator-algebraic and cyclotomic--Galois classification of symplectic Clifford stabilizers $H \le \SL(2,\Z/A\Z)$ of WH-SIC fiducial vectors $|\psi\rangle \in \C^A$ in odd twin dimensions $A = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), following Zauner~\cite{Zauner}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Bos--Waldron~\cite{BosWaldron}.
+
+Every prerequisite beyond standard group theory, linear algebra, and cyclotomic fields is anchored exclusively in the merged public baselines \texttt{63496c7a} and \texttt{f7f070fd}. Recall from \texttt{f7f070fd} (Propositions~2--4) that on any $k \ge 3$ prime-side odd twin $A = p M$ ($p$ an odd prime, $M$ composite) with $E \cong C_2^2 \le H[2]$:
+\begin{itemize}
+  \item $\ker(\pi_p|_{H[2]}) = \{I_A, g_M\} \cong C_2$ (hence $|H[2]| = 2 |\pi_p(H[2])|$), and $E = \{I_A, g_M, g_{Sp}, g_{Tp}\}$ splits $M = S \cdot T$ into coprime odd divisors $3 \le S < T$;
+  \item in the centered $E$-gauge, every Clifford stabilizer of $|\psi\rangle$ is displacement-free, so each lift $W_{h_p}$ of $h_p \in G_p := \pi_p(H[2])$ commutes with $\rho_p = \Tr_M(|\psi\rangle\langle\psi|)$ and $P_p$, $\chi_p(h_p u) = \chi_p(u)$ with trivial phase, and $G_p$ acts freely on $\F_p^2 \setminus \{(0,0)\}$;
+  \item in Case~I ($M = ST = m-1$, $p = m+1$, unconditional), $\sigma_M = +1$, $\rho_p = \frac{2}{m} Q_p$ for a rank-$m/2$ projector $Q_p = Q_p^{(\sigma_{Sp})} \oplus Q_p^{(-\sigma_{Sp})}$ with block ranks $d_{++} = (S+1)(T+1)/4$ and $d_{--} = (S-1)(T-1)/4$, $\chi_p(u) = s_p(u)/m$ with $s_p(u) \in \{\pm 1\}$ ($u \neq 0$), and $S_p := \sum_{u \neq 0} s_p(u) = \sigma_{Sp} p (S + T) - m$;
+  \item in Case~II ($p = m-1$, $M = ST = m+1$, under $\sigma_M = -1$), $\rho_p = \frac{2}{m} Q_p$ with block ranks $d_{+-} = (S+1)(T-1)/4$ on $\Pi_p^{(\sigma_{Sp})}$ and $d_{-+} = (S-1)(T+1)/4$ on $\Pi_p^{(-\sigma_{Sp})}$, $s_p(u) \in \{\pm 1\}$ ($u \neq 0$), and $S_p = \sigma_{Sp} p (T - S) - m$.
+\end{itemize}
+Whereas \texttt{f7f070fd} resolved all prime-side twins with $p \equiv 3 \pmod 4$ (forcing $H[2] = E \cong C_2^2$) via order-$4$ anisotropic Weil traces, the complementary regime $p \equiv 1 \pmod 8$ has unbounded ambient Sylow $2$-groups $\Syl_2(\SL(2,\F_p)) \cong Q_{2^{v_2(p-1)+1}}$ ($v_2(p-1) \ge 3$) whose order-$4$ quadratic forms are isotropic. Here we close that gap using exact linear diagonal permutation Weil operators of order $2^r \ge 8$. We credit \texttt{dot} for the merged baselines \texttt{63496c7a} and \texttt{f7f070fd}, the reduced-state parity trace locks, and the sign/convention audits preserved throughout. AI assistance (Gemini) was used during mathematical exploration, verification scripting, and drafting, with all proofs and integer certificates independently audited.
+
+\section{Exact Cyclic Diagonal Weil Operators and Fourier Multiplicity Law}
+\label{sec:diag-weil}
+
+Let $p$ be an odd prime, $\omega_p = e^{2\pi i / p}$, $\tau = \omega_p^{2^{-1} \bmod p}$, $X_p |k\rangle = |k+1 \bmod p\rangle$, $Z_p |k\rangle = \omega_p^k |k\rangle$, $D^{(p)}_{a,b} = \tau^{ab} X_p^a Z_p^b$, and $P_p |k\rangle = |-k \bmod p\rangle$. As established in \texttt{f7f070fd}, $(D^{(p)}_{a,b})^\dagger = D^{(p)}_{-a,-b} = \tau^{ab} X_p^{-a} Z_p^{-b}$ acts by $(D^{(p)}_{a,b})^\dagger |k\rangle = \tau^{ab} \omega_p^{-bk} |k - a\rangle$.
+
+\begin{proposition}[Exact Cyclic Diagonal Weil Representative and Character Formula]
+\label{prop:diag-weil}
+Let $p \equiv 1 \pmod 4$ be prime and let $h \in \SL(2,\F_p)$ have order $2^r \ge 4$ (so $2^r \mid (p-1)$). Then:
+\begin{enumerate}
+  \item There exist $\lambda \in \F_p^\times$ of exact order $2^r$ and $g \in \SL(2,\F_p)$ such that $h = g \operatorname{diag}(\lambda, \lambda^{-1}) g^{-1}$.
+  \item The permutation unitary $W_\lambda |k\rangle := |\lambda k \bmod p\rangle$ on $\C^p$ satisfies $W_\lambda D^{(p)}_{a,b} W_\lambda^\dagger = D^{(p)}_{\lambda a, \lambda^{-1} b}$ with trivial phase, $W_\lambda^{2^r} = I_p$, and $W_\lambda^{2^{r-1}} = P_p$.
+  \item For any displacement-free Clifford representative $W_g$ of $g \in \SL(2,\F_p)$, the conjugate $W_h := W_g W_\lambda W_g^\dagger$ is independent of the scalar phase of $W_g$, satisfies $W_h D^{(p)}_u W_h^\dagger = D^{(p)}_{h u}$, $W_h^{2^r} = I_p$, and $W_h^{2^{r-1}} = P_p$, and for every $j \in \{1, \dots, 2^r - 1\} \setminus \{2^{r-1}\}$ and every $u \in \F_p^2$,
+  \begin{equation}
+  \label{eq:diag-char}
+    \Tr(W_h^j) = 1,
+    \qquad
+    \Tr\!\bigl(W_h^j (D^{(p)}_u)^\dagger\bigr) = \omega_p^{c_{\lambda^j} q_h(u)},
+  \end{equation}
+  where $q_h(u) := (g^{-1} u)_1 (g^{-1} u)_2 \pmod p$ and $c_\mu := -(\mu + 1)\bigl(2(\mu - 1)\bigr)^{-1} \in \F_p^\times$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $-I_p$ is the unique involution in $\SL(2,\F_p)$, $h^{2^{r-1}} = -I_p$, so the eigenvalues $\lambda, \lambda^{-1}$ of $h$ satisfy $\lambda^{2^{r-1}} = -1$. Because $p \equiv 1 \pmod 4$, $2^r \mid (p-1)$ (otherwise $2^r \mid (p+1)$, impossible as $4 \nmid (p+1)$), so $\F_p^\times$ contains all $2^r$-th roots of unity and $\lambda \neq \lambda^{-1} \in \F_p^\times$. Thus $h$ is diagonalizable over $\F_p$: $h = \tilde{g} \operatorname{diag}(\lambda, \lambda^{-1}) \tilde{g}^{-1}$ for some $\tilde{g} \in \GL(2,\F_p)$; rescaling the first column of $\tilde{g}$ by $\det(\tilde{g})^{-1} \in \F_p^\times$ yields $g \in \SL(2,\F_p)$.
+
+(2) Direct evaluation gives $W_\lambda X_p W_\lambda^\dagger |k\rangle = W_\lambda |\lambda^{-1} k + 1\rangle = |k + \lambda\rangle = X_p^\lambda |k\rangle$ and $W_\lambda Z_p W_\lambda^\dagger |k\rangle = \omega_p^{\lambda^{-1} k} |k\rangle = Z_p^{\lambda^{-1}} |k\rangle$, hence
+\[
+  W_\lambda D^{(p)}_{a,b} W_\lambda^\dagger
+  = \tau^{ab} (X_p^\lambda)^a (Z_p^{\lambda^{-1}})^b
+  = \tau^{(\lambda a)(\lambda^{-1} b)} X_p^{\lambda a} Z_p^{\lambda^{-1} b}
+  = D^{(p)}_{\lambda a, \lambda^{-1} b}.
+\]
+Because $\lambda^{2^r} \equiv 1$ and $\lambda^{2^{r-1}} \equiv -1 \pmod p$, $W_\lambda^{2^r} = I_p$ and $W_\lambda^{2^{r-1}} |k\rangle = |-k \bmod p\rangle = P_p |k\rangle$.
+
+(3) Any scalar phase in $W_g$ cancels in $W_h = W_g W_\lambda W_g^\dagger$, and $W_h^j = W_g W_{\lambda^j} W_g^\dagger$. Let $\mu := \lambda^j$; since $j \notin \{0, 2^{r-1}\}$, $\mu \not\equiv \pm 1 \pmod p$, so $\mu - 1, \mu + 1 \in \F_p^\times$ and $c_\mu \in \F_p^\times$. The permutation $k \mapsto \mu k \bmod p$ fixes only $k = 0$, giving $\Tr(W_\mu) = 1$. For any $(a, b) \in \F_p^2$,
+\[
+  W_\mu (D^{(p)}_{a,b})^\dagger |k\rangle = \tau^{ab} \omega_p^{-bk} |\mu(k - a)\rangle.
+\]
+The diagonal entry $\langle k | W_\mu (D^{(p)}_{a,b})^\dagger | k \rangle$ is nonzero if and only if $\mu(k - a) \equiv k \pmod p$, i.e.\ $(\mu - 1) k \equiv \mu a \pmod p$, which has the unique solution $k = \mu(\mu - 1)^{-1} a \pmod p$. Hence $\Tr(W_\mu (D^{(p)}_{a,b})^\dagger) = \omega_p^e$ with
+\[
+  e \equiv 2^{-1} ab - b \cdot \mu(\mu - 1)^{-1} a
+  \equiv \frac{(\mu - 1) - 2\mu}{2(\mu - 1)} ab
+  \equiv c_\mu ab \pmod p.
+\]
+Finally, conjugating by $W_g$ yields $\Tr(W_h^j (D^{(p)}_u)^\dagger) = \Tr(W_{\lambda^j} (W_g^\dagger D^{(p)}_u W_g)^\dagger) = \Tr(W_{\lambda^j} (D^{(p)}_{g^{-1} u})^\dagger) = \omega_p^{c_{\lambda^j} q_h(u)}$.
+\end{proof}
+
+\begin{lemma}[Cyclotomic Disjointness and Exact Fourier Eigenvalue-Multiplicity Law]
+\label{lem:fourier}
+Let $A = p M$ be a $k \ge 3$ prime-side odd twin with $p \equiv 1 \pmod 4$ prime and $E \cong C_2^2 \le H[2]$ (Case~I unconditionally, or Case~II with $\sigma_M = -1$). Suppose $h \in \pi_p(H[2])$ has order $2^r \ge 4$, and define
+\[
+  N_0(h) := \sum_{\substack{u \neq 0 \\ q_h(u) \equiv 0 \pmod p}} s_p(u),
+  \qquad
+  N_k^*(h) := \sum_{\substack{u \neq 0 \\ q_h(u) \equiv k \pmod p}} s_p(u) \quad (1 \le k \le p - 1).
+\]
+Then:
+\begin{enumerate}
+  \item \emph{Uniform level-set equidistribution:} $N_1^*(h) = N_2^*(h) = \dots = N_{p-1}^*(h) =: \bar{N}^*(h)$ with $2^r \mid \bar{N}^*(h)$ and $2^r \mid N_0(h)$; moreover, if $h$ lies in a generalized quaternion subgroup $Q_{2^{r+1}} \le \pi_p(H[2])$, then $2^{r+1} \mid N_0(h)$.
+  \item \emph{Trace constancy and residue lock:} $|N_0(h)| \le 2(p - 1)$, $S_p = N_0(h) + (p - 1)\bar{N}^*(h) \equiv N_0(h) \pmod{2^r(p - 1)}$, and for every $j \in \{1, \dots, 2^r - 1\} \setminus \{2^{r-1}\}$,
+  \begin{equation}
+  \label{eq:trace-const}
+    \Tr(Q_p W_h^j) = \frac{m + N_0(h) - \bar{N}^*(h)}{2p} =: t_0 \in \Z
+  \end{equation}
+  is independent of $j$.
+  \item \emph{Exact Fourier parity-block divisibility:}
+  \begin{equation}
+  \label{eq:fourier-div}
+    2^{r-1} \;\Big|\; \rank(Q_p^{(-)})
+    \qquad \text{and} \qquad
+    2^{r-1} \;\Big|\; \bigl(\rank(Q_p^{(+)}) - t_0\bigr),
+  \end{equation}
+  with nonnegative multiplicities $m_{\mathrm{odd}} = \rank(Q_p^{(-)}) / 2^{r-1}$, $m_{\mathrm{even}\neq 0} = (\rank(Q_p^{(+)}) - t_0) / 2^{r-1}$, and $m_0 = m_{\mathrm{even}\neq 0} + t_0 \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the centered $E$-gauge (\texttt{f7f070fd}, Proposition~3), $W_h$ commutes with $Q_p$ and $P_p$. Since $W_h^{2^r} = I_p$ and $Q_p$ is an orthogonal projector, the eigenvalues of $W_h|_{\operatorname{Im}(Q_p)}$ are $2^r$-th roots of unity, so $\Tr(Q_p W_h^j) \in \Z[\zeta_{2^r}]$ for all $j$. On the other hand, expanding $Q_p = \frac{m}{2p} I_p + \frac{1}{2p}\sum_{u \neq 0} s_p(u) (D^{(p)}_u)^\dagger$ and applying~\eqref{eq:diag-char} gives, for every $j \notin \{0, 2^{r-1}\}$,
+\[
+  \Tr(Q_p W_h^j)
+  = \frac{1}{2p}\!\left(m + N_0(h) + \sum_{k=1}^{p-1} N_k^*(h)\,\omega_p^{c_{\lambda^j} k}\right)
+  \in \Q(\omega_p) = \Q(\zeta_p).
+\]
+Because $p$ is odd, $\gcd(2^r, p) = 1$, so the cyclotomic fields $\Q(\zeta_{2^r})$ and $\Q(\zeta_p)$ are linearly disjoint over $\Q$: $\Q(\zeta_{2^r}) \cap \Q(\zeta_p) = \Q$. Therefore $\Tr(Q_p W_h^j) \in \Z[\zeta_{2^r}] \cap \Q = \Z$. As $k$ runs over $\{1, \dots, p-1\}$, $c_{\lambda^j} k \bmod p$ permutes $\{1, \dots, p-1\}$ (since $c_{\lambda^j} \in \F_p^\times$). Because $\{\omega_p^1, \dots, \omega_p^{p-1}\}$ is a $\Q$-basis of $\Q(\zeta_p)$ with $\sum_{k=1}^{p-1} \omega_p^k = -1$, the sum lies in $\Q$ if and only if $N_1^*(h) = \dots = N_{p-1}^*(h) =: \bar{N}^*(h)$, in which case $\sum_{k=1}^{p-1} N_k^*(h) \omega_p^{c_{\lambda^j} k} = -\bar{N}^*(h)$, establishing~\eqref{eq:trace-const} independently of $j$.
+
+Because $q_h(h u) = (\lambda x)(\lambda^{-1} y) = q_h(u)$ and $\langle h \rangle \cong C_{2^r}$ acts freely on $\F_p^2 \setminus \{0\}$ preserving $s_p$, every level set $\{q_h(u) \equiv k \pmod p\}$ ($1 \le k \le p-1$) and each coordinate axis $\{x = 0, y \neq 0\}$, $\{y = 0, x \neq 0\}$ of $g^{-1} u$ is a disjoint union of $C_{2^r}$-orbits of size $2^r$, giving $2^r \mid \bar{N}^*(h)$, $2^r \mid N_0(h)$, and $|N_0(h)| \le 2(p-1)$. Summing $s_p(u)$ over all $u \neq 0$ gives $S_p = N_0(h) + (p-1)\bar{N}^*(h) \equiv N_0(h) \pmod{2^r(p-1)}$. If $Q_{2^{r+1}} \le \pi_p(H[2])$ contains $h$, then any $f \in Q_{2^{r+1}} \setminus \langle h \rangle$ satisfies $f h f^{-1} = h^{-1}$; hence $g^{-1} f g$ conjugates $\operatorname{diag}(\lambda, \lambda^{-1})$ to $\operatorname{diag}(\lambda^{-1}, \lambda)$ and therefore swaps the two coordinate axes, forcing the two axis sums to be equal and giving $2^{r+1} \mid N_0(h)$.
+
+Finally, let $m_t := \dim \ker(W_h|_{\operatorname{Im}(Q_p)} - \zeta_{2^r}^t I) \in \Z_{\ge 0}$ ($0 \le t < 2^r$). Using $\Tr(Q_p) = \rank(Q_p^{(+)}) + \rank(Q_p^{(-)})$, $\Tr(Q_p W_h^{2^{r-1}}) = \Tr(Q_p P_p) = \rank(Q_p^{(+)}) - \rank(Q_p^{(-)})$, and $\Tr(Q_p W_h^j) = t_0$ for all $j \notin \{0, 2^{r-1}\}$, discrete Fourier inversion on $\Z/2^r\Z$ gives
+\begin{align*}
+  2^r m_t
+  &= \sum_{j=0}^{2^r - 1} \zeta_{2^r}^{-tj} \Tr(Q_p W_h^j) \\
+  &= \bigl(\Tr(Q_p) - t_0\bigr) + (-1)^t \bigl(\Tr(Q_p P_p) - t_0\bigr) + t_0 \sum_{j=0}^{2^r - 1} \zeta_{2^r}^{-tj}.
+\end{align*}
+Evaluating $\sum_{j=0}^{2^r - 1} \zeta_{2^r}^{-tj} = 2^r \delta_{t,0}$ yields $m_t = \rank(Q_p^{(-)}) / 2^{r-1}$ for odd $t$, $m_t = (\rank(Q_p^{(+)}) - t_0)/2^{r-1}$ for nonzero even $t$, and $m_0 = (\rank(Q_p^{(+)}) - t_0)/2^{r-1} + t_0$, proving~\eqref{eq:fourier-div}.
+\end{proof}
+
+\section{Main Higher-Order Collapse Theorems on \texorpdfstring{$p \equiv 1 \pmod 8$}{p = 1 (mod 8)} Twins}
+\label{sec:main}
+
+\begin{theorem}[Unconditional Case~I $p \equiv 1 \pmod 8$ Higher-Order $C_{2^r}$ and $Q_{2^{r+1}}$ Collapse]
+\label{thm:case1}
+Let $A = m^2 - 1 = p M$ ($m \ge 4$ even, $k = \omega(A) \ge 3$, $p = m + 1 \equiv 1 \pmod 8$ prime, $M = S T$ composite) with $E = \{I_A, g_M, g_{Sp}, g_{Tp}\} \cong C_2^2 \le H[2]$, and set $r^* := \max\bigl(v_2(S - 1), v_2(S + 1)\bigr) \ge 2$. Then:
+\begin{enumerate}
+  \item For every $r \ge 3$, if $C_{2^r} \le \pi_p(H[2])$, then $2^r \mid (S + T)$, $N_0(h) = -(p - 1) + \sigma_{Sp}(S + T)$, $\bar{N}^*(h) = \sigma_{Sp}(S + T)$, $t_0 = 0$, and $2^{r-1} \mid d_{++}, d_{--}$, which holds if and only if $r \le r^*$ (equivalently $S \equiv \pm 1 \pmod{2^r}$ and $T \equiv \mp 1 \pmod{2^r}$). Consequently,
+  \[
+    \exp\!\bigl(\pi_p(H[2])\bigr) \;\Big|\; 2^{\min(v_2(p-1),\, r^*)}.
+  \]
+  \item For every $r \ge 3$, $Q_{2^{r+1}} \le \pi_p(H[2])$ additionally requires $2^{r+1} \mid \bigl(-(p - 1) + \sigma_{Sp}(S + T)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In Case~I, $S T = m - 1 = p - 2$ and $S_p = \sigma_{Sp} p (S + T) - (p - 1) = (p - 1)\bigl(\sigma_{Sp}(S + T) - 1\bigr) + \sigma_{Sp}(S + T)$, with $0 < S + T < ST + 1 = p - 1$. By Lemma~\ref{lem:fourier}(2), $N_0(h) \equiv S_p \pmod{2^r(p - 1)}$, so $N_0(h) = c(p - 1) + \sigma_{Sp}(S + T)$ for some integer $c \equiv \sigma_{Sp}(S + T) - 1 \pmod{2^r}$. Since $|N_0(h)| \le 2(p - 1)$ and $0 < |\sigma_{Sp}(S + T)| < p - 1$, we must have $c \in \{-2, -1, 0, 1, 2\}$; moreover, $S + T$ is even, so $c \equiv \sigma_{Sp}(S + T) - 1$ is odd, forcing $c \in \{-1, +1\}$ (and if $c = +1$, then $\sigma_{Sp}(S + T) \equiv +2 \pmod{2^r}$).
+
+Suppose $c = +1$, so $S + T \equiv \pm 2 \pmod{2^r}$. Because $2^r \mid (p - 1)$ and $ST = p - 2 \equiv -1 \pmod{2^r}$, substituting $T \equiv \pm 2 - S$ yields $-1 \equiv \pm 2 S - S^2 \pmod{2^r}$, i.e.\ $(S \mp 1)^2 \equiv 2 \pmod{2^r}$, which is impossible for $r \ge 2$ because $S \mp 1$ is even and $(S \mp 1)^2 \equiv 0 \pmod 4$. Therefore $c = -1$ is uniquely forced! This gives $2^r \mid (S + T)$, $N_0(h) = -(p - 1) + \sigma_{Sp}(S + T)$, $\bar{N}^*(h) = (S_p - N_0(h))/(p - 1) = \sigma_{Sp}(S + T)$, and
+\[
+  t_0 = \frac{(p - 1) + \bigl(-(p - 1) + \sigma_{Sp}(S + T)\bigr) - \sigma_{Sp}(S + T)}{2p} = 0.
+\]
+By Lemma~\ref{lem:fourier}(3), $2^{r-1} \mid d_{++} = (S+1)(T+1)/4$ and $2^{r-1} \mid d_{--} = (S-1)(T-1)/4$. Since $ST \equiv -1 \pmod{2^r}$ and $r \ge 3$, one of $S, T$ is $1 \pmod 4$ and the other is $3 \pmod 4$. Without loss of generality let $S \equiv 1 \pmod 4$, $T \equiv 3 \pmod 4$; then $v_2(S+1) = v_2(T-1) = 1$, so $v_2(d_{--}) = v_2(S - 1) - 1$ and $v_2(d_{++}) = v_2(T + 1) - 1$. Thus $2^{r-1} \mid d_{++}, d_{--}$ holds if and only if $v_2(S - 1) \ge r$ and $v_2(T + 1) \ge r$, i.e.\ $r \le r^*$ (since $ST \equiv -1 \pmod{2^r}$ makes $S \equiv 1 \pmod{2^r} \iff T \equiv -1 \pmod{2^r}$).
+
+(2) Immediate from Lemma~\ref{lem:fourier}(1) applied to $N_0(h) = -(p - 1) + \sigma_{Sp}(S + T)$.
+\end{proof}
+
+\begin{corollary}[Universal $\{3, 5\} \pmod 8$ Double-Kill to {$|H[2]| \mid 8$}]
+\label{cor:35}
+Under the hypotheses of Theorem~\ref{thm:case1}, whenever $\{S, T\} \equiv \{3, 5\} \pmod 8$ (i.e.\ $r^* = 2$), \emph{both} $C_8 \not\le \pi_p(H[2])$ and $Q_8 \not\le \pi_p(H[2])$ hold unconditionally. Consequently, $|\pi_p(H[2])| \mid 4$ and $|H[2]| \mid 8$.
+\end{corollary}
+
+\begin{proof}
+Since $\{S, T\} \equiv \{3, 5\} \pmod 8$, $r^* = 2 < 3$, so Theorem~\ref{thm:case1}(1) excludes $C_8 \le \pi_p(H[2])$. For $Q_8$, write $\{S, T\} = \{8a + 3, 8b + 5\}$ ($a, b \in \Z$). Then $S + T = 8(a + b + 1)$ and $p - 1 = S T + 1 = (8a + 3)(8b + 5) + 1 \equiv 8(a + b) \pmod{16}$, so for either $\sigma_{Sp} \in \{\pm 1\}$,
+\[
+  S_p = \sigma_{Sp} p (S + T) - (p - 1) \equiv 8(a + b + 1) - 8(a + b) \equiv 8 \pmod{16}.
+\]
+On the other hand, if $Q_8 \le \pi_p(H[2])$, then $Q_8$ acts freely on $\F_p^2 \setminus \{0\}$ with $n_{\mathrm{orb}} = (p^2 - 1)/8$ orbits; since $p \equiv 1 \pmod 8$, $16 \mid (p^2 - 1)$, so $n_{\mathrm{orb}}$ is even and $S_p = 8 \sum_{j=1}^{n_{\mathrm{orb}}} s_j \equiv 8 n_{\mathrm{orb}} \equiv 0 \pmod{16}$, a contradiction. Because every $2$-subgroup of $\SL(2,\F_p)$ of order $8$ is isomorphic to $C_8$ or $Q_8$, $|\pi_p(H[2])| \mid 4$ and $|H[2]| = 2 |\pi_p(H[2])| \mid 8$.
+\end{proof}
+
+\begin{remark}[Concrete Unconditional Collapses]
+At $A = 255 = 17 \cdot 3 \cdot 5$ ($m = 16, p = 17 \equiv 1 \pmod{16}$), the unique coprime split is $(S, T) = (3, 5) \equiv (3, 5) \pmod 8$; Corollary~\ref{cor:35} collapses $|\pi_{17}(H[2])|$ from $|\Syl_2(\SL(2,\F_{17}))| = 2^5 = 32$ down to $\mid 4$, forcing $|H[2]| \mid 8$ (from $2^6 = 64$). At $m = 12{,}288$, $p = 12{,}289 = 3 \cdot 2^{12} + 1$, $M = 12{,}287 = 11 \cdot 1117$ has unique split $(11, 1117) \equiv (3, 5) \pmod 8$; Corollary~\ref{cor:35} collapses $|\pi_{12289}(H[2])|$ from $2^{13} = 8{,}192$ down to $\mid 4$ and $|H[2]|$ from $2^{14} = 16{,}384$ down to $\mid 8$ (a $2048\times$ collapse).
+\end{remark}
+
+\begin{theorem}[Case~II $p \equiv 1 \pmod 8$ Higher-Order $C_{2^r}$ and $Q_{2^{r+1}}$ Collapse under $\sigma_M = -1$]
+\label{thm:case2}
+Let $A = m^2 - 1 = p M$ ($m \ge 4$ even, $k = \omega(A) \ge 3$, $p = m - 1 \equiv 1 \pmod 8$ prime, $M = S T = m + 1$ composite) with $E \cong C_2^2 \le H[2]$ and $\sigma_M = -1$. Then for every $r \ge 3$:
+\begin{enumerate}
+  \item If $C_{2^r} \le \pi_p(H[2])$, then $\sigma_{Sp}(T - S) \equiv +2 \pmod{2^r}$, $N_0(h) = (p - 1) + \sigma_{Sp}(T - S) - 2$, $\bar{N}^*(h) = \sigma_{Sp}(T - S) - 2$, and $t_0 = +1$.
+  \item By Lemma~\ref{lem:fourier}(3), $2^{r-1} \mid \rank(Q_p^{(-)})$ and $2^{r-1} \mid (\rank(Q_p^{(+)}) - 1)$. In particular, since $d_{+-} + d_{-+} = (p+1)/2$ is odd, \emph{even cyclic $C_8 \le \pi_p(H[2])$ uniquely locks $\sigma_{Sp}$} (matching the $Q_8$ odd-parity lock).
+  \item Moreover, $Q_{2^{r+1}} \le \pi_p(H[2])$ additionally requires $2^{r+1} \mid N_0(h) = (p - 1) + \sigma_{Sp}(T - S) - 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Case~II ($\sigma_M = -1$), $S T = m + 1 = p + 2$ ($3 \le S < T$) and $S_p = \sigma_{Sp} p (T - S) - (p + 1) = (p - 1)\bigl(\sigma_{Sp}(T - S) - 1\bigr) + R$, where $R := \sigma_{Sp}(T - S) - 2$. Since $p \equiv 1 \pmod 8$ ($p \ge 17$), $2 \le T - S \le (p+2)/3 - 3$, so $|R| \le (p+2)/3 - 1 < p - 1$. By Lemma~\ref{lem:fourier}(2), $N_0(h) = c(p - 1) + R$ with $c \equiv \sigma_{Sp}(T - S) - 1 \pmod{2^r}$ and $|N_0(h)| \le 2(p - 1)$. Because $|R| < p - 1$, $c \in \{-2, -1, 0, 1, 2\}$; since $T - S$ is even, $c$ is odd, leaving only $c \in \{-1, +1\}$.
+
+If $c = -1$, then $\sigma_{Sp}(T - S) \equiv 0 \pmod{2^r}$, so $T \equiv S \pmod 8$ and $S T \equiv S^2 \equiv 1 \pmod 8$, contradicting $S T = p + 2 \equiv 3 \pmod 8$. Hence $c = +1$ is uniquely forced, giving $\sigma_{Sp}(T - S) \equiv +2 \pmod{2^r}$, $N_0(h) = (p - 1) + R$, $\bar{N}^*(h) = R$, and $t_0 = ((p+1) + (p-1 + R) - R)/(2p) = +1$. Parts~(2) and~(3) follow immediately from Lemma~\ref{lem:fourier}(1) and~(3).
+\end{proof}
+
+\section{Certified Pure-Integer Census and Open Frontiers}
+\label{sec:census}
+
+Table~\ref{tab:census} summarizes the deterministic pure-integer outputs of \texttt{verify\_round391.py} (AST-audited for zero floating-point or complex arithmetic; verified byte-identical across three independent runs).
+
+\begin{table}[h]
+\centering
+\caption{Certified pure-integer outputs of \texttt{verify\_round391.py} ($4 \le m \le 20{,}000$).}
+\label{tab:census}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
+\toprule
+Check / Regime & Certified Output & Key Collapse / Verification \\
+\midrule
+Check~1: Diag.\ Weil exponent ($p \le 41$) & $6$ primes, $28$ $\lambda$'s, $18{,}940$ pairs & exact mod-$p$ + $16$ mod-$16$ $\{3,5\}$ identities \\
+Check~2: Case~I $p \equiv 1 \bmod 8$ (uncond.) & $293 / 484$ ($60.5\%$) strict collapse & $176$ to $|H[2]| \mid 8$; $A=255$ ($2^6 \to 8$); $m=12{,}288$ ($2^{14} \to 8$) \\
+Check~3: Case~II $p \equiv 1 \bmod 8$ ($\sigma_M=-1$) & $51 / 465$ ($11.0\%$) strict collapse & $1{,}019$ $C_8$ sign locks; $m=13{,}314$ ($2^{11} \to 2^5$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Remaining Open Frontiers.}
+(1) Extending the cyclotomic--Galois obstructions to prime powers $q = p^e$ ($e \ge 2$) and Case~II $\sigma_M = +1$; (2) closing $C_4$ vs.\ $C_2$ on Case~I $\{3,5\} \pmod 8$ twins (e.g.\ $A = 255$) and the $24$ remaining mixed/diagonal $C_4$ subgroups at $A = 15$; (3) balanced $k \ge 7$ twins ($\min(k_-, k_+) \ge 3$, starting at $m = 5{,}116$).
+
+\begin{thebibliography}{9}
+\bibitem{Zauner}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999; English translation in Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+
+\bibitem{Appleby2005}
+D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+
+\bibitem{ScottGrassl2010}
+A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+
+\bibitem{ABDF2017}
+M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+
+\bibitem{BosWaldron}
+L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A: Math.\ Theor.\ \textbf{52} (2019), 105301.
+\end{thebibliography}
+
+\end{document}

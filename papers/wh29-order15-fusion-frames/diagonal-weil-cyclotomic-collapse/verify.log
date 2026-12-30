@@ -1,0 +1,4 @@
+CHECK_1_DIAG_WEIL_EXPONENT_IDENTITY: PASS (primes=6, lambdas=28, checked_pairs=18940, mod16_35_identities=16)
+CHECK_2_CASE_I_P1MOD8_COLLAPSE: PASS (total=484, p1mod16=247, strict=293, H2_div_8=176, H2_div_16=176, A255=(16, 17, 5, 2), max_collapse=(11, (12288, 12289, 13, 2, [(11, 1117)])))
+CHECK_3_CASE_II_P1MOD8_COLLAPSE: PASS (total=465, p1mod16=236, strict=51, c8_sign_locks=1019, max_collapse=(6, (13314, 13313, 11, 5, [(5, 2663)])))
+ALL_CHECKS_PASSED: ROUND 391 VERIFIED

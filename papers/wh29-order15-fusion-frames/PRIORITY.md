@@ -47,3 +47,8 @@ See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [man
 
 December 31: [Prime-side cyclotomic rigidity](prime-side-cyclotomic-two-rigidity/PRIORITY.md), R390 corrections and independent scope audit. No duplicate prior parity/CRT claim.
 
+December 31: [Exact cyclic diagonal Weil and cyclotomic collapse (R391)](diagonal-weil-cyclotomic-collapse/PRIORITY.md). The previous R390 prime-side result and R385/R386 parity/kernel results are credited; the exact cyclic representative argument uses no global linearization of the Weil representation. Targeted checks against the SIC literature (Appleby, Kopp–Lagarias, Bos–Waldron and Stark) found no identical stated refinement. Scope-specific priority remains provisional.
+
+December 31: [Positive Case-II axis-defect rigidity (R392)](case-ii-axis-defect-rigidity/PRIORITY.md). R390 already treats negative complementary parity for the prime p≡3 mod 4 case; the positive-parity axis quantization and both-sign consequences are the added scope. Targeted literature checks found no identical statement; scope-specific priority remains provisional.
+
+

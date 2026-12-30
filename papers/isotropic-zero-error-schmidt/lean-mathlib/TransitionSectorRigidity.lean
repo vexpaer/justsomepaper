@@ -612,9 +612,6 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
     (2 * (∑ x, ∑ y, star (u x * v y) *
       (u (swapMask (fun k => decide (k ≠ k0)) x y) *
         v (swapMask (fun k => decide (k ≠ k0)) y x))) - (‖ip3 u v‖ ^ 2 : ℂ)).re := by
-  have hsingle : ∀ (a : Fin 4) (x₁ y₁ x₂ y₂ : Fin 2),
-      star (pauli1Entry a x₁ y₁) * pauli1Entry a x₂ y₂ =
-      star (pauli1Entry a x₁ y₁) * pauli1Entry a x₂ y₂ := fun _ _ _ _ _ => rfl
   have hheis : ∀ (x₁ y₁ x₂ y₂ : Fin 2),
       ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)), star (pauli1Entry a x₁ y₁) * pauli1Entry a x₂ y₂ =
       (if x₁ = x₂ ∧ y₁ = y₂ then (2 : ℂ) else 0) -
@@ -1396,7 +1393,7 @@ theorem polarized_F_and_cross_pair_bounds
     (u₁ v₁ u₂ v₂ : (Fin 3 → Fin 2) → ℂ)
     (hu₁ : ip3 u₁ u₁ = 1) (hv₁ : ip3 v₁ v₁ = 1)
     (hu₂ : ip3 u₂ u₂ = 1) (hv₂ : ip3 v₂ v₂ = 1)
-    (hu_ortho : ip3 u₁ u₂ = 0) (hv_ortho : ip3 v₁ v₂ = 0) :
+    (hu_ortho : ip3 u₁ u₂ = 0) (_hv_ortho : ip3 v₁ v₂ = 0) :
     let C0 := crossSector3 u₁ v₁ u₂ v₂ 0
     let C1 := crossSector3 u₁ v₁ u₂ v₂ 1
     let C2 := crossSector3 u₁ v₁ u₂ v₂ 2
@@ -1460,8 +1457,6 @@ theorem polarized_F_and_cross_pair_bounds
       (fun σ => ‖trPauli3 u₁ v₁ σ‖) (fun σ => ‖trPauli3 u₂ v₂ σ‖)
     have hsq : (∑ σ ∈ s, ‖trPauli3 u₁ v₁ σ‖ * ‖trPauli3 u₂ v₂ σ‖) ^ 2 ≤
         sectorLen3 u₁ v₁ j * sectorLen3 u₂ v₂ j := hcs
-    have hnonneg : 0 ≤ ∑ σ ∈ s, ‖trPauli3 u₁ v₁ σ‖ * ‖trPauli3 u₂ v₂ σ‖ :=
-      Finset.sum_nonneg (fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
     exact le_trans htri (Real.le_sqrt_of_sq_le hsq)
   have hL1 := lemma1_transition_sector_bounds u₁ v₁ hu₁ hv₁
   have hL2 := lemma1_transition_sector_bounds u₂ v₂ hu₂ hv₂
@@ -1482,15 +1477,10 @@ theorem polarized_F_and_cross_pair_bounds
     have hb1 : ‖ip3 (spinFlip3 v₂) u₁‖ ^ 2 + ‖ip3 (spinFlip3 v₂) u₂‖ ^ 2 ≤ 1 :=
       bessel_two_orthonormal (spinFlip3 v₂) u₁ u₂
         (by rw [spinFlip3_norm_sq, hv₂]) hu₁ hu₂ hu_ortho
-    have hb2 : ‖ip3 (spinFlip3 u₂) v₁‖ ^ 2 + ‖ip3 (spinFlip3 u₂) v₂‖ ^ 2 ≤ 1 :=
-      bessel_two_orthonormal (spinFlip3 u₂) v₁ v₂
-        (by rw [spinFlip3_norm_sq, hu₂]) hv₁ hv₂ hv_ortho
     have heq1 : ‖ip3 (spinFlip3 v₂) u₁‖ = ‖ip3 u₁ (spinFlip3 v₂)‖ := by
       rw [ip3_conj_symm, norm_star]
     have heq2 : ‖ip3 (spinFlip3 v₂) u₂‖ = ‖ip3 u₂ (spinFlip3 v₂)‖ := by
       rw [ip3_conj_symm, norm_star]
-    have heq3 : ‖ip3 (spinFlip3 u₂) v₂‖ = ‖ip3 u₂ (spinFlip3 v₂)‖ := by
-      rw [ip3_spinFlip3_swap, norm_neg, norm_star]
     have h1 : ‖ip3 u₁ (spinFlip3 v₂)‖ ^ 2 ≤ 1 - ‖ip3 u₂ (spinFlip3 v₂)‖ ^ 2 := by
       rw [heq1, heq2] at hb1; linarith
     have h2 : ‖ip3 (spinFlip3 u₂) v₁‖ ^ 2 ≤ 1 - ‖ip3 u₁ (spinFlip3 v₁)‖ ^ 2 := by
@@ -1655,7 +1645,7 @@ theorem eq4_aligned_spinflip_deficit
     {r : ℕ} (hr : 2 ≤ r)
     (b d o τ N_Bi : Fin r → ℝ) (N_B Ψ_diff : ℝ)
     (hb : ∀ i, 0 < b i) (hd : ∀ i, 0 ≤ d i)
-    (ho : ∀ i, 0 ≤ o i) (ho1 : ∀ i, o i ≤ 1)
+    (_ho : ∀ i, 0 ≤ o i) (ho1 : ∀ i, o i ≤ 1)
     (hτ : ∀ i, 0 ≤ τ i)
     (htrace_cancel : b ⟨0, by omega⟩ * o ⟨0, by omega⟩ ≤
       ((r : ℝ) - 1) * ∑ i ∈ Finset.univ.erase ⟨0, by omega⟩, b i)
@@ -1806,7 +1796,7 @@ for `r ∈ {2, 3, 4, 5}` and `0 ≤ x ≤ 1/21`, we have `V₀ > 36,000,000`,
 `x K_*² < 4 · 4032² V₀`, and hence for all `τ₁ ≥ 0`,
 `-4032 τ₁ + 2 √(x (V₀ + K_* τ₁ / 2)) ≤ 2 √(x V₀)`. -/
 theorem tau1_tangent_max_at_zero
-    (r : ℕ) (hr2 : 2 ≤ r) (hr5 : r ≤ 5) (x τ1 : ℝ)
+    (r : ℕ) (hr2 : 2 ≤ r) (_hr5 : r ≤ 5) (x τ1 : ℝ)
     (hx0 : 0 ≤ x) (hx21 : x ≤ 1 / 21) (hτ1 : 0 ≤ τ1) :
     let V0 := L_val ^ 2 / 4 - K_val * (1 / 2 - ((r : ℝ) - 1) * x / 8)
     36000000 < V0 ∧
@@ -1814,7 +1804,6 @@ theorem tau1_tangent_max_at_zero
     -4032 * τ1 + 2 * Real.sqrt (x * (V0 + K_val * τ1 / 2)) ≤ 2 * Real.sqrt (x * V0) := by
   intro V0
   have hr_ge : (2 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr2
-  have hr_le : (r : ℝ) ≤ 5 := by exact_mod_cast hr5
   have hV0_gt : 36000000 < V0 := by
     dsimp [V0, L_val, M_val, K_val]
     nlinarith [hx0, hr_ge]
@@ -1920,7 +1909,7 @@ bound `L_* (r - 2) R₀ / (r - 1)`, then `Ψ(P) - U ≤ -29 b₁`. -/
 theorem thm2_rank_dependent_dominance_exclusion
     (r : ℕ) (hr : r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5)
     (b1 R0 o1 τ1 V1 Ψ_diff row_term tail_term : ℝ)
-    (hb1 : 0 < b1) (hR0 : 0 ≤ R0) (hτ1 : 0 ≤ τ1) (hV1_nn : 0 ≤ V1)
+    (hb1 : 0 < b1) (hR0 : 0 ≤ R0) (hτ1 : 0 ≤ τ1) (_hV1_nn : 0 ≤ V1)
     (hx_le : R0 / b1 ≤ 1 / domDenom r)
     (ho1_le : b1 * o1 ≤ ((r : ℝ) - 1) * R0)
     (hV1_le : V1 ≤ L_val ^ 2 / 4 - K_val * ((1 - τ1) / 2 - o1 / 8))
@@ -1990,7 +1979,7 @@ theorem cor_bell_boundary_simultaneous_rigidity
     (hf : 0 < f) (hf4 : f ^ 4 = 5 / 16)
     (hp_star_nn : 0 ≤ p_star) (hp_star_le : p_star ≤ 3 / 16)
     (hp_G_nn : 0 ≤ p_G) (hp_G_le : p_G ≤ 1)
-    (hp_Gd_nn : 0 ≤ p_G_double) (hp_Gd_le : p_Gd_le_bound : p_G_double ≤ 1 - p_star)
+    (hp_Gd_nn : 0 ≤ p_G_double) (hp_Gd_le : p_G_double ≤ 1 - p_star)
     (havg_all : Ψ_avg ≤ p_G * V_const + (1 - p_G) * U_const)
     (havg_branch : Ψ_avg ≤ p_star * starBound + p_G_double * V_const +
       (1 - p_star - p_G_double) * U_const)

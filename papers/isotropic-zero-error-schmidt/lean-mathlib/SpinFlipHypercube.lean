@@ -156,14 +156,35 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
     simp_rw [hterm, Fin.sum_univ_four]
     dsimp only [m]
     rw [← hm0_eq, ← hm1_eq, ← hm2_eq, ← hm3_eq]
+    have hsg0 : signs8 0 0 = false ∧ signs8 0 1 = false ∧ signs8 0 2 = false ∧ signs8 0 3 = false := by decide
+    have hsg1 : signs8 1 0 = false ∧ signs8 1 1 = false ∧ signs8 1 2 = false ∧ signs8 1 3 = true := by decide
+    have hsg2 : signs8 2 0 = false ∧ signs8 2 1 = false ∧ signs8 2 2 = true ∧ signs8 2 3 = false := by decide
+    have hsg3 : signs8 3 0 = false ∧ signs8 3 1 = false ∧ signs8 3 2 = true ∧ signs8 3 3 = true := by decide
+    have hsg4 : signs8 4 0 = false ∧ signs8 4 1 = true ∧ signs8 4 2 = false ∧ signs8 4 3 = false := by decide
+    have hsg5 : signs8 5 0 = false ∧ signs8 5 1 = true ∧ signs8 5 2 = false ∧ signs8 5 3 = true := by decide
+    have hsg6 : signs8 6 0 = false ∧ signs8 6 1 = true ∧ signs8 6 2 = true ∧ signs8 6 3 = false := by decide
+    have hsg7 : signs8 7 0 = false ∧ signs8 7 1 = true ∧ signs8 7 2 = true ∧ signs8 7 3 = true := by decide
+    have hif_f : (if (false : Bool) then (-1 : ℝ) else 1) = 1 := by simp
+    have hif_t : (if (true : Bool) then (-1 : ℝ) else 1) = -1 := by simp
+    have hu0 : u8 0 = s + p := by simp only [u8, Matrix.cons_val]
+    have hu1 : u8 1 = s + r := by simp only [u8, Matrix.cons_val]
+    have hu2 : u8 2 = s - r := by simp only [u8, Matrix.cons_val]
+    have hu3 : u8 3 = s - p := by simp only [u8, Matrix.cons_val]
+    have hu4 : u8 4 = d + p := by simp only [u8, Matrix.cons_val]
+    have hu5 : u8 5 = d + r := by simp only [u8, Matrix.cons_val]
+    have hu6 : u8 6 = |d - r| := by simp only [u8, Matrix.cons_val]
+    have hu7 : u8 7 = |d - p| := by simp only [u8, Matrix.cons_val]
     have hj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by
       fin_cases j <;> simp
-    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp only [signs8, u8, Matrix.cons_val, s, d, p, r, Bool.false_eq_true,
-        ite_true, ite_false] <;>
-      first
-      | (rw [abs_of_nonneg (by linarith)]; ring)
-      | (congr 1; ring)
+    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · rw [hsg0.1, hsg0.2.1, hsg0.2.2.1, hsg0.2.2.2, hif_f, hu0]; dsimp only [s, p]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg1.1, hsg1.2.1, hsg1.2.2.1, hsg1.2.2.2, hif_f, hif_t, hu1]; dsimp only [s, r]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg2.1, hsg2.2.1, hsg2.2.2.1, hsg2.2.2.2, hif_f, hif_t, hu2]; dsimp only [s, r]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg3.1, hsg3.2.1, hsg3.2.2.1, hsg3.2.2.2, hif_f, hif_t, hu3]; dsimp only [s, p]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg4.1, hsg4.2.1, hsg4.2.2.1, hsg4.2.2.2, hif_f, hif_t, hu4]; dsimp only [d, p]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg5.1, hsg5.2.1, hsg5.2.2.1, hsg5.2.2.2, hif_f, hif_t, hu5]; dsimp only [d, r]; rw [abs_of_nonneg (by linarith)]; ring
+    · rw [hsg6.1, hsg6.2.1, hsg6.2.2.1, hsg6.2.2.2, hif_f, hif_t, hu6]; dsimp only [d, r]; congr 1; ring
+    · rw [hsg7.1, hsg7.2.1, hsg7.2.2.1, hsg7.2.2.2, hif_f, hif_t, hu7]; dsimp only [d, p]; congr 1; ring
   -- Check that u8 0 ≥ u8 1 ≥ u8 2 ≥ max (u8 3) (u8 4) ≥ max (u8 5) (max (u8 6) (u8 7))!
   -- Specifically, EVERY one of u8 0, u8 1, u8 2, u8 3, u8 4 is ≥ ALL of u8 5, u8 6, u8 7!
   have htop5_ge_bot3 : ∀ a ∈ ({0, 1, 2, 3, 4} : Finset (Fin 8)),

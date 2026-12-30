@@ -666,9 +666,10 @@ theorem spinflip_odd_pauli_expansion {n : ℕ} (P : MN n)
       · have hneg1 : (-1 : ℂ) ^ pauliWeightN n w = -1 := Odd.neg_one_pow hodd
         rw [hneg1]
         by_cases h1 : pauliWeightN n w = 1
-        · simp [h1]
-        · have hne1 : pauliWeightN n w ≠ 1 := h1
-          simp only [hodd, h1, hne1, and_self, ↓reduceIte]
+        · rw [if_pos h1, if_neg (by simp [h1])]
+          have : (P * pauliN n w).trace - -1 * (P * pauliN n w).trace - 2 * (P * pauliN n w).trace = 0 := by ring
+          simp [this]
+        · rw [if_neg h1, if_pos ⟨hodd, h1⟩]
           have : (P * pauliN n w).trace - -1 * (P * pauliN n w).trace - 0 =
               2 * (P * pauliN n w).trace := by ring
           rw [this, norm_mul, mul_pow]
@@ -768,8 +769,12 @@ lemma hermitian_eig_count_eq_finrank_ker {ι : Type*} [Fintype ι] [DecidableEq 
           _ = 0 := by rw [h1, Matrix.mulVec_zero]
       · rw [Matrix.mulVec_mulVec, hU_right, Matrix.one_mulVec]
     · rintro ⟨w, hw, rfl⟩
-      rw [hconj, ← Matrix.mulVec_mulVec, Matrix.mulVec_mulVec Uᴴ U,
-        hU_left, Matrix.one_mulVec, ← Matrix.mulVec_mulVec, hw, Matrix.mulVec_zero]
+      calc (X - (μ : ℂ) • 1).mulVec (U.mulVec w)
+          = ((U * D * Uᴴ) * U).mulVec w := by rw [hconj, Matrix.mulVec_mulVec]
+        _ = (U * D * (Uᴴ * U)).mulVec w := by rw [Matrix.mul_assoc (U * D)]
+        _ = (U * D).mulVec w := by rw [hU_left, Matrix.mul_one]
+        _ = U.mulVec (D.mulVec w) := by rw [← Matrix.mulVec_mulVec]
+        _ = 0 := by rw [hw, Matrix.mulVec_zero]
   have hfr_map : Module.finrank ℂ ((LinearMap.ker (Matrix.toLin' D)).map eU.toLinearMap) =
       Module.finrank ℂ (LinearMap.ker (Matrix.toLin' D)) :=
     (eU.submoduleMap _).finrank_eq.symm

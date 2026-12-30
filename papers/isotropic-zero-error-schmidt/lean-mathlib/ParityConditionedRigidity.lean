@@ -41,12 +41,8 @@ def ofBits (b : Fin 4 → Bool) : Fin 16 :=
     cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide⟩
 
 lemma cubeBit_ofBits (b : Fin 4 → Bool) (j : Fin 4) : cubeBit (ofBits b) j = b j := by
-  have h0 := b 0; have h1 := b 1; have h2 := b 2; have h3 := b 3
-  fin_cases j
-  · simp [cubeBit, ofBits]; cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide
-  · simp [cubeBit, ofBits]; cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide
-  · simp [cubeBit, ofBits]; cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide
-  · simp [cubeBit, ofBits]; cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide
+  fin_cases j <;> simp [cubeBit, ofBits] <;>
+    cases b 0 <;> cases b 1 <;> cases b 2 <;> cases b 3 <;> decide
 
 lemma ofBits_cubeBit (x : Fin 16) : ofBits (cubeBit x) = x := by
   fin_cases x <;> decide
@@ -265,8 +261,6 @@ private lemma exists_perm_sort_abs (v : Fin 4 → ℝ) :
     dsimp [v4, s4]
     split_ifs with h
     · simp [Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne]
-      -- We need |v3 2| ≥ |v3 1|? Wait: s3 might have put v2 0 in slot 2 and v2 1 in slot 1, so |v3 2| ≥ |v3 1| or |v3 2| ≥ |v3 3|.
-      -- Let's just use max of (v3 2, v3 3):
       dsimp [v3, s3] at h ⊢
       split_ifs at h ⊢ <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne] at h ⊢ <;> linarith
     · simp [Equiv.swap_apply_of_ne_of_ne]
@@ -399,7 +393,7 @@ theorem cube_symm_preserves_projector (π : Equiv.Perm (Fin 4)) (c : Fin 4 → B
         refine Finset.sum_bij (fun x _ => flipBit (cubeAction π c x) (π j)) ?_ ?_ ?_ ?_
         · intro x hx
           simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-          rw [cubeBit_flipBit, if_pos rfl, cubeBit_cubeAction, hx, hcj']; rfl
+          rw [cubeBit_flipBit, ite_eq_left_iff.mpr (fun h => absurd rfl h), cubeBit_cubeAction, hx, hcj']; rfl
         · intro x1 _ x2 _ heq
           have h1 : flipBit (flipBit (cubeAction π c x1) (π j)) (π j) =
               flipBit (flipBit (cubeAction π c x2) (π j)) (π j) := congrArg (fun z => flipBit z (π j)) heq
@@ -412,7 +406,7 @@ theorem cube_symm_preserves_projector (π : Equiv.Perm (Fin 4)) (c : Fin 4 → B
           · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
             have h1 := cubeBit_cubeAction π c x j
             rw [show cubeAction π c x = flipBit v (π j) from (cubeAction π c).apply_symm_apply _,
-              cubeBit_flipBit, if_pos rfl, hv, hcj'] at h1
+              cubeBit_flipBit, ite_eq_left_iff.mpr (fun h => absurd rfl h), hv, hcj'] at h1
             cases h2 : cubeBit x j <;> simp [h2] at h1 ⊢
           · rw [show cubeAction π c x = flipBit v (π j) from (cubeAction π c).apply_symm_apply _,
               flipBit_involutive]
@@ -511,21 +505,39 @@ theorem canonical_diag_envelope_Icc01 (p : Fin 16 → ℝ)
   have h2O : (2 : Fin 16) ∈ oddSet := by decide
   have hm3_lo : -mag p 2 ≤ mag p 3 := by linarith [neg_abs_le (mag p 3)]
   have hm3_hi : mag p 3 ≤ mag p 2 := by linarith [le_abs_self (mag p 3)]
+  have hElist : evenSet.erase 10 = ({0, 12, 6, 9, 5, 3, 15} : Finset (Fin 16)) := by decide
+  have hOlist : oddSet.erase 2 = ({8, 4, 1, 14, 13, 11, 7} : Finset (Fin 16)) := by decide
   -- Step 1: Greedy bathtub inequality against `w(x) = m(p) · z(x)` gives `m(p) · m⁰ ≥ ‖m(p)‖²`.
   let wm : Fin 16 → ℝ := fun x => ∑ j : Fin 4, mag p j * zVec x j
   have hbatE : 0 ≤ ∑ x ∈ evenSet, (p0_Icc01 t x - p x) * wm x := by
     have h := bathtub_linear_gap evenSet 10 h10E p (p0_Icc01 t) wm 0
       (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
         intro x hx
-        have hx' : x ∈ evenSet ∧ x ≠ 10 := by simpa [Finset.mem_erase, and_comm] using hx
-        fin_cases x <;> simp_all [evenSet, isEven, cubeBit, p0_Icc01, wm, zVec, Fin.sum_univ_four] <;> linarith)
+        rw [hElist] at hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+        · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
     simpa using h
   have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc01 t x - p x) * wm x := by
     have h := bathtub_linear_gap oddSet 2 h2O p (p0_Icc01 t) wm 0
       (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
         intro x hx
-        have hx' : x ∈ oddSet ∧ x ≠ 2 := by simpa [Finset.mem_erase, and_comm] using hx
-        fin_cases x <;> simp_all [oddSet, isEven, cubeBit, p0_Icc01, wm, zVec, Fin.sum_univ_four] <;> linarith)
+        rw [hOlist] at hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+        · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+        · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
     simpa using h
   have hdot_ge : magNormSq p ≤ ∑ j : Fin 4, mag (p0_Icc01 t) j * mag p j := by
     have htot : 0 ≤ ∑ x : Fin 16, (p0_Icc01 t x - p x) * wm x := by
@@ -548,19 +560,31 @@ theorem canonical_diag_envelope_Icc01 (p : Fin 16 → ℝ)
     refine bathtub_linear_gap evenSet 10 h10E p (p0_Icc01 t) w0 (2 * (1 - t))
       (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) ?_
     intro x hx
-    have hx' : x ∈ evenSet ∧ x ≠ 10 := by simpa [Finset.mem_erase, and_comm] using hx
-    fin_cases x <;>
-      simp_all [evenSet, isEven, cubeBit, p0_Icc01, w0, zVec, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1] <;>
-      linarith
+    rw [hElist] at hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
   have hgapO : 2 * (1 - t) * ∑ x ∈ oddSet.erase 2, |p x - p0_Icc01 t x| ≤
       ∑ x ∈ oddSet, (p0_Icc01 t x - p x) * w0 x := by
     refine bathtub_linear_gap oddSet 2 h2O p (p0_Icc01 t) w0 (2 * (1 - t))
       (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) ?_
     intro x hx
-    have hx' : x ∈ oddSet ∧ x ≠ 2 := by simpa [Finset.mem_erase, and_comm] using hx
-    fin_cases x <;>
-      simp_all [oddSet, isEven, cubeBit, p0_Icc01, w0, zVec, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1] <;>
-      linarith
+    rw [hOlist] at hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · left; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
+    · right; refine ⟨by simp [p0_Icc01], ?_⟩; simp [w0, zVec, cubeBit, Fin.sum_univ_four, hm0.1, hm0.2.1, hm0.2.2.1, hm0.2.2.2.1]; linarith
   have heta_split : etaDev p t =
       ∑ x ∈ evenSet.erase 10, |p x - p0_Icc01 t x| + ∑ x ∈ oddSet.erase 2, |p x - p0_Icc01 t x| := by
     unfold etaDev
@@ -571,8 +595,7 @@ theorem canonical_diag_envelope_Icc01 (p : Fin 16 → ℝ)
       have h2 : isEven x = false := (Finset.mem_filter.mp (Finset.mem_of_mem_erase hx2)).2
       rw [h1] at h2; cases h2
     have hunion : (evenSet.erase 10) ∪ (oddSet.erase 2) = (Finset.univ.erase (10 : Fin 16)).erase 2 := by
-      ext x
-      fin_cases x <;> decide
+      ext x; fin_cases x <;> decide
     rw [← Finset.sum_union hdisj, hunion]
   have hid0 : ∑ x : Fin 16, (p0_Icc01 t x - p x) * w0 x =
       (35 + t ^ 2) - ∑ j : Fin 4, mag (p0_Icc01 t) j * mag p j := by
@@ -633,8 +656,10 @@ theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
   have hm3_hi : mag p 3 ≤ mag p 2 := by linarith [le_abs_self (mag p 3)]
   let wm : Fin 16 → ℝ := fun x => ∑ j : Fin 4, mag p j * zVec x j
   have h4O : (4 : Fin 16) ∈ oddSet := by decide
+  have hOlist : oddSet.erase 4 = ({8, 2, 1, 14, 13, 11, 7} : Finset (Fin 16)) := by decide
   by_cases hcmp : mag p 0 + mag p 3 ≥ mag p 1 + mag p 2
   · have h6E : (6 : Fin 16) ∈ evenSet := by decide
+    have hElist : evenSet.erase 6 = ({0, 12, 10, 9, 5, 3, 15} : Finset (Fin 16)) := by decide
     have hE0 : ∑ x ∈ evenSet, p0_Icc13_A t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc13_A]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc13_A t x = (5 - t) / 2 := by
@@ -643,15 +668,31 @@ theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
       have h := bathtub_linear_gap evenSet 6 h6E p (p0_Icc13_A t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ evenSet ∧ x ≠ 6 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [evenSet, isEven, cubeBit, p0_Icc13_A, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hElist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc13_A t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 4 h4O p (p0_Icc13_A t) wm 0
         (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ oddSet ∧ x ≠ 4 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [oddSet, isEven, cubeBit, p0_Icc13_A, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hOlist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hdot : magNormSq p ≤ ∑ j : Fin 4, mag (p0_Icc13_A t) j * mag p j := by
       have htot : 0 ≤ ∑ x : Fin 16, (p0_Icc13_A t x - p x) * wm x := by
@@ -676,6 +717,7 @@ theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
     nlinarith [sq_nonneg (t - 1)]
   · have hcmp' : mag p 0 + mag p 3 ≤ mag p 1 + mag p 2 := le_of_not_ge hcmp
     have h9E : (9 : Fin 16) ∈ evenSet := by decide
+    have hElist : evenSet.erase 9 = ({0, 12, 10, 6, 5, 3, 15} : Finset (Fin 16)) := by decide
     have hE0 : ∑ x ∈ evenSet, p0_Icc13_B t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc13_B]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc13_B t x = (5 - t) / 2 := by
@@ -684,15 +726,31 @@ theorem canonical_diag_envelope_Icc13 (p : Fin 16 → ℝ)
       have h := bathtub_linear_gap evenSet 9 h9E p (p0_Icc13_B t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ evenSet ∧ x ≠ 9 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [evenSet, isEven, cubeBit, p0_Icc13_B, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hElist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc13_B t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 4 h4O p (p0_Icc13_B t) wm 0
         (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ oddSet ∧ x ≠ 4 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [oddSet, isEven, cubeBit, p0_Icc13_B, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hOlist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc13_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hdot : magNormSq p ≤ ∑ j : Fin 4, mag (p0_Icc13_B t) j * mag p j := by
       have htot : 0 ≤ ∑ x : Fin 16, (p0_Icc13_B t x - p x) * wm x := by
@@ -744,8 +802,10 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
   have hm3_hi : mag p 3 ≤ mag p 2 := by linarith [le_abs_self (mag p 3)]
   let wm : Fin 16 → ℝ := fun x => ∑ j : Fin 4, mag p j * zVec x j
   have h8O : (8 : Fin 16) ∈ oddSet := by decide
+  have hOlist : oddSet.erase 8 = ({4, 2, 1, 14, 13, 11, 7} : Finset (Fin 16)) := by decide
   by_cases hcmp : mag p 0 + mag p 3 ≥ mag p 1 + mag p 2
   · have h9E : (9 : Fin 16) ∈ evenSet := by decide
+    have hElist : evenSet.erase 9 = ({0, 12, 10, 6, 5, 3, 15} : Finset (Fin 16)) := by decide
     have hE0 : ∑ x ∈ evenSet, p0_Icc35_A t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_A]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc35_A t x = (5 - t) / 2 := by
@@ -754,15 +814,31 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
       have h := bathtub_linear_gap evenSet 9 h9E p (p0_Icc35_A t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ evenSet ∧ x ≠ 9 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [evenSet, isEven, cubeBit, p0_Icc35_A, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hElist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc35_A t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 8 h8O p (p0_Icc35_A t) wm 0
         (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ oddSet ∧ x ≠ 8 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [oddSet, isEven, cubeBit, p0_Icc35_A, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hOlist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_A], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hdot : magNormSq p ≤ ∑ j : Fin 4, mag (p0_Icc35_A t) j * mag p j := by
       have htot : 0 ≤ ∑ x : Fin 16, (p0_Icc35_A t x - p x) * wm x := by
@@ -787,6 +863,7 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
     nlinarith [sq_nonneg (t - 5)]
   · have hcmp' : mag p 0 + mag p 3 ≤ mag p 1 + mag p 2 := le_of_not_ge hcmp
     have h6E : (6 : Fin 16) ∈ evenSet := by decide
+    have hElist : evenSet.erase 6 = ({0, 12, 10, 9, 5, 3, 15} : Finset (Fin 16)) := by decide
     have hE0 : ∑ x ∈ evenSet, p0_Icc35_B t x = (5 + t) / 2 := by
       simp [evenSet, Finset.sum_filter, Fin.sum_univ_succ, isEven, cubeBit, p0_Icc35_B]; ring
     have hO0 : ∑ x ∈ oddSet, p0_Icc35_B t x = (5 - t) / 2 := by
@@ -795,15 +872,31 @@ theorem canonical_diag_envelope_Icc35 (p : Fin 16 → ℝ)
       have h := bathtub_linear_gap evenSet 6 h6E p (p0_Icc35_B t) wm 0
         (hmasses.1.trans hE0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ evenSet ∧ x ≠ 6 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [evenSet, isEven, cubeBit, p0_Icc35_B, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hElist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · left; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hbatO : 0 ≤ ∑ x ∈ oddSet, (p0_Icc35_B t x - p x) * wm x := by
       have h := bathtub_linear_gap oddSet 8 h8O p (p0_Icc35_B t) wm 0
         (hmasses.2.trans hO0.symm) (fun x _ => hp0 x) (fun x _ => hp1 x) (by
           intro x hx
-          have hx' : x ∈ oddSet ∧ x ≠ 8 := by simpa [Finset.mem_erase, and_comm] using hx
-          fin_cases x <;> simp_all [oddSet, isEven, cubeBit, p0_Icc35_B, wm, zVec, Fin.sum_univ_four] <;> linarith)
+          rw [hOlist] at hx
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith
+          · right; refine ⟨by simp [p0_Icc35_B], ?_⟩; simp [wm, zVec, cubeBit, Fin.sum_univ_four]; linarith)
       simpa using h
     have hdot : magNormSq p ≤ ∑ j : Fin 4, mag (p0_Icc35_B t) j * mag p j := by
       have htot : 0 ≤ ∑ x : Fin 16, (p0_Icc35_B t x - p x) * wm x := by
@@ -850,17 +943,12 @@ theorem thm_diag_parity_envelope_upper (p : Fin 16 → ℝ)
       split_ifs <;> linarith [hp'0 y]
     linarith
   refine ⟨ht0, ht5, ?_⟩
-  rw [← hnorm]
+  rw [← hnorm, ← hpar]
   unfold diagEnvelope
-  by_cases h1 : t ≤ 1
-  · rw [if_pos h1]
-    exact (canonical_diag_envelope_Icc01 p' hp'0 hp'1 hsum' (by linarith) (by linarith) hm01 hm12 hm23).1
-  · rw [if_neg h1]
-    by_cases h3 : t ≤ 3
-    · rw [if_pos h3]
-      exact canonical_diag_envelope_Icc13 p' hp'0 hp'1 hsum' (by linarith) (by linarith) hm01 hm12 hm23
-    · rw [if_neg h3]
-      exact canonical_diag_envelope_Icc35 p' hp'0 hp'1 hsum' (by linarith) (by linarith) hm01 hm12 hm23
+  split_ifs with h1 h3
+  · exact (canonical_diag_envelope_Icc01 p' hp'0 hp'1 hsum' (by linarith) h1 hm01 hm12 hm23).1
+  · exact canonical_diag_envelope_Icc13 p' hp'0 hp'1 hsum' (by linarith) h3 hm01 hm12 hm23
+  · exact canonical_diag_envelope_Icc35 p' hp'0 hp'1 hsum' (by linarith) (by linarith) hm01 hm12 hm23
 
 /-- **Theorem 8 (Paper Theorem 1 — Exact attainment of `diagEnvelope t`)**:
 For every `t ∈ [0, 5]`, there exists a diagonal contraction `p : Fin 16 → ℝ` with
@@ -870,42 +958,42 @@ theorem thm_diag_parity_envelope_attained {t : ℝ} (ht0 : 0 ≤ t) (ht5 : t ≤
       (∀ x, 0 ≤ p x) ∧ (∀ x, p x ≤ 1) ∧
       ∑ x : Fin 16, p x = 5 ∧ signedParity p = t ∧ magNormSq p = diagEnvelope t := by
   unfold diagEnvelope
-  by_cases h1 : t ≤ 1
-  · refine ⟨p0_Icc01 t, ?_, ?_, ?_, ?_, ?_⟩
+  split_ifs with h1 h3
+  · refine ⟨p0_Icc01 t, ?_, ?_, ?_, ?_, (mag_p0_Icc01 t).2.2.2.2⟩
     · intro x; fin_cases x <;> simp [p0_Icc01] <;> linarith
     · intro x; fin_cases x <;> simp [p0_Icc01] <;> linarith
     · simp [Fin.sum_univ_succ, p0_Icc01]; ring
     · simp [signedParity, Fin.sum_univ_succ, paritySign, zVec, cubeBit, Fin.prod_univ_four, p0_Icc01]; ring
-    · rw [if_pos h1]; exact (mag_p0_Icc01 t).2.2.2.2
-  · by_cases h3 : t ≤ 3
-    · refine ⟨p0_Icc13_B t, ?_, ?_, ?_, ?_, ?_⟩
-      · intro x; fin_cases x <;> simp [p0_Icc13_B] <;> linarith
-      · intro x; fin_cases x <;> simp [p0_Icc13_B] <;> linarith
-      · simp [Fin.sum_univ_succ, p0_Icc13_B]; ring
-      · simp [signedParity, Fin.sum_univ_succ, paritySign, zVec, cubeBit, Fin.prod_univ_four, p0_Icc13_B]; ring
-      · rw [if_neg h1, if_pos h3]
-        have h0 : mag (p0_Icc13_B t) 0 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
-        have h1' : mag (p0_Icc13_B t) 1 = 3 := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
-        have h2 : mag (p0_Icc13_B t) 2 = t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
-        have h3' : mag (p0_Icc13_B t) 3 = -t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
-        simp [magNormSq, Fin.sum_univ_four, h0, h1', h2, h3']; ring
-    · refine ⟨p0_Icc35_B t, ?_, ?_, ?_, ?_, ?_⟩
-      · intro x; fin_cases x <;> simp [p0_Icc35_B] <;> linarith
-      · intro x; fin_cases x <;> simp [p0_Icc35_B] <;> linarith
-      · simp [Fin.sum_univ_succ, p0_Icc35_B]; ring
-      · simp [signedParity, Fin.sum_univ_succ, paritySign, zVec, cubeBit, Fin.prod_univ_four, p0_Icc35_B]; ring
-      · rw [if_neg h1, if_neg h3]
-        have h0 : mag (p0_Icc35_B t) 0 = 3 := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
-        have h1' : mag (p0_Icc35_B t) 1 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
-        have h2 : mag (p0_Icc35_B t) 2 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
-        have h3' : mag (p0_Icc35_B t) 3 = t - 6 := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
-        simp [magNormSq, Fin.sum_univ_four, h0, h1', h2, h3']; ring
+  · refine ⟨p0_Icc13_B t, ?_, ?_, ?_, ?_, ?_⟩
+    · intro x; fin_cases x <;> simp [p0_Icc13_B] <;> linarith
+    · intro x; fin_cases x <;> simp [p0_Icc13_B] <;> linarith
+    · simp [Fin.sum_univ_succ, p0_Icc13_B]; ring
+    · simp [signedParity, Fin.sum_univ_succ, paritySign, zVec, cubeBit, Fin.prod_univ_four, p0_Icc13_B]; ring
+    · have h0 : mag (p0_Icc13_B t) 0 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
+      have h1' : mag (p0_Icc13_B t) 1 = 3 := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
+      have h2 : mag (p0_Icc13_B t) 2 = t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
+      have h3' : mag (p0_Icc13_B t) 3 = -t := by simp [mag, Fin.sum_univ_succ, p0_Icc13_B, zVec, cubeBit]; ring
+      simp [magNormSq, Fin.sum_univ_four, h0, h1', h2, h3']; ring
+  · refine ⟨p0_Icc35_B t, ?_, ?_, ?_, ?_, ?_⟩
+    · intro x; fin_cases x <;> simp [p0_Icc35_B] <;> linarith
+    · intro x; fin_cases x <;> simp [p0_Icc35_B] <;> linarith
+    · simp [Fin.sum_univ_succ, p0_Icc35_B]; ring
+    · simp [signedParity, Fin.sum_univ_succ, paritySign, zVec, cubeBit, Fin.prod_univ_four, p0_Icc35_B]; ring
+    · have h0 : mag (p0_Icc35_B t) 0 = 3 := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
+      have h1' : mag (p0_Icc35_B t) 1 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
+      have h2 : mag (p0_Icc35_B t) 2 = 6 - t := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
+      have h3' : mag (p0_Icc35_B t) 3 = t - 6 := by simp [mag, Fin.sum_univ_succ, p0_Icc35_B, zVec, cubeBit]; ring
+      simp [magNormSq, Fin.sum_univ_four, h0, h1', h2, h3']; ring
 
 /-! ## Section 4: Aligned rank-five orthoprojector rigidity deficit (Theorem 2) -/
 
+/-- Helper: `z * star z = (Complex.normSq z : ℂ)`. -/
+private lemma complex_mul_star (z : ℂ) : z * star z = (Complex.normSq z : ℂ) := by
+  rw [Complex.star_def, Complex.mul_conj]
+
 /-- Helper: for any orthoprojector `Q` (`Qᴴ = Q`, `Q * Q = Q`), `‖Q x y‖ ≤ ((Q x x).re + (Q y y).re) / 2`. -/
 private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
-    (hH : Qᴴ = Q) (hQ2 : Q * Q = Q) (x y : Fin 16) (hxy : x ≠ y) :
+    (hH : Qᴴ = Q) (hQ2 : Q * Q = Q) (x y : Fin 16) :
     ‖Q x y‖ ≤ ((Q x x).re + (Q y y).re) / 2 := by
   by_cases h0 : Q x y = 0
   · rw [h0, norm_zero]
@@ -914,26 +1002,25 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
       have hz := congr_fun (congr_fun hQ2 z) z
       rw [Matrix.mul_apply] at hz
       have hre := congrArg Complex.re hz.symm
-      rw [map_sum] at hre
+      rw [Complex.re_sum] at hre
       rw [hre]
       refine Finset.sum_nonneg fun w _ => ?_
-      have hsym : Q w z = star (Q z w) := by
-        simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH w) z
-      rw [hsym, Complex.mul_conj]
+      have hsym : Q w z = star (Q z w) :=
+        (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH w) z : star (Q z w) = Q w z).symm
+      rw [hsym, complex_mul_star]
       simpa using Complex.normSq_nonneg (Q z w)
     linarith [hdiag x, hdiag y]
   · have hpos : 0 < ‖Q x y‖ := norm_pos_iff.mpr h0
     let b : ℂ := -(star (Q x y) / (‖Q x y‖ : ℂ))
     have hb_norm : ‖b‖ = 1 := by
-      simp [b, norm_div, Complex.norm_real, abs_of_pos hpos, div_self (ne_of_gt hpos)]
-    have hb_sq : (star b * b) = 1 := by
-      rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hb_norm]
+      simp [b, Complex.norm_real, div_self (ne_of_gt hpos)]
+    have hb_sq : star b * b = 1 := by
+      rw [mul_comm, complex_mul_star, Complex.normSq_eq_norm_sq, hb_norm]
       norm_num
     have hb_mul : b * Q x y = -(‖Q x y‖ : ℂ) := by
       have hne : (‖Q x y‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hpos)
-      calc b * Q x y = -(star (Q x y) * Q x y / (‖Q x y‖ : ℂ)) := by ring
-        _ = -((Complex.normSq (Q x y) : ℂ) / (‖Q x y‖ : ℂ)) := by
-            rw [mul_comm (star (Q x y)), Complex.mul_conj]
+      calc b * Q x y = -(Q x y * star (Q x y) / (‖Q x y‖ : ℂ)) := by ring
+        _ = -((Complex.normSq (Q x y) : ℂ) / (‖Q x y‖ : ℂ)) := by rw [complex_mul_star]
         _ = -(((‖Q x y‖ : ℂ) * (‖Q x y‖ : ℂ)) / (‖Q x y‖ : ℂ)) := by
             rw [Complex.normSq_eq_norm_sq]; push_cast; ring
         _ = -(‖Q x y‖ : ℂ) := by field_simp [hne]
@@ -945,22 +1032,28 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
           simp only [dotProduct, Matrix.mulVec, Matrix.mul_apply, Matrix.conjTranspose_apply,
             Pi.star_apply, star_sum, star_mul']
           simp_rw [Finset.mul_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun z _ => ?_
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun j _ => by ring
+          trans (∑ i : Fin 16, ∑ k : Fin 16, ∑ j : Fin 16, star (v i) * (star (Q k i) * Q k j * v j))
+          · refine Finset.sum_congr rfl fun i _ => ?_
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
+          · rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
         rw [hH, hQ2] at h1
         exact h1
-      rw [hid, map_sum]
+      rw [hid, Complex.re_sum]
       refine Finset.sum_nonneg fun z _ => ?_
-      rw [mul_comm, Complex.mul_conj]
+      rw [mul_comm, complex_mul_star]
       simpa using Complex.normSq_nonneg ((Q.mulVec v) z)
     have hexp : dotProduct (star v) (Q.mulVec v) =
         Q x x + (star b * b) * Q y y + b * Q x y + star b * Q y x := by
       have hvy : ∀ z, v z = (if z = x then 1 else 0) + (if z = y then b else 0) := fun _ => rfl
       simp only [dotProduct, Matrix.mulVec, Pi.star_apply, hvy, star_add, mul_add, add_mul,
         Finset.sum_add_distrib]
+      have hstar_ite1 : ∀ i : Fin 16, star (if i = x then (1 : ℂ) else 0) = if i = x then 1 else 0 := by
+        intro i; split_ifs <;> simp
+      have hstar_ite2 : ∀ i : Fin 16, star (if i = y then b else 0) = if i = y then star b else 0 := by
+        intro i; split_ifs <;> simp
+      simp_rw [hstar_ite1, hstar_ite2]
       have hx1 : ∑ i : Fin 16, (if i = x then (1 : ℂ) else 0) * (∑ j : Fin 16, Q i j * if j = x then 1 else 0) = Q x x := by
         simp
       have hx2 : ∑ i : Fin 16, (if i = x then (1 : ℂ) else 0) * (∑ j : Fin 16, Q i j * if j = y then b else 0) = Q x y * b := by
@@ -969,17 +1062,14 @@ private lemma orthoProj_offdiag_le_avg (Q : Matrix (Fin 16) (Fin 16) ℂ)
         simp
       have hy2 : ∑ i : Fin 16, (if i = y then star b else 0) * (∑ j : Fin 16, Q i j * if j = y then b else 0) = star b * (Q y y * b) := by
         simp
-      have hstar_ite1 : ∀ i : Fin 16, star (if i = x then (1 : ℂ) else 0) = if i = x then 1 else 0 := by
-        intro i; split_ifs <;> simp
-      have hstar_ite2 : ∀ i : Fin 16, star (if i = y then b else 0) = if i = y then star b else 0 := by
-        intro i; split_ifs <;> simp
-      simp_rw [hstar_ite1, hstar_ite2]
       rw [hx1, hx2, hy1, hy2]
       ring
-    have hsym : Q y x = star (Q x y) := by
-      simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH y) x
+    have hsym : Q y x = star (Q x y) :=
+      (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH y) x : star (Q x y) = Q y x).symm
     have hsb_mul : star b * Q y x = -(‖Q x y‖ : ℂ) := by
-      rw [hsym, ← star_mul', mul_comm (Q x y), hb_mul]
+      have h1 : star (b * Q x y) = star (-(‖Q x y‖ : ℂ)) := congrArg star hb_mul
+      rw [star_mul', mul_comm (star (Q x y))] at h1
+      rw [hsym, h1]
       simp
     rw [hexp, hb_sq, one_mul, hb_mul, hsb_mul] at hpsd
     simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re] at hpsd
@@ -1004,16 +1094,17 @@ theorem projector_entry_bounds_and_row_eq (P : Matrix (Fin 16) (Fin 16) ℂ)
     rw [Matrix.mul_apply] at hx
     have hterm : ∀ y : Fin 16, P x y * P y x = (Complex.normSq (P x y) : ℂ) := by
       intro y
-      have hsym : P y x = star (P x y) := by
-        simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH y) x
-      rw [hsym, Complex.mul_conj]
+      have hsym : P y x = star (P x y) :=
+        (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH y) x : star (P x y) = P y x).symm
+      rw [hsym, complex_mul_star]
     simp_rw [hterm] at hx
     have him : (P x x).im = 0 := by
       have := congrArg Complex.im hx.symm
       simpa using this
     have hre : (P x x).re = ∑ y : Fin 16, ‖P x y‖ ^ 2 := by
       have := congrArg Complex.re hx.symm
-      simp only [map_sum, Complex.ofReal_re, Complex.normSq_eq_norm_sq] at this
+      rw [Complex.re_sum] at this
+      simp only [Complex.ofReal_re, Complex.normSq_eq_norm_sq] at this
       exact this
     rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ x)] at hre
     have hxx : ‖P x x‖ ^ 2 = (P x x).re ^ 2 := by
@@ -1027,15 +1118,14 @@ theorem projector_entry_bounds_and_row_eq (P : Matrix (Fin 16) (Fin 16) ℂ)
       rw [← h1.2]; exact Finset.sum_nonneg fun y _ => sq_nonneg _
     exact ⟨h1.1, by nlinarith, by nlinarith⟩
   · intro x y hxy
-    refine ⟨orthoProj_offdiag_le_avg P hH hP2 x y hxy, ?_⟩
+    refine ⟨orthoProj_offdiag_le_avg P hH hP2 x y, ?_⟩
     let Q : Matrix (Fin 16) (Fin 16) ℂ := 1 - P
     have hQH : Qᴴ = Q := by simp [Q, Matrix.conjTranspose_sub, hH]
-    have hQ2 : Q * Q = Q := by
-      simp [Q, mul_sub, sub_mul, hP2]
-    have hQxy : Q x y = -P x y := by simp [Q, Matrix.one_apply, hxy]
-    have hQxx : (Q x x).re = 1 - (P x x).re := by simp [Q, Matrix.one_apply]
-    have hQyy : (Q y y).re = 1 - (P y y).re := by simp [Q, Matrix.one_apply]
-    have hb := orthoProj_offdiag_le_avg Q hQH hQ2 x y hxy
+    have hQ2 : Q * Q = Q := by simp [Q, mul_sub, sub_mul, hP2]
+    have hQxy : Q x y = -P x y := by simp [Q, hxy]
+    have hQxx : (Q x x).re = 1 - (P x x).re := by simp [Q]
+    have hQyy : (Q y y).re = 1 - (P y y).re := by simp [Q]
+    have hb := orthoProj_offdiag_le_avg Q hQH hQ2 x y
     rw [hQxy, norm_neg, hQxx, hQyy] at hb
     exact hb
 
@@ -1060,7 +1150,8 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
   have hp1 : ∀ x, p x ≤ 1 := fun x => (hbasic.1 x).2.2
   have hsum : ∑ x : Fin 16, p x = 5 := by
     have hre := congrArg Complex.re hTr
-    simpa [Matrix.trace, Matrix.diag_apply, p] using hre
+    rw [Matrix.trace, Complex.re_sum] at hre
+    simpa [Matrix.diag_apply, p] using hre
   -- Step 1: Transverse cancellation along bit 3 gives `‖P 2 10‖ ≤ η / 2`.
   have hbit3 := hTrans 3
   have h2mem : (2 : Fin 16) ∈ Finset.univ.filter (fun x : Fin 16 => cubeBit x 3 = false) := by decide
@@ -1069,6 +1160,8 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
       P x (flipBit x 3)) := by
     rw [← Finset.add_sum_erase _ _ h2mem, hflip2] at hbit3
     exact eq_neg_of_add_eq_zero_left hbit3
+  have hS7 : (Finset.univ.filter (fun x : Fin 16 => cubeBit x 3 = false)).erase 2 =
+      ({0, 1, 3, 4, 5, 6, 7} : Finset (Fin 16)) := by decide
   have hnorm_P2_10 : ‖P 2 10‖ ≤ etaDev p t / 2 := by
     rw [hP2_10_eq, norm_neg]
     calc ‖∑ x ∈ (Finset.univ.filter (fun x : Fin 16 => cubeBit x 3 = false)).erase 2, P x (flipBit x 3)‖
@@ -1077,38 +1170,62 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
       _ ≤ ∑ x ∈ (Finset.univ.filter (fun x : Fin 16 => cubeBit x 3 = false)).erase 2,
           (|p x - p0_Icc01 t x| + |p (flipBit x 3) - p0_Icc01 t (flipBit x 3)|) / 2 := by
             refine Finset.sum_le_sum fun x hx => ?_
-            have hne : x ≠ flipBit x 3 := by
-              fin_cases x <;> decide
-            have hbd := hbasic.2.1 x (flipBit x 3) hne
-            fin_cases x <;> simp_all [cubeBit, flipBit, ofBits, p0_Icc01]
-            · -- x = 0, flip = 8 (both full: 1)
+            rw [hS7] at hx
+            simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+            rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+            · have hf : flipBit 0 3 = 8 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 0 8 (by decide)).2
+              simp only [p0_Icc01, true_or, or_true, ↓reduceIte]
               rw [abs_of_nonpos (by linarith [hp1 0]), abs_of_nonpos (by linarith [hp1 8])]
-              linarith [hbd.2]
-            · -- x = 1, flip = 9 (both empty: 0)
-              rw [abs_of_nonneg (hp0 1), abs_of_nonneg (hp0 9)]
-              exact hbd.1
-            · -- x = 3, flip = 11 (both empty: 0)
-              rw [abs_of_nonneg (hp0 3), abs_of_nonneg (hp0 11)]
-              exact hbd.1
-            · -- x = 4, flip = 12 (both full: 1)
-              rw [abs_of_nonpos (by linarith [hp1 4]), abs_of_nonpos (by linarith [hp1 12])]
-              linarith [hbd.2]
-            · -- x = 5, flip = 13 (both empty: 0)
-              rw [abs_of_nonneg (hp0 5), abs_of_nonneg (hp0 13)]
-              exact hbd.1
-            · -- x = 6, flip = 14 (both empty: 0)
-              rw [abs_of_nonneg (hp0 6), abs_of_nonneg (hp0 14)]
-              exact hbd.1
-            · -- x = 7, flip = 15 (both empty: 0)
-              rw [abs_of_nonneg (hp0 7), abs_of_nonneg (hp0 15)]
-              exact hbd.1
+              linarith
+            · have hf : flipBit 1 3 = 9 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 1 9 (by decide)).1
+              have h1 : p0_Icc01 t 1 = 0 := by simp [p0_Icc01]
+              have h9 : p0_Icc01 t 9 = 0 := by simp [p0_Icc01]
+              rw [h1, h9, sub_zero, sub_zero, abs_of_nonneg (hp0 1), abs_of_nonneg (hp0 9)]
+              exact hb
+            · have hf : flipBit 3 3 = 11 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 3 11 (by decide)).1
+              have h3 : p0_Icc01 t 3 = 0 := by simp [p0_Icc01]
+              have h11 : p0_Icc01 t 11 = 0 := by simp [p0_Icc01]
+              rw [h3, h11, sub_zero, sub_zero, abs_of_nonneg (hp0 3), abs_of_nonneg (hp0 11)]
+              exact hb
+            · have hf : flipBit 4 3 = 12 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 4 12 (by decide)).2
+              have h4 : p0_Icc01 t 4 = 1 := by simp [p0_Icc01]
+              have h12 : p0_Icc01 t 12 = 1 := by simp [p0_Icc01]
+              rw [h4, h12, abs_of_nonpos (by linarith [hp1 4]), abs_of_nonpos (by linarith [hp1 12])]
+              linarith
+            · have hf : flipBit 5 3 = 13 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 5 13 (by decide)).1
+              have h5 : p0_Icc01 t 5 = 0 := by simp [p0_Icc01]
+              have h13 : p0_Icc01 t 13 = 0 := by simp [p0_Icc01]
+              rw [h5, h13, sub_zero, sub_zero, abs_of_nonneg (hp0 5), abs_of_nonneg (hp0 13)]
+              exact hb
+            · have hf : flipBit 6 3 = 14 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 6 14 (by decide)).1
+              have h6 : p0_Icc01 t 6 = 0 := by simp [p0_Icc01]
+              have h14 : p0_Icc01 t 14 = 0 := by simp [p0_Icc01]
+              rw [h6, h14, sub_zero, sub_zero, abs_of_nonneg (hp0 6), abs_of_nonneg (hp0 14)]
+              exact hb
+            · have hf : flipBit 7 3 = 15 := by decide
+              rw [hf]
+              have hb := (hbasic.2.1 7 15 (by decide)).1
+              have h7 : p0_Icc01 t 7 = 0 := by simp [p0_Icc01]
+              have h15 : p0_Icc01 t 15 = 0 := by simp [p0_Icc01]
+              rw [h7, h15, sub_zero, sub_zero, abs_of_nonneg (hp0 7), abs_of_nonneg (hp0 15)]
+              exact hb
       _ = etaDev p t / 2 := by
             simp only [etaDev]
-            have h1 : (Finset.univ.filter (fun x : Fin 16 => cubeBit x 3 = false)).erase 2 =
-                ({0, 1, 3, 4, 5, 6, 7} : Finset (Fin 16)) := by decide
             have h2 : (Finset.univ.erase (10 : Fin 16)).erase 2 =
                 ({0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15} : Finset (Fin 16)) := by decide
-            rw [h1, h2]
+            rw [hS7, h2]
             simp [flipBit, ofBits, cubeBit]
             ring
   -- Step 2: Row equations at `2` and `10` give `p 2 (1 - p 2) + p 10 (1 - p 10) ≤ η²/2 + η`.
@@ -1120,8 +1237,8 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
     rw [← Finset.add_sum_erase _ _ h10_in] at hr2
     rw [← Finset.add_sum_erase _ _ h2_in] at hr10
     have hsym210 : ‖P 10 2‖ = ‖P 2 10‖ := by
-      have hs : P 10 2 = star (P 2 10) := by
-        simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 10) 2
+      have hs : P 10 2 = star (P 2 10) :=
+        (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 10) 2 : star (P 2 10) = P 10 2).symm
       rw [hs, norm_star]
     have hset_eq : (Finset.univ.erase (2 : Fin 16)).erase 10 =
         (Finset.univ.erase (10 : Fin 16)).erase 2 := by decide
@@ -1142,17 +1259,22 @@ theorem transverse_cancellation_and_row_deficit (P : Matrix (Fin 16) (Fin 16) �
           Finset.sum_nonneg fun z _ => sq_nonneg _
         linarith
       have hs2 : ‖P 2 y‖ = ‖P y 2‖ := by
-        have hs : P 2 y = star (P y 2) := by
-          simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 2) y
+        have hs : P 2 y = star (P y 2) :=
+          (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 2) y : star (P y 2) = P 2 y).symm
         rw [hs, norm_star]
       have hs10 : ‖P 10 y‖ = ‖P y 10‖ := by
-        have hs : P 10 y = star (P y 10) := by
-          simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 10) y
+        have hs : P 10 y = star (P y 10) :=
+          (by simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hH 10) y : star (P y 10) = P 10 y).symm
         rw [hs, norm_star]
       rw [hs2, hs10]
       have hpy_le : p y * (1 - p y) ≤ |p y - p0_Icc01 t y| := by
         have hval : p0_Icc01 t y = 0 ∨ p0_Icc01 t y = 1 := by
-          fin_cases y <;> simp_all [p0_Icc01]
+          unfold p0_Icc01
+          split_ifs with h1 h2 h3
+          · right; rfl
+          · exact absurd h2 hy10
+          · exact absurd h3 hy2
+          · left; rfl
         rcases hval with h0 | h1
         · rw [h0, sub_zero, abs_of_nonneg (hp0 y)]
           nlinarith [hp0 y, hp1 y]
@@ -1243,7 +1365,7 @@ theorem quadratic_deficit_lower_bound {t η : ℝ}
       exact div_nonneg (mul_nonneg h1 hcoeff) (by norm_num)
     linarith
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hstrict : (1 + t) * η + (3 / 2) * η ^ 2 < (1 + t) * η0 + (3 / 2) * η0 ^ 2 := by
     nlinarith
   linarith
@@ -1268,7 +1390,8 @@ theorem thm_aligned_projector_rigidity_Icc01 (P : Matrix (Fin 16) (Fin 16) ℂ)
   have hbasic := projector_entry_bounds_and_row_eq P' hsym.1 hsym.2.1
   have hsum' : ∑ x : Fin 16, p' x = 5 := by
     have hre := congrArg Complex.re hsym.2.2.1
-    simpa [Matrix.trace, Matrix.diag_apply, p'] using hre
+    rw [Matrix.trace, Complex.re_sum] at hre
+    simpa [Matrix.diag_apply, p', P'] using hre
   have ht0' : 0 ≤ signedParity p' := by rw [hp'_eq, hpar]; exact abs_nonneg _
   have ht1' : signedParity p' ≤ 1 := by rw [hp'_eq, hpar]; exact ht1
   have hgap := (canonical_diag_envelope_Icc01 p'
@@ -1313,13 +1436,14 @@ theorem thm_aligned_projector_universal_A4 (P : Matrix (Fin 16) (Fin 16) ℂ)
   · have hbasic := projector_entry_bounds_and_row_eq P hH hP2
     have hsum : ∑ x : Fin 16, p x = 5 := by
       have hre := congrArg Complex.re hTr
-      simpa [Matrix.trace, Matrix.diag_apply, p] using hre
+      rw [Matrix.trace, Complex.re_sum] at hre
+      simpa [Matrix.diag_apply, p] using hre
     have henv := thm_diag_parity_envelope_upper p
       (fun x => (hbasic.1 x).2.1) (fun x => (hbasic.1 x).2.2) hsum
     have hF36 : diagEnvelope t ≤ 36 := by
       unfold diagEnvelope
-      rw [if_neg h1]
-      split_ifs with h3
+      split_ifs with h1' h3
+      · exact absurd h1' h1
       · nlinarith [sq_nonneg (t - 2)]
       · nlinarith [henv.2.1]
     have hA1_le_36 : magNormSq p ≤ 36 := le_trans henv.2.2 hF36
@@ -1347,23 +1471,23 @@ theorem cor_universal_signed_witness_bound (P : Matrix (Fin 16) (Fin 16) ℂ)
     psiWeighted α β γ (magNormSq (fun x => (P x x).re)) A3 A4 ≤ universalWitnessV α γ := by
   have hA4_nn : 0 ≤ A4 := le_trans (sq_nonneg _) hA4
   have hA1 := thm_aligned_projector_universal_A4 P hH hP2 hTr hTrans hA4
-  have hden : 0 < γ - 49 * α / 50 := by linarith
+  set d : ℝ := γ - 49 * α / 50
+  have hden : 0 < d := by dsimp [d]; linarith
   set r := Real.sqrt A4
   have hr2 : r ^ 2 = A4 := Real.sq_sqrt hA4_nn
-  have hquad : (101 * α / 100) * r - (γ - 49 * α / 50) * r ^ 2 ≤
-      (101 * α / 100) ^ 2 / (4 * (γ - 49 * α / 50)) := by
-    have hsq : 0 ≤ (γ - 49 * α / 50) * (r - (101 * α / 100) / (2 * (γ - 49 * α / 50))) ^ 2 :=
+  have hquad : (101 * α / 100) * r - d * r ^ 2 ≤ (101 * α / 100) ^ 2 / (4 * d) := by
+    have hsq : 0 ≤ d * (r - (101 * α / 100) / (2 * d)) ^ 2 :=
       mul_nonneg (le_of_lt hden) (sq_nonneg _)
-    have hne : γ - 49 * α / 50 ≠ 0 := ne_of_gt hden
-    have hid : (101 * α / 100) ^ 2 / (4 * (γ - 49 * α / 50)) -
-        ((101 * α / 100) * r - (γ - 49 * α / 50) * r ^ 2) =
-        (γ - 49 * α / 50) * (r - (101 * α / 100) / (2 * (γ - 49 * α / 50))) ^ 2 := by
+    have hne : d ≠ 0 := ne_of_gt hden
+    have hid : (101 * α / 100) ^ 2 / (4 * d) - ((101 * α / 100) * r - d * r ^ 2) =
+        d * (r - (101 * α / 100) / (2 * d)) ^ 2 := by
       field_simp [hne]; ring
     linarith
   unfold psiWeighted universalWitnessV
   have hmul : α * magNormSq (fun x => (P x x).re) ≤
       α * (103 / 3 + (101 / 100) * r + (49 / 50) * A4) :=
     mul_le_mul_of_nonneg_left hA1 (le_of_lt hα)
+  have hd_eq : d = γ - 49 * α / 50 := rfl
   nlinarith
 
 /-- **Theorem 15 (Paper Corollary — Strengthened Bell-endpoint nonclassical weight `p > 1/22`)**:

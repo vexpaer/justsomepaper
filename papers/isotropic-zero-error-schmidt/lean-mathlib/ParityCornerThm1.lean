@@ -48,7 +48,42 @@ private lemma bool_disj_norm_sq (a b : Bool) (z : ℂ) (h : ¬(a = true ∧ b = 
       (if a = true then ‖z‖ ^ 2 else 0) + (if b = true then ‖z‖ ^ 2 else 0) := by
   cases a <;> cases b <;> simp_all
 
-set_option maxHeartbeats 1200000 in
+private lemma blk_B_sum_norm_sq (a0 a1 b0 b1 : Bool) (z : ℂ) :
+    ‖((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then z else 0) +
+      (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then z else 0)) +
+      (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then z else 0)‖ ^ 2 =
+    ‖if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then z else 0‖ ^ 2 +
+    ‖if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then z else 0‖ ^ 2 +
+    ‖if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then z else 0‖ ^ 2 := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp
+
+private lemma blk_B_split_norm_sq (a0 a1 b0 b1 : Bool) (z : ℂ) :
+    ‖((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then z else 0) +
+      (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then z else 0)) +
+      (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then z else 0)‖ ^ 2 =
+    (if (!(!a0 && !a1) && (!b0 && !b1)) = true then ‖z‖ ^ 2 else 0) +
+    (if ((!a0 && !a1) && !(!b0 && !b1)) = true then ‖z‖ ^ 2 else 0) := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp
+
+private lemma bool_not_core_split (a b : Bool) (z : ℂ) :
+    (if !a = true then ‖z‖ ^ 2 else 0) =
+    (if (!a && b) = true then ‖z‖ ^ 2 else 0) + ‖if (!a && !b) = true then z else 0‖ ^ 2 := by
+  cases a <;> cases b <;> simp
+
+private lemma blk_BT_norm_sq (a0 a1 b0 b1 : Bool) (z w : ℂ) :
+    ‖(((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then z else 0) +
+       (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then z else 0)) +
+       (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then z else 0)) +
+      ((if ((!a0 && !a1) && (!b0 && !b1)) = true then w else 0) +
+       (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then z else 0))‖ ^ 2 =
+    ‖((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then z else 0) +
+      (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then z else 0)) +
+      (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then z else 0)‖ ^ 2 +
+    ‖(if ((!a0 && !a1) && (!b0 && !b1)) = true then w else 0) +
+     (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then z else 0)‖ ^ 2 := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp
+
+set_option maxHeartbeats 2400000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
     (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
@@ -342,9 +377,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       intro x y
       by_cases hx : !isCore x = true <;> by_cases hy : !isCore y = true
       · simp only [hx, hy, ↓reduceIte]; exact hQ_minor x y
-      · simp [hy]
-      · simp [hx]
-      · simp [hx]
+      · simp
+      · simp
+      · simp
     calc ∑ x : Q4, ∑ y : Q4, ‖if (!isCore x && !isCore y) = true then Q x y else 0‖ ^ 2
         ≤ ∑ x : Q4, ∑ y : Q4,
             (if !isCore x = true then (Q x x).re else 0) * (if !isCore y = true then (Q y y).re else 0) :=
@@ -374,7 +409,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun y _ => ?_
     simp only [B, B01, B02, B03, maskMat, Matrix.add_apply, isCore, isBlk01, isBlk10, isBlk11]
-    cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> simp
+    exact blk_B_sum_norm_sq (x 0) (x 1) (y 0) (y 1) (Q x y)
   have hB_plus_lam : hsNormSq B / 2 + lam = δ := by
     have hQ2_ext : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) =
         ∑ x : Q4, ∑ y : Q4, if !isCore x = true then ‖Q x y‖ ^ 2 else 0 := by
@@ -409,7 +444,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
         simp only [B, B01, B02, B03, maskMat, Matrix.add_apply, isCore, isBlk01, isBlk10, isBlk11]
-        cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> simp
+        exact blk_B_split_norm_sq (x 0) (x 1) (y 0) (y 1) (Q x y)
       have hswap : (∑ x : Q4, ∑ y : Q4, if (isCore x && !isCore y) = true then ‖Q x y‖ ^ 2 else 0) =
           ∑ x : Q4, ∑ y : Q4, if (!isCore x && isCore y) = true then ‖Q x y‖ ^ 2 else 0 := by
         rw [Finset.sum_comm]
@@ -427,13 +462,14 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun y _ => ?_
-      cases isCore x <;> cases isCore y <;> simp
+      exact bool_not_core_split (isCore x) (isCore y) (Q x y)
     linarith [hQ2_ext, hLHS, hRHS, hB_half]
   -- `hsNormSq (Q - cornerP0) = 2δ` and `hsNormSq T = 2λ`
   have hQP0_norm : hsNormSq (Q - cornerP0) = 2 * δ := by
     rw [hsNormSq_eq_trace_re (Q - cornerP0)]
     have htr : ((Q - cornerP0)ᴴ * (Q - cornerP0)).trace = 8 - 2 * (P * cornerP0).trace := by
-      rw [Matrix.conjTranspose_sub, hQH, hc0.1, sub_mul, mul_sub, mul_sub, hQ2, hc0.2.1,
+      rw [Matrix.conjTranspose_sub, hQH, hc0.1, sub_mul, mul_sub Q Q cornerP0,
+        mul_sub cornerP0 Q cornerP0, hQ2, hc0.2.1,
         Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub, hQtr, hc0.2.2.1,
         Matrix.trace_mul_comm cornerP0 Q, hQP0_tr]; ring
     rw [htr, Complex.sub_re]
@@ -450,7 +486,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       refine Finset.sum_congr rfl fun y _ => ?_
       simp only [B, B01, B02, B03, T, T00, Xmat, maskMat, Matrix.add_apply,
         isCore, isBlk01, isBlk10, isBlk11]
-      cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> simp
+      exact blk_BT_norm_sq (x 0) (x 1) (y 0) (y 1) (Q x y) ((Q - cornerP0) x y)
     linarith [hQP0_norm, hsplit, hB_plus_lam]
   -- Bound `w = hsNormSq B03 / 2 ≤ min(δ - lam, pm)`
   set w : ℝ := hsNormSq B03 / 2
@@ -460,7 +496,8 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
   have hw_le_dlam : w ≤ δ - lam := by
     have h1 : 0 ≤ hsNormSq B01 := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
     have h2 : 0 ≤ hsNormSq B02 := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-    linarith [hB_norm_sum, hB_plus_lam]
+    dsimp only [w]
+    linarith [hB_norm_sum, hB_plus_lam, h1, h2]
   have hw_le_pm : w ≤ pm := by
     have hw_eq : hsNormSq B03 = 2 * ∑ x : Q4, ∑ y : Q4,
         if (isBlk11 x && isCore y) = true then ‖Q x y‖ ^ 2 else 0 := by
@@ -471,8 +508,12 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
-        simp only [B03, maskMat, isCore, isBlk11]
-        cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> simp
+        dsimp only [B03, maskMat]
+        rw [add_comm]
+        refine bool_disj_norm_sq (isCore x && isBlk11 y) (isBlk11 x && isCore y) (Q x y) ?_
+        rintro ⟨h1, h2⟩
+        simp only [isCore, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at h1 h2
+        simp [h1.1.1] at h2
       have hswap : (∑ x : Q4, ∑ y : Q4, if (isCore x && isBlk11 y) = true then ‖Q x y‖ ^ 2 else 0) =
           ∑ x : Q4, ∑ y : Q4, if (isBlk11 x && isCore y) = true then ‖Q x y‖ ^ 2 else 0 := by
         rw [Finset.sum_comm]
@@ -496,10 +537,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           refine Finset.sum_congr rfl fun y _ => ?_
           have hyx := congr_fun (congr_fun hQH y) x
           rw [Matrix.conjTranspose_apply] at hyx
-          rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.ofReal_pow, Complex.normSq_eq_norm_sq]
+          rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
         rw [hC, Complex.ofReal_re]
         exact Finset.sum_le_sum fun y _ => by split_ifs <;> [exact le_refl _; exact sq_nonneg _]
-      · simp [hx]
+      · simp
+    dsimp only [w]
     linarith [hw_eq, hle_q33, hq33_le_pm]
   -- Bounds on `T23, T13, T12` Frobenius norms
   have hT23_13_norm : hsNormSq T23 + hsNormSq T13 ≤ 2 * δ * pm := by
@@ -540,9 +582,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         refine Finset.sum_le_sum fun y _ => ?_
         by_cases hpx : p x = true <;> by_cases h3y : isBlk11 y = true
         · simp only [hpx, h3y, ↓reduceIte]; exact hQ_minor x y
-        · simp [h3y]
-        · simp [hpx]
-        · simp [hpx]
+        · simp
+        · simp
+        · simp
       linarith
     have h23 := hsub isBlk10 (fun _ hx => Or.inr hx)
     have h13 := hsub isBlk01 (fun _ hx => Or.inl hx)
@@ -583,9 +625,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       refine Finset.sum_le_sum fun y _ => ?_
       by_cases h1 : isBlk01 x = true <;> by_cases h2 : isBlk10 y = true
       · simp only [h1, h2, ↓reduceIte]; exact hQ_minor x y
-      · simp [h2]
-      · simp [h1]
-      · simp [h1]
+      · simp
+      · simp
+      · simp
     have ham : 2 * (q11 * q22) ≤ (q11 + q22) ^ 2 / 2 := by nlinarith [sq_nonneg (q11 - q22)]
     have hq12 : q11 + q22 ≤ δ := by linarith [hq_ext_sum, hq33_nn]
     nlinarith [hsplit, hswap, hle, ham, hq12, hq11_nn, hq22_nn]
@@ -593,32 +635,46 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
   have hS_B01 : ∀ w, isFlip1W w = false → (pauli4 w * B01).trace = 0 :=
     support_flip1 B01 fun x y h => by
       simp only [B01, maskMat, isCore, isBlk01] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_B02 : ∀ w, isFlip0W w = false → (pauli4 w * B02).trace = 0 :=
     support_flip0 B02 fun x y h => by
       simp only [B02, maskMat, isCore, isBlk10] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_B03 : ∀ w, isFlip01W w = false → (pauli4 w * B03).trace = 0 :=
     support_flip01 B03 fun x y h => by
       simp only [B03, maskMat, isCore, isBlk11] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_T23 : ∀ w, isFlip1W w = false → (pauli4 w * T23).trace = 0 :=
     support_flip1 T23 fun x y h => by
       simp only [T23, maskMat, isBlk10, isBlk11] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_T13 : ∀ w, isFlip0W w = false → (pauli4 w * T13).trace = 0 :=
     support_flip0 T13 fun x y h => by
       simp only [T13, maskMat, isBlk01, isBlk11] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_T12 : ∀ w, isFlip01W w = false → (pauli4 w * T12).trace = 0 :=
     support_flip01 T12 fun x y h => by
       simp only [T12, maskMat, isBlk01, isBlk10] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   have hS_Tdiag : ∀ w, (isFlip1W w = true ∨ isFlip0W w = true ∨ isFlip01W w = true) →
       (pauli4 w * Tdiag).trace = 0 :=
     support_diag Tdiag fun x y h => by
       simp only [Tdiag, maskMat, isCore, isBlk01, isBlk10, isBlk11] at h
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+      split_ifs at h with hm
+      · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+      · exact absurd rfl h
   -- Mutual disjointness of `isFlip1W`, `isFlip0W`, `isFlip01W`
   have hdisj_W : ∀ w : W4,
       ¬(isFlip1W w = true ∧ isFlip0W w = true) ∧
@@ -638,23 +694,31 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     have hE_B01 : pauliEnergy S B01 ≤ 8 * hsNormSq B01 :=
       half_energy_single_flip B01 0 false (fun x y h => by
         simp only [B01, maskMat, isCore, isBlk01] at h
-        cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all)
+        split_ifs at h with hm
+        · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+        · exact absurd rfl h)
         S (hS 0)
     have hE_B02 : pauliEnergy S B02 ≤ 8 * hsNormSq B02 :=
       half_energy_single_flip B02 1 false (fun x y h => by
         simp only [B02, maskMat, isCore, isBlk10] at h
-        cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all)
+        split_ifs at h with hm
+        · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+        · exact absurd rfl h)
         S (hS 1)
     have hE_B03 : pauliEnergy S B03 ≤ 16 * hsNormSq B03 := pauliEnergy_le_univ S B03
     have hE_T23 : pauliEnergy S T23 ≤ 8 * hsNormSq T23 :=
       half_energy_single_flip T23 0 true (fun x y h => by
         simp only [T23, maskMat, isBlk10, isBlk11] at h
-        cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all)
+        split_ifs at h with hm
+        · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+        · exact absurd rfl h)
         S (hS 0)
     have hE_T13 : pauliEnergy S T13 ≤ 8 * hsNormSq T13 :=
       half_energy_single_flip T13 1 true (fun x y h => by
         simp only [T13, maskMat, isBlk01, isBlk11] at h
-        cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all)
+        split_ifs at h with hm
+        · clear h; revert hm; cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> decide
+        · exact absurd rfl h)
         S (hS 1)
     have hE_T12 : pauliEnergy S T12 ≤ 16 * hsNormSq T12 := pauliEnergy_le_univ S T12
     -- Orthogonality of `B01, B02, B03` on `S`
@@ -1383,7 +1447,9 @@ theorem thm1_parity_resolved_corner_permuted (P : M4)
         (∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
         (P * pauli4 (fun j => w (σ.symm j))).trace := by
     intro w
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, P', Finset.mul_sum]
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+    dsimp only [P']
+    simp only [Finset.mul_sum]
     have h1 : ∀ x y : Q4, pauli4 w y x =
         (∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
         pauli4 (fun j => w (σ.symm j)) (e y) (e x) := by

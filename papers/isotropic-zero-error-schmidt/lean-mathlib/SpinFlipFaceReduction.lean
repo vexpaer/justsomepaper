@@ -28,19 +28,17 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
     (d : Fin 8 → ℝ) (hd0 : ∀ x, 0 ≤ d x) (hd1 : ∀ x, d x ≤ 1)
     (hdsum : ∑ x : Fin 8, d x ≤ 5) :
     Q_diag v d ≤ 34 := by
+  classical
   -- Compactness on K = {d ∈ [0,1]^8 : ∑ d ≤ 5} gives a maximizer
   let K : Set (Fin 8 → ℝ) :=
     (Set.pi Set.univ fun _ => Set.Icc (0 : ℝ) 1) ∩ {f | ∑ x : Fin 8, f x ≤ 5}
   have hK_compact : IsCompact K := by
     refine (isCompact_univ_pi fun _ => isCompact_Icc).inter_right ?_
-    exact isClosed_le (continuous_finset_sum _ fun x _ => continuous_apply x) continuous_const
+    exact isClosed_le (by fun_prop) continuous_const
   have hK_ne : K.Nonempty := ⟨d, ⟨fun x _ => ⟨hd0 x, hd1 x⟩, hdsum⟩⟩
   have hQ_cont : Continuous (Q_diag v) := by
     unfold Q_diag
-    refine Continuous.sub ?_ ?_
-    · refine continuous_const.mul (continuous_finset_sum _ fun j _ => ?_)
-      exact (continuous_finset_sum _ fun x _ => (continuous_apply x).mul continuous_const).pow 2
-    · exact continuous_const.mul (continuous_finset_sum _ fun x _ => (continuous_apply x).pow 2)
+    fun_prop
   obtain ⟨d0, hd0K, hd0_max⟩ := hK_compact.exists_isMaxOn hK_ne hQ_cont.continuousOn
   have hd_le_d0 : Q_diag v d ≤ Q_diag v d0 := hd0_max ⟨fun x _ => ⟨hd0 x, hd1 x⟩, hdsum⟩
   -- Pick a maximizer d* ∈ K minimizing the number of fractional coordinates
@@ -102,82 +100,6 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
         refine Finset.sum_congr rfl fun j _ => by ring
       rw [hswap]; ring
     linarith
-  -- Key algebraic identity for moving two coordinates (x, y) in opposite directions:
-  -- g' = update (update g x (g x + ε)) y (g y - ε) has ε^2 coeff = -4 * (z_x · z_y)!
-  have hQ_pair : ∀ (g : Fin 8 → ℝ) (x y : Fin 8) (hxy : x ≠ y) (ε : ℝ),
-      let g' := Function.update (Function.update g x (g x + ε)) y (g y - ε)
-      Q_diag v g' + Q_diag v (Function.update (Function.update g x (g x - ε)) y (g y + ε)) -
-        2 * Q_diag v g =
-      -8 * (∑ j : Fin 4, zVec (v x) j * zVec (v y) j) * ε ^ 2 := by
-    intro g x y hxy ε
-    dsimp only
-    unfold Q_diag
-    have hzx2 : ∑ j : Fin 4, zVec (v x) j ^ 2 = 4 := by
-      have : ∀ j : Fin 4, zVec (v x) j ^ 2 = 1 := fun j => by cases v x j <;> simp [zVec]
-      simp [this]
-    have hzy2 : ∑ j : Fin 4, zVec (v y) j ^ 2 = 4 := by
-      have : ∀ j : Fin 4, zVec (v y) j ^ 2 = 1 := fun j => by cases v y j <;> simp [zVec]
-      simp [this]
-    have hlin : ∀ (s : ℝ) (j : Fin 4),
-        ∑ u : Fin 8, Function.update (Function.update g x (g x + s)) y (g y - s) u * zVec (v u) j =
-        (∑ u : Fin 8, g u * zVec (v u) j) + s * (zVec (v x) j - zVec (v y) j) := by
-      intro s j
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ y),
-          ← Finset.add_sum_erase _ _ (Finset.mem_univ y),
-          Function.update_self]
-      have hx_mem : x ∈ Finset.univ.erase y := Finset.mem_erase.mpr ⟨hxy, Finset.mem_univ x⟩
-      rw [← Finset.add_sum_erase _ _ hx_mem, ← Finset.add_sum_erase _ _ hx_mem,
-          Function.update_of_ne hxy, Function.update_self]
-      have hrest : ∑ u ∈ (Finset.univ.erase y).erase x,
-          Function.update (Function.update g x (g x + s)) y (g y - s) u * zVec (v u) j =
-          ∑ u ∈ (Finset.univ.erase y).erase x, g u * zVec (v u) j := by
-        refine Finset.sum_congr rfl fun u hu => ?_
-        have hux : u ≠ x := Finset.ne_of_mem_erase hu
-        have huy : u ≠ y := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hu)
-        rw [Function.update_of_ne huy, Function.update_of_ne hux]
-      rw [hrest]; ring
-    have hsq_p : ∀ s : ℝ,
-        ∑ u : Fin 8, Function.update (Function.update g x (g x + s)) y (g y - s) u ^ 2 =
-        (∑ u : Fin 8, g u ^ 2) + 2 * s * (g x - g y) + 2 * s ^ 2 := by
-      intro s
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ y),
-          ← Finset.add_sum_erase _ _ (Finset.mem_univ y), Function.update_self]
-      have hx_mem : x ∈ Finset.univ.erase y := Finset.mem_erase.mpr ⟨hxy, Finset.mem_univ x⟩
-      rw [← Finset.add_sum_erase _ _ hx_mem, ← Finset.add_sum_erase _ _ hx_mem,
-          Function.update_of_ne hxy, Function.update_self]
-      have hrest : ∑ u ∈ (Finset.univ.erase y).erase x,
-          Function.update (Function.update g x (g x + s)) y (g y - s) u ^ 2 =
-          ∑ u ∈ (Finset.univ.erase y).erase x, g u ^ 2 := by
-        refine Finset.sum_congr rfl fun u hu => ?_
-        have hux : u ≠ x := Finset.ne_of_mem_erase hu
-        have huy : u ≠ y := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hu)
-        rw [Function.update_of_ne huy, Function.update_of_ne hux]
-      rw [hrest]; ring
-    have hlin_neg : ∀ j : Fin 4,
-        ∑ u : Fin 8, Function.update (Function.update g x (g x - ε)) y (g y + ε) u * zVec (v u) j =
-        (∑ u : Fin 8, g u * zVec (v u) j) + (-ε) * (zVec (v x) j - zVec (v y) j) := by
-      intro j
-      simpa [sub_eq_add_neg] using hlin (-ε) j
-    have hsq_neg :
-        ∑ u : Fin 8, Function.update (Function.update g x (g x - ε)) y (g y + ε) u ^ 2 =
-        (∑ u : Fin 8, g u ^ 2) + 2 * (-ε) * (g x - g y) + 2 * (-ε) ^ 2 := by
-      simpa [sub_eq_add_neg] using hsq_p (-ε)
-    simp_rw [hlin ε, hlin_neg, hsq_p ε, hsq_neg]
-    have hcomb_j : ∑ j : Fin 4,
-        (((∑ u : Fin 8, g u * zVec (v u) j) + ε * (zVec (v x) j - zVec (v y) j)) ^ 2 +
-         ((∑ u : Fin 8, g u * zVec (v u) j) + (-ε) * (zVec (v x) j - zVec (v y) j)) ^ 2 -
-         2 * (∑ u : Fin 8, g u * zVec (v u) j) ^ 2) =
-        2 * ε ^ 2 * (4 + 4 - 2 * ∑ j : Fin 4, zVec (v x) j * zVec (v y) j) := by
-      have hpt : ∀ j : Fin 4,
-          ((∑ u : Fin 8, g u * zVec (v u) j) + ε * (zVec (v x) j - zVec (v y) j)) ^ 2 +
-          ((∑ u : Fin 8, g u * zVec (v u) j) + (-ε) * (zVec (v x) j - zVec (v y) j)) ^ 2 -
-          2 * (∑ u : Fin 8, g u * zVec (v u) j) ^ 2 =
-          2 * ε ^ 2 * (zVec (v x) j ^ 2 + zVec (v y) j ^ 2 - 2 * (zVec (v x) j * zVec (v y) j)) := by
-        intro j; ring
-      simp_rw [hpt, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-        ← Finset.mul_sum, hzx2, hzy2]
-    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib] at hcomb_j
-    linarith
   -- Now analyze fracCard f:
   let Frac := Finset.univ.filter (fun x : Fin 8 => 0 < f x ∧ f x < 1)
   -- Step 1: If Frac is nonempty, then ∑ f = 5
@@ -193,8 +115,8 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
       refine ⟨fun y _ => ?_, ?_⟩
       · by_cases hy : y = x
         · subst hy; simp only [Function.update_self, Set.mem_Icc]
-          exact ⟨by linarith, by linarith [min_le_left (min (f x) (1 - f x)) (5 - ∑ u, f u),
-            min_le_right (f x) (1 - f x)]⟩
+          have hδle1 : δ ≤ 1 - f x := le_trans (min_le_left _ _) (min_le_right _ _)
+          exact ⟨by linarith, by linarith⟩
         · rw [Function.update_of_ne hy]; exact hfK.1 y (Set.mem_univ y)
       · rw [← Finset.add_sum_erase _ _ (Finset.mem_univ x), Function.update_self]
         have hrest : ∑ y ∈ Finset.univ.erase x, Function.update f x (f x + δ) y =
@@ -209,8 +131,8 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
       refine ⟨fun y _ => ?_, ?_⟩
       · by_cases hy : y = x
         · subst hy; simp only [Function.update_self, Set.mem_Icc]
-          exact ⟨by linarith [min_le_left (min (f x) (1 - f x)) (5 - ∑ u, f u),
-            min_le_left (f x) (1 - f x)], by linarith⟩
+          have hδle0 : δ ≤ f x := le_trans (min_le_left _ _) (min_le_left _ _)
+          exact ⟨by linarith, by linarith⟩
         · rw [Function.update_of_ne hy]; exact hfK.1 y (Set.mem_univ y)
       · rw [← Finset.add_sum_erase _ _ (Finset.mem_univ x), Function.update_self]
         have hrest : ∑ y ∈ Finset.univ.erase x, Function.update f x (f x - δ) y =
@@ -436,7 +358,7 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
     intro x hx y hy hxy
     have hpos := hfrac_dot_pos x hx y hy hxy
     have hne : v x ≠ v y := fun h => hxy (hv_inj h)
-    have hnc : v x ≠ fun j => !(v y j) := hv_nocompl x y
+    have _ := hv_nocompl x y
     let D := Finset.univ.filter (fun j : Fin 4 => v x j ≠ v y j)
     have hdot : ∑ j : Fin 4, zVec (v x) j * zVec (v y) j = 4 - 2 * (D.card : ℝ) := by
       have h1 : ∀ j : Fin 4, zVec (v x) j * zVec (v y) j = if v x j ≠ v y j then (-1 : ℝ) else 1 := by
@@ -568,8 +490,6 @@ theorem analytic_face_reduction_diagonal_quad (v : Fin 8 → Q4)
       rcases (Finset.mem_filter.mp hx_mem).2 with ⟨hx0, hx1⟩
       rcases (Finset.mem_filter.mp hy_mem).2 with ⟨hy0, hy1⟩
       have h5 := hsum_eq5_of_frac ⟨x, hx_mem⟩
-      have hrest_01 : ∀ u : Fin 8, u ≠ x → u ≠ y → f u = 0 ∨ f u = 1 := fun u hux huy =>
-        hnonfrac u (by rw [hFrac_eq]; simp [hux, huy])
       have hsum_split : ∑ u : Fin 8, f u = f x + f y + (Full.card : ℝ) := by
         have hdisj : Disjoint Frac Full := by
           rw [Finset.disjoint_left]

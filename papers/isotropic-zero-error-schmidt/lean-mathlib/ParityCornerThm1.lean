@@ -19,6 +19,35 @@ namespace IsotropicZeroErrorSchmidt.ParityCorner
 
 noncomputable section
 
+private lemma corner_QP0_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy]
+    (himp : hxy → a0 = b0 ∧ a1 = b1) (q : ℂ) :
+    q - (if hxy then if (!a0 && !a1) = true then (1 : ℂ) else 0 else 0) =
+      (if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
+      (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then q else 0) +
+      (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then q else 0) +
+      ((if ((!a0 && !a1) && (!b0 && !b1)) = true then
+          q - (if hxy then if (!a0 && !a1) = true then 1 else 0 else 0) else 0) +
+       (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0)) := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp_all
+
+private lemma corner_T_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy]
+    (himp : hxy → a0 = b0 ∧ a1 = b1) (q : ℂ) :
+    (if ((!a0 && !a1) && (!b0 && !b1)) = true then
+        q - (if hxy then if (!a0 && !a1) = true then (1 : ℂ) else 0 else 0) else 0) +
+    (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0) =
+      (if ((((!a0 && !a1) && (!b0 && !b1) || (!a0 && a1) && (!b0 && b1)) ||
+            (a0 && !a1) && (b0 && !b1)) || (a0 && a1) && (b0 && b1)) = true then
+        q - (if hxy then if (!a0 && !a1) = true then 1 else 0 else 0) else 0) +
+      (if ((a0 && !a1) && (b0 && b1) || (a0 && a1) && (b0 && !b1)) = true then q else 0) +
+      (if ((!a0 && a1) && (b0 && b1) || (a0 && a1) && (!b0 && b1)) = true then q else 0) +
+      (if ((!a0 && a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && b1)) = true then q else 0) := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp_all
+
+private lemma bool_disj_norm_sq (a b : Bool) (z : ℂ) (h : ¬(a = true ∧ b = true)) :
+    ‖if (a || b) = true then z else 0‖ ^ 2 =
+      (if a = true then ‖z‖ ^ 2 else 0) + (if b = true then ‖z‖ ^ 2 else 0) := by
+  cases a <;> cases b <;> simp_all
+
 set_option maxHeartbeats 1200000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
@@ -269,7 +298,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     dsimp only [q33, r3]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    simp only [Matrix.add_apply, Complex.add_re, R]
+    dsimp only [R]
     have hvv : (v x * star (v x)).re = ‖v x‖ ^ 2 := by
       rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
     rw [hvv]
@@ -295,14 +324,14 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
     ext x y
     simp only [B, B01, B02, B03, T, T00, Xmat, maskMat, Matrix.add_apply, Matrix.sub_apply,
       cornerP0, Matrix.diagonal_apply, isCore, isBlk01, isBlk10, isBlk11]
-    cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;>
-      by_cases hxy : x = y <;> simp_all
+    exact corner_QP0_entry (x 0) (x 1) (y 0) (y 1) (x = y)
+      (fun h => by subst h; exact ⟨rfl, rfl⟩) (Q x y)
   have hT_eq : T = Tdiag + T23 + T13 + T12 := by
     ext x y
     simp only [T, T00, Xmat, Tdiag, T23, T13, T12, maskMat, Matrix.add_apply, Matrix.sub_apply,
       cornerP0, Matrix.diagonal_apply, isCore, isBlk01, isBlk10, isBlk11]
-    cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;>
-      by_cases hxy : x = y <;> simp_all
+    exact corner_T_entry (x 0) (x 1) (y 0) (y 1) (x = y)
+      (fun h => by subst h; exact ⟨rfl, rfl⟩) (Q x y)
   -- Frobenius norm identities: `λ = hsNormSq Xmat ≤ δ^2`, `hsNormSq B01 + hsNormSq B02 + hsNormSq B03 = 2(δ - λ)`, `hsNormSq T = 2λ`
   set lam : ℝ := hsNormSq Xmat
   have hlam_nn : 0 ≤ lam := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -312,10 +341,10 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         (if !isCore x = true then (Q x x).re else 0) * (if !isCore y = true then (Q y y).re else 0) := by
       intro x y
       by_cases hx : !isCore x = true <;> by_cases hy : !isCore y = true
-      · simp only [hx, hy, Bool.and_self, ↓reduceIte]; exact hQ_minor x y
-      · simp [hx, hy]
-      · simp [hx, hy]
-      · simp [hx, hy]
+      · simp only [hx, hy, ↓reduceIte]; exact hQ_minor x y
+      · simp [hy]
+      · simp [hx]
+      · simp [hx]
     calc ∑ x : Q4, ∑ y : Q4, ‖if (!isCore x && !isCore y) = true then Q x y else 0‖ ^ 2
         ≤ ∑ x : Q4, ∑ y : Q4,
             (if !isCore x = true then (Q x x).re else 0) * (if !isCore y = true then (Q y y).re else 0) :=
@@ -361,7 +390,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           rw [Matrix.conjTranspose_apply] at hyx
           rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.ofReal_pow, Complex.normSq_eq_norm_sq]
         rw [hC, Complex.ofReal_re]
-      · simp [hx]
+      · simp
     have hLHS : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = δ := by
       have h1 : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = q11 + q22 + q33 := by
         dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
@@ -485,15 +514,15 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
-        by_cases hpx : p x = true <;> by_cases hpy : p y = true <;>
-          by_cases h3x : isBlk11 x = true <;> by_cases h3y : isBlk11 y = true
-        all_goals
-          try (have := hp x hpx; simp only [isBlk01, isBlk10, isBlk11] at this h3x;
-               cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all)
-        all_goals
-          try (have := hp y hpy; simp only [isBlk01, isBlk10, isBlk11] at this h3y;
-               cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all)
-        all_goals simp [maskMat, hpx, hpy, h3x, h3y]
+        dsimp only [maskMat]
+        refine bool_disj_norm_sq (p x && isBlk11 y) (isBlk11 x && p y) (Q x y) ?_
+        rintro ⟨h1, h2⟩
+        simp only [Bool.and_eq_true] at h1 h2
+        have hpx := hp x h1.1
+        simp only [isBlk01, isBlk10, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hpx h2
+        rcases hpx with ⟨h0, _⟩ | ⟨_, h1'⟩
+        · simp [h0] at h2
+        · simp [h1'] at h2
       have hswap : (∑ x : Q4, ∑ y : Q4, if (isBlk11 x && p y) = true then ‖Q x y‖ ^ 2 else 0) =
           ∑ x : Q4, ∑ y : Q4, if (p x && isBlk11 y) = true then ‖Q x y‖ ^ 2 else 0 := by
         rw [Finset.sum_comm]
@@ -510,10 +539,10 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum fun y _ => ?_
         by_cases hpx : p x = true <;> by_cases h3y : isBlk11 y = true
-        · simp only [hpx, h3y, Bool.and_self, ↓reduceIte]; exact hQ_minor x y
-        · simp [hpx, h3y]
-        · simp [hpx, h3y]
-        · simp [hpx, h3y]
+        · simp only [hpx, h3y, ↓reduceIte]; exact hQ_minor x y
+        · simp [h3y]
+        · simp [hpx]
+        · simp [hpx]
       linarith
     have h23 := hsub isBlk10 (fun _ hx => Or.inr hx)
     have h13 := hsub isBlk01 (fun _ hx => Or.inl hx)
@@ -532,8 +561,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun y _ => ?_
-      simp only [T12, maskMat, isBlk01, isBlk10]
-      cases x 0 <;> cases x 1 <;> cases y 0 <;> cases y 1 <;> simp
+      dsimp only [T12, maskMat]
+      refine bool_disj_norm_sq (isBlk01 x && isBlk10 y) (isBlk10 x && isBlk01 y) (Q x y) ?_
+      rintro ⟨h1, h2⟩
+      simp only [isBlk01, isBlk10, Bool.and_eq_true, Bool.not_eq_true'] at h1 h2
+      simp [h1.1.1] at h2
     have hswap : (∑ x : Q4, ∑ y : Q4, if (isBlk10 x && isBlk01 y) = true then ‖Q x y‖ ^ 2 else 0) =
         ∑ x : Q4, ∑ y : Q4, if (isBlk01 x && isBlk10 y) = true then ‖Q x y‖ ^ 2 else 0 := by
       rw [Finset.sum_comm]
@@ -550,10 +582,10 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun y _ => ?_
       by_cases h1 : isBlk01 x = true <;> by_cases h2 : isBlk10 y = true
-      · simp only [h1, h2, Bool.and_self, ↓reduceIte]; exact hQ_minor x y
-      · simp [h1, h2]
-      · simp [h1, h2]
-      · simp [h1, h2]
+      · simp only [h1, h2, ↓reduceIte]; exact hQ_minor x y
+      · simp [h2]
+      · simp [h1]
+      · simp [h1]
     have ham : 2 * (q11 * q22) ≤ (q11 + q22) ^ 2 / 2 := by nlinarith [sq_nonneg (q11 - q22)]
     have hq12 : q11 + q22 ≤ δ := by linarith [hq_ext_sum, hq33_nn]
     nlinarith [hsplit, hswap, hle, ham, hq12, hq11_nn, hq22_nn]
@@ -1331,11 +1363,15 @@ theorem thm1_parity_resolved_corner_permuted (P : M4)
       right_inv := fun y => by ext j; simp }
   let P' : M4 := fun x y => P (e x) (e y)
   have hP'H : P'ᴴ = P' := by
-    ext x y; simp only [Matrix.conjTranspose_apply, P']
+    ext x y
+    rw [Matrix.conjTranspose_apply]
+    dsimp only [P']
     have h := congr_fun (congr_fun hPH (e x)) (e y)
     simpa [Matrix.conjTranspose_apply] using h
   have hP'2 : P' * P' = P' := by
-    ext x y; simp only [Matrix.mul_apply, P']
+    ext x y
+    rw [Matrix.mul_apply]
+    dsimp only [P']
     rw [Equiv.sum_comp e (fun z => P (e x) z * P z (e y))]
     have h := congr_fun (congr_fun hP2 (e x)) (e y)
     simpa [Matrix.mul_apply] using h
@@ -1358,7 +1394,10 @@ theorem thm1_parity_resolved_corner_permuted (P : M4)
       simp only [Equiv.symm_apply_apply, e, Equiv.coe_fn_mk]
       generalize w k = a; fin_cases a <;> cases ε (σ k) <;> cases y k <;> cases x k <;>
         simp [pauli1]
-    simp_rw [h1]
+    trans (∑ x : Q4, ∑ y : Q4, P (e x) (e y) *
+      ((∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+       pauli4 (fun j => w (σ.symm j)) (e y) (e x)))
+    · exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [h1]
     rw [Equiv.sum_comp e (fun u => ∑ y : Q4, P u (e y) *
       ((∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
        pauli4 (fun j => w (σ.symm j)) (e y) u))]
@@ -1409,7 +1448,7 @@ theorem thm1_parity_resolved_corner_permuted (P : M4)
           rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]; simp
       rw [hrest, mul_one]; simp
     rw [hprod]
-    cases ε (σ k) <;> simp [pauliSiteN, pauli4]
+    cases ε (σ k) <;> simp [pauliSiteN] <;> rfl
   have hP'A : ∀ j : ℕ, A_sec j P' = A_sec j P := by
     intro j; unfold A_sec
     let g : W4 ≃ W4 :=

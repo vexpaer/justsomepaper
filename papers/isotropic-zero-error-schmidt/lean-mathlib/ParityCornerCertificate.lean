@@ -255,6 +255,7 @@ theorem checkProjSteps_sound (a_hi dist b1_hi e e4 eo r_dist : ℤ)
     unfold checkProjStepList at hchk
     split at hchk
     · rename_i hcond1
+      dsimp only at hchk
       split at hchk
       · rename_i hcond2
         simp only [Bool.and_eq_true, decide_eq_true_eq] at hcond1 hcond2
@@ -370,6 +371,7 @@ private lemma checkProj_sound (l0 l1 h0 h1 h2 h3 a_hi dist sh e e4 eo r_dist q0 
     0 ≤ (qf : ℝ) ∧ (qf : ℝ) ≤ 1024 * q := by
   unfold checkProj at hchk
   set H : ℤ := max 0 (8 * cD - l0 - l1)
+  dsimp only at hchk
   split at hchk
   · rename_i hcond
     simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hcond
@@ -659,13 +661,24 @@ private lemma shiftLeafCheck_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ
     have hpos1 : (0 : ℝ) < 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
       simp only [cM, cHM, cD2, cDY]; norm_num
     have hpos2 : (0 : ℝ) < (cTD : ℝ) := by simp only [cTD]; norm_num
-    nlinarith only [hsh, hqterm, hpos1, hpos2]
+    have hstep1 := mul_le_mul_of_nonneg_left hsh hpos1.le
+    have hstep2 : 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 *
+        ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - gammaVal * q ^ 2) ≤
+        8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 *
+        ((1 + betaVal) * (m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) -
+         2 * betaVal * (m0 * y 0 + m1 * y 1 + m2 * y 2 + m3 * y 3) +
+         betaVal * (((Y0 : ℝ) ^ 2 + (Y1 : ℝ) ^ 2 + (Y2 : ℝ) ^ 2 + (Y3 : ℝ) ^ 2) / (128 : ℝ) ^ 2 -
+           G4_triple y a b c)) -
+        8 * (cM : ℝ) * (cHN : ℝ) * (cDY : ℝ) ^ 2 * (qf : ℝ) ^ 2 := by
+      linarith only [hstep1, hqterm]
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left hstep2 hpos2.le
   have hcomb : (cTD : ℝ) * (8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2) *
       ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - gammaVal * q ^ 2) ≤
       (cTN : ℝ) * 8 * (cM : ℝ) * (cHM : ℝ) * (cD2 : ℝ) * (cDY : ℝ) ^ 2 := by
-    have hHM_nn : (0 : ℝ) ≤ (cHM : ℝ) := by simp only [cHM]; norm_num
-    have hTD_nn : (0 : ℝ) ≤ (cTD : ℝ) := by simp only [cTD]; norm_num
-    nlinarith only [hsh_sc, hcub_le, hineqR, hHM_nn, hTD_nn]
+    simp only [cTD, cHM] at hsh_sc hineqR ⊢
+    norm_num at hsh_sc hineqR ⊢
+    linarith only [hsh_sc, hcub_le, hineqR]
   simp only [cTD, cTN, cM, cHM, cD2, cDY] at hcomb
   push_cast at hcomb
   linarith only [hcomb]
@@ -987,9 +1000,9 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
         have h0 : x.1 0 = false := x.2
         fin_cases k
         · exact h0.symm
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide
-        · cases x.1 1 <;> cases x.1 2 <;> cases x.1 3 <;> decide }
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3]
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3]
+        · cases h1 : x.1 1 <;> cases h2 : x.1 2 <;> cases h3 : x.1 3 <;> simp [h1, h2, h3] }
   have hss_eq : ∀ (y : Fin 4 → ℝ) (v : Fin 8),
       signedSum4 y v = |∑ k : Fin 4, y k * (if (e8 v).1 k then (-1 : ℝ) else 1)| := by
     intro y v
@@ -1022,10 +1035,10 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
     dsimp only [norm0]; simp [x.2]
   have hnorm0_neg : ∀ z : Q4, norm0 (fun j => !(z j)) = norm0 z := fun z => by
     apply Subtype.ext; dsimp only [norm0]; split_ifs with h1 h2
-    · cases h : z 0 <;> simp_all
+    · exfalso; rw [h2] at h1; simp at h1
     · rfl
     · funext j; simp
-    · cases h : z 0 <;> simp_all
+    · exfalso; cases h : z 0 <;> simp_all
   let τ : Fin 8 ≃ Fin 8 :=
     { toFun := τFun
       invFun := τInv
@@ -1062,7 +1075,7 @@ private lemma signedSum4_perm_equiv_local (π : Fin 4 ≃ Fin 4) (sgn : Fin 4 �
   simp only [y_orig, act, Equiv.symm_apply_apply]
   have hbSgn : sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1) =
       (if (e8 v).1 k then (-1 : ℝ) else 1) := by
-    rcases hsgn k with hk | hk <;> cases (e8 v).1 k <;> simp [bSgn, hk]
+    rcases hsgn k with hk | hk <;> cases (e8 v).1 k <;> simp [bSgn, hk] <;> norm_num
   calc sgn k * y_ord k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)
       = y_ord k * (sgn k * (if xor ((e8 v).1 k) (bSgn k) then (-1 : ℝ) else 1)) := by ring
     _ = y_ord k * (if (e8 v).1 k then (-1 : ℝ) else 1) := by rw [hbSgn]

@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate"]
 
 [[require]]
 name = "mathlib"
@@ -129,3 +129,18 @@ name = "CornerCompressionThm1"
 
 [[lean_lib]]
 name = "CornerCompressionCertificate"
+
+[[lean_lib]]
+name = "ParityCornerCore"
+
+[[lean_lib]]
+name = "ParityCornerResidual"
+
+[[lean_lib]]
+name = "ParityCornerThm1"
+
+[[lean_lib]]
+name = "ParityCornerTree"
+
+[[lean_lib]]
+name = "ParityCornerCertificate"

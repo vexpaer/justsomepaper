@@ -18,6 +18,134 @@ namespace IsotropicZeroErrorSchmidt.ParityCorner
 
 noncomputable section
 
+private lemma bool_z0_split (a b : Bool) (c : ℝ) (h : ¬(!a && !b) = true) :
+    ((c : ℂ) * (if a then (-1 : ℂ) else 1)).re =
+    (if (!a && b) = true then c else 0) - (if (a && !b) = true then c else 0) -
+    (if (a && b) = true then c else 0) := by
+  cases a <;> cases b <;> simp_all
+
+private lemma bool_z1_split (a b : Bool) (c : ℝ) (h : ¬(!a && !b) = true) :
+    ((c : ℂ) * (if b then (-1 : ℂ) else 1)).re =
+    (if (a && !b) = true then c else 0) - (if (!a && b) = true then c else 0) -
+    (if (a && b) = true then c else 0) := by
+  cases a <;> cases b <;> simp_all
+
+private lemma pauli1_xy_zero_of_eq (a : Fin 4) (ha : a = 1 ∨ a = 2) (b1 b2 : Bool)
+    (h : b1 ≠ !b2) : pauli1 a b1 b2 = 0 := by
+  rcases ha with rfl | rfl <;> cases b1 <;> cases b2 <;> simp_all [pauli1]
+
+private lemma flipK_disj_blk11 (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
+    (ha : (if k = 0 then isBlk01 x = true else isBlk10 x = true))
+    (hb : isBlk11 x = true) : False := by
+  rcases hk with rfl | rfl <;>
+    simp only [isBlk01, isBlk10, isBlk11] at ha hb <;>
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+
+private lemma flipK_core_of_not_ab (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
+    (hc : isCore x ≠ true)
+    (ha : ¬(if k = 0 then isBlk01 x = true else isBlk10 x = true))
+    (hb : isBlk11 x ≠ true) :
+    isCore (Function.update x k !(x k)) = true := by
+  rcases hk with rfl | rfl <;>
+    simp only [isCore, isBlk01, isBlk10, isBlk11, Function.update_apply] at hc ha hb ⊢ <;>
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+
+private lemma flipK_maps_a_to_b (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
+    (hx : if k = 0 then isBlk01 x = true else isBlk10 x = true) :
+    isBlk11 (Function.update x k !(x k)) = true := by
+  rcases hk with rfl | rfl <;>
+    simp only [isBlk01, isBlk10, isBlk11, Function.update_apply] at hx ⊢ <;>
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+
+private lemma flipK_maps_b_to_a (k : Fin 4) (hk : k = 0 ∨ k = 1) (y : Q4)
+    (hy : isBlk11 y = true) :
+    if k = 0 then isBlk01 (Function.update y k !(y k)) = true
+    else isBlk10 (Function.update y k !(y k)) = true := by
+  rcases hk with rfl | rfl <;>
+    simp only [isBlk01, isBlk10, isBlk11, Function.update_apply] at hy ⊢ <;>
+    cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+
+private lemma flipK_xk_false_of_a (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
+    (hx : if k = 0 then isBlk01 x = true else isBlk10 x = true) : x k = false := by
+  rcases hk with rfl | rfl <;> simp only [isBlk01, isBlk10] at hx <;>
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+
+private lemma flipK_xk_true_of_b (k : Fin 4) (hk : k = 0 ∨ k = 1) (x : Q4)
+    (hx : isBlk11 x = true) : x k = true := by
+  rcases hk with rfl | rfl <;> simp only [isBlk11] at hx <;>
+    cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+
+private lemma corner_decomp_entry (a0 a1 b0 b1 : Bool) (hxy : Prop) [Decidable hxy] (q : ℂ) :
+    q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) =
+    ((if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
+     (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then q else 0) +
+     (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then q else 0)) +
+    ((if ((!a0 && !a1) && (!b0 && !b1)) = true then
+        q - (if hxy then if a0 = false ∧ a1 = false then (1 : ℂ) else 0 else 0) else 0) +
+     (if (!(!a0 && !a1) && !(!b0 && !b1)) = true then q else 0)) := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> by_cases h : hxy <;> simp [h]
+
+private lemma maskB_ne01_bool (a0 a1 b0 b1 : Bool) (q : ℂ)
+    (h : (if ((!a0 && !a1) && (!b0 && b1) || (!a0 && a1) && (!b0 && !b1)) = true then q else 0) +
+         (if ((!a0 && !a1) && (b0 && !b1) || (a0 && !a1) && (!b0 && !b1)) = true then q else 0) +
+         (if ((!a0 && !a1) && (b0 && b1) || (a0 && a1) && (!b0 && !b1)) = true then q else 0) ≠ 0) :
+    a0 ≠ b0 ∨ a1 ≠ b1 := by
+  cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp_all
+
+private lemma site23_bloch_bound (mk δ x1 x2 x3 a1 a2 a3 : ℝ)
+    (hmk : 0 ≤ mk) (hδ : 0 ≤ δ)
+    (hX : x1 ^ 2 + x2 ^ 2 + x3 ^ 2 ≤ δ ^ 2)
+    (hA : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 ≤ δ ^ 2) :
+    (-(x1 - a1)) ^ 2 + (-(x2 - a2)) ^ 2 + (mk - (x3 - a3)) ^ 2 ≤ (mk + 2 * δ) ^ 2 := by
+  have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
+    nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3)]
+  have h3_le : -(x3 - a3) ≤ 2 * δ := by
+    nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ)]
+  nlinarith
+
+private lemma site01_residual_bound (m0 m1 h δ r1 r2 r3 t0 t1 : ℝ)
+    (hm_ge : m1 ≤ m0) (hδ : 0 ≤ δ)
+    (hr_sum : r1 + r2 + r3 = 1) (hr3 : r3 ≤ h - δ)
+    (hr12 : |r1 - r2| ≤ (m0 - m1) / 2 + δ)
+    (ht0 : t0 ≤ 4 * r1 * r3) (ht1 : t1 ≤ 4 * r2 * r3) :
+    t0 + (r1 - r2 - r3) ^ 2 + (t1 + (r2 - r1 - r3) ^ 2) ≤
+    2 * ((m0 - m1) / 2 + δ) ^ 2 + 4 * (h - δ) := by
+  have hsq_id : (r1 - r2 - r3) ^ 2 + (r2 - r1 - r3) ^ 2 + 4 * r1 * r3 + 4 * r2 * r3 =
+      2 * (r1 - r2) ^ 2 + 4 * r3 - 2 * r3 ^ 2 := by nlinarith
+  have hab_sq : (r1 - r2) ^ 2 ≤ ((m0 - m1) / 2 + δ) ^ 2 :=
+    sq_le_sq.mpr (by rwa [abs_of_nonneg (by linarith : 0 ≤ (m0 - m1) / 2 + δ)])
+  nlinarith [sq_nonneg r3]
+
+private lemma convex_quad_delta_bound (m0 m1 m2 m3 h δ : ℝ)
+    (hh : h = (8 - (m0 + m1)) / 2) (hδ_nn : 0 ≤ δ) (hδ_le : δ ≤ h) :
+    2 * ((m0 - m1) / 2 + δ) ^ 2 + 4 * (h - δ) + (m2 + 2 * δ) ^ 2 + (m3 + 2 * δ) ^ 2 ≤
+    max ((m0 - m1) ^ 2 / 2 + 4 * h + m2 ^ 2 + m3 ^ 2)
+        (2 * (4 - m1) ^ 2 + (m2 + 2 * h) ^ 2 + (m3 + 2 * h) ^ 2) := by
+  set f0 : ℝ := (m0 - m1) ^ 2 / 2 + 4 * h + m2 ^ 2 + m3 ^ 2
+  set fh : ℝ := 2 * (4 - m1) ^ 2 + (m2 + 2 * h) ^ 2 + (m3 + 2 * h) ^ 2
+  set B1 : ℝ := max f0 fh
+  have hh_nn : 0 ≤ h := by linarith
+  have hfh_eq : fh = 2 * ((m0 - m1) / 2 + h) ^ 2 + 4 * (h - h) +
+      (m2 + 2 * h) ^ 2 + (m3 + 2 * h) ^ 2 := by
+    dsimp only [fh]; rw [hh]; ring
+  have hconv : h * (2 * ((m0 - m1) / 2 + δ) ^ 2 + 4 * (h - δ) +
+      (m2 + 2 * δ) ^ 2 + (m3 + 2 * δ) ^ 2) ≤ (h - δ) * f0 + δ * fh := by
+    rw [hfh_eq]; dsimp only [f0]
+    have hid : (h - δ) * ((m0 - m1) ^ 2 / 2 + 4 * h + m2 ^ 2 + m3 ^ 2) +
+        δ * (2 * ((m0 - m1) / 2 + h) ^ 2 + 4 * (h - h) + (m2 + 2 * h) ^ 2 + (m3 + 2 * h) ^ 2) -
+        h * (2 * ((m0 - m1) / 2 + δ) ^ 2 + 4 * (h - δ) + (m2 + 2 * δ) ^ 2 + (m3 + 2 * δ) ^ 2) =
+        10 * h * δ * (h - δ) := by ring
+    nlinarith [mul_nonneg (mul_nonneg hh_nn hδ_nn) (by linarith : 0 ≤ h - δ)]
+  by_cases hh0 : h = 0
+  · have hδ0 : δ = 0 := by linarith
+    rw [hδ0, hh0]; apply le_max_of_le_left; dsimp only [f0]; rw [hh0]; linarith
+  · have hhpos : 0 < h := lt_of_le_of_ne hh_nn (Ne.symm hh0)
+    have hf0B : f0 ≤ B1 := le_max_left _ _
+    have hfhB : fh ≤ B1 := le_max_right _ _
+    have h1 : (h - δ) * f0 + δ * fh ≤ h * B1 := by nlinarith
+    nlinarith
+
+set_option maxHeartbeats 1200000 in
 /-- **Section 2 (Intrinsic residual one-body bound `A₁(R) ≤ B₁`)**:
 Bounds the one-body Pauli energy of the rank-one residual projector `R = v v*` inside `P`
 by `B₁ = max((m₀ - m₁)²/2 + 4h + m₂² + m₃², 2(4 - m₁)² + (m₂ + 2h)² + (m₃ + 2h)²)`. -/
@@ -29,9 +157,9 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     (hm3_nn : 0 ≤ ((P * pauliSiteN 4 3 3).trace).re)
     (hv_unit : ∑ x : Q4, ‖v x‖ ^ 2 = 1)
     (hv_core : ∀ x : Q4, isCore x = true → v x = 0)
-    (hQH : (P - (fun x y => v x * star (v y)))ᴴ = P - (fun x y => v x * star (v y)))
-    (hQ2 : (P - (fun x y => v x * star (v y))) * (P - (fun x y => v x * star (v y))) =
-           P - (fun x y => v x * star (v y))) :
+    (hQH : (P - ((fun x y => v x * star (v y)) : M4))ᴴ = P - ((fun x y => v x * star (v y)) : M4))
+    (hQ2 : (P - ((fun x y => v x * star (v y)) : M4)) * (P - ((fun x y => v x * star (v y)) : M4)) =
+           P - ((fun x y => v x * star (v y)) : M4)) :
     let m : Fin 4 → ℝ := fun k => ((P * pauliSiteN 4 k 3).trace).re
     let h : ℝ := (8 - (m 0 + m 1)) / 2
     let R : M4 := fun x y => v x * star (v y)
@@ -52,7 +180,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
   have hRtr : R.trace = 1 := hR.2.2.1
   have hQtr : Q.trace = 4 := by rw [Matrix.trace_sub, hPtr, hRtr]; norm_num
   have hP0R : cornerP0 * R = 0 := by
-    ext x y; simp only [Matrix.mul_apply, cornerP0, Matrix.diagonal_apply, R, Matrix.zero_apply]
+    ext x y; rw [Matrix.mul_apply]; simp only [cornerP0, Matrix.diagonal_apply, R, Matrix.zero_apply]
     rw [Finset.sum_eq_single x]
     · split_ifs with hx
       · have hxc : isCore x = true := by simp [isCore, hx.1, hx.2]
@@ -73,9 +201,9 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         by_cases hxy : x = y
         · subst hxy; simp only [↓reduceIte]
           have h0 : pauliSiteN 4 0 3 x x = if x 0 then -1 else 1 := by
-            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 0 <;> simp [pauli1]
+            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 0 <;> simp
           have h1 : pauliSiteN 4 1 3 x x = if x 1 then -1 else 1 := by
-            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 1 <;> simp [pauli1]
+            unfold pauliSiteN pauliN; rw [Fin.prod_univ_four]; simp [pauli1]; cases x 1 <;> simp
           rw [h0, h1]; cases x 0 <;> cases x 1 <;> norm_num
         · simp only [hxy, ↓reduceIte, sub_self, mul_zero]
           have hz : ∀ k : Fin 4, pauliSiteN 4 k 3 x y = 0 := by
@@ -133,7 +261,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
               | false => exact absurd ⟨h0, h1⟩ hx
               | true => rfl
           simp [hx, hxc]
-      · intro y _ hy; simp [Ne.symm hy]
+      · intro y _ hy; rw [if_neg hy, mul_zero, Complex.zero_re]
       · intro hx; exact absurd (Finset.mem_univ x) hx
     rw [← htr, hQP0_tr]; linarith
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
@@ -165,14 +293,14 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · cases h0 : x 0 <;> cases h1 : x 1 <;> simp [isBlk11, h0, h1]
-      · intro y _ hy; simp [Ne.symm hy]
+      · intro y _ hy; rw [if_neg hy, mul_zero, Complex.zero_re]
       · intro hx; exact absurd (Finset.mem_univ x) hx
     rw [h1]; simp only [q33, r3, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
     have hPeq : P x x = Q x x + R x x := by simp [Q]
     rw [hPeq, Complex.add_re]
     have hRxx : (R x x).re = ‖v x‖ ^ 2 := by
-      simp only [R, Complex.star_def, Complex.mul_conj', Complex.ofReal_re]
+      simp only [R, Complex.star_def, Complex.mul_conj']
     rw [hRxx]
   have hr3_le_pm : r3 ≤ pm := by linarith
   have hpm_nn : 0 ≤ pm := by linarith [Finset.sum_nonneg fun (x : Q4) (_ : x ∈ Finset.univ.filter (fun x : Q4 => isBlk11 x = true)) => sq_nonneg ‖v x‖]
@@ -215,7 +343,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
           dsimp; omega
         · simp only [f, Function.update_of_ne hjk]
           by_contra h0
-          have : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) := by simp [Ne.symm h0]
+          have : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) :=
+            Finset.mem_filter.mpr ⟨Finset.mem_univ j, Ne.symm h0⟩
           rw [hk, Finset.mem_singleton] at this; exact hjk this
       · rintro ⟨⟨k, a⟩, rfl⟩
         unfold pauliWeight
@@ -252,7 +381,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       rw [Finset.sum_eq_single x]
       · congr 1
         unfold pauliSiteN pauliN
-        rw [Fin.prod_univ_four]; simp [pauli1]; cases x 0 <;> simp [pauli1]
+        rw [Fin.prod_univ_four]; simp [pauli1]; cases x 0 <;> simp
       · intro y _ hy
         have hz : pauliSiteN 4 0 3 y x = 0 := by
           have hex : ∃ j : Fin 4, y j ≠ x j := by
@@ -278,7 +407,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       simp only [isCore, isBlk01, isBlk10, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hc ⊢
       simp [hc.1, hc.2, hv0]
     · simp only [isCore, isBlk01, isBlk10, isBlk11] at hc ⊢
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+      exact bool_z0_split (x 0) (x 1) (‖v x‖ ^ 2) hc
   have hZ1R : ((R * pauliSiteN 4 1 3).trace).re = r2 - r1 - r3 := by
     have htr : (R * pauliSiteN 4 1 3).trace =
         ∑ x : Q4, R x x * (if x 1 then (-1 : ℂ) else 1) := by
@@ -286,7 +415,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · congr 1; unfold pauliSiteN pauliN
-        rw [Fin.prod_univ_four]; simp [pauli1]; cases x 1 <;> simp [pauli1]
+        rw [Fin.prod_univ_four]; simp [pauli1]; cases x 1 <;> simp
       · intro y _ hy
         have hz : pauliSiteN 4 1 3 y x = 0 := by
           have hex : ∃ j : Fin 4, y j ≠ x j := by
@@ -312,7 +441,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       simp only [isCore, isBlk01, isBlk10, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hc ⊢
       simp [hc.1, hc.2, hv0]
     · simp only [isCore, isBlk01, isBlk10, isBlk11] at hc ⊢
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+      exact bool_z1_split (x 0) (x 1) (‖v x‖ ^ 2) hc
   -- Transverse norm on site `k ∈ {0, 1}` of `R`: `X_k(R)^2 + Y_k(R)^2 ≤ 4 * (r1 or r2) * r3`
   have htrans_R : ∀ k : Fin 4, k = 0 ∨ k = 1 →
       (((R * pauliSiteN 4 k 1).trace).re) ^ 2 + (((R * pauliSiteN 4 k 2).trace).re) ^ 2 ≤
@@ -333,13 +462,13 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         · refine pauli4_zero_of_site _ y x j ?_
           by_cases hjk : j = k
           · subst hjk; simp only [Function.update_self, flipK] at hj ⊢
-            cases y j <;> cases x j <;> simp_all [pauli1]
+            exact pauli1_xy_zero_of_eq 1 (Or.inl rfl) (y j) (x j) hj
           · simp only [Function.update_of_ne hjk, flipK] at hj ⊢
             exact pauli1_eq_zero_of_ne_iz 0 (y j) (x j) hj (Or.inl rfl)
         · refine pauli4_zero_of_site _ y x j ?_
           by_cases hjk : j = k
           · subst hjk; simp only [Function.update_self, flipK] at hj ⊢
-            cases y j <;> cases x j <;> simp_all [pauli1]
+            exact pauli1_xy_zero_of_eq 2 (Or.inr rfl) (y j) (x j) hj
           · simp only [Function.update_of_ne hjk, flipK] at hj ⊢
             exact pauli1_eq_zero_of_ne_iz 0 (y j) (x j) hj (Or.inl rfl)
       constructor
@@ -348,7 +477,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
             unfold pauliSiteN pauliN
             rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k), Function.update_self]
             have hrest : ∏ j ∈ Finset.univ.erase k,
-                pauli1 (Function.update (fun _ => 0) k 1 j) (flipK x j) (x j) = 1 :=
+                pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 1 j) (flipK x j) (x j) = 1 :=
               Finset.prod_eq_one fun j hj => by
                 rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
                 simp [flipK, Function.update_of_ne (Finset.ne_of_mem_erase hj), pauli1]
@@ -361,7 +490,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
             unfold pauliSiteN pauliN
             rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k), Function.update_self]
             have hrest : ∏ j ∈ Finset.univ.erase k,
-                pauli1 (Function.update (fun _ => 0) k 2 j) (flipK x j) (x j) = 1 :=
+                pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 2 j) (flipK x j) (x j) = 1 :=
               Finset.prod_eq_one fun j hj => by
                 rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
                 simp [flipK, Function.update_of_ne (Finset.ne_of_mem_erase hj), pauli1]
@@ -382,9 +511,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         have hdisj : Disjoint S_a S_b := by
           rw [Finset.disjoint_left]; intro x ha hb
           simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
-          rcases hk with rfl | rfl <;>
-            simp only [isBlk01, isBlk10, isBlk11] at ha hb <;>
-            cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          exact flipK_disj_blk11 k hk x ha hb
         have hrest0 : ∀ x : Q4, x ∉ S_a ∪ S_b → R x (flipK x) = 0 := by
           intro x hx
           simp only [Finset.mem_union, S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -392,10 +519,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
           dsimp only [R]
           by_cases hc : isCore x = true
           · rw [hv_core x hc, zero_mul]
-          · have hfc : isCore (flipK x) = true := by
-              rcases hk with rfl | rfl <;>
-                simp only [isCore, isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hc hx ⊢ <;>
-                cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          · have hfc : isCore (flipK x) = true := flipK_core_of_not_ab k hk x hc hx.1 hx.2
             rw [hv_core (flipK x) hfc, star_zero, mul_zero]
         have hsum_ab : ∑ x : Q4, (R x (flipK x)).re =
             ∑ x ∈ S_a ∪ S_b, (R x (flipK x)).re := by
@@ -405,9 +529,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         refine Finset.sum_bij (fun x _ => flipK x) ?_ ?_ ?_ ?_
         · intro x hx
           simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-          rcases hk with rfl | rfl <;>
-            simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hx ⊢ <;>
-            cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          exact flipK_maps_b_to_a k hk x hx
         · intro x1 _ x2 _ h
           ext j; have := congrFun h j
           by_cases hjk : j = k
@@ -416,9 +538,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         · intro y hy
           refine ⟨flipK y, ?_, ?_⟩
           · simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at hy ⊢
-            rcases hk with rfl | rfl <;>
-              simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hy ⊢ <;>
-              cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+            exact flipK_maps_a_to_b k hk y hy
           · ext j; by_cases hjk : j = k
             · subst hjk; simp [flipK]
             · simp [flipK, Function.update_of_ne hjk]
@@ -443,9 +563,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       have hdisj : Disjoint S_a S_b := by
         rw [Finset.disjoint_left]; intro x ha hb
         simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
-        rcases hk with rfl | rfl <;>
-          simp only [isBlk01, isBlk10, isBlk11] at ha hb <;>
-          cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+        exact flipK_disj_blk11 k hk x ha hb
       have hrest0 : ∀ x : Q4, x ∉ S_a ∪ S_b → R x (flipK x) = 0 := by
         intro x hx
         simp only [Finset.mem_union, S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -453,10 +571,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         dsimp only [R]
         by_cases hc : isCore x = true
         · rw [hv_core x hc, zero_mul]
-        · have hfc : isCore (flipK x) = true := by
-            rcases hk with rfl | rfl <;>
-              simp only [isCore, isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hc hx ⊢ <;>
-              cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+        · have hfc : isCore (flipK x) = true := flipK_core_of_not_ab k hk x hc hx.1 hx.2
           rw [hv_core (flipK x) hfc, star_zero, mul_zero]
       have hsum_ab : ∑ x : Q4, ((if x k then -Complex.I else Complex.I) * R x (flipK x)).re =
           ∑ x ∈ S_a ∪ S_b, ((if x k then -Complex.I else Complex.I) * R x (flipK x)).re := by
@@ -468,17 +583,14 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         refine Finset.sum_congr rfl fun x hx => ?_
         have hxk : x k = false := by
           simp only [S_a, Finset.mem_filter, Finset.mem_univ, true_and] at hx
-          rcases hk with rfl | rfl <;> simp only [isBlk01, isBlk10] at hx <;>
-            cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          exact flipK_xk_false_of_a k hk x hx
         simp [hxk]
       have hSb : ∑ x ∈ S_b, ((if x k then -Complex.I else Complex.I) * R x (flipK x)).re =
           ∑ x ∈ S_a, -(R x (flipK x)).im := by
         refine Finset.sum_bij (fun x _ => flipK x) ?_ ?_ ?_ ?_
         · intro x hx
           simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-          rcases hk with rfl | rfl <;>
-            simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hx ⊢ <;>
-            cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          exact flipK_maps_b_to_a k hk x hx
         · intro x1 _ x2 _ h
           ext j; have := congrFun h j
           by_cases hjk : j = k
@@ -487,17 +599,14 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         · intro y hy
           refine ⟨flipK y, ?_, ?_⟩
           · simp only [S_a, S_b, Finset.mem_filter, Finset.mem_univ, true_and] at hy ⊢
-            rcases hk with rfl | rfl <;>
-              simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hy ⊢ <;>
-              cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+            exact flipK_maps_a_to_b k hk y hy
           · ext j; by_cases hjk : j = k
             · subst hjk; simp [flipK]
             · simp [flipK, Function.update_of_ne hjk]
         · intro x hx
           have hxk : x k = true := by
             simp only [S_b, Finset.mem_filter, Finset.mem_univ, true_and] at hx
-            rcases hk with rfl | rfl <;> simp only [isBlk11] at hx <;>
-              cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+            exact flipK_xk_true_of_b k hk x hx
           have hff : flipK (flipK x) = x := by
             ext j; by_cases hjk : j = k
             · subst hjk; simp [flipK]
@@ -528,9 +637,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         refine Finset.sum_bij (fun x _ => flipK x) ?_ ?_ ?_ ?_
         · intro x hx
           simp only [S_a, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-          rcases hk with rfl | rfl <;>
-            simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hx ⊢ <;>
-            cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+          exact flipK_maps_a_to_b k hk x hx
         · intro x1 _ x2 _ h
           ext j; have := congrFun h j
           by_cases hjk : j = k
@@ -539,9 +646,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         · intro y hy
           refine ⟨flipK y, ?_, ?_⟩
           · simp only [S_a, Finset.mem_filter, Finset.mem_univ, true_and] at hy ⊢
-            rcases hk with rfl | rfl <;>
-              simp only [isBlk01, isBlk10, isBlk11, flipK, Function.update_apply] at hy ⊢ <;>
-              cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+            exact flipK_maps_b_to_a k hk y hy
           · ext j; by_cases hjk : j = k
             · subst hjk; simp [flipK]
             · simp [flipK, Function.update_of_ne hjk]
@@ -593,8 +698,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     ext x y
     simp only [Matrix.sub_apply, Matrix.add_apply, B, B01, B02, B03, T, T00, Xmat, maskMat,
       cornerP0, Matrix.diagonal_apply, isCore, isBlk01, isBlk10, isBlk11]
-    cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;>
-      by_cases hxy : x = y <;> simp_all <;> ring
+    exact corner_decomp_entry (x 0) (x 1) (y 0) (y 1) (x = y) (Q x y)
   -- Sites 2 and 3: `‖r_k(R)‖ ≤ m k + 2 δ` via `psd_bloch_norm_le_trace` on `Xmat` and `Amat`
   have hsite23_R : ∀ k : Fin 4, k = 2 ∨ k = 3 →
       (((R * pauliSiteN 4 k 1).trace).re) ^ 2 +
@@ -617,8 +721,11 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
       rw [Finset.sum_eq_single y]
       · rw [Finset.sum_eq_single x]
-        · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
-            by_cases hxy : x = y <;> simp_all
+        · by_cases hx : x 0 = false ∧ x 1 = false
+          · by_cases hy : y 0 = false ∧ y 1 = false
+            · by_cases hxy : x = y <;> simp [hx, hy, hxy] <;> ring
+            · simp [hx, hy]
+          · simp [hx]
         · intro z _ hz; simp [Ne.symm hz]
         · intro h; exact absurd (Finset.mem_univ x) h
       · intro z _ hz; simp [hz]
@@ -637,8 +744,9 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
       rw [Finset.sum_eq_single y]
       · rw [Finset.sum_eq_single x]
-        · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false <;>
-            simp_all
+        · by_cases hx : x 0 = false ∧ x 1 = false
+          · simp [hx]
+          · by_cases hy : y 0 = false ∧ y 1 = false <;> simp [hx, hy]
         · intro z _ hz; simp [Ne.symm hz]
         · intro h; exact absurd (Finset.mem_univ x) h
       · intro z _ hz; simp [hz]
@@ -653,7 +761,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
         simp only [B, B01, B02, B03, maskMat, Matrix.add_apply, isCore, isBlk01, isBlk10,
           isBlk11] at hB
-        cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hy0 : y 0 <;> cases hy1 : y 1 <;> simp_all
+        exact maskB_ne01_bool (x 0) (x 1) (y 0) (y 1) (Q x y) hB
       rcases hne01 with h0 | h1
       · exact pauli4_zero_of_site _ y x 0 (by
           have : Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a 0 = 0 := by simp [h0k]
@@ -730,14 +838,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     simp only [Complex.zero_re, zero_sub]
     -- Triangle inequality in `ℝ³`: `‖(0,0,m k) - (x - a)‖ ≤ m k + ‖x‖ + ‖a‖ ≤ m k + 2δ`
     have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl <;> assumption
-    have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
-      -- `‖x - a‖^2 ≤ 2(‖x‖^2 + ‖a‖^2) ≤ 4 δ^2`!
-      nlinarith [hX_bloch, hA_bloch, sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3)]
-    have hx3a3 : |x3 - a3| ≤ 2 * δ := by
-      rw [abs_le]; constructor <;> nlinarith [hxa, sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), hδ_nn]
-    have h3_le : -(x3 - a3) ≤ 2 * δ := by rw [abs_le] at hx3a3; linarith
-    change (-(x1 - a1)) ^ 2 + (-(x2 - a2)) ^ 2 + (m k - (x3 - a3)) ^ 2 ≤ (m k + 2 * δ) ^ 2
-    nlinarith [hxa, h3_le, hmk_nn]
+    exact site23_bloch_bound (m k) δ x1 x2 x3 a1 a2 a3 hmk_nn hδ_nn hX_bloch hA_bloch
   -- Sum all 4 sites and maximize the convex quadratic in `δ ∈ [0, h]`!
   rw [hA1_split, Fin.sum_univ_four]
   have ht0 := htrans_R 0 (Or.inl rfl); simp only [↓reduceIte] at ht0
@@ -750,39 +851,13 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       (((R * pauliSiteN 4 1 3).trace).re) ^ 2) ≤
       2 * ((m 0 - m 1) / 2 + δ) ^ 2 + 4 * (h - δ) := by
     rw [hZ0R, hZ1R]
-    have hsq_id : (r1 - r2 - r3) ^ 2 + (r2 - r1 - r3) ^ 2 + 4 * r1 * r3 + 4 * r2 * r3 =
-        2 * (r1 - r2) ^ 2 + 4 * r3 - 2 * r3 ^ 2 := by
-      nlinarith [hr_sum]
-    have hab_sq : (r1 - r2) ^ 2 ≤ ((m 0 - m 1) / 2 + δ) ^ 2 := by
-      have h1 := sq_le_sq.mpr (by rwa [abs_of_nonneg (by linarith : 0 ≤ (m 0 - m 1) / 2 + δ)])
-      exact h1
-    nlinarith [ht0, ht1, hsq_id, hab_sq, hr3_le_pm, hpm_eq, sq_nonneg r3]
+    exact site01_residual_bound (m 0) (m 1) h δ r1 r2 r3
+      ((((R * pauliSiteN 4 0 1).trace).re) ^ 2 + (((R * pauliSiteN 4 0 2).trace).re) ^ 2)
+      ((((R * pauliSiteN 4 1 1).trace).re) ^ 2 + (((R * pauliSiteN 4 1 2).trace).re) ^ 2)
+      hm_ge hδ_nn hr_sum (by linarith [hr3_le_pm, hpm_eq]) hr12_bound ht0 ht1
   have hquad_δ : 2 * ((m 0 - m 1) / 2 + δ) ^ 2 + 4 * (h - δ) +
-      (m 2 + 2 * δ) ^ 2 + (m 3 + 2 * δ) ^ 2 ≤ B1 := by
-    -- Convex quadratic `f(δ) = c2 δ^2 + c1 δ + c0` with `c2 = 10 ≥ 0` on `[0, h]`:
-    -- `f(δ) ≤ max (f 0) (f h) = B1`!
-    set f0 : ℝ := (m 0 - m 1) ^ 2 / 2 + 4 * h + m 2 ^ 2 + m 3 ^ 2
-    set fh : ℝ := 2 * (4 - m 1) ^ 2 + (m 2 + 2 * h) ^ 2 + (m 3 + 2 * h) ^ 2
-    have hfh_eq : fh = 2 * ((m 0 - m 1) / 2 + h) ^ 2 + 4 * (h - h) +
-        (m 2 + 2 * h) ^ 2 + (m 3 + 2 * h) ^ 2 := by
-      dsimp only [fh, h, s]; ring
-    have hconv : h * (2 * ((m 0 - m 1) / 2 + δ) ^ 2 + 4 * (h - δ) +
-        (m 2 + 2 * δ) ^ 2 + (m 3 + 2 * δ) ^ 2) ≤ (h - δ) * f0 + δ * fh := by
-      rw [hfh_eq]; dsimp only [f0]
-      have hid : (h - δ) * ((m 0 - m 1) ^ 2 / 2 + 4 * h + m 2 ^ 2 + m 3 ^ 2) +
-          δ * (2 * ((m 0 - m 1) / 2 + h) ^ 2 + 4 * (h - h) + (m 2 + 2 * h) ^ 2 + (m 3 + 2 * h) ^ 2) -
-          h * (2 * ((m 0 - m 1) / 2 + δ) ^ 2 + 4 * (h - δ) + (m 2 + 2 * δ) ^ 2 + (m 3 + 2 * δ) ^ 2) =
-          10 * h * δ * (h - δ) := by ring
-      nlinarith [mul_nonneg (mul_nonneg hh_nn hδ_nn) (by linarith : 0 ≤ h - δ)]
-    by_cases hh0 : h = 0
-    · have hδ0 : δ = 0 := by linarith
-      rw [hδ0, hh0]; dsimp only [B1]; apply le_max_of_le_left; linarith
-    · have hhpos : 0 < h := lt_of_le_of_ne hh_nn (Ne.symm hh0)
-      have h1 : (h - δ) * f0 + δ * fh ≤ h * B1 := by
-        have hf0B : f0 ≤ B1 := le_max_left _ _
-        have hfhB : fh ≤ B1 := le_max_right _ _
-        nlinarith
-      nlinarith
+      (m 2 + 2 * δ) ^ 2 + (m 3 + 2 * δ) ^ 2 ≤ B1 :=
+    convex_quad_delta_bound (m 0) (m 1) (m 2) (m 3) h δ rfl hδ_nn (by linarith [hpm_eq, hpm_nn])
   linarith [h01, hs2, hs3, hquad_δ]
 
 end

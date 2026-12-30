@@ -365,10 +365,6 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
   have hA3_ge : ∑ k : Fin 4, (∑ i : Fin 8, sgnDiff i * ∏ j ∈ Finset.univ.erase k, zVec (base8 i) j) ^ 2 ≤
       A_sec 3 P := by
     let WZ3 : Finset W4 := Finset.univ.image (fun k : Fin 4 => fun j => if j ∈ Finset.univ.erase k then (3 : Fin 4) else 0)
-    have hsub : WZ3 ⊆ Finset.univ.filter (fun w : W4 => pauliWeight w = 3) := by
-      intro w hw
-      rcases Finset.mem_image.mp hw with ⟨k, _, rfl⟩
-      fin_cases k <;> decide
     have hsum_WZ3 : ∑ w ∈ WZ3, ‖(pauli4 w * P).trace‖ ^ 2 =
         ∑ k : Fin 4, (∑ i : Fin 8, sgnDiff i * ∏ j ∈ Finset.univ.erase k, zVec (base8 i) j) ^ 2 := by
       rw [Finset.sum_image]
@@ -395,7 +391,11 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
         simp [hne] at this
     rw [← hsum_WZ3]
     unfold A_sec
-    exact Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => sq_nonneg _
+    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun _ _ _ => sq_nonneg _
+    intro w hw
+    rcases Finset.mem_image.mp hw with ⟨k, _, rfl⟩
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    fin_cases k <;> decide
   -- Combine: A1 - A3 ≤ 2*A1 - 8*∑ d_i^2 = Q_diag rep d ≤ 34!
   have hQ_eq : 2 * A_sec 1 P - 8 * ∑ i : Fin 8, d i ^ 2 = Q_diag rep d := by
     rw [hA1_eq]
@@ -610,8 +610,6 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
     let Z4 : W4 := fun _ => 3
     have hZ4_wt : pauliWeight Z4 = 4 := by decide
     have ht_le_q : |((P * pauli4 Z4).trace).re| ≤ Real.sqrt (A_sec 4 P) := by
-      have hmem : Z4 ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = 4) := by
-        simp [hZ4_wt]
       have hle_sq : ((P * pauli4 Z4).trace).re ^ 2 ≤ A_sec 4 P := by
         have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖(pauli4 Z4 * P).trace‖ ^ 2 := by
           rw [Matrix.trace_mul_comm P (pauli4 Z4)]
@@ -620,8 +618,9 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
           nlinarith [sq_nonneg z.im]
         have hle_A : ‖(pauli4 Z4 * P).trace‖ ^ 2 ≤ A_sec 4 P := by
           unfold A_sec
-          exact Finset.single_le_sum (f := fun w : W4 => ‖(pauli4 w * P).trace‖ ^ 2)
-            (fun _ _ => sq_nonneg _) hmem
+          refine Finset.single_le_sum (f := fun w : W4 => ‖(pauli4 w * P).trace‖ ^ 2)
+            (fun _ _ => sq_nonneg _) ?_
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hZ4_wt⟩
         exact le_trans hre_le hle_A
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hle_sq

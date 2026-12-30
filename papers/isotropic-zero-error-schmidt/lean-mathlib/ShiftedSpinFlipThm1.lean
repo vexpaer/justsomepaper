@@ -1021,6 +1021,112 @@ def G4_triple (y : Fin 4 → ℝ) (a b c : Fin 8) : ℝ :=
      (∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c),
        (max 0 (signedSum4 y v - 8)) ^ 2))
 
+private lemma G4_triple_eq_sorted_sum (y : Fin 4 → ℝ) (a b c : Fin 8)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hmin : ∀ v : Fin 8, v ≠ a → v ≠ b → v ≠ c →
+      signedSum4 y a ≤ signedSum4 y v ∧ signedSum4 y b ≤ signedSum4 y v ∧ signedSum4 y c ≤ signedSum4 y v)
+    (lam : Fin 8 → ℝ) (σ : Fin 8 ≃ Fin 8)
+    (hlam_anti : Antitone lam) (hlam_σ : ∀ v : Fin 8, lam (σ v) = signedSum4 y v) :
+    G4_triple y a b c =
+      (1 / 8 : ℝ) *
+        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => 5 ≤ i.1), lam i ^ 2) +
+         (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5),
+           (max 0 (lam i - 8)) ^ 2)) := by
+  let S : Finset (Fin 8) := {a, b, c}
+  let S' : Finset (Fin 8) := S.image σ
+  let T : Finset (Fin 8) := Finset.univ.filter (fun i : Fin 8 => 5 ≤ i.1)
+  have hS_card : S.card = 3 := by simp [S, hab, hac, hbc]
+  have hS'_card : S'.card = 3 := by
+    rw [Finset.card_image_of_injective _ σ.injective, hS_card]
+  have hT_card : T.card = 3 := by decide
+  unfold G4_triple
+  apply congrArg ((1 / 8 : ℝ) * ·)
+  let f : ℝ → ℝ := fun u => u ^ 2 - (max 0 (u - 8)) ^ 2
+  have hLHS : (∑ v ∈ S, signedSum4 y v ^ 2) +
+      (∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c),
+        (max 0 (signedSum4 y v - 8)) ^ 2) =
+      (∑ v : Fin 8, (max 0 (signedSum4 y v - 8)) ^ 2) + ∑ v ∈ S, f (signedSum4 y v) := by
+    have hcomp : Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c) = Finset.univ \ S := by
+      ext v; simp [S]
+    rw [hcomp]
+    have htot := Finset.sum_sdiff (s₁ := S) (s₂ := Finset.univ)
+      (f := fun v : Fin 8 => (max 0 (signedSum4 y v - 8)) ^ 2) (Finset.subset_univ S)
+    have hfsum : ∑ v ∈ S, f (signedSum4 y v) =
+        (∑ v ∈ S, signedSum4 y v ^ 2) - ∑ v ∈ S, (max 0 (signedSum4 y v - 8)) ^ 2 :=
+      Finset.sum_sub_distrib _ _
+    linarith
+  have hRHS : (∑ i ∈ T, lam i ^ 2) +
+      (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5), (max 0 (lam i - 8)) ^ 2) =
+      (∑ i : Fin 8, (max 0 (lam i - 8)) ^ 2) + ∑ i ∈ T, f (lam i) := by
+    have hcomp : Finset.univ.filter (fun i : Fin 8 => i.1 < 5) = Finset.univ \ T := by
+      ext i; simp only [T, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff]; omega
+    rw [hcomp]
+    have htot := Finset.sum_sdiff (s₁ := T) (s₂ := Finset.univ)
+      (f := fun i : Fin 8 => (max 0 (lam i - 8)) ^ 2) (Finset.subset_univ T)
+    have hfsum : ∑ i ∈ T, f (lam i) =
+        (∑ i ∈ T, lam i ^ 2) - ∑ i ∈ T, (max 0 (lam i - 8)) ^ 2 :=
+      Finset.sum_sub_distrib _ _
+    linarith
+  rw [hLHS, hRHS]
+  have htot_eq : ∑ v : Fin 8, (max 0 (signedSum4 y v - 8)) ^ 2 =
+      ∑ i : Fin 8, (max 0 (lam i - 8)) ^ 2 := by
+    conv_rhs => rw [← Equiv.sum_comp σ]
+    refine Finset.sum_congr rfl fun v _ => by rw [hlam_σ v]
+  have hS_to_S' : ∑ v ∈ S, f (signedSum4 y v) = ∑ i ∈ S', f (lam i) := by
+    rw [Finset.sum_image (fun x _ y _ h => σ.injective h)]
+    refine Finset.sum_congr rfl fun v _ => by rw [hlam_σ v]
+  rw [htot_eq, hS_to_S']
+  apply congrArg ((∑ i : Fin 8, (max 0 (lam i - 8)) ^ 2) + ·)
+  have hS'_min : ∀ u ∈ S', ∀ w : Fin 8, w ∉ S' → lam u ≤ lam w := by
+    intro u hu w hw
+    rcases Finset.mem_image.mp hu with ⟨v, hv, rfl⟩
+    have hvw : σ.symm w ∉ S := fun h => hw (Finset.mem_image.mpr ⟨σ.symm w, h, σ.apply_symm_apply w⟩)
+    have hne : σ.symm w ≠ a ∧ σ.symm w ≠ b ∧ σ.symm w ≠ c := by
+      simp [S] at hvw; tauto
+    have hle := hmin (σ.symm w) hne.1 hne.2.1 hne.2.2
+    rw [hlam_σ v, show lam w = signedSum4 y (σ.symm w) by
+      rw [← hlam_σ (σ.symm w), σ.apply_symm_apply]]
+    simp only [S, Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl
+    · exact hle.1
+    · exact hle.2.1
+    · exact hle.2.2
+  have hdiff_eq : ∀ u ∈ S' \ T, ∀ w ∈ T \ S', lam u = lam w := by
+    intro u hu w hw
+    have huS : u ∈ S' := (Finset.mem_sdiff.mp hu).1
+    have huT : u ∉ T := (Finset.mem_sdiff.mp hu).2
+    have hwT : w ∈ T := (Finset.mem_sdiff.mp hw).1
+    have hwS : w ∉ S' := (Finset.mem_sdiff.mp hw).2
+    have h1 : lam u ≤ lam w := hS'_min u huS w hwS
+    have h2 : lam w ≤ lam u := by
+      simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at huT hwT
+      exact hlam_anti (Fin.mk_le_mk.mpr (by omega))
+    exact le_antisymm h1 h2
+  have hcard_diff : (S' \ T).card = (T \ S').card := by
+    have h1 := Finset.card_sdiff_add_card_inter S' T
+    have h2 := Finset.card_sdiff_add_card_inter T S'
+    rw [Finset.inter_comm] at h2
+    omega
+  have hsum_diff : ∑ i ∈ S' \ T, f (lam i) = ∑ i ∈ T \ S', f (lam i) := by
+    by_cases hemp : (S' \ T).Nonempty
+    · rcases hemp with ⟨u₀, hu₀⟩
+      have hw_ne : (T \ S').Nonempty := Finset.card_pos.mp (by omega)
+      rcases hw_ne with ⟨w₀, hw₀⟩
+      have hL : ∑ i ∈ S' \ T, f (lam i) = (S' \ T).card • f (lam w₀) := by
+        rw [← Finset.sum_const]
+        exact Finset.sum_congr rfl fun u hu => congrArg f (hdiff_eq u hu w₀ hw₀)
+      have hR : ∑ i ∈ T \ S', f (lam i) = (T \ S').card • f (lam w₀) := by
+        rw [← Finset.sum_const]
+        exact Finset.sum_congr rfl fun w hw => congrArg f ((hdiff_eq u₀ hu₀ w hw).symm.trans (hdiff_eq u₀ hu₀ w₀ hw₀))
+      rw [hL, hR, hcard_diff]
+    · have h1 : S' \ T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hemp
+      have h2 : T \ S' = ∅ := Finset.card_eq_zero.mp (by rw [← hcard_diff, h1, Finset.card_empty])
+      simp [h1, h2]
+  have hs1 := Finset.sum_sdiff_add_sum_inter S' T (fun i => f (lam i))
+  have hs2 := Finset.sum_sdiff_add_sum_inter T S' (fun i => f (lam i))
+  rw [Finset.inter_comm] at hs2
+  linarith
+
 /-- **Paper Eq. (2) (Four-qubit rank-five convex quadratic certificate)**:
 For every four-qubit rank-five locally `Z`-aligned orthoprojector `P`, every reference vector
 `y : Fin 4 → ℝ`, every `β ≥ 0`, and any 3 distinct indices `a, b, c : Fin 8` whose signed sums
@@ -1083,108 +1189,13 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
   let σ : Fin 8 ≃ Fin 8 := e8.trans e_lam.symm
   have hlam_σ : ∀ v : Fin 8, lam (σ v) = signedSum4 y v := by
     intro v; simp only [lam, σ, Equiv.trans_apply, Equiv.apply_symm_apply]; exact hss_eq v
-  let S : Finset (Fin 8) := {a, b, c}
-  let S' : Finset (Fin 8) := S.image σ
   let T : Finset (Fin 8) := Finset.univ.filter (fun i : Fin 8 => 5 ≤ i.1)
-  have hS_card : S.card = 3 := by
-    simp [S, hab, hac, hbc]
-  have hS'_card : S'.card = 3 := by
-    rw [Finset.card_image_of_injective _ σ.injective, hS_card]
-  have hT_card : T.card = 3 := by decide
   have hG_eq : G4_triple y a b c =
       (1 / 8 : ℝ) *
         ((∑ i ∈ T, lam i ^ 2) +
          (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5),
-           (max 0 (lam i - 8)) ^ 2)) := by
-    unfold G4_triple
-    apply congrArg ((1 / 8 : ℝ) * ·)
-    -- Rewrite both sums via f(u) = u^2 - (max 0 (u - 8))^2
-    let f : ℝ → ℝ := fun u => u ^ 2 - (max 0 (u - 8)) ^ 2
-    have hLHS : (∑ v ∈ S, signedSum4 y v ^ 2) +
-        (∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c),
-          (max 0 (signedSum4 y v - 8)) ^ 2) =
-        (∑ v : Fin 8, (max 0 (signedSum4 y v - 8)) ^ 2) + ∑ v ∈ S, f (signedSum4 y v) := by
-      have hcomp : Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c) = Finset.univ \ S := by
-        ext v; simp [S, and_assoc]
-      rw [hcomp]
-      have htot := Finset.sum_sdiff (s₁ := S) (s₂ := Finset.univ)
-        (f := fun v : Fin 8 => (max 0 (signedSum4 y v - 8)) ^ 2) (Finset.subset_univ S)
-      have hfsum : ∑ v ∈ S, f (signedSum4 y v) =
-          (∑ v ∈ S, signedSum4 y v ^ 2) - ∑ v ∈ S, (max 0 (signedSum4 y v - 8)) ^ 2 :=
-        Finset.sum_sub_distrib _ _
-      linarith
-    have hRHS : (∑ i ∈ T, lam i ^ 2) +
-        (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5), (max 0 (lam i - 8)) ^ 2) =
-        (∑ i : Fin 8, (max 0 (lam i - 8)) ^ 2) + ∑ i ∈ T, f (lam i) := by
-      have hcomp : Finset.univ.filter (fun i : Fin 8 => i.1 < 5) = Finset.univ \ T := by
-        ext i; simp only [T, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff]; omega
-      rw [hcomp]
-      have htot := Finset.sum_sdiff (s₁ := T) (s₂ := Finset.univ)
-        (f := fun i : Fin 8 => (max 0 (lam i - 8)) ^ 2) (Finset.subset_univ T)
-      have hfsum : ∑ i ∈ T, f (lam i) =
-          (∑ i ∈ T, lam i ^ 2) - ∑ i ∈ T, (max 0 (lam i - 8)) ^ 2 :=
-        Finset.sum_sub_distrib _ _
-      linarith
-    rw [hLHS, hRHS]
-    have htot_eq : ∑ v : Fin 8, (max 0 (signedSum4 y v - 8)) ^ 2 =
-        ∑ i : Fin 8, (max 0 (lam i - 8)) ^ 2 := by
-      rw [← Equiv.sum_comp σ]
-      refine Finset.sum_congr rfl fun v _ => by rw [hlam_σ v]
-    have hS_to_S' : ∑ v ∈ S, f (signedSum4 y v) = ∑ i ∈ S', f (lam i) := by
-      rw [Finset.sum_image (fun x _ y _ h => σ.injective h)]
-      refine Finset.sum_congr rfl fun v _ => by rw [hlam_σ v]
-    rw [htot_eq, hS_to_S']
-    congr 1
-    -- Show ∑ i ∈ S', f (lam i) = ∑ i ∈ T, f (lam i) since ∀ u ∈ S'\T, w ∈ T\S', lam u = lam w
-    have hS'_min : ∀ u ∈ S', ∀ w : Fin 8, w ∉ S' → lam u ≤ lam w := by
-      intro u hu w hw
-      rcases Finset.mem_image.mp hu with ⟨v, hv, rfl⟩
-      have hvw : σ.symm w ∉ S := fun h => hw (Finset.mem_image.mpr ⟨σ.symm w, h, σ.apply_symm_apply w⟩)
-      have hne : σ.symm w ≠ a ∧ σ.symm w ≠ b ∧ σ.symm w ≠ c := by
-        simp [S] at hvw; tauto
-      have hle := hmin (σ.symm w) hne.1 hne.2.1 hne.2.2
-      rw [hlam_σ v, show lam w = signedSum4 y (σ.symm w) by
-        rw [← hlam_σ (σ.symm w), σ.apply_symm_apply]]
-      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hv
-      rcases hv with rfl | rfl | rfl
-      · exact hle.1
-      · exact hle.2.1
-      · exact hle.2.2
-    have hdiff_eq : ∀ u ∈ S' \ T, ∀ w ∈ T \ S', lam u = lam w := by
-      intro u hu w hw
-      have huS : u ∈ S' := (Finset.mem_sdiff.mp hu).1
-      have huT : u ∉ T := (Finset.mem_sdiff.mp hu).2
-      have hwT : w ∈ T := (Finset.mem_sdiff.mp hw).1
-      have hwS : w ∉ S' := (Finset.mem_sdiff.mp hw).2
-      have h1 : lam u ≤ lam w := hS'_min u huS w hwS
-      have h2 : lam w ≤ lam u := by
-        simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at huT hwT
-        exact hlam_anti (Fin.mk_le_mk.mpr (by omega))
-      exact le_antisymm h1 h2
-    have hcard_diff : (S' \ T).card = (T \ S').card := by
-      have h1 := Finset.card_sdiff_add_card_inter S' T
-      have h2 := Finset.card_sdiff_add_card_inter T S'
-      rw [Finset.inter_comm] at h2
-      omega
-    have hsum_diff : ∑ i ∈ S' \ T, f (lam i) = ∑ i ∈ T \ S', f (lam i) := by
-      by_cases hemp : (S' \ T).Nonempty
-      · rcases hemp with ⟨u₀, hu₀⟩
-        have hw_ne : (T \ S').Nonempty := Finset.card_pos.mp (by omega)
-        rcases hw_ne with ⟨w₀, hw₀⟩
-        have hL : ∑ i ∈ S' \ T, f (lam i) = (S' \ T).card • f (lam w₀) := by
-          rw [← Finset.sum_const]
-          exact Finset.sum_congr rfl fun u hu => congrArg f (hdiff_eq u hu w₀ hw₀)
-        have hR : ∑ i ∈ T \ S', f (lam i) = (T \ S').card • f (lam w₀) := by
-          rw [← Finset.sum_const]
-          exact Finset.sum_congr rfl fun w hw => congrArg f ((hdiff_eq u₀ hu₀ w hw).symm.trans (hdiff_eq u₀ hu₀ w₀ hw₀))
-        rw [hL, hR, hcard_diff]
-      · have h1 : S' \ T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hemp
-        have h2 : T \ S' = ∅ := Finset.card_eq_zero.mp (by rw [← hcard_diff, h1, Finset.card_empty])
-        simp [h1, h2]
-    have hs1 := Finset.sum_sdiff_add_sum_inter S' T (fun i => f (lam i))
-    have hs2 := Finset.sum_sdiff_add_sum_inter T S' (fun i => f (lam i))
-    rw [Finset.inter_comm] at hs2
-    linarith
+           (max 0 (lam i - 8)) ^ 2)) :=
+    G4_triple_eq_sorted_sum y a b c hab hac hbc hmin lam σ hlam_anti hlam_σ
   have hA1_eq : A_sec 1 P = ∑ k : Fin 4, m k ^ 2 := by
     rw [hA_eq 1]; exact A_secN_one_eq_sum_sq P hPH halign
   have h2' : 2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c ≤

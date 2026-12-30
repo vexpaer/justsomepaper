@@ -994,8 +994,10 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
       have hfilt : Finset.univ.filter (fun j : Fin 4 => f p j ≠ 0) = {p.1} := by
         ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, f]
         by_cases hjk : j = p.1
-        · subst hjk; simp [Fin.ext_iff]
-        · simp [Function.update_of_ne hjk, hjk]
+        · subst hjk
+          simp only [Function.update_self, iff_true]
+          intro h0; have := congrArg Fin.val h0; dsimp only at this; omega
+        · simp [hjk]
       rw [hfilt, Finset.card_singleton]
     · intro p _ q _ h
       by_cases hpq : p.1 = q.1
@@ -1003,16 +1005,19 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
         simp only [f, hpq, Function.update_self] at h1
         have h2 : p.2 = q.2 := by
           apply Fin.ext
-          have := congrArg Fin.val h1; omega
+          have := congrArg Fin.val h1; dsimp only at this; omega
         exact Prod.ext hpq h2
       · have h1 := congr_fun h p.1
         simp only [f, Function.update_self, Function.update_of_ne hpq] at h1
-        have := congrArg Fin.val h1; omega
+        have := congrArg Fin.val h1; simp only [Fin.val_zero] at this; omega
     · intro w hw
       have hwt1 : (Finset.univ.filter (fun k : Fin 4 => w k ≠ 0)).card = 1 :=
         (Finset.mem_filter.mp hw).2
       rcases Finset.card_eq_one.mp hwt1 with ⟨k, hk⟩
-      have hwk : w k ≠ 0 := (Finset.mem_filter.mp (hk ▸ Finset.mem_singleton_self k)).2
+      have hwk : w k ≠ 0 := by
+        have hkmem : k ∈ Finset.univ.filter (fun k : Fin 4 => w k ≠ 0) := by
+          rw [hk]; exact Finset.mem_singleton_self k
+        exact (Finset.mem_filter.mp hkmem).2
       have hwk_pos : 0 < (w k).1 := by
         by_contra h0; exact hwk (Fin.ext (by omega))
       refine ⟨(k, ⟨(w k).1 - 1, by have := (w k).isLt; omega⟩), Finset.mem_univ _, ?_⟩
@@ -1113,11 +1118,13 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
               refine Finset.sum_congr rfl fun z _ => by rw [hY_herm y z, mul_comm]
       have htr_sq : (R * spinFlipN 4 R).trace =
           (∑ x : Q4, star (v x) * w x) * star (∑ x : Q4, star (v x) * w x) := by
-        rw [Matrix.trace, hRt_eq]
-        have hstep : ∑ x : Q4, (R * fun x y => w x * star (w y)) x x =
+        let W : M4 := fun x y => w x * star (w y)
+        have hRt_eq' : spinFlipN 4 R = W := hRt_eq
+        rw [Matrix.trace, hRt_eq']
+        have hstep : ∑ x : Q4, (R * W) x x =
             ∑ x : Q4, ∑ y : Q4, (v x * star (v y)) * (w y * star (w x)) :=
           Finset.sum_congr rfl fun x _ => Matrix.mul_apply
-        change ∑ x : Q4, (R * fun x y => w x * star (w y)) x x = _
+        change ∑ x : Q4, (R * W) x x = _
         rw [hstep, star_sum, Finset.sum_mul]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun y _ => ?_
@@ -1148,8 +1155,7 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
         ring
       rw [htr_exp] at hC
       have hre := congrArg Complex.re hC
-      simp only [Complex.ofReal_re, Complex.sub_re, Complex.ofNat_re, Complex.mul_re,
-        Complex.ofNat_im, zero_mul, sub_zero] at hre
+      simp at hre
       linarith
     -- Relate `hsNormSqN 4 (R - spinFlipN 4 R)` to `O_secN 4 R` via `pauli4_orthonormal_and_parseval`:
     -- Wait: `pauli4_orthonormal_and_parseval (R - spinFlipN 4 R)` gives
@@ -1198,7 +1204,7 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
           _ = ((Y_all 4 * pauli4 w * Y_all 4)ᵀ * R).trace := by
               rw [Matrix.transpose_mul, Matrix.transpose_transpose]
           _ = ((Y_all 4)ᵀ * (pauli4 w)ᵀ * (Y_all 4)ᵀ * R).trace := by
-              rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.mul_assoc]
+              simp only [Matrix.transpose_mul, Matrix.mul_assoc]
           _ = (Y_all 4 * (pauli4 w)ᵀ * Y_all 4 * R).trace := by
               -- `(Y_all 4)ᵀ = Y_all 4` since `Y^{⊗4}` has 4 factors of `Y` and `Yᵀ = -Y`, `(-1)^4 = 1`!
               have hYt : (Y_all 4)ᵀ = Y_all 4 := by
@@ -1221,9 +1227,9 @@ theorem pure_state_complementary_purity (v : Q4 → ℂ) (hv : ∑ x : Q4, ‖v 
       refine Finset.sum_congr rfl fun w hw => ?_
       rw [Matrix.trace_mul_comm, hodd_double w (by rw [(Finset.mem_filter.mp hw).2]; decide),
         Matrix.trace_mul_comm, norm_mul, Complex.norm_ofNat]; ring
-    have hnn0 : 0 ≤ A_sec 0 (R - spinFlipN 4 R) := Finset.sum_nonneg fun _ _ => sq_nonneg _
-    have hnn2 : 0 ≤ A_sec 2 (R - spinFlipN 4 R) := Finset.sum_nonneg fun _ _ => sq_nonneg _
-    have hnn4 : 0 ≤ A_sec 4 (R - spinFlipN 4 R) := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hnn0 : 0 ≤ A_sec 0 (R - spinFlipN 4 R) := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hnn2 : 0 ≤ A_sec 2 (R - spinFlipN 4 R) := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hnn4 : 0 ≤ A_sec 4 (R - spinFlipN 4 R) := by unfold A_sec; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
       Finset.sum_range_succ, Finset.sum_range_one] at hparseval_diff
     have hhs_eq : hsNormSq (R - spinFlipN 4 R) = hsNormSqN 4 (R - spinFlipN 4 R) := rfl

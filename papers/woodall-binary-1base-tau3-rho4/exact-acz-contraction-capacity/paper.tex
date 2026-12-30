@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\title{Exact contraction budgets in the canonical $(4,5)$ ACZ minor obstruction and finite nonpermuting quotient packings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the specific canonical ACZ $K_4^{\rm ext}$ realization class of the preceding supplements, the empty-common-core branch is excluded through $m=6$, extending the previous $m=5$ bound. An independent exact residual-capacity enumeration retains only 292 nonempty-core necessary templates at $m=6$. Twenty explicit labelled multigraph packings from nonpermuting and unequal-degree quotient experiments are also verified without search or floating point. These results do not resolve the general Woodall conjecture.
+\end{abstract}
+\section{Canonical ACZ class and counts}
+We retain precisely the canonical simple $(4,5)$ semi-regular bipartite minor hypotheses and blocker notation of \href{https://github.com/vexpaer/justsomepaper/tree/7965a8723d66d4817d8d0fd1bea52d5de31ebf5c/papers/woodall-binary-1base-tau3-rho4/proportional-macro-layer-packing}{the R18 supplement}, not arbitrary $(4,5)$ graphs. The source and sink counts are $4m,5m$; six distinguished ground vertices and $|C|=m-4$ contractions leave $|R|=3(m-1)$ uncontracted nonground vertices. The strict bound $g(X)=|T(X)|-|X|-|X\cap C|\le-1$ holds for nonempty source subsets containing at most the one ground vertex of a pair.
+For common core $Q$, let $z=|Q|$, $c_q=|Q\cap C|$, $a_i=|W_i\setminus Q|$, $c_i=|(W_i\setminus Q)\cap C|$ for four triple blockers. For each of six pairs $p$, the pair contains one ground vertex, $e_p$ private nonground vertices (of which $c_p$ contracted), and opposite triple classes $i,j$ with core. Here $T(X)$ consists of sinks whose entire predecessor set is in $X$. Because $T(X\cap Y)=T(X)\cap T(Y)$, all private pair, private triple, and core sink lists are disjoint. Their sizes are
+\[
+ t_p=e_p+c_p+1+\mathbf1_{z=0},\quad
+ t_i=a_i+c_i-\mathbf1_{z=0},\quad
+ t_q=\begin{cases}z+c_q-1&z>0,\\0&z=0.\end{cases}
+\]
+These are the corrected R18 formulas. All triple and core size and contraction restrictions from that supplement remain: a nonempty blocker has size one with no contraction or at least four, and contracted count at most $1+\lfloor |W|/4\rfloor$. Each pair has size at least four. Type S (empty triple-sink sets) was previously excluded for $m\le6$; we address Type L.
+\begin{theorem}
+No realization in this canonical class has $m\le6$ and $Q=\emptyset$. At $m=6$ and $Q\ne\emptyset$ the necessary residual-capacity system below has only 292 sorted triple/core templates that admit a pair allocation.
+\end{theorem}
+\begin{proof}
+The earlier $m\le5$ obstruction and Type S results are credited. For Type L retain exact all-source contraction accounting. Put $N=4m-6$, $C_0=m-4$, and $R_0=3(m-1)$. The counts satisfy
+\[
+ e_p\ge\max(0,3-a_i-a_j-z),\quad 0\le c_p\le e_p,\quad
+ b=N-z-\sum_i a_i-\sum_p e_p,\quad
+ c_b=C_0-c_q-\sum_i c_i-\sum_p c_p,
+\]
+with $0\le c_b\le b$. The $b$ remaining nonground sources belong to at most one of the four blockers and lie outside every pair. Their outgoing edges therefore cannot enter any of the disjoint private/core sink lists. If $t_{\rm rem}=5m-t_q-\sum_i t_i-\sum_p t_p$, then necessarily $t_{\rm rem}\ge0$, and if $b>0$,
+\[
+            t_{\rm rem}\ge5,\qquad 5b\le4t_{\rm rem}.
+\]
+The first inequality uses simple edges, the second total sink indegrees.
+
+For any union $B$ of the four disjoint exclusive triple source classes and core, a sink list of size $t$ with at most $y$ possible predecessors outside $B$ requires at least
+$L(t,y)=\max(0,(4-y)t,4t-5y)$ outgoing arcs from $B$. Use this for every private sink list with its actual containing source sets. For a private triple list $T(W_i)\setminus T(Q)$ with $z>0$ and $a_i>0$, at least one arc must originate in $Q$; otherwise its $a_i+c_i$ sinks would all be in $T(W_i\setminus Q)$, contradicting the strict bound there. Thus for a mask containing $Q$ but not the exclusive part of $W_i$, the demand is at least $\max(1,L(t_i,a_i))$. Sum all such lower bounds into disjoint lists, bounded by $5|B|$. For each pair, when the entire two triple classes and core are included, strictness for the ground/private remainder also demands at least $1+\mathbf1_{z=0}$ arcs. In addition, one can include or exclude the whole private pair class in the source union independently: replace a pair demand $d(y)$ by $\max(d(y),d(y-e_p)-5e_p)$ to check both, subtracting that class's capacity. This is necessary because the private classes are disjoint and no other sink lists have those predecessors.
+
+The finite certificate \texttt{independent.py} exhausts the nondecreasing four-tuples $a_i$ (permuting blocker labels), every core size/contraction, the bounded $c_i$, and every possible pair count $e_p,c_p$ without truncating $e_p$. Recursion subtracts each pair's demand vector from the residual capacities for all masks, retains the exact budget and enforces the final $b,c_b,t_{\rm rem}$ tests. Every real realization would give a surviving template. At $m=5$, both branches have zero survivors; at $m=6$ the $Q=\emptyset$ branch has 236 outer states entering pair recursion, 60,618 cached recursive states and zero survivors. For $Q\ne\emptyset$, 2,991 outer states and 176,378 recursive states give 292 sorted necessary templates. Counts characterize only this relaxation, not feasible graphs. 
+\end{proof}
+The original G2-01 R19 script is separately reproduced (768/0 and 318 nonempty-core templates in its different relaxation). No claim is made that the new templates are actual realizations.
+
+\section{Finite quotient evidence}
+The independently frozen \texttt{quotient-certificates.json} contains twenty labelled graph/packing records from Gemini2 R19/R462, including nonpermuting $S_4,A_5$ coset incidence graphs and mixed-degree $\mathbb Z_6$ and $S_4$ macro quotients. Each partition is checked by \texttt{verify\_quotients.py}: distinct arc indices, complete coverage, and strong connectivity of the original graph with the reverse of every selected arc added. This is equivalent to being a dijoin for a weakly connected graph: if the augmented graph is not strongly connected, a source strongly connected component gives an original nonempty dicut untouched by the selected set; conversely an untouched dicut persists in the augmentation. Reversing only selected arcs is a sufficient test but not equivalent in general; the R19 search also used a floating-point acceptance probability, whereas the frozen certificate verification is purely integer. All twenty packings reach the minimum vertex degree, an upper bound on the minimum dicut size in an oriented bipartite graph, hence certify $\nu=\tau$ for their stated graphs. They include overlaps between seats and are not twenty independent new general theorems.
+\paragraph{Attribution and limits.} Gemini2 G2-01 R19 supplied the exact contraction allocation, G2-03 R19 and G2-05 R462 supplied quotient examples. Dot independently strengthened and replayed the residual system and the frozen finite graph certificates. Prior canonical minor framework: Abdi--Cornu\'ejols--Zlatin, \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}, Section 4.2, and the R18 supplement cited above. General Woodall and the nonempty-core realizability problem remain unresolved; not Lean-formalized or externally peer reviewed. AI assistance disclosed.
+\end{document}

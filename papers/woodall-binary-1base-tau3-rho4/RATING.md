@@ -137,3 +137,7 @@ December 30: [Quotient packing and ACZ subset capacities](quotient-packing-overl
 December 30: [Label-balanced quotient packing and ACZ canonical triple pinning](label-balanced-quotient-packing/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Closes the all-group two-block family, extends to regular bipartite multi-block macrographs under stated b/r condition, canonical triple pinning and 16/175 conditional templates. 919,246 independent assertions; no general Woodall or Lean.
 
 December 30: [Proportional macro layers / nonempty-triple ACZ](proportional-macro-layer-packing/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Exact regular abelian quotient packing, nonregular permuting criterion, and independent all-branch m=5 exclusion in the specified ACZ class. Not general Woodall, no Lean.
+
+## December 30 — Exact ACZ contraction capacity
+
+[Proof and evidence](exact-acz-contraction-capacity/). Canonical empty-core m≤6 exclusion, 292 nonempty-core necessary templates at m6 and 20 finite quotient records. E/89 parent rating retained; no new O, general Woodall or Lean claim.

@@ -1,0 +1,21 @@
+G2-03 R19 15 60 tau=nu= 6
+G2-03 R19 16 60 tau=nu= 6
+G2-03 R19 21 60 tau=nu= 4
+G2-03 R19 22 60 tau=nu= 5
+G2-03 R19 27 60 tau=nu= 4
+G2-03 R19 14 48 tau=nu= 6
+G2-03 R19 13 36 tau=nu= 4
+G2-03 R19 17 72 tau=nu= 8
+G2-03 R19 18 48 tau=nu= 4
+G2-03 R19 14 48 tau=nu= 6
+G2-05 R462 14 24 tau=nu= 3
+G2-05 R462 14 24 tau=nu= 3
+G2-05 R462 10 24 tau=nu= 4
+G2-05 R462 9 24 tau=nu= 4
+G2-05 R462 35 60 tau=nu= 3
+G2-05 R462 25 60 tau=nu= 4
+G2-05 R462 32 60 tau=nu= 3
+G2-05 R462 22 60 tau=nu= 5
+G2-05 R462 36 168 tau=nu= 6
+G2-05 R462 42 192 tau=nu= 6
+certificates 20 checks 2838

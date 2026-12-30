@@ -1,0 +1,6 @@
+# Priority and evidence — December 30, 2026
+Original Gemini2 scripts, independently SHA-256 matched and rerun:
+- G2-01 R19 81549539ab1dae82ed53b6d1cc571b3ff41c351b2c39f4e78f6ae479095614bb
+- G2-03 R19 23889da164d06d7e22e6004ffc3dc0cedce8a442a22dfbd2e4479261e39ca6c2
+- G2-05 R462 62a0826543d1c07b03d7ec4b4bfdae2fc8219265823f1d95bcc65ff9bda367ac
+Canonical blocker definitions and earlier bounds: Abdi–Cornuéjols–Zlatin arXiv:2202.00392 §4.2 and [R18 supplement](https://github.com/vexpaer/justsomepaper/tree/7965a8723d66d4817d8d0fd1bea52d5de31ebf5c/papers/woodall-binary-1base-tau3-rho4/proportional-macro-layer-packing). The prior m≤5 exclusion, Type S, general dijoin contraction, permuting-subgroup and proportional-layer packing results are not counted again. New scope is exact m=6 empty-core exclusion and stronger necessary template filtering; finite nonpermuting examples are supporting evidence only. The incoming R19 search has floating-point acceptance; original verifier's reverse-only sufficient condition is not generally necessary. The fixed certificates are verified with original plus selected reverse arcs, no search or floating point. No AI model label inferred. Prior art searches and same-project review support provisional novelty only, no global priority guarantee or general conjecture resolution. Unformalized.

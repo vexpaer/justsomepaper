@@ -30,8 +30,46 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: papers/isotropic-zero-error-schmidt/lean-mathlib
-          build: 'true'
+          build: 'false'
           test: 'false'
+
+      - name: Pinpoint OOM declaration in TwoSidedResolventWitness.lean
+        shell: bash
+        run: |
+          python3 - << 'PYEOF'
+          import pathlib, re, subprocess, time
+          lines = pathlib.Path("TwoSidedResolventWitness.lean").read_text(encoding="utf-8").splitlines(keepends=True)
+          decls = []
+          for i, ln in enumerate(lines):
+              if re.match(r"^(private\s+)?(theorem|lemma|def)\s+(\S+)", ln):
+                  decls.append((i, ln.strip()[:80]))
+          decls.append((len(lines), "<EOF>"))
+          print(f"Found {len(decls)-1} top-level declarations.", flush=True)
+          def test_prefix(k):
+              cut = decls[k][0]
+              body = "".join(lines[:cut]) + "\nend IsotropicZeroErrorSchmidt.TwoSidedResolventWitness\n"
+              pathlib.Path("/tmp/prefix.lean").write_text(body, encoding="utf-8")
+              t0 = time.time()
+              try:
+                  r = subprocess.run(["lake", "env", "lean", "/tmp/prefix.lean"], capture_output=True, text=True, timeout=25)
+                  dt = time.time() - t0
+                  print(f"  k={k:3d} (before L{cut+1} {decls[k][1]}): rc={r.returncode} in {dt:.1f}s", flush=True)
+                  if r.returncode != 0:
+                      print(r.stdout[-500:], r.stderr[-500:], flush=True)
+                  return r.returncode == 0
+              except subprocess.TimeoutExpired:
+                  print(f"  k={k:3d} (before L{cut+1} {decls[k][1]}): TIMEOUT (>25s)", flush=True)
+                  return False
+          lo, hi = 0, len(decls) - 1
+          while lo < hi:
+              mid = (lo + hi + 1) // 2
+              if test_prefix(mid):
+                  lo = mid
+              else:
+                  hi = mid - 1
+          print(f"=== CULPRIT DECLARATION: idx={lo}, L{decls[lo][0]+1}: {decls[lo][1]} ===", flush=True)
+          PYEOF
+          exit 1
 
       - name: Source hygiene and axiom audit
         shell: bash

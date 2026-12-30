@@ -154,8 +154,8 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           have hcc : ∀ z : QN n, complQN (complQN z) = z := fun z => by ext k; simp [complQN]
           simp only [pickPos]
           split_ifs with hpos
-          · simp [u.2, complQN, hcc]
-          · simp [u.2, complQN, hcc]
+          · simp [complQN]
+          · simp [complQN, hcc]
         -- Recover the underlying representative u from both sides
         have hu_eq : ∀ k : Fin (2 ^ n),
             (let z := if hk : k.1 < h then pickPos (e_lam ⟨k.1, hk⟩)
@@ -323,8 +323,8 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             have := congr_fun hv
             ext x
             have hx := this x
-            simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec,
-              Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, sub_eq_zero] at hx
+            simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc,
+              Pi.sub_apply, Pi.zero_apply, sub_eq_zero] at hx
             exact hx
           have hXbar : Xᵀ.mulVec (fun x => star (v x)) = (μ : ℂ) • (fun x => star (v x)) := by
             ext x
@@ -353,8 +353,8 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
               _ = ((-μ : ℝ) : ℂ) • J v := by
                   rw [Matrix.mulVec_smul]; ext x; simp [J]
           ext x
-          simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec,
-            Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, hXJv, sub_self]
+          simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc,
+            Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, hXJv]
         -- Map a basis of ker(X - μ) through J; check ℂ-linear independence in ker(X + μ)
         let K1 := LinearMap.ker (Matrix.toLin' (X - (μ : ℂ) • (1 : MN n)))
         let K2 := LinearMap.ker (Matrix.toLin' (X - ((-μ : ℝ) : ℂ) • (1 : MN n)))
@@ -379,7 +379,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             rw [h2] at h1
             ext x
             have hx := congrArg star (congr_fun h1 x)
-            simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, map_zero,
+            simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
               star_sum, star_mul', star_star] at hx ⊢
             exact hx
           have hsub0 : ∑ j, (star (c j)) • b1 j = 0 := Subtype.ext (by simpa using hconj_sum)
@@ -589,25 +589,26 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       rw [hneg, hc1, Finset.card_univ, hcardQN] at htot
       omega
     have hker0 := hermitian_eig_count_eq_finrank_ker Q hQh 0
-    simp only [Complex.ofReal_zero, zero_smul, sub_zero] at hker0
+    rw [Complex.ofReal_zero, zero_smul, sub_zero] at hker0
     rw [← hker0, hc0]
   have hker_diff : ∀ Q₁ Q₂ : MN n, Q₁ᴴ = Q₁ → Q₁ * Q₁ = Q₁ → Q₂ᴴ = Q₂ → Q₂ * Q₂ = Q₂ →
       ∀ s : ℕ, Q₁.trace = (s : ℂ) → Q₂.trace = (s : ℂ) → Q₁ - Q₂ = X →
       2 ^ n - 2 * s ≤ (Finset.univ.filter (fun i : QN n => hX_herm.eigenvalues i = 0)).card := by
     intro Q₁ Q₂ h1H h12 h2H h22 s h1tr h2tr hdiff
     have hkerX := hermitian_eig_count_eq_finrank_ker X hX_herm 0
-    simp only [Complex.ofReal_zero, zero_smul, sub_zero] at hkerX
+    rw [Complex.ofReal_zero, zero_smul, sub_zero] at hkerX
     rw [hkerX]
     have hsub : LinearMap.ker (Matrix.toLin' Q₁) ⊓ LinearMap.ker (Matrix.toLin' Q₂) ≤
         LinearMap.ker (Matrix.toLin' X) := by
-      intro v ⟨hv1, hv2⟩
-      rw [LinearMap.mem_ker, Matrix.toLin'_apply] at hv1 hv2 ⊢
-      rw [← hdiff, Matrix.sub_mulVec, hv1, hv2, sub_zero]
+      intro v hv
+      have hv1 : Q₁.mulVec v = 0 := by simpa [LinearMap.mem_ker, Matrix.toLin'_apply] using hv.1
+      have hv2 : Q₂.mulVec v = 0 := by simpa [LinearMap.mem_ker, Matrix.toLin'_apply] using hv.2
+      rw [LinearMap.mem_ker, Matrix.toLin'_apply, ← hdiff, Matrix.sub_mulVec, hv1, hv2, sub_zero]
     have hfr_sub := Submodule.finrank_mono hsub
     have hfr_sup := Submodule.finrank_sup_add_finrank_inf_eq
       (LinearMap.ker (Matrix.toLin' Q₁)) (LinearMap.ker (Matrix.toLin' Q₂))
-    have hfr_le : Module.finrank ℂ (LinearMap.ker (Matrix.toLin' Q₁) ⊔ LinearMap.ker (Matrix.toLin' Q₂)) ≤ 2 ^ n := by
-      calc Module.finrank ℂ (LinearMap.ker (Matrix.toLin' Q₁) ⊔ LinearMap.ker (Matrix.toLin' Q₂))
+    have hfr_le : Module.finrank ℂ ↥(LinearMap.ker (Matrix.toLin' Q₁) ⊔ LinearMap.ker (Matrix.toLin' Q₂)) ≤ 2 ^ n := by
+      calc Module.finrank ℂ ↥(LinearMap.ker (Matrix.toLin' Q₁) ⊔ LinearMap.ker (Matrix.toLin' Q₂))
           ≤ Module.finrank ℂ (QN n → ℂ) := Submodule.finrank_le _
         _ = 2 ^ n := by rw [Module.finrank_fintype_fun_eq_card, hcardQN]
     have hk1 := hker_proj Q₁ h1H h12 s h1tr
@@ -628,7 +629,8 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         simpa [Matrix.star_eq_conjTranspose, Function.comp_def] using hPh.spectral_theorem
       have hU_left : (hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n) = 1 :=
         Matrix.mem_unitaryGroup_iff'.mp hPh.eigenvectorUnitary.2
-      rw [hspec', Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU_left, Matrix.one_mul,
+      conv_lhs => rw [hspec']
+      rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU_left, Matrix.one_mul,
         Matrix.trace_diagonal]
     have hle1 : ∀ i : QN n, hPh.eigenvalues i ≤ 1 := by
       intro i
@@ -650,13 +652,20 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
             _ = P * P := by rw [← hspec']
             _ = P := hP2
             _ = (hPh.eigenvectorUnitary : MN n) * Dp * (hPh.eigenvectorUnitary : MN n)ᴴ := hspec'
-        have h2 := congrArg (fun M => (hPh.eigenvectorUnitary : MN n)ᴴ * M * (hPh.eigenvectorUnitary : MN n)) h1
-        simp only [Matrix.mul_assoc] at h2
-        rw [← Matrix.mul_assoc (hPh.eigenvectorUnitary : MN n)ᴴ (hPh.eigenvectorUnitary : MN n),
-          hU_left, Matrix.one_mul, ← Matrix.mul_assoc _ _ (hPh.eigenvectorUnitary : MN n),
-          Matrix.mul_assoc (Dp * Dp), hU_left, Matrix.mul_one,
-          Matrix.mul_assoc Dp, hU_left, Matrix.mul_one] at h2
-        exact h2
+        calc Dp * Dp
+            = ((hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n)) * (Dp * Dp) *
+              ((hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n)) := by
+              rw [hU_left, Matrix.one_mul, Matrix.mul_one]
+          _ = (hPh.eigenvectorUnitary : MN n)ᴴ *
+              ((hPh.eigenvectorUnitary : MN n) * (Dp * Dp) * (hPh.eigenvectorUnitary : MN n)ᴴ) *
+              (hPh.eigenvectorUnitary : MN n) := by simp only [Matrix.mul_assoc]
+          _ = (hPh.eigenvectorUnitary : MN n)ᴴ *
+              ((hPh.eigenvectorUnitary : MN n) * Dp * (hPh.eigenvectorUnitary : MN n)ᴴ) *
+              (hPh.eigenvectorUnitary : MN n) := by rw [h1]
+          _ = ((hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n)) * Dp *
+              ((hPh.eigenvectorUnitary : MN n)ᴴ * (hPh.eigenvectorUnitary : MN n)) := by
+              simp only [Matrix.mul_assoc]
+          _ = Dp := by rw [hU_left, Matrix.one_mul, Matrix.mul_one]
       have hi := congr_fun (congr_fun hDp2 i) i
       simp only [Dp, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply_eq] at hi
       have hre := congrArg Complex.re hi
@@ -676,16 +685,14 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       (Finset.univ.filter (fun i : QN n => hX_herm.eigenvalues i = 0)).card := by
     have h1tr : (1 - Ptilde).trace = ((2 ^ n - r : ℕ) : ℂ) := by
       rw [Matrix.trace_sub, Matrix.trace_one, hcardQN, hexp.1.2.2, hPtr, Nat.cast_sub hr_le]
-      simp
     have h2tr : (1 - P).trace = ((2 ^ n - r : ℕ) : ℂ) := by
       rw [Matrix.trace_sub, Matrix.trace_one, hcardQN, hPtr, Nat.cast_sub hr_le]
-      simp
     exact hker_diff (1 - Ptilde) (1 - P)
       (by simp [hexp.1.1])
-      (by rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hexp.1.2.1]; abel)
+      (by simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hexp.1.2.1]; abel)
       (by simp [hPH])
-      (by rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel)
-      (2 ^ n - r) h1tr h2tr (by abel)
+      (by simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel)
+      (2 ^ n - r) h1tr h2tr (by change (1 - Ptilde) - (1 - P) = P - Ptilde; abel)
   have hzero_count : 2 ^ n - 2 * r' ≤
       (Finset.univ.filter (fun k : Fin (2 ^ n) => x_sort k = 0)).card := by
     have hbij : (Finset.univ.filter (fun k : Fin (2 ^ n) => x_sort k = 0)).card =
@@ -743,7 +750,8 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
           (Finset.range (i.1 + 1)).attach.image (fun p => ⟨p.1, by have := Finset.mem_range.mp p.2; omega⟩) := by
         ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
           Finset.mem_attach, Subtype.exists, Finset.mem_range]
-        exact ⟨fun h => ⟨k.1, by omega, Fin.ext rfl⟩, fun ⟨m, hm, hm'⟩ => by subst hm'; omega⟩
+        exact ⟨fun h => ⟨k.1, by omega, Fin.ext rfl⟩,
+          fun ⟨m, hm, hm'⟩ => by have := congrArg Fin.val hm'; dsimp at this; omega⟩
       rw [this, Finset.card_image_of_injective]
       · simp
       · intro p q h; exact Subtype.ext (congrArg Fin.val h)
@@ -762,9 +770,11 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
              Finset.univ.filter (fun k : Fin (2 ^ n) => 2 ^ n - 1 - i.1 ≤ k.1)).card := by
             rw [Finset.card_union_of_disjoint hdisj, hc1, hc2]
         _ ≤ _ := Finset.card_le_card hsub_nz
-    have htot := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ)
-      (p := fun k : Fin (2 ^ n) => x_sort k = 0)
-    simp only [Finset.card_univ, Fintype.card_fin] at htot
+    have htot : (Finset.univ.filter (fun k : Fin (2 ^ n) => x_sort k = 0)).card +
+        (Finset.univ.filter (fun k : Fin (2 ^ n) => ¬ x_sort k = 0)).card = 2 ^ n := by
+      have hs := Finset.sum_filter_add_sum_filter_not Finset.univ
+        (fun k : Fin (2 ^ n) => x_sort k = 0) (fun _ => (1 : ℕ))
+      simpa using hs
     omega
   -- Pair the 2^n terms of Hoffman–Wielandt into 2 * ∑_{i < h} (s i - (2/D) lam i)^2
   have hHW_pair : ∑ k : Fin (Fintype.card (QN n)), (hX_herm.eigenvalues (eX k) - diagL (eL k)) ^ 2 =
@@ -783,7 +793,7 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
         (x_sort k - targetL k) ^ 2 = ∑ i : Fin h, (s i - (2 / D) * lam i) ^ 2 := by
       refine Finset.sum_bij (fun k hk => ⟨k.1, (Finset.mem_filter.mp hk).2⟩) ?_ ?_ ?_ ?_
       · intro _ _; exact Finset.mem_univ _
-      · intro a _ b _ h; exact Fin.ext (congrArg Fin.val h)
+      · intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
       · intro i _; exact ⟨⟨i.1, by omega⟩, by simp [i.2], Fin.ext rfl⟩
       · intro k hk
         have hlt : k.1 < h := (Finset.mem_filter.mp hk).2
@@ -796,21 +806,21 @@ theorem thm1_general_odd_sector_rank_clipping {n : ℕ} (hn : 0 < n) (r : ℕ) (
       · intro a ha b hb hab
         have ha' := (Finset.mem_filter.mp ha).2
         have hb' := (Finset.mem_filter.mp hb).2
-        have hval := congrArg Fin.val hab
+        have hval : 2 ^ n - 1 - a.1 = 2 ^ n - 1 - b.1 := congrArg Fin.val hab
         exact Fin.ext (by omega)
       · intro i _
-        refine ⟨⟨2 ^ n - 1 - i.1, by omega⟩, ?_, Fin.ext (by omega)⟩
+        refine ⟨⟨2 ^ n - 1 - i.1, by omega⟩, ?_, Fin.ext (by dsimp; omega)⟩
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]; omega
       · intro k hk
         have hge : ¬ k.1 < h := (Finset.mem_filter.mp hk).2
-        have hrev : k = Fin.rev ⟨2 ^ n - 1 - k.1, by omega⟩ := by
-          apply Fin.ext; simp only [Fin.val_rev]; omega
-        rw [hrev, hX_symm]
-        simp only [Fin.val_rev, targetL, show ¬ (2 ^ n - 1 - (2 ^ n - 1 - k.1) < h) by omega,
-          ↓reduceDIte, s]
-        have hidx : (⟨2 ^ n - 1 - (2 ^ n - 1 - (2 ^ n - 1 - k.1)), by omega⟩ : Fin h) =
-            ⟨2 ^ n - 1 - k.1, by omega⟩ := Fin.ext (by omega)
-        rw [hidx]; ring
+        have hsym : x_sort k = -s ⟨2 ^ n - 1 - k.1, by omega⟩ := by
+          have hk' : k = Fin.rev ⟨2 ^ n - 1 - k.1, by omega⟩ :=
+            Fin.ext (by simp only [Fin.val_rev]; omega)
+          rw [hk', hX_symm]
+          rfl
+        have htl : targetL k = -(2 / D * lam ⟨2 ^ n - 1 - k.1, by omega⟩) := by
+          simp only [targetL, hge, ↓reduceDIte]
+        rw [hsym, htl]; ring
     rw [htop, hbot]; ring
   have hclip := (paired_spectrum_rank_clipping_min hh_pos r' lam hlam_nn).1 s hs_nn hs_le1 hs_zero
   rw [← hD_eq] at hclip

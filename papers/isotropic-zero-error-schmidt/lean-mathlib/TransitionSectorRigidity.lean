@@ -617,8 +617,12 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
     let e : (Fin 3 → Bool) ≃ (Fin 3 → Bool) :=
       { toFun := fun δ₂ k => xor (δ₁ k) (δ₂ k)
         invFun := fun δ k => xor (δ₁ k) (δ k)
-        left_inv := fun δ₂ => by ext k; cases δ₁ k <;> cases δ₂ k <;> simp
-        right_inv := fun δ => by ext k; cases δ₁ k <;> cases δ k <;> simp }
+        left_inv := fun δ₂ => by
+          funext k; change xor (δ₁ k) (xor (δ₁ k) (δ₂ k)) = δ₂ k
+          cases δ₁ k <;> cases δ₂ k <;> rfl
+        right_inv := fun δ => by
+          funext k; change xor (δ₁ k) (xor (δ₁ k) (δ k)) = δ k
+          cases δ₁ k <;> cases δ k <;> rfl }
     exact Fintype.sum_equiv e _ _ (fun _ => rfl)
   simp_rw [hshift, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool,
     Fintype.card_fin, nsmul_eq_mul]
@@ -691,20 +695,20 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
             pauli1Entry (if m = k0 then a else 0) (x₂ m) (y₂ m) =
           if x₁ m = y₁ m ∧ x₂ m = y₂ m then (1 : ℂ) else 0 := by
         intro m hm
-        rw [if_neg (Finset.ne_of_mem_erase hm)]
+        rw [ite_eq_right (Finset.ne_of_mem_erase hm)]
         by_cases h1 : x₁ m = y₁ m <;> by_cases h2 : x₂ m = y₂ m <;>
           simp [pauli1Entry, h1, h2]
       rw [Finset.prod_congr rfl hterm]
       by_cases hall : ∀ m ≠ k0, x₁ m = y₁ m ∧ x₂ m = y₂ m
-      · rw [if_pos hall]
+      · rw [ite_eq_left hall]
         apply Finset.prod_eq_one
         intro m hm
-        exact if_pos (hall m (Finset.ne_of_mem_erase hm))
-      · rw [if_neg hall]
-        push_neg at hall
+        exact ite_eq_left (hall m (Finset.ne_of_mem_erase hm))
+      · rw [ite_eq_right hall]
+        push Not at hall
         rcases hall with ⟨m, hmne, hbad⟩
         apply Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hmne, Finset.mem_univ m⟩)
-        exact if_neg (fun h => hbad h.1 h.2)
+        exact ite_eq_right (fun h => hbad h.1 h.2)
     have hexp : ∀ a : Fin 4,
         star (trPauli3 u v (fun k => if k = k0 then a else 0)) *
           trPauli3 u v (fun k => if k = k0 then a else 0) =
@@ -789,15 +793,15 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
         by_cases hB : ∀ m ≠ k0, x₁ m = y₁ m ∧ x₂ m = y₂ m
         · by_cases hA1 : x₁ k0 = x₂ k0 ∧ y₁ k0 = y₂ k0 <;>
             by_cases hA2 : x₁ k0 = y₁ k0 ∧ x₂ k0 = y₂ k0
-          · rw [if_pos hA1, if_pos hA2, if_pos hB,
-              if_pos (hiff1.mp ⟨hA1, hB⟩), if_pos (hiff2.mp ⟨hA2, hB⟩)]; ring
-          · rw [if_pos hA1, if_neg hA2, if_pos hB,
-              if_pos (hiff1.mp ⟨hA1, hB⟩), if_neg (fun h => hA2 (hiff2.mpr h).1)]; ring
-          · rw [if_neg hA1, if_pos hA2, if_pos hB,
-              if_neg (fun h => hA1 (hiff1.mpr h).1), if_pos (hiff2.mp ⟨hA2, hB⟩)]; ring
-          · rw [if_neg hA1, if_neg hA2, if_pos hB,
-              if_neg (fun h => hA1 (hiff1.mpr h).1), if_neg (fun h => hA2 (hiff2.mpr h).1)]; ring
-        · rw [if_neg hB, if_neg (fun h => hB (hiff1.mpr h).2), if_neg (fun h => hB (hiff2.mpr h).2)]
+          · rw [ite_eq_left hA1, ite_eq_left hA2, ite_eq_left hB,
+              ite_eq_left (hiff1.mp ⟨hA1, hB⟩), ite_eq_left (hiff2.mp ⟨hA2, hB⟩)]; ring
+          · rw [ite_eq_left hA1, ite_eq_right hA2, ite_eq_left hB,
+              ite_eq_left (hiff1.mp ⟨hA1, hB⟩), ite_eq_right (fun h => hA2 (hiff2.mpr h).1)]; ring
+          · rw [ite_eq_right hA1, ite_eq_left hA2, ite_eq_left hB,
+              ite_eq_right (fun h => hA1 (hiff1.mpr h).1), ite_eq_left (hiff2.mp ⟨hA2, hB⟩)]; ring
+          · rw [ite_eq_right hA1, ite_eq_right hA2, ite_eq_left hB,
+              ite_eq_right (fun h => hA1 (hiff1.mpr h).1), ite_eq_right (fun h => hA2 (hiff2.mpr h).1)]; ring
+        · rw [ite_eq_right hB, ite_eq_right (fun h => hB (hiff1.mpr h).2), ite_eq_right (fun h => hB (hiff2.mpr h).2)]
           ring
       have hcongr : (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂,
           (v x₁ * star (u y₁) * star (v x₂) * u y₂) *
@@ -847,13 +851,14 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
           rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) x₂ y₁)]
           · rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) y₁ x₂)]
             · simp only [↓reduceIte, star_mul']; ring
-            · intro y₂ _ hy₂; simp [hy₂]
+            · intro y₂ _ hy₂; exact ite_eq_right hy₂
             · intro h; exact absurd (Finset.mem_univ _) h
-          · intro x₁ _ hx₁; simp [hx₁]
+          · intro x₁ _ hx₁; simp only [ite_eq_right hx₁, Finset.sum_const_zero]
           · intro h; exact absurd (Finset.mem_univ _) h
         simp_rw [h1, ← Finset.mul_sum]
       exact hcoll
-    · simp only [ite_and, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+    · simp only [ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq',
+        Finset.mem_univ, ↓reduceIte]
       have hfac : ∑ x₁, ∑ x₂, v x₁ * star (u x₁) * star (v x₂) * u x₂ =
           ip3 u v * star (ip3 u v) := by
         unfold ip3
@@ -866,7 +871,14 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
       rw [hfac, mul_star_self_eq]
   have hre := congrArg Complex.re hcomplex
   rw [Complex.re_sum] at hre
-  simpa using hre
+  have hlhs : ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)),
+      ((‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2 : ℂ)).re =
+      ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)),
+        ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2 := by
+    apply Finset.sum_congr rfl; intro a _
+    rw [← Complex.ofReal_pow, Complex.ofReal_re]
+  rw [hlhs] at hre
+  exact hre
 
 private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
     swapSectorProb u v 3 = ‖ip3 u (spinFlip3 v)‖ ^ 2 / 8 := by
@@ -921,18 +933,18 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
                 y₂ k = (if δ k then x₁ k else y₁ k) then (1 : ℂ) else 0 := by
           intro δ
           by_cases h : x₂ = swapMask δ x₁ y₁ ∧ y₂ = swapMask δ y₁ x₁
-          · rw [if_pos h]
+          · rw [ite_eq_left h]
             apply (Finset.prod_eq_one _).symm
             intro k _
-            exact if_pos ⟨congrFun h.1 k, congrFun h.2 k⟩
-          · rw [if_neg h]
+            exact ite_eq_left ⟨congrFun h.1 k, congrFun h.2 k⟩
+          · rw [ite_eq_right h]
             have hex : ∃ k : Fin 3, ¬ (x₂ k = (if δ k then y₁ k else x₁ k) ∧
                 y₂ k = (if δ k then x₁ k else y₁ k)) := by
               by_contra hall
-              push_neg at hall
+              push Not at hall
               exact h ⟨funext (fun k => (hall k).1), funext (fun k => (hall k).2)⟩
             rcases hex with ⟨k, hk⟩
-            exact (Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)).symm
+            exact (Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk)).symm
         simp_rw [hsplit, ← Finset.prod_mul_distrib]
         rw [show (∑ δ : Fin 3 → Bool, ∏ k : Fin 3, (if δ k then (-1 : ℂ) else 1) *
               (if x₂ k = (if δ k then y₁ k else x₁ k) ∧ y₂ k = (if δ k then x₁ k else y₁ k) then 1 else 0)) =
@@ -1009,7 +1021,319 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
   simp only [Complex.re_sum, Complex.ofReal_re] at hre
   exact hre
 
-set_option maxHeartbeats 800000 in
+private lemma boolWt_mem_0123 (ε : Fin 3 → Bool) :
+    boolWt ε ∈ ({0, 1, 2, 3} : Finset ℕ) := by
+  have hle : boolWt ε ≤ 3 := by
+    unfold boolWt
+    calc (Finset.univ.filter (fun k : Fin 3 => ε k = true)).card
+        ≤ (Finset.univ : Finset (Fin 3)).card := Finset.card_le_card (Finset.filter_subset _ _)
+      _ = 3 := by simp
+  simp only [Finset.mem_insert, Finset.mem_singleton]; omega
+
+private lemma swapSector_lin (u v : (Fin 3 → Fin 2) → ℂ) (c : (Fin 3 → Bool) → ℂ) :
+    (∑ ε : Fin 3 → Bool, c ε * (∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ))) =
+    (1 / 8 : ℂ) * ∑ δ : Fin 3 → Bool,
+      (∑ ε : Fin 3 → Bool, c ε * ∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) *
+        (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
+  simp_rw [swapProj_norm_sq_eq]
+  calc
+    ∑ ε, c ε * ((1 / 8 : ℂ) * ∑ δ, (∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
+        (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))))
+      = (1 / 8 : ℂ) * ∑ ε, ∑ δ, (c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
+          (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
+        conv_rhs => rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl; intro ε _
+        rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+        apply Finset.sum_congr rfl; intro δ _; ring
+    _ = (1 / 8 : ℂ) * ∑ δ, (∑ ε, c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
+          (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
+        apply congrArg ((1 / 8 : ℂ) * ·)
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl; intro δ _
+        rw [Finset.sum_mul]
+
+private lemma swapSector_sum_eq_one (u v : (Fin 3 → Fin 2) → ℂ)
+    (hu : ip3 u u = 1) (hv : ip3 v v = 1) :
+    swapSectorProb u v 0 + swapSectorProb u v 1 +
+      swapSectorProb u v 2 + swapSectorProb u v 3 = 1 := by
+  have h1 := swapSector_lin u v (fun _ => 1)
+  simp only [one_mul, sum_bool_sign_eq] at h1
+  have hrhs : (1 / 8 : ℂ) * ∑ δ : Fin 3 → Bool,
+      (if δ = fun _ => false then (8 : ℂ) else 0) *
+        (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) = 1 := by
+    simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    have hsm0 : ∀ x y, swapMask (fun _ => false) x y = x := fun x y => by ext k; simp [swapMask]
+    simp_rw [hsm0]
+    have hnorm1 : ∑ x, ∑ y, star (u x * v y) * (u x * v y) = ip3 u u * ip3 v v := by
+      unfold ip3
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro x _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro y _
+      simp only [star_mul']; ring
+    rw [hnorm1, hu, hv]; ring
+  rw [hrhs] at h1
+  have hre := congrArg Complex.re h1
+  simp only [Complex.re_sum, ← Complex.ofReal_pow, Complex.ofReal_re, Complex.one_re] at hre
+  rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
+    (fun ε _ => boolWt_mem_0123 ε)] at hre
+  simpa [swapSectorProb, add_assoc] using hre
+
+private lemma swapSector_alt_eq_overlap (u v : (Fin 3 → Fin 2) → ℂ) :
+    swapSectorProb u v 0 - swapSectorProb u v 1 +
+      swapSectorProb u v 2 - swapSectorProb u v 3 = ‖ip3 u v‖ ^ 2 := by
+  have h1 := swapSector_lin u v (fun ε => (-1 : ℂ) ^ boolWt ε)
+  have hsign : ∀ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) =
+      ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
+    intro ε; unfold boolWt
+    rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
+  have hsum_eps : ∀ δ : Fin 3 → Bool,
+      ∑ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) *
+        (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
+      if δ = fun _ => true then 8 else 0 := by
+    intro δ
+    simp_rw [hsign, ← Finset.prod_mul_distrib]
+    have h2 : ∀ ε : Fin 3 → Bool, (∏ k : Fin 3, (if ε k then (-1 : ℂ) else 1) *
+        (if ε k && δ k then (-1 : ℂ) else 1)) =
+        ∏ k : Fin 3, if ε k && !(δ k) then (-1 : ℂ) else 1 := by
+      intro ε
+      apply Finset.prod_congr rfl; intro k _
+      cases ε k <;> cases δ k <;> simp
+    simp_rw [h2]
+    rw [sum_bool_sign_eq]
+    by_cases h : δ = fun _ => true
+    · subst h; simp
+    · have hne : (fun k => !(δ k)) ≠ (fun _ => false) := by
+        intro heq
+        apply h; ext k
+        have := congrFun heq k
+        simpa using this
+      rw [ite_eq_right hne, ite_eq_right h]
+  simp only [hsum_eps, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
+    swapExpect_allTrue] at h1
+  have hre := congrArg Complex.re h1
+  rw [Complex.re_sum] at hre
+  have hre_lhs : ∑ ε : Fin 3 → Bool,
+      (((-1 : ℂ) ^ boolWt ε) * ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)).re =
+      swapSectorProb u v 0 - swapSectorProb u v 1 +
+        swapSectorProb u v 2 - swapSectorProb u v 3 := by
+    have hcast : ∀ ε, (((-1 : ℂ) ^ boolWt ε) * ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)).re =
+        (-1 : ℝ) ^ boolWt ε * ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
+      intro ε
+      have h1' : ((-1 : ℂ) ^ boolWt ε) = (((-1 : ℝ) ^ boolWt ε : ℝ) : ℂ) := by push_cast; rfl
+      have h2' : ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ) =
+          ((∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 : ℝ) : ℂ) := by push_cast; rfl
+      rw [h1', h2', ← Complex.ofReal_mul, Complex.ofReal_re]
+    simp_rw [hcast]
+    rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
+      (fun ε _ => boolWt_mem_0123 ε)]
+    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, OfNat.zero_ne_ofNat,
+      OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true, Finset.sum_singleton]
+    have hf : ∀ j : ℕ, ∑ ε ∈ Finset.univ.filter (fun ε : Fin 3 → Bool => boolWt ε = j),
+        (-1 : ℝ) ^ boolWt ε * ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 =
+        (-1 : ℝ) ^ j * swapSectorProb u v j := by
+      intro j; dsimp [swapSectorProb]; rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro ε hε; rw [(Finset.mem_filter.mp hε).2]
+    rw [hf 0, hf 1, hf 2, hf 3]; norm_num; ring
+  rw [hre_lhs] at hre
+  have hre_rhs : ((1 / 8 : ℂ) * (8 * (‖ip3 u v‖ ^ 2 : ℂ))).re = ‖ip3 u v‖ ^ 2 := by
+    have : (1 / 8 : ℂ) * (8 * (‖ip3 u v‖ ^ 2 : ℂ)) = ((‖ip3 u v‖ ^ 2 : ℝ) : ℂ) := by
+      push_cast; ring
+    rw [this, Complex.ofReal_re]
+  rw [hre_rhs] at hre
+  exact hre
+
+private lemma swapSector_s1_coeff_k (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin 3) :
+    (∑ a ∈ ({1, 2, 3} : Finset (Fin 4)),
+      ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2) =
+    ∑ ε : Fin 3 → Bool,
+      ((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε) *
+        ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
+  rw [swapExpect_not_k_eq_s1 u v k0]
+  let c : (Fin 3 → Bool) → ℂ := fun ε =>
+    (if ε k0 then (-3 : ℂ) else 1) * ((-1 : ℂ) ^ boolWt ε)
+  have hc_eq : ∀ ε, c ε = (2 * (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) -
+      ((-1 : ℂ) ^ boolWt ε)) := by
+    intro ε
+    have hsign : ((-1 : ℂ) ^ boolWt ε) = ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
+      unfold boolWt
+      rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
+    dsimp [c]
+    rw [hsign]
+    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k0)]
+    have hprod_eq : (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) =
+        ∏ k ∈ Finset.univ.erase k0, if ε k then (-1 : ℂ) else 1 := by
+      rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k0)]
+      simp only [ne_eq, not_true_eq_false, decide_false, Bool.and_false]
+      rw [ite_eq_right Bool.false_ne_true, one_mul]
+      apply Finset.prod_congr rfl; intro m hm
+      simp [Finset.ne_of_mem_erase hm]
+    rw [hprod_eq]
+    cases ε k0 <;> simp <;> ring
+  have hlin := swapSector_lin u v c
+  have hsum_c : ∀ δ : Fin 3 → Bool,
+      ∑ ε : Fin 3 → Bool, c ε * (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
+      (if δ = (fun k => decide (k ≠ k0)) then (16 : ℂ) else 0) -
+        (if δ = (fun _ => true) then (8 : ℂ) else 0) := by
+    intro δ
+    simp_rw [hc_eq, sub_mul, Finset.sum_sub_distrib]
+    have hsub_eq : ∀ {a b c d : ℂ}, a = c → b = d → a - b = c - d := by
+      intro a b c d h1 h2; rw [h1, h2]
+    apply hsub_eq
+    · rw [← Finset.mul_sum]
+      have h1 : ∀ ε : Fin 3 → Bool,
+          (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) *
+          (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
+          ∏ k : Fin 3, if ε k && xor (decide (k ≠ k0)) (δ k) then (-1 : ℂ) else 1 := by
+        intro ε; rw [← Finset.prod_mul_distrib]
+        apply Finset.prod_congr rfl; intro k _
+        cases ε k <;> cases decide (k ≠ k0) <;> cases δ k <;> simp
+      simp_rw [h1, sum_bool_sign_eq]
+      by_cases h : δ = (fun k => decide (k ≠ k0))
+      · subst h
+        have hz : (fun k => xor (decide (k ≠ k0)) (decide (k ≠ k0))) = (fun _ => false) := by
+          ext k; simp
+        rw [ite_eq_left hz, ite_eq_left rfl]; norm_num
+      · have hnz : (fun k => xor (decide (k ≠ k0)) (δ k)) ≠ (fun _ => false) := by
+          intro heq; apply h; ext k
+          have := congrFun heq k
+          cases hd : δ k <;> cases hk : decide (k ≠ k0) <;> simp_all
+        rw [ite_eq_right hnz, ite_eq_right h]; norm_num
+    · have hsign : ∀ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) =
+          ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
+        intro ε; unfold boolWt
+        rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
+      have h2 : ∀ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) *
+          (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
+          ∏ k : Fin 3, if ε k && !(δ k) then (-1 : ℂ) else 1 := by
+        intro ε; rw [hsign, ← Finset.prod_mul_distrib]
+        apply Finset.prod_congr rfl; intro k _
+        cases ε k <;> cases δ k <;> simp
+      simp_rw [h2, sum_bool_sign_eq]
+      by_cases h : δ = fun _ => true
+      · subst h; simp
+      · have hnz : (fun k => !(δ k)) ≠ (fun _ => false) := by
+          intro heq; apply h; ext k; have := congrFun heq k; simpa using this
+        rw [ite_eq_right hnz, ite_eq_right h]
+  simp only [hsum_c, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
+    Finset.mem_univ, ↓reduceIte, swapExpect_allTrue] at hlin
+  have hre := congrArg Complex.re hlin
+  rw [Complex.re_sum] at hre
+  have hrhs_eq : ((1 / 8 : ℂ) * (16 * (∑ x, ∑ y, star (u x * v y) *
+      (u (swapMask (fun k => decide (k ≠ k0)) x y) *
+        v (swapMask (fun k => decide (k ≠ k0)) y x))) -
+      8 * (‖ip3 u v‖ ^ 2 : ℂ))).re =
+      (2 * (∑ x, ∑ y, star (u x * v y) *
+        (u (swapMask (fun k => decide (k ≠ k0)) x y) *
+          v (swapMask (fun k => decide (k ≠ k0)) y x))) - (‖ip3 u v‖ ^ 2 : ℂ)).re := by
+    apply congrArg Complex.re; ring
+  rw [hrhs_eq] at hre
+  rw [← hre]
+  apply Finset.sum_congr rfl; intro ε _
+  have hc_real : c ε = (((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε : ℝ) : ℂ) := by
+    dsimp [c]; cases ε k0 <;> push_cast <;> rfl
+  have hs_real : (∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)) =
+      ((∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 : ℝ) : ℂ) := by push_cast; rfl
+  rw [hc_real, hs_real, ← Complex.ofReal_mul, Complex.ofReal_re]
+
+private lemma swapSector_s1_eq (u v : (Fin 3 → Fin 2) → ℂ) :
+    sectorLen3 u v 1 = 3 * swapSectorProb u v 0 + swapSectorProb u v 1 -
+      5 * swapSectorProb u v 2 + 9 * swapSectorProb u v 3 := by
+  have hs1_sum : sectorLen3 u v 1 = ∑ k0 : Fin 3,
+      ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)), ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2 := by
+    unfold sectorLen3
+    have hbi : Finset.univ.filter (fun σ : Fin 3 → Fin 4 => wt3 σ = 1) =
+        (Finset.univ : Finset (Fin 3)).biUnion (fun k0 =>
+          ({1, 2, 3} : Finset (Fin 4)).image (fun a => fun k => if k = k0 then a else 0)) := by
+      ext σ
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
+        Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · intro hwt
+        obtain ⟨k0, hk0⟩ := Finset.card_eq_one.mp hwt
+        have hk0_mem : k0 ∈ Finset.univ.filter (fun k : Fin 3 => σ k ≠ 0) := by
+          rw [hk0]; exact Finset.mem_singleton_self k0
+        have hne0 : σ k0 ≠ 0 := (Finset.mem_filter.mp hk0_mem).2
+        refine ⟨k0, σ k0, ?_, ?_⟩
+        · have hfin := (σ k0).isLt
+          have h0 : (σ k0).val ≠ 0 := fun h => hne0 (Fin.ext h)
+          rcases eq_or_ne (σ k0) 1 with h1 | h1
+          · exact Or.inl h1
+          · have h1' : (σ k0).val ≠ 1 := fun h => h1 (Fin.ext h)
+            rcases eq_or_ne (σ k0) 2 with h2 | h2
+            · exact Or.inr (Or.inl h2)
+            · have h2' : (σ k0).val ≠ 2 := fun h => h2 (Fin.ext h)
+              right; right; ext; omega
+        · funext k
+          by_cases hk : k = k0
+          · subst hk; simp
+          · rw [ite_eq_right hk]
+            by_contra hnz
+            have hmem : k ∈ Finset.univ.filter (fun k : Fin 3 => σ k ≠ 0) :=
+              Finset.mem_filter.mpr ⟨Finset.mem_univ k, Ne.symm hnz⟩
+            rw [hk0, Finset.mem_singleton] at hmem
+            exact hk hmem
+      · rintro ⟨k0, a, ha, rfl⟩
+        have ha0 : a ≠ 0 := by rcases ha with rfl | rfl | rfl <;> decide
+        have hfilt : Finset.univ.filter (fun k : Fin 3 => (if k = k0 then a else 0) ≠ 0) = {k0} := by
+          ext k
+          by_cases hk : k = k0
+          · subst hk; simp [ha0]
+          · simp [hk]
+        unfold wt3; rw [hfilt]; simp
+    rw [hbi, Finset.sum_biUnion]
+    · apply Finset.sum_congr rfl; intro k0 _
+      rw [Finset.sum_image]
+      intro a₁ _ a₂ _ heq
+      have := congrFun heq k0; simpa using this
+    · intro k₁ _ k₂ _ hne
+      dsimp only [Function.onFun]
+      rw [Finset.disjoint_left]
+      intro σ h1 h2
+      rcases Finset.mem_image.mp h1 with ⟨a₁, ha₁, rfl⟩
+      rcases Finset.mem_image.mp h2 with ⟨a₂, _, heq⟩
+      have ha₁0 : a₁ ≠ 0 := by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at ha₁
+        rcases ha₁ with rfl | rfl | rfl <;> decide
+      have := congrFun heq k₁
+      simp [hne] at this
+      exact ha₁0 this.symm
+  rw [hs1_sum]
+  simp_rw [swapSector_s1_coeff_k]
+  rw [Finset.sum_comm]
+  have hsum_k : ∀ ε : Fin 3 → Bool,
+      ∑ k0 : Fin 3, ((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε) *
+        ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 =
+      ((3 - 4 * (boolWt ε : ℝ)) * (-1 : ℝ) ^ boolWt ε) *
+        ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
+    intro ε
+    rw [← Finset.sum_mul, ← Finset.sum_mul]
+    apply congrArg (· * _)
+    apply congrArg (· * _)
+    unfold boolWt
+    have hite : ∑ k0 : Fin 3, (if ε k0 then (-3 : ℝ) else 1) =
+        ∑ k0 : Fin 3, ((1 : ℝ) - if ε k0 = true then 4 else 0) := by
+      apply Finset.sum_congr rfl; intro k0 _
+      cases ε k0 <;> norm_num
+    rw [hite, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
+      nsmul_eq_mul]
+    ring
+  simp_rw [hsum_k]
+  rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
+    (fun ε _ => boolWt_mem_0123 ε)]
+  simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, OfNat.zero_ne_ofNat,
+    OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true, Finset.sum_singleton]
+  have hf : ∀ j : ℕ, ∑ ε ∈ Finset.univ.filter (fun ε : Fin 3 → Bool => boolWt ε = j),
+      ((3 - 4 * (boolWt ε : ℝ)) * (-1 : ℝ) ^ boolWt ε) *
+        ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 =
+      ((3 - 4 * (j : ℝ)) * (-1 : ℝ) ^ j) * swapSectorProb u v j := by
+    intro j; dsimp [swapSectorProb]; rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl; intro ε hε; rw [(Finset.mem_filter.mp hε).2]
+  rw [hf 0, hf 1, hf 2, hf 3]
+  norm_num
+  ring
+
 /-- **Lemma 1 (Exact three-qubit Pauli transition sectors and sharp bound `s₁ ≤ 3`)**:
 for any unit 3-qubit vectors `u, v ∈ ℂ⁸`, let `o = |⟨u, v⟩|²` and `τ = |⟨u, Θ v⟩|²`.
 Then `o + τ ≤ 1`, `s₀(uv*) = o`, `s₂(uv*) = 4(1 - τ) - o`, `s₀ + s₁ + s₂ + s₃ = 8`,
@@ -1044,9 +1368,9 @@ theorem lemma1_transition_sector_bounds
         unfold pauli3Entry
         by_cases h : x = y
         · subst h; simp [pauli1Entry]
-        · rw [if_neg h]
+        · rw [ite_eq_right h]
           have hex : ∃ k : Fin 3, x k ≠ y k := by
-            by_contra hall; push_neg at hall; exact h (funext hall)
+            by_contra hall; push Not at hall; exact h (funext hall)
           rcases hex with ⟨k, hk⟩
           exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1Entry, hk])
       simp_rw [h0]
@@ -1113,305 +1437,15 @@ theorem lemma1_transition_sector_bounds
   have hs2 : sectorLen3 u v 2 = 4 * (1 - ‖ip3 u (spinFlip3 v)‖ ^ 2) - ‖ip3 u v‖ ^ 2 := by
     linarith [hs0, htot, halt]
   -- Swap-sector probability decomposition for `s₁(L) = 2 + o + τ - 8 p₂`
-  let p := swapSectorProb u v
-  have hp_nonneg : ∀ j, 0 ≤ p j := by
-    intro j
-    exact Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
+  have hp_nonneg : ∀ j, 0 ≤ swapSectorProb u v j := fun j =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
       Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-  have hwt_eps : ∀ ε : Fin 3 → Bool, boolWt ε ∈ ({0, 1, 2, 3} : Finset ℕ) := by
-    intro ε
-    have hle : boolWt ε ≤ 3 := by
-      unfold boolWt
-      calc (Finset.univ.filter (fun k : Fin 3 => ε k = true)).card
-          ≤ (Finset.univ : Finset (Fin 3)).card := Finset.card_le_card (Finset.filter_subset _ _)
-        _ = 3 := by simp
-    simp only [Finset.mem_insert, Finset.mem_singleton]; omega
-  have hlin_swap : ∀ (c : (Fin 3 → Bool) → ℂ),
-      (∑ ε : Fin 3 → Bool, c ε * (∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ))) =
-      (1 / 8 : ℂ) * ∑ δ : Fin 3 → Bool,
-        (∑ ε : Fin 3 → Bool, c ε * ∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) *
-          (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
-    intro c
-    simp_rw [swapProj_norm_sq_eq]
-    calc
-      ∑ ε, c ε * ((1 / 8 : ℂ) * ∑ δ, (∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
-          (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))))
-        = (1 / 8 : ℂ) * ∑ ε, ∑ δ, (c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
-            (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
-          conv_rhs => rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl; intro ε _
-          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
-          apply Finset.sum_congr rfl; intro δ _; ring
-      _ = (1 / 8 : ℂ) * ∑ δ, (∑ ε, c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
-            (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
-          apply congrArg ((1 / 8 : ℂ) * ·)
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl; intro δ _
-          rw [Finset.sum_mul]
-  have hp_sum : p 0 + p 1 + p 2 + p 3 = 1 := by
-    have h1 := hlin_swap (fun _ => 1)
-    simp only [one_mul, sum_bool_sign_eq] at h1
-    have hrhs : (1 / 8 : ℂ) * ∑ δ : Fin 3 → Bool,
-        (if δ = fun _ => false then (8 : ℂ) else 0) *
-          (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) = 1 := by
-      simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-      have hsm0 : ∀ x y, swapMask (fun _ => false) x y = x := fun x y => by ext k; simp [swapMask]
-      simp_rw [hsm0]
-      have hnorm1 : ∑ x, ∑ y, star (u x * v y) * (u x * v y) = ip3 u u * ip3 v v := by
-        unfold ip3
-        simp only [star_mul', Finset.sum_mul, Finset.mul_sum]
-        apply Finset.sum_congr rfl; intro x _
-        apply Finset.sum_congr rfl; intro y _; ring
-      rw [hnorm1, hu, hv]; ring
-    rw [hrhs] at h1
-    have hre := congrArg Complex.re h1
-    simp only [Complex.re_sum, Complex.ofReal_re, Complex.one_re] at hre
-    rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
-      (fun ε _ => hwt_eps ε)] at hre
-    simpa [p, swapSectorProb, add_assoc] using hre
-  have hp_alt : p 0 - p 1 + p 2 - p 3 = ‖ip3 u v‖ ^ 2 := by
-    have h1 := hlin_swap (fun ε => (-1 : ℂ) ^ boolWt ε)
-    have hsign : ∀ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) =
-        ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
-      intro ε; unfold boolWt
-      rw [Finset.prod_ite, Finset.prod_const_one, mul_one, Finset.prod_const]
-    have hsum_eps : ∀ δ : Fin 3 → Bool,
-        ∑ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) *
-          (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
-        if δ = fun _ => true then 8 else 0 := by
-      intro δ
-      simp_rw [hsign, ← Finset.prod_mul_distrib]
-      have h2 : ∀ ε, (∏ k : Fin 3, (if ε k then (-1 : ℂ) else 1) *
-          (if ε k && δ k then (-1 : ℂ) else 1)) =
-          ∏ k : Fin 3, if ε k && !(δ k) then (-1 : ℂ) else 1 := by
-        intro ε
-        apply Finset.prod_congr rfl; intro k _
-        cases ε k <;> cases δ k <;> simp
-      simp_rw [h2]
-      rw [sum_bool_sign_eq]
-      by_cases h : δ = fun _ => true
-      · subst h; simp
-      · have hne : (fun k => !(δ k)) ≠ (fun _ => false) := by
-          intro heq
-          apply h; ext k
-          have := congrFun heq k
-          simpa using this
-        rw [if_neg hne, if_neg h]
-    simp only [hsum_eps, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
-      swapExpect_allTrue] at h1
-    have hre := congrArg Complex.re h1
-    rw [Complex.re_sum] at hre
-    have hre_lhs : ∑ ε : Fin 3 → Bool,
-        (((-1 : ℂ) ^ boolWt ε) * ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)).re =
-        p 0 - p 1 + p 2 - p 3 := by
-      have hcast : ∀ ε, (((-1 : ℂ) ^ boolWt ε) * ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)).re =
-          (-1 : ℝ) ^ boolWt ε * ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
-        intro ε
-        have h1' : ((-1 : ℂ) ^ boolWt ε) = (((-1 : ℝ) ^ boolWt ε : ℝ) : ℂ) := by push_cast; rfl
-        have h2' : ∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ) =
-            ((∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 : ℝ) : ℂ) := by push_cast; rfl
-        rw [h1', h2', ← Complex.ofReal_mul, Complex.ofReal_re]
-      simp_rw [hcast]
-      rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
-        (fun ε _ => hwt_eps ε)]
-      simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, OfNat.zero_ne_ofNat,
-        OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true, Finset.sum_singleton]
-      have hf : ∀ j : ℕ, ∑ ε ∈ Finset.univ.filter (fun ε : Fin 3 → Bool => boolWt ε = j),
-          (-1 : ℝ) ^ boolWt ε * ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 = (-1 : ℝ) ^ j * p j := by
-        intro j; dsimp [p, swapSectorProb]; rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl; intro ε hε; rw [(Finset.mem_filter.mp hε).2]
-      rw [hf 0, hf 1, hf 2, hf 3]; norm_num; ring
-    rw [hre_lhs] at hre
-    have hre_rhs : ((1 / 8 : ℂ) * (8 * (‖ip3 u v‖ ^ 2 : ℂ))).re = ‖ip3 u v‖ ^ 2 := by
-      have : (1 / 8 : ℂ) * (8 * (‖ip3 u v‖ ^ 2 : ℂ)) = ((‖ip3 u v‖ ^ 2 : ℝ) : ℂ) := by ring
-      rw [this, Complex.ofReal_re]
-    rw [hre_rhs] at hre
-    exact hre
-  have hp3 : p 3 = ‖ip3 u (spinFlip3 v)‖ ^ 2 / 8 := swapProj_allTrue_eq_tau u v
-  have hs1_eq : sectorLen3 u v 1 = 3 * p 0 + p 1 - 5 * p 2 + 9 * p 3 := by
-    have hs1_sum : sectorLen3 u v 1 = ∑ k0 : Fin 3,
-        ∑ a ∈ ({1, 2, 3} : Finset (Fin 4)), ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2 := by
-      unfold sectorLen3
-      have hbi : Finset.univ.filter (fun σ : Fin 3 → Fin 4 => wt3 σ = 1) =
-          (Finset.univ : Finset (Fin 3)).biUnion (fun k0 =>
-            ({1, 2, 3} : Finset (Fin 4)).image (fun a => fun k => if k = k0 then a else 0)) := by
-        ext σ
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
-          Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
-        constructor
-        · intro hwt
-          obtain ⟨k0, hk0⟩ := Finset.card_eq_one.mp hwt
-          have hk0_mem : k0 ∈ Finset.univ.filter (fun k : Fin 3 => σ k ≠ 0) := by
-            rw [hk0]; exact Finset.mem_singleton_self k0
-          have hne0 : σ k0 ≠ 0 := (Finset.mem_filter.mp hk0_mem).2
-          refine ⟨k0, σ k0, ?_, ?_⟩
-          · have hfin := (σ k0).isLt
-            have h0 : (σ k0).val ≠ 0 := fun h => hne0 (Fin.ext h)
-            rcases eq_or_ne (σ k0) 1 with h1 | h1
-            · exact Or.inl h1
-            · have h1' : (σ k0).val ≠ 1 := fun h => h1 (Fin.ext h)
-              rcases eq_or_ne (σ k0) 2 with h2 | h2
-              · exact Or.inr (Or.inl h2)
-              · have h2' : (σ k0).val ≠ 2 := fun h => h2 (Fin.ext h)
-                right; right; ext; omega
-          · funext k
-            by_cases hk : k = k0
-            · subst hk; simp
-            · rw [if_neg hk]
-              by_contra hnz
-              have hmem : k ∈ Finset.univ.filter (fun k : Fin 3 => σ k ≠ 0) :=
-                Finset.mem_filter.mpr ⟨Finset.mem_univ k, Ne.symm hnz⟩
-              rw [hk0, Finset.mem_singleton] at hmem
-              exact hk hmem
-        · rintro ⟨k0, a, ha, rfl⟩
-          have ha0 : a ≠ 0 := by rcases ha with rfl | rfl | rfl <;> decide
-          have hfilt : Finset.univ.filter (fun k : Fin 3 => (if k = k0 then a else 0) ≠ 0) = {k0} := by
-            ext k
-            by_cases hk : k = k0
-            · subst hk; simp [ha0]
-            · simp [hk]
-          unfold wt3; rw [hfilt]; simp
-      rw [hbi, Finset.sum_biUnion]
-      · apply Finset.sum_congr rfl; intro k0 _
-        rw [Finset.sum_image]
-        intro a₁ _ a₂ _ heq
-        have := congrFun heq k0; simpa using this
-      · intro k₁ _ k₂ _ hne
-        rw [Finset.disjoint_left]
-        intro σ h1 h2
-        rcases Finset.mem_image.mp h1 with ⟨a₁, ha₁, rfl⟩
-        rcases Finset.mem_image.mp h2 with ⟨a₂, _, heq⟩
-        have ha₁0 : a₁ ≠ 0 := by
-          simp only [Finset.mem_insert, Finset.mem_singleton] at ha₁
-          rcases ha₁ with rfl | rfl | rfl <;> decide
-        have := congrFun heq k₁
-        simp [hne] at this
-        exact ha₁0 this.symm
-    rw [hs1_sum]
-    have hcoeff_k : ∀ (k0 : Fin 3),
-        (∑ a ∈ ({1, 2, 3} : Finset (Fin 4)),
-          ‖trPauli3 u v (fun k => if k = k0 then a else 0)‖ ^ 2) =
-        ∑ ε : Fin 3 → Bool,
-          ((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε) *
-            ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
-      intro k0
-      rw [swapExpect_not_k_eq_s1 u v k0]
-      let c : (Fin 3 → Bool) → ℂ := fun ε =>
-        (if ε k0 then (-3 : ℂ) else 1) * ((-1 : ℂ) ^ boolWt ε)
-      have hc_eq : ∀ ε, c ε = (2 * (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) -
-          ((-1 : ℂ) ^ boolWt ε)) := by
-        intro ε
-        have hsign : ((-1 : ℂ) ^ boolWt ε) = ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
-          unfold boolWt
-          rw [Finset.prod_ite, Finset.prod_const_one, one_mul, Finset.prod_const]
-        dsimp [c]
-        rw [hsign]
-        rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k0)]
-        have hprod_eq : (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) =
-            ∏ k ∈ Finset.univ.erase k0, if ε k then (-1 : ℂ) else 1 := by
-          rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k0)]
-          simp only [ne_eq, not_true_eq_false, decide_false, Bool.and_false, ↓reduceIte, one_mul]
-          apply Finset.prod_congr rfl; intro m hm
-          simp [Finset.ne_of_mem_erase hm]
-        rw [hprod_eq]
-        cases ε k0 <;> simp <;> ring
-      have hlin := hlin_swap c
-      have hsum_c : ∀ δ : Fin 3 → Bool,
-          ∑ ε : Fin 3 → Bool, c ε * (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
-          (if δ = (fun k => decide (k ≠ k0)) then (16 : ℂ) else 0) -
-            (if δ = (fun _ => true) then (8 : ℂ) else 0) := by
-        intro δ
-        simp_rw [hc_eq, sub_mul, Finset.sum_sub_distrib]
-        congr 1
-        · rw [← Finset.mul_sum]
-          have h1 : ∀ ε, (∏ k : Fin 3, if ε k && decide (k ≠ k0) then (-1 : ℂ) else 1) *
-              (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
-              ∏ k : Fin 3, if ε k && xor (decide (k ≠ k0)) (δ k) then (-1 : ℂ) else 1 := by
-            intro ε; rw [← Finset.prod_mul_distrib]
-            apply Finset.prod_congr rfl; intro k _
-            cases ε k <;> cases decide (k ≠ k0) <;> cases δ k <;> simp
-          simp_rw [h1, sum_bool_sign_eq]
-          by_cases h : δ = (fun k => decide (k ≠ k0))
-          · subst h
-            have hz : (fun k => xor (decide (k ≠ k0)) (decide (k ≠ k0))) = (fun _ => false) := by
-              ext k; simp
-            rw [if_pos hz, if_pos rfl]; norm_num
-          · have hnz : (fun k => xor (decide (k ≠ k0)) (δ k)) ≠ (fun _ => false) := by
-              intro heq; apply h; ext k
-              have := congrFun heq k
-              cases hd : δ k <;> cases hk : decide (k ≠ k0) <;> simp_all
-            rw [if_neg hnz, if_neg h]; norm_num
-        · have hsign : ∀ ε : Fin 3 → Bool, ((-1 : ℂ) ^ boolWt ε) =
-              ∏ k : Fin 3, if ε k then (-1 : ℂ) else 1 := by
-            intro ε; unfold boolWt
-            rw [Finset.prod_ite, Finset.prod_const_one, one_mul, Finset.prod_const]
-          have h2 : ∀ ε, ((-1 : ℂ) ^ boolWt ε) *
-              (∏ k : Fin 3, if ε k && δ k then (-1 : ℂ) else 1) =
-              ∏ k : Fin 3, if ε k && !(δ k) then (-1 : ℂ) else 1 := by
-            intro ε; rw [hsign, ← Finset.prod_mul_distrib]
-            apply Finset.prod_congr rfl; intro k _
-            cases ε k <;> cases δ k <;> simp
-          simp_rw [h2, sum_bool_sign_eq]
-          by_cases h : δ = fun _ => true
-          · subst h; simp
-          · have hnz : (fun k => !(δ k)) ≠ (fun _ => false) := by
-              intro heq; apply h; ext k; have := congrFun heq k; simpa using this
-            rw [if_neg hnz, if_neg h]
-      simp only [hsum_c, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-        Finset.mem_univ, ↓reduceIte, swapExpect_allTrue] at hlin
-      have hre := congrArg Complex.re hlin
-      rw [Complex.re_sum] at hre
-      have hrhs_eq : ((1 / 8 : ℂ) * (16 * (∑ x, ∑ y, star (u x * v y) *
-          (u (swapMask (fun k => decide (k ≠ k0)) x y) *
-            v (swapMask (fun k => decide (k ≠ k0)) y x))) -
-          8 * (‖ip3 u v‖ ^ 2 : ℂ))).re =
-          (2 * (∑ x, ∑ y, star (u x * v y) *
-            (u (swapMask (fun k => decide (k ≠ k0)) x y) *
-              v (swapMask (fun k => decide (k ≠ k0)) y x))) - (‖ip3 u v‖ ^ 2 : ℂ)).re := by
-        congr 1; ring
-      rw [hrhs_eq] at hre
-      rw [← hre]
-      apply Finset.sum_congr rfl; intro ε _
-      have hc_real : c ε = (((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε : ℝ) : ℂ) := by
-        dsimp [c]; cases ε k0 <;> push_cast <;> rfl
-      have hs_real : (∑ x, ∑ y, (‖swapProj u v ε x y‖ ^ 2 : ℂ)) =
-          ((∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 : ℝ) : ℂ) := by push_cast; rfl
-      rw [hc_real, hs_real, ← Complex.ofReal_mul, Complex.ofReal_re]
-    simp_rw [hcoeff_k]
-    rw [Finset.sum_comm]
-    have hsum_k : ∀ ε : Fin 3 → Bool,
-        ∑ k0 : Fin 3, ((if ε k0 then (-3 : ℝ) else 1) * (-1 : ℝ) ^ boolWt ε) *
-          ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 =
-        ((3 - 4 * (boolWt ε : ℝ)) * (-1 : ℝ) ^ boolWt ε) *
-          ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 := by
-      intro ε
-      rw [← Finset.sum_mul, ← Finset.sum_mul]
-      congr 2
-      unfold boolWt
-      have hite : ∑ k0 : Fin 3, (if ε k0 then (-3 : ℝ) else 1) =
-          ∑ k0 : Fin 3, ((1 : ℝ) - if ε k0 = true then 4 else 0) := by
-        apply Finset.sum_congr rfl; intro k0 _
-        cases ε k0 <;> norm_num
-      rw [hite, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul, Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
-        nsmul_eq_mul]
-      ring
-    simp_rw [hsum_k]
-    rw [← Finset.sum_fiberwise_of_maps_to (g := boolWt) (t := {0, 1, 2, 3})
-      (fun ε _ => hwt_eps ε)]
-    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, OfNat.zero_ne_ofNat,
-      OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true, Finset.sum_singleton]
-    have hf : ∀ j : ℕ, ∑ ε ∈ Finset.univ.filter (fun ε : Fin 3 → Bool => boolWt ε = j),
-        ((3 - 4 * (boolWt ε : ℝ)) * (-1 : ℝ) ^ boolWt ε) *
-          ∑ x, ∑ y, ‖swapProj u v ε x y‖ ^ 2 =
-        ((3 - 4 * (j : ℝ)) * (-1 : ℝ) ^ j) * p j := by
-      intro j; dsimp [p, swapSectorProb]; rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl; intro ε hε; rw [(Finset.mem_filter.mp hε).2]
-    rw [hf 0, hf 1, hf 2, hf 3]
-    norm_num
-    ring
+  have hp_sum := swapSector_sum_eq_one u v hu hv
+  have hp_alt := swapSector_alt_eq_overlap u v
+  have hp3 : swapSectorProb u v 3 = ‖ip3 u (spinFlip3 v)‖ ^ 2 / 8 := swapProj_allTrue_eq_tau u v
+  have hs1_eq := swapSector_s1_eq u v
   have hs1_le1 : sectorLen3 u v 1 ≤ 2 + ‖ip3 u v‖ ^ 2 + ‖ip3 u (spinFlip3 v)‖ ^ 2 := by
-    have hp2 : 0 ≤ p 2 := hp_nonneg 2
+    have hp2 : 0 ≤ swapSectorProb u v 2 := hp_nonneg 2
     linarith [hs1_eq, hp_sum, hp_alt, hp3, hp2]
   have hs1_le3 : sectorLen3 u v 1 ≤ 3 := by linarith [hs1_le1, hot]
   exact ⟨hot, hs0, hs2, htot, hs1_le1, hs1_le3⟩
@@ -1477,7 +1511,7 @@ theorem lemma1_sharp_example_000 :
         · funext k
           by_cases hk : k = k0
           · subst hk; simp
-          · rw [if_neg hk]
+          · rw [ite_eq_right hk]
             by_contra hnz
             have hmem : k ∈ Finset.univ.filter (fun k : Fin 3 => σ k ≠ 0) :=
               Finset.mem_filter.mpr ⟨Finset.mem_univ k, Ne.symm hnz⟩

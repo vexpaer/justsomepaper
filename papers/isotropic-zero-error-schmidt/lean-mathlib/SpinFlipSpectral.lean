@@ -207,7 +207,7 @@ private lemma doubly_stochastic_rearrangement {N : ℕ} (hN : 0 < N)
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun b _ => ?_
-        split_ifs <;> ring
+        by_cases ha : i.1 ≤ a.1 <;> by_cases hb : j.1 ≤ b.1 <;> simp [ha, hb] <;> ring
       simp_rw [hinner]
       rw [Finset.sum_comm]
       conv_lhs =>

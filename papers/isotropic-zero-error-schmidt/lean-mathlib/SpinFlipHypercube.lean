@@ -159,7 +159,8 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
     have hj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by
       fin_cases j <;> simp
     rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp [signs8, u8, s, d, p, r] <;>
+      simp only [signs8, u8, Matrix.cons_val, s, d, p, r, Bool.false_eq_true,
+        ite_true, ite_false] <;>
       first
       | (rw [abs_of_nonneg (by linarith)]; ring)
       | (congr 1; ring)

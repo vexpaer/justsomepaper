@@ -211,3 +211,7 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 
 [Scope and attribution](rank-five-positive-symmetry-transfer/PRIORITY.md). Ma #15494's all-symmetry projector bound explicitly credited; positive-weight transfer, rational fidelity gaps and quadratic pinching extension are the new contributions. No unrestricted endpoint or duplicate priority claim.
 
+## December 31 — Reweighted arbitrary-local-symmetry gap
+
+[Scope and attribution](rank-five-reweighted-symmetry-gap/PRIORITY.md). Ma’s independently established local-symmetry theorem and geometric block estimates are credited at pinned commit 300f33e65b08db7c2a0280395b64869b9f3a7073, https://github.com/JRMark-Lab/openphysics/tree/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399. The different Pauli coefficients, reverified weighted inequalities, two new exact scalar covers, and resulting improved fidelity/leakage bounds constitute the incremental work. No duplicate claim to Ma’s original theorem or global priority; unrestricted endpoint remains open.
+

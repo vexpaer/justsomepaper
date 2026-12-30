@@ -61,3 +61,7 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 ## December 30 — Quotient packing and strengthened overlap filters
 
 [Scope and references](quotient-packing-overlap-filters/PRIORITY.md): earlier coarea, quotient/voltage-cover tools, degree-divisibility and elementary matching bounds are credited. New exact quotient packing and normal-subgroup family (including coprime orders), and finer actual pair/subset capacity census. Scoped novelty only; no general Woodall resolution.
+
+## December 30 — Label-balanced quotient packing and triple pinning
+
+[Scope and references](label-balanced-quotient-packing/PRIORITY.md). Classical atom and Robbins arguments credited; new label-balance combination removes all normality/relative-order restrictions from the two-block family and generalizes to regular bipartite block systems. ACZ exact pinning and refined finite necessary conditions are scoped. Provisional priority, general Woodall open.

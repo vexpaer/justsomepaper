@@ -1,0 +1,28 @@
+{ checks: 919246, instances: 720, connected: 709, multi: 240 }
+verify_r460.py.log
+  Z_18, k=4, (2,3), ones=1: q=(9,6), deg=(8,12), tau(Q)=8, tau(Q)/k=2.00
+  Z_18, k=4, (2,3), ones=2: q=(9,6), deg=(8,12), tau(Q)=8, tau(Q)/k=2.00
+  Z_18, k=4, (2,3), ones=3: q=(9,6), deg=(8,12), tau(Q)=8, tau(Q)/k=2.00
+  Z_12, k=3, (3,4), ones=1: q=(4,3), deg=(9,12), tau(Q)=9, tau(Q)/k=3.00
+  Z_12, k=4, (3,4), ones=1: q=(4,3), deg=(12,16), tau(Q)=12, tau(Q)/k=3.00
+  Cases with tau(Q) < k*min(|K1|,|K2|): 0
+  PASS
+ALL 5/5 SUITES PASSED (seed=20270130, elapsed=3.133s)
+verify_woodall_r17_incidence_and_tw_structure.py.log
+[PASS] Theorem 10 (g(W_l)=-1, g(Q)=-1 for Q!=empty, Type S/L dichotomy, k=3,4,5)
+[PASS] Theorem 11 (Q-exclusion 6*(n4+c4) > (k+1)*n4 for k=3,4; n3=4,c3=0,n4=0,c4=0 for all m)
+[PASS] R16 caveat verified: at e=2, c=0, equality extra=2 holds for all A'>=A_min, c'_W>=0
+[PASS] m=7 (|S|=28, |T|=35): R16=171 -> 15sub+Qexcl=46 -> +outdeg_b3=19 -> +Ui_cap=17 -> +Thm11=16 (b1=0, b2=0)
+[PASS] m=8 (|S|=32, |T|=40): R16=2011 -> 15sub+Qexcl=523 -> +outdeg_b3=266 -> +Ui_cap=240 -> +Thm11=175 (b1=0, b2=0)
+==================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 31.446s
+==================================================================================
+verify_woodall_w1976_r17.py.log
+       Q_2swap eq_bad=False
+       Q_2swap neq_bad=False
+[PASS] Theorem 3: Q_2swap
+       |F_min|=8, |F_>3|=453, Delta(H)=1
+       equitable coloring exists & hits all 453 non-min dicuts
+       win_cut failures: checked above
+
+OVERALL: ALL_PASS

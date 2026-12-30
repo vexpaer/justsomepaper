@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Label-balanced quotient packing beyond normal monodromy and canonical ACZ triple pinning}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+We close the remaining nonnormal, coprime-order case of the two-block regular voltage-lift family. The cut value of the bridge quotient is exactly the number of bridge labels times the smaller internal monodromy order. A label-wise strong orientation proves at least twice as many disjoint dijoins as bridge labels when every internal monodromy is nontrivial. The argument also covers a regular bipartite macrograph joining arbitrarily many regular blocks. Separately, we pin the triple intersections of the canonical ACZ blockers without assuming empty triple sink sets, and eliminate quadruple intersections in the empty-triple class. General Woodall remains open.
+\end{abstract}
+\section{Label-balanced quotients}
+A dicut is a nonempty cut with all arcs directed from a source-closed proper shore to its complement. Write $\tau$ for the smallest dicut and $\nu$ for the maximum number of disjoint dijoins.
+\begin{lemma}[Classical atom and orientation arguments]
+A finite connected loopless edge-transitive multigraph has undirected edge connectivity equal to its minimum degree $\delta$. If $\delta\ge2$, every orientation of its edges has two disjoint dijoins, with respect to its nonempty dicuts.
+\end{lemma}
+\begin{proof}
+Let $A$ be a smallest shore among minimum cut shores, so $|A|\le |V|/2$. Distinct intersecting automorphic translates have proper union; cut submodularity forces their nonempty intersection to be another minimum shore, contradicting minimal cardinality. Thus translates are equal or disjoint. If $A$ contains an edge, transitivity implies every edge lies in some translate, and hence no edge crosses $A$, a contradiction. Thus $A$ is independent, so its cut has size at least $\delta$. The opposite inequality is the singleton minimum-degree cut. For the second assertion the underlying graph is bridgeless; Robbins' strong orientation theorem gives a direction of each edge such that the result is strongly connected. Partition edges according as this direction agrees or disagrees with the given orientation. Every dicut of the original orientation has an arc of each of the two types, since the strong orientation crosses both ways. Each class is a dijoin. The same argument applies component by component.
+\end{proof}
+Let $Q$ be a connected bipartite directed multigraph oriented from left to right, whose arcs are partitioned into $k$ spanning layers $Q_j$. Assume the (undirected) degree $d(v)>0$ of every vertex is the same in all layers, and every weak component of every layer is edge-transitive. Put $d_*=\min_v d(v)$.
+\begin{theorem}
+Under these conditions $\tau(Q)=k d_*$ and $\nu(Q)\ge k$ if $d_*=1$, or $\nu(Q)\ge2k$ if $d_*\ge2$.
+\end{theorem}
+\begin{proof}
+For a source-closed shore with left and right sets $X,Y$, the number of crossing arcs in layer $j$ is exactly
+\[
+ |F_j|=\sum_{u\in X}d(u)-\sum_{v\in Y}d(v).
+\]
+Indeed all incoming edges of a selected right vertex have selected left endpoints, and there are no edges in the opposite direction. This count is independent of $j$ and positive since the full dicut is nonempty. It is a sum of cuts of layer components, at least one nonempty. Lemma 1 gives $|F_j|\ge d_*$, and a left singleton star or complement of a right singleton gives equality for $\tau$. Every layer itself is a dijoin. For $d_*\ge2$, use Lemma 1 separately on the components of each layer, taking the unions of their agree and disagree classes. Each of the $2k$ classes hits each full dicut since it crosses at least one component of that layer. These classes are disjoint.
+\end{proof}
+\section{Application to regular-voltage block systems}
+Take a connected $k$-regular bipartite macro multigraph, with each vertex replaced by a consistently directed $b_v$-regular connected bipartite block (both sides nonempty). For each macro edge insert a single bridge from an internal sink of its left block to an internal source of its right block. Endpoints may differ between bridges. Take an arbitrary connected regular voltage lift by a finite group $\Gamma$; inside each block the monodromy subgroup is $K_v$ (up to conjugacy), so each internal weak component has exactly $|K_v|$ vertices above each base vertex. Contract the internal weak components, retaining all bridges with distinct labels, obtaining the bridge quotient $Q$. Set $b=\min b_v$, $r=\min |K_v|$.
+\begin{theorem}
+For every such system
+\[
+\tau(D)=\min(b,kr),\qquad
+\nu(D)=\min(b,\nu(Q)).
+\]
+If $r=1$ or $b\le2k$, then $\nu(D)=\tau(D)$. In particular two copies of $\vec K_{k+1,k+1}$ joined by $k$ parallel bridges satisfy Woodall equality for every finite group, every pair of internal monodromy subgroups, and every choice of bridge voltages. For this family $\tau(D)$ is $k$ when $r=1$, and $k+1$ otherwise.
+\end{theorem}
+\begin{proof}
+The macrograph has a proper $k$-edge-coloring by perfect matchings, including parallel edges. One matching gives one layer of the quotient. At a component of block $v$ its layer degree is $|K_v|$, independently of bridge endpoint or color. Within any matched pair of macro blocks the lifted single bridge edges are indexed by $g\in\Gamma$. Left translation acts transitively on those labeled edges and permutes their components. Any two edges of the same connected component are related by a translation that preserves that component because it maps one edge of the component to another. The layers therefore meet Theorem 2, including arbitrary nonnormal and coprime monodromy orders. In particular $\tau(Q)=kr$.
+
+Every internal lifted component is $b_v$-regular bipartite, so decomposes into $b_v$ perfect matchings. If a source-closed shore splits that component and contains left/right subsets $X,Y$, its internal cut has $b_v(|X|-|Y|)>0$ edges, and each matching crosses $|X|-|Y|>0$ times. A cut splitting no component is precisely a quotient cut. For the upper bound $b$, choose a block attaining it: for a left macro block an internal source star has size $b$, while for a right macro block the complement of an internal sink is a dicut of size $b$ (bridges are only into the internal sources). This proves the cut identity. Any disjoint packing in $D$ restricts to a packing of quotient dijoins. Conversely select $d\le\min(b,\nu(Q))$ quotient dijoins and one distinct internal matching per color in each component; every cut either meets the internal matching of that color or the quotient color. This proves the packing identity. The conclusion now follows from Theorem 2 and weak duality.
+\end{proof}
+The result is strictly stronger than the normal-subgroup construction in the preceding supplement. It uses only the classical undirected edge-connectivity and orientation facts and a new label-balanced quotient combination. It does not say that $\nu(Q)=kr$ when $r>2$, nor that arbitrary unweighted digraphs satisfy Woodall.
+\section{Canonical ACZ triple pinning}
+Retain all canonical blocker and minor hypotheses of the preceding quotient/overlap supplement and its cited R13--R16 results, now with parameter $k\ge3$: a $(k,k+1)$-bipartite realization of the specified rank-four seven-element minor, four blockers $U_i$, pairs $P_{ij}$, triples $W_l$, quadruple $Q_0$, and nonground contracted set $C$. Put $g(S')=|T(S')|-|S'|-|C\cap S'|$, where $T(S')$ consists of sinks having all predecessors in $S'$. In these hypotheses $W_l\ne\varnothing$, all triples contain no ground vertices, each pair contains one, $g(P_{ij})=-1$, and the strict ceiling for any proper nonempty shore whose ground intersection is contained in the union of two ground elements of a common blocker is $g\le-1$ (a basis avoids those elements).
+\begin{theorem}
+Every triple satisfies $g(W_l)=-1$; if $Q_0$ is nonempty it satisfies $g(Q_0)=-1$. Each such set is either a singleton with no contraction and no contained sink, or contains at least $k$ sources and at least $k-1$ sinks. If $T(W_l)=\varnothing$ for all $l$ and $k=3,4$, then $Q_0=\varnothing$ and the four triples are distinct uncontracted singletons.
+\end{theorem}
+\begin{proof}
+The sink-count function is supermodular: each predecessor-containment indicator is supermodular. Subtracting modular counts preserves supermodularity. For two pairs sharing a common blocker, the union is proper within that blocker and its two ground elements are avoided by a basis, so its $g$ is at most $-1$. Their intersection is a triple, hence $-1\ge-2-g(W_l)$, and the triple ceiling proves equality. For two distinct triples their union lies in a pair, has no ground element and is proper, so if their intersection $Q_0$ is nonempty the same argument applies. Since each sink has $k$ distinct predecessors, $|T(W_l)|=|W_l|+|C\cap W_l|-1$ gives the stated dichotomy; the degree bound yields $|C\cap W_l|\le1+\lfloor |W_l|/k\rfloor$. Likewise for $Q_0$.
+
+With all triple sink sets empty the six pair sink sets are pairwise disjoint. For each pair, removing $Q_0$ leaves the sole ground element, so the strict ceiling gives at least $|Q_0|+|C\cap Q_0|$ pair sinks losing a predecessor. These lost sinks require distinct outgoing arc incidences of $Q_0$ across the six pairs. Thus $6(|Q_0|+|C\cap Q_0|)\le(k+1)|Q_0|$, forcing $Q_0=\varnothing$ for $k\le4$. Singleton pinning finishes. For $k=4$ and $Q_0=\varnothing$, if $t_L$ triples have nonempty sink sets then the disjoint triples have at least $4+3t_L$ sources.
+\end{proof}
+Under empty triple sink sets, the G2-01 R17 finite necessary-condition census additionally uses $|T(U_i)|\ge\sum_{j\ne i}|T(P_{ij})|$, $g(U_i)\le0$, and the per-blocker outgoing degree capacity. Combined with the prior overlap filters and the exact singleton pinning, at $m=5,6,7,8$ it leaves respectively $0,0,16,175$ necessary templates rather than $0,0,19,266$. This does not assert actual realizability or eliminate the nonempty-triple case.
+
+\paragraph{Attribution and verification.}
+Gemini2 joint R17/R17/R460 proposed the triple pinning, finite examples of equitable versus nonequitable colorings, and the unequal-order quotient investigation. Dot independently identified the layer balance and strong-orientation argument, proved the exact quotient cut and multi-block extension, and reviewed the ACZ argument. All prior quotient reduction, regular matchings, classical atom theorem and Robbins' theorem are credited. References: Robbins (1939), \textit{A theorem on graphs, with an application to a problem of traffic control}; Abdi--Cornu'ejols--Zlatin, \href{https://arxiv.org/abs/2202.00392}{On Packing Dijoins in Digraphs and Weighted Digraphs}; Woodall (1976), \textit{Menger and K\"onig systems}. The generic equitable-coloring window in R17 follows directly by degree counting and is treated as an auxiliary observation, not as a new global packing theorem. 
+The exact independent quotient audit tests permutation-group cosets (including nonnormal subgroups) and multi-block systems, with strong orientation, color-cut reachability and small exhaustive dicuts. Original three scripts are included for independent replay. General Woodall and the full ACZ minor obstruction remain open. AI-assisted; not Lean-formalized or externally peer reviewed.
+\end{document}

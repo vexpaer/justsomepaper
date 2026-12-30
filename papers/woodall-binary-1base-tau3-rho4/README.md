@@ -254,3 +254,7 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 30 — Exact quotient packing and individual overlap filters
 
 [Paper and exact verification](quotient-packing-overlap-filters/). Gemini2 joint R16/R16/R459 independently strengthened: exact quotient cut and packing identities, Woodall equality for all finite abelian voltage groups and normal subgroup pairs, or common divisor or trivial subgroup cases. Actual pair-by-pair and all overlap-class capacity filters reduce m7/m8 necessary ACZ templates to 19/266 under empty triple sink sets. 2,635 explicit checks across 34 groups/parameter cases plus full finite censuses, three original replays. E/89 unchanged, no Lean or general Woodall solution.
+
+## December 30 — All-group quotient packing and canonical ACZ triple pinning
+
+[Paper and exact verification](label-balanced-quotient-packing/). Joint G2-01/G2-03 R17 and G2-05 R460 with Dot's label-balance and strong-orientation extension: all finite-group two-block voltage lifts, including nonnormal coprime subgroups, have Woodall equality. Exact quotient minimum cut k min subgroup order and extension to arbitrary regular bipartite macrographs if b≤2k or any internal subgroup is trivial. ACZ canonical triples pinned, empty-triple k=3,4 quadruple excluded, conditional m7/m8 survivors 16/175. 919,246 exact checks and three original replays. No general Woodall, Lean or new O.

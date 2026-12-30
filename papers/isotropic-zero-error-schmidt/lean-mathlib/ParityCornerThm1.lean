@@ -145,8 +145,11 @@ private lemma parity_corner_odd_T_bound
   let T : M4 := T00 + Xmat
   change pauliEnergy Sodd T ≤ 16 * (hsNormSq Xmat + δ * pm)
   have hcmmH : cornerPmmᴴ = cornerPmm := by
-    ext x y; simp only [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply]
-    split_ifs <;> simp
+    ext x y
+    by_cases hxy : x = y
+    · subst hxy; simp only [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply, ite_true]
+      split_ifs <;> simp
+    · simp [Matrix.conjTranspose_apply, cornerPmm, Matrix.diagonal_apply, hxy, Ne.symm hxy]
   have hTH : Tᴴ = T := by
     dsimp only [T, T00, Xmat]
     rw [Matrix.conjTranspose_add,
@@ -454,14 +457,14 @@ private lemma parity_corner_odd_T_bound
           refine Finset.sum_congr rfl fun x _ => ?_
           simp only [isCore, Bool.and_self, Bool.and_eq_true, Bool.not_eq_true']
           by_cases hx : x 0 = false ∧ x 1 = false <;> simp [hx]
-        linarith [h1', hq00_eq]
+        linarith only [h1', hq00_eq]
       have h3tr : ((G3ᴴ * G3).trace).re = q33 := by
         rw [hQ33_eq]
         simp only [maskMat, Matrix.trace, Matrix.diag_apply, Complex.re_sum, Bool.and_self]
         rw [hq33_def, Finset.sum_filter]
         refine Finset.sum_congr rfl fun x _ => by split_ifs <;> simp
       rw [hAtr, h3tr] at h1
-      nlinarith [h1, hq33_le_pm, hδ_nn]
+      exact le_trans h1 (mul_le_mul_of_nonneg_left hq33_le_pm hδ_nn)
     have hexp : (T * spinFlipN 4 T).trace =
         (Xmat * spinFlipN 4 Xmat).trace - 2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace := by
       have hgen : ∀ (M1 M2 M3 M4' : M4),
@@ -477,8 +480,9 @@ private lemma parity_corner_odd_T_bound
     rw [hexp, Complex.sub_re]
     have h2re : (2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re =
         2 * ((Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re := by simp [Complex.mul_re]
-    rw [h2re]; linarith
-  linarith [h4E, hdiff_norm, hT_norm, hT_sf_ge]
+    rw [h2re]; linarith only [hXX_nn, hA3_ub]
+  change hsNormSq T = 2 * hsNormSq Xmat at hT_norm
+  linarith only [h4E, hdiff_norm, hT_norm, hT_sf_ge]
 
 set_option maxHeartbeats 2400000 in
 theorem thm1_parity_resolved_corner_bounds (P : M4)

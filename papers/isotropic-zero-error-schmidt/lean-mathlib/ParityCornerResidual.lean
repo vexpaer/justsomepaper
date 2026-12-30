@@ -184,6 +184,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
   set h : ℝ := (8 - s) / 2
   let R : M4 := fun x y => v x * star (v y)
   let Q : M4 := P - R
+  have hQH' : Qᴴ = Q := hQH
+  have hQ2' : Q * Q = Q := hQ2
   set B1 : ℝ := max ((m 0 - m 1) ^ 2 / 2 + 4 * h + m 2 ^ 2 + m 3 ^ 2)
                     (2 * (4 - m 1) ^ 2 + (m 2 + 2 * h) ^ 2 + (m 3 + 2 * h) ^ 2)
   have hc0 := cornerP0_properties
@@ -218,13 +220,13 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     dsimp only [pm, h, s, m, δ]; linarith
   have hQ_diag_nn : ∀ x : Q4, 0 ≤ (Q x x).re ∧ (Q x x).im = 0 := by
     intro x
-    have h := congr_fun (congr_fun hQ2 x) x
+    have h := congr_fun (congr_fun hQ2' x) x
     simp only [Matrix.mul_apply] at h
     have hsum : ∑ y : Q4, Q x y * Q y x = ∑ y : Q4, ((‖Q x y‖ ^ 2 : ℝ) : ℂ) := by
       refine Finset.sum_congr rfl fun y _ => ?_
       have hxy : Q y x = star (Q x y) := by
-        have := congr_fun (congr_fun hQH x) y; simpa [Matrix.conjTranspose_apply] using this.symm
-      rw [hxy, mul_comm, Complex.star_def, Complex.conj_mul']
+        have := congr_fun (congr_fun hQH' x) y; simpa [Matrix.conjTranspose_apply] using this.symm
+      rw [hxy, mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow]
     rw [hsum, ← Complex.ofReal_sum] at h
     constructor
     · rw [← h, Complex.ofReal_re]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -353,7 +355,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         have h1 := congrFun h k1
         simp only [f, Function.update_self] at h1
         have h2 : a1.1 + 1 = a2.1 + 1 := congrArg Fin.val h1
-        exact Prod.ext rfl (Fin.ext (by omega))
+        have ha : a1 = a2 := Fin.ext (by omega)
+        exact Prod.ext rfl ha
       · have h1 := congrFun h k1
         simp only [f, Function.update_self, Function.update_of_ne hk] at h1
         have h2 : a1.1 + 1 = 0 := congrArg Fin.val h1
@@ -671,8 +674,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
           · intro y _ hy; rw [Z0_sub_Z1_apply]; simp [hy]
           · intro h; exact absurd (Finset.mem_univ x) h
         simp_rw [h1]
-        dsimp only [q11, q22]; simp only [Finset.sum_filter, Finset.mul_sum]
-        rw [← Finset.sum_sub_distrib]
+        rw [mul_sub]; dsimp only [q11, q22]
+        rw [Finset.sum_filter, Finset.sum_filter, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
         exact bool_qdiff_term (x 0) (x 1) (Q x x).re
       have hRdiff : ((R * (pauliSiteN 4 0 3 - pauliSiteN 4 1 3)).trace).re = 2 * (r1 - r2) := by
@@ -706,8 +709,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       dsimp only [T00, GA]
       have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
         calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
-          _ = 1 - Q := by rw [hQ2]; abel
-      rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
+          _ = 1 - Q := by rw [hQ2']; abel
+      rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH']
       have h1 : cornerP0 * (1 - Q) * ((1 - Q) * cornerP0) = cornerP0 * (1 - Q) * cornerP0 := by
         calc cornerP0 * (1 - Q) * ((1 - Q) * cornerP0)
             = cornerP0 * ((1 - Q) * (1 - Q)) * cornerP0 := by simp [Matrix.mul_assoc]
@@ -730,11 +733,11 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
       dsimp only [Xmat, GX]
       have h1cH : (1 - cornerP0)ᴴ = 1 - cornerP0 := by
         rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hc0.1]
-      rw [Matrix.conjTranspose_mul, h1cH, hQH]
+      rw [Matrix.conjTranspose_mul, h1cH, hQH']
       have h1 : (1 - cornerP0) * Q * (Q * (1 - cornerP0)) = (1 - cornerP0) * Q * (1 - cornerP0) := by
         calc (1 - cornerP0) * Q * (Q * (1 - cornerP0))
             = (1 - cornerP0) * (Q * Q) * (1 - cornerP0) := by simp [Matrix.mul_assoc]
-          _ = (1 - cornerP0) * Q * (1 - cornerP0) := by rw [hQ2]
+          _ = (1 - cornerP0) * Q * (1 - cornerP0) := by rw [hQ2']
       rw [h1]; ext x y
       simp only [maskMat, Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply, cornerP0,
         Matrix.diagonal_apply, isCore, Bool.and_eq_true, Bool.not_eq_true']
@@ -833,7 +836,7 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     rw [(halign k).2, Complex.zero_re, zero_sub] at hR2
     rw [hR1, hR2, hR3]
     -- Triangle inequality in `ℝ³`: `‖(0,0,m k) - (x - a)‖ ≤ m k + ‖x‖ + ‖a‖ ≤ m k + 2δ`
-    have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl <;> assumption
+    have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl; exact hm2_nn; exact hm3_nn
     exact site23_bloch_bound (m k) δ
       ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
       ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re

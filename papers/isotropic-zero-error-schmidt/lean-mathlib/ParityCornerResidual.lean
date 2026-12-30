@@ -145,6 +145,17 @@ private lemma convex_quad_delta_bound (m0 m1 m2 m3 h δ : ℝ)
     have h1 : (h - δ) * f0 + δ * fh ≤ h * B1 := by nlinarith
     nlinarith
 
+private lemma bool_qdiff_term (a b : Bool) (c : ℝ) :
+    (if (!a && b) = true then 2 * c else if (a && !b) = true then -2 * c else 0) =
+    2 * (if (!a && b) = true then c else 0) - 2 * (if (a && !b) = true then c else 0) := by
+  cases a <;> cases b <;> simp <;> ring
+
+private lemma bool_xtr_term (a b : Bool) (z : ℂ) :
+    (if (!(!a && !b)) = true then z else 0).re =
+    (if (!a && b) = true then z.re else 0) + (if (a && !b) = true then z.re else 0) +
+    (if (a && b) = true then z.re else 0) := by
+  cases a <;> cases b <;> simp
+
 set_option maxHeartbeats 1200000 in
 /-- **Section 2 (Intrinsic residual one-body bound `A₁(R) ≤ B₁`)**:
 Bounds the one-body Pauli energy of the rank-one residual projector `R = v v*` inside `P`
@@ -653,7 +664,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         · intro _ _; rfl
       rw [hA_eq, hB_eq] at h2
       have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-      simpa [sq] using le_trans hsq h2
+      rw [← sq, ← sq] at hsq
+      exact le_trans hsq h2
     linarith
   -- Bound `|r1 - r2| ≤ (m 0 - m 1) / 2 + δ`
   have hr12_bound : |r1 - r2| ≤ (m 0 - m 1) / 2 + δ := by
@@ -672,14 +684,15 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
           intro x
           rw [Finset.sum_eq_single x]
           · rw [Z0_sub_Z1_apply]; simp only [↓reduceIte]
-            split_ifs <;> simp [Complex.mul_re]
+            split_ifs <;> simp [Complex.mul_re] <;> ring
           · intro y _ hy; rw [Z0_sub_Z1_apply]; simp [hy]
           · intro h; exact absurd (Finset.mem_univ x) h
         simp_rw [h1]
         dsimp only [q11, q22]; simp only [Finset.sum_filter, Finset.mul_sum]
         rw [← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
-        simp only [isBlk01, isBlk10]; cases x 0 <;> cases x 1 <;> simp <;> ring
+        simp only [isBlk01, isBlk10]
+        exact bool_qdiff_term (x 0) (x 1) (Q x x).re
       have hRdiff : ((R * (pauliSiteN 4 0 3 - pauliSiteN 4 1 3)).trace).re = 2 * (r1 - r2) := by
         rw [mul_sub, Matrix.trace_sub, Complex.sub_re, hZ0R, hZ1R]; ring
       dsimp only [m]; linarith [hre, hQdiff, hRdiff]
@@ -710,7 +723,8 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     have hA_psd : -T00 = GAᴴ * GA := by
       dsimp only [T00, GA]
       have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
-        rw [sub_mul, mul_sub, mul_sub, Matrix.one_mul, Matrix.mul_one, hQ2]; abel
+        calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
+          _ = 1 - Q := by rw [hQ2]; abel
       rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
       have h1 : cornerP0 * (1 - Q) * ((1 - Q) * cornerP0) = cornerP0 * (1 - Q) * cornerP0 := by
         calc cornerP0 * (1 - Q) * ((1 - Q) * cornerP0)
@@ -790,11 +804,13 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
         (((GXᴴ * GX * pauliSiteN 4 k a).trace).re - ((GAᴴ * GA * pauliSiteN 4 k a).trace).re) := by
       intro a ha
       have hR_eq : R = P - cornerP0 - (B + (Xmat - (-T00))) := by
-        have : T = Xmat - (-T00) := by dsimp only [T]; abel
+        have hT : T = Xmat - (-T00) := by dsimp only [T]; abel
         have h1 : Q = cornerP0 + B + T := by
-          have := hQP0_eq; exact eq_add_of_sub_eq' (by rw [← hQP0_eq]; abel)
+          calc Q = cornerP0 + (Q - cornerP0) := by abel
+            _ = cornerP0 + (B + T) := by rw [hQP0_eq]
+            _ = cornerP0 + B + T := by abel
         dsimp only [Q] at h1 ⊢
-        rw [this] at h1
+        rw [hT] at h1
         have : P - R = cornerP0 + B + (Xmat - (-T00)) := h1
         calc R = P - (P - R) := by abel
           _ = P - (cornerP0 + B + (Xmat - (-T00))) := by rw [this]
@@ -805,15 +821,16 @@ theorem residual_one_body_B1_bound (P : M4) (v : Q4 → ℂ)
     have hX_tr : ((GXᴴ * GX).trace).re = δ := by
       rw [← hX_psd]; simp only [Xmat, maskMat, Matrix.trace, Matrix.diag_apply, Complex.re_sum,
         Bool.and_self]
-      have h1 : ∑ x : Q4, (if !isCore x = true then Q x x else 0).re = q11 + q22 + q33 := by
+      have h1 : ∑ x : Q4, (if (!isCore x) = true then Q x x else 0).re = q11 + q22 + q33 := by
         dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
         rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
-        simp only [isCore, isBlk01, isBlk10, isBlk11]; cases x 0 <;> cases x 1 <;> simp
+        simp only [isCore, isBlk01, isBlk10, isBlk11]
+        exact bool_xtr_term (x 0) (x 1) (Q x x)
       linarith [h1, hq_ext_sum]
     have hA_tr : ((GAᴴ * GA).trace).re = δ := by
       rw [← hA_psd]; simp only [T00, maskMat, Matrix.neg_apply, Matrix.sub_apply, Matrix.trace,
-        Matrix.diag_apply, Complex.re_sum, cornerP0, Matrix.diagonal_apply]
+        Matrix.diag_apply, Complex.re_sum, cornerP0, Matrix.diagonal_apply, ↓reduceIte]
       have hcard : (Finset.univ.filter (fun x : Q4 => isCore x = true)).card = 4 := by decide
       have h4 : (4 : ℝ) = ∑ x : Q4, if isCore x = true then (1 : ℝ) else 0 := by
         rw [← Finset.sum_filter, Finset.sum_const, hcard]; norm_num

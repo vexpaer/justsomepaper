@@ -277,4 +277,8 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 
 [Proof and exact verification](free-terminal-row-packings/). For all k≥3 and arbitrary weakly connected loopless directed macro-multigraphs in the missing-neighbor bridge family, minimum source degree ≥k is necessary and sufficient for full k-dijoin packing. Terminal row-wise completion eliminates anchor holonomy while preserving tail-star reachability; permits certain colliding terminal missing maps. 21,221 macro instances, 1,033,741 sink partitions, 48,447,660 contracted arcs, 110,383 strong colors; separate 13,856 local terminal instances. General Woodall remains open, no Lean. E/89 provisional unchanged (23/22/15/17/6/6).
 
+## December 31 — Irregular two-bridge extensions
+
+[Proof and exact verification](irregular-two-bridge-extensions/). New local BKW list-edge coloring with one dummy vertex allows arbitrary variable tail counts and nonregular head omission patterns under the stated row/column bounds, with already-strong predecessors. Regular missing counts a,b satisfy a+b<k, including equal a with k≥2a+1. Recursively extend seed blocks and freely add further nonempty-sided bridges. 11,560 bridge pairs (6,372 irregular), 64,952 strong colors, 7,284,089 contracted arcs; 320 full macrographs, 30,087 sink bijections and 2,080 full strong contractions. General Woodall remains open; E/89 retained (23/22/15/17/6/6), no Lean.
+
 

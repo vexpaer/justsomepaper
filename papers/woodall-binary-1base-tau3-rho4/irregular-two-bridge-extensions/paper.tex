@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Irregular two-bridge extensions for Woodall dijoin packings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Irregular two-bridge extensions for Woodall dijoin packings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a two-bridge extension theorem for sink-regular height-one digraphs. The predecessor blocks need only be strongly connected in each color contraction; the new block is attached with variable tail counts and highly nonregular omitted-head patterns. The decisive device is a dummy vertex in a local list-edge-coloring problem, using the Borodin--Kostochka--Woodall theorem. The result yields unbounded recursively constructed non-source-sink-connected families with full $k$-dijoin partitions, extending the single-missing-neighbor macrograph results.
+\end{abstract}
+\paragraph{Conventions.}
+All arcs point from sources to sinks, and each sink has exactly $k$ distinct source neighbors. To partition the arcs into $k$ colors is to assign a distinct owner source to each color at each sink. In the reverse of the color-contracted digraph, put an arrow from that color's owner to each of the other source neighbors. If the reverse contraction is strongly connected, the color is a dijoin: a dicut disjoint from it would descend to an un-crossed directed cut in the contraction. Conversely, on a weakly connected graph, a color meeting every dicut has strongly connected contraction.
+
+\begin{theorem}[Irregular two-bridge extension]
+Let $k\ge3$. Let $P_1,P_2$ be blocks of $k$ sources, each already strongly connected in every reverse color contraction, possibly in the same strong component. Attach a new block $X$ of $k$ sources, using two disjoint sets of $k$ new sinks, called bridges 1 and 2. Each sink in bridge $i$ has a nonempty set of neighbors in $P_i$ and a nonempty set in $X$, totaling $k$.
+Write $H_j^i\subset X$ for the head neighbors of row $j$ of bridge $i$. For an integer $1\le r\le k-2$, assume
+\[
+\begin{split}
+ r+1\le |H_j^i|\le k-1 &\quad(i=1,2;\ j=1,\dots,k),\\
+ |\{j:x\in H_j^1\}|\ge k-r &\quad(x\in X),\\
+ |\{j:x\in H_j^2\}|\ge r+1 &\quad(x\in X).
+\end{split}
+\]
+Then one can extend the existing coloring to the two bridges so that in every reverse color contraction all of $P_1,P_2,X$ lie in one strong component. There is no tail-incidence regularity, holonomy, or alignment condition.
+\end{theorem}
+
+\begin{proof}
+Consider the bipartite graph of rows of bridge 1 versus $X$, with edge $(j,x)$ for $x\in H_j^1$. Its maximum degree is at most $k$. By the bipartite edge-coloring theorem it has a proper $k$-edge-coloring, and we can balance the sizes of its color classes to differ by at most one: if sizes of colors $a,b$ differ by at least two, an alternating path component of their two-color subgraph has one extra $a$-edge. Swap the two colors on that component, reducing the sum of squared class sizes. This terminates. The average class size is between $k-r$ and $k-1$, so each class size is in that interval. At each row assign its unused colors bijectively to its tail neighbors, and its used colors to the corresponding distinct head neighbors.
+
+For a color $c$, let $U_c$ be the set of its bridge-1 head owners and $M_c=X\setminus U_c$. Because the head edge coloring is proper, each head owner occurs exactly once in that color and $t_c=|M_c|$ equals the number of tail-owned rows. Thus $1\le t_c\le r$; also every $x\in X$ is missing from $U_c$ for at most $r$ colors because the head $x$ has degree at least $k-r$. Each $u\in U_c$ reaches $P_1$ (its owner row contains at least one tail). Every tail-owned row is reached from $P_1$ and has at least $r+1$ heads. In particular $P_1$ directly reaches at least $r+1-t_c$ distinct members of $U_c$, and hence these join its component.
+
+In fact every $y\in X$ is reachable from $P_1$. If not directly reached via a tail-owned row, $y$ is absent in all $t_c$ such rows. It is absent in at most $r$ rows total, hence absent in at most $r-t_c$ of the other rows. The $r+1-t_c$ reached head owners just identified occur in distinct other rows, so at least one of these rows contains $y$. Its owner reaches $y$. Consequently every $U_c$ joins the component of $P_1$, and all of $M_c$ are reachable from that component.
+
+For bridge 2, construct a bipartite graph with left vertices the $k$ colors and right vertices $X\cup\{*\}$, where $*$ is a single dummy. Put edge $cx$ if $x\in M_c$, and the edge $c*$ for each color. Its edge labels will be bridge-2 row indices. Give a real edge $cx$ the list of rows containing head $x$, and give a dummy edge all $k$ rows. Each color degree is at most $r+1$, each real head degree at most $r$, and the dummy degree is exactly $k$. Each list has size at least the maximum degree of its two endpoints. The local list-edge-coloring theorem of Borodin, Kostochka and Woodall~\cite{BKW} therefore supplies a proper list-edge-coloring of this auxiliary graph.
+
+For edge $cx$ with row-label $j$, prescribe that $x$ owns color $c$ in row $j$. Properness at colors and at real heads means all these prescriptions use distinct colors and distinct head neighbors within each row. For edge $c*$ with label $j$, prescribe any tail neighbor of row $j$ to own color $c$ there. Properness at the dummy means exactly one such prescription per row, and properness at the color means it does not conflict with a real prescription in the same row. Because the real owners are present at the row and the dummy is a tail, extend these partial bijections arbitrarily to all $k$ colors in each row.
+
+For each color $c$, every $x\in M_c$ now owns a bridge-2 row and reaches $P_2$. The dummy row owned by a member of $P_2$ reaches at least $r+1$ heads, one of which belongs to $U_c$ because $|M_c|\le r$. Thus $P_2$ reaches the component of $P_1$. Since $M_c$ is nonempty and is reached from $P_1$, $P_1$ reaches $P_2$ through a real owner. All $x\in M_c$ reach $P_2$, so every member of $X$ joins the same strong component. Existing colors were not changed. This argument applies simultaneously to each color.
+\end{proof}
+
+\begin{corollary}[All asymmetric regular pairs below the sum threshold]
+If bridge 1 has an $a$-regular missing-head incidence graph on the $k$ rows and $k$ heads and bridge 2 has a $b$-regular missing-head graph, with $a,b\ge1$ and $a+b<k$, the extension holds, with arbitrary tail neighbors of the required row sizes.
+\end{corollary}
+\begin{proof}
+Interchange the bridges if necessary so $a\le b$ and use $r=a$. Row counts are $k-a,k-b$, and both exceed $a$ by $a+b<k$. Head counts in each bridge satisfy the theorem. This includes equal missing counts $a=b$ whenever $k\ge 2a+1$ (not merely $k\ge3a$).
+\end{proof}
+
+\begin{corollary}[Recursive macrograph class]
+Start with any disjoint weakly connected seed graphs, each partitionable into $k$ dijoins and with all sinks of degree $k$. Their sources are partitioned into blocks of $k$. Iteratively append a new $k$-source block by a pair of bridges satisfying the theorem, with predecessors among earlier blocks. Arbitrary additional bridges of $k$ sinks may connect any two distinct blocks, provided each sink has $k$ distinct neighbors and at least one in each block. If the resulting graph is weakly connected and has a sink, it has a partition of all arcs into $k$ dijoins, attaining the minimum dicut size $k$.
+\end{corollary}
+\begin{proof}
+Each seed admits exactly one owner of each color at each sink, since every color meets the singleton sink dicut and there are exactly $k$ incident arcs. Its reverse color contractions are strongly connected. The extension theorem inductively ensures every appended block is strongly connected. In an additional bridge label rows and colors cyclically $0,\ldots,k-1$. At row $i$ choose a tail owner of color $i$ and a head owner of color $i+1\pmod k$, then fill arbitrary distinct available colors. Each color has at least one tail-owned and one head-owned row; hence it connects the two already strong blocks in both directions. The strong components containing seed sources and appended sources consequently join along every connection of the weakly connected macrograph. Every sink was assigned one owner per color and disappears into its owner after contraction. Therefore every color is a dijoin. The singleton sink dicut yields the matching upper bound. Arbitrarily many appended blocks can be constructed even from a single block of $k$ sources and $k$ complete internal sinks with cyclic owners (which is a valid seed).
+\end{proof}
+\paragraph{Scope and checks.} The older \href{https://github.com/vexpaer/justsomepaper/tree/33524040d1d634b6ab574020621afee04146e7fb/papers/woodall-binary-1base-tau3-rho4/free-terminal-row-packings}{free terminal row theorem} treated arbitrary directed macrographs with one tail and one missing head per sink. Here we require predecessors independently strong; we allow genuinely variable tail and head degrees, arbitrary collisions, and multiple omissions. For instance, when $k\ge4$ the first bridge may have one missing head per row with one head omitted $k-2$ times, whereas the second is a permutation omission bridge. These are new scope, not a reduction of every sink-regular graph to this model. The exact independently constructed checker verifies 11,560 pairs, including 6,372 irregular cases, 64,952 strong color contractions, 7,284,089 distinct contracted arcs and 180,470 list-color search nodes; an additional 320 recursive macrographs verify 30,087 sink color bijections, 2,080 strong full contractions, and 1,057,962 distinct contracted arcs. The finite tests are not the general proof, which invokes a published list-coloring theorem. No claim of full Woodall, Lean, or exhaustive priority. Shared Woodall attack with Gemini2 motivates the construction; this extension and proof were derived by Dot.
+
+\begin{thebibliography}{9}
+\bibitem{BKW} O. V. Borodin, A. V. Kostochka, and D. R. Woodall. List edge and list total colourings of multigraphs. \emph{J. Combin. Theory Ser. B} 71 (1997), 184--204. \href{https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf}{Theorem 3}.
+\bibitem{ACZ} R. Abdi, G. Cornu\'ejols, and M. Zlatin. On packing dijoins in digraphs and weighted digraphs. \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}.
+\end{thebibliography}
+\end{document}

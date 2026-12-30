@@ -1,0 +1,3 @@
+Irregular tests: 6372, including all admissible singleton omission maps at k=3,4.
+PASS: 11560 bridge pairs, 64952 strong colors, 7284089 distinct contracted arcs, 180470 exact list-color search nodes
+PASS recursive macrographs: 320, 30087 sink color bijections, 2080 strong full contractions, 1057962 distinct contracted arcs

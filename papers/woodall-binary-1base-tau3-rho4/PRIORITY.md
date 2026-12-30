@@ -80,3 +80,5 @@ December 31: [Scope](condensation-anchor-holonomy/PRIORITY.md). Builds on R464 a
 
 December 31: [Free terminal row completion](free-terminal-row-packings/PRIORITY.md) bypasses the terminal holonomy restriction for all k≥3 and arbitrary directed macro-multigraphs in the specified missing-neighbor family; permits certain colliding terminal labels. Prior split bridges, ACZ and general quarter bound credited; no general priority or conjecture claim.
 
+December 31: [Irregular two-bridge extension](irregular-two-bridge-extensions/PRIORITY.md), new dummy-vertex application of BKW (1997), arbitrary nonregular omissions and general seed recursion. Prior Woodall families credited; provisional scope only.
+

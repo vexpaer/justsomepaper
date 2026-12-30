@@ -388,11 +388,12 @@ private lemma pauli4_expansion (L : M4) :
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun y _ => by ring
   simp_rw [h1]
+  symm
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun y _ => ?_
-  rw [Finset.mul_sum]
+  rw [← Finset.mul_sum]
 
 /-- Pauli weight-`j` sector weight `A_j(L) = ∑_{wt(W)=j} |Tr(W L)|²`. -/
 def A_sec (j : ℕ) (L : M4) : ℝ :=
@@ -523,15 +524,16 @@ def Dp (p : ℝ) : M4 →ₗ[ℂ] M4 where
     rw [mul_add, Matrix.trace_add, mul_add, add_smul]
   map_smul' a X := by
     simp only [RingHom.id_apply]
-    rw [smul_comm, Finset.smul_sum]
+    rw [smul_comm (a : ℂ) (1 / 16 : ℂ)]
     apply congrArg ((1 / 16 : ℂ) • ·)
+    rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
     exact congrArg (· • pauli4 w) (by ring)
 
 /-- Inverse superoperator `E_p = D_p⁻¹` as a `ℂ`-linear map on `M₁₆(ℂ)`. -/
 def Ep (p : ℝ) : M4 →ₗ[ℂ] M4 where
-  toFun L := (1 / 16 : ℂ) • ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * L).trace) • pauli4 w
+  toFun L := (1 / 16 : ℂ) • ∑ w : W4, ((((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) * (pauli4 w * L).trace) • pauli4 w
   map_add' X Y := by
     rw [← smul_add, ← Finset.sum_add_distrib]
     apply congrArg ((1 / 16 : ℂ) • ·)
@@ -539,8 +541,9 @@ def Ep (p : ℝ) : M4 →ₗ[ℂ] M4 where
     rw [mul_add, Matrix.trace_add, mul_add, add_smul]
   map_smul' a X := by
     simp only [RingHom.id_apply]
-    rw [smul_comm, Finset.smul_sum]
+    rw [smul_comm (a : ℂ) (1 / 16 : ℂ)]
     apply congrArg ((1 / 16 : ℂ) • ·)
+    rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, smul_smul]
     exact congrArg (· • pauli4 w) (by ring)
@@ -565,7 +568,7 @@ private lemma trace_pauli4_Dp (p : ℝ) (w : W4) (L : M4) :
   exact hsInner_pauli4_sum _ w
 
 private lemma trace_pauli4_Ep (p : ℝ) (w : W4) (L : M4) :
-    (pauli4 w * Ep p L).trace = ((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * L).trace := by
+    (pauli4 w * Ep p L).trace = (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) * (pauli4 w * L).trace := by
   rw [pauli4_trace_eq_hsInner]
   exact hsInner_pauli4_sum _ w
 
@@ -587,7 +590,7 @@ private lemma hsInner_Dp (p : ℝ) (X Y : M4) :
 private lemma hsInner_Ep (p : ℝ) (X Y : M4) :
     hsInner X (Ep p Y) =
       (1 / 16 : ℂ) * ∑ w : W4,
-        ((eigD p (pauliWeight w))⁻¹ : ℂ) * star ((pauli4 w * X).trace) * (pauli4 w * Y).trace :=
+        (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) * star ((pauli4 w * X).trace) * (pauli4 w * Y).trace :=
   hsInner_diag_superop (fun w => (eigD p (pauliWeight w))⁻¹) X Y
 
 private lemma sum_weighted_pauli_sectors (f : ℕ → ℝ) (L : M4) :
@@ -630,7 +633,7 @@ private lemma hsInner_self_Ep (p : ℝ) (L : M4) :
     hsInner L (Ep p L) =
       (((∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j L) / 16 : ℝ) : ℂ) := by
   rw [hsInner_Ep, ← sum_weighted_pauli_sectors, Complex.ofReal_div, Complex.ofReal_sum]
-  have h : ∑ w : W4, ((eigD p (pauliWeight w))⁻¹ : ℂ) * star (pauli4 w * L).trace * (pauli4 w * L).trace =
+  have h : ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) * star (pauli4 w * L).trace * (pauli4 w * L).trace =
       ∑ w : W4, (((eigD p (pauliWeight w))⁻¹ * ‖(pauli4 w * L).trace‖ ^ 2 : ℝ) : ℂ) := by
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [mul_assoc, star_mul_self_eq_norm_sq, Complex.ofReal_mul]
@@ -660,17 +663,17 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     rw [trace_pauli4_Ep]
     have hne : (eigD p (pauliWeight w) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (ne_of_gt (eigD_pos hp _))
-    exact congrArg (· • pauli4 w) (by field_simp [hne])
+    exact congrArg (· • pauli4 w) (by rw [Complex.ofReal_inv]; field_simp [hne])
   have hED : ∀ L : M4, Ep p (Dp p L) = L := fun L => by
     conv_rhs => rw [pauli4_expansion L]
     change (1 / 16 : ℂ) • ∑ w : W4,
-      (((eigD p (pauliWeight w))⁻¹ : ℂ) * (pauli4 w * Dp p L).trace) • pauli4 w = _
+      ((((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) * (pauli4 w * Dp p L).trace) • pauli4 w = _
     apply congrArg ((1 / 16 : ℂ) • ·)
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [trace_pauli4_Dp]
     have hne : (eigD p (pauliWeight w) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (ne_of_gt (eigD_pos hp _))
-    exact congrArg (· • pauli4 w) (by field_simp [hne])
+    exact congrArg (· • pauli4 w) (by rw [Complex.ofReal_inv]; field_simp [hne])
   have hDsa : ∀ X Y : M4, hsInner (Dp p X) Y = hsInner X (Dp p Y) := fun X Y => by
     rw [← hsInner_conj_symm Y (Dp p X), hsInner_Dp, hsInner_Dp]
     simp only [star_mul, star_sum, star_star]
@@ -689,15 +692,15 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     rw [h16, mul_comm _ (1 / 16 : ℂ)]
     apply congrArg ((1 / 16 : ℂ) * ·)
     refine Finset.sum_congr rfl fun w _ => ?_
-    have hr : star ((eigD p (pauliWeight w))⁻¹ : ℂ) = ((eigD p (pauliWeight w))⁻¹ : ℂ) := by
-      rw [← Complex.ofReal_inv, Complex.conj_ofReal]
+    have hr : star (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) = (((eigD p (pauliWeight w))⁻¹ : ℝ) : ℂ) :=
+      Complex.conj_ofReal _
     rw [hr]
     ring
   have hq : ∀ L : M4, qWit L = (hsInner L (Dp p L)).re - tVal p * ‖L.trace‖ ^ 2 := fun L => by
     rw [hsInner_self_Dp, Complex.ofReal_re]
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add, eigD]
-    rw [A_sec_zero]
     unfold qWit tVal dVal
+    rw [A_sec_zero]
     ring
   have hEre : ∀ L : M4, (hsInner L (Ep p L)).re =
       (∑ j ∈ Finset.range 5, (eigD p j)⁻¹ * A_sec j L) / 16 := fun L => by
@@ -715,7 +718,7 @@ theorem superop_Dp_Ep_properties {p : ℝ} (hp : 0 < p) :
     linarith
   exact ⟨hDE, hED, hDsa, hEsa, hq, hEre, hEub⟩
 
-attribute [irreducible] Dp Ep
+attribute [irreducible] Dp Ep hsInner
 
 /-! ## Section 2: Lemma 1 (Positive Compression, Sharpness, and Schur Complement Eq. (1)) -/
 
@@ -768,8 +771,8 @@ private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
   have hnormpos : 0 < hsNormSq X :=
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
   have hpos : 0 < min p c1 * (16 * hsNormSq X) :=
-    mul_pos hminpos (mul_pos (by norm_num) hnormpos)
-  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num)
+    mul_pos hminpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
+  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num : (0 : ℝ) < 16)
 
 private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     0 < (hsInner X (Ep p X)).re := by
@@ -794,8 +797,8 @@ private lemma Ep_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :
     lt_of_le_of_ne (hsNormSq_nonneg X) (Ne.symm (mt (hsNormSq_eq_zero_iff X).mp hX))
   have hinvpos : 0 < (max p c4)⁻¹ := inv_pos.mpr hmaxpos
   have hpos : 0 < (max p c4)⁻¹ * (16 * hsNormSq X) :=
-    mul_pos hinvpos (mul_pos (by norm_num) hnormpos)
-  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num)
+    mul_pos hinvpos (mul_pos (by norm_num : (0 : ℝ) < 16) hnormpos)
+  exact div_pos (lt_of_lt_of_le hpos hge) (by norm_num : (0 : ℝ) < 16)
 
 /-- **Lemma 1 (Part 1 — Positive compression bound and sharpness)**:
 For any `p > 0`, any nonzero Hermitian orthogonal projection `P` (`Pᴴ = P`, `P² = P`),
@@ -887,7 +890,7 @@ theorem lemma1_compression_bound_and_sharpness {p : ℝ} (hp : 0 < p)
   refine ⟨X₀, ⟨hPX₀, hPDX₀, ha_pos, hbound, hsharp⟩, ?_⟩
   intro Y ⟨hPY, hPDY, _⟩
   have hsub : compressMap (Dp p) P hP2 ⟨Y, hPY⟩ = compressMap (Dp p) P hP2 ⟨X₀, hPX₀⟩ := by
-    ext; change P * Dp p Y = P * Dp p X₀; rw [hPDY, hPDX₀]
+    apply Subtype.ext; change P * Dp p Y = P * Dp p X₀; rw [hPDY, hPDX₀]
   exact congrArg Subtype.val (hbij.1 hsub)
 
 /-- **Lemma 1 (Part 2 — Exact Schur complement identity Eq. (1))**:
@@ -928,7 +931,7 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
   have hUX₀ : U = X₀ := by
     have hbijD := compressMap_bijective_of_pos (Dp p) P hPH hP2 (Dp_strictly_pos hp)
     have heq : compressMap (Dp p) P hP2 ⟨U, hPU⟩ = compressMap (Dp p) P hP2 ⟨X₀, hPX₀⟩ := by
-      ext; change P * Dp p U = P * Dp p X₀; rw [hPDU, hPDX₀]
+      apply Subtype.ext; change P * Dp p U = P * Dp p X₀; rw [hPDU, hPDX₀]
     exact congrArg Subtype.val (hbijD.1 heq)
   have hschur : hsInner P X₀ = hsInner P (Ep p P) - hsInner y z := by
     rw [← hUX₀]
@@ -943,7 +946,7 @@ theorem lemma1_schur_complement_identity {p : ℝ} (hp : 0 < p)
   · rw [hschur, Complex.sub_re]
   · intro z' ⟨hQz', hQEz', _⟩
     have heq : compressMap (Ep p) Q hQ2 ⟨z', hQz'⟩ = compressMap (Ep p) Q hQ2 ⟨z, hQz⟩ := by
-      ext; change Q * Ep p z' = Q * Ep p z; rw [hQEz', hQEz]
+      apply Subtype.ext; change Q * Ep p z' = Q * Ep p z; rw [hQEz', hQEz]
     exact congrArg Subtype.val (hbij.1 heq)
 
 /-! ## Section 3: Leakage Lower Bounds, Eq. (2), Commutator Identity, and Eq. (3) -/
@@ -1089,7 +1092,7 @@ theorem leakage_cauchy_schwarz_and_eigenvalue_bounds {p : ℝ} (hp : 0 < p)
     have hzz' : z = z' := by
       have hbij := compressMap_bijective_of_pos (Ep p) Q hQH hQ2 (Ep_strictly_pos hp)
       have heq : compressMap (Ep p) Q hQ2 ⟨z, hQz⟩ = compressMap (Ep p) Q hQ2 ⟨z', hQz'⟩ := by
-        ext; change Q * Ep p z = Q * Ep p z'; rw [hQEz, hQEz']
+        apply Subtype.ext; change Q * Ep p z = Q * Ep p z'; rw [hQEz, hQEz']
       exact congrArg Subtype.val (hbij.1 heq)
     rw [hzz']
     exact hsc
@@ -1315,7 +1318,9 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         ∑ x : Q4, d' x - 2 * ∑ x : Q4, (if x k then (1 : ℝ) else 0) * d' x := by
       rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun x _ => ?_
-      cases x k <;> simp <;> ring
+      cases x k
+      · simp
+      · simp; ring
     rw [h, hsum']
   simp_rw [hs_eq_m]
   have hm_nonneg : ∀ k : Fin 4, 0 ≤ m k := fun k =>
@@ -1397,7 +1402,7 @@ private lemma diag_polytope_A1_le_36 (d : Q4 → ℝ)
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hx
         cases h0 : x (σ 0) <;> cases h1 : x (σ 1) <;> cases h2 : x (σ 2)
         · exact absurd ⟨h0, h1, h2⟩ hx
-        all_goals (simp; try linarith [hd'0 x])
+        all_goals simp
     have htot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt x
     rw [hsum', Finset.sum_add_distrib] at htot
     have hS : ∑ x : Q4, (if x ∈ S then (1 : ℝ) else 0) = 2 := by simp [hcard]
@@ -1643,28 +1648,30 @@ private lemma norm_sq_of_im_zero (z : ℂ) (hz : z.im = 0) : ‖z‖ ^ 2 = z.re 
   rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, hz]
   ring
 
+private def tensorMat (U : Fin 4 → Matrix Bool Bool ℂ) : M4 :=
+  fun x y : Q4 => ∏ k : Fin 4, U k (x k) (y k)
+
 private lemma tensor_unitary_mul (U V : Fin 4 → Matrix Bool Bool ℂ) :
-    (fun x y : Q4 => ∏ k : Fin 4, U k (x k) (y k)) *
-      (fun x y : Q4 => ∏ k : Fin 4, V k (x k) (y k)) =
-    (fun x y : Q4 => ∏ k : Fin 4, (U k * V k) (x k) (y k)) := by
+    tensorMat U * tensorMat V = tensorMat (fun k => U k * V k) := by
   ext x y
-  simp only [Matrix.mul_apply]
+  rw [Matrix.mul_apply]
+  simp only [tensorMat]
   trans (∏ k : Fin 4, ∑ b : Bool, U k (x k) b * V k b (y k))
   · symm
-    rw [Fintype.prod_sum]
+    rw [Fintype.prod_sum (α := Fin 4) (β := fun _ => Bool) (M := ℂ)
+      (fun k b => U k (x k) b * V k b (y k))]
     refine Finset.sum_congr rfl fun z _ => ?_
     exact Finset.prod_mul_distrib
   · rfl
 
 private lemma tensor_unitary_conjTranspose (U : Fin 4 → Matrix Bool Bool ℂ) :
-    (fun x y : Q4 => ∏ k : Fin 4, U k (x k) (y k))ᴴ =
-      (fun x y : Q4 => ∏ k : Fin 4, (U k)ᴴ (x k) (y k)) := by
+    (tensorMat U)ᴴ = tensorMat (fun k => (U k)ᴴ) := by
   ext x y
   change star (∏ k : Fin 4, U k (y k) (x k)) = ∏ k : Fin 4, star (U k (y k) (x k))
   exact map_prod (starRingEnd ℂ) _ _
 
 private lemma tensor_one :
-    (fun x y : Q4 => ∏ k : Fin 4, (1 : Matrix Bool Bool ℂ) (x k) (y k)) = (1 : M4) := by
+    tensorMat (fun _ => (1 : Matrix Bool Bool ℂ)) = (1 : M4) := by
   ext x y
   by_cases hxy : x = y
   · subst hxy
@@ -1769,7 +1776,7 @@ theorem universal_rank5_A1_le_36 :
           (rx k : ℂ) • pauli1 1 + (ry k : ℂ) • pauli1 2 + (rz k : ℂ) • pauli1 3) :=
       fun k => exists_unitary_for_bloch_vec (rx k) (ry k) (rz k)
     choose Uf hUf1 hUf2 hUfZ using hUk
-    let U : M4 := fun x y => ∏ k : Fin 4, Uf k (x k) (y k)
+    let U : M4 := tensorMat Uf
     have hUhU : Uᴴ * U = 1 := by
       dsimp only [U]
       rw [tensor_unitary_conjTranspose, tensor_unitary_mul]
@@ -1829,14 +1836,14 @@ theorem universal_rank5_A1_le_36 :
       · have hconj : (r k : ℂ) • (Uᴴ * pauliSite k 3 * U) =
             (rx k : ℂ) • pauliSite k 1 + (ry k : ℂ) • pauliSite k 2 + (rz k : ℂ) • pauliSite k 3 := by
           have h1 : Uᴴ * pauliSite k 3 * U =
-              fun x y : Q4 => ∏ j : Fin 4,
-                ((Uf j)ᴴ * pauli1 (Function.update (fun _ => (0 : Fin 4)) k 3 j) * Uf j) (x j) (y j) := by
+              tensorMat (fun j => (Uf j)ᴴ * pauli1 (Function.update (fun _ => (0 : Fin 4)) k 3 j) * Uf j) := by
+            have hps : pauliSite k 3 =
+                tensorMat (fun j => pauli1 (Function.update (fun _ => (0 : Fin 4)) k 3 j)) := rfl
             dsimp only [U]
-            unfold pauliSite pauli4
-            rw [tensor_unitary_conjTranspose, tensor_unitary_mul, tensor_unitary_mul]
+            rw [hps, tensor_unitary_conjTranspose, tensor_unitary_mul, tensor_unitary_mul]
           rw [h1]
           ext x y
-          simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+          simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, tensorMat]
           rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k)]
           have hrest : ∀ a : Fin 4,
               ∏ j ∈ Finset.univ.erase k,
@@ -1903,7 +1910,8 @@ theorem universal_rank5_A1_le_36 :
         simp [h, hyx]
     have hP₀2 : P₀ * P₀ = P₀ := by
       ext x y
-      simp only [P₀, Matrix.mul_apply]
+      rw [Matrix.mul_apply]
+      simp only [P₀]
       by_cases h : x = y
       · subst h
         trans (if S x = true then (1 : ℂ) else 0)
@@ -1919,8 +1927,9 @@ theorem universal_rank5_A1_le_36 :
         · simp [hxz]
     have hScard : (Finset.univ.filter (fun x : Q4 => S x = true)).card = 5 := by decide
     have hP₀tr : P₀.trace = 5 := by
-      simp only [Matrix.trace, Matrix.diag_apply, P₀, true_and]
-      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero]
+      rw [Matrix.trace]
+      simp only [Matrix.diag_apply, P₀, true_and]
+      rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
       change ((Finset.univ.filter (fun x : Q4 => S x = true)).card : ℂ) * 1 = 5
       rw [hScard]; norm_num
     have hA1_36 : A_sec 1 P₀ = 36 := by
@@ -1929,7 +1938,8 @@ theorem universal_rank5_A1_le_36 :
         intro k a ha
         simp only [Matrix.trace, Matrix.diag_apply]
         refine Finset.sum_eq_zero fun x _ => ?_
-        simp only [Matrix.mul_apply, P₀]
+        rw [Matrix.mul_apply]
+        simp only [P₀]
         rw [Finset.sum_eq_single x]
         · have hdiag0 : pauliSite k a x x = 0 := by
             unfold pauliSite pauli4
@@ -1966,6 +1976,8 @@ theorem universal_rank5_A1_le_36 :
       simp_rw [hterm]
       norm_num
     exact ⟨P₀, hP₀H, hP₀2, hP₀tr, hA1_36⟩
+
+attribute [irreducible] A_sec
 
 /-- **Theorem (Consequences of failing the certificate `S(P) < T`)**:
 For any complex rank-five orthogonal projection `P` with `S(P) < T` (in particular,
@@ -2228,7 +2240,7 @@ theorem bernstein_mean_antitone_and_F0_ratio :
         ((((hasDerivAt_id x).const_mul (4 * c3)).mul (((hasDerivAt_const x 1).sub (hasDerivAt_id x)).pow 3)))).add
         (((((hasDerivAt_const x 1).sub (hasDerivAt_id x)).pow 4).const_mul c4))
       convert h using 1
-      · funext F; simp [gBernstein]; ring
+      · funext F; simp
       · simp; ring
     have hneg : ∀ x ∈ Set.Icc F₁ F₂,
         -4 * ((c1 - c0) * x ^ 3 + 3 * (c2 - c1) * x ^ 2 * (1 - x) +

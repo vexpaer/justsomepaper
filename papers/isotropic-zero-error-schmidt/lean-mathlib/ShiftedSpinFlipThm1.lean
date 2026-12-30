@@ -1097,7 +1097,7 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
          (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < 5),
            (max 0 (lam i - 8)) ^ 2)) := by
     unfold G4_triple
-    congr 1
+    apply congrArg ((1 / 8 : ℝ) * ·)
     -- Rewrite both sums via f(u) = u^2 - (max 0 (u - 8))^2
     let f : ℝ → ℝ := fun u => u ^ 2 - (max 0 (u - 8)) ^ 2
     have hLHS : (∑ v ∈ S, signedSum4 y v ^ 2) +
@@ -1189,15 +1189,35 @@ theorem cor_four_qubit_shifted_quadratic_bound (P : M4)
     rw [hA_eq 1]; exact A_secN_one_eq_sum_sq P hPH halign
   have h2' : 2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c ≤
       A_sec 1 P + A_sec 3 P := by
-    rw [hG_eq]
+    rw [hO_eq] at h2
     have hconst : (2 / (2 : ℝ) ^ 4) = 1 / 8 := by norm_num
     have h8 : (2 : ℝ) ^ 4 / 2 = 8 := by norm_num
-    have hmin5 : min 5 (2 ^ 4 - 5) = 5 := by decide
-    simpa only [m, lam, T, hconst, h8, hmin5] using h2
+    have hF1 : Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1) = T := by
+      ext i; simp only [T, Finset.mem_filter, Finset.mem_univ, true_and]; omega
+    have hF2 : Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)) =
+        Finset.univ.filter (fun i : Fin 8 => i.1 < 5) := by
+      ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; omega
+    have hG_match : (2 / (2 : ℝ) ^ 4) *
+        ((∑ i ∈ Finset.univ.filter (fun i : Fin 8 => min 5 (2 ^ 4 - 5) ≤ i.1),
+            (fun i => |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|) i ^ 2) +
+         (∑ i ∈ Finset.univ.filter (fun i : Fin 8 => i.1 < min 5 (2 ^ 4 - 5)),
+            (max 0 ((fun i => |∑ k : Fin 4, y k * (if (e_lam i).1 k then (-1 : ℝ) else 1)|) i -
+              (2 : ℝ) ^ 4 / 2)) ^ 2)) = G4_triple y a b c := by
+      rw [hG_eq, hconst, h8, hF1, hF2]
+      rfl
+    have hsum_m : ∑ k : Fin 4, (fun k => ((P * pauliSiteN 4 k 3).trace).re) k * y k =
+        ∑ k : Fin 4, m k * y k := rfl
+    rw [hG_match, hsum_m] at h2
+    exact h2
   have hmul : β * (2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c) ≤
       β * (A_sec 1 P + A_sec 3 P) :=
     mul_le_mul_of_nonneg_left h2' hβ
-  dsimp only [m] at hmul hA1_eq
+  have hexp_lhs : β * (2 * (∑ k : Fin 4, m k * y k) - (∑ k : Fin 4, y k ^ 2) + G4_triple y a b c) =
+      2 * β * (∑ k : Fin 4, m k * y k) - β * ((∑ k : Fin 4, y k ^ 2) - G4_triple y a b c) := by ring
+  have hexp_rhs : β * (A_sec 1 P + A_sec 3 P) = β * A_sec 1 P + β * A_sec 3 P := by ring
+  have hexp_m : (1 + β) * (∑ k : Fin 4, m k ^ 2) =
+      (∑ k : Fin 4, m k ^ 2) + β * (∑ k : Fin 4, m k ^ 2) := by ring
+  dsimp only [m] at hmul hexp_lhs hexp_m hA1_eq
   linarith
 
 end IsotropicZeroErrorSchmidt.ShiftedSpinFlip

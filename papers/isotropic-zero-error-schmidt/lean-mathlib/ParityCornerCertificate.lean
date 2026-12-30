@@ -323,7 +323,9 @@ theorem checkProjSteps_sound (a_hi dist b1_hi e e4 eo r_dist : ℤ)
           have h' : ((2 * (q_new + e4) * (q_new + e4) : ℤ) : ℝ) ≤
               ((max (2 * cD2) (18 * cD2 - 2 * u_1 - u_o) : ℤ) : ℝ) := by exact_mod_cast hcond2
           simp only [cD2, Int.cast_max, Int.cast_sub, Int.cast_mul, Int.cast_add, Int.cast_ofNat] at h'
-          norm_num at h' ⊢; nlinarith only [h']
+          rcases le_max_iff.mp h' with h1 | h2
+          · exact le_max_of_le_left (by nlinarith only [h1])
+          · exact le_max_of_le_right (by nlinarith only [h2])
         have hmax_le : max (2 * (1024 : ℝ) ^ 2) (18 * (1024 : ℝ) ^ 2 - 2 * (u_1 : ℝ) - (u_o : ℝ)) ≤
             2 * (1024 : ℝ) ^ 2 * max 1 (9 - U_1 - U_o / 2) := by
           refine max_le ?_ ?_

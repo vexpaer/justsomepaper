@@ -137,7 +137,8 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
       split_ifs with hx
       · rfl
       · rw [← abs_neg, ← Finset.sum_neg_distrib]
-        congr 1; refine Finset.sum_congr rfl fun k _ => ?_
+        refine congrArg abs (Finset.sum_congr rfl fun k _ => ?_)
+        dsimp only
         have hsign : ∀ b : Bool, -(if !b then (-1 : ℝ) else 1) = (if b then (-1 : ℝ) else 1) := by
           intro b; cases b <;> norm_num
         rw [← mul_neg, hsign]
@@ -748,7 +749,7 @@ theorem hypercube_sum_sq_bounds :
       have hMk_abs : |M k * zVec x k| = 2 := by
         have hMk : M k = ↑nk := hnk
         rw [abs_mul, hMk]
-        have hz1 : |zVec x k| = 1 := by cases x k <;> simp [zVec]
+        have hz1 : |zVec x k| = 1 := by simp [zVec]; split_ifs <;> norm_num
         rw [hz1, mul_one]
         exact_mod_cast h2
       have hquad_end : 4 * u * (M k * zVec x k) - 2 * u ^ 2 ≤ 4 * |M k * zVec x k| - 2 := by
@@ -783,7 +784,7 @@ theorem hypercube_sum_sq_bounds :
     · have hMk_abs : |M k * zVec x k| = 4 := by
         have hMk : M k = ↑nk := hnk
         rw [abs_mul, hMk]
-        have hz1 : |zVec x k| = 1 := by cases x k <;> simp [zVec]
+        have hz1 : |zVec x k| = 1 := by simp [zVec]; split_ifs <;> norm_num
         rw [hz1, mul_one]
         exact_mod_cast h4
       have hquad_end : 4 * u * (M k * zVec x k) - 2 * u ^ 2 ≤ 4 * |M k * zVec x k| - 2 := by

@@ -156,16 +156,13 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
     simp_rw [hterm, Fin.sum_univ_four]
     dsimp only [m]
     rw [← hm0_eq, ← hm1_eq, ← hm2_eq, ← hm3_eq]
-    fin_cases j <;> simp only [signs8, u8, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val, s, d, p, r]
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · rw [abs_of_nonneg (by linarith)]; ring_nf
-    · ring_nf
-    · ring_nf
+    have hj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by
+      fin_cases j <;> simp
+    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [signs8, u8, s, d, p, r] <;>
+      first
+      | (rw [abs_of_nonneg (by linarith)]; ring)
+      | (congr 1; ring)
   -- Check that u8 0 ≥ u8 1 ≥ u8 2 ≥ max (u8 3) (u8 4) ≥ max (u8 5) (max (u8 6) (u8 7))!
   -- Specifically, EVERY one of u8 0, u8 1, u8 2, u8 3, u8 4 is ≥ ALL of u8 5, u8 6, u8 7!
   have htop5_ge_bot3 : ∀ a ∈ ({0, 1, 2, 3, 4} : Finset (Fin 8)),

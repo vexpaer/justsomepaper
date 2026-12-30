@@ -293,10 +293,12 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
     have hb5 : base8 5 = ![false, true, false, true] := by decide
     have hb6 : base8 6 = ![false, true, true, false] := by decide
     have hb7 : base8 7 = ![false, true, true, true] := by decide
+    have hq0 : ∀ (a b c d : Bool), (![a, b, c, d] : Q4) 0 = a := fun _ _ _ _ => rfl
+    have hq1 : ∀ (a b c d : Bool), (![a, b, c, d] : Q4) 1 = b := fun _ _ _ _ => rfl
+    have hq2 : ∀ (a b c d : Bool), (![a, b, c, d] : Q4) 2 = c := fun _ _ _ _ => rfl
     have hq3 : ∀ (a b c d : Bool), (![a, b, c, d] : Q4) 3 = d := fun _ _ _ _ => rfl
     simp only [Fin.sum_univ_four, Fin.sum_univ_eight, he0, he1, he2, he3,
-      hb0, hb1, hb2, hb3, hb4, hb5, hb6, hb7, zVec,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hq3,
+      hb0, hb1, hb2, hb3, hb4, hb5, hb6, hb7, zVec, hq0, hq1, hq2, hq3,
       Bool.false_eq_true, ↓reduceIte]
     ring
   -- Connect A_sec 1 P and A_sec 3 P to the two sums!
@@ -383,13 +385,16 @@ theorem lemma2_trace5_diagonal_envelope (P : M4)
           have him := congrArg Complex.im hconj
           simp only [Complex.star_def, Complex.conj_im] at him
           linarith
-        rw [Matrix.trace_mul_comm, Complex.sq_norm, Complex.normSq_apply, him0]
-        simpa [w] using congrArg (fun x : ℝ => x ^ 2) htr_re
+        set z : ℂ := (P * pauli4 w).trace
+        have hcomm : (pauli4 w * P).trace = z := Matrix.trace_mul_comm (pauli4 w) P
+        have htr_re' : z.re = ∑ i : Fin 8, sgnDiff i * ∏ j ∈ Finset.univ.erase k, zVec (base8 i) j := htr_re
+        rw [hcomm, Complex.sq_norm, Complex.normSq_apply, him0, mul_zero, add_zero, ← sq, htr_re']
       · intro a _ b _ h
         by_contra hne
         have := congr_fun h a
         simp [hne] at this
     rw [← hsum_WZ3]
+    unfold A_sec
     exact Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => sq_nonneg _
   -- Combine: A1 - A3 ≤ 2*A1 - 8*∑ d_i^2 = Q_diag rep d ≤ 34!
   have hQ_eq : 2 * A_sec 1 P - 8 * ∑ i : Fin 8, d i ^ 2 = Q_diag rep d := by
@@ -609,8 +614,10 @@ theorem rank5_ordered_prefix_and_parity_bounds (P : M4)
         simp [hZ4_wt]
       have hle_sq : ((P * pauli4 Z4).trace).re ^ 2 ≤ A_sec 4 P := by
         have hre_le : ((P * pauli4 Z4).trace).re ^ 2 ≤ ‖(pauli4 Z4 * P).trace‖ ^ 2 := by
-          rw [Matrix.trace_mul_comm, Complex.sq_norm, Complex.normSq_apply]
-          nlinarith [sq_nonneg ((pauli4 Z4 * P).trace).im]
+          rw [Matrix.trace_mul_comm P (pauli4 Z4)]
+          set z : ℂ := (pauli4 Z4 * P).trace
+          rw [Complex.sq_norm, Complex.normSq_apply]
+          nlinarith [sq_nonneg z.im]
         have hle_A : ‖(pauli4 Z4 * P).trace‖ ^ 2 ≤ A_sec 4 P := by
           unfold A_sec
           exact Finset.single_le_sum (f := fun w : W4 => ‖(pauli4 w * P).trace‖ ^ 2)

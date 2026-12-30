@@ -483,7 +483,6 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       fin_cases v <;>
         simp only [signedSum4, signedSumZ, y, Fin.val_zero, Fin.val_one, Fin.val_two,
           Int.cast_mul, Int.cast_abs, Int.cast_add, Int.cast_sub] <;>
-        dsimp only <;>
         rw [show _ = ((t : ℝ) * _) / (40 * 512) by ring, hdiv] <;>
         ring
     unfold minCheckZ at hminchk
@@ -520,7 +519,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       unfold G4_triple
       let S : Finset (Fin 8) := {a, b, c}
       have hcomp : Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c) = Finset.univ \ S := by
-        ext v; simp [S, and_assoc]
+        ext v; simp [S]
       rw [hcomp]
       have hcomb : (∑ v ∈ S, signedSum4 y v ^ 2) +
           (∑ v ∈ Finset.univ \ S, (max 0 (signedSum4 y v - 8)) ^ 2) =
@@ -541,12 +540,12 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         by_cases hv : v ∈ S
         · have hv' : (v == a || v == b || v == c) = true := hmem.mp hv
           simp only [hv, hv', ↓reduceIte]; rw [hss v]
-          push_cast; field_simp; ring
+          push_cast; field_simp
         · have hv' : (v == a || v == b || v == c) = false := Bool.eq_false_iff.mpr (mt hmem.mpr hv)
           simp only [hv, hv', ↓reduceIte, Bool.false_eq_true]; rw [hss v]
           have hscale : (40 * 512 : ℝ) * max 0 (((t * signedSumZ u0 u1 u2 u3 v : ℤ) : ℝ) / (40 * 512) - 8) =
               max 0 (((t * signedSumZ u0 u1 u2 u3 v : ℤ) : ℝ) - 320 * 512) := by
-            rw [← mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 40 * 512)]
+            rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 40 * 512)]
             congr 1 <;> ring
           have hsq' : (40 * 512 : ℝ) ^ 2 *
               (max 0 (((t * signedSumZ u0 u1 u2 u3 v : ℤ) : ℝ) / (40 * 512) - 8)) ^ 2 =
@@ -569,7 +568,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (-(80 * (certN : ℝ) * (t : ℝ) * (u1 : ℝ)))
         (8 * (certD : ℝ))
         (l0' : ℝ) (h0' : ℝ) (l1' : ℝ) (h1' : ℝ) (512 * m0) (512 * m1)
-        (by unfold certM certN; norm_num) hl0' hh0' hl1' hh1' (by unfold certD; linarith)
+        (by unfold certM certN; norm_num) hl0' hh0' hl1' hh1' (by unfold certD; norm_num; linarith)
       have heval_cast : ∀ (m u : ℤ),
           (((certM + certN : ℤ) : ℝ) * 1600) * (m : ℝ) ^ 2 +
           (-(80 * (certN : ℝ) * (t : ℝ) * (u : ℝ))) * (m : ℝ) =
@@ -601,13 +600,16 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         have hc2 : 8 * certD - h0' ≤ h1' ↔ 8 * (certD : ℝ) - (h0' : ℝ) ≤ (h1' : ℝ) := by
           exact_mod_cast Iff.rfl
         dsimp only
-        split_ifs with h1 h2 h3 h4 <;>
-          simp only [Int.cast_max, Int.cast_add] <;>
-          first | rfl | exact absurd (hc1.mp h1) h2 | exact absurd (hc1.mpr h2) h1 |
-                  exact absurd (hc2.mp h1) h2 | exact absurd (hc2.mpr h2) h1 |
-                  exact absurd (hc2.mp h3) h4 | exact absurd (hc2.mpr h4) h3
-      have hcast_min : ∀ (x y : ℤ), ((min x y : ℤ) : ℝ) = min (x : ℝ) (y : ℝ) := Int.cast_min
-      have hcast_max : ∀ (x y : ℤ), ((max x y : ℤ) : ℝ) = max (x : ℝ) (y : ℝ) := Int.cast_max
+        simp only [Int.cast_max, Int.cast_add]
+        congr 1; congr 1
+        · by_cases h1 : l1' ≤ 8 * certD - h0'
+          · rw [if_pos h1, if_pos (hc1.mp h1)]; simp only [Int.cast_max, Int.cast_add]
+          · rw [if_neg h1, if_neg (mt hc1.mpr h1)]; simp only [Int.cast_max, Int.cast_add]
+        · by_cases h2 : 8 * certD - h0' ≤ h1'
+          · rw [if_pos h2, if_pos (hc2.mp h2)]; simp only [Int.cast_max, Int.cast_add]
+          · rw [if_neg h2, if_neg (mt hc2.mpr h2)]; simp only [Int.cast_max, Int.cast_add]
+      have hcast_min : ∀ (x y : ℤ), ((min x y : ℤ) : ℝ) = min (x : ℝ) (y : ℝ) := fun _ _ => Int.cast_min
+      have hcast_max : ∀ (x y : ℤ), ((max x y : ℤ) : ℝ) = max (x : ℝ) (y : ℝ) := fun _ _ => Int.cast_max
       rw [hpair_eq]
       calc _ = ((((certM + certN : ℤ) : ℝ) * 1600) * (512 * m0) ^ 2 +
                   (-(80 * (certN : ℝ) * (t : ℝ) * (u0 : ℝ))) * (512 * m0)) +
@@ -625,7 +627,6 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (-(80 * (certN : ℝ) * (t : ℝ) * (u2 : ℝ)))
         (l2' : ℝ) (h2' : ℝ) (512 * m2)
         (by unfold certM certN; norm_num) hl2' hh2'
-      rw [Int.cast_max]
       have hl : (((certM + certN : ℤ) : ℝ) * 1600) * (l2' : ℝ) ^ 2 +
           (-(80 * (certN : ℝ) * (t : ℝ) * (u2 : ℝ))) * (l2' : ℝ) = (evalValZ l2' u2 t : ℝ) := by
         unfold evalValZ; push_cast; ring
@@ -641,8 +642,7 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (((certM + certN : ℤ) : ℝ) * 1600)
         (-(80 * (certN : ℝ) * (t : ℝ) * (u3 : ℝ)))
         (l3' : ℝ) (h3' : ℝ) (512 * m3)
-        (by unfold certM certN; norm_num) hl3' hh3'
-      rw [Int.cast_max]
+        (by unfold certM certN; norm_num) hl3 hh3'
       have hl : (((certM + certN : ℤ) : ℝ) * 1600) * (l3' : ℝ) ^ 2 +
           (-(80 * (certN : ℝ) * (t : ℝ) * (u3 : ℝ))) * (l3' : ℝ) = (evalValZ l3' u3 t : ℝ) := by
         unfold evalValZ; push_cast; ring
@@ -656,7 +656,6 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
           (t * u2) * (t * u2) + (t * u3) * (t * u3) : ℤ) : ℝ) / (40 * 512) ^ 2 := by
       rw [Fin.sum_univ_four]
       simp only [y, Fin.val_zero, Fin.val_one, Fin.val_two]
-      dsimp only
       push_cast; ring
     have hqsq : (q_int : ℝ) ^ 2 ≤ (512 * q) ^ 2 := by nlinarith
     have hineqR :
@@ -677,7 +676,9 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
             certN * gSumZ t u0 u1 u2 u3 a b c) -
             12800 * certM * certHN * q_int * q_int) : ℤ) : ℝ) ≤
           ((certTN * 12800 * certM * certHM * certD2 : ℤ) : ℝ) := by exact_mod_cast hineq
-      push_cast at h'
+      push_cast at h' ⊢
+      have hsq : ∀ x : ℝ, x * x = x ^ 2 := fun x => (sq x).symm
+      simp only [mul_assoc, hsq] at h' ⊢
       linarith
     have hbeta_eq : betaVal = (certN : ℝ) / (certM : ℝ) := by
       unfold betaVal certN certM; norm_num
@@ -697,7 +698,6 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
         (certN : ℝ) * (gSumZ t u0 u1 u2 u3 a b c : ℝ) := by
       rw [hbeta_eq, hysq_eq, ← hG_eq]
       simp only [y, Fin.val_zero, Fin.val_one, Fin.val_two]
-      dsimp only
       have hMne : (certM : ℝ) ≠ 0 := by unfold certM; norm_num
       push_cast
       field_simp [hMne]
@@ -729,13 +729,43 @@ theorem checkTree_sound (tree : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
           (certHM : ℝ) * (12800 * (certM : ℝ) * (512 : ℝ) ^ 2 *
             ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3)) -
           12800 * (certM : ℝ) * (certHN : ℝ) * (512 * q) ^ 2 := by
-        field_simp [ne_of_gt hHM_pos]; ring
+        field_simp [ne_of_gt hHM_pos]
       rw [h1]
       rw [hD2_eq] at hineqR
-      nlinarith
-    have hscale_pos : 0 < (certTD : ℝ) * (12800 * (certM : ℝ) * (certHM : ℝ) * (512 : ℝ) ^ 2) := by
-      positivity
-    nlinarith [hTN_eq]
+      have hstep1 : (certHM : ℝ) * (12800 * (certM : ℝ) * (512 : ℝ) ^ 2 *
+          ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3)) ≤
+          (certHM : ℝ) * (8 * ((pairMaxZ l0' h0' l1' h1' u0 u1 t : ℝ) +
+               (max (evalValZ l2' u2 t) (evalValZ h2' u2 t) : ℝ) +
+               (max (evalValZ l3' u3 t) (evalValZ h3' u3 t) : ℝ)) +
+          8 * (certN : ℝ) * (((t * u0) * (t * u0) + (t * u1) * (t * u1) +
+                              (t * u2) * (t * u2) + (t * u3) * (t * u3) : ℤ) : ℝ) -
+          (certN : ℝ) * (gSumZ t u0 u1 u2 u3 a b c : ℝ)) :=
+        mul_le_mul_of_nonneg_left hRHS_bound (le_of_lt hHM_pos)
+      have hstep2 : 12800 * (certM : ℝ) * (certHN : ℝ) * (q_int : ℝ) ^ 2 ≤
+          12800 * (certM : ℝ) * (certHN : ℝ) * (512 * q) ^ 2 :=
+        mul_le_mul_of_nonneg_left hqsq (by positivity)
+      have hstep3 : (certTD : ℝ) * ((certHM : ℝ) * (12800 * (certM : ℝ) * (512 : ℝ) ^ 2 *
+          ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3)) -
+          12800 * (certM : ℝ) * (certHN : ℝ) * (512 * q) ^ 2) ≤
+          (certTD : ℝ) * ((certHM : ℝ) * (8 * ((pairMaxZ l0' h0' l1' h1' u0 u1 t : ℝ) +
+               (max (evalValZ l2' u2 t) (evalValZ h2' u2 t) : ℝ) +
+               (max (evalValZ l3' u3 t) (evalValZ h3' u3 t) : ℝ)) +
+          8 * (certN : ℝ) * (((t * u0) * (t * u0) + (t * u1) * (t * u1) +
+                              (t * u2) * (t * u2) + (t * u3) * (t * u3) : ℤ) : ℝ) -
+          (certN : ℝ) * (gSumZ t u0 u1 u2 u3 a b c : ℝ)) -
+          12800 * (certM : ℝ) * (certHN : ℝ) * (q_int : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_left (sub_le_sub hstep1 hstep2) (le_of_lt hTD_pos)
+      exact le_trans hstep3 hineqR
+    have hdiv_le : (m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - (certHN : ℝ) / (certHM : ℝ) * q ^ 2 ≤
+        (certTN : ℝ) / (certTD : ℝ) := by
+      rw [le_div_iff₀ hTD_pos]
+      have h1' : ((m0 ^ 2 + m1 ^ 2 + m2 ^ 2 + m3 ^ 2) - betaVal * A3 - (certHN : ℝ) / (certHM : ℝ) * q ^ 2) *
+          (certTD : ℝ) * (12800 * (certM : ℝ) * (certHM : ℝ) * (512 : ℝ) ^ 2) ≤
+          (certTN : ℝ) * (12800 * (certM : ℝ) * (certHM : ℝ) * (512 : ℝ) ^ 2) := by
+        convert hfinal using 1 <;> ring
+      exact le_of_mul_le_mul_right h1' (by positivity)
+    rw [hTN_eq] at hdiv_le
+    exact hdiv_le
   | split ax mid L R ihL ihR =>
     unfold checkTree at hchk
     dsimp only at hchk

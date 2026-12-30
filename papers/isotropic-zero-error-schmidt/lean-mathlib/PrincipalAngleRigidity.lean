@@ -27,6 +27,8 @@ open scoped BigOperators Matrix ComplexOrder
 
 namespace IsotropicZeroErrorSchmidt.PrincipalAngleRigidity
 
+noncomputable section
+
 /-- Classical-site witness `Ψ(P) = 100 A₁ - 131 A₃ - 514 A₄`. -/
 def psiWitness (A1 A3 A4 : ℝ) : ℝ :=
   100 * A1 - 131 * A3 - 514 * A4
@@ -110,15 +112,16 @@ theorem bernoulli_rounding_moments {k : ℕ} (p : Fin k → ℝ) :
     rw [h]
     apply Finset.prod_eq_one
     intro i _
+    simp only [↓reduceIte, Bool.false_eq_true]
     ring
   · intro i
+    let g : Fin k → Bool → ℝ := fun r b =>
+      if r = i then (if b then p r else 1 - p r) * (if b then 1 - p r else -p r)
+      else if b then p r else 1 - p r
     have hrew : ∀ ε : Fin k → Bool,
-        bernWeight p ε * bernNoise p i ε =
-        ∏ r : Fin k, (if r = i then
-            (if ε r then p r else 1 - p r) * (if ε r then 1 - p r else -p r)
-          else if ε r then p r else 1 - p r) := by
+        bernWeight p ε * bernNoise p i ε = ∏ r : Fin k, g r (ε r) := by
       intro ε
-      simp only [bernWeight, bernNoise]
+      simp only [bernWeight, bernNoise, g]
       rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
       rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
       simp only [↓reduceIte]
@@ -134,22 +137,23 @@ theorem bernoulli_rounding_moments {k : ℕ} (p : Fin k → ℝ) :
       rw [hrest]
       ring
     simp_rw [hrew]
-    rw [sum_prod_bool]
+    rw [sum_prod_bool g]
     apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp only [↓reduceIte]
+    simp only [g, ↓reduceIte, Bool.false_eq_true]
     ring
   · intro i j
     by_cases hij : i = j
     · subst hij
       simp only [↓reduceIte]
+      let g : Fin k → Bool → ℝ := fun r b =>
+        if r = i then
+          (if b then p r else 1 - p r) *
+          ((if b then 1 - p r else -p r) * (if b then 1 - p r else -p r))
+        else if b then p r else 1 - p r
       have hrew : ∀ ε : Fin k → Bool,
-          bernWeight p ε * (bernNoise p i ε * bernNoise p i ε) =
-          ∏ r : Fin k, (if r = i then
-              (if ε r then p r else 1 - p r) *
-              ((if ε r then 1 - p r else -p r) * (if ε r then 1 - p r else -p r))
-            else if ε r then p r else 1 - p r) := by
+          bernWeight p ε * (bernNoise p i ε * bernNoise p i ε) = ∏ r : Fin k, g r (ε r) := by
         intro ε
-        simp only [bernWeight, bernNoise]
+        simp only [bernWeight, bernNoise, g]
         rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
         rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
         simp only [↓reduceIte]
@@ -166,29 +170,26 @@ theorem bernoulli_rounding_moments {k : ℕ} (p : Fin k → ℝ) :
         rw [hrest]
         ring
       simp_rw [hrew]
-      rw [sum_prod_bool]
+      rw [sum_prod_bool g]
       rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
-      have hrest :
-          ∏ x ∈ Finset.univ.erase i,
-            ((if x = i then p x * ((1 - p x) * (1 - p x)) else p x) +
-             (if x = i then (1 - p x) * (-p x * -p x) else 1 - p x)) = 1 := by
+      have hrest : ∏ x ∈ Finset.univ.erase i, (g x true + g x false) = 1 := by
         apply Finset.prod_eq_one
         intro x hx
         have hne : x ≠ i := (Finset.mem_erase.mp hx).1
-        simp only [hne, ↓reduceIte]
+        simp only [g, hne, ↓reduceIte, Bool.false_eq_true]
         ring
-      simp only [↓reduceIte]
       rw [hrest]
+      simp only [g, ↓reduceIte, Bool.false_eq_true]
       ring
     · simp only [hij, ↓reduceIte]
+      let g : Fin k → Bool → ℝ := fun r b =>
+        if r = i then (if b then p r else 1 - p r) * (if b then 1 - p r else -p r)
+        else if r = j then (if b then p r else 1 - p r) * (if b then 1 - p r else -p r)
+        else if b then p r else 1 - p r
       have hrew : ∀ ε : Fin k → Bool,
-          bernWeight p ε * (bernNoise p i ε * bernNoise p j ε) =
-          ∏ r : Fin k,
-            (if r = i then (if ε r then p r else 1 - p r) * (if ε r then 1 - p r else -p r)
-             else if r = j then (if ε r then p r else 1 - p r) * (if ε r then 1 - p r else -p r)
-             else if ε r then p r else 1 - p r) := by
+          bernWeight p ε * (bernNoise p i ε * bernNoise p j ε) = ∏ r : Fin k, g r (ε r) := by
         intro ε
-        simp only [bernWeight, bernNoise]
+        simp only [bernWeight, bernNoise, g]
         have hj_mem : j ∈ Finset.univ.erase i := Finset.mem_erase.mpr ⟨Ne.symm hij, Finset.mem_univ j⟩
         rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
         rw [← Finset.mul_prod_erase (Finset.univ.erase i) _ hj_mem]
@@ -209,9 +210,9 @@ theorem bernoulli_rounding_moments {k : ℕ} (p : Fin k → ℝ) :
         rw [hrest]
         ring
       simp_rw [hrew]
-      rw [sum_prod_bool]
+      rw [sum_prod_bool g]
       apply Finset.prod_eq_zero (Finset.mem_univ i)
-      simp only [↓reduceIte]
+      simp only [g, ↓reduceIte, Bool.false_eq_true]
       ring
 
 /-- **Exact independent-rounding expectation identity (Eq. (1))**: for any quadratic
@@ -241,7 +242,7 @@ theorem independent_rounding_expectation_eq
       apply Finset.sum_congr rfl
       intro j _
       ring
-    linarith [hsq, sq_add (L_d w) (∑ i : Fin k, bernNoise p i ε * L_Δ i w)]
+    linarith [hsq, add_sq (L_d w) (∑ i : Fin k, bernNoise p i ε * L_Δ i w)]
   calc
     ∑ ε : Fin k → Bool, bernWeight p ε *
         (∑ w : ι, c w * (L_d w + ∑ i : Fin k, bernNoise p i ε * L_Δ i w) ^ 2)
@@ -393,9 +394,14 @@ theorem trace_cancellation_cauchy_schwarz
   have hsq_le : ‖(Real.sqrt (b i0) : ℂ) * t i0‖ ^ 2 ≤
       (∑ i ∈ Finset.univ.erase i0, ‖(Real.sqrt (b i) : ℂ) * t i‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) hnorm 2
-  have hcs := Finset.sq_sum_le_card_mul_sum_sq
-    (s := Finset.univ.erase i0)
-    (f := fun i : Fin r => ‖(Real.sqrt (b i) : ℂ) * t i‖)
+  have hcs_raw := Finset.sum_mul_sq_le_sq_mul_sq
+    (Finset.univ.erase i0)
+    (fun _ : Fin r => (1 : ℝ))
+    (fun i : Fin r => ‖(Real.sqrt (b i) : ℂ) * t i‖)
+  have hcs : (∑ i ∈ Finset.univ.erase i0, ‖(Real.sqrt (b i) : ℂ) * t i‖) ^ 2 ≤
+      ((Finset.univ.erase i0).card : ℝ) *
+      ∑ i ∈ Finset.univ.erase i0, ‖(Real.sqrt (b i) : ℂ) * t i‖ ^ 2 := by
+    simpa [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] using hcs_raw
   have hcard : ((Finset.univ.erase i0).card : ℝ) = (r : ℝ) - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ i0), Finset.card_univ, Fintype.card_fin]
     rw [Nat.cast_sub hr, Nat.cast_one]
@@ -445,7 +451,7 @@ theorem eq3_coherent_surplus_bound
   have hexp : ∑ i : Fin r, b i * (-2980 + 2580 * o i + N_i i) =
       -2980 * (∑ i : Fin r, b i) + 2580 * (∑ i : Fin r, b i * o i) +
       ∑ i : Fin r, b i * N_i i := by
-    simp only [mul_add, Finset.sum_add_distrib, ← Finset.mul_sum]
+    simp only [mul_add, Finset.sum_add_distrib]
     congr 1
     congr 1
     · rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring
@@ -479,7 +485,8 @@ theorem gram_operator_norm_bound_16448
     intro σ _
     have hconj : star ((w σ : ℂ) * star (T σ j) * T σ i) =
         (w σ : ℂ) * star (T σ i) * T σ j := by
-      simp [mul_comm, mul_left_comm]
+      simp only [star_mul, star_star, Complex.star_def, Complex.conj_ofReal]
+      ring
     rw [← hconj, Complex.star_def, Complex.conj_re]
   have hquad : ∀ x : Fin r → ℝ,
       star x ⬝ᵥ G.mulVec x = ∑ σ : ι, w σ * ‖∑ i : Fin r, (x i : ℂ) * T σ i‖ ^ 2 := by
@@ -490,24 +497,31 @@ theorem gram_operator_norm_bound_16448
         ∑ σ : ι, w σ * (∑ i : Fin r, ∑ j : Fin r,
           (x i : ℂ) * star (T σ i) * ((x j : ℂ) * T σ j)).re := by
       simp_rw [Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      trans (∑ σ : ι, ∑ i : Fin r, ∑ j : Fin r,
-        x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j))
-      · rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [Finset.sum_comm]
-      · apply Finset.sum_congr rfl
-        intro σ _
-        rw [Complex.re_sum, Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [Complex.re_sum, Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro j _
-        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.star_def,
-          Complex.conj_re, Complex.conj_im]
-        ring
+      calc
+        ∑ i : Fin r, ∑ j : Fin r, ∑ σ : ι,
+            x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j)
+          = ∑ i : Fin r, ∑ σ : ι, ∑ j : Fin r,
+              x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j) :=
+            Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+        _ = ∑ σ : ι, ∑ i : Fin r, ∑ j : Fin r,
+              x i * (((w σ : ℂ) * star (T σ i) * T σ j).re * x j) :=
+            Finset.sum_comm
+        _ = ∑ σ : ι, ∑ i : Fin r, ∑ j : Fin r,
+              w σ * ((x i : ℂ) * star (T σ i) * ((x j : ℂ) * T σ j)).re := by
+            apply Finset.sum_congr rfl
+            intro σ _
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.star_def,
+              Complex.conj_re, Complex.conj_im]
+            ring
+        _ = ∑ σ : ι, w σ * (∑ i : Fin r, ∑ j : Fin r,
+              (x i : ℂ) * star (T σ i) * ((x j : ℂ) * T σ j)).re := by
+            apply Finset.sum_congr rfl
+            intro σ _
+            simp_rw [Complex.re_sum, Finset.mul_sum]
     rw [hstep1]
     apply Finset.sum_congr rfl
     intro σ _
@@ -593,13 +607,14 @@ theorem secular_equation_unique_pos_root
       Finset.sum_le_sum (fun i _ => hterm i)
     rw [← Finset.sum_div, div_self (ne_of_gt hz1_pos)] at hsum
     exact hsum
-  have hcont : ContinuousOn f (Set.Icc z0 z1) := by
-    apply continuousOn_finset_sum
-    intro i _
-    apply ContinuousOn.div continuousOn_const
-    · exact continuousOn_const.add continuousOn_id
-    · intro z hz
-      linarith [hb i, hz.1, hz0_pos]
+  have hcont_s : ∀ s : Finset (Fin r),
+      ContinuousOn (fun z => ∑ i ∈ s, b i / (b i + z)) (Set.Icc z0 z1) := by
+    intro s
+    refine Finset.induction_on s continuousOn_const (fun a s ha ih => ?_)
+    simp_rw [Finset.sum_insert ha]
+    exact (continuousOn_const.div (continuousOn_const.add continuousOn_id)
+      (fun z hz => ne_of_gt (by linarith [hb a, hz.1, hz0_pos]))).add ih
+  have hcont : ContinuousOn f (Set.Icc z0 z1) := hcont_s Finset.univ
   have hmem : (1 : ℝ) ∈ Set.Icc (f z1) (f z0) := ⟨hfz1, hfz0⟩
   obtain ⟨z, hz_mem, hfz⟩ := intermediate_value_Icc' hz0_le_z1 hcont hmem
   have hz_pos : 0 < z := lt_of_lt_of_le hz0_pos hz_mem.1
@@ -636,8 +651,11 @@ theorem secular_psd_lifting_and_trace_bound
     · exact Finset.univ_nonempty_iff.mpr ⟨⟨0, hr⟩⟩
   have hHermP : Pplus.IsHermitian := by
     ext i j
-    simp only [Matrix.conjTranspose_apply, star_trivial, Pplus, M, Matrix.of_apply, eq_comm]
-    ring
+    simp only [Matrix.conjTranspose_apply, star_trivial, Pplus, M, Matrix.of_apply]
+    by_cases h : i = j
+    · subst h; simp only [↓reduceIte]; ring
+    · have h' : j ≠ i := Ne.symm h
+      simp only [h, h', ↓reduceIte]; ring
   have hMa : ∀ i : Fin r, (M.mulVec a) i = -z * a i := by
     intro i
     simp only [Matrix.mulVec, dotProduct, M, Matrix.of_apply]
@@ -645,7 +663,8 @@ theorem secular_psd_lifting_and_trace_bound
         ((if i = j then b i else 0) - Real.sqrt (b i) * Real.sqrt (b j)) * a j =
         b i * a i - Real.sqrt (b i) * ∑ j : Fin r, Real.sqrt (b j) * a j := by
       simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ, ↓reduceIte]
+        Finset.mem_univ]
+      simp only [↓reduceIte]
       congr 1
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
@@ -848,7 +867,7 @@ theorem secular_concavity_quadratic_bound
     rw [hs_card]; exact_mod_cast (by omega : r - 1 ≤ 4)
   have hR0_pos : 0 < R0 := by
     apply Finset.sum_pos (fun i _ => hb i)
-    exact Finset.card_pos.mp (by omega)
+    exact Finset.card_pos.mp (by rw [hs_card]; omega)
   have hx_pos : 0 < x := div_pos hR0_pos hb0
   -- Cauchy–Schwarz: (∑_{i ∈ s} (b_i + z)) * (∑_{i ∈ s} 1/(b_i + z)) ≥ (s.card)²
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq s
@@ -892,7 +911,9 @@ theorem secular_concavity_quadratic_bound
       ring
     have hstep3 : ((s.card : ℝ) * R0) / (R0 + (s.card : ℝ) * z) ≤ R0 / (R0 / 4 + z) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith only [hR0_pos, hm_le4]
+      have hdiff : (s.card : ℝ) * R0 * (R0 / 4 + z) - R0 * (R0 + (s.card : ℝ) * z) =
+          R0 ^ 2 * ((s.card : ℝ) / 4 - 1) := by ring
+      nlinarith only [hdiff, sq_nonneg R0, hm_le4]
     linarith only [htail_eq, hstep1, hstep2, hstep3]
   have hsec_split : b i0 / (b i0 + z) + ∑ i ∈ s, b i / (b i + z) = 1 := by
     simpa [s] using (Finset.add_sum_erase Finset.univ (fun i : Fin r => b i / (b i + z))
@@ -914,7 +935,7 @@ theorem secular_concavity_quadratic_bound
   have hxy : 0 < x / 4 + y := by positivity
   have hmul : (1 + y) * (x / 4 + y) ≤
       (1 / (1 + y) + x / (x / 4 + y)) * ((1 + y) * (x / 4 + y)) := by
-    nlinarith only [hineq1, h1y, hxy]
+    simpa [one_mul] using mul_le_mul_of_nonneg_right hineq1 (le_of_lt (mul_pos h1y hxy))
   have hsimp : (1 / (1 + y) + x / (x / 4 + y)) * ((1 + y) * (x / 4 + y)) =
       (x / 4 + y) + x * (1 + y) := by
     field_simp [ne_of_gt h1y, ne_of_gt hxy]
@@ -934,16 +955,20 @@ theorem dominant_angle_threshold_41 (x y : ℝ)
     nlinarith only [hq_quad, hq_pos, hx]
   have hy_lt_q : y < q := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have hsum_pos : 0 < y + q - (3 / 4 : ℝ) * x := by
       have : (3 / 4 : ℝ) * x < q := by dsimp [q]; linarith
       linarith
     have hdiff : (y ^ 2 - (3 / 4 : ℝ) * x * y - x) - (q ^ 2 - (3 / 4 : ℝ) * x * q - x) =
         (y - q) * (y + q - (3 / 4 : ℝ) * x) := by ring
-    nlinarith only [hge, hsum_pos, hdiff, hquad, hq_x]
+    have hprod : 0 ≤ (y - q) * (y + q - (3 / 4 : ℝ) * x) :=
+      mul_nonneg (by linarith only [hge]) (le_of_lt hsum_pos)
+    linarith only [hdiff, hprod, hquad, hq_x]
   have hval : -2980 + 9920 * (1 / 41 : ℝ) + 16448 * q = -14 := by
     dsimp [q]; norm_num
-  linarith only [hx, hy_lt_q, hval]
+  have hx9920 : 9920 * x ≤ 9920 * (1 / 41 : ℝ) := by linarith only [hx]
+  have hy16448 : 16448 * y < 16448 * q := by linarith only [hy_lt_q]
+  linarith only [hx9920, hy16448, hval]
 
 /-- **Theorem 2 (Dominant-angle exclusion)**: in any locally aligned basis (`Tr B = 0`)
 with `2 ≤ r ≤ 5` mixed angles `b_i > 0`, `R₀ = ∑_{i ≠ 0} b_i ≤ b_0 / 41`,
@@ -985,7 +1010,7 @@ theorem thm2_dominant_angle_exclusion
   have hy0 : 0 < y := div_pos hz_pos hb0
   have hthresh := dominant_angle_threshold_41 x y hx0 hx41 hy0 hquad
   have hsum_b : ∑ i : Fin r, b i = b i0 + R0 := by
-    simpa [R0] using (Finset.add_sum_erase Finset.univ b (Finset.mem_univ i0)).symm
+    simp [R0, Finset.add_sum_erase Finset.univ b (Finset.mem_univ i0)]
   have hr_real : (r : ℝ) ≤ 5 := by exact_mod_cast hr5
   have hlin : -2980 * (b i0 + R0) + 2580 * (r : ℝ) * R0 + 16448 * z ≤
       b i0 * (-2980 + 9920 * x + 16448 * y) := by
@@ -996,8 +1021,8 @@ theorem thm2_dominant_angle_exclusion
     linarith only [hbx, hby, hrR0]
   have hmul_thresh : b i0 * (-2980 + 9920 * x + 16448 * y) ≤ -14 * b i0 := by
     nlinarith only [hb0, hthresh]
-  rw [hsum_b, hGM] at heq3
-  linarith only [heq3, htr_le, hlin, hmul_thresh]
+  rw [hsum_b] at heq3
+  linarith only [heq3, hGM, htr_le, hlin, hmul_thresh]
 
 /-- **Corollary (Bell-boundary ensemble weight bounds)**: at the four-copy Bell target
 `f = 5^{1/4} / 2`, we have `74767439 / 10^8 < f < 74767440 / 10^8`,
@@ -1020,14 +1045,14 @@ theorem cor_bell_boundary_weights
   let f1 : ℝ := 74767440 / 100000000
   have hf0_lt : f0 < f := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have hpow : (2 * f) ^ 4 ≤ (2 * f0) ^ 4 :=
       pow_le_pow_left₀ (by linarith) (by linarith) 4
     have hnum : (2 * f0) ^ 4 < (5 : ℝ) := by dsimp [f0]; norm_num
     linarith
   have hf_lt_f1 : f < f1 := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have hpow : (2 * f1) ^ 4 ≤ (2 * f) ^ 4 :=
       pow_le_pow_left₀ (by dsimp [f1]; norm_num) (by linarith) 4
     have hnum : (5 : ℝ) < (2 * f1) ^ 4 := by dsimp [f1]; norm_num
@@ -1039,15 +1064,36 @@ theorem cor_bell_boundary_weights
     have h1 : f0 ^ 3 * (1 - f0) < f ^ 3 * (1 - f) := by
       have hid : f ^ 3 * (1 - f) - f0 ^ 3 * (1 - f0) =
           (f - f0) * ((f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) - f0 ^ 3) := by ring
+      have hsq : 3 * f0 ^ 2 < f ^ 2 + f * f0 + f0 ^ 2 := by
+        nlinarith only [hf0_lt, hf0_lo]
+      have h1mf : (1 / 4 : ℝ) < 1 - f := by linarith only [hf_hi]
+      have hf0_sq_pos : 0 < f0 ^ 2 := sq_pos_of_pos (by linarith only [hf0_lo])
+      have hprod : 3 * f0 ^ 2 * (1 / 4 : ℝ) < (f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) := by
+        nlinarith only [hsq, h1mf, hf0_sq_pos]
+      have hf0_lt34 : f0 < 3 / 4 := lt_trans hf0_lt hf_hi
       have hfac : 0 < (f ^ 2 + f * f0 + f0 ^ 2) * (1 - f) - f0 ^ 3 := by
-        nlinarith only [hf0_lt, hf0_lo, hf_hi]
+        have h34 : f0 ^ 3 < 3 * f0 ^ 2 * (1 / 4 : ℝ) := by
+          have : 3 * f0 ^ 2 * (1 / 4 : ℝ) - f0 ^ 3 = f0 ^ 2 * (3 / 4 - f0) := by ring
+          nlinarith only [this, hf0_sq_pos, hf0_lt34]
+        linarith only [hprod, h34]
       nlinarith only [hid, hf0_lt, hfac]
     have h3 : f * (1 - f) ^ 3 < f0 * (1 - f0) ^ 3 := by
       have hid : f0 * (1 - f0) ^ 3 - f * (1 - f) ^ 3 =
           (f - f0) * (f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) -
             (1 - f) ^ 3) := by ring
+      have h1mf_pos : 0 < 1 - f := by linarith only [hf_hi]
+      have h1mf_lt : 1 - f < 1 - f0 := by linarith only [hf0_lt]
+      have hsq : 3 * (1 - f) ^ 2 < (1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2 := by
+        nlinarith only [h1mf_pos, h1mf_lt]
+      have hprod : f0 * (3 * (1 - f) ^ 2) <
+          f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) := by
+        nlinarith only [hsq, hf0_lo]
+      have h1mf_sq_pos : 0 < (1 - f) ^ 2 := sq_pos_of_pos h1mf_pos
+      have h34 : (1 - f) ^ 3 < f0 * (3 * (1 - f) ^ 2) := by
+        have : f0 * (3 * (1 - f) ^ 2) - (1 - f) ^ 3 = (1 - f) ^ 2 * (3 * f0 + f - 1) := by ring
+        nlinarith only [this, h1mf_sq_pos, hf0_lo, hf0_lt]
       have hfac : 0 < f0 * ((1 - f0) ^ 2 + (1 - f0) * (1 - f) + (1 - f) ^ 2) - (1 - f) ^ 3 := by
-        nlinarith only [hf0_lt, hf0_lo, hf_hi]
+        linarith only [hprod, h34]
       nlinarith only [hid, hf0_lt, hfac]
     have h4 : (1 - f) ^ 4 < (1 - f0) ^ 4 :=
       pow_lt_pow_left₀ (by linarith) (by linarith) (by norm_num)
@@ -1070,5 +1116,7 @@ theorem cor_bell_boundary_weights
   have hpG : (9 / 196 : ℝ) < pG := by nlinarith only [hpsi1, hEns1, hVU]
   have hpGd : (1 / 26 : ℝ) < pGd := by nlinarith only [hpsi2, hEns2, hw, hSU, hVU]
   exact ⟨hf0_lt, hf_lt_f1, hpsi1, hpsi2, hpG, hpGd⟩
+
+end
 
 end IsotropicZeroErrorSchmidt.PrincipalAngleRigidity

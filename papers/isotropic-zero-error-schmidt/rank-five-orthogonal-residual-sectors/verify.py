@@ -4,7 +4,7 @@ from itertools import product
 D=2**20; D2=D*D
 bn,bd=434515,388476; gn,gd=3672157,648000
 import sys
-tn,td=int(sys.argv[1]) if len(sys.argv)>1 else 2930,100
+tn,td=int(sys.argv[1]) if len(sys.argv)>1 else 2890,100
 TN=(20,21,22,23,24,25,26,28,30,32,35,40,50,60,80)
 def ceildiv(n,d):
     assert n>=0 and d>0
@@ -43,6 +43,7 @@ while S:
         direct+=1;continue
     # On hypothetical V(m)>tn/td, bound A3 from above by rank-five profile.
     gap=max(0,8*D-l[0]-l[1])
+    imbalance=max(0,l[0]-h[1]-2*D); ge=max(0,gap*gap-imbalance*imbalance)
     E=4*ceilroot(gap*D)
     zb=max(0,2*l[0]+l[1]-12*D); db=0
     if gap<=2*D and l[1]>=3*D:
@@ -59,12 +60,33 @@ while S:
         zb=max(zb,isqrt(max(0,min(b0,bh)))-ceilroot(3*gap*gap))
     q=max(q,isqrt(zb*zb+db*db))
     q=max(q,D-ceilroot(2*gap*gap))
+    if gap<=2*D:q=max(q,min(D-gap,isqrt(max(0,D2-ceildiv(gap*gap,16)))-ceildiv(5*gap,4)))
     if gap==0:q=max(q,D)
     elif gap<D:
         L=0;H=D-gap-1
         while L<H:
             mid=(L+H+1)//2
-            if ((mid+gap)**2+gap*gap)*(mid+2*gap)+gap*gap*mid<D2*(mid+2*gap):L=mid
+            km=max(imbalance,l[0]-h[1]-2*mid-2*gap); gm=max(0,gap*gap-km*km)
+            if (16*(mid+gap)**2+10*gm)*(mid+2*gap)+9*gm*mid<16*D2*(mid+2*gap):L=mid
+            else:H=mid-1
+        q=max(q,L)
+
+    if 0<gap<D:
+        L=0;H=D-gap-1
+        while L<H:
+            mid=(L+H+1)//2
+            km=max(imbalance,l[0]-h[1]-2*mid-2*gap); gm=max(0,gap*gap-km*km)
+            n,d=2,1
+            if (n*((mid+gap)**2-D2)+d*gm)*((2*n-d)*mid+2*n*gap)+d*d*gm*mid<0:L=mid
+            else:H=mid-1
+        q=max(q,L)
+
+    if 0<gap<D:
+        L=0;H=D-gap-1
+        while L<H:
+            mid=(L+H+1)//2
+            K=max(0,l[0]-h[1]-2*mid-2*gap); G=max(0,gap*gap-K*K)
+            if (2*((mid+gap)**2-D2)+G)*(3*mid+4*gap+4*K)+G*mid<0:L=mid
             else:H=mid-1
         q=max(q,L)
 

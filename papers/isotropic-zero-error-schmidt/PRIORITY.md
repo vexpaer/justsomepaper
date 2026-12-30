@@ -200,5 +200,5 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 
 ## December 30 — Orthogonal residual sectors
 
-[Scope](rank-five-orthogonal-residual-sectors/PRIORITY.md). The two-body purity, product test and independent double-flip sector bound, coupled through an ellipse and cubic inequality, tighten the necessary Pauli profile to 29.30; previous geometry, Cao #14740 and reviewer recombination credited, no new fidelity endpoint.
+[Scope](rank-five-orthogonal-residual-sectors/PRIORITY.md). The two-body purity, product test and independent double-flip sector bound, coupled through an ellipse and cubic inequality, first tightened the necessary Pauli profile to 29.30. A shared product Pauli direction and imbalance-sensitive cross-error bound now improve it to 28.90; previous geometry, Cao #14740 and reviewer recombination credited, no new fidelity endpoint.
 

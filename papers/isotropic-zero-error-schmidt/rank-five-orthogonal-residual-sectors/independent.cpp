@@ -13,7 +13,7 @@ I rootup(I x){I l=rootdn(x);return l+(sq(l)<x);}
 I ceildiv(W a,W b){assert(a>=0&&b>0);return I((a+b-1)/b);}
 
 int main(int argc,char**argv){
- const I target=argc>1?std::stoll(argv[1]):2930;
+ const I target=argc>1?std::stoll(argv[1]):2890;
  std::vector<Box> S{{{0,0,0,0},{5*D,5*D,5*D,5*D}}};
  I nodes=0,empty=0,odd=0,rank=0,base=0,projector=0;
  while(!S.empty()){
@@ -33,6 +33,7 @@ int main(int argc,char**argv){
   a=std::max(a,B.l[0]+B.l[1]+B.l[2]+B.l[3]-9*D); I p4=sq(a);
   // Independent interval uses endpoint maxima (no triangular vertex optimization) for residual.
   I gap=std::max(I(0),8*D-B.l[0]-B.l[1]);
+  I imbalance=std::max(I(0),B.l[0]-B.h[1]-2*D), ge=std::max(I(0),sq(gap)-sq(imbalance));
   I E=4*rootup(gap*D), E4=E, EO=E;
   I zb=std::max(I(0),2*B.l[0]+B.l[1]-12*D), db=0;
   if(gap<=2*D && B.l[1]>=3*D){ I dhi=std::max(I(0),B.h[0]-B.l[1]); I l0=(sq(2*D-gap)-sq(dhi))/2, lh=2*(D2-sq(4*D-B.l[1])); if(l0>=0&&lh>=0){ I dr=std::max(I(0),std::min(rootdn(l0),rootdn(lh)-rootup(2*sq(gap)))); db=dr; } }
@@ -40,8 +41,12 @@ int main(int argc,char**argv){
   if(gap<=D/2){ I dlo=std::max(I(0),B.l[0]-B.h[1]); I b0=D2-2*gap*D+(3*sq(gap)+sq(dlo))/2-sq(B.h[2])-sq(B.h[3]); I bh=D2+sq(std::max(I(0),dlo-gap))/2-sq(B.h[2]+gap)-sq(B.h[3]+gap); zb=std::max(zb,rootdn(std::max(I(0),std::min(b0,bh)))-rootup(3*sq(gap))); }
   a=std::max(a,rootdn(sq(zb)+sq(db)));p4=sq(a);
   a=std::max(a,D-rootup(2*sq(gap)));p4=sq(a);
-  if(gap==0){a=std::max(a,D);p4=sq(a);}else if(gap<D){ I L=0,H=D-gap-1; while(L<H){ I mid=(L+H+1)/2; if((W(sq(mid+gap))+sq(gap))*(mid+2*gap)+W(sq(gap))*mid<W(D2)*(mid+2*gap))L=mid;else H=mid-1; } a=std::max(a,L);p4=sq(a); }
+  if(gap<=2*D){ I low=rootdn(std::max(I(0),D2-ceildiv(sq(gap),16)))-ceildiv(5*gap,4); a=std::max(a,std::min(D-gap,low));p4=sq(a); }
 
+  if(gap==0){a=std::max(a,D);p4=sq(a);}else if(gap<D){ I L=0,H=D-gap-1; while(L<H){ I mid=(L+H+1)/2; I km=std::max(imbalance,B.l[0]-B.h[1]-2*mid-2*gap), gm=std::max(I(0),sq(gap)-sq(km)); if((16*W(sq(mid+gap))+10*W(gm))*(mid+2*gap)+9*W(gm)*mid<16*W(D2)*(mid+2*gap))L=mid;else H=mid-1; } a=std::max(a,L);p4=sq(a); }
+
+  if(gap>0&&gap<D){ I L=0,H=D-gap-1; while(L<H){I mid=(L+H+1)/2; I km=std::max(imbalance,B.l[0]-B.h[1]-2*mid-2*gap), gm=std::max(I(0),sq(gap)-sq(km));const W n=2,d=1; if((n*(W(sq(mid+gap))-D2)+d*gm)*((2*n-d)*mid+2*n*gap)+d*d*gm*mid<0)L=mid;else H=mid-1;}a=std::max(a,L);p4=sq(a);}
+  if(gap>0&&gap<D){ I L=0,H=D-gap-1; while(L<H){I mid=(L+H+1)/2; I K=std::max(I(0),B.l[0]-B.h[1]-2*mid-2*gap), G=std::max(I(0),sq(gap)-sq(K)); if((2*(W(sq(mid+gap))-D2)+G)*(3*mid+4*gap+4*K)+W(G)*mid<0)L=mid;else H=mid-1;}a=std::max(a,L);p4=sq(a);}
   if(gap<=D/2){ E4=std::min(E,2*rootup(gap*(2*D-gap))+2*rootup(2*sq(gap))); EO=std::min(E,rootup(gap*(8*D-3*gap))+2*gap); }
   I cross=ceildiv(W(11)*gap*rootup(2*gap*D),2);
   E4=std::min(E4,rootup(8*gap*D+4*sq(gap)+cross));

@@ -135,5 +135,5 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 
 ## December 30 — Orthogonal two-body residual sectors
 
-[Paper and exact certificates](rank-five-orthogonal-residual-sectors/): Orthogonal residual sectors and coupled ellipse/cubic test: signed profile 29.30, Python 1,043,157 and C++ 1,799,717 nodes. Necessary failure mass >20.57/24.53/26.12 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
+[Paper and exact certificates](rank-five-orthogonal-residual-sectors/): Shared Pauli axis and imbalance-sensitive cross errors: signed profile 28.90, Python 1,729,869 and C++ 3,003,265 nodes. Necessary failure mass >21.76/25.95/27.63 percent at F≥.7476/.74765/.74767. General four-copy endpoint open, O/91 unchanged, no Lean.
 

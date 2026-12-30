@@ -1,4 +1,4 @@
-2026-12-30 independent replay (same inputs, target 2930):
-PASS target=2930/100, 1043157 nodes; direct=70, projector=274, shift=521235, empty=0
-Independent direct dyadic proof PASS 1799717 nodes; 0 A1, 6 odd, 899340 rank, 510 projector, 3 empty
+2026-12-30 independent replay (same inputs, target 2890):
+PASS target=2890/100, 1729869 nodes; direct=92, projector=575, shift=864268, empty=0
+Independent direct dyadic proof PASS 3003265 nodes; 0 A1, 7 odd, 1500909 rank, 714 projector, 3 empty
 C++: -O2 -fsanitize=undefined -fno-sanitize-recover=all

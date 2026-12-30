@@ -183,8 +183,8 @@ theorem cor_four_qubit_rank5_G_lower (P : M4)
     · rw [hsg3.1, hsg3.2.1, hsg3.2.2.1, hsg3.2.2.2, hif_f, hif_t, hu3]; dsimp only [s, p]; rw [abs_of_nonneg (by linarith)]; ring
     · rw [hsg4.1, hsg4.2.1, hsg4.2.2.1, hsg4.2.2.2, hif_f, hif_t, hu4]; dsimp only [d, p]; rw [abs_of_nonneg (by linarith)]; ring
     · rw [hsg5.1, hsg5.2.1, hsg5.2.2.1, hsg5.2.2.2, hif_f, hif_t, hu5]; dsimp only [d, r]; rw [abs_of_nonneg (by linarith)]; ring
-    · rw [hsg6.1, hsg6.2.1, hsg6.2.2.1, hsg6.2.2.2, hif_f, hif_t, hu6]; dsimp only [d, r]; congr 1; ring
-    · rw [hsg7.1, hsg7.2.1, hsg7.2.2.1, hsg7.2.2.2, hif_f, hif_t, hu7]; dsimp only [d, p]; congr 1; ring
+    · rw [hsg6.1, hsg6.2.1, hsg6.2.2.1, hsg6.2.2.2, hif_f, hif_t, hu6]; dsimp only [d, r]; exact congrArg abs (by ring)
+    · rw [hsg7.1, hsg7.2.1, hsg7.2.2.1, hsg7.2.2.2, hif_f, hif_t, hu7]; dsimp only [d, p]; exact congrArg abs (by ring)
   -- Check that u8 0 ≥ u8 1 ≥ u8 2 ≥ max (u8 3) (u8 4) ≥ max (u8 5) (max (u8 6) (u8 7))!
   -- Specifically, EVERY one of u8 0, u8 1, u8 2, u8 3, u8 4 is ≥ ALL of u8 5, u8 6, u8 7!
   have htop5_ge_bot3 : ∀ a ∈ ({0, 1, 2, 3, 4} : Finset (Fin 8)),

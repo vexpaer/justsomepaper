@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping"]
 
 [[require]]
 name = "mathlib"
@@ -96,3 +96,24 @@ name = "TransitionSectorRigidity"
 
 [[lean_lib]]
 name = "TwoSidedResolventWitness"
+
+[[lean_lib]]
+name = "SpinFlipSpectral"
+
+[[lean_lib]]
+name = "SpinFlipPauliN"
+
+[[lean_lib]]
+name = "SpinFlipThm1"
+
+[[lean_lib]]
+name = "SpinFlipHypercube"
+
+[[lean_lib]]
+name = "SpinFlipFaceReduction"
+
+[[lean_lib]]
+name = "SpinFlipEnvelope"
+
+[[lean_lib]]
+name = "SpinFlipRankClipping"

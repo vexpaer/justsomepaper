@@ -156,3 +156,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Joint overlap regions and stronger integer witnesses
 
 [Supplement](joint-spin-flip-overlap-regions/PRIORITY.md) gives pointwise joint all-rank overlap geometry and fixed-second-list spectral support, building on the prior spin-flip theory and classical rank numerical-range/Ky Fan principles. Curved support yields two sharper classical-site exclusion witnesses. Targeted searches found related classical tools but no equivalent explicit polygon and Bell application; priority provisional. No unrestricted endpoint or new Lean claim.
+
+## 2026-12-30 — Parity-conditioned one-body rigidity
+
+[Supplement](parity-conditioned-one-body-rigidity/PRIORITY.md) gives the exact diagonal parity envelope and offdiagonal cancellation deficit, then strengthens the universal witness upper bound. General Pauli sector/weight enumerator framework, prior resource reduction and previous restricted witness are credited. Targeted literature searches identified related theory, not this precise parity-conditioned estimate; priority provisional. No unrestricted endpoint claim or new Lean.

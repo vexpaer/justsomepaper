@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Parity-Conditioned One-Body Rigidity for Four-Qubit Rank-Five Projectors}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We sharpen the universal one-body bound for rank-five projectors on four qubits by using the global product parity in the locally aligned basis. First an exact three-piece quadratic envelope holds for the diagonal magnetizations of any trace-five positive contraction at prescribed parity. Near the low-parity extremizers the two fractional diagonal coordinates are adjacent in the cube. The projector identity and cancellation of transverse one-body traces force a quantitative deficit from that envelope. This yields a new universal relation between the one-body and four-body Pauli lengths and strengthens the previous single-classical-site Bell obstruction: any rank-five Bell-saturating ensemble requires strictly more than $1/22$ of its weight outside the union of all single-site-classical classes. The complete unrestricted endpoint remains open.
+\end{abstract}
+\section{Exact diagonal parity envelope}
+For $x\in\{0,1\}^4$ put $z(x)=((-1)^{x_i})_{i=1}^4$, and write $p_x$ for the diagonal of a positive contraction of trace five. Let $m=\sum_xp_xz(x)$, $t=|\sum_x(-1)^{|x|}p_x|$. Flipping one bit replaces the parity sign and preserves $\|m\|^2$, so take signed parity $t\ge0$ below.
+\begin{theorem}\label{diag}
+The maximum of $\|m\|^2$ over $0\le p_x\le1$, $\sum p_x=5$ and fixed parity $t\in[0,5]$ is
+\[
+F(t)=\begin{cases}
+35+t^2&0\le t\le1,\\
+33+3(t-2)^2&1\le t\le3,\\
+36-18(t-3)+3(t-3)^2&3\le t\le5.
+\end{cases}
+\]
+This is a diagonal-magnetization statement, with no assumption of vanishing transverse one-body traces.
+\end{theorem}
+\begin{proof}
+The even and odd parity masses are $(5+t)/2,(5-t)/2$. The vertex of each constrained box has the indicated integer number of entries one, at most one fractional entry, and all remaining entries zero: two fractional entries could be perturbed oppositely. The norm square is convex, so it suffices to test pairs of such vertices. Use intervals with integer counts $(k_e,k_o)=(2,2),(3,1),(4,0)$, also valid at their endpoints. For full sets $S_e,S_o$ and fractional labels $e,o$ the magnetization is $a+bt$ where
+\[
+ a=\sum_{x\in S_e\cup S_o}z(x)+(5/2-k_e)z(e)+(5/2-k_o)z(o),\quad b=(z(e)-z(o))/2.
+\]
+The finite exact certificate in \texttt{verify.py} enumerates all choices of full sets and remaining fractional label, computes the three integer/rational coefficients of $\|a+bt\|^2$, and verifies that $F(t)-\|a+bt\|^2\ge0$ on the entire interval. Each check is the comparison at both endpoints and the interior minimum if the quadratic coefficient is positive. There are 88 distinct interval-polynomial classes and the enumeration does not sample $t$. Explicit attaining choices, with $x$ numbered by binary digits (least significant digit first), are
+\[
+\begin{array}{c|cc|cc}
+t& S_e&e&S_o&o\\\hline
+{[0,1]}&\{0,3\}&5&\{1,2\}&4\\
+{[1,3]}&\{0,3,5\}&9&\{1\}&2\\
+{[3,5]}&\{0,3,5,9\}&6&\varnothing&1
+\end{array}
+\]
+Their polynomial coefficients are exactly the displayed envelope. This both certifies the upper and constructs its diagonal attainments.
+\end{proof}
+\section{A rigidity deficit from aligned local axes}
+Let $P$ be a rank-five orthoprojector. Pick each local $Z$ axis along its one-body Bloch vector (any axis if it vanishes); sign choices do not affect the conclusion. Then $A_1=\|m\|^2$ where $A_j=\sum_{\mathrm{wt}(W)=j}|\operatorname{Tr}(PW)|^2$ in the unnormalized Pauli convention. Transverse one-body traces vanish, and $t^2\le A_4$.
+\begin{theorem}\label{def}
+For $t\in[0,1]$ every such projector satisfies
+\[
+ A_1\le 35+t^2-\frac23(1-t)^2(1+\tfrac{97}{200}t).
+ \tag{1}
+\]
+For all $t\in[0,5]$, in particular,
+\[
+ A_1\le \frac{103}{3}+\frac{101}{100}\sqrt{A_4}+\frac{49}{50}A_4.
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+The same finite certificate checks two extra properties on $[0,1]$. Every vertex polynomial not identical to $35+t^2$ lies at least $2(1-t^2)$ below it. For each of the 192 maximizing vertex pairs, its two fractional coordinates $e,o$ differ by exactly one bit $i$. Along that bit all seven other pairs have identical occupations (both full or both empty). Finally, if $m_0(t)$ is the maximizing vertex magnetization, the linear scores $m_0(t)\cdot z(x)$ of full coordinates in a parity class exceed that of its fractional coordinate by at least $2(1-t)$; for empty coordinates the reverse gap is at least $2(1-t)$. The certificate checks these affine inequalities at $0$ and $1$. These are exhaustive comparisons of explicit signed vectors, not numerical tests.
+
+Choose a vertex maximizing the functional $m\cdot m_0$ on the parity box. It is at least $\|m\|^2$ by convexity of the box. If its polynomial is not the maximum, Cauchy--Schwarz gives $\|m\|^2\le\|m_0\|^2\le F(t)-2(1-t^2)$ and (1) follows. Otherwise let $p^0$ be this maximizing vertex. Put
+$\eta=\sum_{x\notin\{e,o\}}|p_x-p_x^0|$.
+The two parity constraints imply $|p_e-p_e^0|+|p_o-p_o^0|\le\eta$. The linear score gap proves
+\[
+F(t)-A_1\ge m_0\cdot(m_0-m)\ge2(1-t)\eta .\tag{3}
+\]
+
+Vanishing $X_i$ and $Y_i$ traces means that the complex offdiagonal entries summed along bit $i$ vanish (orient every pair from bit zero to bit one). Thus
+$|P_{eo}|\le\sum_{\text{other pairs }(x,y)}|P_{xy}|\le\eta/2$.
+Indeed for an empty pair positivity of $P$ bounds $|P_{xy}|\le\sqrt{p_xp_y}\le(p_x+p_y)/2$; for a full pair positivity of $I-P$ gives the analogous bound with $1-p$. This uses the actual transverse cancellation, not just the diagonal box.
+
+The row equations of a projector are $\sum_{y\ne x}|P_{xy}|^2=p_x(1-p_x)$. Each outside row has energy at most $|p_x-p_x^0|$. Adding the two fractional row equations gives
+\[
+ p_e(1-p_e)+p_o(1-p_o)\le 2|P_{eo}|^2+\eta\le\eta^2/2+\eta.
+\]
+The vertex fractional values are $(1+t)/2,(1-t)/2$. Expanding the quadratic at those values, using total absolute deviation at most $\eta$ and sum of squared deviations at most $\eta^2$, proves
+\[
+ \tfrac12(1-t^2)\le(1+t)\eta+\tfrac32\eta^2.\tag{4}
+\]
+Set $k=97/200$. Direct substitution shows that $\eta_0=(1-t)(1+kt)/3$ has right-hand side at most the left-hand side: after dividing $1-t$ for $t<1$, the comparison is precisely
+$t(4k-2+k^2t(1-t))\le0$, since $4k-2+k^2/4<0$. Monotonicity gives $\eta\ge\eta_0$, and (3) proves (1). At $t=1$ the envelope already suffices.
+
+Expanding the right of (1) gives $103/3+(101/100)t+(49/50)t^2-(97/300)t^3$. Dropping the nonpositive cubic and using $t^2\le A_4$ proves (2) for $t\le1$. For $t\ge1$, Theorem~\ref{diag} gives $A_1\le36$ and the increasing quadratic without the cubic already exceeds $36$ at $t=1$.
+\end{proof}
+
+\section{Strengthened necessary nonclassical weight}
+\begin{corollary}
+For positive $\alpha,\beta$ and $\gamma>49\alpha/50$, every rank-five projector obeys the universal signed witness bound
+\[
+\Psi_{\alpha,\beta,\gamma}=\alpha A_1-\beta A_3-\gamma A_4
+\le V_{\alpha,\gamma}:=\frac{103\alpha}{3}
++\frac{(101\alpha/100)^2}{4(\gamma-49\alpha/50)} .
+\]
+At the four-copy rank-five Bell endpoint, every putative projector ensemble has weight strictly exceeding $1/22$ outside the union of all projectors classical on any one site.
+\end{corollary}
+\begin{proof}
+Discard $-\beta A_3\le0$, apply (2), and maximize the resulting concave quadratic in $\sqrt{A_4}\ge0$. For the endpoint choose $(\alpha,\beta,\gamma)=(100,131,514)$. Set $K=4\gamma(\alpha+\beta)/(\alpha+\beta+\gamma)$. The hypotheses of the previous joint-spin-flip-overlap-regions supplement's classical-site witness hold exactly: $0<\alpha\le\beta$, $\alpha+\beta\le\gamma\le3(\alpha+\beta)$ and $K\le4(\alpha+\beta)(2-\beta/\alpha)$. Therefore the classical-site bound is
+$U=\max(37\alpha-3\beta-K,36\alpha-4\beta-\gamma)=1988779/745$.
+The new universal bound is $V=17169803/4992$.
+At $f=5^{1/4}/2$, Bell saturation forces the ensemble mean
+$A_j^*=80\binom4j f^{4-j}(1-f)^j$. The rational interval $.74767439<f<.74767440$ (verified by fourth powering) gives
+$\Psi^*>2704.599>U+(V-U)/22$.
+If $p$ denotes weight outside the stated union, then
+$\Psi^*\le(1-p)U+pV$; the strict lower bound gives $p>1/22$. This strengthens the preceding $1/27$ necessity but does not establish impossibility of the general endpoint. Previous arbitrary/aligned pinching bounds remain valid.
+\end{proof}
+
+\paragraph{Scope and verification.}
+Prior resource reduction, Pauli Parseval and spin-flip classical-site bounds are credited. For the general weight-enumerator and sector-length frameworks see Shor--Laflamme, arXiv:quant-ph/9610040, and Wyderka--G\"uhne, arXiv:1905.06928. The diagonal polytope comparison is a finite exact certificate, and the offdiagonal cancellation uses the projector equation in a way absent from the diagonal-only relaxation. The diagonal envelope is exact for positive contractions; the aligned deficit is a proved upper bound, not claimed sharp. The new witness also bounds completely nonclassical projectors, but remains above the target itself. Targeted literature searches found general Shor--Laflamme weight enumerators and Pauli sector theory, not this specific four-qubit rank-five parity envelope and cancellation estimate; priority is provisional. No new Lean, release or external peer review. AI-assisted research.
+\end{document}

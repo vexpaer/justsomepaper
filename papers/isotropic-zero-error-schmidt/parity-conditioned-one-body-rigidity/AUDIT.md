@@ -1,0 +1,7 @@
+# Internal proof and reproducibility audit
+- The exact diagonal envelope comes from products of two parity hypersimplex slices. Every vertex pair gives a quadratic; checked both endpoints and its interior minimum if convex. 79,936 exact assertions, 88 interval-polynomial classes, 192/96/32 attaining vertex-polynomial pairs.
+- Low-parity maximizing vertices are characterized by adjacency of fraction labels, identical occupations of all other flip pairs, and the affine score gap checked at both endpoints. Nonmaximal functions have the uniform 2(1−t²) deficit.
+- Independent analytic check: alignment makes the oriented transverse sum zero, so the fractional offdiagonal modulus is at most η/2; projection row energies and both parity traces then give (1−t²)/2≤(1+t)η+3η²/2. Substitution k=97/200 is exact. Rechecked the signs and factor in the derived polynomial.
+- Independent 1,500 aligned rational projectors assembled as orthogonal, disjoint singleton or two-label unit vectors; offdiagonals at Hamming distance ≥2 ensure transverse one-body traces vanish. Exact diagonal and scalar estimates pass. These are supporting tests, not the proof.
+- Rational endpoint test: exact fourth-power interval, classical-site bound U=1988779/745, new universal bound V=17169803/4992, target >2704.599 > U+(V−U)/22. Prior threshold 1/27 strengthened. 
+- Scope: signed universal bound still above the unrestricted Bell target; no full endpoint claim. Parent O/91 provisional (23/23/18/14/8/5) unchanged, not a separate O result. No new Lean, release, Zenodo or external submission.

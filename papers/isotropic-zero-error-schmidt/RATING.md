@@ -115,3 +115,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after joint overlap regions and stronger witnesses
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New supplement](joint-spin-flip-overlap-regions/AUDIT.md) establishes the exact pointwise overlap regions for all ranks, and strengthens the necessary nonclassical weight/coherence at the four-copy rank-five Bell target by explicit integer witnesses. This is substantive structural progress, not the unrestricted endpoint or a separate O admission. Original exact regularized-law evidence remains the basis of the gate; no new Lean or external review.
+
+## 2026-12-30 reassessment after parity-conditioned one-body rigidity
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [New supplement and exact audit](parity-conditioned-one-body-rigidity/AUDIT.md) adds a universal one-body versus four-body inequality by exploiting true projection constraints, and strengthens the single-site nonclassical ensemble weight lower bound to >1/22. This is substantive partial progress rather than a separate O admission or unrestricted endpoint resolution. The original exact regularized-law and finite-resource evidence remains the O gate basis; no new Lean or external review.

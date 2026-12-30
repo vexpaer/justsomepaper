@@ -87,3 +87,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Joint overlap regions and stronger single-site coherence witnesses
 
 [Paper and exact verification](joint-spin-flip-overlap-regions/). All-rank joint overlaps fill a square (truncated for odd equal ranks in the quaternionic structure), explicit pointwise construction. With the second projector fixed, the full even/odd support is an exact Ky Fan spectral formula; first list unrestricted. Original single-site witness improves from <546 to ≤82036/151; two new integer witnesses require outside weight >1/27 and arbitrary-axis pinching coherence >1/274 (aligned >1/225). 5,584 exact assertions. Unrestricted four-copy rank-five Bell endpoint still open; no Lean, new release or external submission. O/91 unchanged.
+
+## December 30 — Parity-conditioned one-body rigidity
+
+[Paper and exact checks](parity-conditioned-one-body-rigidity/). Exact three-piece diagonal magnetization envelope at fixed product parity; actual projection row equations and transverse trace cancellation strengthen it in locally aligned axes. Universal bound A1≤103/3+(101/100)√A4+(49/50)A4, and new signed witness requires >1/22 weight outside every single-site-classical union (previous >1/27). 79,936 exact certificate assertions plus 1,500 aligned rational projector checks. General four-copy rank-five endpoint remains open; O/91 unchanged, no new Lean or release.

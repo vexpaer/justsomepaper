@@ -256,15 +256,14 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have h := congr_fun (congr_fun h1mQ2 x) x
       rw [Matrix.mul_apply] at h; rw [← h]
       refine Finset.sum_congr rfl fun z _ => ?_
-      have hxz := congr_fun (congr_fun h1mQH z) x
-      rw [Matrix.conjTranspose_apply] at hxz; rw [← hxz]
+      have hzx := congr_fun (congr_fun h1mQH x) z
+      rw [Matrix.conjTranspose_apply] at hzx; rw [← hzx]
     have hC : (∑ z : Q4, star ((1 - Q) z x) * (1 - Q) z x) =
         ((∑ z : Q4, ‖(1 - Q) z x‖ ^ 2 : ℝ) : ℂ) := by
       rw [Complex.ofReal_sum]
       refine Finset.sum_congr rfl fun z _ => by
         rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
-    rw [hxx, hC] at *
-    have hre := congrArg Complex.re (show (1 - Q) x x = ((∑ z : Q4, ‖(1 - Q) z x‖ ^ 2 : ℝ) : ℂ) by rw [hxx, hC])
+    have hre := congrArg Complex.re (hxx.trans hC)
     simp only [Matrix.sub_apply, Matrix.one_apply_eq, Complex.sub_re, Complex.one_re,
       Complex.ofReal_re] at hre
     have hnn : 0 ≤ ∑ z : Q4, ‖(1 - Q) z x‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -275,17 +274,17 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have h := congr_fun (congr_fun hQ2 x) y
       rw [Matrix.mul_apply] at h; rw [← h]
       refine Finset.sum_congr rfl fun z _ => ?_
-      have hxz := congr_fun (congr_fun hQH z) x
-      rw [Matrix.conjTranspose_apply] at hxz; rw [← hxz]
+      have hzx := congr_fun (congr_fun hQH x) z
+      rw [Matrix.conjTranspose_apply] at hzx; rw [← hzx]
     have hxx : (Q x x).re = ∑ z : Q4, ‖Q z x‖ ^ 2 := by
       have h := congr_fun (congr_fun hQ2 x) x
       rw [Matrix.mul_apply] at h
       have h1 : Q x x = ((∑ z : Q4, ‖Q z x‖ ^ 2 : ℝ) : ℂ) := by
         rw [← h, Complex.ofReal_sum]
         refine Finset.sum_congr rfl fun z _ => ?_
-        have hxz := congr_fun (congr_fun hQH z) x
-        rw [Matrix.conjTranspose_apply] at hxz
-        rw [← hxz, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+        have hzx := congr_fun (congr_fun hQH x) z
+        rw [Matrix.conjTranspose_apply] at hzx
+        rw [← hzx, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
       rw [h1, Complex.ofReal_re]
     have hyy : (Q y y).re = ∑ z : Q4, ‖Q z y‖ ^ 2 := by
       have h := congr_fun (congr_fun hQ2 y) y
@@ -293,9 +292,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       have h1 : Q y y = ((∑ z : Q4, ‖Q z y‖ ^ 2 : ℝ) : ℂ) := by
         rw [← h, Complex.ofReal_sum]
         refine Finset.sum_congr rfl fun z _ => ?_
-        have hyz := congr_fun (congr_fun hQH z) y
-        rw [Matrix.conjTranspose_apply] at hyz
-        rw [← hyz, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+        have hzy := congr_fun (congr_fun hQH y) z
+        rw [Matrix.conjTranspose_apply] at hzy
+        rw [← hzy, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
       rw [h1, Complex.ofReal_re]
     rw [hxy, hxx, hyy]
     have h1 : ‖∑ z : Q4, star (Q z x) * Q z y‖ ≤ ∑ z : Q4, ‖Q z x‖ * ‖Q z y‖ := by
@@ -305,7 +304,9 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
             Finset.sum_congr rfl fun z _ => by rw [norm_mul, norm_star]
     have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun z => ‖Q z x‖) (fun z => ‖Q z y‖)
     have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-    simpa [sq] using le_trans hsq h2
+    have hsq' : ‖∑ z : Q4, star (Q z x) * Q z y‖ ^ 2 ≤ (∑ z : Q4, ‖Q z x‖ * ‖Q z y‖) ^ 2 := by
+      simpa [sq] using hsq
+    exact le_trans hsq' h2
   -- Traces of blocks of `Q`: `q00 = 4 - δ`, `q11 + q22 + q33 = δ`, `q33 ≤ pm = h - δ`
   set q00 : ℝ := ∑ x ∈ Finset.univ.filter (fun x : Q4 => isCore x = true), (Q x x).re
   set q11 : ℝ := ∑ x ∈ Finset.univ.filter (fun x : Q4 => isBlk01 x = true), (Q x x).re
@@ -326,13 +327,18 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
     have h4 : (Q.trace).re = 4 := by rw [hQtr]; rfl
     rw [Matrix.trace, Complex.re_sum] at h4
+    simp only [Matrix.diag_apply] at h4
     have hpart : ∑ x : Q4, (Q x x).re = q00 + q11 + q22 + q33 := by
       dsimp only [q00, q11, q22, q33]
       simp only [Finset.sum_filter]
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun x _ => ?_
       simp only [isCore, isBlk01, isBlk10, isBlk11]
-      cases x 0 <;> cases x 1 <;> simp
+      have hquad : ∀ (a b : Bool) (r : ℝ), r =
+          (if (!a && !b) = true then r else 0) + (if (!a && b) = true then r else 0) +
+          (if (a && !b) = true then r else 0) + (if (a && b) = true then r else 0) := by
+        intro a b r; cases a <;> cases b <;> simp
+      exact hquad (x 0) (x 1) (Q x x).re
     linarith
   have hq_ext_sum : q11 + q22 + q33 = δ := by linarith [hq00_eq, hq_sum]
   have hq11_nn : 0 ≤ q11 := Finset.sum_nonneg fun x _ => (hQ_diag_nn x).1
@@ -358,7 +364,11 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
       simp only [isCore, isBlk01, isBlk10, isBlk11, Bool.and_eq_true, Bool.not_eq_true'] at hc ⊢
       simp [hc.1, hc.2, hv0]
     · simp only [isCore, isBlk01, isBlk10, isBlk11] at hc ⊢
-      cases hx0 : x 0 <;> cases hx1 : x 1 <;> simp_all
+      have htri : ∀ (a b : Bool) (r : ℝ), ¬(!a && !b) = true →
+          (if (!a && b) = true then r else 0) + (if (a && !b) = true then r else 0) +
+          (if (a && b) = true then r else 0) = r := by
+        intro a b r h; cases a <;> cases b <;> simp_all
+      exact htri (x 0) (x 1) (‖v x‖ ^ 2) hc
   have hpm_decomp : pm = q33 + r3 := by
     have hP_eq : P = Q + R := by dsimp only [Q]; abel
     have htr : ((P * cornerPmm).trace).re =
@@ -471,7 +481,7 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
           rw [Matrix.conjTranspose_apply] at hyx
           rw [← hyx, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
         rw [hC, Complex.ofReal_re]
-      · simp [hx]
+      · simp only [hx, ↓reduceIte, Finset.sum_const_zero]
     have hLHS : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = δ := by
       have h1 : ∑ x : Q4, (if !isCore x = true then (Q x x).re else 0) = q11 + q22 + q33 := by
         dsimp only [q11, q22, q33]; simp only [Finset.sum_filter]
@@ -1225,9 +1235,16 @@ theorem thm1_parity_resolved_corner_bounds (P : M4)
         nlinarith [h1, hq33_le_pm, hδ_nn]
       have hexp : (T * spinFlipN 4 T).trace =
           (Xmat * spinFlipN 4 Xmat).trace - 2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace := by
-        have hsf_sub : spinFlipN 4 T = spinFlipN 4 Xmat - spinFlipN 4 Amat := by
-          rw [hT_sub, spinFlipN_sub]
-        rw [hT_sub, hsf_sub, trace_sub_mul_sub, hAA0, hXA_eq, hAX_eq]; ring
+        have hgen : ∀ (M1 M2 M3 M4' : M4),
+            M1 = M2 - M3 →
+            (M3 * spinFlipN 4 M3).trace = 0 →
+            (M2 * spinFlipN 4 M3).trace = (M3 * spinFlipN 4 M2).trace →
+            (M3 * spinFlipN 4 M2).trace = (M3 * spinFlipN 4 M4').trace →
+            (M1 * spinFlipN 4 M1).trace =
+              (M2 * spinFlipN 4 M2).trace - 2 * (M3 * spinFlipN 4 M4').trace := by
+          intro M1 M2 M3 M4' h1 h2 h3 h4
+          rw [h1, spinFlipN_sub, trace_sub_mul_sub, h2, h3, h4]; ring
+        exact hgen T Xmat Amat (G3ᴴ * G3) hT_sub hAA0 hXA_eq hAX_eq
       rw [hexp, Complex.sub_re]
       have h2re : (2 * (Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re =
           2 * ((Amat * spinFlipN 4 (G3ᴴ * G3)).trace).re := by simp [Complex.mul_re]

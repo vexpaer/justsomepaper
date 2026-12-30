@@ -674,23 +674,25 @@ private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [Part
       by_cases hxy : a = x ∧ b = y
       · rcases hxy with ⟨rfl, rfl⟩
         simp only [and_self, ↓reduceIte]
-        have hzero : pathEdgeCount (b :: tail) a b = 0 := by
-          have hgt : ∀ z ∈ b :: tail, a < z := by
-            intro z hz
-            cases List.mem_cons.mp hz with
-            | inl h => rw [h]; exact hab
-            | inr h => exact lt_trans hab (isEdgePath_lt_all htail z h)
-          clear ih hab
-          induction tail generalizing b with
-          | nil => rfl
+        have hzero : ∀ (b' : α) (t : List α),
+            IsEdgePath (· < ·) (b' :: t) → (∀ z ∈ b' :: t, a < z) →
+            pathEdgeCount (b' :: t) a b = 0 := by
+          intro b' t
+          induction t generalizing b' with
+          | nil => intro _ _; rfl
           | cons c t iht =>
-            rcases htail with ⟨_, hrest⟩
+            intro hpt hgt
+            rcases hpt with ⟨_, hrest⟩
             unfold pathEdgeCount
-            have hbx : b ≠ a := ne_of_gt (hgt b List.mem_cons_self)
+            have hbx : b' ≠ a := ne_of_gt (hgt b' List.mem_cons_self)
             simp only [hbx, false_and, ↓reduceIte, zero_add]
-            exact iht c hrest (fun z hz => hgt z (List.mem_cons_of_mem b hz))
-        rw [hzero]
-        simp
+            exact iht c hrest (fun z hz => hgt z (List.mem_cons_of_mem b' hz))
+        have hgt : ∀ z ∈ b :: tail, a < z := by
+          intro z hz
+          cases List.mem_cons.mp hz with
+          | inl h => rw [h]; exact hab
+          | inr h => exact lt_trans hab (isEdgePath_lt_all htail z h)
+        rw [hzero b tail htail hgt]
       · simp only [hxy, ↓reduceIte, zero_add]
         exact ih htail x y
 
@@ -1500,7 +1502,6 @@ theorem coset_union_avg_kernel_eq_and_fw {n : ℕ}
           push_cast
           rw [hN_def, mul_assoc (subgroupOrder d V : ℂ), hch2']
           field_simp [hD', ht', hmV', hch', hN1']
-          ring
         · have ht_eq1 : t = 1 := by omega
           simp only [ht_eq1]
           simp
@@ -3107,7 +3108,8 @@ private lemma isoStateZ_isSchmidtNumberLe_one {d : ℕ} [NeZero d] (hd : 2 ≤ d
         Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Prod.mk.injEq, e.injective.eq_iff]
       by_cases hp : p1 = p2 <;> by_cases hq : q1 = q2 <;>
         by_cases h1 : p1 = q1 <;> by_cases h2 : p2 = q2 <;>
-        simp [hp, hq, h1, h2] <;> (push_cast; ring)
+        simp [hp, hq, h1, h2, Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_one,
+          Complex.ofReal_pow] <;> ring
     rw [← hIso, hEntry]
     simp [Matrix.sum_apply, Matrix.smul_apply, pureState, vecOfMat]
 
@@ -3463,7 +3465,7 @@ private lemma prodIsoState_converse_active {n k : ℕ}
       exact (Fintype.prod_sum (fun (i : A) (c : ZMod (d i.1)) =>
         ∑ a : ZMod (d i.1), isoStateZ (d i.1) (F i.1) (c, c) (a, a))).symm
     rw [hprod_sum, Finset.prod_congr rfl fun i _ => isoStateZ_bell_overlap (hd i.1) (F i.1)]
-    exact Complex.ofReal_prod.symm
+    rw [Complex.ofReal_prod]
   have hth := unconditional_terhal_horodecki_mixed D_A k hDA_pos ρA_fin hschA_fin
   rw [htr_fin, hbell_fin] at hth
   simp only [Complex.ofReal_re, Complex.one_re, mul_one] at hth

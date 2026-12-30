@@ -97,7 +97,7 @@ private lemma pauli1_alt_parseval (x₁ y₁ x₂ y₂ : Fin 2) :
       star (pauli1Entry a x₁ y₁) * pauli1Entry a x₂ y₂ =
     -2 * pauli1Entry 2 y₁ x₂ * pauli1Entry 2 x₁ y₂ := by
   fin_cases x₁ <;> fin_cases y₁ <;> fin_cases x₂ <;> fin_cases y₂ <;>
-    simp [Fin.sum_univ_four, pauli1Entry] <;> ring
+    simp [Fin.sum_univ_four, pauli1Entry, Complex.I_sq] <;> ring
 
 private lemma pauli1_star_Y (i j : Fin 2) :
     star (pauli1Entry 2 i j) = -pauli1Entry 2 i j := by
@@ -119,8 +119,12 @@ private lemma pauli3_star_Y (x y : Fin 3 → Fin 2) :
 
 private lemma pauli3_Y_transpose (x y : Fin 3 → Fin 2) :
     pauli3Entry (fun _ => 2) y x = -pauli3Entry (fun _ => 2) x y := by
-  simp only [pauli3Entry, pauli1_Y_transpose, Finset.prod_neg, Finset.card_univ, Fintype.card_fin]
-  norm_num
+  unfold pauli3Entry
+  have h : ∀ k : Fin 3, pauli1Entry 2 (y k) (x k) = -pauli1Entry 2 (x k) (y k) :=
+    fun k => pauli1_Y_transpose (x k) (y k)
+  simp_rw [h]
+  simp only [Finset.prod_neg, Finset.card_univ, Fintype.card_fin]
+  ring
 
 private lemma pauli3_parseval_kernel (x₁ y₁ x₂ y₂ : Fin 3 → Fin 2) :
     ∑ σ : Fin 3 → Fin 4, star (pauli3Entry σ x₁ y₁) * pauli3Entry σ x₂ y₂ =
@@ -149,9 +153,6 @@ private lemma neg_one_pow_wt3 (σ : Fin 3 → Fin 4) :
     ((-1 : ℂ) ^ wt3 σ) = ∏ k : Fin 3, if σ k = 0 then (1 : ℂ) else -1 := by
   unfold wt3
   rw [Finset.prod_ite, Finset.prod_const_one, one_mul, Finset.prod_const]
-  congr 1
-  ext k
-  simp
 
 private lemma pauli3_alt_parseval_kernel (x₁ y₁ x₂ y₂ : Fin 3 → Fin 2) :
     ∑ σ : Fin 3 → Fin 4, ((-1 : ℂ) ^ wt3 σ) *
@@ -229,7 +230,13 @@ theorem pauli3_parseval_and_spinflip_parity
               v₁ x₁ * star (u₁ y₁) * star (v₂ x₂) * u₂ y₂ * 8 else 0 else 0) =
           v₁ x₁ * star (u₁ y₁) * star (v₂ x₁) * u₂ y₁ * 8 := by
         intro x₁ y₁
-        simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+        rw [Finset.sum_eq_single x₁]
+        · rw [Finset.sum_eq_single y₁]
+          · simp
+          · intro y₂ _ hy₂; simp [Ne.symm hy₂]
+          · intro h; exact absurd (Finset.mem_univ _) h
+        · intro x₂ _ hx₂; simp [Ne.symm hx₂]
+        · intro h; exact absurd (Finset.mem_univ _) h
       simp_rw [hinner]
       simp only [Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl; intro x₁ _
@@ -301,10 +308,10 @@ private lemma star_trPauli3_mul_trPauli3 (u₁ v₁ u₂ v₂ : (Fin 3 → Fin 2
   ring
 
 private lemma star_mul_self_eq (z : ℂ) : star z * z = (‖z‖ ^ 2 : ℂ) := by
-  rw [mul_comm, Complex.star_def, Complex.mul_conj, Complex.sq_norm, Complex.ofReal_pow]
+  rw [mul_comm, Complex.star_def, Complex.mul_conj, ← Complex.sq_norm, Complex.ofReal_pow]
 
 private lemma mul_star_self_eq (z : ℂ) : z * star z = (‖z‖ ^ 2 : ℂ) := by
-  rw [Complex.star_def, Complex.mul_conj, Complex.sq_norm, Complex.ofReal_pow]
+  rw [Complex.star_def, Complex.mul_conj, ← Complex.sq_norm, Complex.ofReal_pow]
 
 private lemma star_mul_self_re (z : ℂ) : (star z * z).re = ‖z‖ ^ 2 := by
   rw [mul_comm, Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.sq_norm]
@@ -381,7 +388,7 @@ private lemma spinFlip3_ortho_self (v : (Fin 3 → Fin 2) → ℂ) :
     apply Finset.sum_congr rfl; intro x _
     rw [← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl; intro y _
-    conv_lhs => rw [pauli3_Y_transpose]
+    rw [pauli3_Y_transpose x y]
     ring
   have h2 : (2 : ℂ) * (∑ x, ∑ y, star (v x) * (pauli3Entry (fun _ => 2) x y * star (v y))) = 0 := by
     linear_combination hneg
@@ -538,17 +545,9 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
       rw [← Finset.prod_mul_distrib]
       apply Finset.prod_congr rfl; intro k _
       cases ε k <;> cases δ₁ k <;> cases δ₂ k <;> simp
-    calc
-      star (v (swapMask δ₁ y x)) * star (u (swapMask δ₁ x y)) *
-          (∏ k, if ε k && δ₁ k then (-1 : ℂ) else 1) * (1 / 8 : ℂ) *
-        ((1 / 8 : ℂ) * ((∏ k, if ε k && δ₂ k then (-1 : ℂ) else 1) *
-          (u (swapMask δ₂ x y) * v (swapMask δ₂ y x))))
-        = (1 / 64 : ℂ) * (((∏ k, if ε k && δ₁ k then (-1 : ℂ) else 1) *
-            (∏ k, if ε k && δ₂ k then (-1 : ℂ) else 1)) *
-            (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
-              (u (swapMask δ₂ x y) * v (swapMask δ₂ y x)))) := by
-          simp only [star_mul']; ring
-      _ = _ := by rw [hxor_prod]
+    rw [← hxor_prod]
+    simp only [star_mul']
+    ring
   simp_rw [hstep1, ← Finset.mul_sum]
   have hreidx : ∀ (δ₁ δ₂ : Fin 3 → Bool),
       ∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2,
@@ -794,7 +793,7 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
             x₁ = y₁ ∧ x₂ = y₂ := by
           constructor
           · rintro ⟨⟨hx, hy⟩, hall⟩
-            constructor <;> ext m <;> by_cases hm : m = k0
+            constructor <;> (funext m; by_cases hm : m = k0)
             · subst hm; exact hx
             · exact (hall m hm).1
             · subst hm; exact hy
@@ -813,7 +812,8 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
               if_neg (fun h => hA1 (hiff1.mpr h).1), if_neg (fun h => hA2 (hiff2.mpr h).1)]; ring
         · rw [if_neg hB, if_neg (fun h => hB (hiff1.mpr h).2), if_neg (fun h => hB (hiff2.mpr h).2)]
           ring
-      simp_rw [hpt, Finset.sum_sub_distrib]
+      simp_rw [hpt]
+      simp only [Finset.sum_sub_distrib]
     rw [hsplit]
     congr 1
     · simp only [ite_and]
@@ -835,8 +835,13 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
           intro y₁
           rw [Finset.sum_comm]
           apply Finset.sum_congr rfl; intro x₂ _
-          simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, star_mul']
-          ring
+          rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) x₂ y₁)]
+          · rw [Finset.sum_eq_single (swapMask (fun k => decide (k ≠ k0)) y₁ x₂)]
+            · simp only [↓reduceIte, star_mul']; ring
+            · intro y₂ _ hy₂; simp [hy₂]
+            · intro h; exact absurd (Finset.mem_univ _) h
+          · intro x₁ _ hx₁; simp [hx₁]
+          · intro h; exact absurd (Finset.mem_univ _) h
         simp_rw [h1, ← Finset.mul_sum]
       exact hcoll
     · simp only [ite_and, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
@@ -874,9 +879,12 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
       simp
   unfold swapSectorProb
   rw [hfilter, Finset.sum_singleton]
-  have hcomplex : (∑ x, ∑ y, (‖swapProj u v (fun _ => true) x y‖ ^ 2 : ℂ)) =
-      (‖ip3 u (spinFlip3 v)‖ ^ 2 : ℂ) / 8 := by
-    rw [swapProj_norm_sq_eq]
+  have hcomplex : (∑ x, ∑ y, ((‖swapProj u v (fun _ => true) x y‖ ^ 2 : ℝ) : ℂ)) =
+      ((‖ip3 u (spinFlip3 v)‖ ^ 2 / 8 : ℝ) : ℂ) := by
+    have hlhs : (∑ x, ∑ y, ((‖swapProj u v (fun _ => true) x y‖ ^ 2 : ℝ) : ℂ)) =
+        ∑ x, ∑ y, (‖swapProj u v (fun _ => true) x y‖ ^ 2 : ℂ) := by
+      simp only [Complex.ofReal_pow]
+    rw [hlhs, swapProj_norm_sq_eq]
     have hcoeff : ∀ (δ : Fin 3 → Bool),
         (∏ k : Fin 3, if true && δ k then (-1 : ℂ) else 1) =
         ∏ k : Fin 3, if δ k then (-1 : ℂ) else 1 := by
@@ -939,7 +947,7 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
             apply Finset.sum_congr rfl; intro y₁ _
             rw [Finset.sum_eq_single (swapMask δ x₁ y₁)]
             · rw [Finset.sum_eq_single (swapMask δ y₁ x₁)]
-              · simp only [↓reduceIte, mul_one]; ring
+              · simp only [and_self, ↓reduceIte, mul_one]; ring
               · intro y₂ _ hy₂; simp [hy₂]
               · intro h; exact absurd (Finset.mem_univ _) h
             · intro x₂ _ hx₂; simp [hx₂]
@@ -963,11 +971,26 @@ private lemma swapProj_allTrue_eq_tau (u v : (Fin 3 → Fin 2) → ℂ) :
             simp_rw [h3]
         _ = ip3 u (spinFlip3 v) * star (ip3 u (spinFlip3 v)) := by
             unfold ip3 spinFlip3
-            simp only [star_sum, star_mul', star_star, Finset.sum_mul, Finset.mul_sum]
+            have hL : (∑ x₁, star (u x₁) * ∑ y₁, pauli3Entry (fun _ => 2) x₁ y₁ * star (v y₁)) =
+                ∑ x₁, ∑ y₁, star (u x₁) * (pauli3Entry (fun _ => 2) x₁ y₁ * star (v y₁)) := by
+              apply Finset.sum_congr rfl; intro x₁ _; rw [Finset.mul_sum]
+            have hR : star (∑ x₂, star (u x₂) * ∑ y₂, pauli3Entry (fun _ => 2) x₂ y₂ * star (v y₂)) =
+                ∑ x₂, ∑ y₂, u x₂ * (v y₂ * star (pauli3Entry (fun _ => 2) x₂ y₂)) := by
+              simp only [star_sum, star_mul', star_star]
+              apply Finset.sum_congr rfl; intro x₂ _
+              rw [Finset.sum_mul]
+              apply Finset.sum_congr rfl; intro y₂ _; ring
+            rw [hL, hR]
+            symm
+            rw [Finset.sum_mul]
             apply Finset.sum_congr rfl; intro x₁ _
+            rw [Finset.sum_mul]
             apply Finset.sum_congr rfl; intro y₁ _
+            rw [Finset.mul_sum]
             apply Finset.sum_congr rfl; intro x₂ _
+            rw [Finset.mul_sum]
             apply Finset.sum_congr rfl; intro y₂ _
+            simp only [star_mul']
             ring
         _ = (‖ip3 u (spinFlip3 v)‖ ^ 2 : ℂ) := mul_star_self_eq (ip3 u (spinFlip3 v))
     have hcomplex_rhs : (1 / 8 : ℂ) * (‖ip3 u (spinFlip3 v)‖ ^ 2 : ℂ) =
@@ -999,7 +1022,7 @@ theorem lemma1_transition_sector_bounds
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, wt3,
         Finset.card_eq_zero, Finset.filter_eq_empty_iff, not_not]
       constructor
-      · intro h; ext k; exact h trivial
+      · intro h; funext k; exact h trivial
       · rintro rfl k _; rfl
     unfold sectorLen3
     rw [hf0, Finset.sum_singleton]
@@ -1107,7 +1130,7 @@ theorem lemma1_transition_sector_bounds
             (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
           rw [Finset.mul_sum]
           apply Finset.sum_congr rfl; intro ε _
-          rw [Finset.mul_sum, Finset.mul_sum]
+          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
           apply Finset.sum_congr rfl; intro δ _; ring
       _ = (1 / 8 : ℂ) * ∑ δ, (∑ ε, c ε * ∏ k, if ε k && δ k then (-1 : ℂ) else 1) *
             (∑ x, ∑ y, star (u x * v y) * (u (swapMask δ x y) * v (swapMask δ y x))) := by
@@ -1212,8 +1235,16 @@ theorem lemma1_transition_sector_bounds
             rw [hk0]; exact Finset.mem_singleton_self k0
           have hne0 : σ k0 ≠ 0 := (Finset.mem_filter.mp hk0_mem).2
           refine ⟨k0, σ k0, ?_, ?_⟩
-          · fin_cases h : σ k0 <;> simp_all
-          · ext k
+          · have hfin := (σ k0).isLt
+            have h0 : (σ k0).val ≠ 0 := fun h => hne0 (Fin.ext h)
+            rcases eq_or_ne (σ k0) 1 with h1 | h1
+            · exact Or.inl h1
+            · have h1' : (σ k0).val ≠ 1 := fun h => h1 (Fin.ext h)
+              rcases eq_or_ne (σ k0) 2 with h2 | h2
+              · exact Or.inr (Or.inl h2)
+              · have h2' : (σ k0).val ≠ 2 := fun h => h2 (Fin.ext h)
+                right; right; ext; omega
+          · funext k
             by_cases hk : k = k0
             · subst hk; simp
             · rw [if_neg hk]
@@ -1433,7 +1464,7 @@ theorem lemma1_sharp_example_000 :
             · exact Or.inr (Or.inl h2)
             · have h2' : (σ k0).val ≠ 2 := fun h => h2 (Fin.ext h)
               right; right; ext; omega
-        · ext k
+        · funext k
           by_cases hk : k = k0
           · subst hk; simp
           · rw [if_neg hk]
@@ -1459,6 +1490,7 @@ theorem lemma1_sharp_example_000 :
       simp_rw [hk]
       simp
     · intro k₁ _ k₂ _ hne
+      dsimp [Function.onFun]
       rw [Finset.disjoint_left]
       intro σ h1 h2
       rcases Finset.mem_image.mp h1 with ⟨a₁, ha₁, rfl⟩
@@ -1932,8 +1964,10 @@ theorem rank_dependent_rational_endpoint_tests
       linarith
     have hK_pos : 0 < K_val := by dsimp [K_val, M_val, L_val]; norm_num
     have hV0_le : V0 ≤ V0_end := by
+      have h1 : ((r : ℝ) - 1) * x ≤ ((r : ℝ) - 1) * (1 / k) :=
+        mul_le_mul_of_nonneg_left hxk hV0_mono
       dsimp [V0, V0_end]
-      nlinarith [hxk, hV0_mono, hK_pos]
+      nlinarith [h1, hK_pos]
     have hV0_nn : 0 ≤ V0 := by
       dsimp [V0, L_val, M_val, K_val]
       nlinarith [hx0, hV0_mono]
@@ -1945,7 +1979,8 @@ theorem rank_dependent_rational_endpoint_tests
     have hsq_le : (2 * Real.sqrt (x * V0)) ^ 2 ≤ (2980 - 29 - Cr * x) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (mul_nonneg hx0 hV0_nn)]
       have hd2 : d_end ^ 2 ≤ (2980 - 29 - Cr * x) ^ 2 := by nlinarith
-      linarith
+      have h2sq : (2 : ℝ) ^ 2 * (x * V0) = 4 * (x * V0) := by ring
+      linarith [h2sq, hxV_le, hsq_end, hd2]
     have hl_nn : 0 ≤ 2 * Real.sqrt (x * V0) := by nlinarith [Real.sqrt_nonneg (x * V0)]
     nlinarith
   rcases hr with rfl | rfl | rfl | rfl

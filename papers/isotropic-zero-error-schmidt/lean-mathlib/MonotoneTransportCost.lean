@@ -88,9 +88,16 @@ private lemma coherenceQ_ge_one {n : ℕ} (d : Fin n → ℕ) (r : Fin n → ℝ
     (hd : ∀ i, 1 ≤ d i) (hr : ∀ i, 0 ≤ r i) :
     1 ≤ coherenceQ d r := by
   unfold coherenceQ
-  refine Finset.one_le_prod fun i _ => ?_
-  have hdi : (1 : ℝ) ≤ (d i : ℝ) := by exact_mod_cast hd i
-  nlinarith [hr i]
+  have hterm : ∀ i : Fin n, 1 ≤ 1 + ((d i : ℝ) - 1) * r i := fun i => by
+    have hdi : (1 : ℝ) ≤ (d i : ℝ) := by exact_mod_cast hd i
+    nlinarith [hr i]
+  suffices h : ∀ s : Finset (Fin n), 1 ≤ ∏ i ∈ s, (1 + ((d i : ℝ) - 1) * r i) from h Finset.univ
+  intro s
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a t ha ih =>
+    rw [Finset.prod_insert ha]
+    exact one_le_mul_of_one_le_of_one_le (hterm a) ih
 
 private lemma card_prodGroup {n : ℕ} (d : Fin n → ℕ) [∀ i, NeZero (d i)] :
     Fintype.card (ProdGroup d) = prodDim d := by
@@ -188,7 +195,7 @@ theorem coherenceKernel_trace_and_allOnes_quadForm {n : ℕ}
         ∑ y : ProdGroup d, (∏ i : Fin n, if x i = y i then (1 : ℂ) else (r i : ℂ)) =
           (coherenceQ d r : ℂ) := by
       intro x
-      rw [← Fintype.prod_sum]
+      rw [← Fintype.prod_sum (fun i (y : ZMod (d i)) => if x i = y then (1 : ℂ) else (r i : ℂ))]
       unfold coherenceQ
       push_cast
       refine Finset.prod_congr rfl fun i _ => ?_
@@ -206,8 +213,9 @@ theorem coherenceKernel_trace_and_allOnes_quadForm {n : ℕ}
       have hdi : 1 ≤ d i := hd i
       rw [Nat.cast_sub hdi, Nat.cast_one]
     simp only [coherenceKernel]
-    simp_rw [← Finset.mul_sum, hrow, Finset.sum_const, Finset.card_univ,
-      card_prodGroup, nsmul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hD, one_mul]
+    simp_rw [← Finset.mul_sum, hrow]
+    simp only [Finset.sum_const, Finset.card_univ, card_prodGroup, nsmul_eq_mul,
+      ← mul_assoc, mul_inv_cancel₀ hD, one_mul]
 
 /-- 2. Cauchy–Schwarz lower bound: `HasFactorWidthLe k (coherenceKernel d r) → Q ≤ k`. -/
 theorem coherenceKernel_factorWidth_lower {n k : ℕ}
@@ -223,7 +231,8 @@ theorem coherenceKernel_factorWidth_lower {n k : ℕ}
     rcases hsupp j with ⟨s, hs, hv⟩
     have hsum : ∑ x : ProdGroup d, ∑ y : ProdGroup d, pureState (v j) x y =
         (∑ x : ProdGroup d, v j x) * star (∑ y : ProdGroup d, v j y) := by
-      simp only [pureState, Finset.sum_mul, Finset.mul_sum, star_sum]
+      rw [star_sum, Finset.sum_mul_sum]
+      rfl
     have hre_lhs : (∑ x : ProdGroup d, ∑ y : ProdGroup d, pureState (v j) x y).re =
         ‖∑ x ∈ s, v j x‖ ^ 2 := by
       rw [hsum]
@@ -231,7 +240,7 @@ theorem coherenceKernel_factorWidth_lower {n k : ℕ}
           ‖∑ x : ProdGroup d, v j x‖ ^ 2 := by
         rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
       rw [hnorm]
-      congr 1
+      congr 2
       symm
       exact Finset.sum_subset (Finset.subset_univ s) fun x _ hx => hv x hx
     have hre_rhs : (Matrix.trace (pureState (v j))).re = ∑ x ∈ s, ‖v j x‖ ^ 2 := by
@@ -262,21 +271,25 @@ theorem coherenceKernel_factorWidth_lower {n k : ℕ}
     have h1 : coherenceQ d r =
         (∑ x : ProdGroup d, ∑ y : ProdGroup d, coherenceKernel d r x y).re := by
       rw [hquad, Complex.ofReal_re]
-    rw [h1, hK]
-    simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
-    rw [Finset.sum_comm]
-    simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [Finset.sum_comm]
-    simp only [Complex.re_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← Finset.mul_sum, ← Finset.mul_sum]
-    simp [Complex.mul_re]
+    have h2 : (∑ x : ProdGroup d, ∑ y : ProdGroup d,
+        (∑ j : Fin m, ((w j : ℝ) : ℂ) • pureState (v j)) x y) =
+        ∑ j : Fin m, ((w j : ℝ) : ℂ) *
+          (∑ x : ProdGroup d, ∑ y : ProdGroup d, pureState (v j) x y) := by
+      simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+      trans (∑ x : ProdGroup d, ∑ j : Fin m,
+          ∑ y : ProdGroup d, ((w j : ℝ) : ℂ) * pureState (v j) x y)
+      · exact Finset.sum_congr rfl fun x _ => Finset.sum_comm
+      · rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        simp_rw [← Finset.mul_sum]
+    rw [h1, hK, h2, Complex.re_sum]
+    refine Finset.sum_congr rfl fun j _ => by simp [Complex.mul_re]
   have htr_eq : (1 : ℝ) = ∑ j : Fin m, w j * (Matrix.trace (pureState (v j))).re := by
     have h1 : (1 : ℝ) = (Matrix.trace (coherenceKernel d r)).re := by rw [htr]; simp
-    rw [h1, hK]
-    simp only [map_sum, map_smul, smul_eq_mul, Complex.re_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    simp [Complex.mul_re]
+    rw [h1, hK, Matrix.trace_sum, Complex.re_sum]
+    refine Finset.sum_congr rfl fun j _ => by
+      rw [Matrix.trace_smul, smul_eq_mul]
+      simp [Complex.mul_re]
   calc coherenceQ d r
       = ∑ j : Fin m, w j * (∑ x : ProdGroup d, ∑ y : ProdGroup d, pureState (v j) x y).re := hQ_eq
     _ ≤ ∑ j : Fin m, w j * ((k : ℝ) * (Matrix.trace (pureState (v j))).re) :=
@@ -394,7 +407,7 @@ theorem bernoulliLaw_props_and_autocorrelation {n : ℕ}
       rw [Finset.prod_union hdisj, mul_assoc]
       congr 2
       have hcompl : (suppX ∪ T)ᶜ = suppXᶜ \ T := by
-        ext i; simp [not_or]
+        ext i; simp
       rw [hcompl]
     rw [Finset.sum_congr rfl hfactor, ← Finset.mul_sum, ← Finset.prod_add]
     have hone : ∏ i ∈ suppXᶜ, (r i + (1 - r i)) = 1 :=
@@ -433,7 +446,9 @@ theorem monotoneCoupling_marginals {n : ℕ}
     unfold tiltedProb
     rw [le_div_iff₀ (hden_pos i)]
     have hdi : (1 : ℝ) ≤ (d i : ℝ) := by exact_mod_cast hd i
-    nlinarith [(hr i).1, (hr i).2]
+    have hnonneg : 0 ≤ ((d i : ℝ) - 1) * r i * (1 - r i) :=
+      mul_nonneg (mul_nonneg (sub_nonneg.mpr hdi) (hr i).1) (sub_nonneg.mpr (hr i).2)
+    linarith
   have hq_le : ∀ i : Fin n, tiltedProb (d i) (r i) ≤ 1 := fun i => by
     unfold tiltedProb
     rw [div_le_one (hden_pos i)]
@@ -490,9 +505,9 @@ theorem monotoneCoupling_marginals {n : ℕ}
         intro i hi hT'
         exact (Finset.mem_compl.mp (Finset.mem_powerset.mp hT hT')) hi
       unfold monotoneCoupling
-      rw [if_pos Finset.subset_union_left, Finset.union_sdiff_cancel_left hdisj, mul_assoc]
+      simp only [Finset.subset_union_left, ↓reduceIte, Finset.union_sdiff_cancel_left hdisj, mul_assoc]
       congr 2
-      have hcompl : (V ∪ T)ᶜ = Vᶜ \ T := by ext i; simp [not_or]
+      have hcompl : (V ∪ T)ᶜ = Vᶜ \ T := by ext i; simp
       rw [hcompl]
     rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← Finset.prod_add]
     unfold bernoulliLaw
@@ -506,10 +521,10 @@ theorem monotoneCoupling_marginals {n : ℕ}
       rw [← Finset.sum_subset (Finset.subset_univ W.powerset)]
       · refine Finset.sum_congr rfl fun V hV => ?_
         unfold monotoneCoupling
-        rw [if_pos (Finset.mem_powerset.mp hV)]
+        simp only [Finset.mem_powerset.mp hV, ↓reduceIte]
       · intro V _ hV
         unfold monotoneCoupling
-        rw [if_neg (fun h => hV (Finset.mem_powerset.mpr h))]
+        simp only [show ¬(V ⊆ W) from fun h => hV (Finset.mem_powerset.mpr h), ↓reduceIte]
     rw [hsum, ← Finset.sum_mul, ← Finset.prod_add]
     have h1 : ∏ i ∈ W, (r i + (tiltedProb (d i) (r i) - r i)) =
         ∏ i ∈ W, tiltedProb (d i) (r i) :=
@@ -519,9 +534,10 @@ theorem monotoneCoupling_marginals {n : ℕ}
         1 - tiltedProb (d i) (r i) = (1 - r i) / (1 + ((d i : ℝ) - 1) * r i) := fun i => by
       unfold tiltedProb
       have hne : 1 + ((d i : ℝ) - 1) * r i ≠ 0 := ne_of_gt (hden_pos i)
-      field_simp [hne]
-      ring
-    simp_rw [tiltedProb, hq_id, Finset.prod_div_distrib, Finset.prod_mul_distrib]
+      rw [one_sub_div hne]
+      congr 1; ring
+    rw [Finset.prod_congr rfl fun i _ => hq_id i]
+    simp_rw [tiltedProb, Finset.prod_div_distrib, Finset.prod_mul_distrib]
     unfold tiltedLaw subgroupOrder bernoulliLaw coherenceQ
     rw [Nat.cast_prod]
     have hQ_split :
@@ -548,7 +564,27 @@ private lemma sum_netFlow_eq_zero {α : Type*} [Fintype α] (f : α → α → �
   rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
   exact sub_self _
 
+private def IsEdgePath {α : Type*} (R : α → α → Prop) : List α → Prop
+  | [] => True
+  | [_] => True
+  | a :: b :: rest => R a b ∧ IsEdgePath R (b :: rest)
+
+private lemma isEdgePath_imp {α : Type*} {R₁ R₂ : α → α → Prop} (h : ∀ a b, R₁ a b → R₂ a b) :
+    ∀ {p : List α}, IsEdgePath R₁ p → IsEdgePath R₂ p
+  | [], _ => trivial
+  | [_], _ => trivial
+  | _ :: _ :: _, ⟨hab, hrest⟩ => ⟨h _ _ hab, isEdgePath_imp h hrest⟩
+
+private lemma isEdgePath_lt_all {α : Type*} [PartialOrder α] :
+    ∀ {a : α} {rest : List α}, IsEdgePath (· < ·) (a :: rest) → ∀ z ∈ rest, a < z
+  | _, [], _, _, h => nomatch h
+  | a, b :: t, ⟨hab, hrest⟩, z, hz => by
+    cases List.mem_cons.mp hz with
+    | inl h => exact h ▸ hab
+    | inr h => exact lt_trans hab (isEdgePath_lt_all hrest z h)
+
 private lemma exists_sink_path {α : Type*} [Fintype α] [DecidableEq α] [PartialOrder α]
+    [DecidableRel ((· < ·) : α → α → Prop)]
     (f : α → α → ℝ) (hf_nn : ∀ u v, 0 ≤ f u v) (hf_lt : ∀ u v, f u v ≠ 0 → u < v) :
     ∀ (k : ℕ) (u : α),
       (Finset.univ.filter (fun w : α => u < w)).card ≤ k →
@@ -556,7 +592,7 @@ private lemma exists_sink_path {α : Type*} [Fintype α] [DecidableEq α] [Parti
       ∃ (p : List α) (w : α),
         p.head? = some u ∧ p.getLast? = some w ∧
         u < w ∧ netFlow f w < 0 ∧
-        p.Chain' (fun a b => 0 < f a b) := by
+        IsEdgePath (fun a b => 0 < f a b) p := by
   intro k
   induction k with
   | zero =>
@@ -586,7 +622,7 @@ private lemma exists_sink_path {α : Type*} [Fintype α] [DecidableEq α] [Parti
     rcases hex with ⟨v, hv⟩
     have huv : u < v := hf_lt u v (ne_of_gt hv)
     by_cases hneg : netFlow f v < 0
-    · exact ⟨[u, v], v, rfl, rfl, huv, hneg, List.chain'_pair.mpr hv⟩
+    · exact ⟨[u, v], v, rfl, rfl, huv, hneg, ⟨hv, trivial⟩⟩
     · push Not at hneg
       have hin_pos : 0 < ∑ x : α, f x v := by
         have hle : f u v ≤ ∑ x : α, f x v :=
@@ -598,8 +634,7 @@ private lemma exists_sink_path {α : Type*} [Fintype α] [DecidableEq α] [Parti
       have hsub : (Finset.univ.filter (fun w : α => v < w)) ⊂
           (Finset.univ.filter (fun w : α => u < w)) := by
         rw [Finset.ssubset_iff_of_subset]
-        · exact ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, huv⟩,
-            by simp [lt_irrefl]⟩
+        · exact ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, huv⟩, by simp⟩
         · intro w hw
           exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
             lt_trans huv (Finset.mem_filter.mp hw).2⟩
@@ -612,9 +647,8 @@ private lemma exists_sink_path {α : Type*} [Fintype α] [DecidableEq α] [Parti
       | cons a rest =>
         simp only [List.head?_cons, Option.some.injEq] at hhead
         subst hhead
-        refine ⟨u :: a :: rest, w, rfl, ?_, lt_trans huv hvw, hwneg, ?_⟩
-        · simpa using hlast
-        · exact List.chain'_cons.mpr ⟨hv, hchain⟩
+        refine ⟨u :: a :: rest, w, rfl, ?_, lt_trans huv hvw, hwneg, ⟨hv, hchain⟩⟩
+        simpa using hlast
 
 private def pathEdgeCount {α : Type*} [DecidableEq α] : List α → α → α → ℕ
   | [], _, _ => 0
@@ -623,7 +657,7 @@ private def pathEdgeCount {α : Type*} [DecidableEq α] : List α → α → α 
       (if a = x ∧ b = y then 1 else 0) + pathEdgeCount (b :: rest) x y
 
 private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [PartialOrder α] :
-    ∀ (p : List α) (_hp : p.Chain' (· < ·)) (x y : α),
+    ∀ (p : List α) (_hp : IsEdgePath (· < ·) p) (x y : α),
       pathEdgeCount p x y ≤ 1 := by
   intro p
   induction p with
@@ -633,30 +667,28 @@ private lemma pathEdgeCount_le_one_of_strict {α : Type*} [DecidableEq α] [Part
     | nil => intro _ _ _; exact Nat.zero_le 1
     | cons b tail =>
       intro hp x y
-      rw [List.chain'_cons] at hp
       rcases hp with ⟨hab, htail⟩
       unfold pathEdgeCount
       by_cases hxy : a = x ∧ b = y
-      · rw [if_pos hxy]
+      · simp only [hxy, ↓reduceIte]
         have hzero : pathEdgeCount (b :: tail) x y = 0 := by
           have hgt : ∀ z ∈ b :: tail, x < z := by
             intro z hz
             rw [← hxy.1]
             cases List.mem_cons.mp hz with
             | inl h => rw [h]; exact hab
-            | inr h =>
-              exact lt_trans hab ((List.chain'_iff_pairwise.mp htail).rel_head h)
+            | inr h => exact lt_trans hab (isEdgePath_lt_all htail z h)
           clear ih hxy hab
           induction tail generalizing b with
           | nil => rfl
           | cons c t iht =>
-            rw [List.chain'_cons] at htail
+            rcases htail with ⟨_, hrest⟩
             unfold pathEdgeCount
             have hbx : b ≠ x := ne_of_gt (hgt b List.mem_cons_self)
             simp only [hbx, false_and, ↓reduceIte, zero_add]
-            exact iht c htail.2 (fun z hz => hgt z (List.mem_cons_of_mem b hz))
+            exact iht c hrest (fun z hz => hgt z (List.mem_cons_of_mem b hz))
         omega
-      · rw [if_neg hxy, zero_add]
+      · simp only [hxy, ↓reduceIte, zero_add]
         exact ih htail x y
 
 private lemma pathEdgeCount_pos_iff {α : Type*} [DecidableEq α] :
@@ -674,8 +706,8 @@ private lemma pathEdgeCount_pos_iff {α : Type*} [DecidableEq α] :
         Prod.mk.injEq]
       specialize ih x y
       by_cases h : a = x ∧ b = y
-      · rw [if_pos h]; simp [h.1.symm, h.2.symm]
-      · rw [if_neg h, zero_add]
+      · simp only [h, ↓reduceIte]; simp [h.1.symm, h.2.symm]
+      · simp only [h, ↓reduceIte, zero_add]
         constructor
         · intro hpos; exact Or.inr (ih.mp hpos)
         · rintro (⟨h1, h2⟩ | hmem)
@@ -706,10 +738,10 @@ private lemma pathEdgeCount_netFlow {α : Type*} [Fintype α] [DecidableEq α] :
       have hrec := ih b w rfl hlast z
       have h1 : ∀ v : α, (pathEdgeCount (a :: b :: tail) z v : ℝ) =
           (if a = z ∧ b = v then (1 : ℝ) else 0) + (pathEdgeCount (b :: tail) z v : ℝ) := by
-        intro v; unfold pathEdgeCount; split_ifs <;> simp
+        intro v; simp only [pathEdgeCount, Nat.cast_add]; split_ifs <;> simp
       have h2 : ∀ v : α, (pathEdgeCount (a :: b :: tail) v z : ℝ) =
           (if a = v ∧ b = z then (1 : ℝ) else 0) + (pathEdgeCount (b :: tail) v z : ℝ) := by
-        intro v; unfold pathEdgeCount; split_ifs <;> simp
+        intro v; simp only [pathEdgeCount, Nat.cast_add]; split_ifs <;> simp
       simp_rw [h1, h2, Finset.sum_add_distrib]
       have hs1 : ∑ v : α, (if a = z ∧ b = v then (1 : ℝ) else 0) =
           if z = a then (1 : ℝ) else 0 := by
@@ -726,9 +758,10 @@ private lemma pathEdgeCount_netFlow {α : Type*} [Fintype α] [DecidableEq α] :
       rw [hs1, hs2]
       linarith
 
-private def flowMeasure {α : Type*} [Fintype α] (f : α → α → ℝ) : ℕ :=
-  (Finset.univ.filter (fun p : α × α => 0 < f p.1 p.2)).card +
-  (Finset.univ.filter (fun u : α => netFlow f u ≠ 0)).card
+private noncomputable def flowMeasure {α : Type*} [Fintype α] (f : α → α → ℝ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun p : α × α => 0 < f p.1 p.2)).card +
+    (Finset.univ.filter (fun u : α => netFlow f u ≠ 0)).card
 
 /-- 5. General finite DAG flow decomposition into positive-to-negative transport `π`. -/
 theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [PartialOrder α]
@@ -738,6 +771,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
       (∀ u v, π u v ≠ 0 → u < v ∧ 0 < netFlow f u ∧ netFlow f v < 0) ∧
       (∀ u, 0 < netFlow f u → ∑ v : α, π u v = netFlow f u) ∧
       (∀ v, netFlow f v < 0 → ∑ u : α, π u v = -netFlow f v) := by
+  classical
   suffices h : ∀ (M : ℕ) (f : α → α → ℝ),
       flowMeasure f ≤ M →
       (∀ u v, 0 ≤ f u v) → (∀ u v, f u v ≠ 0 → u < v) →
@@ -770,9 +804,9 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         unfold netFlow at hu
         linarith
       rcases exists_sink_path f hf_nn hf_lt (Fintype.card α) u
-          (Finset.card_le_univ _) hout with
+          (Finset.card_le_univ (Finset.univ.filter (fun w : α => u < w))) hout with
         ⟨p, w, hhead, hlast, huw, hwneg, hchain⟩
-      have hstrict : p.Chain' (· < ·) := hchain.imp fun h => hf_lt _ _ (ne_of_gt h)
+      have hstrict : IsEdgePath (· < ·) p := isEdgePath_imp (fun _ _ h => hf_lt _ _ (ne_of_gt h)) hchain
       let E : Finset (α × α) := Finset.univ.filter (fun e => 0 < pathEdgeCount p e.1 e.2)
       have hE_ne : E.Nonempty := by
         cases p with
@@ -789,7 +823,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         intro e he
         have hmem : (e.1, e.2) ∈ p.zip p.tail :=
           (pathEdgeCount_pos_iff p e.1 e.2).mp (Finset.mem_filter.mp he).2
-        have hzip : ∀ (l : List α), l.Chain' (fun a b => 0 < f a b) →
+        have hzip : ∀ (l : List α), IsEdgePath (fun a b => 0 < f a b) l →
             ∀ x y, (x, y) ∈ l.zip l.tail → 0 < f x y := by
           intro l
           induction l with
@@ -799,7 +833,6 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
             | nil => intro _ _ _ h; simp at h
             | cons b t =>
               intro hc x y h
-              rw [List.chain'_cons] at hc
               simp only [List.tail_cons, List.zip_cons_cons, List.mem_cons,
                 Prod.mk.injEq] at h
               rcases h with ⟨rfl, rfl⟩ | h'
@@ -845,12 +878,12 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         have hpc := pathEdgeCount_netFlow p u w hhead hlast z
         linarith
       have hnet'_u : netFlow f' u = netFlow f u - δ := by
-        rw [hnet' u, if_pos rfl, if_neg (ne_of_lt huw)]; ring
+        rw [hnet' u]; simp only [↓reduceIte, ne_of_lt huw]; ring
       have hnet'_w : netFlow f' w = netFlow f w + δ := by
-        rw [hnet' w, if_neg (ne_of_gt huw), if_pos rfl]; ring
+        rw [hnet' w]; simp only [↓reduceIte, ne_of_gt huw]; ring
       have hnet'_other : ∀ z, z ≠ u → z ≠ w → netFlow f' z = netFlow f z := by
         intro z hzu hzw
-        rw [hnet' z, if_neg hzu, if_neg hzw]; ring
+        rw [hnet' z]; simp only [hzu, hzw, ↓reduceIte]; ring
       have hsub_edges :
           Finset.univ.filter (fun e : α × α => 0 < f' e.1 e.2) ⊆
           Finset.univ.filter (fun e : α × α => 0 < f e.1 e.2) := by
@@ -922,7 +955,7 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         dsimp only [π] at hne
         by_cases hab : a = u ∧ b = w
         · rw [hab.1, hab.2]; exact ⟨huw, hu, hwneg⟩
-        · rw [if_neg hab, add_zero] at hne
+        · simp only [hab, ↓reduceIte, add_zero] at hne
           rcases hπ'_supp a b hne with ⟨hlt, ha', hb'⟩
           refine ⟨hlt, ?_, ?_⟩
           · by_cases hau : a = u
@@ -980,8 +1013,8 @@ theorem dag_flow_decomposition {α : Type*} [Fintype α] [DecidableEq α] [Parti
         intro u
         by_contra hne
         have hlt : netFlow f u < 0 := lt_of_le_of_ne (hpos_net u) hne
-        have hsum_neg : ∑ x : α, netFlow f x < 0 :=
-          Finset.sum_lt_sum (fun x _ => hpos_net x) ⟨u, Finset.mem_univ u, hlt⟩
+        have hsum_neg : ∑ x : α, netFlow f x < 0 := by
+          simpa using Finset.sum_lt_sum (fun x _ => hpos_net x) ⟨u, Finset.mem_univ u, hlt⟩
         rw [sum_netFlow_eq_zero] at hsum_neg
         exact lt_irrefl 0 hsum_neg
       exact ⟨fun _ _ => 0, fun _ _ => le_rfl, fun _ _ h => absurd rfl h,

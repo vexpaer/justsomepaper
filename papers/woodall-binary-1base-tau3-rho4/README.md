@@ -246,3 +246,7 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 30 — Genuine semiregular H24 minor and unconditional zero-slack lifts
 
 [Paper and exact verification](semiregular-h24-and-voltage-lifts/). Gemini2 joint R13/R13/R456 independently corrected and strengthened: three-clone degree and inactive-ground repair yields a genuine simple sink-regular (3,4)-bipartite graph with 24 active sources,32 sinks,96 arcs and three disjoint dijoins realizing the seven-element rank-four minor; all 16,777,214 actual proper source sets pass the exact minor census. New blocker-deficiency bound and two-arc U2 rescue; arbitrary finite-group zero-slack voltage lifts preserve every macro dijoin without repeated-bundle color hitting. E/89 unchanged, general Woodall open, no Lean.
+
+## December 30 — Voltage-dicut coarea and Kempe-rigid cores
+
+[Paper and exact verification](voltage-dicut-coarea-kempe-cores/). Gemini2 G2-03 R15 and G2-05 R458, independently strengthened: exact coarea and inverse profile feasibility for any connected finite regular lift, improved component-count projection, coset-incidence no-bridge obstruction, exact two-block lifted cut k or k+1 determined by internal monodromy, and explicit prime matching-spliced overlap-three Kempe-rigid cores. 122,880 exact assertions plus two original replays. E/89 unchanged, no Lean, general Woodall open.

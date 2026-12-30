@@ -128,3 +128,6 @@ Equal p≥4 bipartite-tree clusters with arbitrary matching deletion per block: 
 December 29: Cube-lift construction and fixed H14 obstruction (Gemini2 G2-01 R9). Same provisional E/89 retained; scoped all-k family and exact computations, not general Woodall or new O. [Audit](cube-lift-matroid-obstruction/AUDIT.md).
 
 December 30: [Semiregular H24 / zero-slack voltage lifts](semiregular-h24-and-voltage-lifts/AUDIT.md), joint Gemini2 R13/R13/R456 and Dot's correction. **E/89 provisional unchanged** (23/22/15/17/6/6); real degree-valid minor with 16,777,214 source subsets verified, strengthened forward-lifting criterion. No general Woodall solution, independent O admission, Lean or external review.
+
+
+December 30: [Dicut coarea and Kempe-rigid cores](voltage-dicut-coarea-kempe-cores/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6). Scoped general finite-group coarea, component projection, exact two-block minimum cut and prime overlap-three family, 122,880 exact checks. No unrestricted conjecture proof, new Lean or external peer review.

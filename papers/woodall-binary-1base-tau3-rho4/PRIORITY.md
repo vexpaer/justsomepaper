@@ -53,3 +53,7 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 
 ## December 30 — Semiregular H24 and zero-slack group lifts
 [Scope / audit](semiregular-h24-and-voltage-lifts/) credits ACZ's actual degree-restricted framework, ordinary voltage connectivity and Kempe theory. Explicit three-clone repair converts the G2 R13 discrepancy witness into a genuine active-source minor; all proper source sets replayed. Complete zero-slack forward lifting and strict deficiency are scoped improvements; no global priority or Woodall solution.
+
+## December 30 — Voltage-dicut coarea and Kempe-rigid overlap-three cores
+
+[Scope and audit](voltage-dicut-coarea-kempe-cores/) credit ordinary voltage connectivity, coset path lifting, and classical cyclic Latin factorizations. The exact coarea, component inverse, bridge obstruction and two-block growth, and minimum-cut splice application are scoped extensions of G2-03 R15/G2-05 R458; targeted search did not locate these specific deductions. Provisional priority, not unrestricted Woodall.

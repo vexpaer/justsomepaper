@@ -1,0 +1,16 @@
+=== G2-03 W-1976 Round 15 Verification ===
+[PASS] Theorem 1: B_3 = K_{3,2} + M_3 + K_{2,3}
+       n=10, |A|=15, tau=3, |F_min|=11, |F_>3|=71, Delta(H)=3
+       deg-3 arcs: [(0, 7), (1, 8), (2, 9)]
+       valid 3-colorings: 24 (4 mod S_3), strict Kempe comps: 24 singletons; mod-S_3 Kempe comps: [1, 1, 1, 1]
+[PASS] Theorem 2: Abstract separation on T={(0,5),(1,6),(2,9)}
+       rainbow Kempe comps: 2 (12 colorings), monochromatic comps: 2 (12 colorings)
+       cross-side 3-arc sink stars into v10 keeping Delta(H)=3, |A_free|>=1, >=2 comps: 0
+[PASS] Theorem 3: B_3^+ = B_3 + {(0,10),(2,10),(5,10)}
+       n=11, |A|=18, tau=3, |F_min|=9, |F_>3|=95, |A_min|=16, |A_free|=2, Delta(H)=3
+       free arcs: [(0, 5), (2, 5)], unique deg-3 arc: (1, 8)
+       Kempe comps (mod S_3): [(24, 20), (24, 20)] (each 24 orbits = 144 colorings; 4/24 uncompletable Type-U1)
+[PASS] Theorem 4: B_4 = K_{4,3} + M_4 + K_{3,4}
+       n=14, |A|=28, tau=4, |F_min|=15 (=4k-1), M_4 mincut degs=[3, 3, 3, 3]
+
+OVERALL: ALL_PASS

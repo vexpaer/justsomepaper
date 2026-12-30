@@ -1,0 +1,5 @@
+# Priority and scope
+
+Credits the classical voltage-cover path-lifting construction (Gross–Tucker, Topological Graph Theory), finite group cosets and the classical cyclic Latin-square factorization of complete bipartite graphs. Woodall's general conjecture and Abdi–Cornuéjols–Zlatin ([arXiv:2202.00392](https://arxiv.org/abs/2202.00392)) remain the parent context.
+
+The scoped new deductions developed with Gemini2 R15/R458 are dicut coarea and profile reconstruction, stronger fractional projection by shore components, the no-bridge coset obstruction and exact two-block growth for arbitrary finite groups, and the analytic B_k minimum-cut/prime splice family. Earlier two-block finite examples and K3,3 Kempe rigidity are credited as supporting material; classical Latin factorizations themselves are not claimed novel. Targeted literature checks found relevant ordinary cover and Kempe theory, not these exact directed-cut applications, but global priority remains provisional. No unrestricted Woodall proof, new Lean, external submission or peer review.

@@ -535,7 +535,8 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
     intro x y
     have h18 : star (1 / 8 : ℂ) = 1 / 8 := by norm_num
     simp only [star_mul', star_sum, hsign_star, h18]
-    rw [Finset.sum_mul, Finset.sum_mul]
+    conv_lhs => rw [Finset.mul_sum]
+    rw [Finset.sum_mul]
     conv_rhs => rw [Finset.mul_sum]
     apply Finset.sum_congr rfl; intro δ₁ _
     rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
@@ -567,17 +568,18 @@ private lemma swapProj_norm_sq_eq (u v : (Fin 3 → Fin 2) → ℂ) (ε : Fin 3 
     rw [← Fintype.sum_prod_type', ← Fintype.sum_prod_type']
     refine Fintype.sum_equiv e _ _ (fun p => ?_)
     dsimp [e]
-    rw [swapMask_xor, swapMask_xor]
+    rw [swapMask_invol, swapMask_invol, swapMask_xor, swapMask_xor]
     have hcomm : (fun k => xor (δ₂ k) (δ₁ k)) = (fun k => xor (δ₁ k) (δ₂ k)) := by
       ext k; exact Bool.xor_comm _ _
-    simp_rw [swapMask_invol, hcomm]
-  have hswap_sum : ∑ x, ∑ y, ∑ δ₁, ∑ δ₂,
+    rw [hcomm]
+  have hswap_sum : ∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2,
+      ∑ δ₁ : Fin 3 → Bool, ∑ δ₂ : Fin 3 → Bool,
       (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
         (star (u (swapMask δ₁ x y) * v (swapMask δ₁ y x)) *
           (u (swapMask δ₂ x y) * v (swapMask δ₂ y x))) =
-      ∑ δ₁, ∑ δ₂,
+      ∑ δ₁ : Fin 3 → Bool, ∑ δ₂ : Fin 3 → Bool,
         (∏ k, if ε k && xor (δ₁ k) (δ₂ k) then (-1 : ℂ) else 1) *
-          (∑ x, ∑ y, star (u x * v y) *
+          (∑ x : Fin 3 → Fin 2, ∑ y : Fin 3 → Fin 2, star (u x * v y) *
             (u (swapMask (fun k => xor (δ₁ k) (δ₂ k)) x y) *
               v (swapMask (fun k => xor (δ₁ k) (δ₂ k)) y x))) := by
     calc
@@ -815,9 +817,9 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
           ring
       have hcongr : (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂,
           (v x₁ * star (u y₁) * star (v x₂) * u y₂) *
-            ((if x₁ k0 = x₂ k0 ∧ y₁ k0 = y₂ k0 then (2 : ℂ) else 0) -
+            (((if x₁ k0 = x₂ k0 ∧ y₁ k0 = y₂ k0 then (2 : ℂ) else 0) -
               (if x₁ k0 = y₁ k0 ∧ x₂ k0 = y₂ k0 then (1 : ℂ) else 0)) *
-            (if ∀ m ≠ k0, x₁ m = y₁ m ∧ x₂ m = y₂ m then (1 : ℂ) else 0)) =
+            (if ∀ m ≠ k0, x₁ m = y₁ m ∧ x₂ m = y₂ m then (1 : ℂ) else 0))) =
           ∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂,
             ((if x₁ = swapMask (fun k => decide (k ≠ k0)) x₂ y₁ ∧
                 y₂ = swapMask (fun k => decide (k ≠ k0)) y₁ x₂ then
@@ -829,7 +831,12 @@ private lemma swapExpect_not_k_eq_s1 (u v : (Fin 3 → Fin 2) → ℂ) (k0 : Fin
         apply Finset.sum_congr rfl; intro y₂ _
         exact hpt x₁ y₁ x₂ y₂
       rw [hcongr]
-      simp only [Finset.sum_sub_distrib]
+      have hsub4 : ∀ (f g : (Fin 3 → Fin 2) → (Fin 3 → Fin 2) → (Fin 3 → Fin 2) → (Fin 3 → Fin 2) → ℂ),
+          (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂, (f x₁ y₁ x₂ y₂ - g x₁ y₁ x₂ y₂)) =
+          (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂, f x₁ y₁ x₂ y₂) - (∑ x₁, ∑ y₁, ∑ x₂, ∑ y₂, g x₁ y₁ x₂ y₂) := by
+        intro f g
+        simp_rw [Finset.sum_sub_distrib]
+      exact hsub4 _ _
     rw [hsplit]
     congr 1
     · simp only [ite_and]
@@ -1153,7 +1160,7 @@ theorem lemma1_transition_sector_bounds
           congr 1
           rw [Finset.sum_comm]
           apply Finset.sum_congr rfl; intro δ _
-          rw [Finset.sum_mul]
+          exact (Finset.sum_mul _ _ _).symm
   have hp_sum : p 0 + p 1 + p 2 + p 3 = 1 := by
     have h1 := hlin_swap (fun _ => 1)
     simp only [one_mul, sum_bool_sign_eq] at h1

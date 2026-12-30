@@ -757,6 +757,14 @@ private lemma compressMap_bijective_of_pos (T : M4 →ₗ[ℂ] M4) (P : M4)
       rw [hinner, Complex.zero_re] at hpos
       exact lt_irrefl 0 hpos
     exact Subtype.ext hX0
+  let eM : M4 ≃ₗ[ℂ] (Q4 × Q4 → ℂ) :=
+    { toFun := fun A p => A p.1 p.2
+      invFun := fun f x y => f (x, y)
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  haveI : Module.Finite ℂ M4 := Module.Finite.equiv eM.symm
   exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
 
 private lemma Dp_strictly_pos {p : ℝ} (hp : 0 < p) (X : M4) (hX : X ≠ 0) :

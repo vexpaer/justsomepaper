@@ -35,6 +35,7 @@ namespace IsotropicZeroErrorSchmidt.ParityCorner
 /-- **Section 1a (Cross-term bound)**:
 For `0 ≤ δ ≤ h`, `p_m = h - δ`, and `0 ≤ w ≤ min(p_m, δ)`,
 `2 √((δ - w) δ p_m) + 2 δ √w ≤ (11 / 8) h √h`. -/
+set_option maxHeartbeats 800000 in
 theorem cross_term_bound (h δ w : ℝ)
     (hh : 0 ≤ h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h)
     (hw0 : 0 ≤ w) (hwp : w ≤ h - δ) (hwδ : w ≤ δ) :
@@ -70,7 +71,7 @@ theorem cross_term_bound (h δ w : ℝ)
         Real.sqrt_mul_self hh]
     have h3 : Real.sqrt ((δ - w) * δ * (h - δ)) =
         Real.sqrt ((t - u) * t * (1 - t)) * (h * Real.sqrt h) := by
-      rw [h1, Real.sqrt_mul (by nlinarith : 0 ≤ (t - u) * t * (1 - t)), h2]
+      rw [h1, Real.sqrt_mul (mul_nonneg (mul_nonneg (by linarith) ht0) (by linarith)), h2]
     have h4 : Real.sqrt w = Real.sqrt u * Real.sqrt h := by
       rw [hw_eq, Real.sqrt_mul hu0]
     rw [h3, h4, hδ_eq]; ring
@@ -82,7 +83,8 @@ theorem cross_term_bound (h δ w : ℝ)
       set B := t * Real.sqrt u
       have hA_nn : 0 ≤ A := Real.sqrt_nonneg _
       have hB_nn : 0 ≤ B := mul_nonneg ht0 (Real.sqrt_nonneg _)
-      have hAsq : A ^ 2 = (t - u) * t * (1 - t) := Real.sq_sqrt (by nlinarith)
+      have hAsq : A ^ 2 = (t - u) * t * (1 - t) :=
+        Real.sq_sqrt (mul_nonneg (mul_nonneg (by linarith) ht0) (by linarith))
       have hBsq : B ^ 2 = t ^ 2 * u := by
         dsimp only [B]; rw [mul_pow, Real.sq_sqrt hu0]
       have hCS : (A + B) ^ 2 ≤ t ^ 2 := by
@@ -119,9 +121,8 @@ theorem cross_term_bound (h δ w : ℝ)
           Real.sqrt ((t - u) * t * (1 - t)) + t * Real.sqrt u ≤
           Real.sqrt ((2 * t - 1) * t * (1 - t)) + t * Real.sqrt (1 - t) := by
         by_cases ht1eq : t = 1
-        · subst ht1eq
-          have hu_eq : u = 0 := by linarith
-          subst hu_eq; simp
+        · have hu_eq : u = 0 := by linarith
+          rw [ht1eq, hu_eq]; simp
         have h1mt_pos : 0 < 1 - t := lt_of_le_of_ne h1mt_nn (by intro h; apply ht1eq; linarith)
         have hrt1mt_pos : 0 < Real.sqrt (1 - t) := Real.sqrt_pos.mpr h1mt_pos
         have hrA : Real.sqrt ((t - u) * t * (1 - t)) =
@@ -144,10 +145,10 @@ theorem cross_term_bound (h δ w : ℝ)
         have hRusq : Ru ^ 2 = u := Real.sq_sqrt hu0
         have hXY_pos : 0 < X + Y := by linarith
         have hRR_pos : 0 < R1 + Ru := by linarith [Real.sqrt_nonneg u]
-        have hnum1 : (X - Y) * (X + Y) = t * (1 - t - u) := by nlinarith [hXsq, hYsq]
-        have hnum2 : (R1 - Ru) * (R1 + Ru) = 1 - t - u := by nlinarith [hR1sq, hRusq]
+        have hnum1 : (X - Y) * (X + Y) = t * (1 - t - u) := by linear_combination hXsq - hYsq
+        have hnum2 : (R1 - Ru) * (R1 + Ru) = 1 - t - u := by linear_combination hR1sq - hRusq
         have hcomp : R1 * (R1 + Ru) ≤ X + Y := by
-          have h1 : R1 * R1 = 1 - t := by nlinarith [hR1sq]
+          have h1 : R1 * R1 = 1 - t := by rw [← sq, hR1sq]
           have h2 : R1 * Ru ≤ R1 * R1 := mul_le_mul_of_nonneg_left hRu_le (le_of_lt hrt1mt_pos)
           linarith
         have hmul : (X - Y) * R1 * (X + Y) * (R1 + Ru) ≤ t * (R1 - Ru) * (X + Y) * (R1 + Ru) := by
@@ -238,7 +239,8 @@ theorem triangle_E4_Eo_bounds (h δ lam : ℝ)
         have h2' : 2 * B ≤ A + B := by linarith
         have h3' : (2 * h) ^ 2 ≤ 2 * (2 * B) ^ 2 := by nlinarith [hBsq]
         nlinarith [sq_nonneg (A + B - 2 * B), sq_nonneg (2 * h - (h + x))]
-      nlinarith [sq_nonneg (Real.sqrt 2 * (A + B) - (h + x)), Real.sqrt_nonneg 2]
+      have hnn : 0 ≤ Real.sqrt 2 * (A + B) := mul_nonneg (Real.sqrt_nonneg 2) (le_of_lt hAB_pos)
+      nlinarith [hsq2, hnn, hx0, hh0]
     have hmul : (A - B) * (A + B) ≤ Real.sqrt 2 * (h - x) * (A + B) := by
       rw [hdiff]
       have := mul_le_mul_of_nonneg_left h2B (by linarith : 0 ≤ h - x)
@@ -277,8 +279,9 @@ theorem triangle_E4_Eo_bounds (h δ lam : ℝ)
         Real.sq_sqrt (by nlinarith)
       have hrt_le : Real.sqrt (h + (1 / 4 : ℝ) * h ^ 2 - b) * Real.sqrt b ≤
           Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) * h := by
-        rw [← Real.sqrt_mul (by nlinarith), ← Real.sqrt_sq hh0,
-          ← Real.sqrt_mul (by nlinarith)]
+        rw [← Real.sqrt_mul (by nlinarith)]
+        conv_rhs => rw [← Real.sqrt_sq hh0]
+        rw [← Real.sqrt_mul (by nlinarith)]
         exact Real.sqrt_le_sqrt hprod_le
       nlinarith
     have hRHS_nn : 0 ≤ Real.sqrt (h - (3 / 4 : ℝ) * h ^ 2) + h := by positivity
@@ -322,14 +325,16 @@ lemma trace_conjTranspose_mul_norm_le (A B : M4) :
           refine Finset.sum_congr rfl fun p _ => by rw [norm_mul, norm_star]
   have h2 : (∑ p : Q4 × Q4, ‖A p.1 p.2‖ * ‖B p.1 p.2‖) ^ 2 ≤
       (∑ p : Q4 × Q4, ‖A p.1 p.2‖ ^ 2) * (∑ p : Q4 × Q4, ‖B p.1 p.2‖ ^ 2) :=
-    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun p => ‖A p.1 p.2‖) (fun p => ‖B p.1 p.2‖)
+    Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Q4 × Q4)) (fun p => ‖A p.1 p.2‖) (fun p => ‖B p.1 p.2‖)
   have hA : ∑ p : Q4 × Q4, ‖A p.1 p.2‖ ^ 2 = hsNormSq A := by
     rw [Fintype.sum_prod_type]; rfl
   have hB : ∑ p : Q4 × Q4, ‖B p.1 p.2‖ ^ 2 = hsNormSq B := by
     rw [Fintype.sum_prod_type]; rfl
   rw [hA, hB] at h2
-  have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-  simpa [sq] using le_trans hsq h2
+  have hsq : ‖∑ p : Q4 × Q4, star (A p.1 p.2) * B p.1 p.2‖ ^ 2 ≤
+      (∑ p : Q4 × Q4, ‖A p.1 p.2‖ * ‖B p.1 p.2‖) ^ 2 := by
+    nlinarith [norm_nonneg (∑ p : Q4 × Q4, star (A p.1 p.2) * B p.1 p.2), h1]
+  exact le_trans hsq h2
 
 /-- For any two PSD matrices `U = Gᴴ G` and `V = Hᴴ H`:
 `0 ≤ (Tr(U V)).re ≤ (Tr U).re * (Tr V).re`. -/
@@ -357,9 +362,10 @@ lemma trace_mul_psd_bounds (G H : M4) :
           _ = ∑ k : Q4, ‖H x k‖ * ‖G y k‖ := by
               refine Finset.sum_congr rfl fun k _ => by
                 rw [norm_mul, Matrix.conjTranspose_apply, norm_star]
-      have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun k => ‖H x k‖) (fun k => ‖G y k‖)
-      have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-      simpa [sq] using le_trans hsq h2
+      have h2 := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset Q4) (fun k => ‖H x k‖) (fun k => ‖G y k‖)
+      have hsq : ‖∑ k : Q4, H x k * Gᴴ k y‖ ^ 2 ≤ (∑ k : Q4, ‖H x k‖ * ‖G y k‖) ^ 2 := by
+        nlinarith [norm_nonneg (∑ k : Q4, H x k * Gᴴ k y), h1]
+      exact le_trans hsq h2
     calc ∑ x : Q4, ∑ y : Q4, ‖(H * Gᴴ) x y‖ ^ 2
         ≤ ∑ x : Q4, ∑ y : Q4, (∑ k : Q4, ‖H x k‖ ^ 2) * (∑ k : Q4, ‖G y k‖ ^ 2) :=
           Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => hpt x y
@@ -372,6 +378,7 @@ lemma trace_mul_psd_bounds (G H : M4) :
 
 /-- Single-site Pauli algebra on site `k`: for any `u1, u2, u3 : ℝ`,
 `H = u1 X_k + u2 Y_k + u3 Z_k` satisfies `Hᴴ = H` and `H * H = (u1^2 + u2^2 + u3^2) • 1`. -/
+set_option maxHeartbeats 600000 in
 lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     let H : M4 := (u1 : ℂ) • pauliSiteN 4 k 1 + (u2 : ℂ) • pauliSiteN 4 k 2 +
       (u3 : ℂ) • pauliSiteN 4 k 3
@@ -393,11 +400,11 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     unfold pauliSiteN pauliN
     simp only [Matrix.mul_apply]
     have hmul : ∑ z : Q4,
-        (∏ j : Fin 4, pauli1 (Function.update (fun _ => 0) k a j) (x j) (z j)) *
-        (∏ j : Fin 4, pauli1 (Function.update (fun _ => 0) k b j) (z j) (y j)) =
+        (∏ j : Fin 4, pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a j) (x j) (z j)) *
+        (∏ j : Fin 4, pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k b j) (z j) (y j)) =
         ∏ j : Fin 4, ∑ c : Bool,
-          pauli1 (Function.update (fun _ => 0) k a j) (x j) c *
-          pauli1 (Function.update (fun _ => 0) k b j) c (y j) := by
+          pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a j) (x j) c *
+          pauli1 (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k b j) c (y j) := by
       rw [Fintype.prod_sum]
       refine Finset.sum_congr rfl fun z _ => (Finset.prod_mul_distrib).symm
     rw [hmul]
@@ -447,7 +454,7 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
     intro a b hab
     rw [h1sq a b, h1sq b a]
     ext x y
-    simp only [Matrix.add_apply, Matrix.zero_apply]
+    simp only [Pi.add_apply, Matrix.zero_apply]
     have h1 : (pauli1 a * pauli1 b) (x k) (y k) + (pauli1 b * pauli1 a) (x k) (y k) = 0 := by
       rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
         simp only [Matrix.mul_apply, Fintype.sum_bool] <;>
@@ -478,7 +485,9 @@ lemma pauliSite_linear_sq (k : Fin 4) (u1 u2 u3 : ℝ) :
         ((u1 : ℂ) * (u3 : ℂ)) • (X * Z + Z * X) +
         ((u2 : ℂ) * (u3 : ℂ)) • (Y * Z + Z * Y) := by
       simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_smul, smul_add]
-      abel
+      ext x y
+      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      ring
     rw [hexp, hsq1, hsq2, hsq3, h12, h13, h23, smul_zero, smul_zero, smul_zero,
       add_zero, add_zero, add_zero]
     rw [← add_smul, ← add_smul]
@@ -527,7 +536,8 @@ theorem psd_bloch_norm_le_trace (N : M4) (k : Fin 4) :
   rw [← hsNormSq_eq_trace_re N]
   by_cases hr0 : r2 = 0
   · rw [hr0]; exact sq_nonneg _
-  · have hrpos : 0 < r2 := lt_of_le_of_ne (by positivity) (Ne.symm hr0)
+  · have hr_nn : 0 ≤ r2 := by dsimp only [r2]; positivity
+    have hrpos : 0 < r2 := lt_of_le_of_ne hr_nn (Ne.symm hr0)
     nlinarith
 
 /-! ## Section 3: Block Decomposition, Pauli Support Orthogonality & Half-Energy -/
@@ -729,7 +739,7 @@ lemma half_energy_single_flip (M : M4) (k : Fin 4) (b : Bool)
     intro u hu v hv huv
     have huk : u k = 0 ∨ u k = 3 := (Finset.mem_filter.mp hu).2
     have hvk : v k = 0 ∨ v k = 3 := (Finset.mem_filter.mp hv).2
-    ext j
+    funext j
     by_cases hjk : j = k
     · subst hjk
       have h := congrFun huv j
@@ -813,6 +823,7 @@ lemma Sodd_flipZ_not_mem (k : Fin 4) (w : W4)
       unfold pauliWeight; rw [hfilt, Finset.card_insert_of_notMem hnotmem]
   rcases hodd with ⟨a, ha⟩
   rcases hodd' with ⟨b, hb⟩
+  dsimp only [w'] at hdiff
   omega
 
 /-! ## Section 4: Direct Three-Body Lower Bound (Section 2 of Paper) -/
@@ -854,7 +865,7 @@ lemma Z0Z1_add_site_eq (k : Fin 4) (hk : k = 2 ∨ k = 3) (a : Fin 4) :
       have hs0 : Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a 0 = 0 := by simp [h0k]
       have hs1 : Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a 1 = 0 := by simp [h1k]
       rw [hw0, hw1, hw2, hw3, hs0, hs1, h0, h1]
-      cases y 0 <;> cases y 1 <;> simp [pauli1] <;> ring
+      cases y 0 <;> cases y 1 <;> simp [pauli1]
     · have hzero1 : pauli4 w3 x y = 0 := by
         by_cases h0 : x 0 = y 0
         · have h1 : x 1 ≠ y 1 := fun h => h01 ⟨h0, h⟩
@@ -881,6 +892,7 @@ lemma Z0Z1_add_site_eq (k : Fin 4) (hk : k = 2 ∨ k = 3) (a : Fin 4) :
 For any rank-five Hermitian orthogonal projector `P`, locally `Z`-aligned with
 `m k = ((P * Z_k).trace).re` and `h = (8 - (m 0 + m 1)) / 2`,
 `max 0 (m 2 - 2 * h) ^ 2 + max 0 (m 3 - 2 * h) ^ 2 ≤ A_sec 3 P`. -/
+set_option maxHeartbeats 800000 in
 theorem direct_A3_lower_bound (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) :
     let m : Fin 4 → ℝ := fun k => ((P * pauliSiteN 4 k 3).trace).re
@@ -903,7 +915,7 @@ theorem direct_A3_lower_bound (P : M4)
     dsimp only [G0]
     rw [Matrix.conjTranspose_mul, hc0.1, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPH]
     have h1mP2 : (1 - P) * (1 - P) = 1 - P := by
-      rw [sub_mul, mul_sub, mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel
+      simp only [sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]; abel
     calc cornerP0 * (1 - P) * ((1 - P) * cornerP0)
         = cornerP0 * ((1 - P) * (1 - P)) * cornerP0 := by simp [Matrix.mul_assoc]
       _ = cornerP0 * (1 - P) * cornerP0 := by rw [h1mP2]
@@ -929,7 +941,7 @@ theorem direct_A3_lower_bound (P : M4)
         rw [← Matrix.trace_add, ← mul_add, hZ, mul_smul_comm, Matrix.trace_smul, smul_eq_mul,
           mul_sub, Matrix.trace_sub]; ring
       have hre := congrArg Complex.re hC
-      simp only [Complex.add_re, Complex.sub_re, Complex.re_ofReal_mul, Complex.mul_re,
+      simp only [Complex.add_re, Complex.sub_re, Complex.mul_re,
         Complex.re_ofNat, Complex.im_ofNat] at hre
       dsimp only [m]; linarith
     rw [ht0, ht3, Complex.sub_re]
@@ -966,11 +978,11 @@ theorem direct_A3_lower_bound (P : M4)
   have hcomm0 : ∀ k : Fin 4, (k = 2 ∨ k = 3) → ∀ a : Fin 4,
       cornerP0 * pauliSiteN 4 k a = pauliSiteN 4 k a * cornerP0 := fun k hk a =>
     hcomm_diag cornerP0 (fun b0 b1 => if b0 = false ∧ b1 = false then 1 else 0)
-      (fun x y => by simp only [cornerP0, Matrix.diagonal_apply]; split_ifs <;> simp_all) k hk a
+      (fun x y => by simp only [cornerP0, Matrix.diagonal_apply]) k hk a
   have hcomm3 : ∀ k : Fin 4, (k = 2 ∨ k = 3) → ∀ a : Fin 4,
       cornerPmm * pauliSiteN 4 k a = pauliSiteN 4 k a * cornerPmm := fun k hk a =>
     hcomm_diag cornerPmm (fun b0 b1 => if b0 = true ∧ b1 = true then 1 else 0)
-      (fun x y => by simp only [cornerPmm, Matrix.diagonal_apply]; split_ifs <;> simp_all) k hk a
+      (fun x y => by simp only [cornerPmm, Matrix.diagonal_apply]) k hk a
   -- For `k ∈ {2, 3}`, `Tr(P * (Z_0 Z_1 Z_k)) + m k = 2 * Tr((G3ᴴ G3 - G0ᴴ G0) * Z_k)`
   have hsite_bound : ∀ k : Fin 4, (k = 2 ∨ k = 3) →
       let w3 : W4 := Function.update (Function.update (Function.update (fun _ => 0) 0 3) 1 3) k 3
@@ -1103,14 +1115,12 @@ lemma Z0_sub_Z1_apply (x y : Q4) :
       rcases hex with ⟨j, hj⟩
       refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
       by_cases hjk : j = k
-      · subst hjk; rw [Function.update_self]; cases x j <;> cases y j <;> simp_all [pauli1]
+      · subst hjk; rw [Function.update_self]; cases hxj : x j <;> cases hyj : y j <;> simp_all [pauli1]
       · rw [Function.update_of_ne hjk]; simp [pauli1, hj]
   rw [Matrix.sub_apply, hZ 0, hZ 1]
   by_cases hxy : x = y
-  · subst hxy; simp only [↓reduceIte, isBlk01, isBlk10]
+  · subst hxy; clear hZ; simp only [↓reduceIte, isBlk01, isBlk10]
     cases x 0 <;> cases x 1 <;> norm_num
   · simp [hxy]
-
-end
 
 end IsotropicZeroErrorSchmidt.ParityCorner

@@ -817,6 +817,7 @@ def certTree : CertTree :=
               (T 1664))
             (T 1280))))))
 
+set_option maxHeartbeats 16000000 in
 /-- **Kernel verification of the 583-node certificate tree** (`by rfl`). -/
 theorem certTree_valid : checkTree certTree 0 0 0 0 5120 5120 5120 5120 = true := by
   rfl

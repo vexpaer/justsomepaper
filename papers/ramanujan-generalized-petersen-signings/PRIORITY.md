@@ -28,3 +28,7 @@ December 31: [All odd-order W(3,q)](symplectic-polar-all-odd-q/PRIORITY.md), rem
 
 December 31: [Strict signings of W(5,q) and the 3·2^a polar tower](symplectic-polar-3x2a-tower/PRIORITY.md). The prior W(3,q) and power-of-two towers are credited, as are classical Paley identities, Bilu–Linial and Katz (An Estimate for Character Sums, JAMS 2 (1989), 197–200, Thm. 1 or 2: https://web.math.princeton.edu/~nmk/old/estcharsums.pdf). The claimed extension is the stated W(5,q) and 3·2^a tower only; targeted checks found no identical construction, not an exhaustive priority claim.
 
+December 31: [Polynomial-threshold odd-u symplectic polar towers](symplectic-polar-odd-u-duality/PRIORITY.md). Credits the preceding W(3,q), W(5,q), 2^a and 3·2^a towers, and Katz (JAMS 2 (1989), 197–200, https://web.math.princeton.edu/~nmk/old/estcharsums.pdf). Claimed refinement is the specified polynomial thresholds and interpolation, not general Bilu–Linial. Targeted priority screening is provisional.
+
+December 31: [Orthogonal Q(4,q) Paley–conference signings (Rev4)](orthogonal-polar-q4q-paley-conference/PRIORITY.md). Classical Paley identities, Weil representation pinching, Deligne Weil II, prior R6 derivation, and existing symplectic W(3,q) signings are credited. Orthogonal Q(4,q) is treated on its own specified signing, not conflated with the symplectic dual. Targeted priority screening is provisional.
+

@@ -1,0 +1,20 @@
+[1/5] Verifying exact symmetric Paley Hadamard D_sym^2 = (q+1) I_{q+1} for q == 3 (mod 4)...
+  PASS: D_sym = B + Q verified exact for q in {3, 7, 11, 19, 23}.
+[2/5] Verifying cubic-extension negacyclic Katz/Weil character-sum spectrum <= 2q...
+  q= 3 (p=3^1, M_ord=  91): |P(V_0)|= 10, max|lambda(psi')| = 5.874224 <= 6 [PASS]
+  q= 5 (p=5^1, M_ord= 651): |P(V_0)|= 26, max|lambda(psi')| = 10.000000 <= 10 [PASS]
+  q= 7 (p=7^1, M_ord=2451): |P(V_0)|= 50, max|lambda(psi')| = 13.998125 <= 14 [PASS]
+  q= 9 (p=3^2, M_ord=6643): |P(V_0)|= 82, max|lambda(psi')| = 17.996829 <= 18 [PASS]
+[3/5] Verifying exact G_6(3) = W(5, 3) (364 x 364) + int64 SPD certificate...
+  Exact Hermitian-trace identity T^2 = 3^4 I_364 verified [PASS]
+  EXACT int64 SPD cert 21*I + S_6(3) > 0: ||E||_1/S^2 = 0.029716 < 1 [PASS]
+  EXACT int64 SPD cert 21*I - S_6(3) > 0: ||E||_1/S^2 = 0.028249 < 1 [PASS]
+  ==> CERTIFIED ||S_6(3)||_2 < 21 < 2*sqrt(119) = 21.817424 [PASS]
+[4/5] Verifying exact G_6(5) = W(5, 5) (3906 x 3906) + int64 SPD certificate...
+  EXACT int64 SPD cert 55*I + S_6(5) > 0: ||E||_1/S^2 = 0.465809 < 1 [PASS]
+  EXACT int64 SPD cert 55*I - S_6(5) > 0: ||E||_1/S^2 = 0.467323 < 1 [PASS]
+  ==> CERTIFIED ||S_6(5)||_2 < 55 < 2*sqrt(779) = 55.821143 [PASS]
+[5/5] Verifying analytic N=6 bounds (q>=7) and N=3*2^a (a>=2) uniform tower bounds...
+  N=6 analytic bound PASS for all odd q >= 7; q>=9 tower factor 1.6742 < 2.3; q=5 tower F_12(5)=1.9772 < 1.98, F_24+(5)=1.9449 < 1.95 [PASS]
+
+ALL VERIFICATION CHECKS PASSED in 98.00s!

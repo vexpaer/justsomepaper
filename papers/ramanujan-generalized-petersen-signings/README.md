@@ -97,4 +97,9 @@ K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification 
 
 [PDF](symplectic-polar-all-odd-q/paper.pdf) · [TeX](symplectic-polar-all-odd-q/paper.tex) · [Exact verification](symplectic-polar-all-odd-q/). Gemini1 G1-02 R6 Hermitian trace-mask extension independently reconstructed: all odd prime powers q≡3 mod 4, including q=3, yield strict Ramanujan signings and connected nonbipartite Ramanujan two-lifts of W(3,q). Together with the prior alternating tower this closes all odd q in dimension 4. 2,304,896 exact square entries plus block and Paley identities. General Ramanujan-base Bilu–Linial remains open; E/88 retained, no Lean.
 
+## December 31 — Strict signings of W(5,q) and the 3·2^a polar tower
+
+[Strict signings of W(5,q) and the 3·2^a polar tower](symplectic-polar-3x2a-tower/paper.pdf) · [audit](symplectic-polar-3x2a-tower/AUDIT.md). Every odd prime power q≥3 admits an explicit strict Ramanujan signing and a connected nonbipartite Ramanujan two-lift of W(5,q). Alternating quadratic-extension recursion further gives vector dimensions N=3·2^a, a≥2, q≡1 mod 4, uniformly down to q=5. The general Bilu–Linial conjecture and q≡3 mod 4 higher tower are not proved. Companion verifier passed all five stages. Exact integer residual certificates at q=3,5 give signed norm <21 and <55, respectively; exact T²=3⁴I, Paley identities, analytic Katz and recursion bounds. The FFT spectrum checks are numerical diagnostics only. The corrected verifier adds an explicit int64 overflow guard and was rerun successfully. Parent E/88 retained; no Lean.
+
+
 

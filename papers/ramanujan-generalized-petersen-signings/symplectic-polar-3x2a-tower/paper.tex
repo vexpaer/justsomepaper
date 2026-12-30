@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Uniform strict Ramanujan signings of symplectic polar graphs in dimensions $N = 3 \cdot 2^a$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Uniform strict Ramanujan signings of symplectic polar graphs in dimensions N = 3 * 2^a}}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G_N(q) = W(N-1, q)$ denote the symplectic polar graph on the projective points of $\mathbb{F}_q^N$, of degree $d_N(q) = q(q^{N-2}-1)/(q-1)$. We construct explicit real symmetric $\pm 1$ signings of $G_6(q) = W(5, q)$ strictly below the Ramanujan threshold $2\sqrt{d_6(q) - 1}$ for \emph{every} odd prime power $q \ge 3$ (both $q \equiv 1 \pmod 4$ and $q \equiv 3 \pmod 4$). The proof combines the Hermitian-trace Paley splitting over $\mathbb{F}_{q^2}^3$, a symmetric Paley Hadamard fiber matrix for $q \equiv 3 \pmod 4$, and a new cubic-extension negacyclic signing on $\mathbb{P}(\mathbb{F}_{q^2}^3) \cong \mathbb{F}_{q^6}^*/\mathbb{F}_{q^2}^*$ whose eigenvalues are one-variable character sums bounded by $2q$ via Katz's theorem (with exact zero-floating-point-trust integer SPD certificates at $q = 3, 5$). Feeding the $N = 6$ base case into the quadratic-extension alternating recursion yields a second unbounded-dimension strict Ramanujan tower for all $N = 3 \cdot 2^a$ ($a \ge 2$) and all odd prime powers $q \equiv 1 \pmod 4$, uniform down to $q = 5$. Every resulting two-lift is connected, nonbipartite, and strictly Ramanujan. This closes specified infinite polar-graph families, not the general Bilu--Linial conjecture. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Main Result}
+
+Let $q = p^r$ be an odd prime power and $N \ge 4$ an even integer. The symplectic polar graph $G_N(q) = W(N-1, q)$ has vertex set $\mathbb{P}(\mathbb{F}_q^N)$, with distinct points $[u], [v]$ adjacent iff $\omega(u, v) = 0$ for a fixed nondegenerate alternating form $\omega$ on $\mathbb{F}_q^N$. It is $d_N(q)$-regular with $d_N(q) = q(q^{N-2} - 1)/(q - 1)$, connected, nonbipartite, and Ramanujan (its nontrivial eigenvalues are $-1 \pm q^{(N-2)/2}$, both strictly inside $(-2\sqrt{d_N(q)-1}, 2\sqrt{d_N(q)-1})$).
+
+\begin{theorem}\label{thm:main}
+Let $G_N(q) = W(N-1, q)$ be the symplectic polar graph of degree $d_N(q) = q(q^{N-2}-1)/(q-1)$.
+\begin{enumerate}
+    \item \emph{(All odd prime powers in dimension $N = 6$.)} For every odd prime power $q \ge 3$, $G_6(q) = W(5, q)$ admits an explicit real symmetric signing $S_6(q)$ strictly below $2\sqrt{d_6(q) - 1}$:
+    \begin{itemize}
+        \item For all $q \ge 7$,
+        \[
+            \|S_6(q)\|_2 \le
+            \begin{cases}
+                q^2 + 1 + (2q + 2)\sqrt{q + 1} + \sqrt{q} + 2, & q \equiv 3 \pmod 4,\\
+                q^2 + 1 + (2q + 2)(1 + \sqrt{q}) + \sqrt{q}, & q \equiv 1 \pmod 4,
+            \end{cases}
+        \]
+        both strictly below $2\sqrt{d_6(q) - 1}$.
+        \item For $q = 3$ ($|V| = 364$) and $q = 5$ ($|V| = 3906$), the same explicit construction satisfies $\|S_6(3)\|_2 < 21 < 2\sqrt{119} \approx 21.817$ and $\|S_6(5)\|_2 < 55 < 2\sqrt{779} \approx 55.821$.
+    \end{itemize}
+    \item \emph{(Unbounded-dimension tower $N = 3 \cdot 2^a$, $q \equiv 1 \pmod 4$.)} For every $N = 3 \cdot 2^a$ ($a \ge 2$) and every odd prime power $q \equiv 1 \pmod 4$, $G_N(q)$ admits an explicit real symmetric signing $S_N(q)$ satisfying
+    \[
+        \|S_N(q)\|_2 \le q^{(N-2)/2}\!\left(1 + \frac{2.3}{\sqrt{q}}\right) \quad (q \ge 9), \qquad
+        \|S_N(5)\|_2 < 1.98 \cdot 5^{(N-2)/2} \quad (q = 5),
+    \]
+    strictly below $2\sqrt{d_N(q) - 1}$ uniformly for all $a \ge 2$ and all $q \equiv 1 \pmod 4$.
+\end{enumerate}
+In every case, the associated two-lift of $G_N(q)$ is connected, nonbipartite, and strictly Ramanujan.
+\end{theorem}
+
+\section{Symmetric Paley Hadamard Fibers for $q \equiv 3 \pmod 4$}
+
+For $q \equiv 1 \pmod 4$, let $C$ be the classical symmetric Paley conference matrix of order $q+1$ with zero diagonal, $C^2 = q I_{q+1}$; then $D := I + C$ is a real symmetric $\pm 1$ matrix with $\|D\|_2 = 1 + \sqrt{q}$ and $\|C\|_2 = \sqrt{q}$. For $q \equiv 3 \pmod 4$, we need a real symmetric $\pm 1$ matrix of order $q+1$ with norm $\sqrt{q+1}$.
+
+\begin{lemma}\label{lem:hadamard}
+Let $q \equiv 3 \pmod 4$ be an odd prime power and $\chi$ the quadratic character of $\mathbb{F}_q$ (with $\chi(0) = 0$). Index rows and columns by $\mathbb{F}_q \cup \{\infty\}$, and define real symmetric $(q+1) \times (q+1)$ matrices $B$ and $Q$ by
+\[
+    B_{x,y} = \chi(x + y),\quad B_{x,\infty} = B_{\infty,x} = 1,\quad B_{\infty,\infty} = 0,
+\]
+\[
+    Q_{x,-x} = 1 \;\;(x \in \mathbb{F}_q),\quad Q_{\infty,\infty} = -1,\quad Q_{u,v} = 0 \;\text{otherwise.}
+\]
+Then $B^2 = q I_{q+1}$, $Q^2 = I_{q+1}$, and $BQ + QB = 0$. Consequently, $D_{\mathrm{sym}} := B + Q$ is a real symmetric $\pm 1$ Hadamard matrix of order $q+1$ satisfying $D_{\mathrm{sym}}^2 = (q+1) I_{q+1}$ and $\|D_{\mathrm{sym}}\|_2 = \sqrt{q+1}$.
+\end{lemma}
+
+\begin{proof}
+Standard character orthogonality gives $\sum_{y \in \mathbb{F}_q} \chi(x+y)\chi(z+y) = -1$ for $x \ne z$, $q-1$ for $x = z$, and $\sum_{y \in \mathbb{F}_q} \chi(y) = 0$, whence $B^2 = q I_{q+1}$. Clearly $Q$ is a symmetric involution ($Q^2 = I_{q+1}$) supported precisely on the zero entries of $B$, so $D_{\mathrm{sym}} = B + Q$ has all entries in $\{\pm 1\}$. For the anticommutator: for $x, y \in \mathbb{F}_q$, $(BQ + QB)_{x,y} = B_{x,-y} + B_{-x,y} = \chi(x-y) + \chi(y-x) = 0$ because $\chi(-1) = -1$; for $x \in \mathbb{F}_q$, $(BQ + QB)_{x,\infty} = B_{x,\infty}(-1) + B_{-x,\infty}(+1) = 0$; and $(BQ + QB)_{\infty,\infty} = 0$. Thus $D_{\mathrm{sym}}^2 = B^2 + Q^2 + (BQ + QB) = (q+1) I_{q+1}$.
+\end{proof}
+
+Inside each isotropic clique $K_{q+1}$ for $q \equiv 3 \pmod 4$, we remove the diagonal of $B$ and replace the remaining off-diagonal zeros $y = -x$ ($x \ne 0$) by $+1$, producing a symmetric zero-diagonal $\pm 1$ signing $B_0$ of $K_{q+1}$ with $\|B_0\|_2 \le \sqrt{q} + 2$ (and at $q = 3$, the explicit $4 \times 4$ matrix with entries $0$ on the diagonal, $+1$ on $(0,1),(0,2),(0,3),(1,2)$ and $-1$ on $(1,3),(2,3)$ satisfies $(B_0^2 - I)(B_0^2 - 5I) = 0$, hence $\|B_0\|_2 = \sqrt{5}$).
+
+\section{Cubic-Extension Negacyclic Signing of $G_6(q) = W(5, q)$}
+
+Let $F = \mathbb{F}_q$, $E = \mathbb{F}_{q^2}$, and $K = \mathbb{F}_{q^6}$ ($[K:E] = 3$). Let $\tau(x) = x^{q^3} \in \mathrm{Gal}(K/F)$; then $\tau^2 = \mathrm{id}_K$ and $\tau|_E(x) = x^q = \bar{x}$ is the nontrivial automorphism of $E/F$. Define
+\[
+    H(z, w) := \mathrm{Tr}_{K/E}\bigl(z\,\tau(w)\bigr) = z w^{q^3} + z^{q^2} w^{q^5} + z^{q^4} w^q.
+\]
+Since $\mathrm{Tr}_{K/E} : K \to E$ is surjective and $\overline{H(z,w)} = \tau(\mathrm{Tr}_{K/E}(z\tau(w))) = \mathrm{Tr}_{K/E}(\tau(z)w) = H(w,z)$, $H$ is a nondegenerate $E$-Hermitian form on $K \cong E^3$. Fix $\delta \in E \setminus F$ with $\delta^q = -\delta$ and write $H(z, w) = s(z, w) + \delta \omega(z, w)$ with $s, \omega \in F$. Then $\omega$ is a nondegenerate $F$-alternating form on $K \cong F^6$, so its orthogonality graph on $\mathbb{P}(K/F) = K^*/F^*$ is $G_6(q) = W(5, q)$.
+
+\paragraph{Step 1: Hermitian-trace Paley off-fiber signing.}
+Fix representatives for all $F$-lines in $K^*/F^*$ and define the real symmetric matrix $T$ by $T_{[z],[w]} = \chi(s(z, w))$ if $\omega(z, w) = 0$ and $s(z, w) \ne 0$, and $0$ otherwise. Because $s(w, z) = +s(z, w)$, $T$ is symmetric for \emph{all} odd $q$. Exactly as in the four-dimensional case, $T^2 = q^4 I$: for a diagonal entry, each nonzero $a \in F^*$ has $|E|^2 = q^4$ preimages $x \in K$ with $H(z, x) = a$, giving $q^4$ after dividing by $q-1$; for distinct $F$-lines on the same $E$-line ($w = c z$, $c \in E \setminus F$), $H(z, x)$ and $H(w, x)$ cannot both lie in $F^*$; for $E$-independent $z, w$, the map $x \mapsto (H(z, x), H(w, x))$ is surjective onto $E^2$ with fibers of size $q^2$, so the off-diagonal sum is $\frac{q^2}{q-1}\sum_{a,b\in F^*}\chi(a)\chi(b) = 0$. Removing the diagonal of $T$ gives $T_{\mathrm{off}}$ with $\|T_{\mathrm{off}}\|_2 \le q^2 + 1$.
+
+\paragraph{Step 2: Cubic-extension negacyclic quotient signing.}
+The remaining unsigned edges satisfy $H(z, w) = 0$. Grouping $F$-lines into $E$-lines $\mathbb{P}(K/E) = K^*/E^*$ (of size $M := (q^6-1)/(q^2-1) = q^4 + q^2 + 1$, which is odd), each $H$-isotropic $E$-line forms an internal clique $K_{q+1}$, and each pair of distinct $H$-orthogonal $E$-lines forms a complete bipartite block $K_{q+1, q+1}$.
+
+Fix a generator $g$ of $K^*$, so $E^* = \langle g^M \rangle$, and take representatives $g^i$ ($0 \le i < M$) for $K^*/E^*$. Pick any $\beta \in \mathbb{F}_{q^3} \setminus \mathbb{F}_q$; then $\tau(\beta) = \beta^{q^3} = \beta$, and $1, \beta$ are $E$-linearly independent since $\mathbb{F}_{q^3} \cap \mathbb{F}_{q^2} = \mathbb{F}_q$. Let $\chi_E$ be the quadratic character of $E$ (with $\chi_E(0) = 0$), and define the $M \times M$ matrix
+\[
+    \widetilde{M}_{i,j} := \mathbf{1}_{\mathrm{Tr}_{K/E}(g^{i + j q^3}) = 0} \cdot \chi_E\!\bigl(\mathrm{Tr}_{K/E}(\beta g^{i + j q^3})\bigr) \qquad (0 \le i, j < M).
+\]
+
+\begin{lemma}\label{lem:katz}
+The matrix $\widetilde{M}$ is real symmetric and satisfies $\|\widetilde{M}\|_2 \le 2q$. Moreover, the set of off-diagonal pairs $(i, j)$ ($i \ne j$) with $\mathrm{Tr}_{K/E}(g^{i + j q^3}) = \mathrm{Tr}_{K/E}(\beta g^{i + j q^3}) = 0$ is a symmetric partial matching (maximum degree at most $1$).
+\end{lemma}
+
+\begin{proof}
+Since $g^{j + i q^3} = \tau(g^{i + j q^3})$, $\tau(\beta) = \beta$, and $\chi_E(\bar{x}) = \chi_E(x^q) = \chi_E(x)$, we have $\widetilde{M}_{j,i} = \widetilde{M}_{i,j}$.
+
+For the spectrum, consider all $M$ multiplicative characters $\psi : K^* \to \mathbb{C}^\times$ restricting to $\chi_E$ on $E^*$ (since $K^*$ is cyclic of order $(q^2-1)M$ and $\chi_E(g^M) = -1$, these are precisely $\psi(g) = \exp(\frac{2\pi i(2k+1)}{2M})$, $0 \le k < M$). Define $v_\psi \in \mathbb{C}^M$ by $(v_\psi)_j = \psi(g^j)$; the vectors $\{v_\psi\}$ are pairwise orthogonal and span $\mathbb{C}^M$. Setting $u_j = g^{i + j q^3}$, we have $g^j = (g^{j q^3})^{q^3} = g^{-i q^3} u_j^{q^3}$, so $\psi(g^j) = \psi(g)^{-i q^3} \psi'(u_j)$ with $\psi'(u) := \psi(u^{q^3})$. Note that $\psi'|_{E^*} = \chi_E$ (as $\chi_E(\bar{e}) = \chi_E(e)$). Thus the summand $\mathbf{1}_{\mathrm{Tr}_{K/E}(u) = 0}\,\chi_E(\mathrm{Tr}_{K/E}(\beta u))\,\psi'(u)$ is invariant under $u \mapsto e u$ ($e \in E^*$). Since $q^6 \equiv 1 \pmod M$ implies $\gcd(q^3, M) = 1$, $\{u_j : 0 \le j < M\}$ is a complete set of coset representatives of $K^*/E^*$. Hence
+\[
+    (\widetilde{M} v_\psi)_i = \lambda(\psi')\,\overline{(v_{\psi'})}_i, \qquad
+    \lambda(\psi') := \sum_{\substack{[u] \in K^*/E^* \\ \mathrm{Tr}_{K/E}(u) = 0}} \chi_E\!\bigl(\mathrm{Tr}_{K/E}(\beta u)\bigr)\,\psi'(u).
+\]
+Substituting $u \mapsto \tau(u) = u^{q^3}$ in the sum shows $\lambda(\psi') = \lambda(\psi)$. Because $\widetilde{M}$ is real symmetric, $\widetilde{M}^2 v_\psi = \lambda(\psi)\,\overline{\widetilde{M} v_{\psi'}} = |\lambda(\psi)|^2 v_\psi$, so the eigenvalues of $\widetilde{M}$ have absolute values $\{|\lambda(\psi)|\}$.
+
+Let $V_0 = \ker(\mathrm{Tr}_{K/E}) \subset K$, a $2$-dimensional $E$-subspace. Because $1$ and $\beta$ are $E$-linearly independent, $u \mapsto \mathrm{Tr}_{K/E}(\beta u)$ is nonzero on $V_0$, so $V_0 = E e_1 \oplus E e_2$ with $\mathrm{Tr}_{K/E}(\beta e_1) = 0$ ($e_1 \ne 0$) and $\mathrm{Tr}_{K/E}(\beta e_2) = 1$. Every $[u] \in \mathbb{P}(V_0) \setminus \{[e_1]\}$ has a unique representative $u = e_2 + t e_1$ ($t \in E$) with $\mathrm{Tr}_{K/E}(\beta u) = 1$, giving
+\[
+    \lambda(\psi) = \psi(e_1) \sum_{t \in E} \psi(t + \alpha), \qquad \alpha := e_2 / e_1 \in K.
+\]
+Linear independence of $e_1, e_2$ over $E$ forces $\alpha \notin E$, and since $[K:E] = 3$ is prime, $K = E(\alpha)$. Since $\psi|_{E^*} = \chi_E$ is nontrivial, Katz's character-sum theorem (N.~M.~Katz, \emph{An Estimate for Character Sums}, J.~Amer.~Math.~Soc.\ 2 (1989), Theorem~1, or its finite-étale generalization Theorem~2) yields
+\[
+    |\lambda(\psi)| = \left|\sum_{t \in \mathbb{F}_{q^2}} \psi(t + \alpha)\right| \le ([K:E] - 1)\sqrt{|E|} = 2q.
+\]
+Finally, the common kernel $\ker(\mathrm{Tr}_{K/E}) \cap \ker(\mathrm{Tr}_{K/E}(\beta\cdot)) = E e_1$ is a single $E$-line (invariant under $\tau$), so for each $i$ there is a unique $j \in \{0, \dots, M-1\}$ with $[g^{i + j q^3}] = [e_1]$. Removing $i = j$ leaves a symmetric partial matching of degree at most $1$.
+\end{proof}
+
+\paragraph{Step 3: Assembly and proof of Theorem~\ref{thm:main}(1).}
+Removing the diagonal of $\widetilde{M}$ (cost $\le 1$) and filling the residual partial matching with $+1$ (cost $\le 1$) yields a symmetric zero-diagonal $\pm 1$ signing $M_{\mathrm{full}}$ of the Hermitian quotient graph on $K^*/E^*$ with $\|M_{\mathrm{full}}\|_2 \le 2q + 2$. Tensoring $M_{\mathrm{full}}$ with $D_{\mathrm{sym}}$ (for $q \equiv 3 \pmod 4$, norm $\sqrt{q+1}$) or $I + C$ (for $q \equiv 1 \pmod 4$, norm $1 + \sqrt{q}$), placing $B_0$ or $C$ on each isotropic fiber $K_{q+1}$, and adding $T_{\mathrm{off}}$ gives an exact symmetric signing $S_6(q)$ of $G_6(q)$ with the stated norm bounds.
+
+For $q \ge 7$, since $d_6(q) - 1 = q^4 + q^3 + q^2 + q - 1 > q^4 + q^3$:
+\begin{itemize}
+    \item For $q \equiv 3 \pmod 4$: at $q = 7$, $50 + 16\sqrt{8} + \sqrt{7} + 2 < 99.91 < 105.81 < 2\sqrt{2799}$; for $q \ge 11$, $(2q+2)\sqrt{q+1} + \sqrt{q} + 3 < q^2$, so $\|S_6(q)\|_2 < 2q^2 < 2\sqrt{d_6(q) - 1}$.
+    \item For $q \equiv 1 \pmod 4$: at $q = 9$, $82 + 20 \cdot 4 + 3 = 165 < 171.80 < 2\sqrt{7379}$; for $q \ge 13$, $(2q+2)(1 + \sqrt{q}) + \sqrt{q} + 1 < q^2$, so $\|S_6(q)\|_2 < 2q^2 < 2\sqrt{d_6(q) - 1}$.
+\end{itemize}
+For $q = 3$ ($|V| = 364$, $d_6 = 120$) and $q = 5$ ($|V| = 3906$, $d_6 = 780$), the companion script \texttt{verify\_symplectic\_3x2a\_tower.py} certifies $21 I \pm S_6(3) \succ 0$ and $55 I \pm S_6(5) \succ 0$ using exact \texttt{int64} Cholesky-residual certificates: with $S = 2^{14}$ and integer lower-triangular $L_{\mathrm{int}}$, the exact integer residual $E = S^2((c-1)I \pm S_6(q)) - L_{\mathrm{int}} L_{\mathrm{int}}^\top$ satisfies $\|E\|_1 / S^2 < 1$ ($0.0297$ at $q = 3$, $0.4674$ at $q = 5$), proving $(c I \pm S_6(q)) = (L_{\mathrm{int}}/S)(L_{\mathrm{int}}/S)^\top + (I + E/S^2) \succ 0$ with zero floating-point trust.
+
+\section{Unbounded-Dimension Tower $N = 3 \cdot 2^a$ ($a \ge 2$, $q \equiv 1 \pmod 4$)}
+
+For any $N = 4r$ and any odd prime power $q \equiv 1 \pmod 4$, the quadratic-extension alternating recursion over $E = \mathbb{F}_{q^2}$ (established in the companion power-of-two tower paper) sets
+\[
+    S_N(q) = A + S_{N/2}(q^2) \otimes (I + C) + I \otimes C,
+\]
+where $A$ is symmetric with $A^2 = q^{N-2} I$ and $C^2 = q I_{q+1}$. Writing $F_N(q) := \|S_N(q)\|_2 / q^{(N-2)/2}$, this gives
+\[
+    F_N(q) \le 1 + \frac{1 + \sqrt{q}}{q}\, F_{N/2}(q^2) + q^{-(N-3)/2}.
+\]
+We now prove Theorem~\ref{thm:main}(2) by induction on $a \ge 2$ for $N = 3 \cdot 2^a$:
+\begin{itemize}
+    \item \emph{Case $q \ge 9$, $q \equiv 1 \pmod 4$:} We claim $F_{3 \cdot 2^a}(q) \le 1 + 2.3/\sqrt{q}$ for all $a \ge 2$, and $F_6(Q) \le 1 + 2.3/\sqrt{Q}$ for all $Q = q^2 \ge 81$. For the base $N = 6$ at $Q \ge 81$,
+    \[
+        \sqrt{Q}\bigl(F_6(Q) - 1\bigr) \le \frac{(2Q+2)(1+\sqrt{Q}) + \sqrt{Q} + 1}{Q^{3/2}} \le \frac{164 \cdot 10 + 10}{729} = \frac{1650}{729} < 2.27 < 2.3.
+    \]
+    For the induction step ($a \ge 2$, $N \ge 12$, $q \ge 9$), since $q^2 \ge 81$ satisfies the hypothesis for $N/2$,
+    \[
+        \sqrt{q}\bigl(F_N(q) - 1\bigr) \le \left(1 + \frac{1}{\sqrt{q}}\right)\!\left(1 + \frac{2.3}{q}\right) + q^{-(N-4)/2}
+        \le \frac{4}{3}\!\left(1 + \frac{2.3}{9}\right) + \frac{1}{9^4} < 1.68 < 2.3.
+    \]
+    Hence $F_N(q) \le 1 + 2.3/\sqrt{q} \le 1 + 2.3/3 < 1.77 < 2$.
+    \item \emph{Case $q = 5$:} For $a = 2$ ($N = 12$), $Q = q^2 = 25$ gives $F_6(25) \le 1 + \frac{52 \cdot 6 + 6}{625} = 1.5088$, hence
+    \[
+        F_{12}(5) \le 1 + \frac{1 + \sqrt{5}}{5} \cdot 1.5088 + 5^{-9/2} < 1.978 < 1.98.
+    \]
+    For $a \ge 3$ ($N \ge 24$), $Q = 25 \ge 9$ satisfies $F_{N/2}(25) \le 1 + 2.3/5 = 1.46$, hence
+    \[
+        F_N(5) \le 1 + \frac{1 + \sqrt{5}}{5} \cdot 1.46 + 5^{-21/2} < 1.945 < 1.98.
+    \]
+\end{itemize}
+Since $d_N(q) - 1 > q^{N-2}$, every bound satisfies $\|S_N(q)\|_2 < 2 q^{(N-2)/2} < 2\sqrt{d_N(q) - 1}$. Because $G_N(q)$ is connected, nonbipartite, and Ramanujan with nontrivial eigenvalues $-1 \pm q^{(N-2)/2}$, excluding $\pm d_N(q)$ from the signed spectrum guarantees that every two-lift is connected, nonbipartite, and strictly Ramanujan.
+
+\paragraph{Scope, verification, and provenance.}
+This construction originates in Gemini1 Track~2 (G1-02 R6), extending the power-of-two symplectic tower ($N = 2^a \ge 4$, $q \equiv 1 \pmod 4$) and the all-odd-$q$ generalized quadrangle $W(3, q)$ to the first non-power-of-two dimension $N = 6$ for all odd prime powers $q \ge 3$ and the unbounded-dimension tower $N = 3 \cdot 2^a$ ($q \equiv 1 \pmod 4$, uniform down to $q = 5$). The companion verifier \texttt{verify\_symplectic\_3x2a\_tower.py} independently checks $D_{\mathrm{sym}}^2 = (q+1)I$ ($q \in \{3,7,11,19,23\}$), the numerical negacyclic Katz spectrum cross-check $|\lambda(\psi)| \le 2q$ ($q \in \{3,5,7,9\}$, including characteristic $3$ non-prime $q = 9$ with $M = 6643$), exact $T^2 = 3^4 I_{364}$, and exact \texttt{int64} SPD certificates at $q = 3, 5$. Classical ingredients: N.~M.~Katz, J.~Amer.~Math.~Soc.\ 2 (1989), 197--200; Y.~Bilu and N.~Linial, Combinatorica 26 (2006), 495--519. This resolves specified infinite polar-graph families, not the general Bilu--Linial conjecture. No exhaustive priority claim and no Lean formalization are claimed.
+\end{document}

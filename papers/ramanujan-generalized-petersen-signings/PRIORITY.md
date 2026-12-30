@@ -25,3 +25,6 @@ See [scope and references](ramanujan-kneser-k3/PRIORITY.md) and [manuscript](ram
 December 30: [Uniform alternating-extension tower](symplectic-polar-power-two-tower/PRIORITY.md) distinguishes the R6 G1-02 base, prior sufficiently-large-field caterpillar theorem, and arXiv:2512.16653 quotient signing. No general novelty claim.
 
 December 31: [All odd-order W(3,q)](symplectic-polar-all-odd-q/PRIORITY.md), remaining q≡3 mod 4 via Hermitian trace masks and Paley blocks. Provisional scope-specific novelty, not general Bilu–Linial.
+
+December 31: [Strict signings of W(5,q) and the 3·2^a polar tower](symplectic-polar-3x2a-tower/PRIORITY.md). The prior W(3,q) and power-of-two towers are credited, as are classical Paley identities, Bilu–Linial and Katz (An Estimate for Character Sums, JAMS 2 (1989), 197–200, Thm. 1 or 2: https://web.math.princeton.edu/~nmk/old/estcharsums.pdf). The claimed extension is the stated W(5,q) and 3·2^a tower only; targeted checks found no identical construction, not an exhaustive priority claim.
+

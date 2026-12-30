@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Permuted missing-neighbor bridge packings and sharp local-transfer stalls for Woodall's conjecture}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang},colorlinks=true,linkcolor=blue,urlcolor=blue}
+\begin{document}\maketitle
+\begin{abstract}
+We construct full $k$-dijoin packings in a class of sink-regular simple bipartite digraphs with arbitrary directed macrographs, heterogeneous internal degrees, and independently permuted missing-neighbor bridge labels. This includes every cyclic bridge family proposed in Round 464, without a parity restriction on $k$ or a flatness assumption. We also verify that the explicit $S_4$ local-search stall from Round 21 requires exactly three single-arc recolorings to escape to a full packing; a three-cycle of colors does not suffice. General Woodall remains open.
+\end{abstract}
+\paragraph{Mixed-sink criterion.}
+Let $Q=(L\to R)$ be weakly connected, with each sink of degree $k$. If $F$ selects exactly one arc per sink $v$, contract it to its tail $f(v)$. Equivalently take the digraph on $L$ with arcs $f(v)\to u$ for all other neighbors $u$ of $v$ (the reverse of the usual contracted orientation). Strong connectivity is equivalent to $F$ meeting every dicut; equivalently, for every nonempty proper $U\subset L$,
+\[
+ n_{\rm int}(U)<\sum_{u\in U}d_F(u)<n_{\rm int}(U)+n_{\rm mix}(U).
+\]
+Indeed internal sinks necessarily choose in $U$, and each mixed sink gives outgoing or incoming crossing arcs according as its selected tail lies inside or outside $U$. Both directions across every cut characterize strong connectivity. This is the degree form of the rounded-factor criterion of Abdi--Cornu\'ejols--Zlatin (ACZ); we use it for arbitrary sink-regular source degrees. Prescribed laminar source-shore bounds on $\sum d_F$ can be represented in a single integral flow by a rooted quota tree (each node routes its interval of flow to its maximal proper children and remaining singleton vertices, then source-sink arcs). This solves the stated one-color quota problem; it does not show that overlapping cuts or all successive colors are simultaneously feasible.
+
+\section{A full-packing theorem for arbitrary macrographs}
+Let $H$ be a finite loopless weakly connected directed multigraph with at least two vertices, replaced by blocks $B_i=\mathbb Z_k$ of sources. For every macro arc $e:i\to j$, choose an independent permutation $\pi_e$ of $\mathbb Z_k$ and introduce $k$ bridge sinks $v_{e,t}$, $t\in\mathbb Z_k$, whose neighbors are
+\[
+ \{(i,t)\}\cup\{(j,x):x\ne\pi_e(t)\}.
+\]
+Introduce $\ell_i$ further internal sinks at $i$, each joined to all $k$ sources of $B_i$. All sinks are distinct, even for parallel macro edges. Assume $\ell_i\ge k-1$ if $i$ has no entering macro arc, and $\ell_i\ge1$ otherwise.
+\begin{theorem}
+For every $k\ge2$ the resulting simple sink-regular digraph has $\tau(Q)=\nu(Q)=k$. The permutations need not be synchronized. Source degrees may differ between blocks. For a macro singleton with at least $k$ internal sinks the same conclusion holds.
+\end{theorem}
+\begin{proof}
+For $k\ge3$, take an idempotent Latin square $H_0$ of order $k$. For odd $k$, use $H_0(t,c)=2t-c\pmod k$. For even $k\ge4$, start with the odd square of order $n=k-1$. Along the transversal $c=t+1$, replace each value $t-1$ by the new symbol $n$; append column $n$ with entry $t-1$ in row $t$, row $n$ with entry $c-2$ in column $c$, and $n$ on the new diagonal. The transversal uses all rows, columns and symbols, so each extended row and column is a permutation, and the old diagonal is intact.
+
+Color $c$ chooses $(i,t)$ at a bridge sink if $t=c$ and chooses $(j,\pi_e(H_0(t,c)))$ otherwise. At fixed $t$ these are exactly the $k$ neighbors, each once. At a fixed color $c$ a bridge provides outgoing contracted arcs from $(i,c)$ to every vertex of $B_j$ other than $(j,\pi_e(c))$, and each of those vertices selects one of the other bridge sinks and has outgoing arcs to $(j,\pi_e(c))$ and to the corresponding $(i,t)$, $t\ne c$. Thus $(i,c)$ can reach every vertex in its own block through this bridge; all nonanchor head vertices can reach the head anchor.
+
+At a block with at least one entering arc, choose one internal sink with color-$c$ tail $(i,\pi_{e_i}(c))$ for some fixed entering arc $e_i$. Every vertex of that block reaches this anchor via $e_i$, and its internal contracted star reaches every other vertex. At a block with no entering arc (which has an outgoing arc), use $k-1$ internal sinks with tails $(i,c+r)$, $1\le r<k$; they each reach $(i,c)$, which reaches every source through an outgoing bridge as above. Any extra internal sink uses any bijection of colors to sources. These assignments partition all arcs, and each block lies in one strongly connected component for each color. Across every macro arc there are crossing arcs in both directions (one left-selected sink and $k-1$ right-selected). Since $H$ is weakly connected, every contracted color is strongly connected.
+
+For $k=2$, each sink represents an undirected edge joining its two source neighbors; two distinct sinks may be parallel edges. Every block has an internal edge, every macro arc supplies two matching bridge edges, and together with an internal edge at each endpoint they form a four-cycle. Every bridge and each internal edge lies on a cycle, so the source multigraph is connected and bridgeless. Robbins' strong orientation (and its reversal) assigns each sink edge's two endpoints to the two colors. Both contracted color digraphs are strong. The singleton case follows from the standard cyclic edge-cover coloring of the complete bipartite graph. For every $k$, a sink-star dicut has size $k$, so the full partition proves equality.
+\end{proof}
+
+This includes $D_{k,b}$ (one internal sink per block on a directed cycle), and the two-block counterexample to uninstructed balanced peeling $D_k$ (one direction, $\ell_U=k,\ell_V=2$). In the latter, a balanced color selecting the $k$ internal-$U$ sinks bijectively and every bridge at $V$ misses the directed cut of $U$ and its internal sinks, even though full balanced packing exists; an explicit bad ordering makes the supplied naive Dinic routine fail for $k=2,\dots,20$. The theorem does not assert that quota-constrained Dinic solves all graphs or even all admissible quota systems.
+
+\section{Exact local search barrier}
+Retain original arc identifiers and coloring initialization from Gemini2 G2-03 Round 21's $S_4(C_4,C_3)$ two-label example, with 14 vertices, 48 arcs, and six colors. The deterministic strict cut-defect descent reaches $\Phi=1$ with color sizes $[9,7,8,8,8,8]$, where $\Phi=\sum_c(\operatorname{scc}(Q\cup F_c^{-1})-1)$. The independent verifier tests all 240 single recolorings and all 28,200 pairs of distinct-edge recolorings, not just balanced swaps; none achieves $\Phi=0$. It also tests all 9,408 three-color cyclic exchanges involving the deficient color, none succeeds. In contrast, simultaneously recolor edge 2 from 2 to 0, edge 6 from 0 to 2, and edge 34 from 0 to 1 (zero-based identifiers). The six resulting colors have eight arcs each and every augmented graph is strongly connected. Thus exactly three arbitrary transfers are necessary and sufficient at this particular stall, and they do not form a color cycle. This is an algorithm-specific barrier, not a Woodall counterexample or a universal length bound.
+
+\paragraph{Evidence and attribution.}
+Gemini2 R464 proposed the mixed-sink quotas and cyclic family; R21 supplied the reproducible strict-descent stall. Dot independently derived the arbitrary permutation macro construction, the missing even-order Latin squares, the two-color proof, and the exact three-transfer repair. The provided scripts verify 113,558 additional exact combinatorial assertions and replay the original R464 and R21 tests. G2-01's separate R21 capacity audit reproduces the already admitted 292 necessary templates, with no further exclusion by class-level flows; it is not claimed as a new solution. ACZ \href{https://arxiv.org/abs/2202.00392}{On Packing Dijoins} and prior proportional macro-layer and voltage quotients in JustSomePaper are credited. The bridge construction is not a proportional coset-label lift: each sink has one neighbor on one shore and a missing-neighbor set on the other. No Lean or external peer review; AI-assisted.
+\end{document}

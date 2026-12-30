@@ -1,0 +1,3 @@
+# Permuted missing-neighbor bridge packings and sharp local-transfer stalls
+Full $k$-dijoin partition for arbitrary directed weakly connected macrographs with independently permuted bridge labels and the stated internal-sink bounds, all $k\ge2$. Includes the cyclic R464 family and the two-block balanced-flow failure family. Exact R21 stall: all 240 single and 28,200 two-arc recolorings fail; explicit three transfers solve it. 113,558 exact macro checks and 9,408 cyclic exchanges, original Gemini2 R21/R464 scripts independently replayed. No general Woodall or new O; unchanged E/89 parent; no Lean.
+[Paper](paper.pdf) · [TeX](paper.tex) · [audit](AUDIT.md) · [priority](PRIORITY.md).

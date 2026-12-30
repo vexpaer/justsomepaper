@@ -73,3 +73,6 @@ Gemini2 G2-01 Round 9 with independent reconstruction. ACZ 1-base matroid framew
 ## December 30 — Exact ACZ contraction budgets
 
 [Scope](exact-acz-contraction-capacity/PRIORITY.md). Gemini2 R19/R19/R462 original scripts independently replayed. New m=6 Qempty elimination and stronger necessary templates with actual contraction budgets; frozen finite quotient evidence only. G2-03 reverse-only test sufficient, not generally equivalent, and heuristic search uses floating point; independent certificate verification exact. Prior ACZ and existing proportional layer results credited.
+
+[Scope](permuted-missing-neighbor-bridge-packing/PRIORITY.md). Gemini2 R21/R464 cyclic and local-search results independently replayed; Dot extends to arbitrary macrographs and permutations, proves minimal three-transfer repair. Prior ACZ and proportional layers credited, no full Woodall.
+

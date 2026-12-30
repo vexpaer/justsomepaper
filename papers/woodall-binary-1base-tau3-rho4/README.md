@@ -264,3 +264,8 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 30 — Exact ACZ contraction budgets and nonpermuting quotient certificates (R19/R19/R462)
 
 [PDF](exact-acz-contraction-capacity/paper.pdf) · [TeX](exact-acz-contraction-capacity/paper.tex) · [proof and exact replay](exact-acz-contraction-capacity/). In the canonical (4,5) K4ext minor class Q=empty is excluded through m=6. Full contraction allocation, all five-class residual masks, and remaining source/sink capacity independently reduce m=6 nonempty-core necessary templates to 292, not actual realizations. 252,694 cached recursive states and 20 frozen finite quotient records (2,838 exact graph checks) verified. No general nonpermuting or Woodall solution; E/89 parent unchanged, unformalized.
+
+## December 30 — Permuted missing-neighbor bridges and exact transfer barrier
+
+[Paper and exact replays](permuted-missing-neighbor-bridge-packing/). Full k-dijoin packing for arbitrary weakly connected directed macrographs with independent bridge permutations, all k≥2 and stated internal-sink bounds; R21 local stall needs exactly three arbitrary transfers. 113,558 independent macro checks, 240 singles and 28,200 two-transfers excluded; original R21/R464 replays pass. E/89 parent unchanged, general Woodall open, no Lean.
+

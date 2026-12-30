@@ -1,0 +1,24 @@
+==============================================================================
+W-1976 ROUND 21 PURE-INTEGER VERIFICATION SUITE (G2-03 / neon3)
+Zero floating point. Zero RNG. General Woodall tau=nu strictly OPEN.
+==============================================================================
+
+[PART 1] Monotonic Mixed-Sink Cut Improvement on Non-Proportional Macro Lifts
+  K_{2,3}/Z_6 (3,2) [9:4]: Phi 16->0 (SOLVED), 1-arc=10, 2-arc=0, ph_chk=83, sizes=[9, 9, 9, 9]
+  K_{3,3}-e/Z_6 (2,2) [mixed 6,4,4]: Phi 8->0 (SOLVED), 1-arc=6, 2-arc=0, ph_chk=34, sizes=[13, 13, 11, 11]
+  K_{3,3}-e/Z_6 hetero [mixed 6,9,6]: Phi 42->0 (SOLVED), 1-arc=23, 2-arc=2, ph_chk=532, sizes=[8, 8, 8, 7, 9, 8]
+  K_{3,4}/Z_6 (2,3) [8:9]: Phi 28->0 (SOLVED), 1-arc=0, 2-arc=22, ph_chk=405, sizes=[9, 9, 9, 9, 9, 9, 9, 9]
+
+[PART 2] Monotonic Mixed-Sink Cut Improvement on Non-Permuting A_5 Quotients
+  A_5 (A4, D3) = (12,6) [mult=3]: Phi 36->0 (SOLVED), 1-arc=30, 2-arc=0, ph_chk=636, sizes=[10, 10, 10, 10, 10, 10]
+  A_5 (D5, D3) = (10,6) [mult=2]: Phi 32->0 (SOLVED), 1-arc=30, 2-arc=0, ph_chk=580, sizes=[10, 10, 10, 10, 10, 10]
+  A_5 (D5, V4) = (10,4) [mult=2]: Phi 18->0 (SOLVED), 1-arc=14, 2-arc=0, ph_chk=146, sizes=[15, 15, 15, 15]
+  A_5 (D3, C5) = (6,5)  [simple]: Phi 32->0 (SOLVED), 1-arc=20, 2-arc=4, ph_chk=382, sizes=[12, 12, 12, 12, 12]
+  A_5 (C5, V4) = (5,4)  [simple]: Phi 30->0 (SOLVED), 1-arc=16, 2-arc=4, ph_chk=288, sizes=[15, 15, 15, 15]
+
+[PART 3] Monotonic Mixed-Sink Cut Improvement on S_4 (4,3) k=2
+  S_4 (4,3) k=2 [phi=0,1]: Phi 28->1 (STALLED_AT_PHI=1), 1-arc=14, 2-arc=3, ph_chk=231, sizes=[9, 7, 8, 8, 8, 8]
+
+==============================================================================
+ROUND 21 COMPLETE: 9/10 SOLVED to Phi=0; stalled=[('S_4 (4,3) k=2 [phi=0,1]', 'STALLED_AT_PHI=1')]
+==============================================================================

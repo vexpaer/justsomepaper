@@ -141,3 +141,6 @@ December 30: [Proportional macro layers / nonempty-triple ACZ](proportional-macr
 ## December 30 — Exact ACZ contraction capacity
 
 [Proof and evidence](exact-acz-contraction-capacity/). Canonical empty-core m≤6 exclusion, 292 nonempty-core necessary templates at m6 and 20 finite quotient records. E/89 parent rating retained; no new O, general Woodall or Lean claim.
+
+December 30: [Permuted missing-neighbor bridge packing](permuted-missing-neighbor-bridge-packing/AUDIT.md). **E/89 provisional unchanged** (23/22/15/17/6/6); general macro construction, exact local-stall repair, not a full conjecture or Lean formalization.
+

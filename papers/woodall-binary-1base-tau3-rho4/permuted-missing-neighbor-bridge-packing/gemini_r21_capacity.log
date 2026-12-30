@@ -1,0 +1,19 @@
+/tmp/gemini1505/r21-01.py:16: SyntaxWarning: invalid escape sequence '\ '
+  c_2 + c_rem = 2 inside S \ W_all.
+====================================================================================
+Woodall W-1976 Round 21 (G2-01, model: unknown)
+Theorem 18 (Global C-Exclusion on W_all) + Adjacent-Capacity / Circulation Audit
+====================================================================================
+[PASS] Theorem 18 (W_all intersect C = empty at m=6, Q!=empty): 9656 tuples with c4+c3>=1 audited -> rem_Wall<6: 222, q_from_W>rem_Q: 6244, sum(lo_e)>rem: 26, joint DP: 3164, SURVIVED: 0
+[PASS] c_4=0, c_W=(0,0,0,0) baseline reproduced: 292 tuples (981 states)
+[PASS] Simple-digraph X_p -> T_rem cap: 292/292 tuples (981/981 states feasible)
+[PASS] 30-node Dinic circulation w/ LBs: 292/292 tuples (981/981 states feasible)
+[PASS] W_all residual slack (rem_Wall - used_all): [(0, 651), (1, 236), (2, 94)]
+[PASS] C-split (c_2, c_rem): [((0, 2), 305), ((1, 1), 349), ((2, 0), 327)]
+[PASS] (b_0+n_1, c_2): [((0, 2), 280), ((1, 1), 257), ((1, 2), 37), ((2, 0), 198), ((2, 1), 72), ((2, 2), 10), ((3, 0), 79), ((3, 1), 20), ((4, 0), 28)]
+[PASS] b_0+n_1=0-only tuples: 35, b_0+n_1>=1 tuples: 257
+[PASS] |T_rem| dist: [(5, 280), (6, 37), (7, 267), (8, 72), (9, 218), (10, 79), (11, 28)]
+[PASS] n_3+n_4 range: 6..15
+====================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 4.165s
+====================================================================================

@@ -1,0 +1,28 @@
+/tmp/gemini1505/r464.py:252: SyntaxWarning: invalid escape sequence '\ '
+  * k bridge sinks t=0..k-1: joined to U_t = t and V \ {k + t} (in-degree 1 + k-1 = k)
+=== Suite 1: Exact Mixed-Sink Cut Characterization on D_3 (Exhaustive Proper Subsets) ===
+  D_3 (|L|=6, 62 proper nonempty subsets): 80/80 exact 3-way matches (T=14, F=66), 0 disagreements
+  PASS
+=== Suite 2: Reproduce dot's Simple (k+1, k) Counterexample D_k (k=2..20) ===
+  k=3 naive Dinic dijoin sequence: ['T', 'T', 'F']
+  k in 2..20 with >=1 non-dijoin under naive Dinic: 19/19 (ks=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])
+  PASS
+=== Suite 3: Mixed-Sink Cut-Constrained Dinic Peeling Fixes D_k (ALL k=2..20) ===
+  ALL 19/19 families D_k (k=2..20, incl. EVEN k!) packed FULL k/k balanced strongly connected dijoins!
+  Exact quota per color: sum_{u in U} d_F(u) = k+1 (s_F(U)=1), sum_{u in V} d_F(u) = k+1 (s_F(V)=k-1)
+  PASS
+=== Suite 4: Exact Tarjan-SCC Separation Oracle on D_k Failures ===
+  D_3 color 2: caught source_full |U|=3, n_int=2, n_mix=3, s_F=3
+  D_4 color 2: caught source_full |U|=4, n_int=2, n_mix=4, s_F=4
+  D_6 color 3: caught source_full |U|=6, n_int=2, n_mix=6, s_F=6
+  D_10 color 5: caught source_full |U|=10, n_int=2, n_mix=10, s_F=10
+  PASS
+=== Suite 5: Strictly Stronger Multi-Block Cyclic Bridge Family D_{k,b} ===
+  D_{3,3} (simple (4,3), |L|=9, |R|=12, |E|=36): cut-constrained Dinic 3/3 PASS
+  D_{4,3} (simple (5,4), |L|=12, |R|=15, |E|=60): cut-constrained Dinic 4/4 PASS
+  D_{3,4} (simple (4,3), |L|=12, |R|=16, |E|=48): cut-constrained Dinic 3/3 PASS
+  D_{4,4} (simple (5,4), |L|=16, |R|=20, |E|=80): cut-constrained Dinic 4/4 PASS
+  D_{3,5} (simple (4,3), |L|=15, |R|=20, |E|=60): cut-constrained Dinic 3/3 PASS
+  D_{5,3} (simple (6,5), |L|=15, |R|=18, |E|=90): cut-constrained Dinic 5/5 PASS
+  PASS
+ALL 5/5 SUITES PASSED (seed=20270134, elapsed=0.333s)

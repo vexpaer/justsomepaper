@@ -1,0 +1,3 @@
+14 48 checks 28200 successes 0 examples []
+3-cycle checks 9408 win None
+exact all 240 single transfers excluded; 3-transfer witness ((2, 2, 0), (6, 0, 2), (34, 0, 1)) sizes [8, 8, 8, 8, 8, 8]

@@ -95,3 +95,8 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Branch-resolved parity rigidity
 
 [Paper and exact checks](branch-parity-projector-rigidity/). Improved universal A1≤856/25+(32/25)√A4+(18/25)A4. Star branch (m1≤m3+m4) obeys A1≤27+7A4/4, weight <3/16 at the Bell target; double branch >13/16, conditional mean largest magnetization >18/5. More than 1/26 of whole ensemble must be double-branch and nonclassical on every individual site; total outside the single-site-classical union >9/196. 15,759 new exact assertions; [PC-91399](https://github.com/OpenRSI-Foundation/physics-commons/issues/13865) accepted as an open problem, not solved. O/91 unchanged; no Lean or release.
+
+## December 30 — Principal-angle coherence rigidity
+
+[Paper and exact checks](principal-angle-coherence-rigidity/). Exact independent rounding deficit: any local basis with rank≤1 offdiagonal block satisfies the classical-site witness bound. In aligned axes, if nonleading squared singular values sum to at most 1/41 of the largest, the witness is strictly below this bound. Thus >9/196 total ensemble weight and >1/26 double-branch weight must have genuine multi-angle coherence on every site. 60,672 exact checks including full rank-five rounding examples. PC-91399 remains open, O/91 unchanged, no new Lean or release.
+

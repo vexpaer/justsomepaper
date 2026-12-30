@@ -123,3 +123,8 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after branch-resolved parity rigidity
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Exact new audit](branch-parity-projector-rigidity/AUDIT.md) sharpens the universal parity bound and resolves the conditional star/double-branch witness: >13/16 double-branch weight, >1/26 nonclassical double-branch weight and >9/196 overall nonclassical weight. Substantive necessary structure, not a proof of the unrestricted Bell endpoint or new O gate. No component increase, new Lean or external solution review.
+
+## 2026-12-30 reassessment after principal-angle coherence rigidity
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [New exact audit](principal-angle-coherence-rigidity/AUDIT.md) excludes every single-angle case and quantitatively dominant angle (nonleading energy ≤1/41 of leading in an aligned basis) from high-witness projectors, strengthening the structure of the required ensemble fraction. Substantive finite-slice progress, not an unrestricted endpoint proof or separate O gate. No new Lean or external review.
+

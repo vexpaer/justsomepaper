@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Principal-Angle Coherence Rigidity at the Four-Qubit Rank-Five Bell Boundary}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+A rank-five four-qubit projector with only one mixed principal angle at any single site satisfies the previously established single-site-classical witness bound, even when it is not classical there. An exact rounding identity quantifies the loss. In locally aligned axes, the same bound holds whenever the largest squared singular value of the offdiagonal block dominates the sum of the others by a factor of at least 41. These exclusions require a substantial multi-angle component of any putative Bell-saturating ensemble. The general four-copy rank-five endpoint remains open.
+\end{abstract}
+
+\section{Independent rounding of principal angles}
+Write $A_j(P)=\sum_{\mathrm{wt}\,\sigma=j}|\operatorname{Tr}(P\sigma)|^2$ for the unnormalized Pauli lengths of a four-qubit rank-five orthoprojector, and put
+\[
+ \Psi(P)=100A_1(P)-131A_3(P)-514A_4(P).
+\]
+The previous joint-spin-flip and branch-parity supplements prove that $\Psi(P)\le U=1988779/745$ for a projector classical on any site (block diagonal in an appropriate local basis). They also give the universal upper bound $V=758752/221$ and the star-branch upper bound $2700$.
+
+Fix one site, and write the projector in two blocks with offdiagonal block $B$. Orthogonally diagonalize the compression of the site-zero projection to $\operatorname{ran}P$. The mixed vectors of the resulting orthonormal basis of $\operatorname{ran}P$ have form
+\[
+ \sqrt{1-\lambda_i}|0\rangle u_i+
+ \sqrt{\lambda_i}|1\rangle v_i,\qquad 0<\lambda_i<1.
+\]
+Both lists $u_i,v_i$ are separately orthonormal; the other basis vectors lie entirely in one block. Denote $b_i=\lambda_i(1-\lambda_i)$, $B_i=u_iv_i^*$, $R_i=u_iu_i^*$, $S_i=v_iv_i^*$. Then $B=\sum_i\sqrt{b_i}B_i$ and the $B_i$ are Hilbert--Schmidt orthonormal. The nonzero singular values of $B$ are exactly $\sqrt{b_i}$; there are at most five. Independently choose the zero or one component of each mixed vector with probabilities $1-\lambda_i,\lambda_i$, preserving the other basis vectors. The resulting random projector $P_c$ is rank five and classical on the site. Its expectation is the block pinching $P_d$ of $P$.
+
+For three-qubit operators let $s_j(M)=\sum_{\mathrm{wt}\,\sigma=j}|\operatorname{Tr}(M\sigma)|^2$. For $\Delta_i=\operatorname{diag}(R_i,-S_i)$, exact quadratic variance gives
+\[
+ \mathbb E\Psi(P_c)=\Psi(P_d)+\sum_i b_i\Psi(\Delta_i).
+\]
+Pinching retains Pauli strings with $I,Z$ at the site. The other strings contribute
+\[
+ F(B)=400s_0(B)-524s_2(B)-2056s_3(B)
+\]
+to $\Psi(P)$, since the two transverse components have combined squared magnitude four times the squared block Pauli coefficient. Thus
+\[
+ \Psi(P)=\mathbb E\Psi(P_c)+F(B)-\sum_i b_i\Psi(\Delta_i).\tag{1}
+\]
+
+\begin{lemma}[Exact one-angle deficit]
+For unit vectors $u,v\in\mathbb C^8$, set $R=uu^*$, $S=vv^*$, $L=uv^*$, $o=\operatorname{Tr}(RS)$, and $\tau=\operatorname{Tr}(R\widetilde S)$, where tilde is the three-qubit spin flip. Then
+\[
+ F(L)-\Psi(\operatorname{diag}(R,-S))
+ =-745s_1(R-S)-2980(1-o)-4032\tau.\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Let $C_j=\sum_{\mathrm{wt}\,\sigma=j}\operatorname{Tr}(R\sigma)\operatorname{Tr}(S\sigma)$ and $s=s_1(R)+s_1(S)$. Pauli Parseval and odd-spin-flip antisymmetry give $s_2(R)=s_2(S)=3$, $s_3(R)+s_3(S)=8-s$, $C_2=4(o+\tau)-1$, $C_3=4(o-\tau)-C_1$. The signed diagonal difference has lengths $A_1=4+s-2C_1$, $A_3=14-s-2C_3+2C_2$, $A_4=8-s+2C_3$. Direct Pauli conjugation gives
+\[
+ s_j(L)=\tfrac18\sum_{l=0}^3 K_j(l)C_l,\qquad
+ K_j(l)=\sum_i(-1)^i3^{j-i}\binom li\binom{3-l}{j-i}.
+\]
+Indeed $|\operatorname{Tr}(L\sigma)|^2=\operatorname{Tr}(S\sigma R\sigma)$, and conjugating a weight-$l$ Pauli by a weight-$j$ Pauli gives the displayed signed count. The rows $j=2,3$ are $(27,3,-5,3)$ and $(27,-9,3,-1)$, while $s_0(L)=o$. Substituting in the witness difference and collecting terms gives (2), because $s-2C_1=s_1(R-S)$. All three terms are nonpositive.
+\end{proof}
+
+\begin{theorem}
+If in any local basis at any site the block $B$ has rank at most one, then $\Psi(P)\le U$. In a locally aligned basis with exactly one nonzero squared singular value $b_1$, the stronger bound $\Psi(P)\le U-2980b_1$ holds.
+\end{theorem}
+\begin{proof}
+If $B=0$, use the classical-site theorem. Otherwise (1)--(2) with a single mixed angle give $\Psi(P)\le U+b_1(F(B_1)-\Psi(\Delta_1))\le U$. In locally aligned axes the two transverse traces vanish, hence $\operatorname{Tr}B=0$. For rank one this implies $o=0$ in (2), giving the strict deficit.
+\end{proof}
+
+\section{Dominant-angle exclusion}
+\begin{theorem}
+In any locally aligned basis, suppose $b_1>0$ is the largest squared singular value of $B$ and $R_0=\sum_{i>1}b_i\le b_1/41$. Then $\Psi(P)\le U-14b_1$. 
+\end{theorem}
+\begin{proof}
+Use (1)--(2), and assume at least two mixed angles. Put $b=\sum_i b_i$ and $r=\operatorname{rank}B\le5$. Since $\operatorname{Tr}B=0$, the largest-angle trace is the negative of the other traces. Thus $b_1o_1\le(r-1)R_0$ by Cauchy--Schwarz, and $\sum_i b_i o_i\le rR_0$ since $0\le o_i\le1$.
+
+Define the positive quadratic form $N(L)=524s_2(L)+2056s_3(L)$. In the Hilbert--Schmidt metric it is represented by an operator $W$ with $0\le W\le16448I$ by Parseval, and likewise on the orthonormal list $B_i$. Substituting (2) and dropping its first and third nonpositive terms, the exact variance identity (1) gives
+\[
+ \Psi(P)-U\le-2980b+2580rR_0+\sum_i b_i N(B_i)-N(B).\tag{3}
+\]
+The coefficient $2580=2980-400$ uses $s_0(B)=0$ while retaining the individual trace penalties $-400b_i o_i$.
+Let $c=(\sqrt{b_i})_i$ and $D=\operatorname{diag}(b_i)$. The last two terms of (3) equal $\operatorname{Tr}(W(D-cc^*))$. This trace-zero matrix has exactly one negative eigenvalue $-z$ (rank-one perturbation of positive $D$), so its total positive eigenvalue mass is $z$. The matrix determinant lemma gives
+\[
+ \sum_i \frac{b_i}{b_i+z}=1.
+\]
+Writing $x=R_0/b_1$, $y=z/b_1$, concavity of $u/(u+y)$ and $r-1\le4$ give
+\[
+ 1\le\frac1{1+y}+\frac{x}{x/4+y}.
+\]
+The right-hand sum is decreasing in $y$, hence $y^2-3xy/4-x\le0$. By the bound on $W$, (3) is at most
+\[
+ b_1\left[-2980+9920x+16448\left(3x/8+\sqrt{x+9x^2/64}\right)\right].
+\]
+The bracket is increasing on $x\ge0$. At $x=1/41$ it is strictly less than $-14$: set $q=(2980-14-9920/41)/16448>0$ and check exactly $q^2-3q/(4\cdot41)-1/41>0$. This proves the assertion; the single-angle case was already stronger.
+\end{proof}
+\section{Bell-boundary consequences}
+\begin{corollary}
+At the four-copy Bell target $f=5^{1/4}/2$, more than $9/196$ of the weight of a hypothetical saturating ensemble must have, on \emph{every} site, block rank at least two in every choice of local basis, and in every locally aligned basis the squared singular values satisfy $\sum_{i>1}b_i>b_1/41$. More than $1/26$ of the total ensemble must have these properties and be double-branch.
+\end{corollary}
+\begin{proof}
+Call the simultaneous property $G$. Any projector outside $G$ has $\Psi\le U$ by the two theorems, so $\Psi^*\le U+p_G(V-U)$. The previous exact interval $0.74767439<f<0.74767440$ with $A_j^*=80\binom4j f^{4-j}(1-f)^j$ gives $\Psi^*>U+(9/196)(V-U)$. For the double-branch refinement, the previous star weight bound $w<3/16$ and star witness $2700$ give $\Psi^*\le U+w(2700-U)+p_{G,\mathrm{double}}(V-U)$. The same rational interval yields $p_{G,\mathrm{double}}>1/26$. This is a necessary structure theorem, not an exclusion of the full endpoint.
+\end{proof}
+\paragraph{Scope and attribution.}
+The principal-angle decomposition is standard, as is the Pauli MacWilliams transform (Shor--Laflamme, \href{https://arxiv.org/abs/quant-ph/9610040}{quant-ph/9610040}; Rains, \href{https://arxiv.org/abs/quant-ph/9612015}{quant-ph/9612015}). The classical-site witness and branch weights are from preceding project supplements. The new result is the exact rounding defect and spectral positive-mass control, with the resulting multi-angle restriction. Targeted searches did not locate these particular inequalities; priority remains provisional. AI-assisted research; no Lean or external review. Physics Commons PC-91399 remains open.
+\end{document}

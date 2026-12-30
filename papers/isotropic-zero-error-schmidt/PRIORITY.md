@@ -164,3 +164,8 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Branch-resolved parity rigidity
 
 [Supplement](branch-parity-projector-rigidity/PRIORITY.md) subtracts actual outside-pair energy from the projector-row budget, derives a branch-resolved exact finite polytope certificate and localized ensemble necessity. Prior Pauli geometry and existing projector and witness reductions credited, priority provisional. The unrestricted endpoint PC-91399 remains open; problem-proposer acceptance is not solution acceptance.
+
+## 2026-12-30 — Principal-angle coherence rigidity
+
+[Supplement](principal-angle-coherence-rigidity/PRIORITY.md) proves the exact independent rounding defect and quantitative dominant-angle witness, with prior Pauli transform, principal-angle decomposition and project witness credited. Targeted search did not locate the specific inequality; priority provisional. Unrestricted PC-91399 remains open.
+

@@ -1,0 +1,3 @@
+# Scope and priority
+
+The principal-angle / two-projection decomposition and the Pauli MacWilliams transform are classical. Credit Shor–Laflamme (quant-ph/9610040), Rains (quant-ph/9612015), prior joint-spin-flip single-site-classical witness, branch-resolved parity bound and Bell-projector reduction in this project. Targeted literature search on principal-angle projection decompositions and Pauli-sector identities did not find the exact variance defect or dominant-angle witness threshold. Priority provisional; no exhaustive search or external validation. No solution to PC-91399. Proposer credit is distinct from solving the problem.

@@ -1,0 +1,5 @@
+# Exact audit
+
+The proof uses the rank-preserving independent rounding of the principal-angle decomposition. A pure pair has exact signed variance defect -745 s1(R-S) - 2980(1-o) - 4032 tau, derived from Pauli conjugation counts and odd spin flip. For aligned axes trace cancellation bounds the sum of squared individual traces by r times the nonleading energy; the negative eigenvalue of diag(b)-sqrt(b)sqrt(b)^* bounds the total positive spectral mass and hence weighted cross-term correction. The scalar 1/41 threshold is exact and yields margin >14 b1. No claim beyond the multi-angle restrictions.
+
+verify.py independently checks 160 rational complex pure pairs, the Pauli transform and spin-flip identities, all exact scalar thresholds and Bell moment intervals, and 12 full rank-five principal-angle rounding identities (39,710 exact assertions). verify_independent.py separately replays symbolic matrices on 65 pairs and scalar inequalities (20,962 exact assertions). Its final float is display only. Total 60,672 checks, no Lean. 

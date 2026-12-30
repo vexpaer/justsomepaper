@@ -2353,13 +2353,13 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       apply le_antisymm
       · refine Finset.sup'_le hne _ fun I hI => ?_
-        simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
         rcases hI with ⟨hsub, hneI, _⟩
         rw [hsupp] at hsub
         have hIeq : I = {∅} := (Finset.Nonempty.subset_singleton_iff.mp hneI).mp hsub
         rw [hIeq]; simp [condAvg, iterMaskLaw, subgroupOrder]
       · have h0mem : ({∅} : Finset (Finset (Fin (0 * n)))) ∈ validDownsets (iterMaskLaw μ 0) := by
-          simp only [validDownsets, hsupp, Finset.mem_filter, Finset.mem_powerset]
+          rw [validDownsets, Finset.mem_filter, Finset.mem_powerset, hsupp]
           exact ⟨Finset.Subset.rfl, Finset.singleton_nonempty _, Finset.Subset.rfl, fun _ _ _ h _ => h⟩
         have hle := Finset.le_sup' (f := fun I => condAvg (iterDim d 0) (iterMaskLaw μ 0) I) h0mem
         simpa [condAvg, iterMaskLaw, subgroupOrder] using hle
@@ -2396,6 +2396,9 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       (Finset.map_subset_map (f := eFin.toEmbedding)).symm
     have hsupp_eq : ∀ S, S ∈ supportSet (iterMaskLaw μ (N + 1)) ↔ eMask S ∈ supportSet (prodMaskLaw (iterMaskLaw μ N) μ) :=
       fun S => by simp [supportSet, iterMaskLaw, eMask, eFin]
+    have hlaw_symm : ∀ T, iterMaskLaw μ (N + 1) (eMask.symm T) = prodMaskLaw (iterMaskLaw μ N) μ T := fun T => by
+      change prodMaskLaw (iterMaskLaw μ N) μ (eMask (eMask.symm T)) = _
+      rw [eMask.apply_symm_apply]
     have hLmS : maskLMinus (iterDim d (N + 1)) (iterMaskLaw μ (N + 1)) =
         maskLMinus (Fin.append (iterDim d N) d) (prodMaskLaw (iterMaskLaw μ N) μ) := by
       have hneA := validPrincipals_nonempty hprobS
@@ -2445,7 +2448,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
             · intro S hS
               refine ⟨eMask S, Finset.mem_filter.mpr ⟨(hsupp_eq S).mp (Finset.mem_filter.mp hS).1,
                 by have := (hsub_iff S A).mp (Finset.mem_filter.mp hS).2; simpa [A] using this⟩, by simp⟩
-            · intro T _; rw [hord_eq (eMask.symm T)]; simp [iterMaskLaw, eMask, eFin]
+            · intro T _; rw [hord_eq (eMask.symm T), hlaw_symm T, eMask.apply_symm_apply]
           · refine Finset.sum_bij (fun T _ => eMask.symm T) ?_ (fun _ _ _ _ h => eMask.symm.injective h) ?_ ?_
             · intro T hT
               exact Finset.mem_filter.mpr ⟨(hsupp_eq _).mpr (by simpa using (Finset.mem_filter.mp hT).1),
@@ -2453,7 +2456,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
             · intro S hS
               refine ⟨eMask S, Finset.mem_filter.mpr ⟨(hsupp_eq S).mp (Finset.mem_filter.mp hS).1,
                 by have := (hsub_iff S A).mp (Finset.mem_filter.mp hS).2; simpa [A] using this⟩, by simp⟩
-            · intro T _; simp [iterMaskLaw, eMask, eFin]
+            · intro T _; exact (hlaw_symm T).symm
         rw [hcond_eq]
         rcases (Finset.mem_filter.mp hB).2 with ⟨T, hT⟩
         refine Finset.le_sup' (f := fun A' => condAvg _ _ ((supportSet _).filter (fun S => S ⊆ A')))
@@ -2467,7 +2470,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
       unfold maskLPlus; simp only [hneA, hneB, ↓reduceDIte]
       apply le_antisymm
       · refine Finset.sup'_le hneA _ fun I hI => ?_
-        simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
         rcases hI with ⟨_, hIne, hIdown⟩
         let J := I.image eMask
         have hcond_eq : condAvg (iterDim d (N + 1)) (iterMaskLaw μ (N + 1)) I =
@@ -2489,7 +2492,7 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
           refine Finset.mem_image.mpr ⟨eMask.symm U, hIdown.2 S hS (eMask.symm U)
             ((hsupp_eq _).mpr (by simpa using hUP)) ((hsub_iff _ S).mpr (by simpa using hUT)), by simp⟩
       · refine Finset.sup'_le hneB _ fun J hJ => ?_
-        simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hJ
+        rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hJ
         rcases hJ with ⟨_, hJne, hJdown⟩
         let I := J.image eMask.symm
         have hcond_eq : condAvg (Fin.append (iterDim d N) d) (prodMaskLaw (iterMaskLaw μ N) μ) J =
@@ -2497,9 +2500,9 @@ private lemma iterMaskLaw_props {n : ℕ} (d : Fin n → ℕ) (hd : ∀ i, 1 ≤
           unfold condAvg
           congr 1
           · rw [Finset.sum_image (fun _ _ _ _ h => eMask.symm.injective h)]
-            refine Finset.sum_congr rfl fun T _ => by rw [hord_eq (eMask.symm T)]; simp [iterMaskLaw, eMask, eFin]
+            refine Finset.sum_congr rfl fun T _ => by rw [hord_eq (eMask.symm T), hlaw_symm T, eMask.apply_symm_apply]
           · rw [Finset.sum_image (fun _ _ _ _ h => eMask.symm.injective h)]
-            refine Finset.sum_congr rfl fun T _ => by simp [iterMaskLaw, eMask, eFin]
+            refine Finset.sum_congr rfl fun T _ => (hlaw_symm T).symm
         rw [hcond_eq]
         refine Finset.le_sup' (f := fun I' => condAvg _ _ I') ?_
         refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, hJne.image _, ?_, ?_⟩
@@ -2613,7 +2616,7 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+      rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
       rcases hI with ⟨_, hIne, hIdown⟩
       exact (div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1)).mpr (hdom I hIdown)
     · intro hEq I hIdown
@@ -2637,7 +2640,7 @@ theorem cor_size_tilt_domination_exact {n : ℕ}
       rw [hprops.2.2] at hVlt
       -- Every coordinate of `iterDim d N` is a power of 2, so `subgroupOrder (iterDim d N) V = 2^e`.
       have hiter_pow2 : ∀ i : Fin (N * n), ∃ e : ℕ, iterDim d N i = 2 ^ e := by
-        clear hprops hle hVlt
+        clear hprops hle hVlt hN
         induction N with
         | zero => intro i; exact Fin.elim0 (Fin.cast (Nat.zero_mul n) i)
         | succ M ihM =>
@@ -2774,7 +2777,7 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
         -- Any two Finsets of the same cardinality in `Fin n` are related by a permutation `σ`!
         have heq1 : Fintype.card S = Fintype.card T := by simp [hcard_eq]
         have heq2 : Fintype.card (Sᶜ : Finset (Fin n)) = Fintype.card (Tᶜ : Finset (Fin n)) := by
-          simp [Finset.card_compl, hcard_eq]
+          simp [hcard_eq]
         let e1 : {x // x ∈ S} ≃ {x // x ∈ T} := Fintype.equivOfCardEq heq1
         let e2 : {x // x ∉ S} ≃ {x // x ∉ T} := Fintype.equivOfCardEq (by
           simpa only [Finset.mem_compl] using heq2)
@@ -2832,7 +2835,6 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
             rw [heq, Finset.card_powersetCard, hScard, Nat.choose_succ_self_right]
           have hsum : Pairs.card = ∑ S ∈ A_j1, (A_j.filter (fun T => T ⊆ S)).card := by
             simp only [Pairs, Finset.card_eq_sum_ones, Finset.sum_filter, Finset.sum_product_right]
-            refine Finset.sum_congr rfl fun S _ => by rw [Finset.card_filter]
           rw [hsum, Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul, mul_comm]
         have hcount2 : Pairs.card ≤ (n - j) * A_j.card := by
           have hfib : ∀ T ∈ A_j, (A_j1.filter (fun S => T ⊆ S)).card ≤ n - j := by
@@ -2859,7 +2861,6 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
                     Finset.card_univ, Fintype.card_fin, hTcard]
           have hsum : Pairs.card = ∑ T ∈ A_j, (A_j1.filter (fun S => T ⊆ S)).card := by
             simp only [Pairs, Finset.card_eq_sum_ones, Finset.sum_filter, Finset.sum_product]
-            refine Finset.sum_congr rfl fun T _ => by rw [Finset.card_filter]
           rw [hsum]
           calc ∑ T ∈ A_j, (A_j1.filter (fun S => T ⊆ S)).card
               ≤ ∑ _T ∈ A_j, (n - j) := Finset.sum_le_sum hfib
@@ -2923,7 +2924,7 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
             Finset.sum_congr rfl fun S hS => by simp [hI_on_P S hS]
           rw [h2, ← Finset.sum_filter]
           refine Finset.sum_congr ?_ fun _ _ => rfl
-          ext S; simp only [Finset.mem_filter, and_iff_right_iff_imp]; exact fun h => hIdown.1 h
+          ext S; simp only [Finset.mem_filter]; exact ⟨fun h => ⟨hIdown.1 h, h⟩, And.right⟩
         · intro S _ hnot
           simp only [supportSet, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnot
           have h0 : μ S = 0 := le_antisymm hnot (hμ.1 S); simp [h0]
@@ -2956,7 +2957,7 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
             Finset.sum_congr rfl fun S hS => by simp [hI_on_P S hS]
           rw [h2, ← Finset.sum_filter]
           refine Finset.sum_congr ?_ fun _ _ => rfl
-          ext S; simp only [Finset.mem_filter, and_iff_right_iff_imp]; exact fun h => hIdown.1 h
+          ext S; simp only [Finset.mem_filter]; exact ⟨fun h => ⟨hIdown.1 h, h⟩, And.right⟩
         · intro S _ hnot
           simp only [supportSet, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnot
           have h0 : μ S = 0 := le_antisymm hnot (hμ.1 S); simp [h0]
@@ -2990,11 +2991,15 @@ theorem exchangeable_common_dim_exact {n d₀ : ℕ} [NeZero d₀] (hd₀ : 2 �
       by_cases hjk : j.1 ≤ k.1
       · have h1 : (d₀ : ℝ) ^ j.1 ≤ (d₀ : ℝ) ^ k.1 := pow_le_pow_right₀ hd0_ge1 hjk
         have h2 : rho k ≤ rho j := hrho_anti j k hjk
-        nlinarith [mul_nonneg (hq_nn j) (hq_nn k)]
+        exact mul_nonpos_of_nonpos_of_nonneg
+          (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (hq_nn j) (hq_nn k)) (sub_nonpos.mpr h1))
+          (sub_nonneg.mpr h2)
       · have hkj : k.1 ≤ j.1 := le_of_not_ge hjk
         have h1 : (d₀ : ℝ) ^ k.1 ≤ (d₀ : ℝ) ^ j.1 := pow_le_pow_right₀ hd0_ge1 hkj
         have h2 : rho j ≤ rho k := hrho_anti k j hkj
-        nlinarith [mul_nonneg (hq_nn j) (hq_nn k)]
+        exact mul_nonpos_of_nonneg_of_nonpos
+          (mul_nonneg (mul_nonneg (hq_nn j) (hq_nn k)) (sub_nonneg.mpr h1))
+          (sub_nonpos.mpr h2)
     have hexpand :
         ∑ j : Fin (n + 1), ∑ k : Fin (n + 1),
           q j * q k * ((d₀ : ℝ) ^ j.1 - (d₀ : ℝ) ^ k.1) * (rho j - rho k) =
@@ -3052,11 +3057,11 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
         pi (x 0) * (if x 0 then d else 1) *
         ((∏ i : Fin n, P0 (x i.castSucc) (x i.succ)) *
          (∏ i : Fin n, if x i.succ then d else 1)) := by
-        cases h0 : x 0 <;> simp [h0]
+        cases x 0 <;> simp
       rw [h1, Fin.prod_univ_succ]
       cases n with
-      | zero => simp [markovPathProb]; ring
-      | succ m => simp [markovPathProb]; ring
+      | zero => simp [markovPathProb]
+      | succ m => dsimp only [markovPathProb]; ring
     simp_rw [hsplit]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -3080,7 +3085,7 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
   induction m with
   | zero =>
     intro a
-    simp only [Finset.prod_empty, mul_one, markovVec]
+    simp only [Fin.prod_univ_zero, mul_one, markovVec]
     let e : (Fin 1 → Bool) ≃ Bool := Equiv.funUnique (Fin 1) Bool
     rw [← Equiv.sum_comp e.symm]
     cases a <;> simp [e]
@@ -3120,9 +3125,10 @@ theorem markov_chain_transfer_matrix_Q (P0 : Bool → Bool → ℝ) (pi : Bool �
                (∏ i : Fin m, if tail i.succ then d else 1))
             else 0 := by
           intro tail
+          have hcons : ∀ i : Fin (m + 1), Fin.cons (α := fun _ => Bool) b tail i.succ = tail i :=
+            fun i => Fin.cons_succ b tail i
           rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-          simp only [Fin.castSucc_zero, Fin.cons_zero, Fin.succ_zero_eq_one, Fin.cons_succ,
-            Fin.castSucc_succ]
+          simp_rw [Fin.castSucc_zero, Fin.cons_zero, Fin.castSucc_succ, hcons]
           cases ht : tail 0 <;> simp [ht] <;> ring
         simp_rw [htail]
         rw [Finset.sum_comm]
@@ -3173,7 +3179,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
     have hne := validDownsets_nonempty hμ
     unfold maskLPlus; simp only [hne, ↓reduceDIte]
     refine Finset.sup'_le hne _ fun I hI => ?_
-    simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+    rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
     rcases hI with ⟨_, hIne, hIdown⟩
     obtain ⟨A, hAeq⟩ := hprin I hIne hIdown
     rw [hAeq]
@@ -3186,7 +3192,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
       have hflt : (supportSet μ).filter (fun S => S ⊆ S0) = {S0} := by
         ext S
         simp only [Finset.mem_filter, Finset.mem_singleton]
-        exact ⟨fun ⟨hSP, hSS0⟩ => hanti S0 hS0 S hSP hSS0, fun h => h ▸ ⟨hS0, Finset.Subset.rfl⟩⟩
+        exact ⟨fun ⟨hSP, hSS0⟩ => hanti S0 hS0 S hSP hSS0, fun h => by subst h; exact ⟨hS0, Finset.Subset.rfl⟩⟩
       have hne0 : ((supportSet μ).filter (fun S => S ⊆ S0)).Nonempty := by rw [hflt]; exact ⟨S0, by simp⟩
       have hle := condAvg_principal_le_maskLMinus d hμ S0 hne0
       have hμ0_pos : 0 < μ S0 := (Finset.mem_filter.mp hS0).2
@@ -3197,7 +3203,7 @@ theorem antichain_and_principal_downset_exact {n : ℕ}
       have hne := validDownsets_nonempty hμ
       unfold maskLPlus; simp only [hne, ↓reduceDIte]
       refine Finset.sup'_le hne _ fun I hI => ?_
-      simp only [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
+      rw [validDownsets, Finset.mem_filter, Finset.mem_powerset] at hI
       rcases hI with ⟨_, hIne, hIdown⟩
       unfold condAvg
       rw [div_le_iff₀ (sum_pos_of_mem_support hIne hIdown.1), Finset.mul_sum]
@@ -3270,7 +3276,7 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
     simp only [G, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul, star_mul']
     have h1 := congr_fun (congr_fun hAbs_H p) q
     simp only [Matrix.conjTranspose_apply] at h1
-    rw [h1]; simp; ring
+    rw [h1]; simp
   have hAbs_tr : Matrix.trace (mcAbsPT K) = (Q : ℂ) := by
     simp only [Matrix.trace, Matrix.diag_apply, mcAbsPT, ↓reduceIte, Fintype.sum_prod_type]
     dsimp only [Q]; push_cast; rfl
@@ -3323,8 +3329,8 @@ theorem mc_partial_transpose_trace_norm_and_wang_wilde {D : Type*}
       (dotProduct (star v) ((partialTranspose ρ).mulVec v)).re =
       ∑ x : D, ∑ y : D, K x y * (star (v (x, y)) * v (y, x)).re := by
     intro v
-    simp only [dotProduct, Matrix.mulVec, Pi.star_apply, partialTranspose, ρ, mcEmbed,
-      Fintype.sum_prod_type]
+    dsimp only [ρ, partialTranspose, mcEmbed]
+    simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Fintype.sum_prod_type]
     have hrow : ∀ x y : D,
         star (v (x, y)) *
           (∑ u : D, ∑ w : D, (if x = w ∧ u = y then (K x u : ℂ) else 0) * v (u, w)) =
@@ -3540,7 +3546,7 @@ theorem cor_unbounded_locc_ppt_separation (b : ℕ) (hb : 2 ≤ b) :
     let μ := sepLaw b
     haveI : ∀ i : Fin 2, NeZero (d i) := fun i => by
       fin_cases i
-      · exact ⟨by decide⟩
+      · exact ⟨by simp [d, sepDim]⟩
       · exact ⟨Nat.ne_of_gt (Nat.pow_pos (by decide))⟩
     IsProbLaw μ ∧
     maskLMinus d μ = ((2 ^ b : ℕ) : ℝ) ∧
@@ -3554,9 +3560,9 @@ theorem cor_unbounded_locc_ppt_separation (b : ℕ) (hb : 2 ≤ b) :
     (1 / 2 : ℝ) * ∑ S : Finset (Fin 2), |μ S - (if S = ({0} : Finset (Fin 2)) then 1 else 0)| =
       (2 : ℝ) ^ (-(b : ℤ)) := by
   intro d μ
-  haveI : ∀ i : Fin 2, NeZero (d i) := fun i => by
+  have : ∀ i : Fin 2, NeZero (d i) := fun i => by
     fin_cases i
-    · exact ⟨by decide⟩
+    · exact ⟨by simp [d, sepDim]⟩
     · exact ⟨Nat.ne_of_gt (Nat.pow_pos (by decide))⟩
   have hd2 : ∀ i : Fin 2, 2 ≤ d i := fun i => by
     fin_cases i
@@ -3567,30 +3573,46 @@ theorem cor_unbounded_locc_ppt_separation (b : ℕ) (hb : 2 ≤ b) :
   have hp_le : (2 : ℝ) ^ (-(b : ℤ)) ≤ (1 / 4 : ℝ) := by
     have h1 : ((2 : ℝ) ^ (2 : ℤ)) ≤ (2 : ℝ) ^ (b : ℤ) :=
       zpow_le_zpow_right₀ (by norm_num) (by exact_mod_cast hb)
-    have h2 : (2 : ℝ) ^ (-(b : ℤ)) = ((2 : ℝ) ^ (b : ℤ))⁻¹ := zpow_neg 2 b
+    have h2 : (2 : ℝ) ^ (-(b : ℤ)) = ((2 : ℝ) ^ (b : ℤ))⁻¹ := _root_.zpow_neg 2 b
     rw [h2]
     have h4 : (4 : ℝ) ≤ (2 : ℝ) ^ (b : ℤ) := by norm_num at h1; exact h1
     rw [inv_le_comm₀ (by positivity) (by norm_num)]; norm_num; exact h4
   have huniv2 : (Finset.univ : Finset (Finset (Fin 2))) = {∅, {0}, {1}, {0, 1}} := by decide
+  have hμE : μ ∅ = 0 := by
+    simp only [μ, sepLaw, show (∅ : Finset (Fin 2)) ≠ {0} by decide,
+      show (∅ : Finset (Fin 2)) ≠ {1} by decide, ↓reduceIte]
+  have hμ0 : μ ({0} : Finset (Fin 2)) = 1 - (2 : ℝ) ^ (-(b : ℤ)) := by
+    simp only [μ, sepLaw, ↓reduceIte]
+  have hμ1 : μ ({1} : Finset (Fin 2)) = (2 : ℝ) ^ (-(b : ℤ)) := by
+    simp only [μ, sepLaw, show ({1} : Finset (Fin 2)) ≠ {0} by decide, ↓reduceIte]
+  have hμ01 : μ ({0, 1} : Finset (Fin 2)) = 0 := by
+    simp only [μ, sepLaw, show ({0, 1} : Finset (Fin 2)) ≠ {0} by decide,
+      show ({0, 1} : Finset (Fin 2)) ≠ {1} by decide, ↓reduceIte]
   have hprob : IsProbLaw μ := by
     refine ⟨fun S => ?_, ?_⟩
     · dsimp only [μ, sepLaw]; split_ifs <;> linarith
-    · rw [huniv2]; simp [μ, sepLaw]
+    · rw [huniv2, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+        Finset.sum_insert (by decide), Finset.sum_singleton, hμE, hμ0, hμ1, hμ01]
+      ring
   have hsupp : supportSet μ = {{0}, {1}} := by
     ext S
-    simp only [supportSet, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-      Finset.mem_singleton]
+    rw [supportSet, Finset.mem_filter]
+    simp only [Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
     have hS : S ∈ ({∅, {0}, {1}, {0, 1}} : Finset (Finset (Fin 2))) := by rw [← huniv2]; exact Finset.mem_univ S
     simp only [Finset.mem_insert, Finset.mem_singleton] at hS
-    rcases hS with rfl | rfl | rfl | rfl <;> simp [μ, sepLaw] <;> linarith
+    rcases hS with rfl | rfl | rfl | rfl
+    · rw [hμE]; exact ⟨fun h => absurd h (lt_irrefl 0), fun h => by rcases h with h | h <;> exact absurd h (by decide)⟩
+    · rw [hμ0]; exact ⟨fun _ => Or.inl rfl, fun _ => by linarith⟩
+    · rw [hμ1]; exact ⟨fun _ => Or.inr rfl, fun _ => hp_pos⟩
+    · rw [hμ01]; exact ⟨fun h => absurd h (lt_irrefl 0), fun h => by rcases h with h | h <;> exact absurd h (by decide)⟩
   have hanti : ∀ S ∈ supportSet μ, ∀ T ∈ supportSet μ, T ⊆ S → T = S := by
     intro S hS T hT hTS
     rw [hsupp] at hS hT
     simp only [Finset.mem_insert, Finset.mem_singleton] at hS hT
     rcases hS with rfl | rfl <;> rcases hT with rfl | rfl
     · rfl
-    · exfalso; exact absurd (hTS (by simp)) (by decide)
-    · exfalso; exact absurd (hTS (by simp)) (by decide)
+    · exact absurd hTS (by decide)
+    · exact absurd hTS (by decide)
     · rfl
   have hres := (antichain_and_principal_downset_exact d hd1 μ hprob).2 hanti
   have hM_eq : (supportSet μ).sup' (supportSet_nonempty hprob) (subgroupOrder d) = 2 ^ b := by
@@ -3608,17 +3630,15 @@ theorem cor_unbounded_locc_ppt_separation (b : ℕ) (hb : 2 ≤ b) :
       exact Finset.le_sup' (f := subgroupOrder d) (by rw [hsupp]; simp)
   rw [hM_eq] at hres
   have hQ_eq : maskQ d μ = 3 - 2 * (2 : ℝ) ^ (-(b : ℤ)) := by
-    unfold maskQ; rw [huniv2]
+    unfold maskQ
     have hord0 : subgroupOrder d ({0} : Finset (Fin 2)) = 2 := by simp [subgroupOrder, d, sepDim]
     have hord1 : subgroupOrder d ({1} : Finset (Fin 2)) = 2 ^ b := by simp [subgroupOrder, d, sepDim]
-    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
-      μ, sepLaw, hord0, hord1, ↓reduceIte, show ({0} : Finset (Fin 2)) ≠ ∅ by decide,
-      show ({1} : Finset (Fin 2)) ≠ ∅ by decide, show ({0, 1} : Finset (Fin 2)) ≠ ∅ by decide,
-      show ({1} : Finset (Fin 2)) ≠ {0} by decide, show ({0, 1} : Finset (Fin 2)) ≠ {0} by decide,
-      show ({0, 1} : Finset (Fin 2)) ≠ {1} by decide, not_false_eq_true, or_self]
+    rw [huniv2, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton, hμE, hμ0, hμ1, hμ01, hord0, hord1]
     have hcancel : (2 : ℝ) ^ (-(b : ℤ)) * ((2 ^ b : ℕ) : ℝ) = 1 := by
       push_cast
       rw [_root_.zpow_neg, zpow_natCast, inv_mul_cancel₀ (by positivity)]
+    simp only [Nat.cast_ofNat, zero_mul, add_zero, zero_add]
     linarith
   have hQ_lt3 : maskQ d μ < 3 := by linarith
   have hQ_pos : 0 < maskQ d μ := by linarith
@@ -3630,18 +3650,9 @@ theorem cor_unbounded_locc_ppt_separation (b : ℕ) (hb : 2 ≤ b) :
   have hdist : (1 / 2 : ℝ) * ∑ S : Finset (Fin 2), |μ S - (if S = ({0} : Finset (Fin 2)) then 1 else 0)| =
       (2 : ℝ) ^ (-(b : ℤ)) := by
     rw [huniv2, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
-      Finset.sum_insert (by decide), Finset.sum_singleton]
-    have hμE : μ ∅ = 0 := by
-      dsimp only [μ, sepLaw]
-      rw [if_neg (by decide), if_neg (by decide)]
-    have hμ0 : μ ({0} : Finset (Fin 2)) = 1 - (2 : ℝ) ^ (-(b : ℤ)) := by
-      dsimp only [μ, sepLaw]; rw [if_pos rfl]
-    have hμ1 : μ ({1} : Finset (Fin 2)) = (2 : ℝ) ^ (-(b : ℤ)) := by
-      dsimp only [μ, sepLaw]; rw [if_neg (by decide), if_pos rfl]
-    have hμ01 : μ ({0, 1} : Finset (Fin 2)) = 0 := by
-      dsimp only [μ, sepLaw]; rw [if_neg (by decide), if_neg (by decide)]
-    rw [hμE, hμ0, hμ1, hμ01, if_neg (by decide), if_pos rfl, if_neg (by decide), if_neg (by decide)]
-    simp only [sub_zero, abs_zero, add_zero, zero_add]
+      Finset.sum_insert (by decide), Finset.sum_singleton, hμE, hμ0, hμ1, hμ01]
+    simp only [show (∅ : Finset (Fin 2)) ≠ {0} by decide, show ({1} : Finset (Fin 2)) ≠ {0} by decide,
+      show ({0, 1} : Finset (Fin 2)) ≠ {0} by decide, ↓reduceIte, sub_zero, abs_zero, add_zero, zero_add]
     rw [show (1 - (2 : ℝ) ^ (-(b : ℤ)) - 1) = -((2 : ℝ) ^ (-(b : ℤ))) by ring,
       abs_neg, abs_of_pos hp_pos]
     ring
@@ -3691,13 +3702,15 @@ theorem full_rank_dephasing_admixture_separation (b : ℕ) (hb : 2 ≤ b) :
     have h2 : (2 : ℝ) ^ (-(b : ℤ)) = ((2 : ℝ) ^ (b : ℤ))⁻¹ := _root_.zpow_neg 2 b
     rw [h2]; rw [inv_le_comm₀ (by positivity) (by norm_num)]; norm_num at h1 ⊢; exact h1
   have huniv2 : (Finset.univ : Finset (Finset (Fin 2))) = {∅, {0}, {1}, {0, 1}} := by decide
-  have hμE : μ ∅ = (2 : ℝ) ^ (-(b : ℤ)) := by dsimp only [μ, fullRankLaw]; rw [if_pos rfl]
+  have hμE : μ ∅ = (2 : ℝ) ^ (-(b : ℤ)) := by simp only [μ, fullRankLaw, ↓reduceIte]
   have hμ0 : μ ({0} : Finset (Fin 2)) = 1 - 2 * (2 : ℝ) ^ (-(b : ℤ)) := by
-    dsimp only [μ, fullRankLaw]; rw [if_neg (by decide), if_pos rfl]
+    simp only [μ, fullRankLaw, show ({0} : Finset (Fin 2)) ≠ ∅ by decide, ↓reduceIte]
   have hμ1 : μ ({1} : Finset (Fin 2)) = (2 : ℝ) ^ (-(b : ℤ)) := by
-    dsimp only [μ, fullRankLaw]; rw [if_neg (by decide), if_neg (by decide), if_pos rfl]
+    simp only [μ, fullRankLaw, show ({1} : Finset (Fin 2)) ≠ ∅ by decide,
+      show ({1} : Finset (Fin 2)) ≠ {0} by decide, ↓reduceIte]
   have hμ01 : μ ({0, 1} : Finset (Fin 2)) = 0 := by
-    dsimp only [μ, fullRankLaw]; rw [if_neg (by decide), if_neg (by decide), if_neg (by decide)]
+    simp only [μ, fullRankLaw, show ({0, 1} : Finset (Fin 2)) ≠ ∅ by decide,
+      show ({0, 1} : Finset (Fin 2)) ≠ {0} by decide, show ({0, 1} : Finset (Fin 2)) ≠ {1} by decide, ↓reduceIte]
   have hprob : IsProbLaw μ := by
     refine ⟨fun S => ?_, ?_⟩
     · dsimp only [μ, fullRankLaw]; split_ifs <;> linarith
@@ -3751,8 +3764,9 @@ theorem full_rank_dephasing_admixture_separation (b : ℕ) (hb : 2 ≤ b) :
           · intro h; ext i; exact sub_eq_zero.mp (h i)
           · intro h i; rw [h, sub_self]; rfl
         by_cases hxy : x = y
-        · have hmem : x - y ∈ coordSubgroup d ∅ := hiff.mpr hxy
-          simp [hmem, hxy]
+        · subst hxy
+          have h0mem : (0 : ProdGroup d) ∈ coordSubgroup d ∅ := by simp [coordSubgroup]
+          simp [h0mem]
         · have hmem : x - y ∉ coordSubgroup d ∅ := fun h => hxy (hiff.mp h)
           simp [hmem, hxy]
       simp only [dotProduct, Matrix.mulVec, Pi.star_apply, hdiag]
@@ -3890,8 +3904,8 @@ theorem full_rank_dephasing_admixture_separation (b : ℕ) (hb : 2 ≤ b) :
           div_one, hQ_eq]
         rcases eq_or_lt_of_le hb with rfl | hb3
         · norm_num
-        · have h2b_ge8 : (8 : ℝ) ≤ ((2 ^ b : ℕ) : ℝ) := by
-            exact_mod_cast Nat.pow_le_pow_right (by decide) hb3
+        · have h8 : 2 ^ 3 ≤ 2 ^ b := Nat.pow_le_pow_right (by decide) hb3
+          have h2b_ge8 : (8 : ℝ) ≤ ((2 ^ b : ℕ) : ℝ) := by exact_mod_cast h8
           linarith
     · have hflt : (supportSet μ).filter (fun S => S ⊆ {1}) = {∅, {1}} := by rw [hsupp]; decide
       have hne1 : ((supportSet μ).filter (fun S => S ⊆ {1})).Nonempty := by rw [hflt]; exact ⟨∅, by simp⟩
@@ -3932,11 +3946,13 @@ theorem six_qubit_nonmatching_downset_example :
   intro d
   have hsupp : supportSet ex6Law = {ex6M0, ex6M1, ex6M2, ex6M3} := by
     ext S
-    simp only [supportSet, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-      Finset.mem_singleton, ex6Law]
+    rw [supportSet, Finset.mem_filter]
+    simp only [Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
     by_cases h : S = ex6M0 ∨ S = ex6M1 ∨ S = ex6M2 ∨ S = ex6M3
-    · rw [if_pos h]; exact ⟨fun _ => h, fun _ => by norm_num⟩
-    · rw [if_neg h]; exact ⟨fun h0 => by norm_num at h0, fun h' => absurd h' h⟩
+    · have hval : ex6Law S = 1 / 4 := by simp only [ex6Law, h, ↓reduceIte]
+      rw [hval]; exact ⟨fun _ => h, fun _ => by norm_num⟩
+    · have hval : ex6Law S = 0 := by simp only [ex6Law, h, ↓reduceIte]
+      rw [hval]; exact ⟨fun h0 => by norm_num at h0, fun h' => absurd h' h⟩
   have hprob : IsProbLaw ex6Law := by
     refine ⟨fun S => by dsimp only [ex6Law]; split_ifs <;> norm_num, ?_⟩
     have h1 : ∑ S : Finset (Fin 6), ex6Law S = ∑ S ∈ supportSet ex6Law, ex6Law S := by

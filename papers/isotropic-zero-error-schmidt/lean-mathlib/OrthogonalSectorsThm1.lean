@@ -1040,6 +1040,170 @@ private lemma pauli2_corr_neg (A : M2) :
   congr 1; refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by
     rw [neg_mul, Matrix.trace_neg, norm_neg]
 
+private lemma residual_site23_bloch_le (P Q R : M4)
+    (hQH : Qᴴ = Q) (hQ2 : Q * Q = Q) (hQtr : Q.trace = 4)
+    (hRH : Rᴴ = R) (hQ_def : Q = P - R)
+    (hQP0_tr : (Q * cornerP0).trace = (P * cornerP0).trace)
+    (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
+    (k : Fin 4) (hk : k = 2 ∨ k = 3)
+    (hmk_nn : 0 ≤ ((P * pauliSiteN 4 k 3).trace).re) :
+    ∑ j : Fin 3, ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 ≤
+      (((P * pauliSiteN 4 k 3).trace).re + 2 * (4 - ((P * cornerP0).trace).re)) ^ 2 := by
+  have hc0 := cornerP0_props
+  set δ : ℝ := 4 - ((P * cornerP0).trace).re
+  set mk : ℝ := ((P * pauliSiteN 4 k 3).trace).re
+  let GA : M4 := (1 - Q) * cornerP0
+  let GX : M4 := Q * (1 - cornerP0)
+  have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
+    calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
+      _ = 1 - Q := by rw [hQ2]; abel
+  have h1mQH : (1 - Q)ᴴ = 1 - Q := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
+  have hP0_tr0 : ∀ j : Fin 3, (cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace = 0 := by
+    intro j; fin_cases j
+    · exact (hc0.2.2.2.2.2.1 k).1
+    · exact (hc0.2.2.2.2.2.1 k).2
+    · have hre : ((cornerP0 * pauliSiteN 4 k 3).trace).re = 0 := by
+        rcases hk with rfl | rfl
+        · exact hc0.2.2.2.2.2.2.2.2.1
+        · exact hc0.2.2.2.2.2.2.2.2.2.1
+      have him : ((cornerP0 * pauliSiteN 4 k 3).trace).im = 0 := by
+        have hH : (cornerP0 * pauliSiteN 4 k 3).trace = star ((cornerP0 * pauliSiteN 4 k 3).trace) := by
+          rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliSiteN, pauliN_herm,
+            hc0.1, Matrix.trace_mul_comm]
+        have := congrArg Complex.im hH; simp at this; linarith
+      exact Complex.ext hre him
+  have hQ_sub : ∀ j : Fin 3,
+      ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re =
+      ((P * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re -
+      (((GXᴴ * GX * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re -
+       ((GAᴴ * GA * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re) := by
+    intro j
+    have hC : ((Q - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+        (GXᴴ * GX * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace -
+        (GAᴴ * GA * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+      have hGXX : GXᴴ * GX = (1 - cornerP0) * Q * (1 - cornerP0) := by
+        dsimp only [GX]
+        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
+          hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
+      have hGAA : GAᴴ * GA = cornerP0 * (1 - Q) * cornerP0 := by
+        dsimp only [GA]
+        rw [Matrix.conjTranspose_mul, hc0.1, h1mQH, Matrix.mul_assoc, ← Matrix.mul_assoc (1 - Q),
+          h1mQ2, ← Matrix.mul_assoc]
+      have hcomm : cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
+          pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * cornerP0 := by
+        ext x y; simp only [Matrix.mul_apply, cornerP0, Matrix.diagonal_apply]
+        rw [Finset.sum_eq_single x, Finset.sum_eq_single y]
+        · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false
+          · simp [hx, hy]
+          · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
+              have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
+                by_contra hall; push Not at hall; exact hy ⟨hall.1 ▸ hx.1, hall.2 ▸ hx.2⟩
+              rcases hne01 with h0 | h1
+              · refine pauli4_zero_of_site _ x y 0 ?_
+                have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                simp only [Function.update_of_ne h0k]
+                exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
+              · refine pauli4_zero_of_site _ x y 1 ?_
+                have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                simp only [Function.update_of_ne h1k]
+                exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
+            simp [hx, hy, hz]
+          · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
+              have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
+                by_contra hall; push Not at hall; exact hx ⟨hall.1.symm ▸ hy.1, hall.2.symm ▸ hy.2⟩
+              rcases hne01 with h0 | h1
+              · refine pauli4_zero_of_site _ x y 0 ?_
+                have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                simp only [Function.update_of_ne h0k]
+                exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
+              · refine pauli4_zero_of_site _ x y 1 ?_
+                have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                simp only [Function.update_of_ne h1k]
+                exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
+            simp [hx, hy, hz]
+          · simp [hx, hy]
+        · intro z _ hz; simp [hz]
+        · intro hy; exact absurd (Finset.mem_univ y) hy
+        · intro z _ hz; simp [Ne.symm hz]
+        · intro hx; exact absurd (Finset.mem_univ x) hx
+      rw [hGXX, hGAA]
+      have h1 : ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+          ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+        have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
+          calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
+            _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
+        have hcomm1 : (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
+            pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0) := by
+          rw [sub_mul, mul_sub, one_mul, mul_one, hcomm]
+        calc ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
+            = ((1 - cornerP0) * Q * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0))).trace := by
+                rw [Matrix.mul_assoc ((1 - cornerP0) * Q), hcomm1]
+          _ = ((1 - cornerP0) * (1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+                rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ (1 - cornerP0)]; simp [Matrix.mul_assoc]
+          _ = ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [h1c]
+      have h2 : (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+          (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+        calc (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
+            = (cornerP0 * (1 - Q) * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * cornerP0)).trace := by
+                rw [Matrix.mul_assoc (cornerP0 * (1 - Q)), hcomm]
+          _ = (cornerP0 * cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+                rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ cornerP0]; simp [Matrix.mul_assoc]
+          _ = (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [hc0.2.1]
+      rw [h1, h2, ← Matrix.trace_sub, ← sub_mul]
+      congr 1; noncomm_ring
+    have hR_eq : R = (P - cornerP0) - (Q - cornerP0) := by rw [hQ_def]; abel
+    rw [hR_eq, sub_mul, sub_mul, Matrix.trace_sub, Matrix.trace_sub, hP0_tr0 j, sub_zero, hC,
+      Complex.sub_re, Complex.sub_re]
+  have hX_tr : ((GXᴴ * GX).trace).re = δ := by
+    have hGXX : GXᴴ * GX = (1 - cornerP0) * Q * (1 - cornerP0) := by
+      dsimp only [GX]
+      rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
+        hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
+    have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
+      calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
+        _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
+    rw [hGXX, Matrix.trace_mul_comm _ (1 - cornerP0), ← Matrix.mul_assoc, h1c, sub_mul, one_mul,
+      Matrix.trace_sub, hQtr, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
+    dsimp only [δ]; norm_num
+  have hA_tr : ((GAᴴ * GA).trace).re = δ := by
+    have hGAA : GAᴴ * GA = cornerP0 * (1 - Q) * cornerP0 := by
+      dsimp only [GA]
+      rw [Matrix.conjTranspose_mul, hc0.1, h1mQH, Matrix.mul_assoc, ← Matrix.mul_assoc (1 - Q),
+        h1mQ2, ← Matrix.mul_assoc]
+    rw [hGAA, Matrix.trace_mul_comm _ cornerP0, ← Matrix.mul_assoc, hc0.2.1, mul_sub, mul_one,
+      Matrix.trace_sub, hc0.2.2.1, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
+    dsimp only [δ]; norm_num
+  have hXb := psd_bloch_norm_le_trace GX k; rw [hX_tr] at hXb
+  have hAb := psd_bloch_norm_le_trace GA k; rw [hA_tr] at hAb
+  have hre_sq : ∀ j : Fin 3,
+      ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 =
+      (((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re) ^ 2 := by
+    intro j
+    have hH : (R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+        star ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace) := by
+      rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliSiteN, pauliN_herm,
+        hRH, Matrix.trace_mul_comm]
+    have him : ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).im = 0 := by
+      have := congrArg Complex.im hH; simp at this; linarith
+    rw [Complex.sq_norm, Complex.normSq_apply, him]; ring
+  rw [Fin.sum_univ_three]
+  simp_rw [hre_sq, hQ_sub]
+  change (((P * pauliSiteN 4 k 1).trace).re - _) ^ 2 +
+      (((P * pauliSiteN 4 k 2).trace).re - _) ^ 2 +
+      (((P * pauliSiteN 4 k 3).trace).re - _) ^ 2 ≤ (mk + 2 * δ) ^ 2
+  rw [(halign k).1, (halign k).2, Complex.zero_re]
+  set x1 := ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
+  set x2 := ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
+  set x3 := ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
+  set a1 := ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
+  set a2 := ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
+  set a3 := ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
+  have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
+    nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3), hXb, hAb]
+  have h3_le : -(x3 - a3) ≤ 2 * δ := by
+    nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ), hxa]
+  dsimp only [mk]; nlinarith
+
 set_option maxHeartbeats 8000000 in
 /-- **Theorem 1 (Orthogonal two-body sectors and shared Pauli-axis operator bounds)**:
 For any four-qubit rank-five locally `Z`-aligned Hermitian orthogonal projector `P : M4`
@@ -1908,10 +2072,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       have hρ_split : ρZZ P = ρZZ R + (-(G0ᴴ * G0) - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3) + 1 := by
         ext x y
         rw [hG0_blk, hG_blk false true, hG_blk true false, hG_blk true true]
-        simp only [ρZZ, Q, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply]
+        simp only [ρZZ, Q, Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.one_apply]
         by_cases hxy : x = y
         · subst hxy; simp; ring
-        · simp [hxy]; ring
+        · have hne : mkQ4 false false x.1 x.2 ≠ mkQ4 false false y.1 y.2 := fun h =>
+            hxy (Prod.ext (by simpa [mkQ4] using congrFun h 2) (by simpa [mkQ4] using congrFun h 3))
+          simp only [hxy, hne, ↓reduceIte]; ring
       have hQ_O : ‖((-(G0ᴴ * G0) - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3) * O).trace‖ ≤ 2 * δ := by
         have h0 := hGO_cs O hOH hO2 G0 G0
         have h1 := hGO_cs O hOH hO2 G1 G1
@@ -1924,7 +2090,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         simp only [add_mul, sub_mul, neg_mul, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_neg]
         have htri := le_trans (norm_add_le _ _) (add_le_add_right
           (le_trans (norm_sub_le _ _) (add_le_add_right
-            (le_trans (norm_sub_le _ _) (by rw [norm_neg]; exact le_refl _)) _)) _)
+            (le_trans (norm_sub_le _ _) (add_le_add_right (by rw [norm_neg]) _)) _)) _)
         linarith only [htri, h0, h1, h2, h3, hq_ext_sum]
       have hR_O : (ρZZ R * O).trace =
           -(∑ x : Q2, star (u1 x) * (O *ᵥ u1) x) - (∑ x : Q2, star (u2 x) * (O *ᵥ u2) x) +
@@ -1945,14 +2111,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
             (∑ x : Q2, ∑ y : Q2, (u3 x * star (u3 y)) * O y x) = _
         rw [hrank1 u1, hrank1 u2, hrank1 u3]
       have hu3_O : ‖∑ x : Q2, star (u3 x) * (O *ᵥ u3) x‖ ≤ p := by
-        have hG3u : ∃ G : Matrix Q4 Q2 ℂ, (Gᴴ * G) = (fun x y => star (u3 x) * u3 y) := by
-          refine ⟨fun z x => if z = mkQ4 false false false false then u3 x else 0, ?_⟩
-          ext x y; simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
-          rw [Finset.sum_eq_single (mkQ4 false false false false)]
-          · simp
-          · intro z _ hz; simp [hz]
-          · intro h; exact absurd (Finset.mem_univ _) h
-        -- Even simpler: direct Cauchy-Schwarz `‖⟨u3, O u3⟩‖ ≤ ‖u3‖ * ‖O u3‖ = p`!
         have h1 : ‖∑ x : Q2, star (u3 x) * (O *ᵥ u3) x‖ ≤ ∑ x : Q2, ‖u3 x‖ * ‖(O *ᵥ u3) x‖ :=
           le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun x _ => by rw [norm_mul, norm_star])
         have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
@@ -1978,16 +2136,20 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
             have hI : ∀ y y' : Q2, ∑ x : Q2, O y x * O x y' = if y = y' then 1 else 0 := fun y y' => by
               simpa only [Matrix.mul_apply, Matrix.one_apply] using congr_fun (congr_fun hO2 y) y'
             simp_rw [hI]
+            dsimp only [p]
+            rw [Complex.ofReal_sum]
             refine Finset.sum_congr rfl fun y _ => ?_
             rw [Finset.sum_eq_single y]
-            · simp
+            · simp [hnorm]
             · intro y' _ hy'; simp [Ne.symm hy']
             · intro h; exact absurd (Finset.mem_univ y) h
           exact_mod_cast hC
         rw [hOu3_norm] at h2
         have hsq := le_trans (by simpa [sq] using mul_self_le_mul_self (norm_nonneg _) h1) h2
         have : (‖∑ x : Q2, star (u3 x) * (O *ᵥ u3) x‖) ^ 2 ≤ p ^ 2 := by
-          dsimp only [p]; nlinarith only [hsq]
+          dsimp only [p] at hsq ⊢
+          rw [sq]
+          exact hsq
         nlinarith only [this, norm_nonneg (∑ x : Q2, star (u3 x) * (O *ᵥ u3) x), hp_nn]
       have htri_R : ‖(ρZZ R * O).trace‖ ≤ z + 2 * δ := by
         have h1 : (ρZZ P * O).trace = (ρZZ R * O).trace +
@@ -1999,13 +2161,16 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           linear_combination -h1
         rw [h2]
         exact le_trans (norm_sub_le _ _) (add_le_add hP_O hQ_O)
-      have hre_le : -((ρZZ R * O).trace).re ≤ ‖(ρZZ R * O).trace‖ := by
-        have := Complex.abs_re_le_norm (ρZZ R * O).trace
-        linarith [neg_le_abs ((ρZZ R * O).trace).re]
+      have hre_le : -((ρZZ R * O).trace).re ≤ z + 2 * δ :=
+        le_trans (by
+          have := Complex.abs_re_le_norm (ρZZ R * O).trace
+          linarith [neg_le_abs ((ρZZ R * O).trace).re]) htri_R
       have hu3_re : ((∑ x : Q2, star (u3 x) * (O *ᵥ u3) x)).re ≤ p :=
         le_trans (le_trans (le_abs_self _) (Complex.abs_re_le_norm _)) hu3_O
       rw [hR_O, Complex.add_re, Complex.sub_re, Complex.neg_re] at hre_le
-      linarith only [hR_dom, hre_le, hu3_re, htri_R]
+      change |a - b| + (1 - p - |a - b|) * s ≤
+        (∑ x : Q2, star (u1 x) * (O *ᵥ u1) x).re + (∑ x : Q2, star (u2 x) * (O *ᵥ u2) x).re at hR_dom
+      linarith only [hR_dom, hre_le, hu3_re]
     exact ⟨hineq6, hineq7⟩
   -- Section 1 Purity bound when `h ≤ 1/4`
   have hpurity : h ≤ 1 / 4 →
@@ -2032,7 +2197,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         have hcross : ∀ (f g : Q2 → ℂ),
             ∑ x : Q2, ∑ y : Q2, (star (f x) * f y) * (g x * star (g y)) =
             ((‖∑ x : Q2, star (f x) * g x‖ ^ 2 : ℝ) : ℂ) := by
-          intro f g; rw [hnorm, star_sum, Finset.sum_mul]
+          intro f g; rw [hnorm, star_sum, Finset.sum_mul, Finset.sum_comm]
           refine Finset.sum_congr rfl fun y _ => ?_
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun x _ => by simp only [star_mul', star_star]; ring
@@ -2044,8 +2209,8 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           refine Finset.sum_congr rfl fun x _ => ?_
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun y _ => by rw [hnorm, hnorm]; ring
-        simp only [Complex.ofReal_sum, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
-          hnorm, ρLast, star_add, star_mul', star_star]
+        simp only [Complex.ofReal_sum, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat]
+        conv_lhs => simp only [hnorm, ρLast, star_add, star_mul', star_star]
         have hexp : ∑ x : Q2, ∑ y : Q2,
             (star (u1 x) * u1 y + star (u2 x) * u2 y + star (u3 x) * u3 y) *
             (u1 x * star (u1 y) + u2 x * star (u2 y) + u3 x * star (u3 y)) =
@@ -2108,7 +2273,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp_rw [hpf]
       have hv0 : ∀ x : Q2, v (mkQ4 false false x.1 x.2) = 0 := fun x =>
         hv_core _ (by simp [isCore, mkQ4])
-      dsimp only [R, ρLast, u1, u2, u3]
+      have hR_app : ∀ a b : Q4, R a b = v a * star (v b) := fun _ _ => rfl
+      have hρ_app : ∀ x y : Q2, ρLast x y =
+          v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
+          v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
+          v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2)) := fun _ _ => rfl
+      simp_rw [hR_app, hρ_app]
       simp only [pauli1, zero_mul, mul_zero, one_mul, add_zero, zero_add, hv0, star_zero,
         add_mul, Finset.sum_add_distrib]
       ring
@@ -2130,166 +2300,20 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp_rw [hpf]
       have hv0 : ∀ x : Q2, v (mkQ4 false false x.1 x.2) = 0 := fun x =>
         hv_core _ (by simp [isCore, mkQ4])
-      dsimp only [R, ρLast, u1, u2, u3]
+      have hR_app : ∀ a b : Q4, R a b = v a * star (v b) := fun _ _ => rfl
+      have hρ_app : ∀ x y : Q2, ρLast x y =
+          v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
+          v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
+          v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2)) := fun _ _ => rfl
+      simp_rw [hR_app, hρ_app]
       simp only [pauli1, zero_mul, mul_zero, one_mul, add_zero, zero_add, hv0, star_zero,
         add_mul, Finset.sum_add_distrib]
       ring
-    -- Bound last-two-site Bloch norms of `R` using `psd_bloch_norm_le_trace` (same 15 lines as `ParityCornerResidual`)
+    -- Bound last-two-site Bloch norms of `R` via `residual_site23_bloch_le`
     have hsite23_R : ∀ k : Fin 4, k = 2 ∨ k = 3 →
-        ∑ j : Fin 3, ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 ≤ (m k + 2 * δ) ^ 2 := by
-      intro k hk
-      let GA : M4 := (1 - Q) * cornerP0
-      let GX : M4 := Q * (1 - cornerP0)
-      have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
-        calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
-          _ = 1 - Q := by rw [hQ2]; abel
-      have h1mQH : (1 - Q)ᴴ = 1 - Q := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
-      have hP0_tr0 : ∀ j : Fin 3, (cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace = 0 := by
-        intro j; fin_cases j
-        · exact (hc0.2.2.2.2.2.1 k).1
-        · exact (hc0.2.2.2.2.2.1 k).2
-        · have hre : ((cornerP0 * pauliSiteN 4 k 3).trace).re = 0 := by
-            rcases hk with rfl | rfl
-            · exact hc0.2.2.2.2.2.2.2.2.1
-            · exact hc0.2.2.2.2.2.2.2.2.2.1
-          have him : ((cornerP0 * pauliSiteN 4 k 3).trace).im = 0 := by
-            have hH : (cornerP0 * pauliSiteN 4 k 3).trace = star ((cornerP0 * pauliSiteN 4 k 3).trace) := by
-              rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliSiteN, pauliN_herm,
-                hc0.1, Matrix.trace_mul_comm]
-            have := congrArg Complex.im hH; simp at this; linarith
-          exact Complex.ext hre him
-      have hQ_sub : ∀ j : Fin 3,
-          ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re =
-          ((P * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re -
-          (((GXᴴ * GX * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re -
-           ((GAᴴ * GA * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re) := by
-        intro j
-        have hC : ((Q - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
-            (GXᴴ * GX * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace -
-            (GAᴴ * GA * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
-          have hGXX : GXᴴ * GX = (1 - cornerP0) * Q * (1 - cornerP0) := by
-            dsimp only [GX]
-            rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
-              hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
-          have hGAA : GAᴴ * GA = cornerP0 * (1 - Q) * cornerP0 := by
-            dsimp only [GA]
-            rw [Matrix.conjTranspose_mul, hc0.1, h1mQH, Matrix.mul_assoc, ← Matrix.mul_assoc (1 - Q),
-              h1mQ2, ← Matrix.mul_assoc]
-          have hcomm : cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
-              pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * cornerP0 := by
-            ext x y; simp only [Matrix.mul_apply, cornerP0, Matrix.diagonal_apply]
-            rw [Finset.sum_eq_single x, Finset.sum_eq_single y]
-            · by_cases hx : x 0 = false ∧ x 1 = false <;> by_cases hy : y 0 = false ∧ y 1 = false
-              · simp [hx, hy]
-              · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
-                  have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
-                    by_contra hall; push Not at hall; exact hy ⟨hall.1 ▸ hx.1, hall.2 ▸ hx.2⟩
-                  rcases hne01 with h0 | h1
-                  · refine pauli4_zero_of_site _ x y 0 ?_
-                    have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
-                    simp only [Function.update_of_ne h0k]
-                    exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
-                  · refine pauli4_zero_of_site _ x y 1 ?_
-                    have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
-                    simp only [Function.update_of_ne h1k]
-                    exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
-                simp [hx, hy, hz]
-              · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
-                  have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
-                    by_contra hall; push Not at hall; exact hx ⟨hall.1.symm ▸ hy.1, hall.2.symm ▸ hy.2⟩
-                  rcases hne01 with h0 | h1
-                  · refine pauli4_zero_of_site _ x y 0 ?_
-                    have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
-                    simp only [Function.update_of_ne h0k]
-                    exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
-                  · refine pauli4_zero_of_site _ x y 1 ?_
-                    have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
-                    simp only [Function.update_of_ne h1k]
-                    exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
-                simp [hx, hy, hz]
-              · simp [hx, hy]
-            · intro z _ hz; simp [hz]
-            · intro hy; exact absurd (Finset.mem_univ y) hy
-            · intro z _ hz; simp [Ne.symm hz]
-            · intro hx; exact absurd (Finset.mem_univ x) hx
-          rw [hGXX, hGAA]
-          have h1 : ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
-              ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
-            have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-              calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
-                _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
-            have hcomm1 : (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
-                pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0) := by
-              rw [sub_mul, mul_sub, one_mul, mul_one, hcomm]
-            calc ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
-                = ((1 - cornerP0) * Q * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0))).trace := by
-                    rw [Matrix.mul_assoc ((1 - cornerP0) * Q), hcomm1]
-              _ = ((1 - cornerP0) * (1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
-                    rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ (1 - cornerP0)]; simp [Matrix.mul_assoc]
-              _ = ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [h1c]
-          have h2 : (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
-              (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
-            calc (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
-                = (cornerP0 * (1 - Q) * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * cornerP0)).trace := by
-                    rw [Matrix.mul_assoc (cornerP0 * (1 - Q)), hcomm]
-              _ = (cornerP0 * cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
-                    rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ cornerP0]; simp [Matrix.mul_assoc]
-              _ = (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [hc0.2.1]
-          rw [h1, h2, ← Matrix.trace_sub, ← sub_mul]
-          congr 1; noncomm_ring
-        have hR_eq : R = (P - cornerP0) - (Q - cornerP0) := by dsimp only [Q]; abel
-        rw [hR_eq, sub_mul, sub_mul, Matrix.trace_sub, Matrix.trace_sub, hP0_tr0 j, sub_zero, hC,
-          Complex.sub_re, Complex.sub_re]
-      have hX_tr : ((GXᴴ * GX).trace).re = δ := by
-        have hGXX : GXᴴ * GX = (1 - cornerP0) * Q * (1 - cornerP0) := by
-          dsimp only [GX]
-          rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
-            hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
-        have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-          calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
-            _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
-        rw [hGXX, Matrix.trace_mul_comm _ (1 - cornerP0), ← Matrix.mul_assoc, h1c, sub_mul, one_mul,
-          Matrix.trace_sub, hQtr, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
-        dsimp only [δ]; norm_num
-      have hA_tr : ((GAᴴ * GA).trace).re = δ := by
-        have hGAA : GAᴴ * GA = cornerP0 * (1 - Q) * cornerP0 := by
-          dsimp only [GA]
-          rw [Matrix.conjTranspose_mul, hc0.1, h1mQH, Matrix.mul_assoc, ← Matrix.mul_assoc (1 - Q),
-            h1mQ2, ← Matrix.mul_assoc]
-        rw [hGAA, Matrix.trace_mul_comm _ cornerP0, ← Matrix.mul_assoc, hc0.2.1, mul_sub, mul_one,
-          Matrix.trace_sub, hc0.2.2.1, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
-        dsimp only [δ]; norm_num
-      have hXb := psd_bloch_norm_le_trace GX k; rw [hX_tr] at hXb
-      have hAb := psd_bloch_norm_le_trace GA k; rw [hA_tr] at hAb
-      have hre_sq : ∀ j : Fin 3,
-          ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 =
-          (((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re) ^ 2 := by
-        intro j
-        have hH : (R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
-            star ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace) := by
-          rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliSiteN, pauliN_herm,
-            hRH, Matrix.trace_mul_comm]
-        have him : ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).im = 0 := by
-          have := congrArg Complex.im hH; simp at this; linarith
-        rw [Complex.sq_norm, Complex.normSq_apply, him]; ring
-      rw [Fin.sum_univ_three]
-      simp_rw [hre_sq, hQ_sub]
-      change (((P * pauliSiteN 4 k 1).trace).re - _) ^ 2 +
-          (((P * pauliSiteN 4 k 2).trace).re - _) ^ 2 +
-          (((P * pauliSiteN 4 k 3).trace).re - _) ^ 2 ≤ (m k + 2 * δ) ^ 2
-      rw [(halign k).1, (halign k).2, Complex.zero_re]
-      have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl; exact hm2_nn; exact hm3_nn
-      set x1 := ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
-      set x2 := ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
-      set x3 := ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
-      set a1 := ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
-      set a2 := ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
-      set a3 := ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
-      have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
-        nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3), hXb, hAb]
-      have h3_le : -(x3 - a3) ≤ 2 * δ := by
-        nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ), hxa]
-      dsimp only [m]; nlinarith
+        ∑ j : Fin 3, ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 ≤ (m k + 2 * δ) ^ 2 := fun k hk =>
+      residual_site23_bloch_le P Q R hQH hQ2 hQtr hRH rfl hQP0_tr halign k hk
+        (by rcases hk with rfl | rfl; exact hm2_nn; exact hm3_nn)
     -- Step 3: `C_2(ρLast) ≥ min B0 Bh` via `pauli2_parseval` + `z_star_purity_endpoint_min`
     have hC2_last :
         min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m 2 ^ 2 - m 3 ^ 2)
@@ -2358,7 +2382,10 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
       by_cases hxy : x = y
       · subst hxy; simp [hv0]; ring
-      · simp [hxy, hv0]; ring
+      · have hne : mkQ4 false false x.1 x.2 ≠ mkQ4 false false y.1 y.2 := fun h =>
+          hxy (Prod.ext (by simpa [mkQ4] using congrFun h 2) (by simpa [mkQ4] using congrFun h 3))
+        simp only [hxy, hne, ↓reduceIte, hv0, zero_mul, zero_sub, sub_zero, add_zero, zero_add]
+        ring
     have h1_zero : ∀ j k : Fin 3, ((1 : M2) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace = 0 := by
       intro j k; rw [Matrix.one_mul]
       simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, Fintype.sum_bool, pauli2]
@@ -2473,9 +2500,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         Fintype.card_prod, Fintype.card_bool, nsmul_eq_mul]
       change (2 * 2 : ℕ) * (1 : ℝ) - q00 = δ
       norm_num; linarith [hq00_eq]
-    have htr1 : ((G1ᴴ * G1).trace).re = q11 := by rw [hG_blk false true]; rfl
-    have htr2 : ((G2ᴴ * G2).trace).re = q22 := by rw [hG_blk true false]; rfl
-    have htr3 : ((G3ᴴ * G3).trace).re = q33 := by rw [hG_blk true true]; rfl
+    have htr1 : ((G1ᴴ * G1).trace).re = q11 := by
+      rw [hG_blk false true]; simp [Matrix.trace, Complex.re_sum, q11]
+    have htr2 : ((G2ᴴ * G2).trace).re = q22 := by
+      rw [hG_blk true false]; simp [Matrix.trace, Complex.re_sum, q22]
+    have htr3 : ((G3ᴴ * G3).trace).re = q33 := by
+      rw [hG_blk true true]; simp [Matrix.trace, Complex.re_sum, q33]
     rw [htr3u] at hb3u; rw [htr0] at hb0; rw [htr1] at hb1; rw [htr2] at hb2; rw [htr3] at hb3
     have hC2_rt : Real.sqrt (max 0 (min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m 2 ^ 2 - m 3 ^ 2)
         (1 + 2 * (max 0 (d / 2 - h)) ^ 2 - (m 2 + 2 * h) ^ 2 - (m 3 + 2 * h) ^ 2))) ≤

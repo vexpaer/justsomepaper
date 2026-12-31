@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate", "OrthogonalSectorsCore", "OrthogonalSectorsTree"]
 
 [[require]]
 name = "mathlib"
@@ -144,3 +144,9 @@ name = "ParityCornerTree"
 
 [[lean_lib]]
 name = "ParityCornerCertificate"
+
+[[lean_lib]]
+name = "OrthogonalSectorsCore"
+
+[[lean_lib]]
+name = "OrthogonalSectorsTree"

@@ -213,7 +213,7 @@ theorem sec2_jsp_rank_one_four_contradiction (R S : M3) (z κ : ℝ)
   -- Section 4 simplex certificate gives L < 1/2 and q + 1 - √(1 - 2 L) < a_ssn:
   have hEq1' : C1_ssn * z ^ 2 + K_rw * δ + (p_rw + c_rw) * q0 ^ 2 + κ ≤ eps_jsp := by
     rw [hq0_sq]; exact hEq1
-  have ⟨hL_lt, hqD_lt⟩ := sec4_r1_simplex_contradiction z δ q0 κ t hz hδ_nn hq0_nn hκ hEq1' ht_le
+  have ⟨hL_lt, hqD_lt⟩ := sec4_r1_simplex_contradiction z δ q0 κ t hz hδ_nn hq0_nn hκ (Real.sqrt_nonneg _) hEq1' ht_le
   set q : ℝ := q0 + a_ssn * Real.sqrt (8 * δ)
   set ρ : ℝ := t + Real.sqrt δ
   set e : ℝ := Real.sqrt (2 * z ^ 2 + q ^ 2 / 8)

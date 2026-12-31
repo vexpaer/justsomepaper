@@ -50,7 +50,7 @@ If `2 t² - 2 h t ≤ (b - 1) r z² - r (√(1 + k z²) - 1) + κ / 8` where `k 
 `h = (b - 1) √r z`, then the `z²` term under the discriminant cancels identically and
 `t ≤ (h + √(κ / 4 + r k² z⁴ / 4)) / 2`. -/
 theorem sec1_angular_cancellation_eq2 (r z t κ : ℝ)
-    (hr : 0 ≤ r) (hz : 0 ≤ z) (hκ : 0 ≤ κ)
+    (hr : 0 ≤ r) (_hz : 0 ≤ z) (_hκ : 0 ≤ κ)
     (hquad : 2 * t ^ 2 - 2 * ((b_rw - 1) * Real.sqrt r * z) * t ≤
       (b_rw - 1) * r * z ^ 2 - r * (Real.sqrt (1 + (b_rw ^ 2 - 1) * z ^ 2) - 1) + κ / 8) :
     t ≤ ((b_rw - 1) * Real.sqrt r * z +
@@ -391,7 +391,7 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
     (hxl : (xl : ℝ) ≤ (S_simp : ℝ) * x) (hxh : (S_simp : ℝ) * x ≤ (xh : ℝ))
     (hyl : (yl : ℝ) ≤ (S_simp : ℝ) * y) (hyh : (S_simp : ℝ) * y ≤ (yh : ℝ))
     (hvl : (vl : ℝ) ≤ (S_simp : ℝ) * v) (hvh : (S_simp : ℝ) * v ≤ (vh : ℝ))
-    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ)
+    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
     (hz2_le : C1_ssn * z ^ 2 = eps_jsp * x)
     (hδ_le : K_rw * δ = eps_jsp * (1 - x) * y)
     (hq0_le : (p_rw + c_rw) * q0 ^ 2 = eps_jsp * (1 - x) * (1 - y) * v)
@@ -545,11 +545,8 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
       push_cast at this; rw [hD] at this; convert this using 1 <;> ring
     have hpe : ρ + e ≤ ((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6 := by
       dsimp only [ρ]; linarith
-    have hpe2 : (ρ + e) ^ 2 ≤ (((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6) ^ 2 := by
-      by_cases hneg : ρ + e ≤ 0
-      · have hpe_nn : 0 ≤ ((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6 := by positivity
-        nlinarith only [hneg, hpe, hpe_nn]
-      · exact pow_le_pow_left₀ (by linarith) hpe 2
+    have hpe2 : (ρ + e) ^ 2 ≤ (((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6) ^ 2 :=
+      pow_le_pow_left₀ (by dsimp only [ρ, e]; positivity) hpe 2
     have he2 : e ^ 2 ≤ ((ue : ℝ) / 10 ^ 6) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) he_ub 2
     dsimp only [L]; nlinarith only [hpe2, he2, hc]
   have h2L : (2 * (uL : ℝ)) < 10 ^ 6 := by
@@ -577,7 +574,7 @@ private lemma checkR1Tree_sound (tr : R1Tree) :
         (xl : ℝ) ≤ (S_simp : ℝ) * x → (S_simp : ℝ) * x ≤ (xh : ℝ) →
         (yl : ℝ) ≤ (S_simp : ℝ) * y → (S_simp : ℝ) * y ≤ (yh : ℝ) →
         (vl : ℝ) ≤ (S_simp : ℝ) * v → (S_simp : ℝ) * v ≤ (vh : ℝ) →
-        0 ≤ z → 0 ≤ δ → 0 ≤ q0 → 0 ≤ κ →
+        0 ≤ z → 0 ≤ δ → 0 ≤ q0 → 0 ≤ κ → 0 ≤ t →
         C1_ssn * z ^ 2 = eps_jsp * x →
         K_rw * δ = eps_jsp * (1 - x) * y →
         (p_rw + c_rw) * q0 ^ 2 = eps_jsp * (1 - x) * (1 - y) * v →
@@ -591,33 +588,33 @@ private lemma checkR1Tree_sound (tr : R1Tree) :
   induction tr with
   | L uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad =>
     intro xl xh yl yh vl vh hchk x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hvh
-      hz hδ hq0 hκ hz2 hδe hq0e hκe hte
+      hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
     exact checkR1Leaf_sound xl xh yl yh vl vh uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad
-      hchk x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hvh hz hδ hq0 hκ
+      hchk x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hvh hz hδ hq0 hκ ht0
       hz2 hδe hq0e hκe hte
   | N ax mid l r ihl ihr =>
     intro xl xh yl yh vl vh hchk x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hvh
-      hz hδ hq0 hκ hz2 hδe hq0e hκe hte
+      hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
     unfold checkR1Tree at hchk
     by_cases h0 : ax = 0
     · subst h0; simp only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true] at hchk
       rcases le_total ((S_simp : ℝ) * x) (mid : ℝ) with hm | hm
-      · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hm hyl hyh hvl hvh hz hδ hq0 hκ hz2 hδe hq0e hκe hte
-      · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hm hxh hyl hyh hvl hvh hz hδ hq0 hκ hz2 hδe hq0e hκe hte
+      · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hm hyl hyh hvl hvh hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
+      · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hm hxh hyl hyh hvl hvh hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
     · by_cases h1 : ax = 1
       · subst h1
         simp only [show (1 == 0) = false from rfl, beq_self_eq_true, Bool.false_eq_true,
           ↓reduceIte, Bool.and_eq_true] at hchk
         rcases le_total ((S_simp : ℝ) * y) (mid : ℝ) with hm | hm
-        · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hm hvl hvh hz hδ hq0 hκ hz2 hδe hq0e hκe hte
-        · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hm hyh hvl hvh hz hδ hq0 hκ hz2 hδe hq0e hκe hte
+        · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hm hvl hvh hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
+        · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hm hyh hvl hvh hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
       · by_cases h2 : ax = 2
         · subst h2
           simp only [show (2 == 0) = false from rfl, show (2 == 1) = false from rfl,
             beq_self_eq_true, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at hchk
           rcases le_total ((S_simp : ℝ) * v) (mid : ℝ) with hm | hm
-          · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hm hz hδ hq0 hκ hz2 hδe hq0e hκe hte
-          · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hm hvh hz hδ hq0 hκ hz2 hδe hq0e hκe hte
+          · exact ihl _ _ _ _ _ _ hchk.1 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hvl hm hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
+          · exact ihr _ _ _ _ _ _ hchk.2 x y v z δ q0 κ t hx0 hx1 hy0 hy1 hv0 hv1 hxl hxh hyl hyh hm hvh hz hδ hq0 hκ ht0 hz2 hδe hq0e hκe hte
         · have hb0 : (ax == 0) = false := beq_false_of_ne h0
           have hb1 : (ax == 1) = false := beq_false_of_ne h1
           have hb2 : (ax == 2) = false := beq_false_of_ne h2
@@ -627,7 +624,7 @@ private lemma checkR1Tree_sound (tr : R1Tree) :
 On the entire nonnegative deficit simplex (Eq. 1) with Eq. (2), `L < 1/2` and
 `q + 1 - √(1 - 2 L) < a`. -/
 theorem sec4_r1_simplex_contradiction (z δ q0 κ t : ℝ)
-    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ)
+    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
     (hEq1 : C1_ssn * z ^ 2 + K_rw * δ + (p_rw + c_rw) * q0 ^ 2 + κ ≤ eps_jsp)
     (ht_le : t ≤ ((b_rw - 1) * z + Real.sqrt (κ / 4 + (b_rw ^ 2 - 1) ^ 2 * z ^ 4 / 4)) / 2) :
     let q : ℝ := q0 + a_ssn * Real.sqrt (8 * δ)
@@ -647,8 +644,9 @@ theorem sec4_r1_simplex_contradiction (z δ q0 κ t : ℝ)
     (by simp; nlinarith) (by nlinarith)
     (by simp; nlinarith) (by nlinarith)
     (by simp; nlinarith) (by nlinarith)
-    hz hδ hq0 hκ hA hB hC hE ht_le
+    hz hδ hq0 hκ ht0 hA hB hC hE ht_le
 
+set_option maxHeartbeats 400000 in
 private lemma checkR2Leaf_sound (xl xh yl yh vl vh
     uz2 ud uq0 ukap urz utrad ut ue1rt us0 us0rt uE lrad : Int)
     (hchk : checkR2Leaf xl xh yl yh vl vh uz2 ud uq0 ukap urz utrad ut ue1rt us0 us0rt uE lrad = true)
@@ -836,6 +834,7 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
   have hlo_lb : (89 * 10 ^ 6 - 259 * (uE : ℝ)) / (518 * 10 ^ 6) ≤ l_lo := by
     dsimp only [l_lo]; rw [ha]; linarith
   have hlo_pos : 0 < l_lo := by linarith
+  have hE_nn : 0 ≤ E := by dsimp only [E, L2]; rw [ha]; positivity
   have hhi_lt : l_hi < 1 / 2 := by dsimp only [l_hi]; rw [ha]; linarith
   have hlo_le_half : l_lo ≤ 1 / 2 := by dsimp only [l_lo, l_hi] at hhi_lt ⊢; rw [ha] at hhi_lt ⊢; linarith
   have hlrad_le : (lrad : ℝ) / 10 ^ 6 ≤ Real.sqrt (l_lo * (1 - l_lo)) := by
@@ -877,8 +876,8 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
         89 * (2414214 * us0 * D_simp + 2 * D_simp * D_simp * us0rt) +
         259 * uq0 * D_simp * D_simp : Int) : ℝ) <
         ((259 * 2 * lrad * D_simp * D_simp : Int) : ℝ) := by exact_mod_cast hfin_c
-    push_cast at this; rw [hD] at this; nlinarith
-  exact ⟨hg_pos, hL2_lt, hlo_pos, hhi_lt, by nlinarith⟩
+    push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+  exact ⟨hg_pos, hL2_lt, hlo_pos, hhi_lt, by nlinarith only [hB_ub, hq0_ub, hlrad_le, hfin]⟩
 
 private lemma checkR2Tree_sound (tr : R2Tree) :
     ∀ xl xh yl yh vl vh : Int,

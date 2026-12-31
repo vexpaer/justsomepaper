@@ -1,0 +1,2 @@
+# Macro-constant skew cancellation
+[Paper](paper.pdf) · [Audit](AUDIT.md) · [Priority](PRIORITY.md). For weighted regular matched clusters of k≥4, it suffices that the real leading macro-constant core is strictly positive. Cancel local skews via intra-side inter-macro phases, preserve nonconstant-core rank, and independently repair macro-contrast local kernels. Zero-edge transposition family strict realization extends to 4<t<4.485519801 (prior 4.434109479); sharp for specified real-core rotational certificate only. Same provisional O/91. No Lean/release.

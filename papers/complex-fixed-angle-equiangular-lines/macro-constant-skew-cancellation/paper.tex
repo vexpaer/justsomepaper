@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Macro-Constant Skew Cancellation and an Extended Complex Cluster Realization Interval}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We remove a restriction from the weighted regular Walsh local-to-global criterion for clusters of size at least four: only the real leading macro-constant core needs a strictly positive gap. Within-side phases cancel the local imaginary block on macro constants while preserving all nonconstant-core ranks and repairing the macro-contrast local kernels. Applied to the zero-edge transposition branch, this extends its strict rotational realization interval from $t<4.434109479\ldots$ to $t<4.485519801\ldots$, including the previous threshold. The new threshold is sharp for the real leading single-plane certificate, not a global nonrealizability theorem. Arbitrary complex clusters and unrestricted integer cardinalities remain open.
+\end{abstract}
+
+\section{Real leading-core criterion}
+Use the regular weighted construction and its single-channel extension from the companion manuscripts (\texttt{regular-weighted-complex-realization}, \texttt{alternating-complex-diamond-realization}). In particular the two locally admissible size-$k$ clusters $A=R+iY,A'=R'+iY'$ have rank $k-1$, positive real unit kernels $p,p'$, and matched opposite normalized skews. We retain the hypotheses on mode pairing and label-weighted moment cancellation for the regular channels. These produce a real translation-invariant cross $B$ on the macro labels with $L=|\mathbb F_{2^m}|^2$, annihilating local kernels and satisfying $B(I_L\otimes A')^+B^T=I_L\otimes A$. Write $\eta=L^{-1/2}$. As established there,
+\[
+ B^{\circ2}=(J_L/L)\otimes D_0+E_2,\quad B^{\circ4}=(J_L/L^2)\otimes D_4+E_4,
+\quad \|E_2\|=O(\eta),\ \|E_4\|=O(\eta/L),
+\]
+with $E_2$ and its transpose annihilating all local kernels. The original criterion required $H=\left(\begin{smallmatrix}A&-D_0/2\\-D_0^T/2&A'\end{smallmatrix}\right)>0$ on $\one_{2k}^\perp$.
+\begin{theorem}
+If $k\ge4$, under the above mode and moment hypotheses it suffices that
+\[
+ H_{\rm r}=\begin{pmatrix}R&-D_0/2\\-D_0^T/2&R'\end{pmatrix}
+\]
+be strictly positive on $\one_{2k}^\perp$. The rank and angle conclusion is unchanged: $2Lqk$ lines of common absolute inner product $(1+t)^{-1}$ in rank at most $L(q-1)(k-1)+2Lk$, with arbitrarily large Walsh $q$ and fixed sufficiently large $L$, exhibiting the original complex cluster limits.
+\end{theorem}
+\begin{proof}
+As before let $h=q+1$ be a Sylvester Hadamard order, $H_0$ the deleted core, and use the original two-sided matrix with cross
+\[
+ J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h.
+\]
+The nonconstant-core block is unchanged throughout the following repair. On constant core the cross has expansion $qJ_{Lk}-q B^{\circ2}/(2h)-q B^{\circ4}/(8h^2)-iB/\sqrt h+O_L(h^{-2})$; here $O_L$ has constants allowed to depend on fixed $L$. All macro Fourier modes remain independent.
+
+Construct a symmetric convolution sign matrix on the binary macro group from any of the regular Walsh signs, whose unnormalized row sum is $\sqrt L$ and norm $\sqrt L$. Flip $\sqrt L/2$ positive entries of its defining sign function to get a balanced sign function. The convolution perturbation has norm at most $\sqrt L$ by its row absolute sum; the group has exponent two, so all these convolutions are symmetric. Delete the diagonal to obtain $\Sigma$, with constant row sum $\pm1$, norm at most $2\sqrt L+1$ and $\Sigma^{\circ2}=J_L-I_L$.
+
+On the first side choose a nonzero real skew $Z$ with $Zp=0$ and $p^T(Y\circ Z)p=0$. Such a $Z$ exists: skew forms on $p^\perp$ have real dimension $(k-1)(k-2)/2\ge3$, and the second condition is a single homogeneous real linear equation. Also $p^TZ^{\circ2}p>0$ by positive entries of $p$. Choose $Z'$ analogously. On each side, for distinct macro labels $a,b$, replace the all-one inter-macro label block by entrywise phases
+\[
+ \exp\left(i\,[\gamma Y_{uv}+\theta\Sigma_{ab}Z_{uv}]\right),
+ \qquad
+ \gamma=-\frac{1}{q(L-1)},\quad \theta^2=\frac{C\eta}{Lh^2},
+\]
+and use $Y',Z'$ on the second side. These phases are constant in all core indices and preserve Hermitian symmetry and unit off-diagonal modulus; the diagonal macro blocks are unchanged. The first-order constant-core same-side corrections are
+\[
+ iq\gamma(J_L-I_L)\otimes Y+iq\theta\Sigma\otimes Z.
+\]
+On macro constants the first term cancels $iY$ exactly, while the second has norm $O(\sqrt{C\eta/L})$; on macro contrasts the first term has norm $O(1/L)$, and the second has norm $O(\sqrt{C\eta})$. Both annihilate the local kernel contrasts $V=\one_L^\perp\otimes p$ on this side, and likewise on the other. The quadratic correction is
+\[
+ -\frac q2\left[\gamma^2(J_L-I_L)\otimes Y^{\circ2}
+ +\theta^2(J_L-I_L)\otimes Z^{\circ2}
+ +2\gamma\theta\Sigma\otimes(Y\circ Z)\right].
+\]
+On $V$ the first two pieces are nonnegative, and the second is strictly positive, with eigenvalue $q\theta^2p^TZ^{\circ2}p/2$. The mixed piece vanishes in the compression, by the weighted orthogonality defining $Z$. All quadratic couplings out of $V$ are $O_L(h^{-1})$, and higher order terms are $O_L(h^{-2})$ (fixed $L$); the imaginary normalized-cross part kills $V$ and the remaining fourth-moment compression has norm $O(\eta/(Lh))$.
+
+Choose $C$ sufficiently large to dominate both fourth-moment compression constants, using the strictly positive $p^TZ^{\circ2}p$ and its analogue. Then choose fixed $L$ sufficiently large: $H_{\rm r}$ has a strict gap on macro-constant contrasts, perturbed by $O(\eta+\sqrt{C\eta/L})$; on macro-nonconstant nonkernel modes the original $A,A'$ gaps dominate $O(\eta+1/L+\sqrt{C\eta})$. The common all-one mode has a growing positive eigenvalue $2qLk$, so elimination costs $O_L(h^{-1})$ in its contrast block and cannot couple to macro-contrast kernels. In particular the operator on $V^\perp$ has a fixed positive lower gap for all sufficiently large $h$. The remaining couplings from $V$ are $O_L(h^{-1})$, yielding a Schur loss $O_L(h^{-2})$, whereas the positive repair compression after the cross error is at least $c_L/h$ for a fixed $c_L>0$. Thus the repaired constant sector is PSD for sufficiently large $h$. Rank on the nonconstant-core sector remains $L(q-1)(k-1)$, and the constant-core rank is at most $2Lk$. For fixed $L$ the total deviation from the all-ones matrix is uniformly bounded, so subtracting the common top Gram component changes within-macro entries by $1+o(1)$, recovering the original complex clusters, not their real parts.
+\end{proof}
+
+\section{Exact optimized zero-edge branch}
+Retain the notation of the sharp zero-edge transposition rotation paper, $1<s\le(1+\sqrt{17})/4$, $t=2(s^3-s-2)/(s(s^2-2))$, $c=t(1-s^{-2})$, $a=t/(2s)$,
+\[
+ \alpha=(t+c)/2,\quad \beta=(2t-c)/(2(s^2+1)),\quad
+ \kappa^2=\frac{(s-1)(s+1)(2s^2-s-2)}{(2s^2-1)(s^3-s-2)}.
+\]
+For $q_0=\gamma_0^2\ge0$ (this variable is independent of the Hadamard order $q$), let
+\[
+ K=\frac{(1-\kappa^2)\alpha\beta}{\alpha\beta+q_0},\qquad
+ C_0=\alpha zz^T+\beta vv^T+\gamma_0(zv^T-vz^T),
+\]
+where $\ell=(1,-1,0,0),z=(0,0,1,-1),v=(s,s,-1,-1)$. As in that paper,
+$D_0=(t\ell\ell^T/2)^{\circ2}+KC_0^{\circ2}$.
+The plus/minus exchange with permutation $(34)$ reduces $H_{\rm r}$ exactly to $R-D_0S/2$ on $\one_4^\perp$ and $R+D_0S/2$ on $\mathbb R^4$. The twin contrast has eigenvalue $t$. Use the remaining quotient basis $u=(1,1,0,0),w=(0,0,1,1),z$ as before; the real matrix entries are the preceding $d_{ij}$ formulas with the imaginary terms set to zero. The two final determinant numerators after removing fixed factors are affine in $q_0$, with signs $P_{\rm r}(s)-q_0$ and $q_0-M_{\rm r}(s)$ respectively. The explicit rational formula and all sign certificates are in \texttt{verify.py}. The gap has its only numerator zero in $[1,1.29]$ at the root of
+\[
+\begin{aligned}
+&32s^{14}+32s^{13}-364s^{12}-72s^{11}+1314s^{10}-224s^9-2024s^8\\
+&\quad+1016s^7+1334s^6-1564s^5-339s^4+1158s^3+136s^2-328s-80 .
+\end{aligned}
+\]
+It is isolated by $1.2178925159<s_{\rm r}<1.2178925160$. Exact Sturm counts show both slopes and prefactors have the stated fixed signs, $M_{\rm r}>0$, gap positive before the root and negative after, no denominator zeros. Choosing $q_0=(P_{\rm r}+M_{\rm r})/2$ makes all remaining leading minors strictly positive on $[1,1.23]$ by the accompanying exact sign and root-count certificates. Necessity follows from the two determinants (including the negative limiting plus determinant at the quarter-turn beyond the root). Therefore the real leading single-rotation certificate is strictly feasible exactly when
+\[
+4<t<t_{\rm r},\qquad 4.4855198007<t_{\rm r}<4.4855198014 .
+\]
+The theorem gives the new realization interval, including $t_{\rm rot}\approx4.434109479$ and all parameters strictly above it until $t_{\rm r}$. It does not decide the newly marginal threshold or other constructions at higher parameters. The asymptotically optimal coefficient remains $8/3$ for this four-point range.
+
+\paragraph{Priority and scope.}
+The regular weighted Walsh rank and moment estimates and earlier strict complex-core thresholds are credited to the prior manuscripts. The new input is independent tunable macro-constant skew cancellation and its positive local-kernel repair, then exact reoptimization of the real core. Fixed-angle background: Balla arXiv:2110.15842, Jiang--Tidor--Yao--Zhang--Zhao, Jedwab--Wiebe. Targeted priority preliminary; AI assistance, no Lean or external review.
+\end{document}

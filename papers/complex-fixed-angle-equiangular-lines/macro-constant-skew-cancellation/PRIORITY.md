@@ -1,0 +1,2 @@
+# Priority
+Earlier regular-weighted-complex-realization, alternating-complex-diamond-realization and sharp-single-transposition-rotation supply original weighted modal rank and moment bounds. The new operation is a uniform macro phase canceling the imaginary local contribution on macro constants, combined with balanced signs and a distinct weighted-orthogonal skew for the kernel repair. Background: Balla arXiv:2110.15842 and fixed-angle real/equiangular literature. Targeted priority provisional, not a separate O admission.

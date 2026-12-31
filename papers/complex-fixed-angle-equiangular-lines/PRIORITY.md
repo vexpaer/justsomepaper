@@ -105,3 +105,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased negative-edge mixed realization (2026-12-31)
 [Priority](negative-edge-mixed-realization/PRIORITY.md). Complete local transposition classification with positive kernel and two exact mixed realization angles; prior single-channel criterion credited, scope-specific self-pair obstruction only; no exhaustive priority claim.
+
+## Unreleased macro-constant skew cancellation (2026-12-31)
+[Priority](macro-constant-skew-cancellation/PRIORITY.md). New real leading-core criterion and longer strict realization interval; prior weighted Walsh estimates credited; priority provisional.

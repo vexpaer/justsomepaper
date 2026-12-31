@@ -95,3 +95,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: negative-edge mixed realization (2026-12-31)
 [New manuscript](negative-edge-mixed-realization/). Complete negative-edge transposition local classification: symmetric branch 1+√17≤t≤6 and asymmetric branch 4<t≤4.340172973. Exactly two skew-matched mixed negative-/zero-edge complex pairs globally realized at t≈4.059395513 and 4.154466544, with rigorous strict self-pair single-rotation obstruction at both. Exact resultant and Sturm root counts, 28 rational interval LDL pivots and 66 self-obstruction interval nodes. Parent O/91 (23/24/18/15/6/5) provisional retained; no Lean/release or separate O admission.
+
+## Unreleased continuation: macro-constant skew cancellation (2026-12-31)
+[New manuscript](macro-constant-skew-cancellation/). Real leading-core criterion for k≥4 via independent macro-constant skew cancellation and balanced local-kernel repair; zero-edge transposition strict realization extends 4<t<4.485519801 (prior 4.434109479), sharp only for specified real-core rotational certificate. 59,756 exact matrix assertions and 5,460 balanced convolution entries; 7,463,692 cumulative exact arithmetic checks, 233,376 interval nodes across thirty-two manuscripts. Parent provisional O/91 (23/24/18/15/6/5) retained, no new O admission, Lean or release.

@@ -366,7 +366,9 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
   let ρA : Matrix Bool Bool ℂ := fun i j => ∑ k : Bool, u (i, k) * star (u (j, k))
   have hρH : ρAᴴ = ρA := by
     ext i j
-    simp only [Matrix.conjTranspose_apply, ρA, star_sum, star_mul', star_star]
+    rw [Matrix.conjTranspose_apply]
+    dsimp only [ρA]
+    simp only [star_sum, star_mul', star_star]
     refine Finset.sum_congr rfl fun k _ => mul_comm _ _
   obtain ⟨e0, lam, he0_u, he0_eig⟩ := exists_unit_eigenvector_2x2 ρA hρH
   let e1 : Bool → ℂ := fun i => if i then star (e0 false) else -star (e0 true)
@@ -398,7 +400,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
     have h1 : ∀ j : Bool, e0 i * (star (e0 j) * u (j, k)) + e1 i * (star (e1 j) * u (j, k)) =
         (if i = j then 1 else 0) * u (j, k) := fun j => by
       rw [← he_comp i j]; ring
-    simp_rw [h1]; cases i <;> simp [Fintype.sum_bool]
+    simp_rw [h1]; cases i <;> simp
   have hw_orth : ∑ k : Bool, star (w1 k) * w0 k = 0 := by
     have h1 : ∑ k : Bool, star (w1 k) * w0 k =
         ∑ i : Bool, e1 i * star ((ρA *ᵥ e0) i) := by
@@ -496,7 +498,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
       have hw1_f0 : ∑ k : Bool, star (f0 k) * w1 k = 0 := by
         have h1 : ∑ k : Bool, star (f0 k) * w1 k =
             ((1 / r0 : ℝ) : ℂ) * star (∑ k : Bool, star (w1 k) * w0 k) := by
-          simp only [f0, star_sum, star_mul', star_star, Finset.mul_sum,
+          simp only [f0, star_sum, star_mul', Finset.mul_sum,
             Complex.star_def, Complex.conj_ofReal]
           refine Finset.sum_congr rfl fun k _ => by ring
         rw [h1, hw_orth, star_zero, mul_zero]
@@ -511,7 +513,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
           have h1 : ∀ j : Bool, star (f0 j) * w1 j * f0 k + star (f1 j) * w1 j * f1 k =
               (if k = j then 1 else 0) * w1 j := fun j => by
             rw [← hf_comp k j]; ring
-          simp_rw [h1]; cases k <;> simp [Fintype.sum_bool]
+          simp_rw [h1]; cases k <;> simp
         rw [hw1_f0, zero_mul, zero_add] at hdecomp
         exact hdecomp
   obtain ⟨f0, f1, α0, α1, hf0_u, hf1_u, hf_orth, hw_f⟩ := hex_f
@@ -545,7 +547,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · ext i j; simp only [Matrix.conjTranspose_apply, star_sub, star_mul', star_star]; ring
     · ext i j
-      simp only [Matrix.mul_apply, Matrix.one_apply]
+      rw [Matrix.mul_apply, Matrix.one_apply]
       have hexp : ∑ k : Bool, (g0 i * star (g0 k) - g1 i * star (g1 k)) *
           (g0 k * star (g0 j) - g1 k * star (g1 j)) =
           g0 i * star (g0 j) * (∑ k : Bool, star (g0 k) * g0 k) +
@@ -555,7 +557,8 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
         simp only [Fintype.sum_bool]; ring
       rw [hexp, hg00, hg11, hgo, hg10]
       simpa using hgc i j
-    · simp only [Matrix.trace, Matrix.diag_apply, Finset.sum_sub_distrib]
+    · dsimp only [Matrix.trace, Matrix.diag_apply]
+      rw [Finset.sum_sub_distrib]
       have h0 : ∑ i : Bool, g0 i * star (g0 i) = 1 := by
         rw [← hg00]; refine Finset.sum_congr rfl fun i _ => mul_comm _ _
       have h1 : ∑ i : Bool, g1 i * star (g1 i) = 1 := by
@@ -599,9 +602,11 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
     -- By 2×2 unitary row-orthonormality: `Uᴴ U = 1 → U Uᴴ = 1`
     let U : Matrix Bool Bool ℂ := fun i j => if j then f1 i else f0 i
     have hUU : Uᴴ * U = 1 := by
-      ext i j; simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply, U]
+      ext i j
+      rw [Matrix.mul_apply, Matrix.one_apply]
+      simp only [Matrix.conjTranspose_apply, U]
       cases i <;> cases j
-      · simp only [Bool.false_eq_true, ↓reduceIte]; rw [← h01]
+      · simp only [↓reduceIte]; rw [← h01]
         exact Finset.sum_congr rfl fun k _ => mul_comm _ _
       · simp only [Bool.false_eq_true, ↓reduceIte]; exact hf_orth
       · simp only [Bool.false_eq_true, ↓reduceIte]
@@ -640,7 +645,8 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
     simp only [Matrix.conjTranspose_apply] at h1 h2
     rw [h1, h2]; ring
   · ext x y
-    simp only [Matrix.mul_apply, hO_kron, Fintype.sum_prod_type, Matrix.one_apply]
+    simp only [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply]
+    simp_rw [hO_kron]
     have h1 : ∑ a : Bool, ∑ b : Bool, O1 x.1 a * O2 x.2 b * (O1 a y.1 * O2 b y.2) =
         (∑ a : Bool, O1 x.1 a * O1 a y.1) * (∑ b : Bool, O2 x.2 b * O2 b y.2) := by
       rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun a _ => ?_
@@ -650,13 +656,16 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
     have h2' := congr_fun (congr_fun hO2.2.1 x.2) y.2
     simp only [Matrix.mul_apply, Matrix.one_apply] at h1' h2'
     rw [h1', h2']
-    cases x.1 <;> cases x.2 <;> cases y.1 <;> cases y.2 <;> simp
-  · simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, hO_kron]
+    rcases x with ⟨x1, x2⟩; rcases y with ⟨y1, y2⟩
+    cases x1 <;> cases x2 <;> cases y1 <;> cases y2 <;> simp
+  · simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type]
+    simp_rw [hO_kron]
     have h1 : ∑ a : Bool, ∑ b : Bool, O1 a a * O2 b b = (O1.trace) * (O2.trace) := by
       simp only [Matrix.trace, Matrix.diag_apply, Finset.sum_mul, Finset.mul_sum]
     rw [h1, hO1.2.2.1, zero_mul]
   · ext ⟨i, k⟩
-    simp only [Matrix.mulVec, dotProduct, hO_kron, Fintype.sum_prod_type]
+    simp only [Matrix.mulVec, dotProduct, Fintype.sum_prod_type]
+    simp_rw [hO_kron]
     have hu_ik : ∀ a b : Bool, u (a, b) = α0 * (e0 a * f0 b) + α1 * (e1 a * f1 b) := fun a b => by
       rw [hu_expand a b, (hw_f b).1, (hw_f b).2]; ring
     simp_rw [hu_ik]
@@ -688,17 +697,18 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
               (f0 x.2 * star (f0 y.2) + f1 x.2 * star (f1 y.2)) =
               if x = y then 1 else 0 := by
             rw [he_comp, hf_comp]
-            cases x.1 <;> cases x.2 <;> cases y.1 <;> cases y.2 <;> simp
+            rcases x with ⟨x1, x2⟩; rcases y with ⟨y1, y2⟩
+            cases x1 <;> cases x2 <;> cases y1 <;> cases y2 <;> simp
           linear_combination hprod
         have hsum_w : ∑ x : Q2, star (w x) * w x = 1 := by
           have := congrArg Complex.ofReal hw
           simpa only [Complex.ofReal_sum, hnorm, Complex.ofReal_one] using this
         rw [← hsum_w]
         have hexp :
-            (∑ x : Q2, star (w x) * (f0 x.2 * e0 x.1)) * (∑ y : Q2, star (f0 y.2) * star (e0 y.1) * w y) +
-            (∑ x : Q2, star (w x) * (f1 x.2 * e1 x.1)) * (∑ y : Q2, star (f1 y.2) * star (e1 y.1) * w y) +
-            (∑ x : Q2, star (w x) * (f1 x.2 * e0 x.1)) * (∑ y : Q2, star (f1 y.2) * star (e0 y.1) * w y) +
-            (∑ x : Q2, star (w x) * (f0 x.2 * e1 x.1)) * (∑ y : Q2, star (f0 y.2) * star (e1 y.1) * w y) =
+            (∑ x : Q2, e0 x.1 * f0 x.2 * star (w x)) * (∑ y : Q2, star (e0 y.1) * star (f0 y.2) * w y) +
+            (∑ x : Q2, e1 x.1 * f1 x.2 * star (w x)) * (∑ y : Q2, star (e1 y.1) * star (f1 y.2) * w y) +
+            (∑ x : Q2, e0 x.1 * f1 x.2 * star (w x)) * (∑ y : Q2, star (e0 y.1) * star (f1 y.2) * w y) +
+            (∑ x : Q2, e1 x.1 * f0 x.2 * star (w x)) * (∑ y : Q2, star (e1 y.1) * star (f0 y.2) * w y) =
             ∑ x : Q2, ∑ y : Q2, star (w x) * w y *
               ((e0 x.1 * f0 x.2) * (star (e0 y.1) * star (f0 y.2)) +
                (e1 x.1 * f1 x.2) * (star (e1 y.1) * star (f1 y.2)) +
@@ -723,6 +733,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
         simp only [Complex.ofReal_sub, Complex.ofReal_add, hnorm, c00, c11, c01, c10,
           star_sum, star_mul', star_star, Matrix.mulVec, dotProduct, hO_kron]
         simp_rw [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by
           dsimp only [O1, O2]; ring
       rw [hC, Complex.ofReal_re]
@@ -732,7 +743,7 @@ private lemma exists_product_pauli_test (u : Q2 → ℂ) (hu : ∑ x : Q2, ‖u 
       refine Finset.sum_congr rfl fun x _ => ?_
       have hux : u x = α0 * (e0 x.1 * f0 x.2) + α1 * (e1 x.1 * f1 x.2) := by
         rw [hu_expand x.1 x.2, (hw_f x.2).1, (hw_f x.2).2]; ring
-      rw [hux, star_add, star_mul', star_mul']; ring
+      rw [hux]; simp only [star_add, star_mul']; ring
     have hα_sq : ‖α0‖ ^ 2 + ‖α1‖ ^ 2 = 1 := by
       have h0 : ∑ k : Bool, ‖w0 k‖ ^ 2 = ‖α0‖ ^ 2 := by
         have : ∀ k : Bool, ‖w0 k‖ ^ 2 = ‖α0‖ ^ 2 * ‖f0 k‖ ^ 2 := fun k => by
@@ -771,8 +782,8 @@ private lemma S_ZZ_sub_S4 : S_ZZ ⊆ Finset.univ.filter (fun w : W4 => pauliWeig
   have hall : Finset.univ.filter (fun k : Fin 4 => w k ≠ 0) = Finset.univ := by
     ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
     fin_cases k
-    · rw [hw.1]; decide
-    · rw [hw.2.1]; decide
+    · change w 0 ≠ 0; rw [hw.1]; decide
+    · change w 1 ≠ 0; rw [hw.2.1]; decide
     · exact hw.2.2.1
     · exact hw.2.2.2
   rw [hall]; simp
@@ -784,8 +795,8 @@ private lemma S_XY_sub_S4 : S_XY ⊆ Finset.univ.filter (fun w : W4 => pauliWeig
   have hall : Finset.univ.filter (fun k : Fin 4 => w k ≠ 0) = Finset.univ := by
     ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
     fin_cases k
-    · rcases hw.1 with h | h <;> rw [h] <;> decide
-    · rcases hw.2.1 with h | h <;> rw [h] <;> decide
+    · change w 0 ≠ 0; rcases hw.1 with h | h <;> rw [h] <;> decide
+    · change w 1 ≠ 0; rcases hw.2.1 with h | h <;> rw [h] <;> decide
     · exact hw.2.2.1
     · exact hw.2.2.2
   rw [hall]; simp
@@ -798,8 +809,8 @@ private lemma energy_ZZ_plus_XY_le_A4 (P : M4) :
   refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.union_subset S_ZZ_sub_S4 S_XY_sub_S4) ?_
   intro _ _ _; exact sq_nonneg _
 
-/-- `S_XY` energy dominates `8 * ∑_{a,b∈{1,2,3}} ‖Tr(P₁₂ (σ_a ⊗ σ_b))‖²` for any Hermitian `P`. -/
 set_option maxHeartbeats 800000 in
+/-- `S_XY` energy dominates `8 * ∑_{a,b∈{1,2,3}} ‖Tr(P₁₂ (σ_a ⊗ σ_b))‖²` for any Hermitian `P`. -/
 private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
     let P12 : M2 := fun x y => P (mkQ4 false true x.1 x.2) (mkQ4 true false y.1 y.2)
     8 * ∑ a : Fin 3, ∑ b : Fin 3,
@@ -826,7 +837,11 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
       have h3' : (w 3).1 ≠ 0 := fun h => h3 (Fin.ext h)
       refine ⟨(⟨(w 0).1 - 1, by omega⟩, ⟨(w 1).1 - 1, by omega⟩,
                ⟨(w 2).1 - 1, by omega⟩, ⟨(w 3).1 - 1, by omega⟩), ?_⟩
-      ext k; fin_cases k <;> simp only [mkW] <;> exact Fin.ext (by omega)
+      ext k; fin_cases k
+      · exact Fin.ext (by change (w 0).1 - 1 + 1 = (w 0).1; omega)
+      · exact Fin.ext (by change (w 1).1 - 1 + 1 = (w 1).1; omega)
+      · exact Fin.ext (by change (w 2).1 - 1 + 1 = (w 2).1; omega)
+      · exact Fin.ext (by change (w 3).1 - 1 + 1 = (w 3).1; omega)
     · rintro ⟨⟨α, β, a, b⟩, rfl⟩
       refine ⟨?_, ?_, ?_, ?_⟩
       · fin_cases α <;> simp [mkW]
@@ -835,11 +850,10 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
       · fin_cases b <;> simp [mkW]
   have hinj : Function.Injective mkW := by
     rintro ⟨α1, β1, a1, b1⟩ ⟨α2, β2, a2, b2⟩ h
-    have h0 := congrArg Fin.val (congrFun h 0)
-    have h1 := congrArg Fin.val (congrFun h 1)
-    have h2 := congrArg Fin.val (congrFun h 2)
-    have h3 := congrArg Fin.val (congrFun h 3)
-    simp only [mkW] at h0 h1 h2 h3
+    have h0 : α1.1 + 1 = α2.1 + 1 := congrArg Fin.val (congrFun h 0)
+    have h1 : β1.1 + 1 = β2.1 + 1 := congrArg Fin.val (congrFun h 1)
+    have h2 : a1.1 + 1 = a2.1 + 1 := congrArg Fin.val (congrFun h 2)
+    have h3 : b1.1 + 1 = b2.1 + 1 := congrArg Fin.val (congrFun h 3)
     exact Prod.ext (Fin.ext (by omega))
       (Prod.ext (Fin.ext (by omega)) (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
   unfold pauliEnergy
@@ -851,20 +865,19 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
       ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 =
       ∑ a : Fin 3, ∑ b : Fin 3, ∑ α : Fin 2, ∑ β : Fin 2,
         ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 := by
-    rw [Finset.sum_comm]
-    trans ∑ a : Fin 3, ∑ α : Fin 2, ∑ β : Fin 2, ∑ b : Fin 3,
-        ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun α _ => ?_
-      rw [Finset.sum_comm]
-    · refine Finset.sum_congr rfl fun a _ => ?_
-      rw [Finset.sum_comm]
-      trans ∑ b : Fin 3, ∑ α : Fin 2, ∑ β : Fin 2,
+    calc ∑ α : Fin 2, ∑ β : Fin 2, ∑ a : Fin 3, ∑ b : Fin 3,
           ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2
-      · rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun α _ => ?_
-        rw [Finset.sum_comm]
-      · rfl
+        = ∑ α : Fin 2, ∑ a : Fin 3, ∑ β : Fin 2, ∑ b : Fin 3,
+            ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = ∑ a : Fin 3, ∑ α : Fin 2, ∑ β : Fin 2, ∑ b : Fin 3,
+            ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 := Finset.sum_comm
+      _ = ∑ a : Fin 3, ∑ α : Fin 2, ∑ b : Fin 3, ∑ β : Fin 2,
+            ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = ∑ a : Fin 3, ∑ b : Fin 3, ∑ α : Fin 2, ∑ β : Fin 2,
+            ‖(pauli4 (mkW (α, β, a, b)) * P).trace‖ ^ 2 :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
   rw [hswap]
   refine Finset.sum_le_sum fun a _ => ?_
   rw [Finset.mul_sum]
@@ -880,7 +893,9 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
   let T30 : ℂ := ∑ x : Q2, ∑ y : Q2,
     P (mkQ4 true true x.1 x.2) (mkQ4 false false y.1 y.2) * pauli2 a4 b4 y x
   have hT21_conj : T21 = star T12 := by
-    simp only [T21, T12, P12, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, star_sum, star_mul']
+    dsimp only [T21, T12]
+    rw [Matrix.trace]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, P12, star_sum, star_mul']
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
     have hP : star (P (mkQ4 false true y.1 y.2) (mkQ4 true false x.1 x.2)) =
@@ -891,12 +906,19 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
       have h := congr_fun (congr_fun (pauli2_herm a4 b4) y) x
       simpa [Matrix.conjTranspose_apply] using h
     rw [hP, hp]; ring
-  -- Reindex sum over `Q4` as `Bool × Bool × Q2`
-  let eQ4 : (Bool × Bool × Q2) ≃ Q4 :=
-    { toFun := fun ⟨b0, b1, x⟩ => mkQ4 b0 b1 x.1 x.2
-      invFun := fun q => (q 0, q 1, (q 2, q 3))
-      left_inv := fun ⟨b0, b1, x2, x3⟩ => rfl
+  -- Reindex sum over `Q4` as `(Bool × Bool) × Q2`
+  let eQ4 : ((Bool × Bool) × Q2) ≃ Q4 :=
+    { toFun := fun ⟨⟨b0, b1⟩, x⟩ => mkQ4 b0 b1 x.1 x.2
+      invFun := fun q => ((q 0, q 1), (q 2, q 3))
+      left_inv := fun ⟨⟨_, _⟩, _, _⟩ => rfl
       right_inv := fun q => by ext k; fin_cases k <;> rfl }
+  have hsum4C : ∀ f : Q4 → ℂ, ∑ q : Q4, f q =
+      (∑ x : Q2, f (mkQ4 false false x.1 x.2)) + (∑ x : Q2, f (mkQ4 false true x.1 x.2)) +
+      (∑ x : Q2, f (mkQ4 true false x.1 x.2)) + (∑ x : Q2, f (mkQ4 true true x.1 x.2)) := by
+    intro f
+    rw [← Equiv.sum_comp eQ4, Fintype.sum_prod_type, Fintype.sum_prod_type, Fintype.sum_bool,
+      Fintype.sum_bool, Fintype.sum_bool]
+    simp only [eQ4, Equiv.coe_fn_mk]; ring
   have htr_form : ∀ α β : Fin 2,
       (pauli4 (mkW (α, β, a, b)) * P).trace =
         pauli1 ⟨α.1 + 1, by omega⟩ true false * pauli1 ⟨β.1 + 1, by omega⟩ true false * T03 +
@@ -906,9 +928,8 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
     intro α β
     rw [Matrix.trace_mul_comm]
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    rw [← Equiv.sum_comp eQ4]
-    simp_rw [← Equiv.sum_comp eQ4]
-    simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
+    rw [hsum4C]
+    simp_rw [hsum4C]
     have hpf : ∀ b0 b1 c0 c1 : Bool, ∀ x y : Q2,
         pauli4 (mkW (α, β, a, b)) (mkQ4 c0 c1 y.1 y.2) (mkQ4 b0 b1 x.1 x.2) =
           pauli1 ⟨α.1 + 1, by omega⟩ c0 b0 * pauli1 ⟨β.1 + 1, by omega⟩ c1 b1 * pauli2 a4 b4 y x := by
@@ -919,24 +940,24 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
     simp_rw [hpf]
     have hz : ∀ (r : Fin 2) (u : Bool), pauli1 ⟨r.1 + 1, by omega⟩ u u = 0 := by
       intro r u; fin_cases r <;> cases u <;> simp [pauli1]
-    simp only [hz, zero_mul, mul_zero, add_zero, zero_add]
-    simp only [T03, T30, T12, T21, P12, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
-      Finset.mul_sum]
-    have hring : ∀ (c : ℂ) (f : Q2 → Q2 → ℂ),
-        ∑ x : Q2, ∑ y : Q2, P (mkQ4 false false x.1 x.2) (mkQ4 true true y.1 y.2) * (c * f x y) =
-        ∑ x : Q2, ∑ y : Q2, c * (P (mkQ4 false false x.1 x.2) (mkQ4 true true y.1 y.2) * f x y) := by
-      intro c f; refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
-    congr 1; congr 1; congr 1
-    · refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
-    · refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
-    · refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
-    · refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+    simp only [hz, zero_mul, mul_zero, Finset.sum_const_zero, add_zero, zero_add]
+    dsimp only [T03, T30, T12, T21]
+    rw [Matrix.trace]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, P12, Finset.mul_sum]
+    have hpull : ∀ (c : ℂ) (b0 b1 c0 c1 : Bool),
+        ∑ x : Q2, ∑ y : Q2,
+          P (mkQ4 b0 b1 x.1 x.2) (mkQ4 c0 c1 y.1 y.2) * (c * pauli2 a4 b4 y x) =
+        ∑ x : Q2, ∑ y : Q2,
+          c * (P (mkQ4 b0 b1 x.1 x.2) (mkQ4 c0 c1 y.1 y.2) * pauli2 a4 b4 y x) := by
+      intro c b0 b1 c0 c1
+      refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+    simp_rw [hpull]; ring
   set c00 : ℂ := (pauli4 (mkW (0, 0, a, b)) * P).trace
   set c11 : ℂ := (pauli4 (mkW (1, 1, a, b)) * P).trace
   set c01 : ℂ := (pauli4 (mkW (0, 1, a, b)) * P).trace
   set c10 : ℂ := (pauli4 (mkW (1, 0, a, b)) * P).trace
   have hc00 : c00 = T03 + T30 + T12 + T21 := by
-    dsimp only [c00]; rw [htr_form 0 0]; simp [pauli1]; ring
+    dsimp only [c00]; rw [htr_form 0 0]; simp [pauli1]
   have hc11 : c11 = -T03 - T30 + T12 + T21 := by
     dsimp only [c11]; rw [htr_form 1 1]; simp [pauli1]; ring
   have hc01 : c01 = Complex.I * T03 - Complex.I * T30 - Complex.I * T12 + Complex.I * T21 := by
@@ -1079,17 +1100,17 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
   have hq11_nn : 0 ≤ q11 := Finset.sum_nonneg fun _ _ => hQ_diag_nn _
   have hq22_nn : 0 ≤ q22 := Finset.sum_nonneg fun _ _ => hQ_diag_nn _
   have hq33_nn : 0 ≤ q33 := Finset.sum_nonneg fun _ _ => hQ_diag_nn _
-  let eQ4 : (Bool × Bool × Q2) ≃ Q4 :=
-    { toFun := fun ⟨b0, b1, x⟩ => mkQ4 b0 b1 x.1 x.2
-      invFun := fun q => (q 0, q 1, (q 2, q 3))
-      left_inv := fun ⟨_, _, _, _⟩ => rfl
+  let eQ4 : ((Bool × Bool) × Q2) ≃ Q4 :=
+    { toFun := fun ⟨⟨b0, b1⟩, x⟩ => mkQ4 b0 b1 x.1 x.2
+      invFun := fun q => ((q 0, q 1), (q 2, q 3))
+      left_inv := fun ⟨⟨_, _⟩, _, _⟩ => rfl
       right_inv := fun q => by ext k; fin_cases k <;> rfl }
   have hsum4 : ∀ f : Q4 → ℝ, ∑ q : Q4, f q =
       (∑ x : Q2, f (mkQ4 false false x.1 x.2)) + (∑ x : Q2, f (mkQ4 false true x.1 x.2)) +
       (∑ x : Q2, f (mkQ4 true false x.1 x.2)) + (∑ x : Q2, f (mkQ4 true true x.1 x.2)) := by
     intro f
-    rw [← Equiv.sum_comp eQ4, Fintype.sum_prod_type, Fintype.sum_bool]
-    rw [Fintype.sum_prod_type, Fintype.sum_bool, Fintype.sum_prod_type, Fintype.sum_bool]
+    rw [← Equiv.sum_comp eQ4, Fintype.sum_prod_type, Fintype.sum_prod_type, Fintype.sum_bool,
+      Fintype.sum_bool, Fintype.sum_bool]
     simp only [eQ4, Equiv.coe_fn_mk]; ring
   have hq00_eq : q00 = 4 - δ := by
     have htr : ((Q * cornerP0).trace).re = q00 := by
@@ -1105,7 +1126,10 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         · cases b0 <;> cases b1 <;> simp [Matrix.diagonal_apply_eq, mkQ4]
         · intro y _ hy; simp [hy]
         · intro hx; exact absurd (Finset.mem_univ _) hx
-      simp_rw [hterm]; simp [q00]
+      simp_rw [hterm]
+      simp only [Bool.false_eq_true, and_self, and_false, false_and, ↓reduceIte,
+        Finset.sum_const_zero, add_zero, zero_add]
+      rfl
     dsimp only [δ]; rw [← hQP0_tr, htr]; ring
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
     have h4 : (Q.trace).re = 4 := by rw [hQtr]; rfl
@@ -1143,7 +1167,9 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         · cases b0 <;> cases b1 <;> simp [Matrix.diagonal_apply_eq, mkQ4]
         · intro y _ hy; simp [hy]
         · intro hx; exact absurd (Finset.mem_univ _) hx
-      simp_rw [hterm]; simp
+      simp_rw [hterm]
+      simp only [Bool.false_eq_true, and_self, and_false, false_and, ↓reduceIte,
+        Finset.sum_const_zero, add_zero, zero_add]
     rw [htr]; dsimp only [q33, p, u3]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
@@ -1180,7 +1206,9 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         · intro y _ hy; rw [Z0_sub_Z1_apply]; simp [hy]
         · intro hx; exact absurd (Finset.mem_univ _) hx
       simp_rw [hterm]
-      simp [Finset.mul_sum]; ring
+      simp only [Bool.false_eq_true, and_self, and_false, false_and, ↓reduceIte,
+        Finset.sum_const_zero, add_zero, zero_add, Finset.sum_neg_distrib, ← Finset.mul_sum]
+      ring
     have hP1 : ∑ x : Q2, (P (mkQ4 false true x.1 x.2) (mkQ4 false true x.1 x.2)).re = q11 + a := by
       dsimp only [q11, a, u1]; rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun x _ => ?_
@@ -1352,7 +1380,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       have hle : ∑ j : Fin 3, ∑ k : Fin 3,
           ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 ≤
           4 * (q11 * q22) :=
-        le_trans hsub (by rw [pauli2_parseval]; exact mul_le_mul_of_nonneg_left hQ12_hs (by norm_num))
+        le_trans hsub (by rw [pauli2_parseval Q12]; exact mul_le_mul_of_nonneg_left hQ12_hs (by norm_num))
       have hrt : Real.sqrt (4 * (q11 * q22)) = E := by
         dsimp only [E]; rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show Real.sqrt 4 = 2 by norm_num]
       rw [← hrt]

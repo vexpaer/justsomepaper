@@ -1,0 +1,11 @@
+degrees 21 0 roots 0 sign 1
+degrees 22 0 roots 0 sign 1
+degrees 20 22 roots 0 sign 1
+degrees 30 32 roots 1 sign 1
+degrees 31 33 roots 0 sign 1
+degrees 32 32 roots 0 sign 1
+degrees 30 30 roots 0 sign 1
+degrees 38 38 roots 0 sign 1
+threshold polynomial: 64*s**24 - 16*s**23 - 976*s**22 + 432*s**21 + 5604*s**20 - 1876*s**19 - 18457*s**18 + 2286*s**17 + 41002*s**16 + 3994*s**15 - 65865*s**14 - 20642*s**13 + 78708*s**12 + 45922*s**11 - 66372*s**10 - 67828*s**9 + 27232*s**8 + 62712*s**7 + 11796*s**6 - 28616*s**5 - 18324*s**4 + 1696*s**3 + 5216*s**2 + 1792*s + 192
+isolated s 1511967029/1250000000 12095736233/10000000000 t lies in (4.4341094789,4.4341094796)
+local classification identities PASS

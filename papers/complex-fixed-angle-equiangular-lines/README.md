@@ -89,3 +89,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: single-transposition nonuniform complex branch (2026-12-31)
 [New manuscript](single-transposition-complex-realization/). Third nonuniform complex four-point branch: single transposition, five nonreal edges, exact rational rotational criterion for 4<t<t*=4.409985574..., endpoint not claimed. 29,000 new exact independent checks; 7,338,768 cumulative across twenty-nine manuscripts. O/91 retained, no Lean/release.
+
+## Unreleased continuation: sharp single-transposition rotation and local rigidity (2026-12-31)
+[New manuscript](sharp-single-transposition-rotation/). Complete positive-kernel local classification for zero-edge transposition symmetry at t>4: the two non-twin weights must be equal. The two determinant factors of the entire single-plane rotation certificate give strict feasibility exactly for 4<t<t_rot≈4.434109479, improving the previous fixed rotation 4.409985574. This is sharp for the stated strict certificate, not general nonrealizability. 59,708 new exact independent checks; 7,398,476 cumulative across thirty manuscripts. O/91 retained, no Lean/release.

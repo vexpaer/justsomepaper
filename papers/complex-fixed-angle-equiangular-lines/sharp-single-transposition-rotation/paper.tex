@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\title{Sharp Rotational Certificate and Local Rigidity for the Single-Transposition Complex Cluster}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a rank-three four-point residual Gram with a transposition symmetry, strictly positive kernel and a zero residual edge on the transposed pair, we classify the admissible local family for $t>4$. We also optimize the single-channel weighted rotational Walsh certificate on this entire family. It is strictly feasible exactly for $4<t<t_{\rm rot}=4.434109479\ldots$, improving the previous $4.409985574\ldots$ cutoff. The sharp obstruction concerns the strict rotational certificate, not the global realizability of a cluster. General complex clusters and exact unrestricted cardinalities remain open.
+\end{abstract}
+
+\section{Local classification}
+Normalize the positive kernel to $(1,1,u,v)^T$ with $u,v>0$; equality of its first two coordinates follows from the transposition, rank three and uniqueness of the normalized positive kernel. Let $A$ be a Hermitian residual Gram of constant diagonal $t>4$, invariant under $(12)$ and satisfying $A_{12}=0$ and $|1+A_{ij}|=1$ for $i\ne j$. Write
+\[
+R=\Re A=\begin{pmatrix}t&0&-a&-b\\0&t&-a&-b\\-a&-a&t&-c\\-b&-b&-c&t\end{pmatrix},\quad
+Y=\Im A=h\begin{pmatrix}0&0&v&-u\\0&0&v&-u\\-v&-v&0&2\\u&u&-2&0\end{pmatrix}.
+\]
+The kernel equations and exact modulus give
+\[
+a=(tu-cv)/2,\quad b=(tv-cu)/2,\quad c=\frac{t(u^2+v^2-2)}{2uv},\qquad
+a(2-a)=v^2h^2,\ b(2-b)=u^2h^2,\ c(2-c)=4h^2.
+\]
+In particular $a,b,c\in[0,2]$. Suppose $u\ne v$, and put $U=u+v,V=uv$. The difference of the first two modulus identities gives
+\[
+\frac{u^2a(2-a)-v^2b(2-b)}{u-v}=\tfrac t2(U^2-Ut+2)=0.
+\]
+Consequently $t=U+2/U$. Substitution into the sum of the same two identities, multiplied by four and using the third, yields
+\[
+0=-\frac{(U^2+2)(U^2-2V)}{U^2 V}
+\left[U^3+2U^2-2U-4-(U^2+2U+2)V\right].
+\]
+Since $U^2-2V=u^2+v^2>0$, this forces
+$V=(U+2)(U^2-2)/(U^2+2U+2)$, hence $U>\sqrt2$. The inequality $U+2/U>4$ now gives $U>2+\sqrt2>3$. But
+$c=(U^4-4)/(2U(U+2))>2$, a contradiction: the numerator of $c-2$ is positive at $U=3$ and increasing for $U\ge3$.
+
+Thus $u=v=s$. Set
+\[
+t=\frac{2(s^3-s-2)}{s(s^2-2)},\quad c=t(1-s^{-2}),\quad a=\frac{t}{2s},\quad y=\sqrt{a(2-a)}.
+\]
+The modulus equation is $4a(2-a)=s^2c(2-c)$, which forces the displayed $t$. Positivity of $c$ and $t>4$ imply $1<s<\sqrt2$, and $a\le2$ implies $s\le s_{\max}=(1+\sqrt{17})/4$. Conversely these parameters give the locally admissible family from the preceding manuscript, with $b=a$ and $h=\pm y/s$. The two signs are equivalent by exchanging labels 3 and 4. On this interval $0\le a,c\le2$; $A$ has rank three and positive kernel as follows from the real eigenvalues and normalized skew stated below. At $s_{\max}$ the skew vanishes. This proves completeness of this local symmetry class, not of all four-point clusters.
+
+\section{Optimization of every single plane rotation}
+Use the preceding single-transposition and alternating-diamond manuscripts' weighted single-channel criterion. Retain the same rank-one line and skew plane with
+\[
+\ell=(1,-1,0,0)^T,\ z=(0,0,1,-1)^T,\ v_0=(s,s,-1,-1)^T,\quad
+\alpha=(t+c)/2,\quad \beta=\frac{2t-c}{2(s^2+1)}.
+\]
+Then $R=t\ell\ell^T/2+\alpha zz^T+\beta v_0v_0^T$ and the plane carries normalized skew $\kappa J$, with
+\[
+\kappa^2=\frac{(s-1)(s+1)(2s^2-s-2)}{(2s^2-1)(s^3-s-2)}.
+\]
+Here $0\le\kappa^2<1$ and the real eigenvalues $t,t+c,2t-c$ are strictly positive. The weighted line-plane compatibility holds by cancellation of the first two coordinates. Put $q=\gamma^2\ge0$ with $\tan\theta=\gamma/\sqrt{\alpha\beta}$; the value $q=\infty$ denotes the limiting quarter-turn. Define
+\[
+K=\frac{(1-\kappa^2)\alpha\beta}{\alpha\beta+q},\quad
+C=\alpha zz^T+\beta v_0v_0^T+\gamma(zv_0^T-v_0z^T),\quad
+D=(t\ell\ell^T/2)^{\circ2}+K C^{\circ2}.
+\]
+The required strict constant-core certificate is positivity of
+$H=\left(\begin{smallmatrix}A&-D/2\\-D^T/2&\bar A\end{smallmatrix}\right)$ on $\one_8^\perp$.
+Let $S$ exchange labels 3 and 4. Then $SAS=\bar A$, $SDS=D^T$, so $H$ commutes with the involution exchanging the two blocks and applying $S$. Its two eigenspaces reduce the restriction to $A-DS/2$ on $\one_4^\perp$ and $A+DS/2$ on all of $\mathbb C^4$. The twin contrast direction $\ell$ has eigenvalue $t$ on either side. Write $u_0=(1,1,0,0)^T$, $w=(0,0,1,1)^T$. In the remaining coordinates $(u_0,w,z)$, the real part of $A$ has diagonal $(2t,2(t-c),2(t+c))$, off-diagonal $(12)=-4a$, and imaginary part $(13)=4y,(23)=-4y/s$. The matrix $DS/2$ has diagonal $d_{11},d_{22},d_{33}$ and off-diagonal $d_{12},\gamma d_{13},\gamma d_{23}$, where
+\[
+\begin{aligned}
+d_{11}&=t^2/2+2K\beta^2s^4,&d_{12}&=2Ks^2(\beta^2+q),&d_{13}&=-4Ks^2\beta,\\
+d_{22}&=2K(\alpha^2+\beta^2+2q),&d_{23}&=-4K(\beta-\alpha),&d_{33}&=4K(q-\alpha\beta).
+\end{aligned}
+\]
+The plus restriction uses the basis $(u_0-w,z)$ and the minus restriction $(u_0,w,z)$. Denote their $2\times2$ and $3\times3$ matrices by $B_+$ and $B_-$. A cancellation makes both determinants affine in $q$ after multiplying by $q+\alpha\beta$. In fact there are positive functions $f_+(s), f_-(s)$ such that
+\[
+(q+\alpha\beta)\det B_+= f_+(s)(P(s)-q),\qquad
+(q+\alpha\beta)\det B_-= f_-(s)(q-M(s)).
+\]
+For reproducibility the exact functions $P,M$ are the roots in $q$ of those two affine polynomials, computed by the explicit $d_{ij}$ formulas in \texttt{verify.py}. On the whole local interval both factors are positive and $M>0$. The difference $P-M$ has, up to strictly negative rational factors, the polynomial
+\[
+\begin{aligned}
+F(s)={}&64s^{24}-16s^{23}-976s^{22}+432s^{21}+5604s^{20}-1876s^{19}\\
+&-18457s^{18}+2286s^{17}+41002s^{16}+3994s^{15}-65865s^{14}\\
+&-20642s^{13}+78708s^{12}+45922s^{11}-66372s^{10}-67828s^9\\
+&+27232s^8+62712s^7+11796s^6-28616s^5-18324s^4\\
+&+1696s^3+5216s^2+1792s+192 .
+\end{aligned}
+\]
+Exact Sturm counts show that $P-M$ has one numerator root and no denominator roots on $[1,1.29]$. It is positive at 1 and negative at the rational upper isolating endpoint. The unique root obeys
+\[1.2095736232<s_\mathrm{rot}<1.2095736233.\] Therefore strict feasibility requires $s<s_\mathrm{rot}$: at and beyond it no $q\ge0$ satisfies $M<q<P$, and the quarter-turn has negative plus determinant.
+
+Conversely for $1<s<s_\mathrm{rot}$ take $q=(P+M)/2$. Both final minors are positive. The remaining leading minors, the first minor of $B_+$ and the first two of $B_-$, are strictly positive throughout $[1,1.21]$ for this rational choice of $q$ by the exact rational certificates summarized below. Thus Sylvester's criterion proves strict positivity. Both signs of $\gamma=\sqrt q$ are permitted.
+\[
+\begin{array}{c|c|c|c}
+\text{function}&\text{interval}&\text{numerator, denominator roots}&\text{sign at }1\\\hline
+[P\text{ slope}], [M\text{ slope}], M&[1,1.29]&0,0&+\\
+P-M&[1,1.29]&1,0&+\\
+q,\ B_{+,11},\ B_{-,11},\ \det B_-^{(2)}&[1,1.21]&0,0&+
+\end{array}
+\]
+The slope labels refer to the linear-in-$q$ factors after the sign prefactors have been stripped. The supplied program checks those prefactors algebraically, the rational root counts and the endpoint bound. The separate rational quadratic-extension matrix replay verifies at least 59,708 exact conditions, including the original Gram, symmetries, minors and signs on both sides of the threshold. Finite samples are corroboration only; the interval result follows from exact root counts.
+
+\begin{theorem}
+The single-channel rotational certificate for the zero-edge transposition-symmetric family is strictly feasible exactly for $4<t<t_{\rm rot}$, where
+\[
+4.4341094789<t_{\rm rot}=t(s_{\rm rot})<4.4341094796 .
+\]
+For all such $t$, the family is globally realized by asymptotically optimal equiangular systems of common absolute inner product $1/(1+t)$.
+\end{theorem}
+Indeed $t(s)$ is strictly increasing on the local interval, as
+$t'(s)=-4(s-1)(s^2-2s-2)/(s^2(s^2-2)^2)>0$.
+The already established weighted criterion provides $8Lk$ lines with rank at most $3L(k-1)+8L$ in arbitrarily large Walsh orders $k$ and sufficiently large fixed macro order $L$, giving the coefficient $8/3$. No claim is made for the marginal threshold, other rotation types or other global constructions beyond it.
+
+\paragraph{Priority and limitations.}
+This continuation uses the earlier weighted Walsh criterion and standard spectral decomposition. The local rigidity and exact optimization of its complete single-rotation strict feasibility interval are new scoped conclusions. Earlier fixed-angle background: Balla (arXiv:2110.15842), Jiang--Tidor--Yao--Zhang--Zhao, Jedwab--Wiebe. Targeted priority remains provisional; AI-assisted mathematical work; not Lean-formalized or externally peer-reviewed.
+\end{document}

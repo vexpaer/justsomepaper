@@ -99,3 +99,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased single-transposition complex realization (2026-12-31)
 [Priority](single-transposition-complex-realization/PRIORITY.md). Distinct five-nonreal-edge branch and exact rational certificate; prior weighted channels and diamond construction credited.
+
+## Unreleased sharp single-transposition rotation (2026-12-31)
+[Priority](sharp-single-transposition-rotation/PRIORITY.md). Complete local zero-edge transposition rigidity and sharp strict feasibility threshold for every single-plane rotation; prior weighted Walsh criterion credited, no claim of global nonrealizability or exhaustive priority.

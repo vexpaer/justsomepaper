@@ -91,3 +91,6 @@ O/90 retained (23/24/18/14/6/5), same project. [Audit](linear-edit-phase-stabili
 
 ## Reassessment after exact weighted and second-gap continuation (2026-12-31)
 O/90 retained (23/24/18/14/6/5), same project. [Audit](weighted-resolvent-second-gap/AUDIT.md) strengthens exact finite weighted and near-regular surrogate extremality; nonlinear finite classification remains open. No additional O, Lean, release or external review.
+
+## Reassessment after eventual exact nonlinear sign classification (2026-12-31)
+**O/91 provisional (23/24/18/15/6/5)**, reach +1 only, same project. [Audit](exact-nonlinear-brualdi-li-classification/AUDIT.md): exact eventual sign classification and exactly n! labeled nonlinear global minimizing circulations, instead of the prior asymptotic edit bound and surrogate-only optimizer. The transferable weighted-edit/resolvent cancellation bridge closes the actual optimizer class. No further O admission; no Lean, release, external review, effective threshold, or exact magnitudes.

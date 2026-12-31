@@ -74,3 +74,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: exact weighted resolvent and second Brualdi–Li gap (2026-12-31)
 [New manuscript](weighted-resolvent-second-gap/). Exact weighted skew-box resolvent minimum, exact nontransitive second minimum, and exact eventual next Brualdi–Li surrogate value (single five-vertex defect block, gap 32 sech²(1)/n³+O(n⁻⁵)). Finite nonlinear optimizer still open. 44,726 new exact checks; 7,224,165 cumulative across twenty-four manuscripts. O/90 retained, no Lean or release.
+
+## Unreleased continuation: eventual exact nonlinear Brualdi–Li classification (2026-12-31)
+[New manuscript](exact-nonlinear-brualdi-li-classification/). Actual nonlinear global minimizers have exactly Brualdi–Li signs for every sufficiently large even n, and exactly n! labeled minimizing circulations; closed-form edge magnitudes and minimum values remain open. Weighted-edit and alternating-resolvent comparison Ψ(S)−Ψ(S*)=8(q−q*)+O(B/n⁴). 74,480 new exact checks; 7,298,645 cumulative across twenty-five manuscripts. Provisional O/91 (reach +1); no new O project or Lean/release.

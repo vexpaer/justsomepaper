@@ -84,3 +84,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased weighted resolvent and second gap (2026-12-31)
 [Priority](weighted-resolvent-second-gap/PRIORITY.md). Weighted skew-box minimum and second-resolvent classifications are distinct from known Perron extremality; targeted search provisional. No finite nonlinear optimizer claim.
+
+## Unreleased eventual exact nonlinear sign classification (2026-12-31)
+[Priority](exact-nonlinear-brualdi-li-classification/PRIORITY.md). Unlike classical Perron and earlier resolvent surrogate results, the new theorem identifies every global optimizer of the actual nonlinear phase cost at sufficiently large even orders. Targeted priority provisional; closed-form values and small orders remain open.

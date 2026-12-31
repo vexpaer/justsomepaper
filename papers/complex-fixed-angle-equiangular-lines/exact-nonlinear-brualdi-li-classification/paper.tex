@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Eventual Exact Brualdi--Li Sign Classification of Nonlinear Even-Cluster Phase Minimizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that for every sufficiently large even order $n$, the sign tournament of \emph{every} global minimizing circulation for the even-cluster nonlinear phase excess is a permutation of the classical Brualdi--Li tournament. The key is an exact weighted-edit transport identity, followed by a sign-specific comparison of the fourth-order nonlinear surrogate: its difference from the reference Brualdi--Li value is the positive resolvent gap times eight, with error smaller by a factor $1/n$ times the total backward-edge length. This turns the finite resolvent gap into an eventual exact sign theorem. Since the prior strict convexity theorem gives uniqueness within each minimizing sign class, there are exactly $n!$ labeled minimizing circulations for all sufficiently large even orders. We do not give a closed form for their positive edge magnitudes or an effective threshold.
+\end{abstract}
+
+\section{Setting and comparison to be proved}
+Use the established circulation normalization $N=n(n-1)/2$, $\|x\|^2=N$, $D x=0$, signed and unsigned incidence $D,A$, $P=I-J_N/N$ and $P_n=I-J_n/n$, $M=2I-A^TA/n$. Minimize $h(x^{\circ2}-\one)$, where $h(f)=f^TMf$. The phase gap is $\Delta_n=h_{\min}/[2n(n-1)^2]$. Let $s_{ij}=S_{ij}\in\{\pm1\}$ for $i<j$ and $D_s=D\diag(s)$. At sufficiently large even $n$, earlier rigidity gives nonzero minimizing signs, $d=S\one\in\{\pm1\}^n$. Define $D_0=\diag(d)$, $T=D_0 S D_0$, so $Td=\one$, $\sum d_i=0$. The previous exact finite resolvent theorem gives
+\[
+ q(T)=\tfrac1n\one^T(I-T/n)^{-1}\one\ge q_*=
+ \tanh(n\operatorname{artanh}(1/n)).
+\]
+In the order of decreasing $z=(I-T/n)^{-1}\one$, let $b$ be the number of backwards edges, $B=\sum_{i<j:T_{ij}=-1}(j-i)$. Its quantitative deficit theorem gives
+\begin{equation}\label{eq:qgap}
+q(T)-q_*\ge \frac{4(1-q)^4}{(1+q)^2}\frac{B}{n^3}.
+\end{equation}
+For actual global minimizers, $q=\tanh(1)+O(n^{-2})$ by the prior edit-stability theorem; in particular the coefficient on the right is bounded below by an absolute positive constant.
+
+We use the exact surrogate from the fourth-order phase theorem. To distinguish the inverse $M$ on the mean-zero edge space from the backward length $B$, denote it by $\mathcal B$:
+\[
+ \mathcal B=\tfrac12P+\tfrac{A^TP_n A}{2(n+2)},\quad
+ C=D_sP,\ K_s=S+D_0,\quad
+ G=C\mathcal B C^T=\tfrac n2P_n-\tfrac{dd^T}{2N}+\tfrac{K_sP_nK_s^T}{2(n+2)}.
+\]
+With $\lambda=G^\dagger d$, $y=-\mathcal B C^T\lambda$, define
+\[
+ L=\mathcal B-\mathcal B C^TG^\dagger C\mathcal B,\quad
+ \ell=MP y^{\circ2}+2\diag(y)My,\quad z_0=-L\ell/2,
+\]
+\[
+ \Psi(S)=\mathcal F(y+z_0),\qquad
+ \mathcal F(r)=
+ \frac{4h(r)+4\langle Mr,Pr^{\circ2}\rangle+h(Pr^{\circ2})}
+ {(1+\|r\|^2/N)^2}.
+\]
+The established bounds are uniform over all almost-regular signs: $y,My=O_\infty(n^{-1})$, $\|y\|_2=O(1)$, $z_0=O_\infty(n^{-2})$, $\|z_0\|_2=O(n^{-1})$, and the row and column sum norms of $M,P,\mathcal B,L$ are bounded. Every $\Psi(S)$ is the objective of an exactly feasible trial for sufficiently large $n$; if $S$ is a global minimizing sign, $|h_{\min}-\Psi(S)|=O(n^{-4})$ with a uniform constant. These facts follow from the earlier affine sphere coordinate construction and its second correction (\href{https://github.com/vexpaer/justsomepaper/tree/9cc381b7cbfca5ba8d797393f3dec353cd253631/papers/complex-fixed-angle-equiangular-lines/fourth-order-phase-cycle-geometry}{fixed manuscript}). They are used here, not re-estimated from numerical minimization.
+
+\begin{theorem}\label{thm:compare}
+For any almost-regular sign matrix, let $T$ be sorted by decreasing $z$ as above. There is a Brualdi--Li reference $S_*$ with the \emph{same} vector $d$ (labels may be permuted simultaneously) such that
+\[
+ \Psi(S)-\Psi(S_*)=8(q(T)-q_*)+O(B/n^4).
+\tag{C}
+\]
+The constant is absolute, including for $B$ growing with $n$. No differentiability of the discrete signs or assumption that $B$ is bounded is used.
+\end{theorem}
+
+\section{Weighted edit transport}
+Let $K$ be the forward transitive matrix in the sorted order. Write $s_k=\sum_{i\le k}d_i$ and let $b_k$ count backward edges crossing cut $k$. Since $(Kd)_i=-2s_{i-1}-d_i$, internal skew terms cancel:
+\[
+ -s_k(s_k+1)=\sum_{i\le k}d_i((K-T)d)_i
+ =2\sum_{i\le k<j:T_{ij}=-1} d_i d_j .
+\]
+Thus $0\le s_k(s_k+1)\le2b_k$ and $\sum_k s_k(s_k+1)\le2B$.
+
+Reinterleave the labels stably so that $d$ alternates $-1,+1$, preserving each sign's internal order. For the position permutation $\pi$ (old index to new), a plus at $i$ moves by $s_i$, a minus by $-s_i-1$. In both cases
+\[
+ (\pi(i)-i)^2=\frac{s_{i-1}(s_{i-1}+1)+s_i(s_i+1)}2.
+\]
+Consequently $\sum_i(\pi(i)-i)^2\le2B$. The sum of the original or new lengths of all inversions of a permutation equals half this squared displacement sum (sum $j-i$ over inverted pairs and use $\sum \pi(i)^2=\sum i^2$). So each is at most $B$.
+
+In the original order let $\nu_i$ be the degree of the backward-edge graph. Since at most two distinct vertices occur at each integer distance from $i$, the total incident backward length is at least $\nu_i^2/4$, hence $\sum\nu_i^2\le8B$. The new length of these edges is at most $B+\sum_i\nu_i|\pi(i)-i|\le5B$. In the new reference order, put $T_*=K$, now the forward transitive matrix, and $S_*=D_0 K D_0$ (the classical Brualdi--Li matrix after permuting the signs into blocks). Its score vector equals $d$, since $Kd=\one$. The edge difference $E=T-K$ satisfies, in this order,
+\begin{equation}\label{eq:local}
+ E^T=-E,\quad Ed=0,\quad
+ \sum_{i<j:E_{ij}\ne0}(j-i)\le6B,\quad
+ m\le6B,\quad \sum_i\mu_i^2\le48B,
+\end{equation}
+where $m$ is the number of changed edges and $\mu_i$ their degrees. Indeed the changed pairs are contained in the union of original backward pairs and permutation inversions. From now on all indices use this reference order.
+
+\section{Matrix and vector perturbation estimates}
+Write $V=T/n$, $V_*=K/n$, $a=(I+VV^T)^{-1}\one$, $b_0=V^Ta$ (the vector $b_0$ is unrelated to the original backward-edge count). Stars denote reference quantities and $\delta f=f-f_*$. A vector is called smooth if its entries are bounded and adjacent increments are $O(1/n)$ uniformly; signed smooth means $d\circ f$ with $f$ smooth. The following bounds will be used:
+\begin{equation}\label{eq:vector}
+ \|\delta a\|_1+\|\delta b_0\|_1=O(B/n),\quad
+ \|\delta a\|_2+\|\delta b_0\|_2=O(\sqrt B/n),\quad
+ f^T\delta a,f^T\delta b_0=O(B/n^2)
+\end{equation}
+for every uniformly smooth or signed-smooth $f$.
+
+Here are the details. Write $R_\pm=(I\mp V)^{-1}$, so $a=(R_++R_-)\one/2$, $b_0=(R_--R_+)\one/2$. Both inverses have bounded spectral norm and bounded row and column sum norms: $R_\pm=I\pm V+V R_\pm V$ and every row/column Euclidean norm of $V$ is $O(n^{-1/2})$. The reference vectors $R_{\pm,*}\one$ are smooth by the geometric progression formula for transitive signs in the preceding manuscript. Since $\delta V=E/n$ has entry sum $O(m/n)$ and for every bounded vector $v$, $\|Ev\|_2\le C\sqrt{B}$ by \eqref{eq:local}, resolvent subtraction proves the first two estimates in \eqref{eq:vector}.
+
+For the pairing estimate let $w=R_{\pm,*}\one$. From the equation,
+\[
+ \delta z=R_{\pm,*}(\pm E/n)w+R_{\pm,*}(\pm E/n)\delta z,
+ \qquad \delta z=(R_\pm-R_{\pm,*})\one.
+\]
+Put $f'=R_{\pm,*}^Tf$. If $f$ is smooth then $f'$ is smooth: transitive $V_*$ sends every bounded vector to a smooth vector by subtracting consecutive rows, and $f'=f\mp V_*f'$. If $f=d\circ g$ signed smooth, alternating summation gives $\|V_*f\|_\infty=O(1/n)$, so $f'=f+O_\infty(1/n)$. For smooth $f',w$, skew symmetry and \eqref{eq:local} give $|(f')^TEw|\le C B/n$ by the determinant $f'_iw_j-f'_jw_i$. In the signed-smooth case, use $d^TE=0$ to subtract $g_j$ from $g_i$ in $\sum_{ij}d_i g_i E_{ij}w_j$; the small residual of $f'$ costs at most $C m/n$. Dividing by $n$ bounds the first pairing. The other term is bounded by $\|E^Tf'\|_2\|\delta z\|_2/n=O(B/n^2)$. This proves \eqref{eq:vector}.
+
+\section{Quadratic metric comparison}
+In switched coordinates, the positive definite normalized metric is exactly
+\[
+ \widehat G=2D_0GD_0/n+dd^T/n=I+VV^T+R,\qquad
+ R=\frac{-2VV^T+VD_0-D_0V}{n+2}+\frac{I}{n(n+2)}-\kappa J,
+\]
+where $\kappa=1/(nN)+4/[n^2(n+2)]$. This follows from $(T+D_0)d=2\one$ and $d\perp\one$. Put $A_0=I+VV^T$, $E_1=-2VV^T+VD_0-D_0V$, $R=E_1/n+R_2$. Then $R,R_2$ have row and column sum norms $O(n^{-1}),O(n^{-2})$. The entry-sum norm $|X|_\Sigma=\sum|X_{ij}|$ satisfies
+$|AXB|_\Sigma\le\|A\|_1|X|_\Sigma\|B\|_\infty$.
+Thus $|\delta A_0|_\Sigma=O(B/n)$, $|\delta R|_\Sigma=O(B/n^2)$, $|\delta R_2|_\Sigma=O(B/n^3)$. Both $A_0^{-1}$ and $\widehat G^{-1}$ have bounded row/column norms, the latter by the small $R$ expansion. Their differences have entry sum $O(B/n)$ by resolvent subtraction.
+
+The exact inverse expansion $\widehat G^{-1}=A_0^{-1}-A_0^{-1}R A_0^{-1}+A_0^{-1}R\widehat G^{-1}R A_0^{-1}$ shows
+\[
+ 4d^TG^\dagger d=8q+\frac{16}{n^2}(\|b_0\|^2-\langle b_0,D_0 a\rangle)+r_2.
+\]
+Here $r_2$ consists of the terms with $R_2$ or two $R$'s, multiplied by $8/n$ and paired against $\one$. Telescoping these products with the entry-sum estimates gives $\delta r_2=O(B/n^4)$: differentiating an inverse costs $O(B/n)$ entry sum times two powers $1/n$, or differentiating a small factor costs its stated extra $1/n$. Finally the differences of $\|b_0\|^2$ and $\langle b_0,D_0a\rangle$ are both $O(B/n^2)$ by \eqref{eq:vector}, expanding each around the smooth reference $a_*,b_{0,*}$ and bounding the quadratic remainder in $\ell_2$. Hence
+\begin{equation}\label{eq:quad}
+ \delta(4d^TG^\dagger d)=8(q-q_*)+O(B/n^4).
+\end{equation}
+
+\section{Cubic comparison: cancellation of the first variation}
+Put $\alpha=D_0 a$, $\beta=D_0 b_0$; for an edge $i<j$ define
+$U_{ij}=S_{ij}(\alpha_i-\alpha_j)$ and $W_{ij}=\beta_i+\beta_j$.
+These vectors are bounded and their differences have $\ell_1$ norms $O(B)$ by \eqref{eq:vector} and the $m$ flipped edges. We have the strengthened residual statements
+\[
+ nMy=-2U+\rho,\quad ny=-(U+W)+\sigma,\quad
+ \rho,\sigma=O_\infty(n^{-1}),\quad
+ \|\delta\rho\|_1+\|\delta\sigma\|_1=O(B/n).
+\tag{R}
+\]
+Indeed $n\lambda=2\alpha+\xi$, with $D_0\xi=-2\widehat G^{-1}R A_0^{-1}\one$. So $\xi=O_\infty(n^{-1})$ and $\|\delta\xi\|_1=O(B/n^2)$ by the same product estimates. Now $nMy=-P D_s^T(n\lambda)$, giving $\rho=2\bar U\one-PD_s^T\xi$ with $N\bar U=d^T\alpha=nq$. Its claimed bounds follow since applying $D_s^T$ replicates vertex differences at most $n-1$ times, while changed columns act on the small $\xi_*$. For the second residual $ny=\mathcal B(nMy)$; the exact identity $AU=D_0\alpha+n\beta$ and $\bar\beta=q/n$ yield
+\[
+ -2\mathcal B U=-U-W+\bar U\one+
+ \frac{2W-A^TP_n D_0\alpha+2n\bar\beta\one}{n+2}.
+\]
+This formula and $\mathcal B\rho$ give all parts of (R), using the vector estimates and the uniform row and column norms of $\mathcal B$.
+
+The cubic term $4\langle My,y^{\circ2}\rangle$ is therefore $-8\mathcal P/n^3$ plus a residual whose \emph{difference} is $O(B/n^4)$, where
+\[
+ \mathcal P=\sum_{i<j} U_{ij}(U_{ij}+W_{ij})^2 .
+\]
+In fact expand using (R); every residual monomial contains a small $\rho$ or $\sigma$, so telescoping costs either a residual difference $O(B/n)$ in $\ell_1$ or a leading difference $O(B)$ times a small $O_\infty(n^{-1})$ factor, before division by $n^3$.
+
+We prove $\delta\mathcal P=O(B/n)$. Put $U_{ij}=T_{ij}A_{ij}$, $A_{ij}=d_j a_i-d_i a_j$, $W_{ij}=d_i b_{0,i}+d_j b_{0,j}$. Since $T_{ij}^2=1$,
+\[
+ U(U+W)^2=T_{ij}(A^3+AW^2)+2A^2W.
+\]
+First change $T$ at fixed reference vectors. The coefficient of $E_{ij}$ is antisymmetric, and because it is an odd polynomial of the two signs it equals $d_i f(i,j)+d_j g(i,j)$ with bounded uniformly discrete-Lipschitz reference coefficients in both indices. Use $Ed=0$ to subtract $f(j,j)$ from $f(i,j)$ in the first term of the full antisymmetric sum, and $g(i,i)$ in the second. Equation \eqref{eq:local} bounds this difference by $O(B/n)$.
+
+Next change vectors at fixed $K$. Each partial derivative with respect to $a_i$ or $b_{0,i}$ remains an odd polynomial of the two signs for each edge. Separate the $d_i$ and $d_j$ terms. Summing $d_j$ over $j<i$ or $j>i$ costs $O(1)$ by alternating discrete-Lipschitz cancellation. The $d_i$ coefficient, divided by $n$, is a bounded discrete-Lipschitz vector: varying $i$ by one changes at most one endpoint and changes every reference coefficient by $O(1/n)$. Thus each gradient vector is $n(d\circ f)+O_\infty(1)$ for a smooth $f$. Equation \eqref{eq:vector} bounds the linear variation by $O(B/n)$; the Taylor remainder is at most $C n(\|\delta a\|^2+\|\delta b_0\|^2)=O(B/n)$ since each bounded polynomial Hessian depends only on the two edge vertices. Finally the cross difference from changing vectors on flipped edges is bounded by $C\sum_i\mu_i(|\delta a_i|+|\delta b_{0,i}|)=O(B/n)$ via Cauchy--Schwarz. All three contributions give the claim. We conclude
+\begin{equation}\label{eq:cubic}
+ \delta\big(4\langle My,y^{\circ2}\rangle\big)=O(B/n^4).
+\end{equation}
+The alternating cancellation at the reference and the \emph{weighted} edit bound are both necessary for this comparison; an unweighted norm estimate alone would only give $O(B/n^3)$.
+
+\section{Comparison of the exact corrected surrogate}
+Equations (R) imply $\|\delta y\|_1+\|\delta(My)\|_1=O(B/n)$. Thus $\|\delta\ell\|_1=O(B/n^2)$. Also $\|\delta z_0\|_1=O(B/n^2)$: to see this telescope the formula for $L$ on the fixed $\ell_*$. Since the score vector is unchanged, $\delta C=\delta D_s$ has entry sum $O(m)$ in its flipped columns. For $\gamma_i=G_i^\dagger C_i\mathcal B\ell_*$ at each of the two signs $i$, we have $\gamma_i=O_\infty(n^{-2})$. The exact subtraction identity
+\[
+ \delta\gamma=G^\dagger\big(\delta C\mathcal B\ell_*-(\delta G)\gamma_*\big),\quad
+ \delta G=\delta C\mathcal B C_*^T+C\mathcal B\delta C^T
+\]
+gives $\|\delta\gamma\|_1=O(B/n^3)$: each vector in parentheses has $\ell_1$ norm $O(B/n^2)$, using $\|C\|_1=O(1)$, $\|C^T\|_1=O(n)$, and the inverse column-sum bound $O(1/n)$. Consequently $\|(\delta L)\ell_*\|_1=O(B/n^2)$ by $\delta(C^T\gamma)=\delta C^T\gamma_*+C^T\delta\gamma$. The bounded $L$ column norm handles $\delta\ell$.
+
+For $r=y+z_0$, $z_0\perp_M y$ by construction. Write the numerator of $\mathcal F$ as $H(r)$. The difference, between the two signs, of
+\[
+ H(r)-4h(y)-4\langle My,y^{\circ2}\rangle
+\]
+is $O(B/n^4)$. For $4h(z_0)$ this follows from $\delta z_0$ in $\ell_1$ and the $O_\infty(n^{-2})$ correction. Every other cubic residual term contains a $z_0$; telescoping a $y$ factor costs $O(B/n)$ times $O(n^{-3})$, or a $z_0$ factor costs $O(B/n^2)$ times $O(n^{-2})$. The fourth-power term $h(Pr^{\circ2})$ has difference $O(B/n^4)$ by the same bounds and the uniform $M,P$ norms. Finally $r=O_\infty(n^{-1})$, $\|r\|=O(1)$, $\delta\|r\|^2=O(B/n^2)$; the normalization factor differs from one by $O(n^{-2})$ and its difference is $O(B/n^4)$. The numerator is bounded and has difference $O(B/n^2)$ by the basic $\ell_1$ estimates. Thus normalization makes a difference of only $O(B/n^4)$ to the comparison of the residuals. Combining with \eqref{eq:quad} and \eqref{eq:cubic}, and $h(y)=d^TG^\dagger d$, proves Theorem~\ref{thm:compare}.
+
+\begin{theorem}[Eventual exact nonlinear signs]\label{thm:final}
+For all sufficiently large even $n$, every global minimizing sign tournament for the full nonlinear phase excess is a Brualdi--Li tournament up to simultaneous permutation. In labeled edge-circulation coordinates there are precisely $n!$ global minimizers.
+\end{theorem}
+\begin{proof}
+For an actual minimizing sign $S$, the prior sign-specific surrogate estimate and feasibility of the reference give $\Psi(S)-\Psi(S_*)\le C n^{-4}$. If $B\ge1$, \eqref{eq:qgap} and Theorem~\ref{thm:compare} yield $\Psi(S)-\Psi(S_*)\ge c B/n^3-O(B/n^4)$ for an absolute $c>0$. This contradicts the upper bound for all sufficiently large even $n$. Thus $B=0$, the switched tournament is transitive, and $Td=\one$ forces alternating signs. Switching back gives Brualdi--Li.
+
+The preceding strict-convexity theorem gives at most one global minimizer per sign class. Label permutation preserves the feasible set and objective, so every Brualdi--Li sign tournament occurs and supports exactly one global minimizer. A Brualdi--Li tournament has trivial automorphism group: automorphisms preserve its two imbalance groups, and each induced tournament is transitive, with no nonidentity automorphism. Therefore there are exactly $n!$ sign classes in labeled coordinates, and hence exactly $n!$ global minimizers. The statement concerns labeled circulations rather than equivalence classes of the original complex cluster geometries.
+\end{proof}
+
+\paragraph{Scope and priority.}
+This resolves the eventual sign classification left open in the preceding nonlinear phase-cost, linear edit-stability and exact weighted-resolvent manuscripts. The ideal score, incidence metric and uniform surrogate estimates are invoked from those proved supplements. Classical Brualdi--Li Perron extremality (Drury 2012) and prior tournament results are credited; we optimize a distinct nonlinear squared-phase objective. The signed-smooth cancellation and weighted edit transport are the new bridge. The positive edge-magnitude formulas, an effective order threshold and unrestricted finite extremal cardinalities remain open. Targeted priority screening is provisional; AI-assisted research and drafting, no Lean or external peer review.
+\end{document}

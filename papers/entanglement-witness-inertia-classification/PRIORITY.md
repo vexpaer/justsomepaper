@@ -16,3 +16,6 @@ Targeted searches for general block-positive inertia classifications, positive-e
 ## January 1, 2027: generalized Schmidt-number witness signatures
 
 [New supplement priority review](schmidt-number-inertia-hierarchy/PRIORITY.md). Sarbicki's prior maximum-negative and no-kernel-vector positive bound/diagonal construction, Johnston–Lovitz–Puzzuoli and classical Borel fixed-point theorem explicitly credited. Full arbitrary-nullity tradeoff at every k, rational exact-threshold realizations and fixed-rank projection minimization for invariant tensor cones are new supported claims; no corresponding complete hierarchy was located in targeted search.
+
+
+[Tensor subspace variety inertia](tucker-subspace-inertia/PRIORITY.md): targeted priority review credits Ye–Lim, Lovitz–Johnston, and Landsberg–Manivel; no equivalent exact coupled-sign budgets found. Provisional only.

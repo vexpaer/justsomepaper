@@ -39,7 +39,7 @@
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "Complete arbitrary-dimensional fully product-block-positive inertia criterion with matching decomposable realizations, rank-retaining local compression and bipartite support rigidity. Explicitly resolves the Shen–Chen–Zhao positive-eigenvalue question and Chen–Jiang (2,3,3) possibility; credits earlier maximal-negative constructions and special NPT local reduction. 147,251 exact supplementary checks. Internal proof and scope review; external peer review, Lean and exhaustive priority pending. No APPT–AS resolution.\n\nJanuary 1, 2027: Complete k-block-positive inertia hierarchy for arbitrary Schmidt threshold and dimensions, sharp dimension-free r≥k(k+ceil(2√q)), rational exact Schmidt-rank k+1 witness realization, closed counts and integral saturation support. General Borel reduction of extremal tensor-cone projections to coordinate order ideals gives an exact finite criterion for multipartite border ranks and closed 2×b×n formula at k=b. 1,087,449 exact supporting assertions. Prior Sarbicki and Johnston–Lovitz–Puzzuoli maximal-negative results and Borel fixed-point theorem credited; not arbitrary numerical spectra, higher-k decomposable classification or APPT–AS equivalence. Internal review, provisional O/92 (21/25/18/15/8/5), no new O count, Lean or external review.",
+      "basis": "Complete arbitrary-dimensional fully product-block-positive inertia criterion with matching decomposable realizations, rank-retaining local compression and bipartite support rigidity. Explicitly resolves the Shen–Chen–Zhao positive-eigenvalue question and Chen–Jiang (2,3,3) possibility; credits earlier maximal-negative constructions and special NPT local reduction. 147,251 exact supplementary checks. Internal proof and scope review; external peer review, Lean and exhaustive priority pending. No APPT–AS resolution.\n\nJanuary 1, 2027: Complete k-block-positive inertia hierarchy for arbitrary Schmidt threshold and dimensions, sharp dimension-free r≥k(k+ceil(2√q)), rational exact Schmidt-rank k+1 witness realization, closed counts and integral saturation support. General Borel reduction of extremal tensor-cone projections to coordinate order ideals gives an exact finite criterion for multipartite border ranks and closed 2×b×n formula at k=b. 1,087,449 exact supporting assertions. Prior Sarbicki and Johnston–Lovitz–Puzzuoli maximal-negative results and Borel fixed-point theorem credited; not arbitrary numerical spectra, higher-k decomposable classification or APPT–AS equivalence. Internal review, provisional O/92 (21/25/18/15/8/5), no new O count, Lean or external review.\n\nExact projection dimension for every order ideal in every Tucker multilinear-rank cone; general nested-core-profile saturation gives complete inertia budgets, with a smaller core plus integer counts for equal extensible caps. Four explicit polynomial budgets completely classify tripartite border-rank-two witness signatures in all dimensions, and every border-rank threshold in 2×b×n is covered. Every allowable non-PSD signature at any multipartite border-rank level is realized by a witness detecting an actual tensor of the next rank. 50,118 exact modular Jacobian ranks plus 972,191 combinatorial checks. Prior Tucker geometry, generic entangled-subspace bounds and secant equalities credited. No numerical spectrum, general higher secant/Tucker equality, APPT–AS claim, or new Lean. O/92 provisional retained under all-six-component review.",
       "gate_checks": {
         "A": true,
         "E": true,
@@ -63,16 +63,27 @@
         "papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy/PRIORITY.md",
         "papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy/RATING.md",
         "papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy/verify.log",
-        "papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy/SHA256SUMS"
+        "papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy/SHA256SUMS",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/paper.pdf",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/AUDIT.md",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/PRIORITY.md",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/RATING.md",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/verify.log",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/profiles.log",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/rank2.log",
+        "papers/entanglement-witness-inertia-classification/tucker-subspace-inertia/SHA256SUMS"
       ],
       "assessment_date": "2027-01-01",
-      "assessment_scope": "Entire discrete inertia set for fully product-block-positive operators, including matching decomposable realizations; full local compression and bipartite upper-rank support rigidity. Not numerical spectrum or single-partial-transpose inertia classification. Complete higher Schmidt-number hierarchy, rational exact rank-k+1 detection, integral saturation, and extremal coordinate-order-ideal projection criterion for locally invariant tensor cones. No simple formula asserted for all higher secant varieties.",
+      "assessment_scope": "Entire discrete inertia set for fully product-block-positive operators, including matching decomposable realizations; full local compression and bipartite upper-rank support rigidity. Not numerical spectrum or single-partial-transpose inertia classification. Complete higher Schmidt-number hierarchy, rational exact rank-k+1 detection, integral saturation, and extremal coordinate-order-ideal projection criterion for locally invariant tensor cones. No simple formula asserted for all higher secant varieties. Exact Tucker projection dimension for all order ideals, full multilinear-rank signature law, tripartite border rank two and 2×b×n all thresholds, and next-level realizability for every multipartite border-rank hierarchy.",
       "review": {
         "type": "internal_scope_proof_and_evidence_review",
-        "problem_significance": "Sustained entanglement-witness inertia program with explicit unresolved general-witness cases.",
-        "breakthrough_significance": "Necessary and sufficient arbitrary-dimensional law versus prior dimensional maxima and select subclasses. Extended to every k with full coupled inertia law and extremal projected dimension theorem.",
-        "independent_impact": "Inertia-preserving tensor-local compression and actual bipartite support rigidity; multipartite decomposable equivalence. General invariant tensor-cone criterion via closed Grassmannian Schubert conditions and Borel fixed point; integral saturation rank-preserver rigidity.",
-        "priority_status": "provisional"
+        "previous_grade": "O",
+        "previous_total": 92,
+        "previous_commit": "b077a18f0120b0924dceeeb376f1a9253864bc2e",
+        "problem_significance": "Existing discrete witness inertia program and all-k tradeoff remain the O basis.",
+        "breakthrough_significance": "Closed coupled-sign budgets replace symbolic Jacobian calculations for all tensor subspace varieties; explicit rank-two tripartite law and every hierarchy’s next-rank detection.",
+        "independent_impact": "All axes retained at 21/25/18/15/8/5 without double counting earlier Borel criterion or claimed above-reference impact.",
+        "priority_status": "Provisional; targeted search only."
       }
     },
     "papers/fuglede-f19-intermediate-multipliers": {

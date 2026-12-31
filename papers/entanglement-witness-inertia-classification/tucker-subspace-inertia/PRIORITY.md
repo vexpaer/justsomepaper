@@ -1,0 +1,5 @@
+# Priority and scope
+
+Builds on the independently audited fixed manuscript b077a18f0120b0924dceeeb376f1a9253864bc2e for the Borel projection and inertia criterion. Standard Tucker subspace varieties and dimension: Ye–Lim, arXiv:1801.02662. Prior maximal entangled-subspace dimensions and witness viewpoint: Lovitz–Johnston, arXiv:2010.02876. Classical secant/subspace relations: Landsberg–Manivel, arXiv:math/0311388. Neither the generic dimension of a subspace variety, nor the known pencil/secant equality, is claimed new.
+
+Targeted searches for Tucker coordinate order-ideal projection ranks, sampling/algebraic matroids, multipartite rank witness inertias, and secant/subspace geometry did not locate the exact order-ideal rank, saturated profile budgets, four explicit three-factor rank-two coupled-sign laws, or witness next-rank realizability for all admitted signatures. Priority is provisional, not exhaustive or certified. No new solution of APPT–AS, no full numerical spectrum or general higher-secants/Tucker equality.

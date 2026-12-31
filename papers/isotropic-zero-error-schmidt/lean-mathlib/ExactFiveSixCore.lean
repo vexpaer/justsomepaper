@@ -269,10 +269,12 @@ theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
       (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n, (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) a b ^ 2 := by
   unfold projMomentsTree projWeightTree
   rw [withTree_eq, evalTree_fwhtTree_zero, sumTree_sumOverBits']
-  let Y := mapTree (Vec5.matMul A) X
+  let P : Matrix (G2 n) (G2 n) ℝ := evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ
+  change (∑ x : G2 n, (sumTree (projWeightTerm (mapTree (Vec5.matMul A) X) X (bitsOfG2 x)) : ℝ)) =
+      (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n, P a b ^ 2
   have hterm : ∀ x : G2 n,
-      (sumTree (projWeightTerm Y X (bitsOfG2 x)) : ℝ) =
-      (2 : ℝ) ^ n * ∑ a : G2 n, (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a ^ 2 := by
+      (sumTree (projWeightTerm (mapTree (Vec5.matMul A) X) X (bitsOfG2 x)) : ℝ) =
+      (2 : ℝ) ^ n * ∑ a : G2 n, P (a + x) a ^ 2 := by
     intro x
     unfold projWeightTerm
     rw [mapTree_sqInt, sumTree_orCollapse, sumTree_sq_fwhtTree]
@@ -282,27 +284,26 @@ theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [evalTree_mapTree, evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
     push_cast
-    dsimp only [Y]
     rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym]
-    have hP : (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a =
+    have hP : P (a + x) a =
         ∑ i : Fin 5, (∑ j : Fin 5, ((evalTree X (a + x)).get j : ℝ) * evalMat5 A j i) *
           ((evalTree X a).get i : ℝ) := by
-      simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
+      simp [P, evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
     rw [hP, sq]
-  rw [Finset.sum_congr rfl (fun x _ => hterm x), ← Finset.mul_sum]
+  simp_rw [hterm]
+  rw [← Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
   let eAdd : G2 n ≃ G2 n := Equiv.addLeft a
   have hsub := Fintype.sum_equiv eAdd
-    (fun x : G2 n => (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a ^ 2)
-    (fun b : G2 n => (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) b a ^ 2) (fun _ => rfl)
+    (fun x : G2 n => P (a + x) a ^ 2)
+    (fun b : G2 n => P b a ^ 2) (fun _ => rfl)
   rw [hsub]
   refine Finset.sum_congr rfl fun b _ => ?_
-  have hsymm : (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) b a =
-      (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) a b := by
-    have hT : (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ)ᵀ =
-        evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ := by
+  have hsymm : P b a = P a b := by
+    have hT : Pᵀ = P := by
+      dsimp only [P]
       rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, hSym,
         Matrix.mul_assoc]
     have := congr_fun (congr_fun hT a) b
@@ -330,16 +331,15 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     congr 1
     rw [evalTree_mapTree]
     push_cast
-    rw [evalTree_fwhtTree]
-    congr 1
-    refine Finset.sum_congr rfl fun a _ => ?_
-    have hdiag : ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) Y) X) a : ℤ) : ℝ) =
-        (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := by
+    rw [evalTree_fwhtTree, sq]
+    have hdiag : ∀ a : G2 n,
+        ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) Y) X) a : ℤ) : ℝ) =
+        (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := fun a => by
       rw [evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
       dsimp only [Y]
       rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym]
       simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
-    rw [hdiag]
+    simp_rw [hdiag]
   unfold gramWalshMoment
   rw [hnum, projMomentsTree_D_eq X A hSym]
   have hD' : (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n,
@@ -852,7 +852,7 @@ private lemma single_qubit_pauli_depol (F : ℝ) (a1 b1 a2 b2 : ZMod 2) :
     rcases zmod2_cases b1 with rfl | rfl <;>
     rcases zmod2_cases a2 with rfl | rfl <;>
     rcases zmod2_cases b2 with rfl | rfl <;>
-    (simp [pauli2, isoStateZ] <;> ring)
+    (simp [pauli2, isoStateZ]; ring)
 
 /-- Local depolarization on site `0` reduces `F' 0` down to `F 0` (`1/4 ≤ F 0 ≤ F' 0`)
 without increasing `IsSchmidtNumberLe k`. -/
@@ -926,7 +926,10 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
               refine Finset.sum_congr rfl fun r _ => ?_
               have hcond : ∀ i : Fin n, i ≠ i0 → pB i = Function.update pB i0 r i :=
                 fun i hi => (Function.update_of_ne hi r pB).symm
-              simp only [B, hcond, ↓reduceIte, Function.update_self]
+              dsimp only [B]
+              split_ifs
+              · simp only [Function.update_self]
+              · contradiction
             · intro yA _ hyA; simp [Ne.symm hyA]
             · intro h; exact absurd (Finset.mem_univ pA) h
           simp_rw [hinner]
@@ -953,7 +956,10 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
           refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
           have hcond : ∀ i : Fin n, i ≠ i0 → qB i = Function.update qB i0 s i :=
             fun i hi => (Function.update_of_ne hi s qB).symm
-          simp only [B, hcond, ↓reduceIte, Function.update_self]
+          dsimp only [B]
+          split_ifs
+          · simp only [Function.update_self]
+          · contradiction
         · intro xA _ hxA; simp [Ne.symm hxA]
         · intro h; exact absurd (Finset.mem_univ qA) h
       simp_rw [hcollapse]
@@ -1017,11 +1023,9 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
         Finset.prod_congr rfl fun i hi => by simp [F', Finset.ne_of_mem_erase hi]
       rw [hrest1, hrest2]
       have hF0_lin : t * F0' + (1 - t) * (1 / 4 : ℝ) = F i0 := by
-        apply mul_right_cancel₀ (ne_of_gt hden_pos)
+        have hden_ne : F0' - 1 / 4 ≠ 0 := ne_of_gt hden_pos
         dsimp only [t]
-        rw [add_mul, mul_assoc, mul_comm F0', ← mul_assoc, div_mul_cancel₀ _ (ne_of_gt hden_pos),
-          sub_mul, one_mul, mul_assoc, mul_comm (1 / 4 : ℝ), ← mul_assoc,
-          div_mul_cancel₀ _ (ne_of_gt hden_pos)]
+        field_simp [hden_ne]
         ring
       have hsite0 : isoStateZ 2 (F i0) (pA i0, pB i0) (qA i0, qB i0) =
           ((t : ℝ) : ℂ) * isoStateZ 2 (F' i0) (pA i0, pB i0) (qA i0, qB i0) +

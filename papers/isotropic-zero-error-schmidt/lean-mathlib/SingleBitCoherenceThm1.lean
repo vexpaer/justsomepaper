@@ -109,7 +109,7 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
               have hex : ∃ k : Fin 4, decide (w k = 1 ∨ w k = 2) ≠ u k := by
                 by_contra hall; push Not at hall; exact hwu (funext hall)
               rcases hex with ⟨k, hk⟩
-              exact (Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])).symm
+              exact (Finset.prod_eq_zero (Finset.mem_univ k) (by simp only [hk, ↓reduceIte])).symm
           rw [hprod]
           simp_rw [pauli1_flip_complete]
           by_cases hxx' : x = x'
@@ -143,7 +143,7 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
       right_inv := fun x => by funext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk] }
   exact Fintype.sum_equiv e _ _ fun x => by
     have hxx : (fun k => xor (xor (x k) (u k)) (u k)) = x := by
-      funext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk]
+      funext k; cases x k <;> cases u k <;> rfl
     dsimp only [e, Equiv.coe_fn_mk]
     rw [hxx]
 

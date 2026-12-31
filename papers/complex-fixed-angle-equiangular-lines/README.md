@@ -71,3 +71,6 @@ The [new manuscript](fourth-order-phase-cycle-geometry/) gives an explicit secon
 
 ## Unreleased continuation: linear edit stability and sharp next coefficient (2026-12-31)
 The [new manuscript](linear-edit-phase-stability/) proves every sufficiently large even global optimum has sign tournament at O(n) edit distance from a permuted classical Brualdi–Li tournament, via a new weighted positive-resolvent majorization, imbalance switching and an entry-sum self-consistency comparison. The precise expansion n³Δₙ=4 tanh(1)+(12 tanh(1)−4 sech²(1))/n+O(n⁻²) follows. 11,774 new exact arithmetic checks, 7,179,439 cumulative across twenty-three manuscripts; reference numerical trial corroborates coefficient only. Exact finite signs and unrestricted cardinality remain open.
+
+## Unreleased continuation: exact weighted resolvent and second Brualdi–Li gap (2026-12-31)
+[New manuscript](weighted-resolvent-second-gap/). Exact weighted skew-box resolvent minimum, exact nontransitive second minimum, and exact eventual next Brualdi–Li surrogate value (single five-vertex defect block, gap 32 sech²(1)/n³+O(n⁻⁵)). Finite nonlinear optimizer still open. 44,726 new exact checks; 7,224,165 cumulative across twenty-four manuscripts. O/90 retained, no Lean or release.

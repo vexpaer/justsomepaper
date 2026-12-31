@@ -1,0 +1,187 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\arctanh}{artanh}
+\title{Exact weighted skew-resolvent extremizers and the second Brualdi--Li resolvent gap}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the finite minimum of a weighted skew-resolvent quadratic form on the entire real skew box, with precisely the transitive sign matrices as minimizers. For equal weights we give an explicit quantitative deficit by total backward-edge length and determine the exact second minimum among nontransitive tournaments. For near-regular even tournaments, switching by the imbalance vector gives a stronger discrete rigidity: the number of directed triples in the switched tournament is a multiple of four, and the four-triple configurations are exactly a single specified five-vertex block with transitive vertices outside it. We determine the exact eventual second minimum of the switched resolvent; its gap is $32\operatorname{sech}^2(1)/n^3+O(n^{-5})$. This strengthens the finite surrogate used in the preceding nonlinear phase-stability theorem, but does not identify the exact finite nonlinear phase minimizer.
+\end{abstract}
+
+\section{Weighted finite extremality}
+Let $w_i>0$, $\sum_i w_i=1$, $n\ge2$, $D=\operatorname{diag}(\sqrt{w_i})$, $u=D\one$. Let $T$ vary over $T^T=-T$, $|T_{ij}|\le1$. Write
+\[
+ q(T)=u^T(I-\lambda DTD)^{-1}u,\qquad
+ 0<\lambda<\frac{1}{1-\min_i w_i}.
+\]
+The inverse exists because $DTD$ is skew.
+\begin{theorem}\label{thm:weighted}
+The minimum is
+\[
+ q_* = \lambda^{-1}\tanh\!\left(\sum_i\arctanh(\lambda w_i)\right).
+\]
+All minimizers, and only they, are simultaneous permutations of the transitive sign matrix $K_{ij}=1$ for $i<j$.
+\end{theorem}
+\begin{proof}
+Write $A=I-\lambda DTD$, $z=A^{-1}u$, $v=A^{-T}u$. Both $z,v$ are strictly positive. Indeed, scale $\lambda$ continuously from zero; at a first vanishing coordinate $i$ of $z$, all coordinates are nonnegative and
+$q=u^Tz=\|z\|^2\le1-w_i$ by Cauchy--Schwarz with that coordinate omitted. The row equation implies
+$z_i\ge u_i(1-\lambda q)>0$, contradiction. The same argument applies to $-T$.
+
+At a global minimizer of the compact box, the derivative for the coordinate $T_{ij}$ ($i<j$) is
+\[
+ \lambda\sqrt{w_iw_j}(v_i z_j-v_j z_i).
+\]
+Ratios $v_i/z_i$ cannot tie: if a pair ties at $r>0$, vary that one coordinate in any available direction, writing $H=\lambda D(E_{ij}-E_{ji})D$. The first derivative vanishes, and the second derivative is
+\[
+ 2v^T H A^{-1}H z=-2r(Hz)^TA^{-1}(Hz)<0,
+\]
+since $Hz\ne0$ and the symmetric part of $A^{-1}$ is positive definite. This contradicts even a one-sided local minimum. Thus all ratios are distinct; the derivative conditions force $T_{ij}=1$ exactly when $v_i/z_i<v_j/z_j$. Hence the minimizer is transitive.
+
+For a transitive order, let $z_i=\sqrt{w_i}f_i$, $g_i=1+\lambda q-2\lambda\sum_{j\le i}w_j f_j$. Its row equations give
+$(1+\lambda w_i)f_i=g_{i-1}$ and
+$g_i/g_{i-1}=(1-\lambda w_i)/(1+\lambda w_i)$.
+All these ratios are positive because $w_i\le1-\min_j w_j$. Since $g_0=1+\lambda q$, $g_n=1-\lambda q$, the geometric product gives the claimed formula, independently of order.
+\end{proof}
+
+\section{Quantitative finite deficit}
+Take $w_i=1/n$, $\eta=\lambda/n$, and put $z=(I-\eta T)^{-1}\one$, $q=n^{-1}\sum_i z_i$. Order vertices by decreasing $z_i$. Suppose $n\eta q<1$; in particular this holds for all even sign tournaments at $\eta=1/n$. Put $p_i=z_i/(nq)$, $t_k=\sum_{i\le k}p_i$, $g(t)=1+\lambda q-2\lambda qt$, and $\bar g_i=(g(t_{i-1})+g(t_i))/2$. Then $1-\lambda q\le z_i,\bar g_i\le1+\lambda q$. The exact cutoff deficit from the preceding majorization theorem extends to the entire skew box:
+\[
+ D_k=\sum_{i\le k}p_i(\bar g_i-z_i)=\lambda q\sum_{i\le k<j}(1-T_{ij})p_i p_j\ge0,\qquad D_n=0.
+\]
+Let $W=\sum_{i<j}(1-T_{ij})(j-i)$.
+\begin{theorem}\label{thm:gap}
+Under these conditions
+\[
+ q-q_*\ge \frac{2\eta^2}{n}\frac{(1-\lambda q)^4}{(1+\lambda q)^2}W.
+\]
+In particular, for even sign tournaments at $\eta=1/n$,
+$q-q_*\ge 4(1-q)^4 B/[n^3(1+q)^2]$, where $B$ is the sum of lengths $j-i$ of backward edges.
+\end{theorem}
+\begin{proof}
+The logarithmic increments of $g$, which is positive, give the exact identity
+\[
+ \arctanh(\lambda q)=\sum_i\arctanh(\eta z_i/\bar g_i).
+\]
+Set $l=1-\lambda q$, $h=1+\lambda q$. Summation by parts yields
+\[
+ \sum_i(z_i/\bar g_i-1)=nq\sum_{k<n}D_k
+ \left(\frac1{z_{k+1}\bar g_{k+1}}-\frac1{z_k\bar g_k}\right).
+\]
+Because $z_i$ decreases and $\bar g_i-\bar g_{i+1}=\eta(z_i+z_{i+1})\ge2\eta l$, each parenthesized difference is at least $2\eta l/h^3$. Also $\sum_k D_k\ge\lambda l^2 W/(n^2q)$. The tangent inequality for $\arctanh$ at $\eta$ therefore gives
+$\arctanh(\lambda q)-n\arctanh(\eta)\ge2\eta^3 l^3W/h^3$. The mean-value bound $\arctanh(\lambda q)-\arctanh(\lambda q_*)\le\lambda(q-q_*)/(1-\lambda^2q^2)$ proves the result. For signs $W=2B$.
+\end{proof}
+
+\section{Exact second resolvent minimum for tournaments}
+Use equal weights and $0<\eta\le1/n$, $n\ge4$. For an ordered composition (every interblock arrow points forward), each block $H$ of order $k$ has scalar
+$F_H=\one^T(I-\eta H)^{-1}\one$ and transfer ratio
+$R_H=(1-\eta F_H)/(1+\eta F_H)$. The row equations of the full matrix give
+\begin{equation}\label{eq:prod}
+ \frac{1-n\eta q}{1+n\eta q}=\prod_H R_H.
+\end{equation}
+Indeed within a block, the right hand side of the local equation is constant, equal to $g_{\rm before}-\eta\sum_{i\in H}z_i$ with $g_{\rm before}=1+\eta\sum z-2\eta\sum_{i\text{ before }H}z_i$. Solving the local equation gives the transfer. A singleton has ratio $c=(1-\eta)/(1+\eta)$.
+
+\begin{theorem}\label{thm:second}
+Among nontransitive $n$-vertex tournaments, the sharp minimum is
+\[
+ q_3=\frac{1}{n\eta}\tanh\big((n-3)\arctanh\eta+\arctanh(3\eta)\big).
+\]
+Equality holds precisely for ordered compositions of one directed triangle and transitive singletons. Equivalently there is exactly one directed cyclic triple.
+\end{theorem}
+\begin{proof}
+A nontransitive tournament contains a directed triangle. Freeze its three entries and minimize over the remaining continuous skew-box entries. The derivative and strict second derivative argument of Theorem~\ref{thm:weighted} applies to every free pair; thus all free edges point forward in increasing $v_i/z_i$ order. Ties can involve only pairs of the frozen triangle. In an arbitrary consistent total order inside these ties, its three directed edges have either one backward edge (between the first and third vertices) or two backward edges (the first--second and second--third). All vertices outside the interval of the triangle are transitive singletons.
+
+For a single backward endpoint edge in an interval of length $k\ge3$, put $x=c^{k-2}$. The transfer of this interval, obtained from the two endpoint row equations with geometric summation over the interior, is
+\[
+ R_1(x)=\frac{(5\eta^2-2\eta+1)x-4\eta^2}{5\eta^2+2\eta+1-4\eta^2x}.
+\]
+Its normalized transfer $R_1(x)/(c^2 x)$ is strictly increasing in $x\in(0,1]$: the derivative numerator, up to positive factors, equals
+$\eta^2(5x^2-8x+5)+2\eta(1-x^2)+x^2+1>0$.
+So $k=3$ maximizes the normalized transfer, giving $(1-3\eta)/(1+3\eta)$ as the unnormalized block ratio.
+
+For the two-backward case let $x,y$ be $c$ to the numbers of intervening vertices in the two gaps. The interval length is $3+\log_c(xy)$. Write $a,b,c'$ for its three distinguished $z$ coordinates divided by $g_{\rm before}$. Their equations are
+\[
+ (1+\eta)a=1-2\eta b,\quad
+ (1+\eta)b=x(1-2\eta a)+2\eta a-2\eta c',\quad
+ (1+\eta)c'=y[x(1-2\eta a)-2\eta b]+2\eta b .
+\]
+Thus $R_2=y[x(1-2\eta a)-2\eta b]-2\eta c'=-N/D$, where
+\begin{align*}
+N&=9\eta^3xy-4\eta^3(x+y)+8\eta^3-11\eta^2xy+4\eta^2(x+y)+3\eta xy-xy,\\
+D&=8\eta^3xy-4\eta^3(x+y)+9\eta^3-4\eta^2(x+y)+11\eta^2+3\eta+1>0.
+\end{align*}
+The exact comparison $R_2(x,y)\le xy(1-3\eta)/(1+3\eta)$ follows by putting $u=1-x,v=1-y$: the cross-multiplied difference $xy(1-3\eta)D+(1+3\eta)N$ equals
+\begin{align*}
+ &4\eta^2(2-u-v)(u+v-uv)\\
+ &+8\eta^3[2u^2(1-v)+2v^2(1-u)+uv(2-u-v+uv)]\\
+ &+12\eta^4(u+v-uv)(2uv-u-v+2),
+\end{align*}
+nonnegative and strictly positive unless $u=v=0$ (all terms are nonnegative for $0\le u,v<1$). So both types attain the largest transfer in \eqref{eq:prod} only when the triangle is consecutive. Its internal ratio is $(1-3\eta)/(1+3\eta)$. Applying \eqref{eq:prod} with the remaining singletons yields the theorem. This also proves the asserted equality characterization.
+\end{proof}
+
+\section{Near-regular switching and the exact eventual second gap}
+Return to even $n$ and sign tournaments $S$ with $d=S\one\in\{\pm1\}^n$. Set $D_0=\operatorname{diag}(d)$, $T=D_0 S D_0$, so $Td=\one$ and $\sum d_i=0$. The surrogate from the earlier phase minimization work is precisely $q=n^{-1}\one^T(I-T/n)^{-1}\one$. Theorem~\ref{thm:weighted} shows its unique optimizing sign class is Brualdi--Li: for transitive $T$, the row equations $Td=\one$ force $d_i=(-1)^i$, and switching back gives the usual two-block pattern.
+
+Let $c_3(T)$ be the number of directed cyclic triples. Write $T_+,T_-$ for the induced tournaments on the two sign groups of size $m=n/2$. If their internal signed row sums are $u_i$, then $Td=\one$ gives total row sums $2u_i-d_i$. Consequently
+$\sum_i(T\one)_i^2=4\sum_i u_i^2+n$. The elementary score identity
+\[
+ c_3(H)=\tfrac18\big(k(k^2-1)/3-\|H\one\|^2\big)
+\]
+for any sign tournament of order $k$ follows by counting transitive triples by their maximum-outdegree vertex. Substitution yields the exact stronger divisibility
+\begin{equation}\label{eq:cyc}
+ c_3(T)=4(c_3(T_+)+c_3(T_-)).
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+If $Td=\one$ and $c_3(T)=4$, then, up to vertex permutation and reversal, $T$ is an ordered composition of one five-vertex block $H_5$ and transitive singletons, with
+\[
+ H_5=\begin{pmatrix}
+ 0&-1&1&1&-1\\1&0&1&1&-1\\-1&-1&0&1&1\\-1&-1&-1&0&1\\1&1&-1&-1&0
+ \end{pmatrix}.
+\]
+Conversely such a block can be embedded with compatible signs for every even $n\ge6$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:cyc}, after exchanging the signs and reversing the tournament if necessary, the plus group has a unique directed triangle and the minus group is transitive. A tournament with just one directed triangle is an ordered composition of that triangle and singletons: any other vertex has uniform orientation to the triangle (mixed orientation creates another cycle), and inconsistent placement in the remaining transitive order would create a second cycle.
+
+Order each group by internal score, with plus triangle at rows $p,p+1,p+2$ in one-based indexing. The $0,1$ cross matrix of arrows from plus to minus has row sums equal to the plus internal outdegrees, and column sums $m-1$ minus the minus internal outdegrees, i.e. $0,1,\dots,m-1$. Outside the triangle the row sums agree with the Ferrers pattern $W_{ij}=1_{i<j}$. In the triangle, the three consecutive row sums $m-p,m-p-1,m-p-2$ become $m-p-1$ each. For the top $k$ rows, the inequality $\sum_{i\le k}\mathrm{rowsum}_i\le\sum_j\min(k,\mathrm{colsum}_j)$ is an equality except at $k=p,p+1$ (deficit one). At equality every column must attain its own upper bound. Hence all entries outside the triangle rows and the two columns of sums $p,p+1$ are forced to the Ferrers pattern. Within these two columns the three rows each need one entry; column counts are one and two. Choosing the unique row of the first column is immaterial by cyclic symmetry. Interleaving plus and minus rows in alternating order makes the five exceptional vertices consecutive, giving precisely the displayed block up to permutation/reversal. For existence, start from transitive $T$ with alternating $d$ beginning at $-1$; reverse the three edges on positions $1,2,5$ (one-based). This inserts $H_5$ in the first five positions, preserves $Td=\one$, and gives $c_3=4$. Embedding in any longer even order retains the row equations.
+\end{proof}
+
+\begin{theorem}\label{thm:final}
+For every sufficiently large even $n$, the exact minimum of the switched resolvent among non-Brualdi--Li near-regular signs is
+\[
+ q_{\mathrm{next}}=\frac{1-c^{n-5}R_5}{1+c^{n-5}R_5},\quad
+ c=\frac{1-1/n}{1+1/n},\quad
+ R_5=\frac{1-\eta F_5}{1+\eta F_5},\quad
+ F_5=\frac{5+42\eta^2+\eta^4}{1+10\eta^2+5\eta^4},\quad\eta=1/n.
+\]
+All minimizing non-Brualdi--Li switched tournaments have precisely four cyclic triples and the block class of Lemma~\ref{lem:block}. In particular
+\[
+ q_{\mathrm{next}}-q_*=
+ \frac{32\operatorname{sech}^2(1)}{n^3}+O(n^{-5}).
+\]
+\end{theorem}
+\begin{proof}
+The displayed rational $F_5=\one^T(I-\eta H_5)^{-1}\one$ follows by direct elimination (also checked by symbolic multiplication). The block construction and \eqref{eq:prod} give a trial with the stated gap. More generally any fixed block $H$ of size $k$ has
+$F_H=k-\eta^2\|H\one\|^2+O(\eta^4)$. Thus
+\[
+ \arctanh(\eta F_H)-k\arctanh(\eta)=8c_3(H)\eta^3+O(\eta^5).
+\]
+For the five-block, $c_3=4$; applying \eqref{eq:prod} gives the trial gap.
+
+For an actual second minimizer, this trial implies $q-q_*=O(n^{-3})$. Theorem~\ref{thm:gap}, with $q\to\tanh1$, implies the total backward length $B=O(1)$ in decreasing resolvent order. Take the union of intervals of its backward edges, merging intersecting intervals. Each nontrivial component has bounded size and their total number of vertices is at most $2B$; all other vertices are singletons and all arrows between components point forward. Hence the ordered-composition formula and the block expansion above, uniformly on these bounded blocks, give
+\[
+ q-q_*=8\operatorname{sech}^2(1)c_3(T)n^{-3}+O(n^{-5}).
+\]
+By \eqref{eq:cyc}, $c_3$ is either zero (the excluded transitive case), four, or at least eight. The trial excludes eight or more for all sufficiently large $n$. Lemma~\ref{lem:block} then gives the exact common resolvent and classification. The proof does not require an effective threshold.
+\end{proof}
+
+\paragraph{Additional transfer rigidity and scope.}
+In the ordered switched signs let $s_i=\sum_{j\le i}d_j$, $s_i^*$ the alternating prefix, $e_i=s_i-s_i^*$. Since $e_i$ are even and $e_i-e_{i-1}\in\{0,\pm2\}$, adjacent nonzero $e_i$ cannot have opposite signs. Thus $\|Kd-\one\|_1=2\sum|e_i|$; the stable adjacent interchange distance to alternating order is exactly $\sum|e_i|/2\le b$, where $b$ is the number of backward edges of $T$. The previous $b+n$ bound improves to $b$, hence edit distance of $S$ from a Brualdi--Li permutation is at most $2b$.
+
+The exact statements concern the weighted resolvent and this surrogate, not the full nonlinear phase cost; in particular the previous nonlinear $O(n)$ edit stability and next asymptotic coefficient remain the strongest established all-minimizer results. Classical Brualdi--Li Perron extremality (Drury, LAA 436 (2012), 3392--3399) and the earlier weighted majorization and nonlinear analyses are credited. The finite real-box weighted theorem, explicit discrete gap and second-resolvent classification use a different variational argument, not a claim to reprove a novel Perron result. Targeted literature screening is provisional. AI-assisted research and drafting; no Lean or independent external peer review.
+\end{document}

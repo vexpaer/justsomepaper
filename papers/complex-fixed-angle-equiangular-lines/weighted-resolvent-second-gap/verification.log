@@ -1,0 +1,9 @@
+uniform exhaustive 3..5 two scales checks 14718
+random sign checks 19124
+weighted box checks 23174
+prefix exact checks 32586
+near regular n 4 total 24 cycle histogram {0: 24}
+near regular n 6 total 2640 cycle histogram {0: 720, 4: 1440, 8: 480}
+PASS 37914 exact rational and integer checks
+PASS 8 symbolic identities
+PASS 6804 exact construction/classification checks

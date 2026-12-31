@@ -88,3 +88,6 @@ O/90 retained (23/24/18/14/6/5), same project. [Fourth-order audit](fourth-order
 
 ## Reassessment after linear edit-stability continuation (2026-12-31)
 O/90 retained (23/24/18/14/6/5), same project. [Audit](linear-edit-phase-stability/AUDIT.md) proves linear edit stability toward Brualdi–Li and explicit next asymptotic coefficient with O(n⁻²) error, strengthens structural reach. No additional O admission, score increase, Lean, release or external review. Exact finite optimizer remains open.
+
+## Reassessment after exact weighted and second-gap continuation (2026-12-31)
+O/90 retained (23/24/18/14/6/5), same project. [Audit](weighted-resolvent-second-gap/AUDIT.md) strengthens exact finite weighted and near-regular surrogate extremality; nonlinear finite classification remains open. No additional O, Lean, release or external review.

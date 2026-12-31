@@ -1,0 +1,8 @@
+# Internal audit
+
+- Exact weighted box extremality: positive forward and adjoint resolvents from first-zero argument, strict-negative coordinate Hessian excludes ties, first derivative forces transitive orientation, product of elementary row ratios yields closed formula independent of weight order.
+- Discrete gap: weighted cutoff inequality, exact logarithmic increments, summation by parts and tangent inequality with explicit constant. Uniform sign case controls total backward length relative to the finite transitive optimum, not merely its limit.
+- Exact nontransitive runner-up: freeze an actual cyclic triple; free-edge gradient orders all remaining edges. Two explicit transfer formulas cover one or two backward frozen arrows. Their monotonicity and cross-multiplied nonnegative polynomial prove consecutive triangle is extremal with strict equality classification.
+- Near-regular switched case: exact cyclic-triple divisibility by four; Ferrers margin saturation classifies the four-triple case by one five-vertex block. A bounded-backward-length argument controls the second-order expansion uniformly and forces four triples among sufficiently large second minimizers, giving exact eventual formula and sharp gap.
+- Independent exact checks: 37,914 rational/finite checks in verify.py (exhaustive n=3–5 at two scales, weighted real-box rational samples, prefix and near-regular n=4,6), 6,804 construction/classification checks in second_gap.py, and eight symbolic identities. Total 44,726. Proof is analytic; finite tests do not replace the proof.
+- Verified four-page PDF, author Ximing Wang, SCUT. Parent O/90 retained. No Lean, release, or exact finite nonlinear optimizer claim.

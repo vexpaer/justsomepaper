@@ -81,3 +81,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased linear edit stability and sharp next coefficient (2026-12-31)
 [Continuation](linear-edit-phase-stability/) gives a weighted positive-resolvent majorization, explicit control of backward edges and self-consistent nonlinear metric correction. Drury 2012 classical Perron extremality, Kirkland limit, prior phase-divergence and exact near-regularity are credited; targeted checks found no same nonlinear stability or next term. Priority provisional.
+
+## Unreleased weighted resolvent and second gap (2026-12-31)
+[Priority](weighted-resolvent-second-gap/PRIORITY.md). Weighted skew-box minimum and second-resolvent classifications are distinct from known Perron extremality; targeted search provisional. No finite nonlinear optimizer claim.

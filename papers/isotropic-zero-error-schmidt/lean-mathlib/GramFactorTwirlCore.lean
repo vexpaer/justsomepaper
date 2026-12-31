@@ -40,7 +40,7 @@ open Matrix BigOperators IsotropicZeroErrorSchmidt.KrausChannel
 there exists `δ` such that `C *ᵥ δ = r` and `‖δ‖_∞ ≤ 2 K_V M_r`. -/
 theorem neumann_inv_perturbation {α : Type*} [Fintype α] [DecidableEq α] [Nonempty α]
     (C V : Matrix α α ℝ) (K_V M_r : ℝ)
-    (_hK_V : 0 ≤ K_V) (hM_r : 0 ≤ M_r)
+    (hK_V : 0 ≤ K_V) (hM_r : 0 ≤ M_r)
     (h_err : ∀ i : α, ∑ j : α, |(1 - V * C) i j| ≤ 1 / 2)
     (h_V : ∀ i : α, ∑ j : α, |V i j| ≤ K_V)
     (r : α → ℝ) (hr : ∀ i : α, |r i| ≤ M_r) :
@@ -314,36 +314,35 @@ private lemma bellProj1_eq_smul_pureState (u v : ZMod 2) :
   rw [hconj]
 
 private lemma cliffC_conj_pauli1_00 : cliffC * pauli1 0 0 * cliffCᴴ = pauli1 0 0 := by
-  have h2 : (2 : ZMod 2) = 0 := by decide
   ext a b
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
-      invSqrt2C_conj, h2]
-     try (ring_nf; simp [invSqrt2C_sq, Complex.I_sq]; try ring))
+      invSqrt2C_conj]
+     ring_nf; simp [invSqrt2C_sq]; try ring)
 
 private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1 0 := by
-  have h2 : (2 : ZMod 2) = 0 := by decide
+  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
   ext a b
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
-      invSqrt2C_conj, h2]
-     try (ring_nf; simp [invSqrt2C_sq, Complex.I_sq]; try ring))
+      invSqrt2C_conj, h11]
+     try (ring_nf; simp [invSqrt2C_sq]; try ring))
 
 private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.I • pauli1 1 1 := by
-  have h2 : (2 : ZMod 2) = 0 := by decide
+  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
   ext a b
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
-      sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h2]
-     try (ring_nf; simp [invSqrt2C_sq, Complex.I_sq]; try ring))
+      sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
+     try (ring_nf; simp [invSqrt2C_sq]; try ring))
 
 private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Complex.I) • pauli1 0 1 := by
-  have h2 : (2 : ZMod 2) = 0 := by decide
+  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
   ext a b
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
-      sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h2]
-     try (ring_nf; simp [invSqrt2C_sq, Complex.I_sq]; try ring))
+      sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
+     try (ring_nf; simp [invSqrt2C_sq]; try ring))
 
 private lemma pureState_vecOfMat_smul_unit (c : ℂ) (hc : c * star c = 1)
     (M : Matrix (ZMod 2) (ZMod 2) ℂ) :
@@ -437,12 +436,12 @@ private lemma sum_comm_2x2 {α β γ δ M : Type*}
       = ∑ ab : α × β, ∑ cd : γ × δ, f ab.1 ab.2 cd.1 cd.2 := by
         rw [Fintype.sum_prod_type]
         refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
-          (Fintype.sum_prod_type _).symm
+          (Fintype.sum_prod_type (fun cd : γ × δ => f a b cd.1 cd.2)).symm
     _ = ∑ cd : γ × δ, ∑ ab : α × β, f ab.1 ab.2 cd.1 cd.2 := Finset.sum_comm
     _ = ∑ c : γ, ∑ d : δ, ∑ a : α, ∑ b : β, f a b c d := by
         rw [Fintype.sum_prod_type]
         refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ =>
-          Fintype.sum_prod_type _
+          Fintype.sum_prod_type (fun ab : α × β => f ab.1 ab.2 c d)
 
 private lemma singleQubitTwirl_step1_aux
     (K : Matrix (ZMod 2 × ZMod 2) (ZMod 2 × ZMod 2) ℂ) (p q a b : ZMod 2 × ZMod 2) :
@@ -462,7 +461,9 @@ private lemma singleQubitTwirl_step1_aux
           (pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
           star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * Kᴴ s q := by
     simp_rw [Finset.mul_sum, Finset.sum_mul]
-    rw [sum_comm_2x2]
+    rw [sum_comm_2x2 (fun x z r s => (1 / 4 : ℂ) * (K p r *
+      ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
+        star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * Kᴴ s q))]
     refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ =>
       Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => by ring
   rw [hcomm]
@@ -482,7 +483,7 @@ private lemma singleQubitTwirl_step1_aux
     intro r s
     simp_rw [Finset.mul_sum, Finset.sum_mul]
   simp_rw [hdist]
-  exact sum_comm_2x2 _
+  exact sum_comm_2x2 (fun r s u v => K p r * (bellProj1 u v r s * bellProj1 u v a b) * Kᴴ s q)
 
 private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
     ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
@@ -814,7 +815,10 @@ private lemma gramSupportWeight_walsh {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ)
             (((2 : ℝ) ^ n)⁻¹ *
               ((-1 : ℝ) ^ (U ∩ pauliSupp x z).card *
                 (∑ a : G2 n, pauliSign a z * P (a + x) a) ^ 2))
-        else 0 := fun T => by split_ifs with h; · rw [h]; ring; · simp
+        else 0 := fun T => by
+          by_cases h : pauliSupp x z = T
+          · simp only [h, ↓reduceIte]; ring
+          · simp only [h, ↓reduceIte, mul_zero]
     simp only [hite, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
   have _ := hD
   rw [← hswap]
@@ -976,7 +980,9 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
         ∑ uv : ZMod 2 × ZMod 2,
           isoBasisE (decide (uv.1 ≠ 0 ∨ uv.2 ≠ 0)) (p.1 i, p.2 i) (q.1 i, q.2 i) *
           bellProj1 uv.1 uv.2 (x.1 i, x.2 i) (y.1 i, y.2 i) :=
-      fun i => (Fintype.sum_prod_type _).symm
+      fun i => (Fintype.sum_prod_type (fun uv : ZMod 2 × ZMod 2 =>
+        isoBasisE (decide (uv.1 ≠ 0 ∨ uv.2 ≠ 0)) (p.1 i, p.2 i) (q.1 i, q.2 i) *
+        bellProj1 uv.1 uv.2 (x.1 i, x.2 i) (y.1 i, y.2 i))).symm
     simp_rw [hsum_pair]
     rw [Fintype.prod_sum]
     let eUV : (Fin n → ZMod 2 × ZMod 2) ≃ G2 n × G2 n :=
@@ -1073,28 +1079,16 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
         bellSupportOp (pauliSupp u v) p q *
         (((((2 : ℝ) ^ n)⁻¹ * (∑ a : G2 n, pauliSign a v * P (a + u) a) ^ 2 : ℝ)) : ℂ) := by
     simp_rw [Finset.mul_sum]
-    rw [Finset.sum_comm]
-    trans ∑ u : G2 n, ∑ x : G2 n × G2 n, ∑ y : G2 n × G2 n, ∑ v : G2 n,
-        (PC x.1 x.2 * star (PC y.1 y.2)) *
-        (bellSupportOp (pauliSupp u v) p q * (((2 : ℝ) ^ n)⁻¹ : ℂ) *
-          (∏ i : Fin n, pauli1 (u i) (v i) (x.1 i) (x.2 i)) *
-          (∏ i : Fin n, pauli1 (u i) (v i) (y.1 i) (y.2 i)))
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
-    refine Finset.sum_congr rfl fun u _ => ?_
-    rw [← htrace_uv u]
-    -- Wait: sum over v inside
-    trans ∑ v : G2 n, ∑ x : G2 n × G2 n, ∑ y : G2 n × G2 n,
-        (PC x.1 x.2 * star (PC y.1 y.2)) *
-        (bellSupportOp (pauliSupp u v) p q * (((2 : ℝ) ^ n)⁻¹ : ℂ) *
-          (∏ i : Fin n, pauli1 (u i) (v i) (x.1 i) (x.2 i)) *
-          (∏ i : Fin n, pauli1 (u i) (v i) (y.1 i) (y.2 i)))
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
-    exact Finset.sum_congr rfl fun v _ => htrace_uv u v
+    rw [sum_comm_2x2 (fun x y u v =>
+      (PC x.1 x.2 * star (PC y.1 y.2)) *
+      (bellSupportOp (pauliSupp u v) p q * (((2 : ℝ) ^ n)⁻¹ : ℂ) *
+        (∏ i : Fin n, pauli1 (u i) (v i) (x.1 i) (x.2 i)) *
+        (∏ i : Fin n, pauli1 (u i) (v i) (y.1 i) (y.2 i))))]
+    exact Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => htrace_uv u v
   rw [hgroup]
   unfold gramSupportWeight
-  simp_rw [Complex.ofReal_mul, Complex.ofReal_sum, Finset.sum_mul, Finset.mul_sum]
+  simp_rw [Complex.ofReal_mul, Complex.ofReal_sum, Finset.mul_sum, Finset.sum_mul]
+  symm
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [Finset.sum_comm]

@@ -1,0 +1,4 @@
+# Audit
+73,816 exact supporting checks of structural scalar inequalities/binary Walsh characters, plus symbolic factor, quotient, Jacobian and tangent identities. The explicit 7-equation interval root check independently replays a fixed rational center and inverse; contraction norm <1.702e−8, center residual <2.063e−15, box radius1e−9. All imaginary entries separated from zero, all four positive kernel coordinates distinct; real-factor and seven positive real-core Cholesky-square pivots certified. This is a full analytic proof of the open-neighborhood theorem, not an extrapolation from the explicit witness. Ordinary local Grams outside the strict core neighborhood remain open. No separate Lean proof, external review or O project.
+
+Independent finite-block certificate: 192 directed positive Cholesky pivots for L=4, h=16,32,64,128: 480/992/2016/4064 lines in rank≤200/392/776/1544 at 4/21. Run `python verify_finite.py`.

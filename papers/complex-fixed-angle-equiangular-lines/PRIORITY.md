@@ -108,3 +108,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased macro-constant skew cancellation (2026-12-31)
 [Priority](macro-constant-skew-cancellation/PRIORITY.md). New real leading-core criterion and longer strict realization interval; prior weighted Walsh estimates credited; priority provisional.
+
+## Unreleased common-channel fully asymmetric realization (2026-12-31)
+[Priority](common-channel-asymmetric-realization/PRIORITY.md). New shared-channel criterion and open two-dimensional fully asymmetric global family; prior symmetric and triple constructions credited. Priority provisional.

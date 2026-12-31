@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Common-Channel Realization of Open Families of Fully Asymmetric Complex Clusters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A single regular Walsh convolution shared by all normalized modes gives a real-leading-core realization criterion with no weighted block-moment compatibility assumption. Its entrywise squared cross is exactly constant on macro labels, so a uniform phase cancels local skew on macro constants and repairs local kernel contrasts without auxiliary channel interactions. For every $4<t<t_0=4.489308251\ldots$ we obtain a relatively open two-dimensional family of globally realizable four-point local Grams near the triangle--apex shape, including infinitely many positive-kernel shapes with four distinct kernel weights and all six edges nonreal. An independent rational contraction/Cholesky certificate gives one such shape at $t=17/4$. These are exact fixed-angle equiangular systems of asymptotically optimal coefficient $8/3$, not just local or numerical examples. General complex cluster realization and unrestricted exact integer cardinalities remain open.
+\end{abstract}
+
+\section{Common-channel criterion}
+A locally admissible cluster $A=R+iY$ has rank $k-1$, $A_{ii}=t$, $|1+A_{ij}|=1$ off diagonal, and strictly positive real kernel vector $p$. Let $A'=R'+iY'$ be another at the same $t$, with kernel $p'$. Suppose a real cross $C$ obeys
+\[
+ Cp'=C^Tp=0,\qquad C(A')^+C^T=A .
+\]
+The inverse is on the kernel complement. For example take $A'=\bar A$ and a real full-column factor $R=XX^T$, $A=X(I+iK)X^T$, where $K$ is real skew and $\|K\|<1$. Every orthogonal $O$ commuting with $K$ gives
+\[
+ C=X O\sqrt{I+K^2}\,X^T.
+\]
+The displayed identity follows from $(I-iK)(I+iK)=I+K^2$; no assumption on $X^T\operatorname{diag}(p)X$ is needed.
+\begin{theorem}\label{th:common}
+If
+\[
+ H_{\mathrm r}=\begin{pmatrix}R&-C^{\circ2}/2\\-(C^{\circ2})^T/2&R'\end{pmatrix}
+\]
+is strictly positive on $\one_{2k}^\perp$, the two original clusters occur in equal asymptotic proportions in exact equiangular families of $2Lqk$ lines of common absolute inner product $(1+t)^{-1}$, rank at most $L(q-1)(k-1)+2Lk$, with fixed $L$ and arbitrarily large Sylvester deleted-core orders $q$. In particular no weighted mode orthogonality is required.
+\end{theorem}
+\begin{proof}
+Let $L=2^{2m}$ and $U$ be the symmetric, normalized quadratic Walsh convolution on $\mathbb F_2^m\times\mathbb F_2^m$, with entries
+$L^{-1/2}(-1)^{(a_1+b_1)\cdot(a_2+b_2)}$. Its row sum is one and its rows are orthonormal by the binary character sum. Share this one channel across the whole cross: $B=U\otimes C$. Thus $B(I_L\otimes A')^+B^T=I_L\otimes A$ exactly. Crucially
+$B^{\circ2}=(J_L/L)\otimes C^{\circ2}$, and likewise every even power is exactly macro-constant, without moment errors.
+
+For the deleted normalized Hadamard core $H_0$ of order $q=h-1$, use the two-sided construction with same-side blocks $I_q\otimes I_L\otimes A+J_q\otimes J_{Lk}$ and its analogue, and cross
+\[
+ J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h .
+\]
+All square roots are entrywise, all Gram diagonal entries are $1+t$, and off-diagonals have modulus one. On each side, for different macro labels, replace the inter-macro all-one block by the entrywise phase $\exp(i\gamma Y)$ with $\gamma=-1/[q(L-1)]$ (use $Y'$ on side two). These replacements are constant in the core indices, so the nonconstant-core rank and positivity, $L(q-1)(k-1)$, are unchanged.
+
+In the constant-core, macro-constant sector the first-order intra-side correction $iq(L-1)\gamma Y=-iY$ cancels the old skew exactly. The real cross has leading correction $-q C^{\circ2}/(2h)$ and the imaginary cross is $-iC/\sqrt h$. Higher same-side and cross terms are $O_L(1/h)$. The growing common term $qL J_{2k}$ and the strict compression of $H_{\rm r}$ give positivity for sufficiently large $h$.
+
+On macro contrasts, all even cross terms vanish identically, including their exact square-root sum, not merely to first order. The imaginary cross $-iU\otimes C/\sqrt h$ kills the local kernels. The same-side perturbation is
+\[
+ -q[\exp(i\gamma Y)-J_k]
+ =-iq\gamma Y+q\gamma^2Y^{\circ2}/2+O_L(q^{-2}).
+\]
+The linear term kills $p$ and has norm $O(1/L)$. On the nonkernel subspace choose fixed large $L$ so the original positive $A,A'$ gaps dominate it; then take $q$ large. On kernel contrasts the quadratic compression is $q\gamma^2p^TY^{\circ2}p/(2\|p\|^2)>0$ if $Y\ne0$; coupling out of this kernel is $O_L(1/q)$, so the Schur loss is $O_L(1/q^2)$ and is dominated. If $Y=0$, the kernel contrasts are exactly annihilated (same for $Y'$). The two macro sectors are invariant throughout. Thus the constant-core sector is positive semidefinite, rank at most $2Lk$.
+
+For fixed $L$, the full Gram minus its all-ones matrix has bounded operator norm as $q\to\infty$. The top eigenvalue is $2Lqk+O(1)$ and its normalized eigenvector differs from the normalized all-one vector by $O_L(1/q)$ in norm; subtracting that represented component tends entrywise to subtracting one. The residual local limits are consequently $A,A'$. This establishes the stated rank and angle.
+\end{proof}
+
+\section{An open two-dimensional family at each angle}
+Recall the triangle--apex cluster for $4<t<6$:
+\[
+ a=(t-12/t)/2,\quad y=\sqrt{a(2-a)},\quad b=6/t,\qquad p=(1,1,1,b)^T,
+\]
+\[
+ R=\begin{pmatrix}t&-a&-a&-2\\-a&t&-a&-2\\-a&-a&t&-2\\-2&-2&-2&t\end{pmatrix},\qquad
+ Y=y\begin{pmatrix}0&1&-1&0\\-1&0&1&0\\1&-1&0&0\\0&0&0&0\end{pmatrix}.
+\]
+Let $P$ project on triangle contrasts, $T$ project on $v=(b,b,b,-3)^T$, $r=t+a$, $\lambda=t+12/t$, and $c=\sqrt{r^2-3y^2}$. Take the self-conjugate cross $C=cP-\lambda T$, corresponding to sign minus on the normalized skew's zero line and identity on its rotation plane.
+
+On the real triangle--apex quotient, $C^{\circ2}$ has exactly the group-sum compression of
+\[
+ D_*=\lambda^2\frac{(v^{\circ2})(v^{\circ2})^T}{(v^Tv)^2}
+       +\frac{2c^2}{9}(J_3\oplus0),
+\]
+since the line--plane products sum to zero on either group. In symmetric and antisymmetric side coordinates, the quotient matrices are $R-D_*/2$ and $R+D_*/2$ in quadratic form. The preceding regular weighted paper derived (and \texttt{verify\_symbolic.py} independently recomputes), with $w=(1,1,1,-3)^T$, $E=[(1,1,1,0)^T,(0,0,0,1)^T]$,
+\[
+\begin{split}
+ w^T(R-D_*/2)w&=-3(t+2)(5t^3-18t^2-36t+72)/(2t^2),\\
+ \det(E^T(R+D_*/2)E)&=3(t+2)^2(t+3)(t^2-6t+12)/(2t)>0.
+\end{split}
+\]
+The second matrix has positive diagonal. On triangle contrasts the squared cross eigenvalue is $c(c/3-8/t)$, because $\lambda b^2/(3b^2+9)=4/t$. For $4<t<t_0<4.5$, $c<r<6$ and $8/t<2$, so the two contrast eigenvalues $r\pm c(c/3-8/t)/2$ are strictly positive. The quotient test is strict precisely below $t_0$, the unique root of the cubic above in $(4,5)$. Hence Theorem~\ref{th:common} gives an alternative realization of the apex base, with a strict core gap.
+
+\begin{theorem}
+At every fixed $4<t<t_0$, a relatively open neighborhood of the triangle--apex cluster in the space of positive-kernel admissible local Grams is globally realizable. This neighborhood is a smooth two-real-dimensional manifold of labeled shapes. It contains infinitely many clusters with four distinct kernel coordinates and all six off-diagonal entries nonreal.
+\end{theorem}
+\begin{proof}
+At fixed $t$, parametrize $A_{ij}=e^{i\phi_{ij}}-1$ for $i<j$, with six independent phase angles and $p_4=b$ fixed. The seven equations $Rp=0$ and $(Yp)_{1,2,3}=0$ determine the six phases and $p_1$ as functions of $p_2,p_3$ near the apex, since the fourth imaginary equation follows from $p^TYp=0$ and $p_4>0$. The relevant Jacobian minor in the order $(12,13,23,14,24,34,p_1)$ has exact determinant $864y^3/t^3>0$, as direct differentiation verified by the symbolic script shows. The implicit function theorem yields the manifold. The kernel remains positive and the other three eigenvalues remain positive by continuity.
+
+To see the genuinely asymmetric shapes, use tangent coordinates $dp_2,dp_3$. In the same phase order followed by $(dp_1,dp_2,dp_3)$, the two tangents are
+\[
+ (0,f,f,g,g,-2g,-1,1,0),\quad
+ (-f,0,f,-g,2g,-g,-1,0,1),
+\]
+where $f=3(t^2-4)/(2ty)$ and $g=-(t+2)(2t^3-9t^2-18t+72)/(12ty)$. The cubic in $g$ is increasing on $[4,4.5]$ and is $-9$ at $4.5$, so $g>0$. The direction $(dp_2,dp_3)=(1,2)$ changes the three formerly real apex edges by $(-g,5g,-4g)$ and the three triangle kernel coordinates by $(-3,1,2)$. All six edges are nonreal and all four kernel coordinates distinct for sufficiently small nonzero displacement in this direction. Distinct kernel coordinates preclude every nonidentity label symmetry.
+
+In a local chart choose $X$ continuously from a real full-column factor of $R$. The normalized $K$ is rank two (as at the base). Its zero-line projection $P_0$ is continuous, so use $C=X[(I-2P_0)\sqrt{I+K^2}]X^T$, reducing to the just-tested cross at the base. By continuity the strict real-core gap holds in a relatively open neighborhood, and Theorem~\ref{th:common} proves the claim. The parent coefficient $8/3$ is preserved. The old marginal apex endpoint is not part of this open-neighborhood assertion.
+\end{proof}
+
+\section{Fully explicit example and reproducibility}
+At $t=17/4$, prescribe $p_2=1.001$, $p_3=1.002$, $p_4=24/17$. Use rational half-angle perturbations around the base phases to solve the seven equations in the other variables. An exact interval contraction certificate (\texttt{explicit.json}, \texttt{verify\_explicit.py}) verifies a root in a box of coordinate radius $10^{-9}$, with derivative norm bound $1.702\cdot10^{-8}$ and center residual below $2.063\cdot10^{-15}$. In particular
+\[
+ p_1\in[0.997030601156,0.997030603158]\quad\text{(outward-rounded)},
+\]
+and the signs of the edges $14,24,34$ are certified away from zero (approximately $0.00176283,-0.00854909,0.00678647$ in the imaginary part). The other three are also separated from zero. The real factor is built by an exact interval Cholesky of the leading $3\times3$ block and the kernel equation; $\kappa^2\approx0.111761797<1$. The seven Cholesky-square lower pivots of $H_{\rm r}$ on basis $e_i-e_8$ exceed $12.70,7.86,6.79,7.37,5.28,5.08,5.03$. Every inference uses outward integer-scaled rational intervals, separately from the numerical proposal. The certificate and symbolic proof verify the reduction, not just a numerical cluster.
+\paragraph{Finite exact systems.} In addition to the asymptotic theorem, \texttt{verify\_finite.py} independently checks the macro-constant block and both Walsh-contrast signs using realification and exact directed Cholesky intervals. For fixed $L=4$ and Hadamard orders $h=16,32,64,128$ it certifies, respectively, 480, 992, 2016, 4064 lines in rank at most 200, 392, 776, 1544, at exact absolute overlap $4/21$. The nonconstant-core positivity and rank follow analytically from the isometry; the 192 interval pivots of the constant-core blocks are strictly positive (smallest above $0.0012$). These are finite verified systems based on the asymmetric certified cluster.
+
+\paragraph{Scope and priority.}
+We credit classical Walsh/Schur identities, the previous local-to-global rank construction, and the previously realized symmetric triangle--apex and three-point families. The new ingredients are the common-channel criterion without weighted moment compatibility and the relatively open realizable family with fully asymmetric clusters, including the explicit certified example. Balla (arXiv:2110.15842) and Jiang--Tidor--Yao--Zhang--Zhao provide fixed-angle background. No full classification of complex four-point global shapes or unrestricted integer cardinalities is claimed. Provisional priority, AI assistance, no Lean or external expert review.
+\end{document}

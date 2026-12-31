@@ -993,14 +993,15 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hh3' : 1024 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', cD, Int.cast_min, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
       exact le_min hh3a (by linarith only [hc4, hl0', hl1', hl2'])
-    have hnot_emp : ¬ (h0' < l0' ∨ h1' < l1' ∨ h2' < l2' ∨ h3' < l3') := by
-      rintro (h | h | h | h)
-      · have : (h0' : ℝ) < (l0' : ℝ) := by exact_mod_cast h; linarith only [hl0', hh0', this]
-      · have : (h1' : ℝ) < (l1' : ℝ) := by exact_mod_cast h; linarith only [hl1', hh1', this]
-      · have : (h2' : ℝ) < (l2' : ℝ) := by exact_mod_cast h; linarith only [hl2', hh2', this]
-      · have : (h3' : ℝ) < (l3' : ℝ) := by exact_mod_cast h; linarith only [hl3', hh3', this]
-    rw [if_neg hnot_emp] at hchk
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+    have hnot_emp : (decide (h0' < l0') || decide (h1' < l1') || decide (h2' < l2') || decide (h3' < l3')) = false := by
+      simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, not_lt]
+      refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+      · exact_mod_cast (le_trans hl0' hh0')
+      · exact_mod_cast (le_trans hl1' hh1')
+      · exact_mod_cast (le_trans hl2' hh2')
+      · exact_mod_cast (le_trans hl3' hh3')
+    rw [hnot_emp] at hchk
+    simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hchk
     rcases hchk with ⟨hqchk, hdir⟩
     have ⟨hqf_nn, hqf_le⟩ := checkQWit_sound l0' l1' l2' l3' h0' h1' h2' h3' qw
       m0 m1 m2 m3 q z w δ p a b E s hm0 (by linarith only [hm2, hm3]) hm3 hc2
@@ -1067,14 +1068,15 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hh3' : 1024 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', cD, Int.cast_min, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
       exact le_min hh3a (by linarith only [hc4, hl0', hl1', hl2'])
-    have hnot_emp : ¬ (h0' < l0' ∨ h1' < l1' ∨ h2' < l2' ∨ h3' < l3') := by
-      rintro (h | h | h | h)
-      · have : (h0' : ℝ) < (l0' : ℝ) := by exact_mod_cast h; linarith only [hl0', hh0', this]
-      · have : (h1' : ℝ) < (l1' : ℝ) := by exact_mod_cast h; linarith only [hl1', hh1', this]
-      · have : (h2' : ℝ) < (l2' : ℝ) := by exact_mod_cast h; linarith only [hl2', hh2', this]
-      · have : (h3' : ℝ) < (l3' : ℝ) := by exact_mod_cast h; linarith only [hl3', hh3', this]
-    rw [if_neg hnot_emp] at hchk
-    simp only [Bool.and_eq_true] at hchk
+    have hnot_emp : (decide (h0' < l0') || decide (h1' < l1') || decide (h2' < l2') || decide (h3' < l3')) = false := by
+      simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, not_lt]
+      refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+      · exact_mod_cast (le_trans hl0' hh0')
+      · exact_mod_cast (le_trans hl1' hh1')
+      · exact_mod_cast (le_trans hl2' hh2')
+      · exact_mod_cast (le_trans hl3' hh3')
+    rw [hnot_emp] at hchk
+    simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at hchk
     rcases hchk with ⟨hqchk, hshchk⟩
     have ⟨hqf_nn, hqf_le⟩ := checkQWit_sound l0' l1' l2' l3' h0' h1' h2' h3' qw
       m0 m1 m2 m3 q z w δ p a b E s hm0 (by linarith only [hm2, hm3]) hm3 hc2
@@ -1123,13 +1125,15 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hh3' : 1024 * m3 ≤ (h3' : ℝ) := by
       simp only [h3', cD, Int.cast_min, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
       exact le_min hh3a (by linarith only [hc4, hl0', hl1', hl2'])
-    have hnot_emp : ¬ (h0' < l0' ∨ h1' < l1' ∨ h2' < l2' ∨ h3' < l3') := by
-      rintro (h | h | h | h)
-      · have : (h0' : ℝ) < (l0' : ℝ) := by exact_mod_cast h; linarith only [hl0', hh0', this]
-      · have : (h1' : ℝ) < (l1' : ℝ) := by exact_mod_cast h; linarith only [hl1', hh1', this]
-      · have : (h2' : ℝ) < (l2' : ℝ) := by exact_mod_cast h; linarith only [hl2', hh2', this]
-      · have : (h3' : ℝ) < (l3' : ℝ) := by exact_mod_cast h; linarith only [hl3', hh3', this]
-    rw [if_neg hnot_emp] at hchk
+    have hnot_emp : (decide (h0' < l0') || decide (h1' < l1') || decide (h2' < l2') || decide (h3' < l3')) = false := by
+      simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, not_lt]
+      refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+      · exact_mod_cast (le_trans hl0' hh0')
+      · exact_mod_cast (le_trans hl1' hh1')
+      · exact_mod_cast (le_trans hl2' hh2')
+      · exact_mod_cast (le_trans hl3' hh3')
+    rw [hnot_emp] at hchk
+    simp only [Bool.false_eq_true, ↓reduceIte] at hchk
     fin_cases ax
     · simp only [Bool.and_eq_true] at hchk
       rcases le_total (1024 * m0) (mid : ℝ) with hle | hge
@@ -1313,7 +1317,7 @@ theorem thm2_orthogonal_sectors_rank5_profile (P : M4)
   have hA1_36 : m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2 ≤ 36 := by
     rw [← hA1_eq]; exact universal_rank5_A1_le_36.1 P hPH hP2 hPtr
   have hc4 : m 0 + m 1 + m 2 + m 3 ≤ 12 := by
-    nlinarith [hA1_36, sq_nonneg (m 0 - m 1), sq_nonneg (m 0 - m 2), sq_nonneg (m 0 - m 3),
+    nlinarith only [hA1_36, sq_nonneg (m 0 - m 1), sq_nonneg (m 0 - m 2), sq_nonneg (m 0 - m 3),
       sq_nonneg (m 1 - m 2), sq_nonneg (m 1 - m 3), sq_nonneg (m 2 - m 3)]
   have hbp : m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2 ≤
       856 / 25 + (32 / 25) * Real.sqrt (A_sec 4 P) + (18 / 25) * Real.sqrt (A_sec 4 P) ^ 2 := by

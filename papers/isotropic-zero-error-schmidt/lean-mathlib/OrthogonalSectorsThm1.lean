@@ -299,7 +299,7 @@ private lemma swap_ineq_rank1 (u w : Q2 → ℂ) :
     have hnorm : ∀ z : ℂ, ((‖z‖ ^ 2 : ℝ) : ℂ) = z * star z := fun z => by
       rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
     simp only [Complex.ofReal_sub, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat,
-      hnorm, star_add, star_sub, star_mul', star_neg, star_involutive]
+      hnorm, star_add, star_sub, star_mul', star_neg, star_star]
     ring
   exact_mod_cast hC
 
@@ -1138,7 +1138,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
   let GA : M4 := (1 - Q) * cornerP0
   let GX : M4 := Q * (1 - cornerP0)
   have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
-    rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hQ2]; abel
+    rw [sub_mul, mul_sub, mul_sub, one_mul, one_mul, mul_one, hQ2]; abel
   have h1mQH : (1 - Q)ᴴ = 1 - Q := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
   have hP0_tr0 : ∀ j : Fin 3, (cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace = 0 := by
     intro j; fin_cases j
@@ -1212,7 +1212,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
       have h1 : ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
           ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
         have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-          rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hc0.2.1]; abel
+          rw [sub_mul, mul_sub, mul_sub, one_mul, one_mul, mul_one, hc0.2.1]; abel
         have hcomm1 : (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
             pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0) := by
           rw [sub_mul, mul_sub, one_mul, mul_one, hcomm]
@@ -1243,7 +1243,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
       rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
         hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
     have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-      rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hc0.2.1]; abel
+      rw [sub_mul, mul_sub, mul_sub, one_mul, one_mul, mul_one, hc0.2.1]; abel
     rw [hGXX, Matrix.trace_mul_comm _ (1 - cornerP0), ← Matrix.mul_assoc, h1c, sub_mul, one_mul,
       Matrix.trace_sub, hQtr, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
     dsimp only [δ]; norm_num
@@ -1794,7 +1794,14 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
             (Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace
           nlinarith [norm_nonneg ((P12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace -
             (Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace)]
-        have hsum := Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun k _ => hpt j k
+        have hsum : ∑ j : Fin 3, ∑ k : Fin 3,
+            ‖(R12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 ≤
+            ∑ j : Fin 3, ∑ k : Fin 3,
+              (‖(P12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 +
+               ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 +
+               2 * (‖(P12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ *
+                    ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖)) :=
+          Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun k _ => hpt j k
         simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
         have hcs : ∑ p : Fin 3 × Fin 3,
             ‖(P12 * pauli2 ⟨p.1.1 + 1, by omega⟩ ⟨p.2.1 + 1, by omega⟩).trace‖ *

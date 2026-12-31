@@ -156,7 +156,8 @@ theorem b_wt_wssn_le (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace 
     1 + (1612 / 10 ^ 6 * (1 + 87 / 20) / 5) * σ
   linarith
 
-/-- Tighter 11-digit rational lower bracket `f_lo_ssn = 0.74767439061 < 5^{1/4}/2`. -/\ndef f_lo_ssn : ℝ := 74767439061 / 10 ^ 11
+/-- Tighter 11-digit rational lower bracket `f_lo_ssn = 0.74767439061 < 5^{1/4}/2`. -/
+def f_lo_ssn : ℝ := 74767439061 / 10 ^ 11
 
 private lemma f_lo_ssn_lt_f_end : f_lo_ssn < f_end := by
   have h4 : (2 * f_lo_ssn) ^ 4 < (2 * f_end) ^ 4 := by

@@ -1,0 +1,10 @@
+case [3, 4] 0 [(1, 2), (1, 2)] 2 rank 6 z 2
+case [3, 4] 2 [(1, 2), (1, 2)] 2 rank 8 z 2
+case [4, 4] 0 [(2, 0), (6, 0)] 0 rank 5 z 0
+case [41/9, 41/9] 0 [(57/25, 0), (41/9, 0)] 0 rank 5 z 0
+case [3, 4] 1 [(1, 2), (1, 2)] 2 rank 7 z 2
+case [2] 1 [(2, 1)] 1 rank 3 z 1
+case [4] 1 [(2, 1)] 1 rank 4 z 1
+case [4] 0 [(2, 1)] 1 rank 3 z 1
+case [2, 3, 4] 0 [] 0 rank 6 z 0
+exact assertions 1163

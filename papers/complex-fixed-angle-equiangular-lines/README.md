@@ -115,3 +115,7 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: multichannel Gaussian rank (2026-12-31)
 [New manuscript](multichannel-gaussian-rank/). Exact multichannel real-cross PSD rank for arbitrary many blocks with at most one normalized skew pair per block: M+L, plus one exactly when the unique strict deficit-polygon offender has maximal radical dimension L. Smaller-radical offenders absorb the deficit along a spare shared real axis. 3,025 exact supporting assertions; cumulative 7,747,620 across 37 manuscripts, plus 233,376 prior interval nodes. Parent provisional O/91 (23/24/18/15/6/5) retained; no unrestricted mixed equiangular realization, integer extremum, Lean or release.
+
+
+## Unreleased continuation: multimode Gaussian completion (2026-12-31)
+[New manuscript](multimode-gaussian-completion/). Exact real-cross PSD rank for one arbitrary multimode block plus arbitrarily many single-mode blocks and arbitrary radical dimensions, by rank-limited symplectic downdate interlacing and a polynomial-size linear feasibility test; closed auxiliary prefix criterion without radicals. Two-axis absorption example yields ranks 6/7/8. 1,163 exact supporting assertions; cumulative 7,748,783 across 38 manuscripts, plus 233,376 prior interval nodes. Parent provisional O/91 (23/24/18/15/6/5) retained; no full multimode marginal, unrestricted equiangular realization, integer extremum, Lean or release.

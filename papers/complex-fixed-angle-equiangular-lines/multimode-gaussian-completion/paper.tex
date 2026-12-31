@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Exact real-cross Gram completion with one multimode block}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite linear feasibility characterization of the minimum complex rank of a positive semidefinite Hermitian completion with prescribed diagonal blocks and unconstrained real off-diagonal blocks. One diagonal block may have arbitrarily many nonzero skew pairs, the others at most one each; real radical dimensions are arbitrary. The key is an exact interlacing theorem for rank-limited positive real downdates of a covariance, combined with the pure bipartite Gaussian normal form and mixed single-mode marginal inequalities. The test has polynomially many linear inequalities per candidate rank. Without radicals we eliminate the auxiliary variables completely and obtain a finite scalar-prefix criterion. This extends the previous single-mode rank formula, without claiming unrestricted fixed-angle configurations.
+\end{abstract}
+\section{Real support and a downdate lemma}
+As in the preceding real-cross rank papers, write each prescribed positive semidefinite Hermitian diagonal as $A_i=R_i+iY_i$. Remove the real kernel of $R_i$: every real vector in it is killed by any PSD completion. Real invertible congruences on the remaining support preserve real cross entries and rank. Normalize $R_i$ to identity and put the real skew into canonical $2\times2$ planes with magnitudes $0<\kappa_{ij}\le1$, plus $\ell_i$ radical axes. Rescaling each mode pair by $1/\sqrt{\kappa_{ij}}$ gives real covariance $D_i=\bigoplus_j\nu_{ij}I_2$, $\nu_{ij}=1/\kappa_{ij}\ge1$, and symplectic Gram $J_{r_i}=\bigoplus_{j=1}^{r_i}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, where $r_i$ is the number of nonzero pairs. The radical axes remain real orthonormal and orthogonal within their block to the mode pairs.
+
+\begin{lemma}[Rank-limited covariance downdates]\label{lem:d}
+Let $D=\bigoplus_{j=1}^{r}\nu_j I_2$ with $1\le\nu_1\le\cdots\le\nu_r$. For an integer $b\ge0$, the ordered symplectic eigenvalues $x_j$ of real positive covariances $D-C^TC$ with $\operatorname{rank}C\le b$ and $D-C^TC+iJ_r\succeq0$ are precisely the ordered lists satisfying
+\[
+  \max(1,\nu_{j-b})\le x_j\le\nu_j,\qquad 1\le j\le r,
+\]
+where $\nu_k=1$ for $k\le0$.
+\end{lemma}
+\begin{proof}
+For any positive real matrix $V$, the number of negative eigenvalues of $V-u iJ_r$, for $u>0$, equals the number of symplectic eigenvalues of $V$ strictly below $u$ (by a Williamson congruence). Subtracting a PSD matrix of rank at most $b$ increases the negative inertia by at most $b$, and never decreases it. Comparison of these counting functions proves the stated two interlacing bounds; positivity of $V+iJ_r$ is equivalent to all symplectic eigenvalues being at least one.
+
+For sufficiency, use position-then-momentum order. Write $E=\operatorname{diag}(\nu_j)$. Ordinary rank-$b$ positive downdate interlacing gives a real $U$ with at most $b$ columns such that $E^2-UU^T$ has eigenvalues $x_j^2$. Briefly, rank-one sufficiency follows from the positive residues of
+$\prod_j(t-\beta_j)/\prod_j(t-\alpha_j)$ for interlaced ordered squared spectra $\alpha_{j-1}\le\beta_j\le\alpha_j$, realized by the secular identity for a real rank-one downdate; repeated eigenvalues follow by approximation and compactness. For general $b$, insert the intermediate ordered list $\max(\beta_j,\alpha_{j-1})$ and iterate, using the rank-one step and then rank $b-1$. The first-index lower bound is zero, with positivity of the prescribed targets. This is ordinary symmetric interlacing, not a new spectral theorem.
+
+Set
+\[
+ V=\operatorname{diag}\big(E^{-1/2}(E^2-UU^T)E^{-1/2},E\big).
+\]
+This is $\operatorname{diag}(E,E)$ minus a positive matrix of rank at most $b$. The squared symplectic eigenvalues of a block-diagonal position/momentum covariance are eigenvalues of the product of those two blocks, here similar to $E^2-UU^T$. They are $x_j^2$. Since $x_j\ge1$, $V+iJ_r\succeq0$. Permute back to interleaved mode order.
+\end{proof}
+
+\section{Exact completion criterion}
+Put $M=\sum_i r_i$ and $L=\max_i\ell_i$, including purely real blocks. If $M=0$, the minimum rank is $L$. Assume $M>0$. Let the distinguished block have $r\ge1$ nonzero pairs with ordered reciprocals $\nu_1,\ldots,\nu_r$ and radical dimension $\ell_0$. The $m=M-r$ other nonzero-skew blocks each have one pair with reciprocal $\tau_i$ and radical dimension $\ell_i$; there may also be any purely real blocks. The following characterizes rank at most $N$ exactly.
+
+\begin{theorem}\label{th:rank}
+The minimum is the smallest integer $N$ between $M+L$ and $2M+L$ for which some integer $z\in[L,N-M]$ passes the following test. Put $h=N-z-M$ and $n=m+h$.
+\begin{enumerate}
+\item Choose nondecreasing $x_1,\ldots,x_r$ with
+\[
+ \nu_{j-(z-\ell_0)}\le x_j\le\nu_j
+\]
+using the convention of Lemma~\ref{lem:d}.
+\item Choose $c_i\in[1,\tau_i]$ for $1\le i\le m$, with $c_i=\tau_i$ if $z=\ell_i$. For the $h$ auxiliary modes choose any $c_i\ge1$.
+\item If $n<r$, impose $x_1=\cdots=x_{r-n}=1$. Let $d_1\le\cdots\le d_n$ be the largest $n$ elements of $x$ if $n\le r$, or $x$ padded with $n-r$ leading ones otherwise. For $n=0$ simply require all $x_j=1$.
+\item For $n>0$, let $c^\uparrow$ be the increasing rearrangement of the $c_i$. Require
+\[
+ \sum_{i=1}^k c_i^\uparrow\ge\sum_{i=1}^k d_i\quad(1\le k\le n),
+ \qquad
+ 2c_i-\sum_{j=1}^n c_j\le 2d_n-\sum_{j=1}^n d_j\quad(1\le i\le n).
+\]
+\end{enumerate}
+For each $(N,z)$ these are equivalent to a linear feasibility system with $O((M+h)^2)$ scalar constraints and variables over the given reciprocals; no search over covariances is necessary.
+\end{theorem}
+\begin{proof}
+Represent a feasible completion in $\mathbb C^N$ with its real metric $g$ and symplectic form $\omega$ (imaginary part of the Hermitian product). The combined span $E$ of the $M$ canonical mode pairs is nondegenerate for $\omega$, since all cross-block imaginary products vanish. All radicals across all blocks lie in $E^\omega$ and together span an isotropic space $Z$. Its dimension $z$ lies between $L$ and $N-M$. Let
+\[
+ H=(Z\oplus iZ)^{\perp_g}.
+\]
+This has complex dimension $N-z$, and $Z^\omega=H\oplus Z$. All mode vectors are in this latter space. Projecting onto $H$ preserves all symplectic products. Their local real covariances become $D_i-C_i^TC_i$, with the components in $Z$ forming the columns of $C_i$. Since the block's $\ell_i$ orthonormal radicals are orthogonal to its own mode vectors, $\operatorname{rank}C_i\le z-\ell_i$. Lemma~\ref{lem:d} gives exactly the local spectral intervals in steps 1 and 2; any real projected covariance is strictly positive because its symplectic Gram is nondegenerate.
+
+Complete the projected modes to a real symplectic basis of $H$ by adjoining $h=N-z-M$ pairs. Its real covariance is pure: $VJ V=J$. The pure bipartite normal form of Botero--Reznik \cite{BR} implies that the symplectic eigenvalues larger than one of the distinguished block and its complement agree as multisets, with remaining unit eigenvalues. Thus the distinguished and complementary spectra must have exactly the correspondence in step 3. The complement has only prescribed single-mode marginals (some auxiliary marginals freely chosen). The mixed Gaussian marginal theorem of Eisert--Tyc--Rudolph--Sanders \cite[Theorem 2.1, Corollary 1]{ETRS} is exactly step 4.
+
+Conversely, suppose the conditions hold. The mixed marginal theorem supplies a covariance on the complement with the indicated global symplectic spectrum and local singleton marginals. The same pure bipartite normal form (or direct purification by two-mode squeezers, pairing equal nonunit entries) joins it to the distinguished spectrum in a pure covariance, with spare unit modes on either side. Local symplectic congruences make each block's marginal equal to a particular downdate supplied by Lemma~\ref{lem:d}, leaving all cross symplectic products zero. In a square symplectic frame in $\mathbb C^{N-z}$, realize this pure covariance and discard the auxiliary pairs. Add real components $C_i$ in a separate shared isotropic $z$-space in $\mathbb C^z$. Each $C_i$ has rank at most $z-\ell_i$, so choose the block's radical basis in the orthogonal complement of its column span in that space. Different blocks need not use the same radical basis. Purely real blocks similarly use any orthonormal $\ell_i$-frame. This restores all prescribed local metric and symplectic products, with real interblock entries. Undo the real congruences to obtain rank at most $N$.
+
+The lower bound is the dimension of $E$ and any maximal radical. The upper bound follows by putting each nondegenerate block in at most $2r_i$ private complex dimensions and all real radicals in $L$ common real axes. Finally, for any $k$ the sum of the $k$ smallest $c_i$ equals
+\[
+ \max_{t\in\mathbb R}\left(kt-\sum_{i=1}^n\max(t-c_i,0)\right).
+\]
+To enforce the prefix inequality introduce $t_k$ and $u_{ki}\ge0$ with $u_{ki}\ge t_k-c_i$, and require $kt_k-\sum_i u_{ki}\ge\sum_{i\le k}d_i$. This gives a polynomial-size linear system. There are at most $O(M^2)$ rank/space candidates since $N-M-L\le M$. No numerical approximation is part of the criterion.
+\end{proof}
+
+\section{Closed ancillary test without radicals}
+When every $\ell_i=0$, one may set $z=0$ in the necessary and sufficient criterion: any actual solution has no radical span. Let $a$ be the increasing list of positive deficits $\nu_j-1$ with length $q$, and let $b_1\le\cdots\le b_m$ be the ordered deficits $\tau_i-1$. Put $B_j=\sum_{i\le j}b_i$, $B=B_m$, $R=2\max a-\sum a$, using zero for the maximum of the empty list. For a trial number $h$ of ancillary modes put $n=m+h$, require $n\ge q$, and let $D_j$ be the prefix sums of $a$ padded to length $n$ with leading zeros.
+\begin{corollary}
+Without radicals the minimum rank is $M+h_{\min}$, where the smallest $h\in[0,M]$ satisfies $n\ge q$, all $B_j\ge D_j$ for $j\le m$, and also the applicable test:
+\[
+\begin{array}{ll}
+h=0:&2\max b-B\le R,\\[1mm]
+h=1:&\max\{0,2\max b-B-R,\max_{1\le j\le n}(D_j-B_{j-1})\}\le B+R,\\[1mm]
+h\ge2:&\text{no additional condition}.
+\end{array}
+\]
+For $h=m=0$, the test means simply $q=0$.
+\end{corollary}
+\begin{proof}
+Subtract ones from the mixed marginal inequalities. Necessity of $B_j\ge D_j$ follows by restricting to the first $j$ specified modes (a subset inequality). If $h=0$, the final inequality is stated directly. When $h=1$, write $x\ge0$ for the auxiliary deficit. Subsets containing it yield $x+B_{j-1}\ge D_j$; the largest-minus-rest inequality yields $2\max b-B-x\le R$ and $x-B\le R$, giving the interval. For $h\ge2$, choose all $h$ free deficits equal to one sufficiently large value $x$. The remaining prefixes then hold. If $h=2$, the final left side equals $-B$ for $x\ge\max b$, and from $B_m\ge D_m$ we have $B\ge\sum a-2\max a=-R$ because at most the two largest entries are omitted. If $h>2$, the final left side is $-B-(h-2)x$, made small enough by increasing $x$. This proves sufficiency in every case.
+\end{proof}
+
+\section{Examples and exact checks}
+For a two-mode distinguished block $(\nu_1,\nu_2)=(3,4)$ and two saturated singleton modes $(1,1)$, give the singleton blocks two real radicals each. The minimum ranks as the distinguished radical size varies over $0,1,2$ are exactly $6,7,8$. This is not obtained by applying the single-mode polygon to all individual pairs: the two modes within the distinguished block must recover their prescribed joint Gram, rather than being treated as independent marginals. The extra spare-axis effect can save two complex dimensions. With no radicals, for $(4,4)$ versus singleton list $(2,6)$ the one-mode polygon on all four modes holds, but the distinguished covariance has incompatible marginal spectra at rank four; rank five is attainable by one auxiliary mode (choose its eigenvalue five). A second exact example uses two squeezed pairs with symplectic eigenvalue $41/9$, and orthogonally mixes one partner with an auxiliary vacuum in ratio $3:4$. Restricting to the four prescribed modes gives rank five, with isolated singleton eigenvalues $57/25$ and $41/9$.
+
+The verifier compares the polynomial-size linear system against exhaustive subset inequalities for small rational instances. A numerical LP solver only proposes primal solutions or Farkas multipliers; every returned certificate is checked in exact rational arithmetic. It also checks the earlier one-mode formula, the no-radical scalar criterion, exact ordinary and symplectic downdate characteristic polynomials, and explicit PSD Gram factorizations for the two-axis absorption and squeezed example. These computations supplement the general proof. We do not claim a complete criterion for two or more multimode blocks; the general projection/downdate reduction is valid, but such a partition needs a different Gaussian marginal compatibility theorem. Fixed cross magnitudes, general equiangular realization, and unrestricted integer extrema remain outside this result. No Lean or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BR} A. Botero and B. Reznik, Modewise entanglement of Gaussian states, \emph{Phys. Rev. A} 67 (2003), 052311; arXiv:quant-ph/0209026.
+\bibitem{ETRS} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \emph{Commun. Math. Phys.} 280 (2008), 263--280; arXiv:quant-ph/0703225.
+\end{thebibliography}
+\end{document}

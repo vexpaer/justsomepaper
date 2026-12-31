@@ -125,3 +125,7 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased multichannel Gaussian rank (2026-12-31)
 [Priority](multichannel-gaussian-rank/PRIORITY.md). Exact multiblock one-mode real-cross rank and radical absorption formula; pure Gaussian marginal polygon credited to Eisert–Tyc–Rudolph–Sanders. Priority provisional.
+
+
+## Unreleased multimode Gaussian completion (2026-12-31)
+[Priority](multimode-gaussian-completion/PRIORITY.md). Exact rank-limited symplectic downdate and real-cross rank feasibility criterion for one multimode block; classical interlacing, Botero–Reznik and Eisert–Tyc–Rudolph–Sanders credited. Priority provisional.

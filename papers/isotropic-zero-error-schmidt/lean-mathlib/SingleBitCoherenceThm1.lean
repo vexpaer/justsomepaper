@@ -23,7 +23,8 @@ private lemma pauli1_flip_complete (u : Bool) (i i' : Bool) :
     (∑ a ∈ Finset.univ.filter (fun a : Fin 4 => decide (a = 1 ∨ a = 2) = u),
       star (pauli1 a i (xor i u)) * pauli1 a i' (xor i' u)) =
     if i = i' then 2 else 0 := by
-  cases u <;> cases i <;> cases i' <;> simp [Fin.sum_univ_four, pauli1] <;> norm_num
+  rw [Finset.sum_filter, Fin.sum_univ_four]
+  cases u <;> cases i <;> cases i' <;> simp [pauli1, Complex.I_mul_I] <;> norm_num
 
 private lemma pauli1_support_flip (a : Fin 4) (i j : Bool)
     (h : j ≠ xor i (decide (a = 1 ∨ a = 2))) : pauli1 a i j = 0 := by
@@ -39,7 +40,6 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [Finset.sum_eq_single (fun k => xor (x k) (u k))]
-    · rfl
     · intro y _ hy
       have hex : ∃ k : Fin 4, y k ≠ xor (x k) (u k) := by
         by_contra hall; push Not at hall; exact hy (funext hall)
@@ -63,7 +63,7 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
             pauli4 w x' (fun k => xor (x' k) (u k))) := by
       intro w hw
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
-      rw [← Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def, htr w hw,
+      rw [Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def, htr w hw,
         star_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.mul_sum]
@@ -90,21 +90,26 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
             star (pauli4 w x (fun k => xor (x k) (u k))) *
               pauli4 w x' (fun k => xor (x' k) (u k)) =
             if x = x' then (16 : ℂ) else 0 := by
-          have hpi : Finset.univ.filter (fun w : W4 => flipMask w = u) =
-              Fintype.piFinset (fun k : Fin 4 =>
-                Finset.univ.filter (fun a : Fin 4 => decide (a = 1 ∨ a = 2) = u k)) := by
-            ext w; simp [flipMask, funext_iff]
-          rw [hpi]
-          have hprod : ∑ w ∈ Fintype.piFinset (fun k : Fin 4 =>
-              Finset.univ.filter (fun a : Fin 4 => decide (a = 1 ∨ a = 2) = u k)),
+          have hprod : ∑ w ∈ Finset.univ.filter (fun w : W4 => flipMask w = u),
               star (pauli4 w x (fun k => xor (x k) (u k))) *
                 pauli4 w x' (fun k => xor (x' k) (u k)) =
               ∏ k : Fin 4, ∑ a ∈ Finset.univ.filter (fun a : Fin 4 => decide (a = 1 ∨ a = 2) = u k),
                 star (pauli1 a (x k) (xor (x k) (u k))) *
                   pauli1 a (x' k) (xor (x' k) (u k)) := by
+            rw [Finset.sum_filter]
+            simp_rw [Finset.sum_filter]
             rw [Fintype.prod_sum]
             refine Finset.sum_congr rfl fun w _ => ?_
-            unfold pauli4; rw [star_prod, ← Finset.prod_mul_distrib]
+            by_cases hwu : flipMask w = u
+            · rw [if_pos hwu]
+              have hwk : ∀ k : Fin 4, decide (w k = 1 ∨ w k = 2) = u k := fun k => congr_fun hwu k
+              simp_rw [hwk, if_true]
+              unfold pauli4; rw [star_prod, ← Finset.prod_mul_distrib]
+            · rw [if_neg hwu]
+              have hex : ∃ k : Fin 4, decide (w k = 1 ∨ w k = 2) ≠ u k := by
+                by_contra hall; push Not at hall; exact hwu (funext hall)
+              rcases hex with ⟨k, hk⟩
+              exact (Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)).symm
           rw [hprod]
           simp_rw [pauli1_flip_complete]
           by_cases hxx' : x = x'
@@ -123,11 +128,11 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
             rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
           rw [hnsq]; ring
         · simp [hxx']
-      simp_rw [hinner, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-    simp_rw [hswap, ← Finset.mul_sum, Complex.ofReal_sum]
+      simp [hinner]
+    simp only [hswap, ← Finset.mul_sum, Complex.ofReal_sum]
   have hre := congrArg Complex.re hC
   have h1 : ∑ w ∈ Finset.univ.filter (fun w : W4 => flipMask w = u), ‖(pauli4 w * P).trace‖ ^ 2 =
-      16 * ∑ x : Q4, ‖P x (fun k => xor (x k) (u k))‖ ^ 2 := by simpa using hre
+      16 * ∑ x : Q4, ‖P (fun k => xor (x k) (u k)) x‖ ^ 2 := by simpa using hre
   rw [h1]; congr 1
   let e : Q4 ≃ Q4 :=
     { toFun := fun x k => xor (x k) (u k)
@@ -192,18 +197,18 @@ theorem pauli4_flip_sector_parseval (j : ℕ) (P : M4) :
       simp only [masks, Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
       unfold hammingDist
       convert hu using 2
-      ext k; cases x k <;> cases u k <;> simp
+      ext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk]
     · intro u₁ _ u₂ _ heq
       funext k
       have hk := congr_fun heq k
-      cases x k <;> cases u₁ k <;> cases u₂ k <;> simp_all
+      cases hxk : x k <;> cases hu1 : u₁ k <;> cases hu2 : u₂ k <;> simp_all
     · intro y hy
       refine ⟨fun k => xor (x k) (y k), ?_, ?_⟩
       · simp only [masks, Finset.mem_filter, Finset.mem_univ, true_and] at hy ⊢
         unfold hammingDist at hy
         convert hy using 2
-        ext k; cases x k <;> cases y k <;> simp
-      · funext k; cases x k <;> cases y k <;> simp
+        ext k; cases hxk : x k <;> cases hyk : y k <;> simp [hxk, hyk]
+      · funext k; cases hxk : x k <;> cases hyk : y k <;> simp [hxk, hyk]
     · intro u _; rfl
   · intro u₁ _ u₂ _ hu
     dsimp only [Function.onFun]
@@ -232,7 +237,7 @@ theorem thm1_single_bit_coherence_bound (P : M4) (hPH : Pᴴ = P) (hP2 : P * P =
   have hIcc3 : Finset.Icc 3 4 = {3, 4} := by decide
   have hIcc4 : Finset.Icc 4 4 = {4} := by decide
   rw [hIcc1] at hP1; simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton,
-    OfNat.one_ne_ofNat, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, Nat.reduceEqDiff,
+    OfNat.one_ne_ofNat, Nat.reduceEqDiff,
     or_self, not_false_eq_true, Finset.sum_singleton] at hP1
   rw [hIcc3] at hP3; simp only [Finset.sum_insert, Finset.mem_singleton, Nat.reduceEqDiff,
     not_false_eq_true, Finset.sum_singleton] at hP3
@@ -246,10 +251,10 @@ theorem thm1_single_bit_coherence_bound (P : M4) (hPH : Pᴴ = P) (hP2 : P * P =
   have hA1 : A_sec 1 P = A_sec_flip 1 0 P + B_trans P := by
     rw [A_sec_eq_sum_flip 1 P]; unfold B_trans; simp [Finset.sum_range_succ]
   have hA3 : A_sec 3 P = A_sec_flip 3 0 P + A_sec_flip 3 1 P + A_sec_flip 3 2 P + A_sec_flip 3 3 P := by
-    rw [A_sec_eq_sum_flip 3 P]; simp [Finset.sum_range_succ]; ring
+    rw [A_sec_eq_sum_flip 3 P]; simp [Finset.sum_range_succ]
   have hA4 : A_sec 4 P = A_sec_flip 4 0 P + A_sec_flip 4 1 P + A_sec_flip 4 2 P +
       A_sec_flip 4 3 P + A_sec_flip 4 4 P := by
-    rw [A_sec_eq_sum_flip 4 P]; simp [Finset.sum_range_succ]; ring
+    rw [A_sec_eq_sum_flip 4 P]; simp [Finset.sum_range_succ]
   have heq2 := diag_expectation_bound_eq2 P hPH hP2 hP5
   have hmain : Psi_sbc P ≤ 22 + B_trans P + 48 * E_ham 1 P - Rem_sbc P := by
     unfold Psi_sbc Rem_sbc
@@ -318,8 +323,8 @@ theorem endpoint_psi_lower_bound :
   have hL_lt : L_sbc < g_sbc f_end := by
     rw [hgf]
     have hx0 : 0 < x := by linarith
-    have hx3 : x ^ 3 < ((337481 : ℝ) / 10 ^ 6) ^ 3 := by nlinarith
-    have hx4 : x ^ 4 < ((337481 : ℝ) / 10 ^ 6) ^ 4 := by nlinarith
+    have hx3 : x ^ 3 < ((337481 : ℝ) / 10 ^ 6) ^ 3 := pow_lt_pow_left₀ hx_hi (le_of_lt hx0) (by norm_num)
+    have hx4 : x ^ 4 < ((337481 : ℝ) / 10 ^ 6) ^ 4 := pow_lt_pow_left₀ hx_hi (le_of_lt hx0) (by norm_num)
     unfold L_sbc
     linarith [show (106645540825836065619679 : ℝ) / 4000000000000000000000 =
       100 * ((337480 : ℝ) / 10 ^ 6) - 100 * ((337481 : ℝ) / 10 ^ 6) ^ 3 -
@@ -353,8 +358,8 @@ theorem cor1_uniform_coherence_necessity {ι : Type*} [Fintype ι]
             Finset.sum_le_sum fun i _ =>
               mul_le_mul_of_nonneg_left (thm1_single_bit_coherence_bound (P i) (hPH i) (hP2 i) (hP5 i)).2.2.2.2.1 (hwt_nn i)
       _ = 22 * (∑ i : ι, wt i) + 80 * (∑ i : ι, wt i * E_ham 1 (P i)) - ∑ i : ι, wt i * Rem_sbc (P i) := by
-            simp_rw [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
-            ring
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+            exact Finset.sum_congr rfl fun i _ => by ring
       _ = _ := by rw [hwt_sum, mul_one]
   refine ⟨by linarith [hep.2.2.2.1], by linarith [hep.2.2.2.1, hep.2.2.2.2.2.1], ?_⟩
   intro hB0
@@ -366,8 +371,8 @@ theorem cor1_uniform_coherence_necessity {ι : Type*} [Fintype ι]
               mul_le_mul_of_nonneg_left
                 ((thm1_single_bit_coherence_bound (P i) (hPH i) (hP2 i) (hP5 i)).2.2.2.2.2 (hB0 i)) (hwt_nn i)
       _ = 22 * (∑ i : ι, wt i) + 48 * (∑ i : ι, wt i * E_ham 1 (P i)) - ∑ i : ι, wt i * Rem_sbc (P i) := by
-            simp_rw [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
-            ring
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+            exact Finset.sum_congr rfl fun i _ => by ring
       _ = _ := by rw [hwt_sum, mul_one]
   exact ⟨by linarith [hep.2.2.2.1], by linarith [hep.2.2.2.1, hep.2.2.2.2.2.2.1]⟩
 
@@ -428,8 +433,13 @@ theorem product_unitary_commutator_bound (u : Fin 4 → Bool → ℂ) (δ : ℝ)
     · exact absurd (hx0.trans hy0.symm) hk0_ne
   have hge : δ ^ 2 * (2 * E_ham 1 P) ≤ hsNormSq (U * P - P * U) := by
     unfold hsNormSq E_ham
-    rw [show δ ^ 2 * (2 * ((1 / 2 : ℝ) * _)) = ∑ x : Q4, ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1),
-      δ ^ 2 * ‖P x y‖ ^ 2 by rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by rw [Finset.mul_sum]; ring]
+    have hrew : δ ^ 2 * (2 * ((1 / 2 : ℝ) * ∑ x : Q4, ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), ‖P x y‖ ^ 2)) =
+        ∑ x : Q4, ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), δ ^ 2 * ‖P x y‖ ^ 2 := by
+      rw [show δ ^ 2 * (2 * ((1 / 2 : ℝ) * ∑ x : Q4, ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), ‖P x y‖ ^ 2)) =
+          δ ^ 2 * ∑ x : Q4, ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), ‖P x y‖ ^ 2 by ring]
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun x _ => by rw [Finset.mul_sum]
+    rw [hrew]
     refine Finset.sum_le_sum fun x _ => ?_
     calc ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), δ ^ 2 * ‖P x y‖ ^ 2
         ≤ ∑ y ∈ Finset.univ.filter (fun y : Q4 => hammingDist x y = 1), ‖(U * P - P * U) x y‖ ^ 2 := by

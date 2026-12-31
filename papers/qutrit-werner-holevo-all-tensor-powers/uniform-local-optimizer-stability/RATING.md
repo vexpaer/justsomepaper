@@ -1,0 +1,2 @@
+# O.W.L. assessment
+Retain parent provisional O/92 (23/24/18/14/8/5). The contribution is strong local quantitative stability plus exact normal Hessians, including arbitrary mixed inputs and odd reference-encoded triples. This adds a robust refinement to the earlier all-copy norm and exact optimizer classification, but does not solve uniform entry into a Bell neighborhood or introduce a new norm value; no new project/score inflation. Scope and priority independently checked internally, no Lean or external review.

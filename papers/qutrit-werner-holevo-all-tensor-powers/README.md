@@ -34,6 +34,10 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 [Supplement PDF](higher-order-marginal-reconstruction/paper.pdf) · [Audit](higher-order-marginal-reconstruction/AUDIT.md). Exact rank of all t-site-and-lower moments: for n=2m, sum of binom(n,j)−binom(n,j−1) over even j≤min(t,m); for n=2m+1, binom(n,min(t,m)). Subtract one for affine image dimension. Sharp full reconstruction thresholds 2 floor(m/2) and m; exact relative-interior fibers and explicit indistinguishable convex mixtures at every subthreshold order. Self-contained subset-module decomposition and switch witnesses, 35 exact modular ranks and 1,493,358 exact integer moment identities. Prior equality face and classical subset modules credited; not a new norm theorem, no untwirled claim, no new Lean. Parent O/92 retained.
 
+## January 1: uniform local optimizer stability (new, not Lean-formalized)
+
+[Supplement PDF](uniform-local-optimizer-stability/paper.pdf) · [Audit](uniform-local-optimizer-stability/AUDIT.md). Uniform local quantitative optimizer stability: exact diagonal and maximum-output normal Hessian spectra for every even copy count, pure-output ratio ≤(1−δ/4)^2 at δ≤1/256, arbitrary mixed-input deficit between δ/3 and δ at δ≤1/1024 (lower coefficient 127/256 at δ≤1/4096), local unrestricted triple/odd reference-encoding estimates and exact matching separation. 8,402 exact eigenspace and contraction comparisons, 23 rational endpoints and 1,069 matching overlaps. No copy-uniform global neighborhood entry, new norm, Lean or expert review. Provisional O/92 retained.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

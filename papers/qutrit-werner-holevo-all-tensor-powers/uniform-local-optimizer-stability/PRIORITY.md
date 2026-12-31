@@ -1,0 +1,5 @@
+# Targeted priority check
+- [Werner–Holevo 2002](https://arxiv.org/abs/quant-ph/0203003): two-copy output norm counterexample and Bell optimizer, not all-copy quantitative stability.
+- [Carando–Rodríguez](https://arxiv.org/abs/1810.09373): collinear maximizing complex symmetric trilinear arguments; this is the prior exact equality ingredient, not the dimension-uniform neighborhood rates.
+- Existing accompanying parent norm, complete Bell-pair rigidity and all-input equality supplements establish the exact value and manifolds; they receive no duplicate credit.
+- Standard Takagi/real symmetric perturbation, Schur complement, spectral decomposition and elementary tensor-cycle overlap are classical methods. Targeted searches for Werner–Holevo tensor-power stability, normal Hessian spectra and approximate Bell optimizer bounds did not locate the stated explicit copy-uniform estimates. No exhaustive priority certification. Other-channel global stability results are not asserted to imply this local WH result.

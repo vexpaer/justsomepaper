@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Uniform local stability and normal Hessians of\
+qutrit Werner--Holevo Bell-pair optimizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We prove dimension-independent quantitative stability in explicit neighborhoods of the already-classified Bell-product optimizers of the even grouped qutrit determinant and Werner--Holevo tensor powers. We compute the full normal quadratic spectra of the diagonal and maximum-output objectives by an exact contraction and a real symmetric singular-value perturbation. For even-copy pure inputs at Bell-product infidelity at most $1/256$, the output norm ratio is at most $(1-\delta/4)^2$. For arbitrary mixed inputs at Bell-product infidelity at most $1/1024$, the relative output deficit is between $\delta/3$ and $\delta$, with improved lower factor $127/256$ for $\delta\le1/4096$. Also obtained are a uniform local bound for unrestricted maximizing triples, an odd-triple consequence via reference encoding, and exact separation of distinct matching manifolds. These are local stability estimates, not an asserted global copy-uniform gap away from the neighborhoods.
+\end{abstract}
+\section{Setup and contraction}
+For $n=2m$, let $E_n=\epsilon^{\otimes n}$ be the symmetric grouped determinant form, $t_n=(2/\sqrt3)^m$ its already established unrestricted injective norm, and $T=E_n/t_n$. Let $\mathcal B$ denote all unit products of maximally entangled qutrit pairs over labeled perfect matchings, including global phases. Write
+\[
+ \delta(x)=1-\max_{B\in\mathcal B}|\langle B,x\rangle|^2,\qquad
+ \delta(\rho)=1-\max_{B\in\mathcal B}\langle B,\rho B\rangle .
+\]
+The even maximum-output norm is $q_n=3^{-m}$; for a pure input $x$, its ratio is $\lambda(x)^2$, where $\lambda(x)=\max_{\|y\|=\|z\|=1}|T(x,y,z)|$. These follow from the preceding norm and equality supplements \cite{norm,rigid,all}. Local unitaries preserve $|T|$, multiplying the determinant by phases, and permutations of sites preserve it. Therefore a chosen Bell product can be moved to $B=(I_3/\sqrt3)^{\otimes m}$ and $T(B,B,B)=1$.
+
+Regard a pair as $M_3(\C)$ with the Hilbert--Schmidt inner product. The symmetric bilinear contraction $T(B,\cdot,\cdot)$ is represented, in real matrix coordinates and complex bilinear extension, by $K^{\otimes m}$, where
+\[
+ K(X)=\tfrac12(\Tr(X)I-X^{\mathsf T}).
+\]
+Indeed the identity $\sum_a\epsilon_{aik}\epsilon_{ajl}=\delta_{ij}\delta_{kl}-\delta_{il}\delta_{jk}$ gives the single-pair formula after normalization; the grouped tensor product then factors. On the real scalar, real trace-free symmetric, and real skew matrix spaces the eigenvalues are $1,-1/2,+1/2$ respectively. Their dimensions are $1,5,3$. Let $V_j$ be the complex span of tensors excited in exactly $j$ pair factors (non-scalar in those factors), $0\le j\le m$. On $V_j$ the eigenvalues of $K^{\otimes m}$ are $\pm 2^{-j}$, with total complex dimension $d_j=\binom mj8^j$. The positive and negative complex multiplicities are $\binom mj(8^j\pm(-2)^j)/2$. In particular $V_0=\C B$. The projective real tangent space to the Bell-product manifold is the real subspace of $V_1$ corresponding to anti-Hermitian traceless variations in one pair factor: real skew and imaginary trace-free symmetric. Denote it by $L$. Its real-orthogonal complement inside $V_1$ is $L^\perp\cap V_1$. For a vector in the tangent the real contraction is $+\|v\|^2/2$, and for one in this complement it is $-\|v\|^2/2$; the mixed bilinear contraction is purely imaginary.
+
+For distinct matchings, the overlap of any two Bell products is at most $1/3$. Their union decomposes into alternating cycles with $2k$ sites; each cycle contracts to $3^{-k}$ times a trace of a product of unitary matrices or their transposes/conjugates, of modulus at most 3. At least one cycle has $k\ge2$. Equality is attained with identical standard Bell states along the matchings if precisely one four-site switch differs. More generally the upper bound is $3^{c-m}$ for $c$ alternating cycles and is attained by standard pairs. Thus different matching components are uniformly separated.
+
+\section{The diagonal form}
+\begin{theorem}[Uniform local diagonal stability]\label{diag}
+If $\|x\|=1$ and $\delta=\delta(x)\le1/16$, then
+\[
+ |T(x,x,x)|\le 1-\frac{15}{32}\delta .
+\]
+The quadratic loss in direction of the real plus or minus singular blocks at degree $j$ has coefficients $3/2\mp3\cdot2^{-j}$, each of multiplicity $d_j$. The zero block at $j=1$ is exactly the projective Bell tangent.
+\end{theorem}
+\begin{proof}
+Choose a nearest Bell product $B$, align phases and write $x=aB+v$ with $a=\sqrt{1-\delta}>0$, $\langle B,v\rangle=0$. First variation of the squared overlap over Bell products implies $v$ is real-orthogonal to $L$. Decompose $v=v_1+v_{\ge2}$. The linear term $T(B,B,v)$ vanishes; $T(B,v_1,v_1)=-\|v_1\|^2/2$ is real by the tangent characterization, and the remaining bilinear term has absolute value at most $\|v_{\ge2}\|^2/4$. Hence
+\[
+ |T(x,x,x)|\le a^3-\tfrac32a\|v_1\|^2+\tfrac34a\|v_{\ge2}\|^2+\delta^{3/2}
+ \le a^3+\tfrac34\delta+\delta^{3/2}.
+\]
+The first real term is nonnegative since $a^2\ge 3\delta/2$. The cubic remainder uses the unrestricted norm one. Now $a^3\le(1-\delta)(1-\delta/2)$, giving loss at least $\delta(3/4-\delta/2-\sqrt\delta)\ge15\delta/32$. For arbitrary infinitesimal directions orthogonal to $B$, expand $T(aB+v)^3$ to second order at $v=0$; the real part of the bilinear form yields the asserted coefficients, with imaginary directions reversing signs. The global phase direction is excluded throughout.
+\end{proof}
+
+\section{Maximum-output Hessian and rigorous remainder}
+For $x$ let $A_x$ be the complex symmetric matrix of $T(x,\cdot,\cdot)$. Its real symmetric dilation
+\[
+ S_x=\begin{pmatrix}\Re A_x&-\Im A_x\\-\Im A_x&-\Re A_x\end{pmatrix}
+\]
+represents $\Re(z^{\mathsf T}A_xz)$ on real and imaginary coordinates. Its largest eigenvalue equals $\lambda(x)=\|A_x\|$ by symmetric bilinear norm attainment (or Takagi factorization); $\|S_v\|=\|A_v\|\le\|v\|$. This equality also follows since $S_x$ anticommutes with the complex structure and its square has singular-value squares. In the canonical basis $S_B=\operatorname{diag}(K^{\otimes m},-K^{\otimes m})$. Its top eigenvalue 1 is simple, with next largest at most $1/2$.
+
+\begin{theorem}[Output Hessian and uniform pure-input stability]\label{pure}
+With $u_j=2^{-j}$, the quadratic loss coefficients of $\lambda(x)$ at $B$ on the two real blocks for each $j\ge1$ are
+\[
+ \frac12-\frac{u_j^2}{1-u_j},\qquad
+ \frac12-\frac{u_j^2}{1+u_j},
+\]
+each of multiplicity $d_j$. At $j=1$ these are 0 and $1/3$, and at $j\ge2$ both are at least $5/12$. For the squared output ratio the coefficients are doubled. For every pure input with $\delta(x)\le1/256$,
+\[
+ \frac{\|\Phi^{\otimes n}(|x\rangle\langle x|)\|_\infty}{q_n}
+ =\lambda(x)^2\le(1-\delta(x)/4)^2 .
+\]
+\end{theorem}
+\begin{proof}
+First use arbitrary $v\perp B$ and $x=aB+v$, $s=\|v\|\le1/16$, $a=\sqrt{1-s^2}$. In the real orthogonal decomposition by the unit top vector of $S_B$,
+\[
+ S_x=\begin{pmatrix}a&b^{\mathsf T}\\b&D\end{pmatrix},
+ \qquad D=aD_0+E,quad \|E\|\le s,
+\]
+where $D_0$ is the complementary compression of $S_B$ and $\|D_0\|\le1$, $D_0\preceq I/2$. Here $\|b\|\le s/2$ because $A_vB=A_Bv$, $v\perp B$. By the already proved exact norm theorem $a\le\lambda\le1$; in particular $\lambda-\lambda_{\max}(D)\ge a/2-s\ge223/512$. The leading eigenvalue has nonzero component on the top vector and satisfies the exact Schur equation
+\[
+ \lambda=a+b^{\mathsf T}(\lambda I-D)^{-1}b .
+\]
+Put $R_0=(I-D_0)^{-1}$. The resolvent identity gives
+\[
+ \| (\lambda I-D)^{-1}-R_0\|
+ \le \frac{1024}{223} (s+2s^2),
+\]
+using $\|R_0\|\le2$, $1-\lambda\le1-a\le s^2$ and $\|D_0\|\le1$. Consequently
+\begin{equation}\label{remainder}
+ |\lambda-a-b^{\mathsf T}R_0 b|\le\frac{256}{223}(1+2s)s^3\le\frac43s^3 .
+\end{equation}
+In an eigenbasis of $K^{\otimes m}$ with eigenvalue $\theta=\pm u_j$, the real and imaginary components of $b$ are $\theta\Re v$ and $-\theta\Im v$. Thus
+$b^{\mathsf T}R_0b=\sum \theta^2[(\Re v)^2/(1-\theta)+(\Im v)^2/(1+\theta)]$.
+Expansion of $a$ proves the quadratic spectrum, with a uniform remainder. For nearest $B$ the $j=1$ tangent components vanish by stationarity; the remaining $j=1$ correction coefficient is $1/6$, while $j\ge2$ has correction at most $1/12$. It follows from \eqref{remainder} and $a\le1-s^2/2$ that
+$\lambda\le1-s^2/3+(4/3)s^3\le1-s^2/4$.
+Squaring proves the assertion.
+\end{proof}
+
+\section{Mixed inputs: a uniform two-sided estimate}
+\begin{theorem}[Mixed-input local stability]\label{mixed}
+For every density matrix $\rho$ with $\delta=\delta(\rho)\le1/1024$,
+\[
+ \frac{\delta}{3}\le 1-\frac{\|\Phi^{\otimes n}(\rho)\|_\infty}{q_n}\le\delta .
+\]
+For $\delta\le1/4096$ the lower coefficient improves to $127/256$. The estimate requires no near-Bell decomposition of the input and is uniform in even copy number.
+\end{theorem}
+\begin{proof}
+For a fixed Bell tester $\bar B$, the normalized output expectation on pure $x$ is exactly $\|A_Bx\|^2$ by the contraction identity and symmetry. In the eigenspace decomposition this is $\sum_j4^{-j}\|\pi_jx\|^2$. By linearity it gives the same weights on a mixed input's spectral masses. In particular the maximizing output ratio is at least $1-\delta$.
+
+Let $\lambda_0$ be the largest input eigenvalue, $x_0$ an associated unit eigenvector, $\eta=1-\lambda_0$; then $\lambda_0\ge1-\delta$. Let $B_0$ be a nearest Bell product to $x_0$ and $s_0^2=\delta(x_0)$. Comparison with an optimal Bell tester for $\rho$ shows $\lambda_0s_0^2\le\delta$; hence $s_0^2\le1/1023$ and $s_0<1/31$. Let $y$ be a maximizing output test vector and $y'=\bar y$. The normalized output expectation of that tester on the top pure component is at least $1-\delta/\lambda_0$, since the other input components have value at most one. Thus for some unit $z$,
+$|T(x_0,y',z)|\ge\sqrt{1-\delta/\lambda_0}$.
+Decomposing $x_0=a_0 B_0+v_0$ yields
+$|T(B_0,y',z)|\ge1-1/1023-1/31$.
+Because the contraction $A_{B_0}$ has singular values at most $1/2$ off its top vector, put $p_y=|\langle B_0,y'\rangle|^2$. Then
+$|T(B_0,y',z)|^2\le p_y+(1-p_y)/4$, so $p_y>91/100$.
+
+For any unit input $x_i\perp x_0$, its overlap with $B_0$ has modulus at most $s_0$. Consequently $\sup_{\|z\|=1}|T(x_i,B_0,z)|\le\sqrt{1/4+3s_0^2/4}<513/1024$. The tester's normal component has norm below $3/10$. Hence $|T(x_i,y',z)|<513/1024+3/10$ and its squared value is less than $2/3$. On the top component, Theorem~\ref{pure} gives a squared value at most $1-s_0^2/3$. Averaging these bounds produces deficit at least $(\eta+\lambda_0s_0^2)/3$. Finally $\langle B_0,\rho B_0\rangle\ge\lambda_0(1-s_0^2)$ implies $\delta\le\eta+\lambda_0s_0^2$. This proves both inequalities. If $\delta\le1/4096$, repeat with $s_0<1/63$ and $|T(B_0,y',z)|\ge1-1/4095-1/63$. Then $1-p_y<(5/24)^2$ and the other eigencomponents satisfy $|T(x_i,y',z)|^2<(513/1024+5/24)^2<129/256$. The top component loss is at least $(1/2-s_0^2/16)s_0^2\ge(127/256)s_0^2$ by Theorem~\ref{pure}. Averaging yields the improved coefficient.
+\end{proof}
+
+\section{Unrestricted near-triples and the odd case}
+\begin{theorem}[Uniform even-triple neighborhood]\label{triple}
+If an even unit triple $(x_1,x_2,x_3)$ admits a Bell product with $\prod_i |\langle B,x_i\rangle|^2\ge8/9$, choose $B$ maximizing this product. Then
+\[
+ 1-|T(x_1,x_2,x_3)|\ge \frac1{10}\sum_i(1-|\langle B,x_i\rangle|^2).
+\]
+\end{theorem}
+\begin{proof}
+Align phases, set $x_i=a_i(B+w_i)$ with $w_i\perp B$ and $a_i=(1+\|w_i\|^2)^{-1/2}$. Write $S=\sum_i\|w_i\|^2$ and $A=\prod_i a_i$. Since $A^2\le(1+S)^{-1}$, $S\le1/8$. First variation of the logarithm of the product of overlaps implies the sum of the three real tangent projections of the $w_i$ is zero. Expand $T(x_1,x_2,x_3)/A=1+Z$ with $Z=\sum_{i<j}T(B,w_i,w_j)+T(w_1,w_2,w_3)$.
+For tangent components $t_i$ the real part of the pair sum is $-\sum_i\|t_i\|^2/4$ by the zero sum. For normal single-excitation components $n_i$ it is $-\frac12\sum_{i<j}\Re\langle n_i,n_j\rangle\le\sum_i\|n_i\|^2/4$. For higher-excitation components use $|T(B,u,v)|\le\|u\|\|v\|/4$, so their pair sum is at most one quarter of their combined squared norms. Tangent--normal cross terms are purely imaginary. Hence
+$\Re Z\le S/4+(S/3)^{3/2}\le S/4+S/12$.
+Also $|Z|\le S/2+S/12=7S/12$.
+The elementary $|1+Z|\le1+\Re Z+|Z|^2/2$ and $S\le1/8$ give
+\[
+ |T|\le\frac{1+43S/120}{\sqrt{1+S}}
+ \le\frac{1+43S/120}{1+15S/32}\le1-S/10.
+\]
+The last two inequalities are elementary rational polynomial comparisons on $[0,1/8]$. Finally $S\ge\sum_i(1-a_i^2)$.
+\end{proof}
+For odd $n$, let three unit arguments of $E_n$ have deficit $\epsilon=1-|E_n(x_1,x_2,x_3)|/t_n<1$. Their Gram determinant is at least $(1-\epsilon)^2$ by alternating Gram--Schmidt; in particular each squared pair overlap is at most $2\epsilon$ by the two-by-two Schur bound. Polar orthogonalization gives an orthonormal triple $(u_i)$ with $\sum_i\|x_i-u_i\|^2\le12\epsilon$ (use $\sum(\sqrt{\lambda_i}-1)^2\le\Tr(G-I)^2$). Its alternating value is at least as large as the original. Form the unit even encoding $X=3^{-1/2}\sum_i |i\rangle\otimes u_i$; its normalized diagonal value equals the normalized odd alternating value. If $X$ is in the Bell-product neighborhood $\delta(X)\le1/16$, Theorem~\ref{diag} gives $\delta(X)\le32\epsilon/15$. A nearest Bell product pairs the reference site with a physical site, giving an orthonormal basis $(v_i)$ on that site and a common Bell product $B$ on the others. Align a phase: $\sum_i\|u_i-v_i\otimes B\|^2\le6\delta(X)$. Combining the two errors gives $\sum_i\|x_i-v_i\otimes B\|^2\le50\epsilon$. This odd bound is conditional on encoded-neighborhood membership, not a global copy-uniform stability assertion.
+
+\section*{Evidence and scope}
+For each fixed copy count compactness and the previously proved full equality classification force sufficiently near-optimal points into the respective neighborhoods. We do not prove a uniform threshold for this entry as copy count grows. The explicit estimates inside the neighborhoods, normal Hessian spectra, and mixed-input result are dimension-uniform. The matching separation uses the elementary alternating-cycle tensor contraction. Classical Hilbert-space norm-attainment and perturbation results are credited. The independent exact verifier checks contraction coefficients, eigenspaces, multiplicities and all rational endpoint constants (8,402 checks, 23 endpoint comparisons and 1,069 explicit matching overlaps). No new all-copy norm value, higher-dimensional claim, Lean verification or external peer review.
+\begin{thebibliography}{9}
+\bibitem{norm} X. Wang, Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm, Zenodo 25125987 (2026).
+\bibitem{rigid} X. Wang, Complete Bell-pair rigidity, accompanying supplement (2026).
+\bibitem{all} X. Wang, All maximizing inputs and the optimal separable face, accompanying supplement (2026).
+\bibitem{wh} R. F. Werner and A. S. Holevo, Counterexample to an additivity conjecture for output purity of quantum channels, arXiv:quant-ph/0203003.
+\bibitem{cr} D. Carando and J. T. Rodr\'iguez, Symmetric multilinear forms on Hilbert spaces: where do they attain their norm?, arXiv:1810.09373.
+\end{thebibliography}
+\end{document}

@@ -30,3 +30,6 @@ Targeted web searches of the all-copy qutrit maximum output infinity norm and an
 
 
 [Higher-order marginal reconstruction](higher-order-marginal-reconstruction/PRIORITY.md): new exact all-order rank and distinguishability results in the established twirled equality face. Classical module decomposition and prior equality theorem credited; targeted search only.
+
+
+[Uniform local optimizer stability](uniform-local-optimizer-stability/PRIORITY.md): exact normal Hessians and explicit radius bounds; no equivalent statements located in targeted review. Prior norm, equality and classical matrix perturbation credited.

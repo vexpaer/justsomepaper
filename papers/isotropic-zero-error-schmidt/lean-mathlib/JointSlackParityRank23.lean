@@ -698,27 +698,62 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
         simp [hv_supp x hnot]
     have h2 : ∑ x : Q3, ‖v x‖ ^ 2 = 1 := hv1
     linarith
+  have hZ3_diag : ∀ x y : Q3, pauli3 Z3_jsp x y =
+      if x = y then ∏ k : Fin 3, (if x k then (-1 : ℂ) else 1) else 0 := fun x y => by
+    by_cases hxy : x = y
+    · subst hxy
+      simp only [↓reduceIte, pauli3, Z3_jsp]
+      refine Finset.prod_congr rfl fun k _ => by cases x k <;> simp [pauli1]
+    · simp only [hxy, ↓reduceIte]
+      have hex : ∃ k : Fin 3, x k ≠ y k := by
+        by_contra hall; push Not at hall; exact hxy (funext hall)
+      rcases hex with ⟨k, hk⟩
+      refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
+      cases hx : x k <;> cases hy : y k <;> simp_all [Z3_jsp, pauli1]
+  have hZ3_tr : ∀ M : M3, (pauli3 Z3_jsp * M).trace =
+      ∑ x : Q3, (∏ k : Fin 3, (if x k then (-1 : ℂ) else 1)) * M x x := fun M => by
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, hZ3_diag]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Finset.sum_eq_single x]
+    · simp
+    · intro y _ hy; simp [Ne.symm hy]
+    · intro h; exact absurd (Finset.mem_univ x) h
+  have hpar0 : (∏ k : Fin 3, (if q0_3 k then (-1 : ℂ) else 1)) = 1 := by
+    rw [Fin.prod_univ_three]; simp [q0_3]
+  have hpar1 : (∏ k : Fin 3, (if q1_3 k then (-1 : ℂ) else 1)) = -1 := by
+    rw [Fin.prod_univ_three]; simp [q1_3, q0_3]
+  have hpar2 : (∏ k : Fin 3, (if q2_3 k then (-1 : ℂ) else 1)) = -1 := by
+    rw [Fin.prod_univ_three]; simp [q2_3, q0_3]
   have hS0_ZZZ : ((pauli3 Z3_jsp * S0_corner).trace).re = -1 := by
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    simp_rw [sum_Q3_explicit]
-    simp only [pauli3, Z3_jsp, S0_corner, Matrix.of_apply, Fin.prod_univ_three, pauli1,
-      q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp, isCorner3]
-    norm_num
+    rw [hZ3_tr]
+    have hsub : ({q0_3, q1_3, q2_3} : Finset Q3) ⊆ Finset.univ := Finset.subset_univ _
+    have hsum : ∑ x : Q3, (∏ k : Fin 3, (if x k then (-1 : ℂ) else 1)) * S0_corner x x =
+        ∑ x ∈ ({q0_3, q1_3, q2_3} : Finset Q3),
+          (∏ k : Fin 3, (if x k then (-1 : ℂ) else 1)) * S0_corner x x := by
+      symm; refine Finset.sum_subset hsub fun x _ hx => ?_
+      have hnot : ¬isCorner3 x := by simpa [isCorner3] using hx
+      simp [S0_corner, hnot]
+    rw [hsum, Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
+      Finset.sum_singleton, hpar0, hpar1, hpar2]
+    have hc0 : S0_corner q0_3 q0_3 = 1 := by simp [S0_corner, isCorner3]
+    have hc1 : S0_corner q1_3 q1_3 = 1 := by simp [S0_corner, isCorner3]
+    have hc2 : S0_corner q2_3 q2_3 = 1 := by simp [S0_corner, isCorner3]
+    rw [hc0, hc1, hc2]; norm_num
   have hR0_ZZZ : ((pauli3 Z3_jsp * R0).trace).re = -2 * l0 := by
     have htr_ov : ((pauli3 Z3_jsp * outer3 v).trace).re = l0 - l1 - l2 := by
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-      simp_rw [sum_Q3_explicit]
-      simp only [pauli3, Z3_jsp, outer3, Matrix.of_apply, Fin.prod_univ_three, pauli1,
-        q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp,
-        hv_supp q011_jsp (by simp [isCorner3, q011_jsp, q0_3, q1_3, q2_3]; refine ⟨?_, ?_, ?_⟩ <;> (intro h; first | (have := congr_fun h 1; simp at this) | (have := congr_fun h 2; simp at this))),
-        hv_supp q100_jsp (by simp [isCorner3, q100_jsp, q0_3, q1_3, q2_3]; refine ⟨?_, ?_, ?_⟩ <;> (intro h; have := congr_fun h 0; simp at this)),
-        hv_supp q101_jsp (by simp [isCorner3, q101_jsp, q0_3, q1_3, q2_3]; refine ⟨?_, ?_, ?_⟩ <;> (intro h; have := congr_fun h 0; simp at this)),
-        hv_supp q110_jsp (by simp [isCorner3, q110_jsp, q0_3, q1_3, q2_3]; refine ⟨?_, ?_, ?_⟩ <;> (intro h; have := congr_fun h 0; simp at this)),
-        hv_supp q111_jsp (by simp [isCorner3, q111_jsp, q0_3, q1_3, q2_3]; refine ⟨?_, ?_, ?_⟩ <;> (intro h; have := congr_fun h 0; simp at this))]
-      norm_num
+      rw [hZ3_tr]
+      have hsub : ({q0_3, q1_3, q2_3} : Finset Q3) ⊆ Finset.univ := Finset.subset_univ _
+      have hsum : ∑ x : Q3, (∏ k : Fin 3, (if x k then (-1 : ℂ) else 1)) * outer3 v x x =
+          ∑ x ∈ ({q0_3, q1_3, q2_3} : Finset Q3),
+            (∏ k : Fin 3, (if x k then (-1 : ℂ) else 1)) * outer3 v x x := by
+        symm; refine Finset.sum_subset hsub fun x _ hx => ?_
+        have hnot : ¬isCorner3 x := by simpa [isCorner3] using hx
+        simp [outer3, hv_supp x hnot]
+      rw [hsum, Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
+        Finset.sum_singleton, hpar0, hpar1, hpar2]
       have hsq : ∀ z : ℂ, (z * star z).re = ‖z‖ ^ 2 := fun z => by
         rw [mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
-      simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, hsq]
+      simp only [outer3, Matrix.of_apply, one_mul, neg_mul, Complex.add_re, Complex.neg_re, hsq]
       dsimp only [l0, l1, l2]; ring
     dsimp only [R0]
     rw [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re, hS0_ZZZ, htr_ov]
@@ -773,33 +808,24 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     have hc2 : c_bit2_def R0 = -(v q0_3 * star (v q1_3)) := by
       dsimp only [c_bit2_def, R0]
       simp only [Matrix.sub_apply, S0_corner, outer3, Matrix.of_apply]
-      have h01' : q0_3 ≠ q1_3 := h01
-      have hnot : ¬isCorner3 q011_jsp ∧ ¬isCorner3 q100_jsp ∧ ¬isCorner3 q101_jsp ∧
-          ¬isCorner3 q110_jsp ∧ ¬isCorner3 q111_jsp := by
-        refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-        · simp only [isCorner3, not_or]; refine ⟨?_, ?_, ?_⟩ <;> (intro h;
-            first | (have := congr_fun h 0; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-                  | (have := congr_fun h 1; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-                  | (have := congr_fun h 2; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this))
-      rw [hv_supp q011_jsp hnot.1, hv_supp q100_jsp hnot.2.1, hv_supp q110_jsp hnot.2.2.2.1]
-      have hne1 : q2_3 ≠ q011_jsp := fun h => hnot.1 (h ▸ Or.inr (Or.inr rfl))
-      have hne2 : q100_jsp ≠ q101_jsp := fun h => by have := congr_fun h 2; simp [q100_jsp, q101_jsp] at this
-      have hne3 : q110_jsp ≠ q111_jsp := fun h => by have := congr_fun h 2; simp [q110_jsp, q111_jsp] at this
-      simp [h01', hne1, hne2, hne3]
+      have hnot1 : ¬isCorner3 q011_jsp := by decide
+      have hnot2 : ¬isCorner3 q100_jsp := by decide
+      have hnot3 : ¬isCorner3 q110_jsp := by decide
+      rw [hv_supp q011_jsp hnot1, hv_supp q100_jsp hnot2, hv_supp q110_jsp hnot3]
+      have hne1 : q2_3 ≠ q011_jsp := by decide
+      have hne2 : q100_jsp ≠ q101_jsp := by decide
+      have hne3 : q110_jsp ≠ q111_jsp := by decide
+      simp [h01, hne1, hne2, hne3]
     have hc1 : c_bit1_def R0 = -(v q0_3 * star (v q2_3)) := by
       dsimp only [c_bit1_def, R0]
       simp only [Matrix.sub_apply, S0_corner, outer3, Matrix.of_apply]
-      have hnot : ¬isCorner3 q011_jsp ∧ ¬isCorner3 q100_jsp ∧ ¬isCorner3 q101_jsp ∧
-          ¬isCorner3 q110_jsp ∧ ¬isCorner3 q111_jsp := by
-        refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-        · simp only [isCorner3, not_or]; refine ⟨?_, ?_, ?_⟩ <;> (intro h;
-            first | (have := congr_fun h 0; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-                  | (have := congr_fun h 1; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-                  | (have := congr_fun h 2; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this))
-      rw [hv_supp q011_jsp hnot.1, hv_supp q100_jsp hnot.2.1, hv_supp q101_jsp hnot.2.2.1]
-      have hne1 : q1_3 ≠ q011_jsp := fun h => hnot.1 (h ▸ Or.inr (Or.inl rfl))
-      have hne2 : q100_jsp ≠ q110_jsp := fun h => by have := congr_fun h 1; simp [q100_jsp, q110_jsp] at this
-      have hne3 : q101_jsp ≠ q111_jsp := fun h => by have := congr_fun h 1; simp [q101_jsp, q111_jsp] at this
+      have hnot1 : ¬isCorner3 q011_jsp := by decide
+      have hnot2 : ¬isCorner3 q100_jsp := by decide
+      have hnot3 : ¬isCorner3 q101_jsp := by decide
+      rw [hv_supp q011_jsp hnot1, hv_supp q100_jsp hnot2, hv_supp q101_jsp hnot3]
+      have hne1 : q1_3 ≠ q011_jsp := by decide
+      have hne2 : q100_jsp ≠ q110_jsp := by decide
+      have hne3 : q101_jsp ≠ q111_jsp := by decide
       simp [h02, hne1, hne2, hne3]
     have hsum4 : L3_vec R0 uZZX_jsp ^ 2 + L3_vec R0 uZZY_jsp ^ 2 +
         L3_vec R0 uZXZ_jsp ^ 2 + L3_vec R0 uZYZ_jsp ^ 2 = 4 * (l0 * (1 - l0)) := by
@@ -815,16 +841,16 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     have hc2 : c_bit2_def S0_corner = 0 := by
       dsimp only [c_bit2_def, S0_corner]
       simp only [Matrix.of_apply]
-      have hne1 : q2_3 ≠ q011_jsp := fun h => by have := congr_fun h 2; simp [q2_3, q0_3, q011_jsp] at this
-      have hne2 : q100_jsp ≠ q101_jsp := fun h => by have := congr_fun h 2; simp [q100_jsp, q101_jsp] at this
-      have hne3 : q110_jsp ≠ q111_jsp := fun h => by have := congr_fun h 2; simp [q110_jsp, q111_jsp] at this
+      have hne1 : q2_3 ≠ q011_jsp := by decide
+      have hne2 : q100_jsp ≠ q101_jsp := by decide
+      have hne3 : q110_jsp ≠ q111_jsp := by decide
       simp [h01, hne1, hne2, hne3]
     have hc1 : c_bit1_def S0_corner = 0 := by
       dsimp only [c_bit1_def, S0_corner]
       simp only [Matrix.of_apply]
-      have hne1 : q1_3 ≠ q011_jsp := fun h => by have := congr_fun h 1; simp [q1_3, q0_3, q011_jsp] at this
-      have hne2 : q100_jsp ≠ q110_jsp := fun h => by have := congr_fun h 1; simp [q100_jsp, q110_jsp] at this
-      have hne3 : q101_jsp ≠ q111_jsp := fun h => by have := congr_fun h 1; simp [q101_jsp, q111_jsp] at this
+      have hne1 : q1_3 ≠ q011_jsp := by decide
+      have hne2 : q100_jsp ≠ q110_jsp := by decide
+      have hne3 : q101_jsp ≠ q111_jsp := by decide
       simp [h02, hne1, hne2, hne3]
     rw [hc2, norm_zero] at h2; rw [hc1, norm_zero] at h1
     refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg (L3_vec S0_corner uZZX_jsp),

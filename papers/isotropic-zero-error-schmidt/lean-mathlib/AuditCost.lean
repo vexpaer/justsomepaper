@@ -56,6 +56,7 @@ import SingleSiteNonattainmentCore
 import SingleSiteNonattainmentRank23
 import SingleSiteNonattainmentTransfer
 import GramFactorTwirlCore
+import GramFactorCertCore
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -641,3 +642,11 @@ import GramFactorTwirlCore
 #print axioms IsotropicZeroErrorSchmidt.GramFactorTwirlCore.gramFactor_mixture_isSchmidtNumberLe_five
 #print axioms IsotropicZeroErrorSchmidt.GramFactorTwirlCore.coherenceKernel_fw_gt_five_of_parity
 #print axioms IsotropicZeroErrorSchmidt.GramFactorTwirlCore.coherenceKernel_dephasing_mono_fw
+
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.treeToList_nodup_injective
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.gramMomentsTree_D_eq
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.gramMomentsTree_walsh_eq
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.cardSumsTree_eq
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.perm_avg_walshMoment_eq
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.gramFactor_box_isSchmidtNumberLe_five
+#print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.gramFactor_box_exact_five_and_fw_gt_five

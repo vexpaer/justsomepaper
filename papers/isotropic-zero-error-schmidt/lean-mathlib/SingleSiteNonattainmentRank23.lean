@@ -455,7 +455,13 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
   simp [Fin.sum_univ_three] at ht1 ht2 ht3
   have hr2_le : r2 ≤ z ^ 2 := by
     have hr2_nn : 0 ≤ r2 := by dsimp only [r2]; positivity
-    have hsum : 2 * r2 * r2 ≤ 2 * z ^ 2 * r2 := by dsimp only [r2] at *; linarith
+    have hsum : 2 * r2 * r2 ≤ 2 * z ^ 2 * r2 := by
+      calc 2 * r2 * r2
+          = r2 * (‖b‖ ^ 2 + ‖cv‖ ^ 2) + r2 * (‖a‖ ^ 2 + ‖cv‖ ^ 2) + r2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
+            dsimp only [r2]; ring
+        _ ≤ z ^ 2 * (‖b‖ ^ 2 + ‖cv‖ ^ 2) + z ^ 2 * (‖a‖ ^ 2 + ‖cv‖ ^ 2) + z ^ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
+            linarith
+        _ = 2 * z ^ 2 * r2 := by dsimp only [r2]; ring
     rcases eq_or_lt_of_le hr2_nn with h0 | hpos
     · rw [← h0]; exact sq_nonneg z
     · nlinarith
@@ -746,6 +752,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
 /-! ## Section 3: Unconditional Contradiction for the (2, 3) Rank Split -/
 
 set_option maxHeartbeats 2000000 in
+set_option linter.constructorNameAsVariable false in
 /-- **Section 3 unconditional `(2, 3)` nonattainment theorem**:
 For any rank-2 orthogonal projector `R` and rank-3 orthogonal projector `S` on three qubits
 (in the aligned sorted 1-qubit basis of `S` with `m₀ ≥ m₁ ≥ m₂ ≥ 0`) with spin-flip operator norm
@@ -1112,17 +1119,23 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         have hA : (((1 - S0_corner) * S * R)ᴴ * ((1 - S0_corner) * S * R)).trace =
             (R * (((1 - S0_corner) * S)ᴴ * ((1 - S0_corner) * S))).trace := by
           rw [Matrix.conjTranspose_mul, hRH, Matrix.trace_mul_cycle]
-          have h1 : (1 - S0_corner) * S * R * (R * ((1 - S0_corner) * S)ᴴ) =
-              ((1 - S0_corner) * S * (R * R)) * ((1 - S0_corner) * S)ᴴ := by
-            simp only [Matrix.mul_assoc]
-          rw [h1, hR2, Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+          have h1 : (1 - S0_corner) * S * R * R * ((1 - S0_corner) * S)ᴴ =
+              (1 - S0_corner) * S * R * ((1 - S0_corner) * S)ᴴ := by
+            calc (1 - S0_corner) * S * R * R * ((1 - S0_corner) * S)ᴴ
+                = (1 - S0_corner) * S * (R * R) * ((1 - S0_corner) * S)ᴴ := by
+                  simp only [Matrix.mul_assoc]
+              _ = (1 - S0_corner) * S * R * ((1 - S0_corner) * S)ᴴ := by rw [hR2]
+          rw [h1, Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
         have hB : (((1 - S0_corner) * S * (1 - R))ᴴ * ((1 - S0_corner) * S * (1 - R))).trace =
             ((1 - R) * (((1 - S0_corner) * S)ᴴ * ((1 - S0_corner) * S))).trace := by
           rw [Matrix.conjTranspose_mul, h1RH, Matrix.trace_mul_cycle]
-          have h1 : (1 - S0_corner) * S * (1 - R) * ((1 - R) * ((1 - S0_corner) * S)ᴴ) =
-              ((1 - S0_corner) * S * ((1 - R) * (1 - R))) * ((1 - S0_corner) * S)ᴴ := by
-            simp only [Matrix.mul_assoc]
-          rw [h1, h1R2, Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+          have h1 : (1 - S0_corner) * S * (1 - R) * (1 - R) * ((1 - S0_corner) * S)ᴴ =
+              (1 - S0_corner) * S * (1 - R) * ((1 - S0_corner) * S)ᴴ := by
+            calc (1 - S0_corner) * S * (1 - R) * (1 - R) * ((1 - S0_corner) * S)ᴴ
+                = (1 - S0_corner) * S * ((1 - R) * (1 - R)) * ((1 - S0_corner) * S)ᴴ := by
+                  simp only [Matrix.mul_assoc]
+              _ = (1 - S0_corner) * S * (1 - R) * ((1 - S0_corner) * S)ᴴ := by rw [h1R2]
+          rw [h1, Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
         rw [hA, hB, ← Complex.add_re, ← Matrix.trace_add, ← Matrix.add_mul, add_sub_cancel,
           Matrix.one_mul]
       rw [← Matrix.mul_assoc]; linarith
@@ -1327,7 +1340,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       simp only [v, wvec, ↓reduceIte, h01.symm, h02.symm, h12.symm, star_div₀, w0, w1, w2,
         star_star]
       simp only [Complex.star_def, Complex.conj_ofReal]
-      fin_cases i <;> · dsimp only [a0, a1, a2, b0, b1, b2]; ring
+      fin_cases i <;> · simp only [Fin.zero_eta, Fin.mk_one]; dsimp only [a0, a1, a2, b0, b1, b2]; ring
     · intro x _ hx
       have hnot : ¬isCorner3 x := by simpa [isCorner3] using hx
       simp [hv_supp x hnot]
@@ -1345,7 +1358,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
   have ⟨hS0H, hS0_2, hS0_tr⟩ := S0_props
   have hR0H : R0ᴴ = R0 := by
     dsimp only [R0]; rw [Matrix.conjTranspose_sub, hS0H]
-    congr 1; ext x y; simp only [outer3, Matrix.conjTranspose_apply, Matrix.of_apply, star_mul, star_star]; ring
+    congr 1; ext x y; simp only [outer3, Matrix.conjTranspose_apply, Matrix.of_apply, star_mul, star_star]
   have hS0_ov : S0_corner * outer3 v = outer3 v := by
     ext x y
     simp only [Matrix.mul_apply, S0_corner, outer3, Matrix.of_apply]
@@ -1358,7 +1371,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
   have hov_S0 : outer3 v * S0_corner = outer3 v := by
     have h := congr_arg Matrix.conjTranspose hS0_ov
     have hovH : (outer3 v)ᴴ = outer3 v := by
-      ext x y; simp only [outer3, Matrix.conjTranspose_apply, Matrix.of_apply, star_mul, star_star]; ring
+      ext x y; simp only [outer3, Matrix.conjTranspose_apply, Matrix.of_apply, star_mul, star_star]
     rw [Matrix.conjTranspose_mul, hS0H, hovH] at h
     exact h
   have hov_2 : outer3 v * outer3 v = outer3 v := by
@@ -1395,11 +1408,11 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
     have h1S0_H : (1 - S0_corner)ᴴ = 1 - S0_corner := by
       rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hS0H]
     have h1S0_2 : (1 - S0_corner) * (1 - S0_corner) = 1 - S0_corner := by
-      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS0_2]
+      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS0_2]
       abel
     rw [h1S0_H]
     have h1 : (R - R0) * (R - R0) = R + R0 - R * R0 - R0 * R := by
-      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, hR2, hR0_2]; abel
+      rw [Matrix.sub_mul, Matrix.mul_sub R R R0, Matrix.mul_sub R0 R R0, hR2, hR0_2]; abel
     have h2 : R * (1 - S0_corner) * ((1 - S0_corner) * R) =
         R * ((1 - S0_corner) * (1 - S0_corner)) * R := by simp only [Matrix.mul_assoc]
     rw [h1, h2, h1S0_2, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_add, hR_tr, hR0_tr,
@@ -1412,7 +1425,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
     have h1S0_H : (1 - S0_corner)ᴴ = 1 - S0_corner := by
       rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hS0H]
     have h1S0_2 : (1 - S0_corner) * (1 - S0_corner) = 1 - S0_corner := by
-      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS0_2]
+      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS0_2]
       abel
     rw [h1S0_H]
     have h1 : (S - S0_corner) * (S - S0_corner) = S + S0_corner - S * S0_corner - S0_corner * S := by
@@ -1481,7 +1494,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       exact h
     have hs_ub : Real.sqrt (L3_distSq R S a_ssn) ≤ 2292 / 10 ^ 5 := by
       have h1 : L3_distSq R S a_ssn ≤ (2292 / 10 ^ 5 : ℝ) ^ 2 := by
-        unfold eps_ssn p_rw b_rw c_rw at hdist_ub ⊢; linarith
+        unfold eps_ssn p_rw b_rw c_rw at hdist_ub; linarith
       calc Real.sqrt (L3_distSq R S a_ssn) ≤ Real.sqrt ((2292 / 10 ^ 5 : ℝ) ^ 2) :=
             Real.sqrt_le_sqrt h1
         _ = 2292 / 10 ^ 5 := Real.sqrt_sq (by norm_num)
@@ -1508,7 +1521,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
           ≤ Real.sqrt ((4 * (4207 / 10 ^ 5 : ℝ)) ^ 2) := Real.sqrt_le_sqrt (by linarith)
         _ = 4 * (4207 / 10 ^ 5) := Real.sqrt_sq (by norm_num)
     have ha_val : a_ssn = 89 / 259 := sec1_slack_identities.1.1
-    rw [ha_val] at hsplit2 ⊢
+    rw [ha_val] at hsplit1 hsplit2 hs_ub ⊢
     linarith
   -- Contradiction against sec3_cube_corner_complement_lower_bound:
   have ha_le1 : a_ssn ≤ 1 := by linarith [sec1_slack_identities.1.2.2.2.2.2.1]
@@ -1516,7 +1529,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
   have ha_nn : 0 ≤ a_ssn := le_of_lt (sec1_slack_identities.1).2.2.2.2.1
   have hlt_sq : L3_distSq R0 S0_corner a_ssn < a_ssn ^ 2 := by
     have h := pow_lt_pow_left₀ hq2_ub (Real.sqrt_nonneg _) (by norm_num : 2 ≠ 0)
-    rwa [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)] at h
+    rwa [Real.sq_sqrt (show 0 ≤ L3_distSq R0 S0_corner a_ssn from Finset.sum_nonneg fun _ _ => sq_nonneg _)] at h
   linarith
 
 end IsotropicZeroErrorSchmidt.SingleSiteNonattainment

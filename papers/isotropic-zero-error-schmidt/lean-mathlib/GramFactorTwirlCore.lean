@@ -318,7 +318,7 @@ private lemma cliffC_conj_pauli1_00 : cliffC * pauli1 0 0 * cliffCᴴ = pauli1 0
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
       invSqrt2C_conj]
-     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
+     ring_nf; simp [invSqrt2C_sq]; first | done | ring)
 
 private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1 0 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -326,7 +326,7 @@ private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
       invSqrt2C_conj, h11]
-     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
+     ring_nf; simp [invSqrt2C_sq]; first | done | ring)
 
 private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.I • pauli1 1 1 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -334,7 +334,7 @@ private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
       sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
-     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
+     ring_nf; first | done | (simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Complex.I) • pauli1 0 1 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -342,7 +342,7 @@ private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Comple
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
       sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
-     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
+     ring_nf; first | done | (simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma pureState_vecOfMat_smul_unit (c : ℂ) (hc : c * star c = 1)
     (M : Matrix (ZMod 2) (ZMod 2) ℂ) :
@@ -530,11 +530,12 @@ private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
     simp_rw [hfactor m]
     exact singleQubitTwirl_step1_aux (K m) p q a b
   simp_rw [hinner]
+  simp_rw [Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun v _ => ?_
-  rw [← Finset.sum_mul, ← mul_assoc]
+  rw [← Finset.mul_sum, ← Finset.sum_mul, ← mul_assoc]
   congr 1
   have h := congr_fun (congr_fun (cliffPow_twirl_bellProj1 u v) p) q
   simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at h
@@ -1096,18 +1097,17 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun v _ => ?_
   have hite : ∀ T : Finset (Fin n),
-      (((2 : ℝ) ^ n)⁻¹ : ℂ) *
-        ((if pauliSupp u v = T then (∑ a : G2 n, pauliSign a v * P (a + u) a) ^ 2 else 0 : ℝ) : ℂ) *
+      Complex.ofReal ((2 : ℝ) ^ n)⁻¹ *
+        Complex.ofReal (if pauliSupp u v = T then (∑ a : G2 n, pauliSign a v * P (a + u) a) ^ 2 else 0) *
         bellSupportOp T p q =
       if pauliSupp u v = T then
         bellSupportOp (pauliSupp u v) p q *
-          (((((2 : ℝ) ^ n)⁻¹ * (∑ a : G2 n, pauliSign a v * P (a + u) a) ^ 2 : ℝ)) : ℂ)
+          (Complex.ofReal ((2 : ℝ) ^ n)⁻¹ * Complex.ofReal ((∑ a : G2 n, pauliSign a v * P (a + u) a) ^ 2))
       else 0 := fun T => by
     split_ifs with h
-    · rw [h]; push_cast; ring
+    · rw [h]; ring
     · simp
-  rw [Finset.sum_congr rfl (fun T _ => hite T)]
-  rw [Finset.sum_ite_eq]
+  rw [Finset.sum_congr rfl (fun T _ => hite T), Finset.sum_ite_eq]
   exact if_pos (Finset.mem_univ _)
 
 /-- Master Gram-factor mixture theorem: any nonnegative mixture of normalized

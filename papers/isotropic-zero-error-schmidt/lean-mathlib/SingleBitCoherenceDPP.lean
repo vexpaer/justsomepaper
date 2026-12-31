@@ -176,29 +176,40 @@ private lemma poly_sum_coeff {ι : Type*} (s : Finset ι) (f : ι → Polynomial
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
   induction s using Finset.cons_induction with
   | empty => simp
-  | cons a s ha ih => simp [Finset.sum_cons, ih]
+  | cons a s ha _ih => simp [Finset.sum_cons]
+
+private lemma sum_poly_coeffs {ι : Type*} (s : Finset ι) (w : ι → ℂ) (a : ι → Fin 5 → ℂ) :
+    (∑ f ∈ s, Polynomial.C (w f) * ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (a f i))).coeff 1 =
+      ∑ f ∈ s, w f * ∑ i : Fin 5, a f i ∧
+    2 * (∑ f ∈ s, Polynomial.C (w f) * ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (a f i))).coeff 2 =
+      ∑ f ∈ s, w f * ((∑ i : Fin 5, a f i) ^ 2 - ∑ i : Fin 5, a f i ^ 2) := by
+  constructor
+  · rw [poly_sum_coeff]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (a f)).2.1]
+  · rw [poly_sum_coeff, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm (2 : ℂ), mul_assoc,
+      (prod_one_add_X_coeffs (a f)).2.2]
 
 private lemma dpp_complex_coeff1 (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (g : Q4 → ℝ) :
     (Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V).trace =
-      ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (g (f i) : ℂ) := by
-  have h1 := (det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V)).2.1
-  have h2 := congrArg (fun p : Polynomial ℂ => p.coeff 1) (dpp_det_poly_eq V hVV g)
-  rw [← h1, h2, poly_sum_coeff]
-  refine Finset.sum_congr rfl fun f _ => ?_
-  rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (fun i => (g (f i) : ℂ))).2.1]
+      ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (g (f i) : ℂ) :=
+  ((det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V)).2.1).symm.trans
+    ((congrArg (fun p : Polynomial ℂ => p.coeff 1) (dpp_det_poly_eq V hVV g)).trans
+      (sum_poly_coeffs Finset.univ (fun f => ((dppWeight V f : ℝ) : ℂ))
+        (fun f i => (g (f i) : ℂ))).1)
 
 private lemma dpp_complex_coeff2 (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (h : Q4 → ℝ) :
     (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V).trace ^ 2 -
       ((Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V) *
         (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).trace =
       ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
-        ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
-  have h1 := (det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).2.2
-  have h2 := congrArg (fun p : Polynomial ℂ => 2 * p.coeff 2) (dpp_det_poly_eq V hVV h)
-  rw [← h1, h2, poly_sum_coeff, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun f _ => ?_
-  rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm (2 : ℂ), mul_assoc,
-    (prod_one_add_X_coeffs (fun i => (h (f i) : ℂ))).2.2]
+        ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) :=
+  ((det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).2.2).symm.trans
+    ((congrArg (fun p : Polynomial ℂ => 2 * p.coeff 2) (dpp_det_poly_eq V hVV h)).trans
+      (sum_poly_coeffs Finset.univ (fun f => ((dppWeight V f : ℝ) : ℂ))
+        (fun f i => (h (f i) : ℂ))).2)
 
 private lemma dpp_complex_second_moment (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (h : Q4 → ℝ) :
     ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =

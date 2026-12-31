@@ -978,8 +978,10 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
     linarith [htrSH, htop, hsplit_tr, hA, hB, hC]
   have htop_nn : 0 ≤ ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - lam3) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (by linarith [(hSdiag_01 x).2]) ?_
-    rcases (Finset.mem_filter.mp hx).2 with rfl | rfl | rfl <;>
-      · simp [H_ev, lam3, q0_3, q1_3, q2_3]; linarith
+    rcases (Finset.mem_filter.mp hx).2 with rfl | rfl | rfl
+    · simp [H_ev, lam3, q0_3]; linarith
+    · simp [H_ev, lam3, q1_3, q0_3]; linarith
+    · simp [H_ev, lam3, q2_3, q0_3]
   have hbot_nn : 0 ≤ ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (hSdiag_01 x).1 ?_
     have hnot : ¬isCorner3 x := (Finset.mem_filter.mp hx).2

@@ -774,6 +774,7 @@ theorem sec1_slack_identities :
     unfold M_rw C2_ssn K_rw p_rw b_rw c_rw at *
     nlinarith
 
+set_option maxHeartbeats 600000 in
 /-- **Section 1 matrix-level leakage bound Eq. (3)**:
 For orthogonal projectors `R, S` on three qubits of ranks `r, s` with `t² = ‖(I - S) R‖_F²` and
 principal-cosine bound `‖spinFlip3(S) S v‖₂ ≤ z ‖v‖₂`:
@@ -1546,7 +1547,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have hall : ∀ k : Fin 3, w k ≠ 0 := by
             have heq := Finset.eq_of_subset_of_card_le
               (Finset.filter_subset (fun j : Fin 3 => w j ≠ 0) Finset.univ)
-              (by rw [h3, Finset.card_fin])
+              (by unfold pauliWeight3 at h3; rw [h3, Finset.card_fin])
             intro k
             have hk : k ∈ Finset.univ.filter (fun j : Fin 3 => w j ≠ 0) := by
               rw [heq]; exact Finset.mem_univ k
@@ -1566,7 +1567,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             have heqZ : pureToW3 (fun _ => 2) = Z3 := rfl
             simp only [heqZ, ↓reduceIte, hL3_R0_val, mul_one]
             rw [Complex.sq_norm, Complex.normSq_apply]
-            simp [L3_vec, heqZ, him]
+            rw [heqZ] at him
+            simp [L3_vec, heqZ, him]; ring
           · have hneZ : pureToW3 u ≠ Z3 := fun h => hu (funext fun k => by
               have hk := congr_fun h k
               exact Fin.succ_injective _ hk)
@@ -1574,7 +1576,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             rw [pauli3_norm_sq_eq_re_sq _ S hSH]; rfl
     have hq2 : L3_distSq S R0 a_ssn ≤ (467 / 10 ^ 4 : ℝ) ^ 2 := by
       have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hL3_R0 2
-      rwa [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)] at h
+      have hnn : 0 ≤ L3_distSq S R0 a_ssn := Finset.sum_nonneg fun _ _ => sq_nonneg _
+      rwa [Real.sq_sqrt hnn] at h
     have h8e : 8 * hsNormSq3 E_mat ≤ 16 * (eps_ssn / C1_ssn) + (467 / 10 ^ 4 : ℝ) ^ 2 := by
       linarith [hpar, hE_sum, hs2_ub, hz2_ub, hq2]
     unfold eps_ssn C1_ssn p_rw b_rw at h8e
@@ -1724,11 +1727,10 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         · intro h; exact absurd (Finset.mem_univ q0_3) h
       rw [hmv S1_perp, hmv (1 - S), hmv E_mat]
       have h1S : (1 - S) (e_flip k) q0_3 = -S (e_flip k) q0_3 := by
-        simp [Matrix.sub_apply, Matrix.one_apply, hne]
+        simp [Matrix.sub_apply, hne]
       rw [h1S]
       have hS := congr_fun (congr_fun hS_decomp (e_flip k)) q0_3
-      simp only [Matrix.add_apply] at hS
-      rw [hdiag_off (e_flip k) q0_3 hne] at hS
+      rw [Matrix.add_apply, hdiag_off (e_flip k) q0_3 hne, zero_add, Matrix.add_apply] at hS
       linear_combination -hS
     have hinj : Function.Injective e_flip := fun k₁ k₂ h => by
       by_contra hne
@@ -1763,18 +1765,20 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         rw [hcol]
         unfold hsNormSq3
         refine Finset.sum_le_sum fun x _ =>
-          Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ q0_3)
-      linarith
+          Finset.single_le_sum (f := fun y : Q3 => ‖E_mat x y‖ ^ 2)
+            (fun _ _ => sq_nonneg _) (Finset.mem_univ q0_3)
+      linarith [h1, h2]
     have htri := vecNormSq_add_le u1 u2
     have hrt_u1 : Real.sqrt (vecNormSq u1) ≤ 404 / 10 ^ 4 :=
       le_trans (Real.sqrt_le_sqrt hu1) hρ_ub
     have hrt_u2 : Real.sqrt (vecNormSq u2) ≤ 265 / 10 ^ 4 :=
       le_trans (Real.sqrt_le_sqrt hu2) he_rt
-    have hrt_sum : Real.sqrt (vecNormSq (u1 + u2)) ≤ 404 / 10 ^ 4 + 265 / 10 ^ 4 := by linarith
+    have hrt_sum : Real.sqrt (vecNormSq (u1 + u2)) ≤ 404 / 10 ^ 4 + 265 / 10 ^ 4 := by
+      linarith [htri, hrt_u1, hrt_u2]
     have hsq : vecNormSq (u1 + u2) ≤ (404 / 10 ^ 4 + 265 / 10 ^ 4 : ℝ) ^ 2 := by
       have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hrt_sum 2
       rwa [Real.sq_sqrt (vecNormSq_nonneg _)] at h
-    linarith
+    linarith [hsub, hsq]
   have hS1p_hs : hsNormSq3 S1_perp = 8 * ∑ k : Fin 3, ‖(S1_perp.mulVec e0) (e_flip k)‖ ^ 2 := by
     have hnorm_k : ∀ k : Fin 3, ‖(S1_perp.mulVec e0) (e_flip k)‖ ^ 2 =
         (‖(pauli3 (oneBodyWord k 1) * S).trace‖ ^ 2 +
@@ -1876,7 +1880,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       intro w
       rw [Matrix.mul_add, Matrix.trace_add]
       by_cases h01 : pauliWeight3 w = 0 ∨ pauliWeight3 w = 1
-      · rw [hE_trace w, if_pos h01]; simp
+      · simp [hE_trace w, h01]
       · have hS1p_0 : (pauli3 w * S1_perp).trace = 0 := by
           dsimp only [S1_perp]
           rw [Matrix.mul_smul, Matrix.trace_smul, Matrix.mul_sum, Matrix.trace_sum, smul_eq_mul]
@@ -1900,7 +1904,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           rw [h0, mul_zero]
         rw [hS1p_0]; simp
     simp_rw [hpt, Finset.sum_add_distrib] at hpar
-    linarith
+    linarith [hpar, hpar1, hpar2]
   have hoff_ub : ∑ x : Q3, ∑ y : Q3, (if x = y then (0 : ℝ) else ‖S x y‖ ^ 2) < 366 / 10 ^ 4 := by
     have hle : ∑ x : Q3, ∑ y : Q3, (if x = y then (0 : ℝ) else ‖S x y‖ ^ 2) ≤
         hsNormSq3 (S1_perp + E_mat) := by
@@ -1910,8 +1914,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       · simp [hxy, sq_nonneg]
       · simp only [hxy, ↓reduceIte]
         have hS := congr_fun (congr_fun hS_decomp x) y
-        simp only [Matrix.add_apply] at hS
-        rw [hdiag_off x y hxy, zero_add] at hS
+        rw [Matrix.add_apply, hdiag_off x y hxy, zero_add] at hS
         rw [hS]; exact le_rfl
     have hL : 8 * (404 / 10 ^ 4 + 265 / 10 ^ 4 : ℝ) ^ 2 + (265 / 10 ^ 4 : ℝ) ^ 2 < 366 / 10 ^ 4 := by
       norm_num
@@ -2021,7 +2024,9 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           rw [htr]; simp
         rw [hR0Z, mul_one]; rfl
       rw [hterm]
-      exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ _)
+      exact Finset.single_le_sum
+        (f := fun u : W3Pure => (L3_vec S u - a_ssn * L3_vec R0 u) ^ 2)
+        (fun _ _ => sq_nonneg _) (Finset.mem_univ (fun _ => 2))
     calc |((pauli3 Z3 * S).trace).re - a_ssn|
         = Real.sqrt ((((pauli3 Z3 * S).trace).re - a_ssn) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
       _ ≤ Real.sqrt (L3_distSq S R0 a_ssn) := Real.sqrt_le_sqrt hsq
@@ -2038,11 +2043,11 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             abs_add_le _ _
         _ = |((pauli3 Z3 * S).trace).re - (n_int : ℝ)| + |((pauli3 Z3 * S).trace).re - a_ssn| := by
             rw [abs_neg]
-    linarith
+    linarith [htri, hrnd_err, hoff_ub, hZ3_close]
   have ha_val : a_ssn = 89 / 259 := sec1_slack_identities.1.1
   rw [ha_val, abs_lt] at hn_close
-  have hn_pos : (0 : ℤ) < n_int := by exact_mod_cast (by linarith : (0 : ℝ) < (n_int : ℝ))
-  have hn_lt1 : n_int < (1 : ℤ) := by exact_mod_cast (by linarith : (n_int : ℝ) < (1 : ℝ))
+  have hn_pos : (0 : ℤ) < n_int := by exact_mod_cast (by linarith [hn_close.1] : (0 : ℝ) < (n_int : ℝ))
+  have hn_lt1 : n_int < (1 : ℤ) := by exact_mod_cast (by linarith [hn_close.2] : (n_int : ℝ) < (1 : ℝ))
   omega
 
 end IsotropicZeroErrorSchmidt.SingleSiteNonattainment

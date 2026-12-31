@@ -350,23 +350,34 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
         Finset.sum_congr rfl fun x _ => by
           rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
       rw [h1]
-      simp only [star_sum, star_mul, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
+      have h1' : ∑ x : Q3, star (∑ k : Fin 3, d k * w k x) * ∑ k : Fin 3, d k * w k x =
+          ∑ k₁ : Fin 3, ∑ k₂ : Fin 3, (star (d k₁) * d k₂) * ∑ x : Q3, star (w k₁ x) * w k₂ x := by
+        calc ∑ x : Q3, star (∑ k : Fin 3, d k * w k x) * ∑ k : Fin 3, d k * w k x
+            = ∑ x : Q3, ∑ k₁ : Fin 3, ∑ k₂ : Fin 3, star (d k₁) * d k₂ * (star (w k₁ x) * w k₂ x) := by
+              refine Finset.sum_congr rfl fun x _ => ?_
+              rw [star_sum, Finset.sum_mul]
+              refine Finset.sum_congr rfl fun k₁ _ => ?_
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun k₂ _ => ?_
+              rw [star_mul]; ring
+          _ = ∑ k₁ : Fin 3, ∑ x : Q3, ∑ k₂ : Fin 3, star (d k₁) * d k₂ * (star (w k₁ x) * w k₂ x) :=
+              Finset.sum_comm
+          _ = ∑ k₁ : Fin 3, ∑ k₂ : Fin 3, ∑ x : Q3, star (d k₁) * d k₂ * (star (w k₁ x) * w k₂ x) :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          _ = ∑ k₁ : Fin 3, ∑ k₂ : Fin 3, (star (d k₁) * d k₂) * ∑ x : Q3, star (w k₁ x) * w k₂ x :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => (Finset.mul_sum _ _ _).symm
+      rw [h1']
       refine Finset.sum_congr rfl fun k₁ _ => ?_
-      rw [Finset.sum_comm]
-      have h2 : ∑ k₂ : Fin 3, ∑ x : Q3, star (d k₁) * star (w k₁ x) * (d k₂ * w k₂ x) =
-          ∑ k₂ : Fin 3, (star (d k₁) * d k₂) * (∑ x : Q3, star (w k₁ x) * w k₂ x) := by
-        refine Finset.sum_congr rfl fun k₂ _ => ?_
-        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
-      rw [h2]; simp_rw [hw_orth]
+      simp_rw [hw_orth]
       rw [Finset.sum_eq_single k₁]
       · simp [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
       · intro k₂ _ hk; simp [Ne.symm hk]
       · intro h; exact absurd (Finset.mem_univ k₁) h
     have hre := congr_arg Complex.re hC
+    simp only [Complex.ofReal_re, Complex.re_sum] at hre
     have hnorm_d : ∀ k : Fin 3, ‖d k‖ ^ 2 = ‖∑ j : Fin 3, c j * B j k‖ ^ 2 := fun k => by
       dsimp only [d]; rw [norm_neg]
-    simpa [hnorm_d] using hre
+    simpa only [hnorm_d] using hre
   -- Apply `hop` to the 3 explicit orthogonal test vectors c1, c2, c3:
   let a := B 0 1
   let b := B 0 2
@@ -407,9 +418,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
   have ht1 := htest ![star b, star cv, 0] (by simp; ring)
   have ht2 := htest ![star a, 0, -star cv] (by simp; ring)
   have ht3 := htest ![0, star a, star b] (by simp; ring)
-  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.cons_val, norm_star, norm_neg, norm_zero, zero_pow (by norm_num : 2 ≠ 0),
-    add_zero, zero_add] at ht1 ht2 ht3
+  simp [Fin.sum_univ_three, norm_star] at ht1 ht2 ht3
   have hr2_le : r2 ≤ z ^ 2 := by
     have hr2_nn : 0 ≤ r2 := by dsimp only [r2]; positivity
     have hsum : 2 * r2 * r2 ≤ 2 * z ^ 2 * r2 := by dsimp only [r2] at *; linarith
@@ -517,8 +526,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
-          and_false, false_and, or_self, true_or, or_true, ↓reduceIte]
+      · simp only [h01, h01.symm, h02.symm, h12.symm, and_true,
+          and_false, or_self, true_or, or_true, ↓reduceIte]
         simp [pauli3, pureToW3, uZZX, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZZY : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
@@ -527,8 +536,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
-          and_false, false_and, ↓reduceIte]
+      · simp only [h01, h01.symm, h02.symm, h12.symm, and_true,
+          and_false, ↓reduceIte]
         simp [pauli3, pureToW3, uZZY, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZXZ : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
@@ -537,8 +546,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
-          and_false, false_and, or_self, true_or, or_true, ↓reduceIte]
+      · simp only [h02, h12, h01.symm, h02.symm, and_true,
+          and_false, or_self, true_or, or_true, ↓reduceIte]
         simp [pauli3, pureToW3, uZXZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZYZ : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
@@ -547,8 +556,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
-          and_false, false_and, ↓reduceIte]
+      · simp only [h02, h12, h01.symm, h02.symm, and_true,
+          and_false, ↓reduceIte]
         simp [pauli3, pureToW3, uZYZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hZZZ : L3_vec R0 uZZZ - a * L3_vec S0_corner uZZZ = a - 2 * l0 := by
     unfold L3_vec R0
@@ -565,7 +574,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     simp only [↓reduceIte, h01, h02, h12, h01.symm, h02.symm, h12.symm, zero_mul, add_zero,
       zero_add, one_mul, neg_mul]
     have hre_sq : ∀ z : ℂ, (z * star z).re = ‖z‖ ^ 2 := fun z => by
-      rw [mul_comm, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow, Complex.ofReal_re]
+      rw [mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
     simp only [Complex.sub_re, Complex.add_re, Complex.neg_re, Complex.one_re, hre_sq]
     dsimp only [l0, l1, l2] at hl_sum ⊢
     linarith
@@ -583,11 +592,11 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         hp_ZZX q1_3 q1_3 (by simp) (by simp), hp_ZZX q1_3 q2_3 (by simp) (by simp),
         hp_ZZX q2_3 q0_3 (by simp) (by simp), hp_ZZX q2_3 q1_3 (by simp) (by simp),
         hp_ZZX q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true, and_false,
-        false_and, or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
+      simp only [h01, h01.symm, h02.symm, h12.symm, and_true, and_false,
+        or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
       have hconj : (v q0_3 * star (v q1_3)).re = (star (v q0_3) * v q1_3).re := by
-        have h := Complex.conj_re (star (v q0_3) * v q1_3)
-        simpa [Complex.star_def, mul_comm] using h.symm
+        rw [← Complex.conj_re (star (v q0_3) * v q1_3)]
+        simp [Complex.star_def, mul_comm]
       simp only [Complex.sub_re, Complex.add_re, Complex.zero_re, mul_zero, sub_zero,
         mul_comm (v q1_3) (star (v q0_3)), hconj]
       ring
@@ -603,17 +612,13 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         hp_ZZY q1_3 q1_3 (by simp) (by simp), hp_ZZY q1_3 q2_3 (by simp) (by simp),
         hp_ZZY q2_3 q0_3 (by simp) (by simp), hp_ZZY q2_3 q1_3 (by simp) (by simp),
         hp_ZZY q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true, and_false,
-        false_and, ↓reduceIte, zero_mul, add_zero, zero_add]
+      simp only [h01, h01.symm, h02.symm, h12.symm, and_true, and_false,
+        ↓reduceIte, zero_mul, add_zero, zero_add]
       have him : (Complex.I * v q0_3 * star (v q1_3)).re = (star (v q0_3) * v q1_3).im := by
-        have h := Complex.conj_im (star (v q0_3) * v q1_3)
-        simp only [map_mul, Complex.star_def, RingHomCompTriple.comp_apply,
-          RingHom.id_apply] at h
-        rw [mul_assoc, Complex.mul_re, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_sub]
-        have h' : (v q0_3 * (starRingEnd ℂ) (v q1_3)).im = -((starRingEnd ℂ) (v q0_3) * v q1_3).im := by
-          have hc := Complex.conj_im ((starRingEnd ℂ) (v q0_3) * v q1_3)
-          simpa [map_mul, mul_comm] using hc
-        linarith
+        have h1 : Complex.I * v q0_3 * star (v q1_3) = Complex.I * star (star (v q0_3) * v q1_3) := by
+          simp only [star_mul, star_star]; ring
+        rw [h1, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.star_def, Complex.conj_im]
+        ring
       have him2 : (-Complex.I * v q1_3 * star (v q0_3)).re = (star (v q0_3) * v q1_3).im := by
         have h1 : -Complex.I * v q1_3 * star (v q0_3) = -(Complex.I * (star (v q0_3) * v q1_3)) := by
           ring
@@ -641,11 +646,11 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         hp_ZXZ q1_3 q1_3 (by simp) (by simp), hp_ZXZ q1_3 q2_3 (by simp) (by simp),
         hp_ZXZ q2_3 q0_3 (by simp) (by simp), hp_ZXZ q2_3 q1_3 (by simp) (by simp),
         hp_ZXZ q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true, and_false,
-        false_and, or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
+      simp only [h02, h12, h01.symm, h02.symm, and_true, and_false,
+        or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
       have hconj : (v q0_3 * star (v q2_3)).re = (star (v q0_3) * v q2_3).re := by
-        have h := Complex.conj_re (star (v q0_3) * v q2_3)
-        simpa [Complex.star_def, mul_comm] using h.symm
+        rw [← Complex.conj_re (star (v q0_3) * v q2_3)]
+        simp [Complex.star_def, mul_comm]
       simp only [Complex.sub_re, Complex.add_re, Complex.zero_re, mul_zero, sub_zero,
         mul_comm (v q2_3) (star (v q0_3)), hconj]
       ring
@@ -661,14 +666,13 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         hp_ZYZ q1_3 q1_3 (by simp) (by simp), hp_ZYZ q1_3 q2_3 (by simp) (by simp),
         hp_ZYZ q2_3 q0_3 (by simp) (by simp), hp_ZYZ q2_3 q1_3 (by simp) (by simp),
         hp_ZYZ q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true, and_false,
-        false_and, ↓reduceIte, zero_mul, add_zero, zero_add]
+      simp only [h02, h12, h01.symm, h02.symm, and_true, and_false,
+        ↓reduceIte, zero_mul, add_zero, zero_add]
       have him : (Complex.I * v q0_3 * star (v q2_3)).re = (star (v q0_3) * v q2_3).im := by
-        rw [mul_assoc, Complex.mul_re, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_sub]
-        have h' : (v q0_3 * (starRingEnd ℂ) (v q2_3)).im = -((starRingEnd ℂ) (v q0_3) * v q2_3).im := by
-          have hc := Complex.conj_im ((starRingEnd ℂ) (v q0_3) * v q2_3)
-          simpa [map_mul, mul_comm] using hc
-        linarith
+        have h1 : Complex.I * v q0_3 * star (v q2_3) = Complex.I * star (star (v q0_3) * v q2_3) := by
+          simp only [star_mul, star_star]; ring
+        rw [h1, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.star_def, Complex.conj_im]
+        ring
       have him2 : (-Complex.I * v q2_3 * star (v q0_3)).re = (star (v q0_3) * v q2_3).im := by
         have h1 : -Complex.I * v q2_3 * star (v q0_3) = -(Complex.I * (star (v q0_3) * v q2_3)) := by
           ring
@@ -769,11 +773,16 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         · left; exact hfun.trans (by rw [h])
         · right; left; exact hfun.trans (by rw [h])
         · right; right; exact hfun.trans (by rw [h])
-      · rintro ⟨k, rfl | rfl | rfl⟩ <;>
-        · unfold pauliWeight3 oneBodyWord
-          have hf : Finset.univ.filter (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k _ j ≠ 0) = {k} := by
-            ext j; by_cases hjk : j = k <;> simp [hjk]
+      · have hwt1 : ∀ (k : Fin 3) (a : Fin 4), a ≠ 0 → pauliWeight3 (oneBodyWord k a) = 1 := by
+          intro k a ha
+          unfold pauliWeight3 oneBodyWord
+          have hf : Finset.univ.filter (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k a j ≠ 0) = {k} := by
+            ext j; by_cases hjk : j = k <;> simp [hjk, ha]
           rw [hf]; simp
+        rintro ⟨k, rfl | rfl | rfl⟩
+        · exact hwt1 k 1 (by decide)
+        · exact hwt1 k 2 (by decide)
+        · exact hwt1 k 3 (by decide)
     unfold A_sec3
     rw [hfilt, Finset.sum_biUnion]
     · have hterm : ∀ k : Fin 3, ∑ w ∈ ({oneBodyWord k 1, oneBodyWord k 2, oneBodyWord k 3} : Finset W3),
@@ -791,6 +800,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         simp [m]
       simp_rw [hterm, Fin.sum_univ_three]
     · intro k₁ _ k₂ _ hne
+      dsimp only [Function.onFun]
       rw [Finset.disjoint_left]; intro w h1 h2
       simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2
       rcases h1 with rfl | rfl | rfl <;> rcases h2 with h | h | h <;>
@@ -829,10 +839,9 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         simpa [Matrix.conjTranspose_apply] using h'
       exact Complex.conj_eq_iff_im.mp hstar
     have hxx : (S x x).re ^ 2 ≤ (S x x).re := by
-      rw [hre]
       have h1 : (S x x).re ^ 2 = ‖S x x‖ ^ 2 := by
         rw [Complex.sq_norm, Complex.normSq_apply, him]; ring
-      rw [h1]
+      rw [h1, hre]
       exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x)
     constructor <;> nlinarith
   have hSdiag_sum : ∑ x : Q3, (S x x).re = 3 := by
@@ -856,7 +865,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
         by_cases hjk : j = k
         · subst hjk; cases hx : x j <;> cases hy : y j <;> simp_all [oneBodyWord, pauli1]
-        · cases hx : x j <;> cases hy : y j <;> simp_all [oneBodyWord, hjk, pauli1]
+        · cases hx : x j <;> cases hy : y j <;> simp_all [oneBodyWord, pauli1]
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, hdiag]
     have hsum : ∑ x : Q3, ∑ y : Q3, (if x = y then (if x k then (-1 : ℂ) else 1) else 0) * S y x =
         ∑ x : Q3, (if x k then (-1 : ℂ) else 1) * S x x := by
@@ -875,15 +884,22 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
     have h2 := hm_diag 2
     have hmul : m 0 * m 0 + m 1 * m 1 + m 2 * m 2 =
         ∑ x : Q3, (S x x).re * H_ev x := by
-      rw [h0, h1, h2, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
-        ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun x _ => ?_
-      dsimp only [H_ev]; ring
+      have hm0 : m 0 * m 0 = ∑ x : Q3, (S x x).re * (if x 0 then -m 0 else m 0) := by
+        conv_lhs => rhs; rw [h0]
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by split_ifs <;> ring
+      have hm1 : m 1 * m 1 = ∑ x : Q3, (S x x).re * (if x 1 then -m 1 else m 1) := by
+        conv_lhs => rhs; rw [h1]
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by split_ifs <;> ring
+      have hm2 : m 2 * m 2 = ∑ x : Q3, (S x x).re * (if x 2 then -m 2 else m 2) := by
+        conv_lhs => rhs; rw [h2]
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by split_ifs <;> ring
+      rw [hm0, hm1, hm2, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun x _ => by dsimp only [H_ev]; ring
     linarith
-  let λ3 : ℝ := m 0 - m 1 + m 2
+  let lam3 : ℝ := m 0 - m 1 + m 2
   have hrearr : (3 * m 0 + m 1 + m 2) - (m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2) =
-      ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - λ3) +
-      ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (λ3 - H_ev x) := by
+      ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - lam3) +
+      ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
     have ⟨h01, h02, h12⟩ := q_distinct
     have hfilt : Finset.univ.filter isCorner3 = {q0_3, q1_3, q2_3} := by ext x; simp [isCorner3]
     have htop : ∑ x ∈ Finset.univ.filter isCorner3, H_ev x = 3 * m 0 + m 1 + m 2 := by
@@ -903,13 +919,13 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         ∑ x ∈ Finset.univ.filter isCorner3, (S x x).re * H_ev x +
         ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * H_ev x :=
       (Finset.sum_filter_add_sum_filter_not Finset.univ isCorner3 _).symm
-    have hA : ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - λ3) =
+    have hA : ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - lam3) =
         ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * H_ev x -
-        λ3 * ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) := by
+        lam3 * ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) := by
       rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun x _ => by ring
-    have hB : ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (λ3 - H_ev x) =
-        λ3 * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re -
+    have hB : ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) =
+        lam3 * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re -
         ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * H_ev x := by
       rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun x _ => by ring
@@ -919,14 +935,14 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun x _ => by ring
     linarith [htrSH, htop, hbal, hsplit_tr, hA, hB, hC]
-  have htop_nn : 0 ≤ ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - λ3) := by
+  have htop_nn : 0 ≤ ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - lam3) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (by linarith [(hSdiag_01 x).2]) ?_
     rcases (Finset.mem_filter.mp hx).2 with rfl | rfl | rfl <;>
-      · simp [H_ev, λ3, q0_3, q1_3, q2_3]; linarith
-  have hbot_nn : 0 ≤ ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (λ3 - H_ev x) := by
+      · simp [H_ev, lam3, q0_3, q1_3, q2_3]; linarith
+  have hbot_nn : 0 ≤ ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (hSdiag_01 x).1 ?_
     have hnot : ¬isCorner3 x := (Finset.mem_filter.mp hx).2
-    dsimp only [H_ev, λ3]
+    dsimp only [H_ev, lam3]
     cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hx2 : x 2
     · exfalso; apply hnot; left; funext k; fin_cases k <;> simp [q0_3, hx0, hx1, hx2]
     · exfalso; apply hnot; right; left; funext k; fin_cases k <;> simp [q1_3, q0_3, hx0, hx1, hx2]
@@ -951,7 +967,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
   -- Gap g = 2 - 2 * 0.08064 > 0:
   set g_lo : ℝ := 2 - 2 * (8064 / 10 ^ 5)
   have hg_pos : 0 < g_lo := by dsimp only [g_lo]; norm_num
-  have hgap : ∀ x : Q3, ¬isCorner3 x → g_lo ≤ λ3 - H_ev x := by
+  have hgap : ∀ x : Q3, ¬isCorner3 x → g_lo ≤ lam3 - H_ev x := by
     intro x hnot
     have hm1_dev : |m 0 - 3| ≤ 8064 / 10 ^ 5 := by
       have hsq : (m 0 - 3) ^ 2 ≤ (8064 / 10 ^ 5 : ℝ) ^ 2 := by
@@ -972,7 +988,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         _ ≤ Real.sqrt ((8064 / 10 ^ 5 : ℝ) ^ 2) := Real.sqrt_le_sqrt hsq
         _ = 8064 / 10 ^ 5 := Real.sqrt_sq (by norm_num)
     rw [abs_le] at hm1_dev hm2_dev hm3_dev
-    dsimp only [H_ev, λ3, g_lo]
+    dsimp only [H_ev, lam3, g_lo]
     cases hx0 : x 0 <;> cases hx1 : x 1 <;> cases hx2 : x 2
     · exfalso; apply hnot; left; funext k; fin_cases k <;> simp [q0_3, hx0, hx1, hx2]
     · exfalso; apply hnot; right; left; funext k; fin_cases k <;> simp [q1_3, q0_3, hx0, hx1, hx2]
@@ -1009,7 +1025,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       simp [hnot]
     have hgb : g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re ≤ e1 / 2 := by
       have h1 : g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re ≤
-          ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (λ3 - H_ev x) := by
+          ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum fun x hx => ?_
         have hgx := hgap x (Finset.mem_filter.mp hx).2

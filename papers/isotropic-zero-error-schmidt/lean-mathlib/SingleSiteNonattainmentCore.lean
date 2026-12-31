@@ -277,7 +277,9 @@ lemma pauli3_parseval (A : M3) :
         rw [hsInner3_eq_trace, pauli3_hermitian]
       rw [ht, Complex.ofReal_pow, ← Complex.mul_conj', ← Complex.star_def]
       unfold hsInner3
-      simp only [star_sum, star_mul, star_star, Finset.sum_mul, Finset.mul_sum]
+      simp only [star_sum, star_mul, star_star]
+      simp_rw [Finset.sum_mul]
+      simp_rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
         Finset.sum_congr rfl fun x' _ => Finset.sum_congr rfl fun y' _ => by ring
     have h1 : ∑ w : W3, ((‖(pauli3 w * A).trace‖ ^ 2 : ℝ) : ℂ) =
@@ -382,7 +384,7 @@ lemma A_sec3_3_eq_L3_normSq (L : M3) (hLH : Lᴴ = L) :
       (Finset.mem_filter.mp hw).2
     have hall : ∀ k : Fin 3, w k ≠ 0 := by
       have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
-        (by simp only [Finset.card_univ, Fintype.card_fin, hcard]; exact le_rfl)
+        (by rw [hcard, Finset.card_fin])
       intro k
       have hk : k ∈ Finset.univ.filter (fun k : Fin 3 => w k ≠ 0) := by rw [heq]; exact Finset.mem_univ k
       exact (Finset.mem_filter.mp hk).2
@@ -701,23 +703,23 @@ lemma rank1_spinFlip_zero (R : M3) (hRH : Rᴴ = R) (hR2 : R * R = R) (hR1 : R.t
       have h2 : (2 : ℂ) * (∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q)) = 0 := by
         linear_combination hneg
       exact (mul_eq_zero.mp h2).resolve_left (by norm_num)
-    have hprod0 : R * spinFlip3 R = 0 := by
-      ext x y
-      simp only [spinFlip3, hRout, outer3, Matrix.mul_apply, Matrix.of_apply,
+    have hRYR : R * Y3 * Rᵀ = 0 := by
+      ext x p
+      simp only [hRout, outer3, Matrix.mul_apply, Matrix.of_apply,
         Matrix.transpose_apply, Matrix.zero_apply]
-      have hmid : ∀ p : Q3,
-          (∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) * (ψ p * star (ψ q))) =
-            ψ x * ψ p * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) := fun p => by
-        calc ∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) * (ψ p * star (ψ q))
-            = ∑ q : Q3, ∑ r : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := by
-              refine Finset.sum_congr rfl fun q _ => ?_
-              rw [Finset.sum_mul]
-              exact Finset.sum_congr rfl fun r _ => by ring
-          _ = ∑ r : Q3, ∑ q : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := Finset.sum_comm
-          _ = ψ x * ψ p * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) := by
-              simp only [← Finset.mul_sum]
-      refine Finset.sum_eq_zero fun p _ => ?_
-      rw [hmid p, hquad]; ring
+      calc ∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) * (ψ p * star (ψ q))
+          = ∑ q : Q3, ∑ r : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := by
+            refine Finset.sum_congr rfl fun q _ => ?_
+            rw [Finset.sum_mul]
+            exact Finset.sum_congr rfl fun r _ => by ring
+        _ = ∑ r : Q3, ∑ q : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := Finset.sum_comm
+        _ = ψ x * ψ p * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) := by
+            simp only [← Finset.mul_sum]
+        _ = 0 := by rw [hquad, mul_zero]
+    have hprod0 : R * spinFlip3 R = 0 := by
+      unfold spinFlip3
+      calc R * (Y3 * Rᵀ * Y3) = (R * Y3 * Rᵀ) * Y3 := by simp only [Matrix.mul_assoc]
+        _ = 0 := by rw [hRYR, Matrix.zero_mul]
     rw [hprod0, Matrix.trace_zero]
   have hodd := odd_energy_eq_proj R hRH hR2
   rw [hR1, htr0] at hodd
@@ -886,9 +888,13 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
     have hr2 : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr
     nlinarith
   rw [htrRS] at hC
-  have hb_val : b_rw = 9 / 8 := rfl
-  rw [hb_val] at hC ⊢
-  linarith [hSF_ub, hC]
+  have hb1 : 0 ≤ 8 * (b_rw - 1) := by unfold b_rw; norm_num
+  have hmul : 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re ≤
+      8 * (b_rw - 1) * (2 * r * z ^ 2 + 2 * t ^ 2) :=
+    mul_le_mul_of_nonneg_left hSF_ub hb1
+  have hstep : 8 * (b_rw + 1) * t ^ 2 ≤ eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re := by
+    linarith [hC]
+  linarith [hstep, hmul]
 
 /-! ## Section 2: Unconditional Contradiction for the (1, 4) Rank Split -/
 
@@ -1023,7 +1029,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
   have hm_le1 : ∀ k : Fin 3, m k ≤ 1 := fun k => by
     calc m k = ∑ x : Q3, (if x k then -(1 : ℝ) else 1) * (R x x).re := hm_eq k
       _ ≤ ∑ x : Q3, (R x x).re :=
-          Finset.sum_le_sum fun x _ => by cases x k <;> linarith [hRdiag_nn x]
+          Finset.sum_le_sum fun x _ => by cases x k <;> simp <;> linarith [hRdiag_nn x]
       _ = 1 := hRdiag_sum
   have h1_sub_m : ∀ k : Fin 3, (1 - m k) / 2 =
       ∑ x : Q3, (if x k then (1 : ℝ) else 0) * (R x x).re := fun k => by
@@ -1102,8 +1108,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       have h1 : (3 - b_rw) * t ^ 2 ≤ eps_ssn / 8 + 2 * (b_rw - 1) * (eps_ssn / C1_ssn) := by
         have hb1 : 0 ≤ b_rw - 1 := by unfold b_rw; norm_num
         nlinarith
-      unfold b_rw eps_ssn C1_ssn p_rw at h1
-      nlinarith
+      unfold eps_ssn C1_ssn p_rw b_rw at h1
+      linarith [h1]
     calc t = Real.sqrt (t ^ 2) := (Real.sqrt_sq (Real.sqrt_nonneg _)).symm
       _ ≤ Real.sqrt ((1598 / 10 ^ 5 : ℝ) ^ 2) := Real.sqrt_le_sqrt ht2
       _ = 1598 / 10 ^ 5 := Real.sqrt_sq (by norm_num)
@@ -1185,7 +1191,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
               2 * a_ssn * ∑ u : W3Pure, |L3_vec S u - a_ssn * L3_vec R u| * |L3_vec R u - L3_vec R0 u| := by
               simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl fun u _ => by
-                rw [add_sq, sq_abs, mul_pow, one_mul]; ring
+                simp only [add_sq, sq_abs, mul_pow, one_mul]; ring
       have hL3RR0_nn : 0 ≤ L3_distSq R R0 1 := Finset.sum_nonneg fun _ _ => sq_nonneg _
       have hsq : (Real.sqrt (L3_distSq S R a_ssn) + a_ssn * Real.sqrt (L3_distSq R R0 1)) ^ 2 =
           L3_distSq S R a_ssn + a_ssn ^ 2 * L3_distSq R R0 1 +
@@ -1212,8 +1218,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             Real.sqrt_le_sqrt (by linarith)
         _ = 6902 / 10 ^ 5 := Real.sqrt_sq (by norm_num)
     have ha_val : a_ssn = 89 / 259 := sec1_slack_identities.1.1
-    rw [ha_val] at htri
-    linarith
+    rw [ha_val] at htri hs_ub ⊢
+    linarith [htri, hs_ub, hu_ub]
   have hρ_ub : Real.sqrt (vecNormSq ((1 - S).mulVec e0)) ≤ 404 / 10 ^ 4 := by
     rcases rank1_proj_eq_outer R hRH hR2 hR1 with ⟨ψ, hψ1, hRout⟩
     let ph : ℂ := if ψ q0_3 = 0 then 1 else star (ψ q0_3) / (‖ψ q0_3‖ : ℂ)
@@ -1246,7 +1252,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
     have hR00 : (R q0_3 q0_3).re = ‖ψ q0_3‖ ^ 2 := by
       have h := congr_fun (congr_fun hRout q0_3) q0_3
       simp only [outer3, Matrix.of_apply] at h
-      rw [h, mul_comm, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow, Complex.ofReal_re]
+      rw [h, mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
     have hdiff_ψ : vecNormSq (e0 - ψ') ≤ δ := by
       have hexp : vecNormSq (e0 - ψ') = 2 * (1 - ‖ψ q0_3‖) := by
         unfold vecNormSq
@@ -1255,9 +1261,10 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           rw [Complex.sq_norm, Complex.normSq_sub]
           have hre : (e0 x * star (ψ' x)).re = (star (e0 x) * ψ' x).re := by
             have h := Complex.conj_re (star (e0 x) * ψ' x)
-            simpa [Complex.star_def] using h.symm
-          rw [Complex.sq_norm, Complex.sq_norm, hre]; ring
-        simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+            simp [Complex.star_def]
+          rw [Complex.sq_norm, Complex.sq_norm, ← Complex.star_def, hre]; ring
+        simp_rw [Pi.sub_apply, hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+          ← Finset.mul_sum]
         have he0_1 : ∑ x : Q3, ‖e0 x‖ ^ 2 = 1 := by
           rw [Finset.sum_eq_single q0_3]
           · simp [e0]
@@ -1271,7 +1278,9 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         rw [he0_1, hψ'_norm, hin]; ring
       have hle1 : ‖ψ q0_3‖ ≤ 1 := by
         have hsq : ‖ψ q0_3‖ ^ 2 ≤ 1 := by
-          rw [← hψ1]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ q0_3)
+          rw [← hψ1]
+          exact Finset.single_le_sum (f := fun x => ‖ψ x‖ ^ 2) (fun _ _ => sq_nonneg _)
+            (Finset.mem_univ q0_3)
         nlinarith [norm_nonneg (ψ q0_3)]
       rw [hexp]; linarith [hunion, hR00, mul_nonneg (norm_nonneg (ψ q0_3)) (sub_nonneg.mpr hle1)]
     have h1S_ψ : vecNormSq ((1 - S).mulVec ψ') = hsNormSq3 ((1 - S) * R) := by
@@ -1301,10 +1310,12 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
               Finset.sum_congr rfl fun x _ => by
                 rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
             rw [h1]
-            simp only [Matrix.mulVec, dotProduct, star_sum, star_mul, Finset.sum_mul, Finset.mul_sum]
+            simp only [Matrix.mulVec, dotProduct, star_sum, star_mul]
+            simp_rw [Finset.sum_mul]
+            simp_rw [Finset.mul_sum]
             rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun y _ => ?_
-            have h2 : ∑ x : Q3, ∑ z : Q3, star (P x y) * star (v y) * (P x z * v z) =
+            have h2 : ∑ x : Q3, ∑ z : Q3, star (v y) * star (P x y) * (P x z * v z) =
                 star (v y) * ∑ z : Q3, (∑ x : Q3, P y x * P x z) * v z := by
               rw [Finset.sum_comm, Finset.mul_sum]
               refine Finset.sum_congr rfl fun z _ => ?_
@@ -1431,12 +1442,12 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff] at hw0
         funext k; by_contra hk; exact hw0 (Finset.mem_univ k) hk
       have hneZ : w ≠ Z3 := fun h => by rw [h, hZ3_wt] at hw0; norm_num at hw0
-      simp [hw0, hneZ, hw_eq, pauli3_zero, hS4]; ring
+      rw [hw0]; simp [hneZ, hw_eq, pauli3_zero, hS4]; norm_num
     · by_cases hw1 : pauliWeight3 w = 1
       · have hneZ : w ≠ Z3 := fun h => by rw [h, hZ3_wt] at hw1; norm_num at hw1
-        simp [hw0, hw1, hneZ]; ring
+        simp [hw1, hneZ]
       · by_cases hwZ : w = Z3
-        · subst hwZ; simp [hw0, hw1]; push_cast; ring
+        · subst hwZ; simp [hw0, hw1]
         · simp [hw0, hw1, hwZ]
   have hE_norm : hsNormSq3 E_mat ≤ (265 / 10 ^ 4 : ℝ) ^ 2 := by
     have hpar := pauli3_parseval E_mat
@@ -1480,7 +1491,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             ‖(pauli3 w * E_mat).trace‖ ^ 2 := by
         have h01 : ∀ w : W3, pauliWeight3 w = 0 ∨ pauliWeight3 w = 1 →
             ‖(pauli3 w * E_mat).trace‖ ^ 2 = 0 := fun w hw => by
-          rw [hE_trace w, if_pos hw]; simp
+          simp [hE_trace w, hw]
         have hunion : (Finset.univ.filter (fun w : W3 => pauliWeight3 w = 2) ∪
             Finset.univ.filter (fun w : W3 => pauliWeight3 w = 3)) ⊆ Finset.univ :=
           Finset.subset_univ _
@@ -1502,13 +1513,12 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         refine Finset.sum_congr rfl fun w hw => ?_
         have h2 := (Finset.mem_filter.mp hw).2
         have hneZ : w ≠ Z3 := fun h => by
-          subst h
-          have : pauliWeight3 Z3 = 3 := by
+          have hZ3_wt : pauliWeight3 Z3 = 3 := by
             unfold pauliWeight3 Z3
             have hf : Finset.univ.filter (fun _ : Fin 3 => (3 : Fin 4) ≠ 0) = Finset.univ := by
               ext k; simp
             rw [hf]; simp
-          omega
+          rw [h, hZ3_wt] at h2; norm_num at h2
         rw [hE_trace w]; simp [h2, hneZ]
       · symm
         unfold L3_distSq
@@ -1525,7 +1535,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have h3 := (Finset.mem_filter.mp hw).2
           have hall : ∀ k : Fin 3, w k ≠ 0 := by
             have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
-              (by simp only [Finset.card_univ, Fintype.card_fin, h3]; exact le_rfl)
+              (by rw [h3, Finset.card_fin])
             intro k
             have hk : k ∈ Finset.univ.filter (fun j : Fin 3 => w j ≠ 0) := by
               rw [heq]; exact Finset.mem_univ k
@@ -1555,9 +1565,9 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hL3_R0 2
       rwa [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)] at h
     have h8e : 8 * hsNormSq3 E_mat ≤ 16 * (eps_ssn / C1_ssn) + (467 / 10 ^ 4 : ℝ) ^ 2 := by
-      linarith
+      linarith [hpar, hE_sum, hs2_ub, hz2_ub, hq2]
     unfold eps_ssn C1_ssn p_rw b_rw at h8e
-    linarith
+    linarith [h8e]
   have he_rt : Real.sqrt (hsNormSq3 E_mat) ≤ 265 / 10 ^ 4 := by
     calc Real.sqrt (hsNormSq3 E_mat) ≤ Real.sqrt ((265 / 10 ^ 4 : ℝ) ^ 2) :=
           Real.sqrt_le_sqrt hE_norm

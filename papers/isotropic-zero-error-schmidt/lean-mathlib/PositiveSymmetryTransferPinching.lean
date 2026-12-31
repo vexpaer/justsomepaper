@@ -228,6 +228,7 @@ private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
         ∏ j : Fin 4, ∑ a ∈ setJ j,
           star (star (u j (x j)) * pauli1 a (x j) (y j) * u j (y j)) *
             (star (u j (x' j)) * pauli1 a (x' j) (y' j) * u j (y' j)) := by
+      conv_rhs => simp only [← Finset.sum_coe_sort]
       rw [Fintype.prod_sum]
       refine Finset.sum_bij (fun w hw => fun j => ⟨w j, (hmem w).mpr (Finset.mem_filter.mp hw).2 j⟩) ?_ ?_ ?_ ?_
       · intro w _; exact Finset.mem_univ _
@@ -246,6 +247,7 @@ private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
     have hprodR : ∑ w ∈ Finset.univ.filter (fun w : W4 => Finset.univ.filter (fun j : Fin 4 => w j ≠ 0) = S),
         star (pauli4 w x y) * pauli4 w x' y' =
         ∏ j : Fin 4, ∑ a ∈ setJ j, star (pauli1 a (x j) (y j)) * pauli1 a (x' j) (y' j) := by
+      conv_rhs => simp only [← Finset.sum_coe_sort]
       rw [Fintype.prod_sum]
       refine Finset.sum_bij (fun w hw => fun j => ⟨w j, (hmem w).mpr (Finset.mem_filter.mp hw).2 j⟩) ?_ ?_ ?_ ?_
       · intro w _; exact Finset.mem_univ _
@@ -662,6 +664,7 @@ private lemma hsNormSq_eq_trace_conj (M : M4) : (hsNormSq M : ℂ) = (Mᴴ * M).
   refine Finset.sum_congr rfl fun y _ => by
     rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 1 (Quadratic pinching extension)**:
 Let `U = prodDiagMat u` be any product unitary, `R = pinch (prodDiag u) P`, and
 `σ_U(P) = ‖P - R‖_F²`. Given Ma's attributed bound `Ψ_Ma(Q) ≤ U_*` on all rank-5 projectors `Q`
@@ -669,7 +672,6 @@ commuting with `U`:
 1. `Ψ_Ma(P) ≤ U_* + 80 σ_U(P)`.
 2. If `δ_U > 0` is a lower bound on all nonzero distances `|u_x - u_y|` between distinct
    eigenvalues of `U`, then `σ_U(P) ≤ ‖[U, P]‖_F² / δ_U²`. -/
-set_option maxHeartbeats 800000 in
 theorem thm1_quadratic_pinching_extension
     (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5)
@@ -916,7 +918,9 @@ theorem thm1_quadratic_pinching_extension
         refine Finset.sum_congr rfl fun w _ => ?_
         have hQzw : ∑ t : Q4, star (((1 : M4) - P) t z) * ((1 : M4) - P) t w = ((1 : M4) - P) z w := by
           have h := congr_fun (congr_fun hQ z) w
-          simpa [Matrix.mul_apply, Matrix.conjTranspose_apply] using h
+          have h1s : ∀ t : Q4, star ((1 : M4) t z) = (1 : M4) z t := fun t => by
+            by_cases htz : t = z <;> simp [Matrix.one_apply, htz, eq_comm]
+          simpa [Matrix.mul_apply, Matrix.conjTranspose_apply, h1s] using h
         rw [← Finset.sum_mul, ← Finset.mul_sum, hQzw]
       rw [h2]
       rw [← Finset.sum_sub_distrib]
@@ -924,7 +928,7 @@ theorem thm1_quadratic_pinching_extension
       have h1z : ∑ w : Q4, star (ψ z) * (1 : M4) z w * ψ w = star (ψ z) * ψ z := by
         rw [Finset.sum_eq_single z]
         · simp
-        · intro w _ hwz; simp [Matrix.one_apply, Ne.symm hwz]
+        · intro w _ hwz; simp [Ne.symm hwz]
         · intro hz; exact absurd (Finset.mem_univ z) hz
       rw [← h1z, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun w _ => by
@@ -972,9 +976,12 @@ theorem thm1_quadratic_pinching_extension
       rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
       simp [hS_card I hI]
     have hDcomm : U * D = D * U := by
-      ext a b; simp [U, prodDiagMat, D, Matrix.diagonal_mul_diagonal, mul_comm]
+      unfold U prodDiagMat D
+      rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+      congr 1; funext a; ring
     refine ⟨?_, ?_, ?_, ?_⟩
-    · simp only [Qmat, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hDH,
+    · change (W * D * Wᴴ)ᴴ = W * D * Wᴴ
+      simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hDH,
         Matrix.mul_assoc]
     · calc Qmat I * Qmat I = W * D * (Wᴴ * W) * D * Wᴴ := by simp [Qmat, D, Matrix.mul_assoc]
         _ = W * (D * D) * Wᴴ := by rw [hW_unitL, Matrix.mul_one]; simp [Matrix.mul_assoc]
@@ -1013,7 +1020,7 @@ theorem thm1_quadratic_pinching_extension
             Matrix.diagonal (fun x : Q4 => if x ∈ I then (1 : ℂ) else 0)) * Wᴴ := by
           rw [Matrix.mul_sum, Matrix.sum_mul]
           refine Finset.sum_congr rfl fun I _ => by
-            simp [Qmat, Matrix.mul_smul, Matrix.smul_mul]
+            simp [Qmat]
       _ = W * (Wᴴ * R * W) * Wᴴ := by rw [hdiag_sum, ← hW_diag]
       _ = (W * Wᴴ) * R * (W * Wᴴ) := by simp [Matrix.mul_assoc]
       _ = R := by rw [hW_unitR, Matrix.one_mul, Matrix.mul_one]
@@ -1074,7 +1081,8 @@ theorem thm1_quadratic_pinching_extension
         have hs := congrArg star (hB_mean_zero k)
         rw [star_sum, star_zero] at hs
         rw [← hs]
-        refine Finset.sum_congr rfl fun I _ => by rw [star_mul, Complex.star_def, Complex.conj_ofReal]
+        refine Finset.sum_congr rfl fun I _ => by
+          rw [star_mul, Complex.star_def, Complex.conj_ofReal, mul_comm]
       rw [h1, one_mul, hB_mean_zero k, hstar0]; ring
     exact_mod_cast hC
   have hPsi_var : ∑ I ∈ S, wt I * Psi_Ma (Qmat I) =
@@ -1125,7 +1133,7 @@ theorem thm1_quadratic_pinching_extension
           refine Finset.sum_congr rfl fun I _ => by
             rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
         rw [h2, hQ_mean, hRH]
-      rw [h1, hQR, hRQ]; norm_num; ring
+      rw [h1, hQR, hRQ]; ring
     have hR : ∑ I ∈ S, wt I * hsNormSq (Qmat I - R) = 5 - hsNormSq R := by exact_mod_cast hC
     linarith [horth.2.2.2]
   have hMa_avg : ∑ I ∈ S, wt I * Psi_Ma (Qmat I) ≤ U_star_Ma := by
@@ -1164,8 +1172,7 @@ theorem thm1_quadratic_pinching_extension
     · intro hx; exact absurd (Finset.mem_univ x) hx
   rw [hcomm_entry, norm_mul, mul_pow]
   by_cases hxy : v x = v y
-  · simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_self, norm_zero]
-    positivity
+  · simp [R, pinch, hxy]
   · simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_zero]
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (le_of_lt hδ) (hgap x y hxy) 2) (sq_nonneg _)

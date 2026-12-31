@@ -20,11 +20,11 @@ private def dppWeight (V : Matrix Q4 (Fin 5) ℂ) (f : Fin 5 → Q4) : ℝ :=
   (1 / 120 : ℝ) * ‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2
 
 private lemma dpp_det_poly_eq (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (g : Q4 → ℝ) :
-    Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C
-        ((Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V) i j))) =
+    detOneAddX (Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V) =
       ∑ f : Fin 5 → Q4,
         Polynomial.C ((dppWeight V f : ℝ) : ℂ) *
         ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (g (f i) : ℂ)) := by
+  unfold detOneAddX
   apply Polynomial.funext
   intro t
   rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]

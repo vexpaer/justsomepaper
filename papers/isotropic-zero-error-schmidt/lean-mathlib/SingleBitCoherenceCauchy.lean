@@ -223,12 +223,17 @@ private lemma swap_prod_coeff2 (M : Matrix (Fin 5) (Fin 5) ℂ)
     refine Finset.prod_eq_one fun i _ => by simp
   rw [hc0, mul_one]
 
+/-- Characteristic-like generating polynomial `det(1 + X • M)` for a `5 × 5` matrix `M`. -/
+def detOneAddX (M : Matrix (Fin 5) (Fin 5) ℂ) : Polynomial ℂ :=
+  Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j)))
+
 /-- Polynomial coefficients of `det(1 + X • M)` for a `5 × 5` matrix `M` at degrees 0, 1, 2. -/
 lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
-    let Q : Polynomial ℂ := Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j)))
-    Q.coeff 0 = 1 ∧
-    Q.coeff 1 = M.trace ∧
-    2 * Q.coeff 2 = M.trace ^ 2 - (M * M).trace := by
+    (detOneAddX M).coeff 0 = 1 ∧
+    (detOneAddX M).coeff 1 = M.trace ∧
+    2 * (detOneAddX M).coeff 2 = M.trace ^ 2 - (M * M).trace := by
+  change (let Q : Polynomial ℂ := detOneAddX M
+    Q.coeff 0 = 1 ∧ Q.coeff 1 = M.trace ∧ 2 * Q.coeff 2 = M.trace ^ 2 - (M * M).trace)
   intro Q
   have hcoeff_sum : ∀ (s : Finset (Equiv.Perm (Fin 5))) (f : Equiv.Perm (Fin 5) → Polynomial ℂ) (k : ℕ),
       (∑ x ∈ s, f x).coeff k = ∑ x ∈ s, (f x).coeff k := fun s f k =>

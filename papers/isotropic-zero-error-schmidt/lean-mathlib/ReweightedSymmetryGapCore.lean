@@ -93,10 +93,9 @@ theorem sec1_one_active_completing_square (dR dS x3 : ℝ)
         _ = Real.sqrt dR * Real.sqrt dS := hsr
     have hsdR : Real.sqrt dR ^ 2 = dR := Real.sq_sqrt hdR
     have hsdS : Real.sqrt dS ^ 2 = dS := Real.sq_sqrt hdS
-    have hcp : 0 ≤ c_rw - p_rw := by unfold c_rw p_rw b_rw; norm_num
     have hmul : (p_rw + c_rw) * (-(p_rw + c_rw) * (dR + dS) + 2 * (c_rw - p_rw) * x3) ≤
         (p_rw + c_rw) * (-K_rw * dR) := by
-      rw [hp, hK]; unfold c_rw
+      rw [hp, hK] at hsq ⊢; unfold c_rw at hsq ⊢
       nlinarith [hsq, hx, hsdR, hsdS]
     have hpos : (0 : ℝ) < p_rw + c_rw := by unfold p_rw b_rw c_rw; norm_num
     nlinarith
@@ -113,7 +112,7 @@ theorem sec1_one_active_completing_square (dR dS x3 : ℝ)
     have hsdS : Real.sqrt dS ^ 2 = dS := Real.sq_sqrt hdS
     have hmul : (p_rw + c_rw) * (-(p_rw + c_rw) * (dR + dS) + 2 * (c_rw - p_rw) * x3) ≤
         (p_rw + c_rw) * (-K_rw * dS) := by
-      rw [hp, hK]; unfold c_rw
+      rw [hp, hK] at hsq ⊢; unfold c_rw at hsq ⊢
       nlinarith [hsq, hx, hsdR, hsdS]
     have hpos : (0 : ℝ) < p_rw + c_rw := by unfold p_rw b_rw c_rw; norm_num
     nlinarith
@@ -331,8 +330,8 @@ theorem sec2_three_active_master_reduction :
    `Ψ ≤ 36 - 4b - c + 8(b - 1) E₂ + (4b + 4c - 12 - 32b) E₃`, adding `(b - 1)` times
    `Ψ ≤ A₁ - c + 4c E₃` gives `Ψ ≤ 32 - c < M_rw`.
 3. Matrix-level four-active-site corollary using `SingleBitCoherence.thm1_single_bit_coherence_bound`:
-   for any rank-five orthogonal projection `P` with `E₁(P) = 0`, `A₁(P) + 8 E₂(P) ≤ 36` and
-   `A₄(P) ≥ 1 - 4 E₃(P)` hold unconditionally. -/
+   for any rank-five orthogonal projection `P` with `E_ham 1 P = 0`, `Psi_sbc P ≤ 22` holds
+   unconditionally. -/
 theorem sec3_arbitrary_phases_three_and_four_active :
     (∀ o : ℝ, 0 ≤ o → o ≤ 1 →
       16 * b_rw - 16 + (4 - 12 * b_rw + 4 * c_rw) * o < 32 * b_rw) ∧
@@ -344,8 +343,8 @@ theorem sec3_arbitrary_phases_three_and_four_active :
       Ψ ≤ 36 - 4 * b_rw - c_rw + 8 * (b_rw - 1) * E2 + (4 * b_rw + 4 * c_rw - 12 - 32 * b_rw) * E3 →
       Ψ ≤ 32 - c_rw ∧ 32 - c_rw < M_rw) ∧
     (∀ (P : M4), Pᴴ = P → P * P = P → P.trace = 5 →
-      E_dist 1 P = 0 →
-      A_sec 1 P + 8 * E_dist 2 P ≤ 36 ∧ 1 - 4 * E_dist 3 P ≤ A_sec 4 P) := by
+      E_ham 1 P = 0 →
+      Psi_sbc P ≤ 22) := by
   refine ⟨?_, ?_, ?_⟩
   · intro o ho0 ho1; unfold b_rw c_rw; nlinarith
   · intro Ψ A1 A3 A4 E2 E3 hA3 hE3 hΨ hA1E2 hA4 hdiag
@@ -362,6 +361,6 @@ theorem sec3_arbitrary_phases_three_and_four_active :
   · intro P hPH hP2 hP5 hE1
     have h := thm1_single_bit_coherence_bound P hPH hP2 hP5
     rw [hE1] at h
-    constructor <;> linarith [h.1, h.2.1]
+    linarith [h.2.2.1, h.2.2.2.2.1]
 
 end IsotropicZeroErrorSchmidt.ReweightedSymmetryGap

@@ -187,12 +187,14 @@ private lemma pauli1_ortho_ssn (a b : Fin 4) :
 
 private lemma pauli1_mul_self_ssn (a : Fin 4) : pauli1 a * pauli1 a = 1 := by
   ext x y
-  fin_cases a <;> cases x <;> cases y <;> simp [pauli1, Matrix.mul_apply, Matrix.one_apply]
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  fin_cases a <;> cases x <;> cases y <;> simp [pauli1, Fintype.sum_bool]
 
 private lemma pauli1_Y_conj_trans (a : Fin 4) (x y : Bool) :
     (pauli1 2 * pauli1 a * pauli1 2) y x =
       (if a = 0 then (1 : ℂ) else -1) * pauli1 a x y := by
-  fin_cases a <;> cases x <;> cases y <;> simp [pauli1, Matrix.mul_apply]
+  simp only [Matrix.mul_apply]
+  fin_cases a <;> cases x <;> cases y <;> simp [pauli1, Fintype.sum_bool]
 
 lemma pauli3_hermitian (w : W3) : (pauli3 w)ᴴ = pauli3 w := by
   ext x y
@@ -241,7 +243,15 @@ lemma pauli3_ortho (w₁ w₂ : W3) :
     rw [← Fintype.sum_prod_type']
     refine Fintype.sum_equiv e _ _ fun ⟨x, y⟩ => ?_
     rw [star_prod, ← Finset.prod_mul_distrib]
-  rw [h1, ← Fintype.prod_sum]
+    rfl
+  have h2 : (∑ xy : Fin 3 → Bool × Bool,
+        ∏ k : Fin 3, star (pauli1 (w₁ k) (xy k).1 (xy k).2) *
+          pauli1 (w₂ k) (xy k).1 (xy k).2) =
+      ∏ k : Fin 3, ∑ p : Bool × Bool,
+        star (pauli1 (w₁ k) p.1 p.2) * pauli1 (w₂ k) p.1 p.2 :=
+    (Fintype.prod_sum (fun k (p : Bool × Bool) =>
+      star (pauli1 (w₁ k) p.1 p.2) * pauli1 (w₂ k) p.1 p.2)).symm
+  rw [h1, h2]
   have hfac : ∀ k : Fin 3,
       (∑ p : Bool × Bool, star (pauli1 (w₁ k) p.1 p.2) * pauli1 (w₂ k) p.1 p.2) =
         if w₁ k = w₂ k then (2 : ℂ) else 0 := fun k => by
@@ -265,7 +275,7 @@ lemma pauli3_parseval (A : M3) :
           (star (pauli3 w x y) * pauli3 w x' y') * (star (A x y) * A x' y') := fun w => by
       have ht : (pauli3 w * A).trace = hsInner3 (pauli3 w) A := by
         rw [hsInner3_eq_trace, pauli3_hermitian]
-      rw [ht, ← Complex.conj_mul', ← Complex.star_def]
+      rw [ht, Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def]
       unfold hsInner3
       simp only [star_sum, star_mul, star_star, Finset.sum_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ =>
@@ -294,7 +304,14 @@ lemma pauli3_parseval (A : M3) :
       have hprod : ∀ w : W3, star (pauli3 w x y) * pauli3 w x' y' =
           ∏ k : Fin 3, star (pauli1 (w k) (x k) (y k)) * pauli1 (w k) (x' k) (y' k) := fun w => by
         unfold pauli3; rw [star_prod, ← Finset.prod_mul_distrib]
-      simp_rw [hprod, ← Fintype.prod_sum]
+      simp_rw [hprod]
+      have hpf : (∑ w : W3, ∏ k : Fin 3,
+          star (pauli1 (w k) (x k) (y k)) * pauli1 (w k) (x' k) (y' k)) =
+          ∏ k : Fin 3, ∑ a : Fin 4,
+            star (pauli1 a (x k) (y k)) * pauli1 a (x' k) (y' k) :=
+        (Fintype.prod_sum (fun k (a : Fin 4) =>
+          star (pauli1 a (x k) (y k)) * pauli1 a (x' k) (y' k))).symm
+      rw [hpf]
       simp_rw [pauli1_complete_ssn]
       by_cases hxy : x = x' ∧ y = y'
       · rcases hxy with ⟨rfl, rfl⟩; simp; norm_num
@@ -334,6 +351,7 @@ lemma A_sec3_sum (L : M3) :
       simp only [Finset.card_univ, Fintype.card_fin] at hle
       omega
     · intro k₁ _ k₂ _ hne
+      change Disjoint _ _
       rw [Finset.disjoint_left]
       intro w hw₁ hw₂
       exact hne ((Finset.mem_filter.mp hw₁).2.symm.trans (Finset.mem_filter.mp hw₂).2)
@@ -350,7 +368,9 @@ lemma A_sec3_3_eq_L3_normSq (L : M3) (hLH : Lᴴ = L) :
   symm
   refine Finset.sum_bij (fun u _ => pureToW3 u) ?_ ?_ ?_ ?_
   · intro u _
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, pauliWeight3, pureToW3]
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_univ _, ?_⟩
+    unfold pauliWeight3 pureToW3
     have hfilt : Finset.univ.filter (fun k : Fin 3 => (u k).succ ≠ 0) = Finset.univ := by
       ext k; simp [Fin.succ_ne_zero]
     rw [hfilt]; simp
@@ -361,7 +381,8 @@ lemma A_sec3_3_eq_L3_normSq (L : M3) (hLH : Lᴴ = L) :
     have hcard : (Finset.univ.filter (fun k : Fin 3 => w k ≠ 0)).card = 3 :=
       (Finset.mem_filter.mp hw).2
     have hall : ∀ k : Fin 3, w k ≠ 0 := by
-      have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (by simp [hcard])
+      have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+        (by rw [Finset.card_univ, Fintype.card_fin, hcard])
       intro k
       have hk : k ∈ Finset.univ.filter (fun k : Fin 3 => w k ≠ 0) := by rw [heq]; exact Finset.mem_univ k
       exact (Finset.mem_filter.mp hk).2

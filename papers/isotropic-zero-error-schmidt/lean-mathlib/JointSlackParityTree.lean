@@ -30,10 +30,10 @@ namespace IsotropicZeroErrorSchmidt.JointSlackParity
 /-! ## Section 0: Sharpened Cap and Joint Deficit Budget -/
 
 /-- Sharpened signed Pauli-profile cap `N = 11149 / 400 = 27.8725`. -/
-def N_jsp : ℝ := 11149 / 400
+noncomputable def N_jsp : ℝ := 11149 / 400
 
 /-- Joint deficit budget `ε = M - N = 57839/2072 - 11149/400 = 4359/103600`. -/
-def eps_jsp : ℝ := M_rw - N_jsp
+noncomputable def eps_jsp : ℝ := M_rw - N_jsp
 
 theorem jsp_params_exact :
     N_jsp = 11149 / 400 ∧ eps_jsp = 4359 / 103600 ∧ 0 < eps_jsp := by
@@ -322,8 +322,14 @@ private lemma h_rw_amgm_pq (p q : Int) (hp : 0 < p) (hq : 0 < q) (x y u v : ℝ)
   have hr1 : Real.sqrt ((1 - v) * (x - u)) ^ 2 = (1 - v) * (x - u) := Real.sq_sqrt ha1
   have hr2 : Real.sqrt (y - v) ^ 2 = y - v := Real.sq_sqrt ha2
   unfold h_rw
-  nlinarith
+  have hid : (p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +
+      (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v) -
+      (p : ℝ) * (q : ℝ) * (Real.sqrt ((1 - v) * (x - u)) + Real.sqrt (y - v)) ^ 2 =
+      ((p : ℝ) * Real.sqrt ((1 - v) * (x - u)) - (q : ℝ) * Real.sqrt (y - v)) ^ 2 := by
+    rw [← hr1, ← hr2]; ring
+  linarith
 
+set_option maxHeartbeats 400000 in
 private lemma evalComboBox_sound (wD wB wH s1 s2 p q xl xh yl yh ul uh vl vh : Int)
     (hwD : 0 ≤ wD) (hwB : 0 ≤ wB) (hwH : 0 ≤ wH)
     (hs1 : s1 = 0 ∨ s1 = 1) (hs2 : s2 = 0 ∨ s2 = 1)
@@ -411,7 +417,16 @@ private lemma evalComboBox_sound (wD wB wH s1 s2 p q xl xh yl yh ul uh vl vh : I
            720 * ((p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +
                   (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v))) := by
       have hpq_nn : 0 ≤ (p : ℝ) * (q : ℝ) := le_of_lt (mul_pos hpR hqR)
-      nlinarith
+      have hD_mul := mul_le_mul_of_nonneg_left hD_le (mul_nonneg hpq_nn hwDR)
+      have hB_mul := mul_le_mul_of_nonneg_left hB_le (mul_nonneg hpq_nn hwBR)
+      have hH_mul := mul_le_mul_of_nonneg_left hH_le hwHR
+      have hsplit : (p : ℝ) * (q : ℝ) *
+          ((wD : ℝ) * D_rw x y u v + (wB : ℝ) * B_rw x y u v + (wH : ℝ) * H_rw x y u v) =
+          (p : ℝ) * (q : ℝ) * (wD : ℝ) * D_rw x y u v +
+          (p : ℝ) * (q : ℝ) * (wB : ℝ) * B_rw x y u v +
+          (wH : ℝ) * ((p : ℝ) * (q : ℝ) * H_rw x y u v) := by ring
+      rw [hsplit]
+      exact add_le_add (add_le_add hD_mul hB_mul) hH_mul
     have hmul := mul_le_mul_of_nonneg_left hcomb hSS_nn
     have hid : (SS_jsp : ℝ) *
         ((p : ℝ) * (q : ℝ) * (wD : ℝ) *
@@ -429,8 +444,22 @@ private lemma evalComboBox_sound (wD wB wH s1 s2 p q xl xh yl yh ul uh vl vh : I
            720 * ((p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +
                   (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v)))) = F U V := by
       dsimp only [F, pqR, alphaR, betaR, X, Y, U, V]
-      rw [hSS]; ring
-    linarith
+      rw [hSS]
+      set sR : ℝ := (S_jsp : ℝ)
+      set pR : ℝ := (p : ℝ)
+      set qR : ℝ := (q : ℝ)
+      set wDR' : ℝ := (wD : ℝ)
+      set wBR' : ℝ := (wB : ℝ)
+      set wHR' : ℝ := (wH : ℝ)
+      set s1R : ℝ := (s1 : ℝ)
+      set s2R : ℝ := (s2 : ℝ)
+      ring
+    have hmul_lhs : (p : ℝ) * (q : ℝ) * (SS_jsp : ℝ) *
+        ((wD : ℝ) * D_rw x y u v + (wB : ℝ) * B_rw x y u v + (wH : ℝ) * H_rw x y u v) =
+        (SS_jsp : ℝ) * ((p : ℝ) * (q : ℝ) *
+        ((wD : ℝ) * D_rw x y u v + (wB : ℝ) * B_rw x y u v + (wH : ℝ) * H_rw x y u v)) := by ring
+    rw [hmul_lhs, ← hid]
+    exact hmul
   -- Separate convexity of F in U and V gives max at the 4 corners of [ul, uh] × [vl, vh]:
   have hs1_nn : (0 : ℝ) ≤ (s1 : ℝ) := by rcases hs1 with rfl | rfl <;> norm_num
   have hs2_nn : (0 : ℝ) ≤ (s2 : ℝ) := by rcases hs2 with rfl | rfl <;> norm_num

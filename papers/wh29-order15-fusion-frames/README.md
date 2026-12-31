@@ -250,3 +250,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Split-ring isotropic lifts (R406–407 + dot)
 
 [Paper](split-ring-isotropic-lifting/paper.pdf) · [Audit](split-ring-isotropic-lifting/AUDIT.md). Direct split character diagonalization and zero-identity-coefficient witness lift to arbitrary coprime split cofactors, including prime powers. Exact norm A(1+||W||₁)−1; 35 prime bases, four new product certificates and prior composite base 445 independently checked. 4,570 independent eigenvalue bounds and 317 exact split-ring algebra checks, 60 additional exclusions, 4,732/4,819 (87 residual). E/89 unchanged; general cyclicity and SIC existence remain unresolved; no Lean.
+
+## December 31 — Square-factor torus lifting (R408–409 + dot)
+
+[Paper](square-factor-torus-lifting/paper.pdf) · [Audit](square-factor-torus-lifting/AUDIT.md). R408–409 and dot: zero-loss square-factor quotient lift (including repeated primes), corrected Zak-basis prime-square torus spectrum and 44 exact base certificates. 11,428 original eigenvalue bounds plus 4,259 independent checks; 47 additional nonoverlapping qualifying canonical order-three kernel splits, 4,779/4,819 (40 residual). E/89 unchanged; no general cyclicity, SIC existence or Lean.

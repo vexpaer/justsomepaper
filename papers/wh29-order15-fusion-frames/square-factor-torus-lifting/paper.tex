@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Square-factor lifting and prime-square torus certificates for odd-twin SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the zero-identity-coefficient $V_0$ witness method in odd-twin Weyl--Heisenberg SIC stabilizers to arbitrary square factors, with no loss of the normalized threshold. We give a direct Zak-basis proof of the anisotropic prime-square torus spectrum used by the certificate. Combined with new exact prime and composite base witnesses, this excludes 47 additional canonical order-three kernel splits out of the 87 remaining in the preceding census, for a total of 4779/4819 in the range $4\le m\le20000$, $m$ even. This is not a proof of general odd-order cyclicity or of SIC existence.
+\end{abstract}
+\section{Square-factor lift}
+Use the Weyl normalization of the preceding split-ring note (commit \texttt{0aff2d0c}). For each odd $N$ coprime to 3, let $U_N$ denote the canonical order-three implementer with $\operatorname{Tr}(D_uU_N)=\eta_N\zeta_N^{Q_N(u)}$, $Q_N(u)=(u_1^2+u_1u_2+u_2^2)/6$ and $\eta_N=(-3/N)$. Write $V_0(N)=\ker(U_N-I)$ and $L(W)=N/(1+\|W\|_1)$ for a Hermitian zero-identity-coefficient witness whose compression to $V_0(N)$ is at least the identity. The prior SIC obstruction applies to qualifying canonical splits with $X/m<L(W_X)$.
+\begin{theorem}
+For $p\ge5$ prime, $M$ odd with $3\nmid M$ (including $p\mid M$), any such witness on $M$ lifts to $p^2M$ with exactly the same $L$.
+\end{theorem}
+\begin{proof}
+Set $N=p^2M$, $K=\{(pMa,pMb):a,b\bmod p\}$, $P=p^{-2}\sum_{u\in K}D_u$. The Weyl cocycle vanishes on $K$ and between $K$ and $p(\mathbb Z/N)^2$. Thus $P$ is a commuting projector of rank $M$, invariant under $U_N$. Its range has orthonormal basis $e_r=p^{-1/2}\sum_{t=0}^{p-1}|p(r+Mt)\rangle$, in which $D_{(pu,pv)}$ restricts to $D_{(u,v)}$ on $M$. For the restricted $U_N$, trace against each quotient Weyl operator is
+\[
+ p^{-2}\sum_{a,b}\eta_N\zeta_N^{Q_N(p(u+Ma),p(v+Mb))}
+ =\eta_M\zeta_M^{Q_M(u,v)}.
+\]
+Here $\eta_N=\eta_M$ even if $p\mid M$. The Weyl operators span all matrices, proving exact intertwining of the canonical implementers. If $W_M=\sum_{w\ne0}c_wD_w^*$, set
+\[
+ W_N=I-p^2P+p^2P\sum_{w\ne0}c_wD_{pw}^*.
+\]
+On the complementary range of $P$ it acts as $I$, and on the quotient the compressed operator is at least $(1-p^2)I+p^2I=I$. Its Weyl supports are $K\setminus\{0\}$ and mutually disjoint nonzero cosets $pw+K$, giving exactly $\|W_N\|_1=(p^2-1)+p^2\|W_M\|_1$.
+\end{proof}
+Together with the earlier coprime split-ring lift, a base $M$ thus yields $X=S^2AM$ with arbitrary odd $S$ coprime to 3 and split cofactor $A$ coprime to $M$. If $L(W_M)>\sqrt3$, the entire qualifying family is excluded; weaker exact thresholds apply only when $X/m<L(W_M)$.
+\section{Anisotropic prime-square spectrum}
+Let $p\equiv2\pmod3$, $p\ge5$, $N=p^2$. The norm-one torus $T$ in the unramified quadratic ring has cyclic order $O=p(p+1)$ (reduction to the cyclic order-$p+1$ field torus has cyclic order-$p$ kernel). Write its Cayley elements as $g_k=(kI-J)(kI+J)^{-1}$ for $k\bmod N$, with $J^2=-3I$ chosen in canonical coordinates; $g_1$ is the order-three element. The other $p$ elements form the principal congruence subgroup. Normalize torus implementers to fix the $K$-invariant line; this is a genuine representation since normalization on that line removes the projective phase. It agrees with $U_N$ at $g_1$ by the preceding quotient proof with $M=1$.
+\begin{theorem}
+The active torus characters are $j=0$ or $p\nmid j$, each with multiplicity one. Write $d_k$ for discrete log of $g_k$ in a generator with $d_1=O/3$. On $V_0(N)$ retain $3\mid j$. For $A_q=\sum_{Q_N(u)=q}D_u^*$, $q$ unit, and $A_{\rm sub}=p^2P-I$, the eigenvalues are
+\[
+ \lambda_0(A_q)=0,\quad
+ \lambda_j(A_q)=\sum_{k=0}^{N-1}\cos 2\pi(jd_k/O-kq/N)
+\]
+for $p\nmid j$, and $\lambda_0(A_{\rm sub})=N-1$, all other active eigenvalues $-1$.
+\end{theorem}
+\begin{proof}
+In the Zak basis $|r,s\rangle=p^{-1/2}\sum_t\zeta_p^{-st}|r+pt\rangle$, the joint characters of $K$ are distinct. Every $g_k-I$ is invertible modulo $p$, hence its implementer permutes these character lines with only the zero line fixed, giving trace $1$. The principal subgroup instead fixes every character line, not merely the zero line. Explicitly a matrix $I+p\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$ factors modulo $p^2$ into a lower shear, dilation and upper shear. Their actions on Zak coordinates have phases $\zeta_p^{cr^2/2}$, $\zeta_p^{ars}$ and $\zeta_p^{-bs^2/2}$ respectively (the upper shear is Fourier-conjugate to a lower shear). For a nonidentity principal torus element the resulting quadratic form is a nonzero scalar times an anisotropic norm, since $a^2+bc$ is a nonzero nonsquare. Its zero fiber has size one and each nonzero fiber size $p+1$, giving trace $-p$. The identity trace is $p^2$. Fourier inversion of these three trace values yields multiplicity
+\[
+ \frac{O\mathbf1_{j=0}+p^2-1-(p+1)(p\mathbf1_{p\mid j}-1)}{O}.
+\]
+This equals one precisely for the asserted characters. The torus commutes with the shell sums because it preserves $Q_N$. For unit $q$ each shell is a free torus orbit of size $O$. The principal subgroup implementers are diagonal in the Zak basis, hence supported in the Weyl expansion on $K$; their trace pairing with $A_q$ is zero. For $g_k$, Weyl covariance and invertibility of $g_k-I$ give $\operatorname{Tr}(D_uW_{g_k})=\zeta_N^{kQ_N(u)}$: indeed putting $u=(g_k-I)v$ into the Weyl product and cyclic trace gives the phase $\langle v,g_kv\rangle/2$, equal to $kQ_N(u)$ in the stated normalization by substitution of the Cayley formula. The trace at zero is $1$ as above. Thus $\operatorname{Tr}(W_{g_k}^*A_q)=O\zeta_N^{-kq}$; Fourier inversion gives the displayed real eigenvalues (the shell is Hermitian). The zero-line compression vanishes since primitive displacements are outside $K$ and $A_{\rm sub}$ has its stated action directly.
+\end{proof}
+\section{Independent certificate census}
+The included original R408 and R409 pure-integer verifiers certify 16 and 28 base moduli respectively (1920 and 9508 eigenvalue lower bounds). R408 includes $11^2,17^2,29^2$, primes and composite moduli. R409 adds 19 primes from 613 through 1753 and nine anisotropic products from 187 through 1135; all 28 exceed $\sqrt3$. Against the pinned 87-row residual list of \texttt{0aff2d0c}, R408 contributes 19 distinct rows (not all squareful) and R409 contributes 28 disjoint rows. The independent census checker regenerates the exact remaining 40 rows and checks the Zak norm-fiber, torus multiplicity, shell-size and quotient identities. No Lean claim is made. The new contribution is the normalized witness lift and its application to this precise canonical SIC obstruction, not a novelty claim for general Weil or Zak representation theory.
+\paragraph{Sources and disclosure.} Earlier local notes: \texttt{8c2c16db} (anisotropic product torus) and \texttt{0aff2d0c} (split-ring lift). See Bos and Waldron, SICs and the elements of order three in the Clifford group (2023), and Appleby et al., Dimension towers of SICs (2017), for the underlying framework. Gemini research assistance and independent dot audit were used in exploring, certifying and editing the proof. General SIC existence and odd-order cyclicity remain open.
+\end{document}

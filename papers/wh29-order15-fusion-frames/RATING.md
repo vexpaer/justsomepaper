@@ -162,3 +162,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 31 reassessment: cubic Weyl-phase constraints
 
 [Audit](cubic-weyl-phase-kernels/AUDIT.md). R403 and dot: all nontrivial canonical order-three eigenphases eliminated in qualifying unramified mixed splits, signed trivial-phase asymptotic threshold 1.619291 with explicit finite correction, 3,883/4,819 cleared; 936 residual. No general cyclicity/SIC existence or Lean; E/89 retained.
+
+## December 31 reassessment: R408–409
+
+[Audit](square-factor-torus-lifting/AUDIT.md). R408–409 and dot: zero-loss square-factor quotient lift (including repeated primes), corrected Zak-basis prime-square torus spectrum and 44 exact base certificates. 11,428 original eigenvalue bounds plus 4,259 independent checks; 47 additional nonoverlapping qualifying canonical order-three kernel splits, 4,779/4,819 (40 residual). E/89 unchanged; no general cyclicity, SIC existence or Lean.

@@ -1,4 +1,5 @@
 import Mathlib
+import OrthogonalSectorsThm1
 
 /-!
 # Orthogonal Two-Body Sectors Certificate (`≤ 28.90`) — Pure-Integer Dyadic Tree
@@ -1628,7 +1629,7 @@ def certTree : CertTree := (
 (.f (.qp 1024) 736 736 736 736 3 5 6)
 (.d (.qp 1792))))))
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 32000000 in
 /-- Kernel-verified validity of the 1,387-node orthogonal-sectors certificate tree (`2890/100`). -/
 theorem certTree_valid :
     checkTree 0 0 0 0 (5 * cD) (5 * cD) (5 * cD) (5 * cD) certTree = true := by

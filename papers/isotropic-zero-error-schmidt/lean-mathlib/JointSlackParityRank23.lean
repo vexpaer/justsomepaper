@@ -782,8 +782,13 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
         (((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re) -
         ((pauli3 Z3_jsp * (R - R0)).trace).re +
         a_ssn * ((pauli3 Z3_jsp * (S - S0_corner)).trace).re := by
-      rw [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re,
-        Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re, hR0_ZZZ, hS0_ZZZ]
+      have h1 : ((pauli3 Z3_jsp * (R - R0)).trace).re =
+          ((pauli3 Z3_jsp * R).trace).re - ((pauli3 Z3_jsp * R0).trace).re := by
+        rw [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re]
+      have h2 : ((pauli3 Z3_jsp * (S - S0_corner)).trace).re =
+          ((pauli3 Z3_jsp * S).trace).re - ((pauli3 Z3_jsp * S0_corner).trace).re := by
+        rw [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re]
+      rw [h1, h2, hR0_ZZZ, hS0_ZZZ]
       ring
     rw [hdecomp]
     have htri : |(((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re) -
@@ -802,8 +807,8 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
       rw [abs_mul, abs_of_nonneg ha_nn] at h1
       linarith
     have hS_term : a_ssn * |((pauli3 Z3_jsp * (S - S0_corner)).trace).re| ≤ 2 * a_ssn * s0 := by
-      nlinarith [hS_eq4, hℓS_le, ha_nn]
-    linarith [htri, hZZZ_RS, hR_eq4, hℓR_le, hS_term]
+      nlinarith only [hS_eq4, hℓS_le, ha_nn]
+    linarith only [htri, hZZZ_RS, hR_eq4, hℓR_le, hS_term]
   have hl_bounds : l_lo ≤ l0 ∧ l0 ≤ l_hi := by
     rw [abs_le] at hEq4
     dsimp only [l_lo, l_hi]
@@ -839,7 +844,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
       rw [hc2, norm_neg, norm_mul, norm_star, mul_pow] at h2
       rw [hc1, norm_neg, norm_mul, norm_star, mul_pow] at h1
       dsimp only [l0, l1, l2] at hl_sum ⊢
-      linarith
+      linear_combination h2 + h1 - 4 * ‖v q0_3‖ ^ 2 * hl_sum
     rw [hsum4, Real.sqrt_mul (by norm_num), show Real.sqrt 4 = 2 from by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
   have hS0_S4_zero : L3_vec S0_corner uZZX_jsp = 0 ∧ L3_vec S0_corner uZZY_jsp = 0 ∧
@@ -860,7 +865,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
       have hne3 : q101_jsp ≠ q111_jsp := by decide
       simp [h02, hne1, hne2, hne3]
     rw [hc2, norm_zero] at h2; rw [hc1, norm_zero] at h1
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg (L3_vec S0_corner uZZX_jsp),
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith only [h2, h1, sq_nonneg (L3_vec S0_corner uZZX_jsp),
       sq_nonneg (L3_vec S0_corner uZZY_jsp), sq_nonneg (L3_vec S0_corner uZXZ_jsp),
       sq_nonneg (L3_vec S0_corner uZYZ_jsp)]
   -- Eq. (6): 2 √(l0 (1 - l0)) ≤ q0 + B by 4D Euclidean triangle inequality:
@@ -874,7 +879,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     rw [Real.sqrt_le_left (by positivity)]
     have hcs : (x1 * y1 + x2 * y2 + x3 * y3 + x4 * y4) ^ 2 ≤
         (x1 ^ 2 + x2 ^ 2 + x3 ^ 2 + x4 ^ 2) * (y1 ^ 2 + y2 ^ 2 + y3 ^ 2 + y4 ^ 2) := by
-      nlinarith [sq_nonneg (x1 * y2 - x2 * y1), sq_nonneg (x1 * y3 - x3 * y1),
+      nlinarith only [sq_nonneg (x1 * y2 - x2 * y1), sq_nonneg (x1 * y3 - x3 * y1),
         sq_nonneg (x1 * y4 - x4 * y1), sq_nonneg (x2 * y3 - x3 * y2),
         sq_nonneg (x2 * y4 - x4 * y2), sq_nonneg (x3 * y4 - x4 * y3)]
     have hrt : x1 * y1 + x2 * y2 + x3 * y3 + x4 * y4 ≤
@@ -888,7 +893,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
         2 * (Real.sqrt (x1 ^ 2 + x2 ^ 2 + x3 ^ 2 + x4 ^ 2) *
           Real.sqrt (y1 ^ 2 + y2 ^ 2 + y3 ^ 2 + y4 ^ 2)) := by
       rw [add_sq, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]; ring
-    nlinarith
+    nlinarith only [hrt, hsq]
   have hS4_q0 : Real.sqrt ((L3_vec R uZZX_jsp - a_ssn * L3_vec S uZZX_jsp) ^ 2 +
       (L3_vec R uZZY_jsp - a_ssn * L3_vec S uZZY_jsp) ^ 2 +
       (L3_vec R uZXZ_jsp - a_ssn * L3_vec S uZXZ_jsp) ^ 2 +
@@ -903,7 +908,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     dsimp only [S4] at hle
     rw [Finset.sum_insert hd1, Finset.sum_insert hd2, Finset.sum_insert hd3,
       Finset.sum_singleton] at hle
-    linarith
+    linarith only [hle]
   have hEq6 : 2 * Real.sqrt (l0 * (1 - l0)) ≤ q0 + B := by
     rw [← hR0_S4]
     have hid : ∀ u : W3Pure, L3_vec S0_corner u = 0 →
@@ -954,23 +959,24 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     have hR_mono : (1 + Real.sqrt 2) * ℓR + 2 * Real.sqrt ℓR ≤
         (1 + Real.sqrt 2) * L2 + 2 * Real.sqrt L2 := by
       have hrt := Real.sqrt_le_sqrt hℓR_le
-      nlinarith [Real.sqrt_nonneg 2]
+      nlinarith only [hℓR_le, hrt, Real.sqrt_nonneg 2]
     have hS_mono : a_ssn * ((1 + Real.sqrt 2) * ℓS + 2 * Real.sqrt ℓS) ≤
         a_ssn * ((1 + Real.sqrt 2) * s0 + 2 * Real.sqrt s0) := by
       have hrt := Real.sqrt_le_sqrt hℓS_le
       have h1' : (1 + Real.sqrt 2) * ℓS + 2 * Real.sqrt ℓS ≤
-          (1 + Real.sqrt 2) * s0 + 2 * Real.sqrt s0 := by nlinarith [Real.sqrt_nonneg 2]
+          (1 + Real.sqrt 2) * s0 + 2 * Real.sqrt s0 := by
+        nlinarith only [hℓS_le, hrt, Real.sqrt_nonneg 2]
       exact mul_le_mul_of_nonneg_left h1' ha_nn
     have hS_comb := mul_le_mul_of_nonneg_left hS_eq5 ha_nn
-    linarith [h1, h2, hS4_q0, hR_eq5, hR_mono, hS_comb, hS_mono]
+    linarith only [h1, h2, hS4_q0, hR_eq5, hR_mono, hS_comb, hS_mono]
   -- Monotonicity of x ↦ x (1 - x) on [0, 1/2] gives l_lo (1 - l_lo) ≤ l0 (1 - l0), contradicting hcert_gt:
   have hprod_le : l_lo * (1 - l_lo) ≤ l0 * (1 - l0) := by
     have h1 : l0 * (1 - l0) - l_lo * (1 - l_lo) = (l0 - l_lo) * (1 - l0 - l_lo) := by ring
-    have h2 : 0 ≤ l0 - l_lo := by linarith [hl_bounds.1]
-    have h3 : 0 ≤ 1 - l0 - l_lo := by linarith [hl_bounds.1, hl_bounds.2, hl_hi_lt]
-    nlinarith
+    have h2 : 0 ≤ l0 - l_lo := by linarith only [hl_bounds.1]
+    have h3 : 0 ≤ 1 - l0 - l_lo := by linarith only [hl_bounds.1, hl_bounds.2, hl_hi_lt]
+    nlinarith only [h1, h2, h3]
   have hrt_le : Real.sqrt (l_lo * (1 - l_lo)) ≤ Real.sqrt (l0 * (1 - l0)) :=
     Real.sqrt_le_sqrt hprod_le
-  linarith [hEq6, hcert_gt, hrt_le]
+  linarith only [hEq6, hcert_gt, hrt_le]
 
 end IsotropicZeroErrorSchmidt.JointSlackParity

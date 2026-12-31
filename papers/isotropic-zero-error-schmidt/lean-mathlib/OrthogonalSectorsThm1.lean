@@ -147,24 +147,24 @@ private lemma psd2_corr_norm_le {ι : Type*} [Fintype ι] (G : Matrix ι Q2 ℂ)
     simp only [X, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Complex.re_sum]
     refine Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun z _ => ?_
-    rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re]
-    exact Complex.normSq_nonneg _
+    rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+    exact sq_nonneg _
   have hXtr_im : (X.trace).im = 0 := by
     simp only [X, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Complex.im_sum]
     refine Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun z _ => ?_
-    rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_im]
+    rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_im]
   have hX_hs : ∑ x : Q2, ∑ y : Q2, ‖X x y‖ ^ 2 ≤ ((X.trace).re) ^ 2 := by
     have hpt : ∀ x y : Q2, ‖X x y‖ ^ 2 ≤ (X x x).re * (X y y).re := by
       intro x y
       have hxx : (X x x).re = ∑ z : ι, ‖G z x‖ ^ 2 := by
         simp only [X, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
         refine Finset.sum_congr rfl fun z _ => by
-          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+          rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
       have hyy : (X y y).re = ∑ z : ι, ‖G z y‖ ^ 2 := by
         simp only [X, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
         refine Finset.sum_congr rfl fun z _ => by
-          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+          rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
       rw [hxx, hyy]
       have h1 : ‖X x y‖ ≤ ∑ z : ι, ‖G z x‖ * ‖G z y‖ := by
         simp only [X, Matrix.mul_apply, Matrix.conjTranspose_apply]
@@ -1239,13 +1239,13 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       rcases mul_eq_zero.mp hab0 with ha0 | hb0
       · have hu1z : ∀ x : Q2, u1 x = 0 := fun x => by
           have h0 : ‖u1 x‖ ^ 2 = 0 :=
-            le_antisymm (by rw [← ha0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+            le_antisymm (by rw [← ha0]; exact Finset.single_le_sum (f := fun y => ‖u1 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
               (sq_nonneg _)
           exact norm_eq_zero.mp (sq_eq_zero_iff.mp h0)
         simp [hu1z]
       · have hu2z : ∀ x : Q2, u2 x = 0 := fun x => by
           have h0 : ‖u2 x‖ ^ 2 = 0 :=
-            le_antisymm (by rw [← hb0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+            le_antisymm (by rw [← hb0]; exact Finset.single_le_sum (f := fun y => ‖u2 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
               (sq_nonneg _)
           exact norm_eq_zero.mp (sq_eq_zero_iff.mp h0)
         simp [hu2z]
@@ -1255,8 +1255,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
   let Q12 : M2 := fun x y => Q (mkQ4 false true x.1 x.2) (mkQ4 true false y.1 y.2)
   let R12 : M2 := Matrix.of fun x y => u1 x * star (u2 y)
   have hP12_eq : P12 = Q12 + R12 := by
-    ext x y; simp only [P12, Q12, R12, Matrix.add_apply, Matrix.of_apply, Q, R, u1, u2,
-      Matrix.sub_apply]; ring
+    ext x y; simp only [P12, Q12, R12, Q, R, u1, u2]; ring
   have hW_P12 : 2 * Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
       ‖(P12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) ≤ w / Real.sqrt 2 := by
     have h8 := energy_XY_ge_8_P12 P hPH
@@ -1327,11 +1326,24 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       have hsub : ∑ j : Fin 3, ∑ k : Fin 3,
           ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 ≤
           ∑ j : Fin 4, ∑ k : Fin 4, ‖(Q12 * pauli2 j k).trace‖ ^ 2 := by
-        rw [Fin.sum_univ_four, Fin.sum_univ_three]
-        simp only [Fin.sum_univ_four, Fin.sum_univ_three]
-        have hnn : ∀ j k : Fin 4, 0 ≤ ‖(Q12 * pauli2 j k).trace‖ ^ 2 := fun _ _ => sq_nonneg _
-        linarith [hnn 0 0, hnn 0 1, hnn 0 2, hnn 0 3, hnn 1 0, hnn 2 0, hnn 3 0]
-      have hle := le_trans hsub (by rw [pauli2_parseval]; exact mul_le_mul_of_nonneg_left hQ12_hs (by norm_num))
+        have hstep : ∀ f : Fin 4 → ℝ, (∀ i, 0 ≤ f i) →
+            ∑ j : Fin 3, f ⟨j.1 + 1, by omega⟩ ≤ ∑ j : Fin 4, f j := by
+          intro f hf
+          rw [Fin.sum_univ_three, Fin.sum_univ_four]
+          change f 1 + f 2 + f 3 ≤ f 0 + f 1 + f 2 + f 3
+          linarith [hf 0]
+        calc ∑ j : Fin 3, ∑ k : Fin 3,
+              ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2
+            ≤ ∑ j : Fin 3, ∑ k : Fin 4,
+              ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ k).trace‖ ^ 2 :=
+              Finset.sum_le_sum fun j _ => hstep _ (fun _ => sq_nonneg _)
+          _ ≤ ∑ j : Fin 4, ∑ k : Fin 4, ‖(Q12 * pauli2 j k).trace‖ ^ 2 :=
+              hstep (fun j => ∑ k : Fin 4, ‖(Q12 * pauli2 j k).trace‖ ^ 2)
+                (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      have hle : ∑ j : Fin 3, ∑ k : Fin 3,
+          ‖(Q12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 ≤
+          4 * (q11 * q22) :=
+        le_trans hsub (by rw [pauli2_parseval]; exact mul_le_mul_of_nonneg_left hQ12_hs (by norm_num))
       have hrt : Real.sqrt (4 * (q11 * q22)) = E := by
         dsimp only [E]; rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show Real.sqrt 4 = 2 by norm_num]
       rw [← hrt]
@@ -1402,14 +1414,14 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       · by_cases ha0 : a = 0
         · have hb0 : b = 0 := by linarith
           obtain ⟨n1, n2, hn1, hn2, hOH, hO2, hOtr, _, _⟩ :=
-            exists_product_pauli_test (fun x => if x = (false, false) then 1 else 0) (by simp [Fintype.sum_prod_type, Fintype.sum_bool])
+            exists_product_pauli_test (fun x => if x = (false, false) then 1 else 0) (by simp [Fintype.sum_prod_type])
           have hu1z : ∀ x : Q2, u1 x = 0 := fun x =>
             norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
-              (by rw [← ha0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+              (by rw [← ha0]; exact Finset.single_le_sum (f := fun y => ‖u1 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
               (sq_nonneg _)))
           have hu2z : ∀ x : Q2, u2 x = 0 := fun x =>
             norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
-              (by rw [← hb0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+              (by rw [← hb0]; exact Finset.single_le_sum (f := fun y => ‖u2 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
               (sq_nonneg _)))
           refine ⟨n1, n2, hn1, hn2, hOH, hO2, hOtr, ?_, ?_⟩
           · have hp1 : p = 1 := by linarith [habp]
@@ -1428,7 +1440,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           have hOu1 : O *ᵥ u1 = u1 := by
             ext x
             have h1 := congrFun hOu1h x
-            simp only [Matrix.mulVec, dotProduct, u1h, ← Finset.mul_sum] at h1
+            simp only [Matrix.mulVec, dotProduct, u1h] at h1
             have h2 : ∑ y : Q2, O x y * (((1 / Real.sqrt a : ℝ) : ℂ) * u1 y) =
                 ((1 / Real.sqrt a : ℝ) : ℂ) * (O *ᵥ u1) x := by
               simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
@@ -1440,12 +1452,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           have h1_val : (∑ x : Q2, star (u1 x) * (O *ᵥ u1) x).re = a := by
             rw [hOu1, Complex.re_sum]
             refine Finset.sum_congr rfl fun x _ => by
-              rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+              rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
           have h2_lb : b * (2 * s - 1) ≤ (∑ x : Q2, star (u2 x) * (O *ᵥ u2) x).re := by
             by_cases hb0 : b = 0
             · have hu2z : ∀ x : Q2, u2 x = 0 := fun x =>
                 norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
-                  (by rw [← hb0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+                  (by rw [← hb0]; exact Finset.single_le_sum (f := fun y => ‖u2 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
                   (sq_nonneg _)))
               simp [hb0, hu2z]
             · have hb_pos : 0 < b := lt_of_le_of_ne hb_nn (Ne.symm hb0)
@@ -1459,8 +1471,8 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
                 have h1 : ∑ x : Q2, star (u1h x) * u2h x =
                     ((1 / (Real.sqrt a * Real.sqrt b) : ℝ) : ℂ) *
                     star (∑ x : Q2, star (u2 x) * u1 x) := by
-                  simp only [u1h, u2h, star_sum, star_mul', star_star, Complex.star_def,
-                    Complex.conj_ofReal, Finset.mul_sum]
+                  simp only [u1h, u2h, star_sum, star_mul', Complex.star_def,
+                    Complex.conj_ofReal, Complex.conj_conj, Finset.mul_sum]
                   refine Finset.sum_congr rfl fun x _ => by push_cast; ring
                 rw [h1, norm_mul, norm_star, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs,
                   div_pow, one_pow, mul_pow, Real.sq_sqrt ha_nn, Real.sq_sqrt hb_nn, hu12_eq]
@@ -1472,7 +1484,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
                   simp only [u2h, Matrix.mulVec, dotProduct, star_mul', Complex.star_def,
                     Complex.conj_ofReal, Finset.mul_sum]
                   refine Finset.sum_congr rfl fun x _ => ?_
-                  rw [Finset.mul_sum]
                   refine Finset.sum_congr rfl fun y _ => ?_
                   have hsqb : ((1 / Real.sqrt b : ℝ) : ℂ) * ((1 / Real.sqrt b : ℝ) : ℂ) =
                       ((1 / b : ℝ) : ℂ) := by
@@ -1510,7 +1521,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         have hOu2 : O *ᵥ u2 = u2 := by
           ext x
           have h1 := congrFun hOu2h x
-          simp only [Matrix.mulVec, dotProduct, u2h, ← Finset.mul_sum] at h1
+          simp only [Matrix.mulVec, dotProduct, u2h] at h1
           have h2 : ∑ y : Q2, O x y * (((1 / Real.sqrt b : ℝ) : ℂ) * u2 y) =
               ((1 / Real.sqrt b : ℝ) : ℂ) * (O *ᵥ u2) x := by
             simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
@@ -1522,12 +1533,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         have h2_val : (∑ x : Q2, star (u2 x) * (O *ᵥ u2) x).re = b := by
           rw [hOu2, Complex.re_sum]
           refine Finset.sum_congr rfl fun x _ => by
-            rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+            rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
         have h1_lb : a * (2 * s - 1) ≤ (∑ x : Q2, star (u1 x) * (O *ᵥ u1) x).re := by
           by_cases ha0 : a = 0
           · have hu1z : ∀ x : Q2, u1 x = 0 := fun x =>
               norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
-                (by rw [← ha0]; exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
+                (by rw [← ha0]; exact Finset.single_le_sum (f := fun y => ‖u1 y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
                 (sq_nonneg _)))
             simp [ha0, hu1z]
           · have ha_pos : 0 < a := lt_of_le_of_ne ha_nn (Ne.symm ha0)
@@ -1553,7 +1564,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
                 simp only [u1h, Matrix.mulVec, dotProduct, star_mul', Complex.star_def,
                   Complex.conj_ofReal, Finset.mul_sum]
                 refine Finset.sum_congr rfl fun x _ => ?_
-                rw [Finset.mul_sum]
                 refine Finset.sum_congr rfl fun y _ => ?_
                 have hsqa : ((1 / Real.sqrt a : ℝ) : ℂ) * ((1 / Real.sqrt a : ℝ) : ℂ) =
                     ((1 / a : ℝ) : ℂ) := by
@@ -1590,49 +1600,49 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp_rw [mul_pow, ← Finset.mul_sum, hn2, mul_one, hn1]
     -- Helper: for any `G : Matrix Q4 Q2 ℂ`, `‖((Gᴴ * G) * O).trace‖ ≤ ((Gᴴ * G).trace).re`
     -- and for `G1, G2 : Matrix Q4 Q2 ℂ`, `‖(G1ᴴ * G2 * O).trace‖ ≤ √(Tr(G1ᴴ G1)) * √(Tr(G2ᴴ G2))`
-    have hGO_cs : ∀ (G1 G2 : Matrix Q4 Q2 ℂ),
-        ‖(G1ᴴ * G2 * O).trace‖ ≤
+    have hGO_cs : ∀ (M : M2), Mᴴ = M → M * M = 1 → ∀ (G1 G2 : Matrix Q4 Q2 ℂ),
+        ‖(G1ᴴ * G2 * M).trace‖ ≤
           Real.sqrt (((G1ᴴ * G1).trace).re) * Real.sqrt (((G2ᴴ * G2).trace).re) := by
-      intro G1 G2
-      have htr : (G1ᴴ * G2 * O).trace = ∑ z : Q4, ∑ x : Q2, star (G1 z x) * (G2 * O) z x := by
+      intro M hMH hM2 G1 G2
+      have htr : (G1ᴴ * G2 * M).trace = ∑ z : Q4, ∑ x : Q2, star (G1 z x) * (G2 * M) z x := by
         simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
           Finset.sum_mul, Finset.mul_sum]
         rw [Finset.sum_comm]
-        trans ∑ z : Q4, ∑ x : Q2, ∑ y : Q2, star (G1 z x) * (G2 z y * O y x)
+        trans ∑ z : Q4, ∑ x : Q2, ∑ y : Q2, star (G1 z x) * (G2 z y * M y x)
         · rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun x _ => ?_
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun y _ => by ring
         · refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun x _ => by
             rw [← Finset.mul_sum]
-      have h1 : ‖(G1ᴴ * G2 * O).trace‖ ≤
-          ∑ p : Q4 × Q2, ‖G1 p.1 p.2‖ * ‖(G2 * O) p.1 p.2‖ := by
+      have h1 : ‖(G1ᴴ * G2 * M).trace‖ ≤
+          ∑ p : Q4 × Q2, ‖G1 p.1 p.2‖ * ‖(G2 * M) p.1 p.2‖ := by
         rw [htr, Fintype.sum_prod_type]
-        calc ‖∑ z : Q4, ∑ x : Q2, star (G1 z x) * (G2 * O) z x‖
-            ≤ ∑ z : Q4, ‖∑ x : Q2, star (G1 z x) * (G2 * O) z x‖ := norm_sum_le _ _
-          _ ≤ ∑ z : Q4, ∑ x : Q2, ‖star (G1 z x) * (G2 * O) z x‖ :=
+        calc ‖∑ z : Q4, ∑ x : Q2, star (G1 z x) * (G2 * M) z x‖
+            ≤ ∑ z : Q4, ‖∑ x : Q2, star (G1 z x) * (G2 * M) z x‖ := norm_sum_le _ _
+          _ ≤ ∑ z : Q4, ∑ x : Q2, ‖star (G1 z x) * (G2 * M) z x‖ :=
               Finset.sum_le_sum fun z _ => norm_sum_le _ _
-          _ = ∑ z : Q4, ∑ x : Q2, ‖G1 z x‖ * ‖(G2 * O) z x‖ :=
+          _ = ∑ z : Q4, ∑ x : Q2, ‖G1 z x‖ * ‖(G2 * M) z x‖ :=
               Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun x _ => by
                 rw [norm_mul, norm_star]
       have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
-        (fun p : Q4 × Q2 => ‖G1 p.1 p.2‖) (fun p : Q4 × Q2 => ‖(G2 * O) p.1 p.2‖)
+        (fun p : Q4 × Q2 => ‖G1 p.1 p.2‖) (fun p : Q4 × Q2 => ‖(G2 * M) p.1 p.2‖)
       have hG1_tr : ∑ p : Q4 × Q2, ‖G1 p.1 p.2‖ ^ 2 = ((G1ᴴ * G1).trace).re := by
         rw [Fintype.sum_prod_type, Finset.sum_comm]
         simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
           Complex.re_sum]
         refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => by
-          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
-      have hG2O_tr : ∑ p : Q4 × Q2, ‖(G2 * O) p.1 p.2‖ ^ 2 = ((G2ᴴ * G2).trace).re := by
-        have htr2 : ((G2 * O)ᴴ * (G2 * O)).trace = (G2ᴴ * G2).trace := by
-          rw [Matrix.conjTranspose_mul, hOH, Matrix.mul_assoc, ← Matrix.mul_assoc O,
-            Matrix.trace_mul_comm O, ← Matrix.mul_assoc, Matrix.mul_assoc (G2ᴴ * G2), hO2,
+          rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+      have hG2O_tr : ∑ p : Q4 × Q2, ‖(G2 * M) p.1 p.2‖ ^ 2 = ((G2ᴴ * G2).trace).re := by
+        have htr2 : ((G2 * M)ᴴ * (G2 * M)).trace = (G2ᴴ * G2).trace := by
+          rw [Matrix.conjTranspose_mul, hMH, Matrix.mul_assoc, ← Matrix.mul_assoc M,
+            Matrix.trace_mul_comm M, ← Matrix.mul_assoc, Matrix.mul_assoc (G2ᴴ * G2), hM2,
             Matrix.mul_one]
         rw [← htr2, Fintype.sum_prod_type, Finset.sum_comm]
         simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
           Complex.re_sum]
         refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => by
-          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+          rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
       rw [hG1_tr, hG2O_tr] at h2
       have htr1_nn : 0 ≤ ((G1ᴴ * G1).trace).re := by
         rw [← hG1_tr]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -1719,7 +1729,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         exact Real.le_sqrt_of_sq_le (le_trans (by simpa [sq] using mul_self_le_mul_self (norm_nonneg _) h1) h2)
       have hQ12_O : ‖(Q12 * O).trace‖ ≤ Real.sqrt (q11 * q22) := by
         rw [hQ12_eq]
-        have h := hGO_cs G1 G2
+        have h := hGO_cs O hOH hO2 G1 G2
         rw [hG1_tr, hG2_tr, ← Real.sqrt_mul hq11_nn] at h
         exact h
       have htri : ‖(R12 * O).trace‖ ≤ ‖(P12 * O).trace‖ + ‖(Q12 * O).trace‖ := by
@@ -1824,10 +1834,10 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
             (by simpa [mkQ4] using congrFun h 2) (by simpa [mkQ4] using congrFun h 3))
           simp [hxy, hne]; ring
       have hQ_O : ‖((-(G0ᴴ * G0) - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3) * O).trace‖ ≤ 2 * δ := by
-        have h0 := hGO_cs G0 G0
-        have h1 := hGO_cs G1 G1
-        have h2 := hGO_cs G2 G2
-        have h3 := hGO_cs G3 G3
+        have h0 := hGO_cs O hOH hO2 G0 G0
+        have h1 := hGO_cs O hOH hO2 G1 G1
+        have h2 := hGO_cs O hOH hO2 G2 G2
+        have h3 := hGO_cs O hOH hO2 G3 G3
         rw [hG0_tr, Real.mul_self_sqrt hδ_nn] at h0
         rw [hG1_tr, Real.mul_self_sqrt hq11_nn] at h1
         rw [hG2_tr, Real.mul_self_sqrt hq22_nn] at h2

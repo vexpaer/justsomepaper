@@ -104,6 +104,7 @@ lemma A_sec_eq_sum_flip (k : ℕ) (L : M4) :
       exact ⟨flipCount w, Nat.lt_succ_of_le (hk ▸ flipCount_le_pauliWeight w), hk, rfl⟩
     · rintro ⟨_, _, hk, _⟩; exact hk
   · intro i _ j _ hij
+    dsimp only [Function.onFun]
     rw [Finset.disjoint_left]
     intro w hwi hwj
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hwi hwj
@@ -127,7 +128,8 @@ lemma pauli4_diag_eq_diagSign (w : W4) (hw : flipCount w = 0) (x : Q4) :
     have hpos : 0 < flipCount w := Finset.card_pos.mpr ⟨k, hmem⟩
     omega
   have h03 : w k = 0 ∨ w k = 3 := by
-    fin_cases hwk : w k <;> simp_all
+    generalize hwk : w k = a
+    fin_cases a <;> simp_all
   rcases h03 with h | h <;> cases x k <;> simp [h, pauli1]
 
 lemma pauli4_offdiag_eq_zero_of_flipZero (w : W4) (hw : flipCount w = 0)
@@ -144,7 +146,8 @@ lemma pauli4_offdiag_eq_zero_of_flipZero (w : W4) (hw : flipCount w = 0)
     have hpos : 0 < flipCount w := Finset.card_pos.mpr ⟨k, hmem⟩
     omega
   have h03 : w k = 0 ∨ w k = 3 := by
-    fin_cases hwk : w k <;> simp_all
+    generalize hwk : w k = a
+    fin_cases a <;> simp_all
   rcases h03 with h | h <;> cases hx : x k <;> cases hy : y k <;> simp_all [pauli1]
 
 lemma diagSign_sq_eq_one (w : W4) (x : Q4) : diagSign w x ^ 2 = 1 := by
@@ -168,7 +171,8 @@ private lemma diagSign_odd_sum_sq_ge_one (w : W4) (I : Finset Q4) (hI : I.card =
     rw [this, hI]; norm_num
   have hne : ∑ x ∈ I, diagSign w x ≠ 0 := by
     intro h0; rw [h0] at hsum_mod; norm_num at hsum_mod
-  nlinarith
+  have h1 : 1 ≤ ∑ x ∈ I, diagSign w x ∨ ∑ x ∈ I, diagSign w x ≤ -1 := by omega
+  rcases h1 with h | h <;> nlinarith
 
 /-- Single-site diagonal trace `t_k(I) = ∑_{x ∈ I} (if x k then -1 else 1)`. -/
 private def siteTrace (I : Finset Q4) (k : Fin 4) : ℤ :=
@@ -216,7 +220,7 @@ private lemma siteTrace_eq_five_imp (I : Finset Q4) (hI : I.card = 5) (k : Fin 4
       rw [Finset.sum_congr rfl this]; simp
     rw [h1, h2]; ring
   have htot : (I.filter (fun y : Q4 => y k = false)).card + (I.filter (fun y : Q4 => y k = true)).card = 5 := by
-    have := Finset.filter_card_add_filter_neg_card_eq_card (s := I) (p := fun y : Q4 => y k = true)
+    have := Finset.card_filter_add_card_filter_not (s := I) (p := fun y : Q4 => y k = true)
     have hf : I.filter (fun y : Q4 => ¬ y k = true) = I.filter (fun y : Q4 => y k = false) := by
       ext y; simp
     rw [hf, hI] at this; omega
@@ -316,7 +320,7 @@ private lemma siteTrace_sum_sq_le_36 (I : Finset Q4) (hI : I.card = 5) :
           rw [ha, hb]; ring
         have htot : (I.filter (fun y : Q4 => y j = false)).card +
             (I.filter (fun y : Q4 => y j = true)).card = 5 := by
-          have := Finset.filter_card_add_filter_neg_card_eq_card (s := I) (p := fun y : Q4 => y j = true)
+          have := Finset.card_filter_add_card_filter_not (s := I) (p := fun y : Q4 => y j = true)
           have hf : I.filter (fun y : Q4 => ¬ y j = true) = I.filter (fun y : Q4 => y j = false) := by
             ext y; simp
           rw [hf, hI] at this; omega
@@ -334,6 +338,8 @@ private lemma siteTrace_sum_sq_le_36 (I : Finset Q4) (hI : I.card = 5) :
         rw [← hI]; exact Finset.card_le_card (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _))
       have hinter : 3 ≤ (S₁ ∩ S₂).card := by
         have := Finset.card_union_add_card_inter S₁ S₂
+        change 4 ≤ S₁.card at hb₁
+        change 4 ≤ S₂.card at hb₂
         omega
       have hsub : S₁ ∩ S₂ ⊆ Finset.univ.filter (fun x : Q4 => x k₀ = b₀ ∧ x j₁ = b₁ ∧ x j₂ = b₂) := by
         intro x hx
@@ -414,7 +420,8 @@ theorem diag_rank5_psi_le_22 (I : Finset Q4) (hI : I.card = 5) :
             intro h
             have hpos : 0 < flipCount w := Finset.card_pos.mpr ⟨j, by simp [h]⟩
             omega
-          fin_cases hwj : w j <;> simp_all
+          generalize hwj : w j = a
+          fin_cases a <;> simp_all
         · simp only [emb, Function.update_of_ne hjk]
           by_contra hne0
           have hjmem : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) := by simp [hne0]

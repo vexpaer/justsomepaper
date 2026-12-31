@@ -160,6 +160,7 @@ theorem pauli4_flip_sector_parseval (j : ℕ) (P : M4) :
           exact le_trans (Finset.card_filter_le _ _) (by simp)
         exact ⟨pauliWeight w, ⟨hfl ▸ hle, hlt⟩, rfl, hfl⟩
     · intro a _ b _ hab
+      dsimp only [Function.onFun]
       rw [Finset.disjoint_left]; intro w ha hb
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
       exact hab (ha.1.symm.trans hb.1)
@@ -205,6 +206,7 @@ theorem pauli4_flip_sector_parseval (j : ℕ) (P : M4) :
       · funext k; cases x k <;> cases y k <;> simp
     · intro u _; rfl
   · intro u₁ _ u₂ _ hu
+    dsimp only [Function.onFun]
     rw [Finset.disjoint_left]; intro w h1 h2
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
     exact hu (h1.symm.trans h2)

@@ -129,6 +129,7 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
         exact ⟨fun _ => trivial, fun _ => ⟨pauliWeight w, by
           unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp)), rfl⟩⟩
       · intro a _ b _ hab
+        dsimp only [Function.onFun]
         rw [Finset.disjoint_left]; intro w ha hb
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
         exact hab (ha.symm.trans hb)
@@ -189,6 +190,7 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       exact ⟨⟨pauliWeight w, by
         unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))⟩, rfl⟩
     · intro a _ b _ hab
+      dsimp only [Function.onFun]
       rw [Finset.disjoint_left]; intro w ha hb
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
       exact hab (Fin.ext (ha.symm.trans hb))

@@ -5,3 +5,5 @@ Run `bash REPRODUCE.sh` and `python verify_independent_lists.py` from this direc
 
 ## December 31 continuation
 [High-moment exclusion](k5-high-moment-exclusion/). Gemini1 G1-02 continuation: for any hypothetical 95-point spectral pair, both first moment degrees ≤12; every nonfull injective pencil when d≥10 has at least eight positive profiles. Exact 7/7 +1/1 quartic and 15/15 quintic partition exclusions, and 2,504,539 independent exact assertions. k=5 remains open in the reduced range. No Lean; parent provisional A/72 retained.
+
+[Full-layer parabolic rigidity](full-layer-parabolic-rigidity/). G1-02 full-layer rigidity and dot sharpening: at p=19 and moment degree ≥k+6 every occupied full layer is parabolic; odd k≤9 excluded under those hypotheses, k=4,6,8 Fourier zero counts ≤57,76,95 (improves 82 at k6). For k6 and d≥10 at most one full normal. 137,541 normalized tuples and 27,132 level sets with 18 multipliers independently checked. Remaining global multipliers open; no Lean. A/72 retained.

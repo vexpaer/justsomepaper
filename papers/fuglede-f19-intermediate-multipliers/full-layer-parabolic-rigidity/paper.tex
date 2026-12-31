@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Full-layer parabolic rigidity and sharper Fourier zero counts in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For intermediate spectral pairs of size $19k$, $2\le k\le9$, a full normal and moment degree at least $k+6$ force every occupied layer to be a parabola in common coordinates. We give a verified finite polynomial classification and sharpen the matching argument: odd $k$ is excluded under these hypotheses, and for $k=4,6,8$ the Fourier zero counts are at most $57,76,95$. Also, for $k=6$ and moment degree at least 10 there is at most one full normal. These are restricted structural results, not a resolution of the remaining Fuglede multipliers.
+\end{abstract}
+\paragraph{Notation.}
+We use the moment degree $d_X$ (least degree of a polynomial whose sum on $X$ is nonzero modulo 19), full normal (exactly $k$ occupied parallel planes of 19 points), and projective Fourier zero set $Z_X$ of Peng--Wu \cite{pw}. For a spectral pair $(X,Y)$, the projective chord set $D(Y)$ is contained in $Z_X$, and the line cap on either member is $k$. A full normal $u$ of $X$ gives a direction $v\in u^\perp\setminus D(X)$ by Appendix A of \cite{pw}. These facts apply to the intermediate size $19k$.
+\begin{theorem}
+If $2\le k\le9$, $d_X\ge k+6$ and $X$ has a full normal, all its occupied layers in common linear coordinates have the form
+\[
+ X_i=\{(c_i y^2+b_i y+a_i,y,i):y\in\mathbb F_{19}\},\qquad c_i\ne0.
+\]
+For even $k=2r$ one has $|Z_X|\le19(r+1)$, and for odd $k$ such an $X$ cannot occur.
+\end{theorem}
+\begin{proof}
+Using $v$ as the first coordinate direction and $u$ as the third coordinate functional, the projection to $(y,z)$ is injective on $X$. Each full layer consequently has exactly one point over every $y$. Write it as $(f_i(y),y,i)$ with $\deg f_i\le18$. For the occupied indices $I$, multiply $x^a y^b$ by the Lagrange polynomial $\prod_{j\in I\setminus\{i\}}(z-j)$ of degree $k-1$. The degree is below $d_X$ whenever $a+b\le6$, hence
+\[
+ \sum_{y\in\mathbb F_{19}} f_i(y)^a y^b=0\quad(a+b\le6).
+\]
+Suppress the index. For $13\le d=\deg f\le18$, take $a=1,b=18-d$. For $d=3,4,5,6,7,8,9$, use $(a,b)=(6,0),(4,2),(3,3),(3,0),(2,4),(2,2),(2,0)$ respectively. Each test has degree 18 and sum minus its nonzero leading coefficient. For $d=10,11,12$, normalize the leading coefficient to 1, the next to 0 by translating $y$, and remove the constant and linear terms by an affine shear. All normalization maps preserve the moments and line cap. Writing $f=\sum c_j y^j$, the five tests $f^2y^b$, $0\le b\le4$, require that the coefficients of $f^2$ at $18,17,16,15,14$ vanish (no second positive multiple of 18 occurs). They determine $c_{18-d},\ldots,c_{14-d}$ in decreasing order:
+\[
+ c_{e-d}=-\frac12\sum_{i+j=e,\ i,j<d} c_ic_j,\qquad e=18,17,16,15,14.
+\]
+The remaining free coefficients number $2,3,4$ respectively and every tuple over $\mathbb F_{19}$ is tested by direct moment sums. The independent C++ verifier finds $361,6859,130321$ tuples, with exactly one, zero, zero survivors respectively. The unique $d=10$ survivor is $y^{10}$; since $y^{10}=y$ for the nine nonzero squares and zero, the line $x=y$ contains ten points. Degrees at most one likewise violate the line cap. Thus $d=2$ on every layer.
+
+Let $\zeta$ be a primitive 19th root, $\eta$ the quadratic character and $G$ the nonzero quadratic Gauss sum. The projective points $[0:1:w]$ are zeros for all $w$, and $[0:0:1]$ is not a zero, by the prime cyclotomic relation. For the other projective points,
+\[
+ \widehat{1_X}(1,v,w)=G\sum_{i\in I}\eta(c_i)\zeta^{wi+a_i-(b_i+v)^2/(4c_i)}.
+\]
+Since $k<19$, the coefficient vector of a vanishing signed sum must be zero: a nonzero constant vector needs at least 19 summands. Thus the positive and negative layers must have equal size and be paired with equal exponents. Odd $k$ gives exactly 19 projective zeros, impossible because choosing a point in $Y$ gives $|D(Y)|\ge\lceil(19k-1)/(k-1)\rceil>19$.
+
+For $k=2r$, each possible edge between positive and negative layers defines a graph $w=Q_e(v)$ of degree at most two (the indices differ). The zero locus of a perfect matching is the intersection of its edge curves, hence is a full 19-point curve if all its curves coincide, or at most two points otherwise. Choose one matching for each distinct full curve, say $l$ matchings. These are edge-disjoint, since sharing an edge forces the same curve. Any matching meeting their edges contributes no new point outside the $l$ full curves. The residual graph is $(r-l)$-regular, and only its perfect matchings can contribute at most two each. For $r=1,2,3,4$, the bounds on residual matching numbers at $l=0,\ldots,r-1$ are respectively
+\[
+ (1),\quad(2,1),\quad(6,2,1),\quad(24,9,4,1).
+\]
+Indeed removal of one matching leaves derangements; the degree-two graph is a union of even cycles, each with two matching choices; degree one gives one matching. For $l=r$ the residual has no edges. In all cases $19l+2N_{r,l}\le19r$. Adding the 19 zeros with first coordinate zero proves the bound. This improves the incoming $k=6$ estimate of 82 to 76, because intersections involving an already-counted full curve are not new zeros.
+\end{proof}
+\begin{theorem}
+For $k=6$, if $d_X\ge10$, there is at most one full normal.
+\end{theorem}
+\begin{proof}
+The two-normal interpolation lemma of Peng--Wu \cite{pw}, Appendix A, gives $d_X\le2k-2=10$. At equality, with two full normals and level sets $I,J$ of size six, each cell multiplicity is
+\[
+ m_{ij}=\left[\frac{C}{G_I'(i)G_J'(j)}\right]_{19}\in\{0,\ldots,6\},
+\]
+where $G_J(z)=\prod_{j\in J}(z-j)$ and brackets denote the least nonnegative residue. The constant $C$ must be nonzero by the row sums of 19. For fixed $J$ each row is therefore $[b/G_J'(j)]_{19}$ for some $b\ne0$. An independent enumeration of all $\binom{19}{6}=27132$ subsets and all 18 nonzero $b$ finds 1368 subsets admitting a row with entries at most six and sum 19, and at most one such row for each subset. Every row of the matrix would then be identical, making its integer column sums divisible by six, contrary to 19. This excludes two full normals.
+\end{proof}
+\paragraph{Verification and scope.}
+The attached original Python verifiers for the layer and row results were independently replayed. The independent C++ checks use the triangular recurrence and all subsets, rather than specialized formulas or affine orbit representatives. The sharper matching count above is elementary. This supplement makes no claim to close $k=4,5,6,7$; the high-degree pencil and global pair exclusions in the incoming draft are not used here. No Lean or external peer review. Original calculations from Gemini1; independent review, correction and matching improvement from Dot.
+\begin{thebibliography}{9}
+\bibitem{pw} Q. Peng and P. Wu, \emph{Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields}, hexagon:2612.01266v1, Appendix A, December 2026.
+\bibitem{parent} X. Wang, \emph{Five intermediate multipliers for Fuglede in $\mathbb F_{19}^3$}, repository preprint, December 2026.
+\end{thebibliography}
+\end{document}

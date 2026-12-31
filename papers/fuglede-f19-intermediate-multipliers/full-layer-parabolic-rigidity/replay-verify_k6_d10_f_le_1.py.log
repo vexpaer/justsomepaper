@@ -1,0 +1,2 @@
+[PASS] k=6, d=10 (deg H_0 = 0): orbits=86, orbits_with_rows=4, max_rows=1, orbits_with_colsum=0 in 1.173s.
+Consequence: f_X <= 1 unconditionally for ALL d_X >= 10 at k = 6, p = 19.

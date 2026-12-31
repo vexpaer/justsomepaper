@@ -1,0 +1,9 @@
+[PASS] Step 2: Degrees 3..9 excluded by explicit (a,b) with a*d_f + b = 18, a+b <= 6.
+[PASS] Step 3a: deg 10 has unique normalized solution f(y)=y^10 with line cap 10 > h (k<=9).
+[PASS] Step 3b: deg 11 has 0 solutions across all 19^3 = 6859 normalized tuples (c9, c8, c2).
+[PASS] Step 3c: deg 12 has 0 solutions across all 19^4 = 130321 normalized tuples.
+ALL CHECKS PASSED in 2.21s.
+Rigorous consequences at p = 19:
+  k = 4, d_X >= 10, f_X >= 1 => |Z_X| <= 57
+  k = 5, d_X >= 11, f_X >= 1 => |Z_X| = 19
+  k = 6, d_X >= 12, f_X >= 1 => |Z_X| <= 82

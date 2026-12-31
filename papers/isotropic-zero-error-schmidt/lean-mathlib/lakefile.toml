@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate", "OrthogonalSectorsCore", "OrthogonalSectorsTree", "OrthogonalSectorsThm1", "OrthogonalSectorsCertificate"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate", "OrthogonalSectorsCore", "OrthogonalSectorsTree", "OrthogonalSectorsThm1", "OrthogonalSectorsCertificate", "SingleBitCoherenceCore", "SingleBitCoherenceCauchy", "SingleBitCoherenceDPP", "SingleBitCoherenceThm1", "SingleBitCoherenceFidelity"]
 
 [[require]]
 name = "mathlib"
@@ -156,3 +156,18 @@ name = "OrthogonalSectorsThm1"
 
 [[lean_lib]]
 name = "OrthogonalSectorsCertificate"
+
+[[lean_lib]]
+name = "SingleBitCoherenceCore"
+
+[[lean_lib]]
+name = "SingleBitCoherenceCauchy"
+
+[[lean_lib]]
+name = "SingleBitCoherenceDPP"
+
+[[lean_lib]]
+name = "SingleBitCoherenceThm1"
+
+[[lean_lib]]
+name = "SingleBitCoherenceFidelity"

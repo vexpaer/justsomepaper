@@ -653,7 +653,8 @@ theorem thm_reweighted_pinching_extension_cap (M_cap : ℝ)
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (le_of_lt hδ) (hgap x y hxy) 2) (sq_nonneg _)
 
-/-- **Section 4 reweighted pinching extension** at `M_rw`. -/\ntheorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
+/-- **Section 4 reweighted pinching extension** at `M_rw`. -/
+theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5)
     (hSym : ∀ Q : M4, Qᴴ = Q → Q * Q = Q → Q.trace = 5 →
       prodDiagMat u * Q = Q * prodDiagMat u → Psi_rw Q ≤ M_rw) :

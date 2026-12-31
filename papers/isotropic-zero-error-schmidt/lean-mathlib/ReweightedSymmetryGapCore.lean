@@ -95,7 +95,7 @@ theorem sec1_one_active_completing_square (dR dS x3 : ℝ)
     have hsdS : Real.sqrt dS ^ 2 = dS := Real.sq_sqrt hdS
     have hmul : (p_rw + c_rw) * (-(p_rw + c_rw) * (dR + dS) + 2 * (c_rw - p_rw) * x3) ≤
         (p_rw + c_rw) * (-K_rw * dR) := by
-      rw [hp, hK] at hsq ⊢; unfold c_rw at hsq ⊢
+      rw [hp] at hsq ⊢; rw [hK]; unfold c_rw at hsq ⊢
       nlinarith [hsq, hx, hsdR, hsdS]
     have hpos : (0 : ℝ) < p_rw + c_rw := by unfold p_rw b_rw c_rw; norm_num
     nlinarith
@@ -112,7 +112,7 @@ theorem sec1_one_active_completing_square (dR dS x3 : ℝ)
     have hsdS : Real.sqrt dS ^ 2 = dS := Real.sq_sqrt hdS
     have hmul : (p_rw + c_rw) * (-(p_rw + c_rw) * (dR + dS) + 2 * (c_rw - p_rw) * x3) ≤
         (p_rw + c_rw) * (-K_rw * dS) := by
-      rw [hp, hK] at hsq ⊢; unfold c_rw at hsq ⊢
+      rw [hp] at hsq ⊢; rw [hK]; unfold c_rw at hsq ⊢
       nlinarith [hsq, hx, hsdR, hsdS]
     have hpos : (0 : ℝ) < p_rw + c_rw := by unfold p_rw b_rw c_rw; norm_num
     nlinarith

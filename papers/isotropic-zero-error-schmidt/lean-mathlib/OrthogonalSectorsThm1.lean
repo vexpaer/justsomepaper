@@ -2088,3 +2088,505 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
               · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
                   have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
                     by_contra hall; push Not at hall; exact hy ⟨hall.1 ▸ hx.1, hall.2 ▸ hx.2⟩
+                  rcases hne01 with h0 | h1
+                  · refine pauli4_zero_of_site _ x y 0 ?_
+                    have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                    simp only [Function.update_of_ne h0k]
+                    exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
+                  · refine pauli4_zero_of_site _ x y 1 ?_
+                    have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                    simp only [Function.update_of_ne h1k]
+                    exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
+                simp [hx, hy, hz]
+              · have hz : pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ x y = 0 := by
+                  have hne01 : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
+                    by_contra hall; push Not at hall; exact hx ⟨hall.1.symm ▸ hy.1, hall.2.symm ▸ hy.2⟩
+                  rcases hne01 with h0 | h1
+                  · refine pauli4_zero_of_site _ x y 0 ?_
+                    have h0k : (0 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                    simp only [Function.update_of_ne h0k]
+                    exact pauli1_eq_zero_of_ne_iz 0 (x 0) (y 0) h0 (Or.inl rfl)
+                  · refine pauli4_zero_of_site _ x y 1 ?_
+                    have h1k : (1 : Fin 4) ≠ k := by rcases hk with rfl | rfl <;> decide
+                    simp only [Function.update_of_ne h1k]
+                    exact pauli1_eq_zero_of_ne_iz 0 (x 1) (y 1) h1 (Or.inl rfl)
+                simp [hx, hy, hz]
+              · simp [hx, hy]
+            · intro z _ hz; simp [hz]
+            · intro hy; exact absurd (Finset.mem_univ y) hy
+            · intro z _ hz; simp [Ne.symm hz]
+            · intro hx; exact absurd (Finset.mem_univ x) hx
+          rw [hGXX, hGAA]
+          have h1 : ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+              ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+            have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
+              calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
+                _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
+            have hcomm1 : (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
+                pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0) := by
+              rw [sub_mul, mul_sub, one_mul, mul_one, hcomm]
+            calc ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
+                = ((1 - cornerP0) * Q * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0))).trace := by
+                    rw [Matrix.mul_assoc ((1 - cornerP0) * Q), hcomm1]
+              _ = ((1 - cornerP0) * (1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+                    rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ (1 - cornerP0)]; simp [Matrix.mul_assoc]
+              _ = ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [h1c]
+          have h2 : (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+              (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+            calc (cornerP0 * (1 - Q) * cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace
+                = (cornerP0 * (1 - Q) * (pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * cornerP0)).trace := by
+                    rw [Matrix.mul_assoc (cornerP0 * (1 - Q)), hcomm]
+              _ = (cornerP0 * cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
+                    rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ cornerP0]; simp [Matrix.mul_assoc]
+              _ = (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [hc0.2.1]
+          rw [h1, h2, ← Matrix.trace_sub, ← sub_mul]
+          congr 1; noncomm_ring
+        have hR_eq : R = (P - cornerP0) - (Q - cornerP0) := by dsimp only [Q]; abel
+        rw [hR_eq, sub_mul, sub_mul, Matrix.trace_sub, Matrix.trace_sub, hP0_tr0 j, sub_zero, hC,
+          Complex.sub_re, Complex.sub_re]
+      have hX_tr : ((GXᴴ * GX).trace).re = δ := by
+        have hGXX : GXᴴ * GX = (1 - cornerP0) * Q * (1 - cornerP0) := by
+          dsimp only [GX]
+          rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
+            hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
+        have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
+          calc (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 - cornerP0 + cornerP0 * cornerP0 := by noncomm_ring
+            _ = 1 - cornerP0 := by rw [hc0.2.1]; abel
+        rw [hGXX, Matrix.trace_mul_comm _ (1 - cornerP0), ← Matrix.mul_assoc, h1c, sub_mul, one_mul,
+          Matrix.trace_sub, hQtr, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
+        dsimp only [δ]; norm_num
+      have hA_tr : ((GAᴴ * GA).trace).re = δ := by
+        have hGAA : GAᴴ * GA = cornerP0 * (1 - Q) * cornerP0 := by
+          dsimp only [GA]
+          rw [Matrix.conjTranspose_mul, hc0.1, h1mQH, Matrix.mul_assoc, ← Matrix.mul_assoc (1 - Q),
+            h1mQ2, ← Matrix.mul_assoc]
+        rw [hGAA, Matrix.trace_mul_comm _ cornerP0, ← Matrix.mul_assoc, hc0.2.1, mul_sub, mul_one,
+          Matrix.trace_sub, hc0.2.2.1, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
+        dsimp only [δ]; norm_num
+      have hXb := psd_bloch_norm_le_trace GX k; rw [hX_tr] at hXb
+      have hAb := psd_bloch_norm_le_trace GA k; rw [hA_tr] at hAb
+      have hre_sq : ∀ j : Fin 3,
+          ‖(R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace‖ ^ 2 =
+          (((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).re) ^ 2 := by
+        intro j
+        have hH : (R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
+            star ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace) := by
+          rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, pauliSiteN, pauliN_herm,
+            hRH, Matrix.trace_mul_comm]
+        have him : ((R * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace).im = 0 := by
+          have := congrArg Complex.im hH; simp at this; linarith
+        rw [Complex.sq_norm, Complex.normSq_apply, him]; ring
+      rw [Fin.sum_univ_three]
+      simp_rw [hre_sq, hQ_sub]
+      change (((P * pauliSiteN 4 k 1).trace).re - _) ^ 2 +
+          (((P * pauliSiteN 4 k 2).trace).re - _) ^ 2 +
+          (((P * pauliSiteN 4 k 3).trace).re - _) ^ 2 ≤ (m k + 2 * δ) ^ 2
+      rw [(halign k).1, (halign k).2, Complex.zero_re]
+      have hmk_nn : 0 ≤ m k := by rcases hk with rfl | rfl; exact hm2_nn; exact hm3_nn
+      set x1 := ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
+      set x2 := ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
+      set x3 := ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
+      set a1 := ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
+      set a2 := ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
+      set a3 := ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
+      have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
+        nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3), hXb, hAb]
+      have h3_le : -(x3 - a3) ≤ 2 * δ := by
+        nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ), hxa]
+      dsimp only [m]; nlinarith
+    -- Step 3: `C_2(ρLast) ≥ min B0 Bh` via `pauli2_parseval` + `z_star_purity_endpoint_min`
+    have hC2_last :
+        min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m 2 ^ 2 - m 3 ^ 2)
+            (1 + 2 * (max 0 (d / 2 - h)) ^ 2 - (m 2 + 2 * h) ^ 2 - (m 3 + 2 * h) ^ 2) ≤
+        ∑ j : Fin 3, ∑ k : Fin 3,
+          ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 := by
+      have hpars := pauli2_parseval ρLast
+      have hsplit : ∑ j : Fin 4, ∑ k : Fin 4, ‖(ρLast * pauli2 j k).trace‖ ^ 2 =
+          ‖(ρLast * pauli2 0 0).trace‖ ^ 2 +
+          (∑ j : Fin 3, ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ 0).trace‖ ^ 2) +
+          (∑ k : Fin 3, ‖(ρLast * pauli2 0 ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+          (∑ j : Fin 3, ∑ k : Fin 3, ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+        simp only [Fin.sum_univ_four, Fin.sum_univ_three]; ring
+      have h2b := hsite23_R 2 (Or.inl rfl)
+      have h3b := hsite23_R 3 (Or.inr rfl)
+      simp_rw [hR_site2] at hsplit
+      simp_rw [hR_site3] at hsplit
+      have hmax_ab : (max 0 (d / 2 - δ)) ^ 2 ≤ (a - b) ^ 2 := by
+        have h1 : d / 2 - δ ≤ |a - b| := by
+          have : (d / 2 - |a - b|) ^ 2 ≤ δ ^ 2 := by nlinarith [sq_nonneg E, hE_imb]
+          nlinarith [hδ_nn]
+        have h2 : max 0 (d / 2 - δ) ≤ |a - b| := max_le (abs_nonneg _) h1
+        have h3 : (max 0 (d / 2 - δ)) ^ 2 ≤ |a - b| ^ 2 := by
+          nlinarith [le_max_left (0 : ℝ) (d / 2 - δ), h2]
+        simpa [sq_abs] using h3
+      have h4pur : 4 * (a ^ 2 + b ^ 2 + p ^ 2) - 1 = 1 - 4 * p + 6 * p ^ 2 + 2 * (a - b) ^ 2 := by
+        have : a + b = 1 - p := by linarith [habp]
+        nlinarith [this]
+      have hstep : 1 - 4 * p + 6 * p ^ 2 + 2 * (max 0 (d / 2 - δ)) ^ 2 -
+          (m 2 + 2 * δ) ^ 2 - (m 3 + 2 * δ) ^ 2 ≤
+          ∑ j : Fin 3, ∑ k : Fin 3,
+            ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 := by
+        linarith only [hpars, hsplit, hρLast_00, hpur_lb, h2b, h3b, hmax_ab, h4pur]
+      have hend := z_star_purity_endpoint_min (h := h) (δ := δ) (p := p) (d := d) (m3 := m 2) (m4 := m 3)
+        (by linarith [hδ_nn, hδ_le_h]) hh14 hδ_nn hδ_le_h hp_nn hp_le (by dsimp only [d, m]; linarith [hm_ge])
+      exact le_trans hend hstep
+    -- Step 4: `ρZZP = -ρLast + 2|u3⟩⟨u3| - G0ᴴG0 - G1ᴴG1 - G2ᴴG2 + G3ᴴG3 + 1`,
+    -- error norm `≤ √3 * (2p + δ + q11 + q22 + q33) = 2√3(p + δ) ≤ 2√3 h`
+    let G0 : Matrix Q4 Q2 ℂ := fun z x => (1 - Q) z (mkQ4 false false x.1 x.2)
+    let G1 : Matrix Q4 Q2 ℂ := fun z x => Q z (mkQ4 false true x.1 x.2)
+    let G2 : Matrix Q4 Q2 ℂ := fun z x => Q z (mkQ4 true false x.1 x.2)
+    let G3 : Matrix Q4 Q2 ℂ := fun z x => Q z (mkQ4 true true x.1 x.2)
+    let G3u : Matrix Unit Q2 ℂ := fun _ x => star (u3 x)
+    have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
+      calc (1 - Q) * (1 - Q) = 1 - Q - Q + Q * Q := by noncomm_ring
+        _ = 1 - Q := by rw [hQ2]; abel
+    have h1mQH : (1 - Q)ᴴ = 1 - Q := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
+    have hG_blk : ∀ (b0 b1 : Bool),
+        let Gb : Matrix Q4 Q2 ℂ := fun z x => Q z (mkQ4 b0 b1 x.1 x.2)
+        Gbᴴ * Gb = (fun x y => Q (mkQ4 b0 b1 x.1 x.2) (mkQ4 b0 b1 y.1 y.2)) := by
+      intro b0 b1; ext x y; simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
+      have h := congr_fun (congr_fun hQ2 (mkQ4 b0 b1 x.1 x.2)) (mkQ4 b0 b1 y.1 y.2)
+      rw [Matrix.mul_apply] at h; rw [← h]
+      refine Finset.sum_congr rfl fun z _ => ?_
+      have hzx := congr_fun (congr_fun hQH (mkQ4 b0 b1 x.1 x.2)) z
+      rw [Matrix.conjTranspose_apply] at hzx; rw [← hzx]
+    have hG0_blk : G0ᴴ * G0 = (fun x y => (1 - Q) (mkQ4 false false x.1 x.2) (mkQ4 false false y.1 y.2)) := by
+      ext x y; simp only [G0, Matrix.mul_apply, Matrix.conjTranspose_apply]
+      have h := congr_fun (congr_fun h1mQ2 (mkQ4 false false x.1 x.2)) (mkQ4 false false y.1 y.2)
+      rw [Matrix.mul_apply] at h; rw [← h]
+      refine Finset.sum_congr rfl fun z _ => ?_
+      have hzx := congr_fun (congr_fun h1mQH (mkQ4 false false x.1 x.2)) z
+      rw [Matrix.conjTranspose_apply] at hzx; rw [← hzx]
+    have hG3u_blk : G3uᴴ * G3u = (fun x y => u3 x * star (u3 y)) := by
+      ext x y; simp [G3u, Matrix.mul_apply, Matrix.conjTranspose_apply]
+    have hρZZP_split : ρZZP =
+        -ρLast + (2 : ℂ) • (G3uᴴ * G3u) - G0ᴴ * G0 - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3 + 1 := by
+      ext x y
+      rw [hG0_blk, hG_blk false true, hG_blk true false, hG_blk true true, hG3u_blk]
+      have hv0 : v (mkQ4 false false x.1 x.2) = 0 := hv_core _ (by simp [isCore, mkQ4])
+      simp only [ρZZP, ρLast, Q, R, u1, u2, u3, Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply,
+        Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
+      by_cases hxy : x = y
+      · subst hxy; simp [hv0]; ring
+      · have hne : mkQ4 false false x.1 x.2 ≠ mkQ4 false false y.1 y.2 := fun h => hxy (Prod.ext
+          (by simpa [mkQ4] using congrFun h 2) (by simpa [mkQ4] using congrFun h 3))
+        simp [hxy, hne, hv0]; ring
+    have hcorr_tri : ∀ (A B : M2),
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((A + B) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) ≤
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+      intro A B
+      refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
+      have hpt : ∀ j k : Fin 3,
+          ‖((A + B) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 ≤
+          ‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 +
+          ‖(B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 +
+          2 * (‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ *
+               ‖(B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖) := by
+        intro j k; rw [add_mul, Matrix.trace_add]
+        have := norm_add_le (A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace
+          (B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace
+        nlinarith [norm_nonneg ((A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace +
+          (B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace)]
+      have hsum := Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun k _ => hpt j k
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
+      have hcs : ∑ j : Fin 3, ∑ k : Fin 3,
+          ‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ *
+          ‖(B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ≤
+          Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) *
+          Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(B * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+        rw [← Real.sqrt_mul (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _),
+          ← Real.sqrt_sq (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))]
+        refine Real.sqrt_le_sqrt ?_
+        simpa only [Fintype.sum_prod_type] using
+          Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+            (fun p : Fin 3 × Fin 3 => ‖(A * pauli2 ⟨p.1.1 + 1, by omega⟩ ⟨p.2.1 + 1, by omega⟩).trace‖)
+            (fun p : Fin 3 × Fin 3 => ‖(B * pauli2 ⟨p.1.1 + 1, by omega⟩ ⟨p.2.1 + 1, by omega⟩).trace‖)
+      rw [add_sq,
+        Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _),
+        Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+      linarith
+    have hcorr_neg : ∀ A : M2,
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((-A) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) =
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(A * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+      intro A; congr 1; refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by
+        rw [neg_mul, Matrix.trace_neg, norm_neg]
+    have h1_zero : ∀ j k : Fin 3, ((1 : M2) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace = 0 := by
+      intro j k; rw [Matrix.one_mul]
+      simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, Fintype.sum_bool, pauli2]
+      fin_cases j <;> fin_cases k <;> simp [pauli1]
+    have hρLast_eq : ρLast = -ρZZP + (2 : ℂ) • (G3uᴴ * G3u) - G0ᴴ * G0 - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3 + 1 := by
+      rw [hρZZP_split]; abel
+    have hz_eq : Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
+        ‖(ρZZP * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) = z := by
+      congr 1
+      let fZZ : Fin 3 × Fin 3 → W4 := fun ⟨j, k⟩ i =>
+        match i.1 with | 0 => 3 | 1 => 3 | 2 => ⟨j.1 + 1, by omega⟩ | _ => ⟨k.1 + 1, by omega⟩
+      have hIm : S_ZZ = Finset.univ.image fZZ := by
+        ext w; simp only [S_ZZ, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+        constructor
+        · rintro ⟨h0, h1, h2, h3⟩
+          have h2' : (w 2).1 ≠ 0 := fun h => h2 (Fin.ext h)
+          have h3' : (w 3).1 ≠ 0 := fun h => h3 (Fin.ext h)
+          refine ⟨(⟨(w 2).1 - 1, by omega⟩, ⟨(w 3).1 - 1, by omega⟩), ?_⟩
+          ext i; fin_cases i
+          · exact h0.symm
+          · exact h1.symm
+          · simp only [fZZ]; exact Fin.ext (by omega)
+          · simp only [fZZ]; exact Fin.ext (by omega)
+        · rintro ⟨⟨j, k⟩, rfl⟩
+          refine ⟨rfl, rfl, ?_, ?_⟩
+          · fin_cases j <;> simp [fZZ]
+          · fin_cases k <;> simp [fZZ]
+      have hinj : Function.Injective fZZ := by
+        rintro ⟨j1, k1⟩ ⟨j2, k2⟩ h
+        have h2 := congrArg Fin.val (congrFun h 2)
+        have h3 := congrArg Fin.val (congrFun h 3)
+        simp only [fZZ] at h2 h3
+        exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))
+      unfold pauliEnergy
+      rw [hIm, Finset.sum_image (fun _ _ _ _ h => hinj h), Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+      congr 1; rw [Matrix.trace_mul_comm]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+      symm; rw [← Equiv.sum_comp eQ4]; simp_rw [← Equiv.sum_comp eQ4]
+      simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
+      have hpf : ∀ b0 b1 c0 c1 : Bool, ∀ x y : Q2,
+          pauli4 (fZZ (j, k)) (mkQ4 c0 c1 y.1 y.2) (mkQ4 b0 b1 x.1 x.2) =
+          pauli1 3 c0 b0 * pauli1 3 c1 b1 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩ y x := by
+        intro b0 b1 c0 c1 x y; unfold pauli4 pauli2 fZZ; rw [Fin.prod_univ_four]
+        simp only [mkQ4, Fin.val_zero, Fin.val_one, Fin.val_two]; ring
+      simp_rw [hpf]
+      simp only [pauli1, zero_mul, mul_zero, one_mul, neg_mul, mul_neg, mul_one, neg_neg,
+        add_zero, zero_add, ρZZP, add_mul, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      ring
+    -- Apply `hcorr_tri` step by step to `ρLast`
+    have hdrop1 : ∑ j : Fin 3, ∑ k : Fin 3,
+        ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 =
+        ∑ j : Fin 3, ∑ k : Fin 3,
+        ‖((-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) + -(G0ᴴ * G0) + -(G1ᴴ * G1) + -(G2ᴴ * G2) + G3ᴴ * G3) *
+          pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 := by
+      refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+      rw [hρLast_eq]
+      have : (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) - G0ᴴ * G0 - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3 + 1) =
+          (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) + -(G0ᴴ * G0) + -(G1ᴴ * G1) + -(G2ᴴ * G2) + G3ᴴ * G3) + 1 := by abel
+      rw [this, add_mul, Matrix.trace_add, h1_zero j k, add_zero]
+    have htri_all :
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) ≤
+        z +
+        2 * Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((G3uᴴ * G3u) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((G0ᴴ * G0) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((G1ᴴ * G1) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((G2ᴴ * G2) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) +
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3, ‖((G3ᴴ * G3) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+      rw [hdrop1]
+      have t1 := hcorr_tri (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) + -(G0ᴴ * G0) + -(G1ᴴ * G1) + -(G2ᴴ * G2)) (G3ᴴ * G3)
+      have t2 := hcorr_tri (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) + -(G0ᴴ * G0) + -(G1ᴴ * G1)) (-(G2ᴴ * G2))
+      have t3 := hcorr_tri (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u) + -(G0ᴴ * G0)) (-(G1ᴴ * G1))
+      have t4 := hcorr_tri (-ρZZP + (2 : ℂ) • (G3uᴴ * G3u)) (-(G0ᴴ * G0))
+      have t5 := hcorr_tri (-ρZZP) ((2 : ℂ) • (G3uᴴ * G3u))
+      rw [hcorr_neg] at t2 t3 t4 t5
+      rw [hz_eq] at t5
+      have h2smul : Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
+          ‖(((2 : ℂ) • (G3uᴴ * G3u)) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) =
+          2 * Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
+            ‖((G3uᴴ * G3u) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) := by
+        have h1 : ∑ j : Fin 3, ∑ k : Fin 3,
+            ‖(((2 : ℂ) • (G3uᴴ * G3u)) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 =
+            4 * ∑ j : Fin 3, ∑ k : Fin 3,
+              ‖((G3uᴴ * G3u) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by
+            rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, norm_mul, Complex.norm_ofNat]; ring
+        rw [h1, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show Real.sqrt 4 = 2 by norm_num]
+      rw [h2smul] at t5
+      linarith only [t1, t2, t3, t4, t5]
+    have hb3u := psd2_corr_norm_le G3u
+    have hb0 := psd2_corr_norm_le G0
+    have hb1 := psd2_corr_norm_le G1
+    have hb2 := psd2_corr_norm_le G2
+    have hb3 := psd2_corr_norm_le G3
+    have htr3u : ((G3uᴴ * G3u).trace).re = p := by
+      rw [hG3u_blk]; simp only [Matrix.trace, Matrix.diag_apply, Complex.re_sum]
+      refine Finset.sum_congr rfl fun x _ => by
+        rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+    have htr0 : ((G0ᴴ * G0).trace).re = δ := by
+      rw [hG0_blk]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.sub_apply, Matrix.one_apply_eq,
+        Complex.re_sum, Complex.sub_re, Complex.one_re, Finset.sum_sub_distrib, Finset.sum_const,
+        Finset.card_univ, Fintype.card_prod, Fintype.card_bool, nsmul_eq_mul]
+      change 2 * 2 * 1 - q00 = δ; linarith [hq00_eq]
+    have htr1 : ((G1ᴴ * G1).trace).re = q11 := by rw [hG_blk false true]; rfl
+    have htr2 : ((G2ᴴ * G2).trace).re = q22 := by rw [hG_blk true false]; rfl
+    have htr3 : ((G3ᴴ * G3).trace).re = q33 := by rw [hG_blk true true]; rfl
+    rw [htr3u] at hb3u; rw [htr0] at hb0; rw [htr1] at hb1; rw [htr2] at hb2; rw [htr3] at hb3
+    have hC2_rt : Real.sqrt (max 0 (min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m 2 ^ 2 - m 3 ^ 2)
+        (1 + 2 * (max 0 (d / 2 - h)) ^ 2 - (m 2 + 2 * h) ^ 2 - (m 3 + 2 * h) ^ 2))) ≤
+        Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
+          ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) :=
+      Real.sqrt_le_sqrt (max_le (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) hC2_last)
+    have h23h : 2 * Real.sqrt 3 * (p + δ) ≤ 2 * Real.sqrt 3 * h :=
+      mul_le_mul_of_nonneg_left (by linarith only [hp_le]) (by positivity)
+    linarith only [hC2_rt, htri_all, hb3u, hb0, hb1, hb2, hb3, hq_ext_sum, h23h]
+  refine ⟨z, w, δ, p, a, b, E, s,
+    Real.sqrt_nonneg _, Real.sqrt_nonneg _, ?_,
+    hδ_nn, hδ_le_h, hp_nn, hp_le, ha_nn, hb_nn, habp, hE_nn, hE_imb, hs0, hs1,
+    hshared_67.1, hshared_67.2, hineq8, hpurity⟩
+  rw [Real.sq_sqrt (pauliEnergy_nonneg S_ZZ P), Real.sq_sqrt (pauliEnergy_nonneg S_XY P)]
+  exact energy_ZZ_plus_XY_le_A4 P
+
+/-- **Permuted Theorem 1**: Arbitrary site permutation `σ : Equiv.Perm (Fin 4)` and sign flip
+`ε : Fin 4 → Bool`, allowing `m 0 ≥ m 1 ≥ m 2 ≥ m 3 ≥ 0` without loss of generality while
+preserving `A_sec 4 P`. -/
+theorem thm1_orthogonal_sectors_permuted (P : M4)
+    (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
+    (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
+    (σ : Equiv.Perm (Fin 4)) (ε : Fin 4 → Bool)
+    (hm_ge : (if ε (σ 0) then -((P * pauliSiteN 4 (σ 0) 3).trace).re else ((P * pauliSiteN 4 (σ 0) 3).trace).re) ≥
+             (if ε (σ 1) then -((P * pauliSiteN 4 (σ 1) 3).trace).re else ((P * pauliSiteN 4 (σ 1) 3).trace).re))
+    (hm2_nn : 0 ≤ if ε (σ 2) then -((P * pauliSiteN 4 (σ 2) 3).trace).re else ((P * pauliSiteN 4 (σ 2) 3).trace).re)
+    (hm3_nn : 0 ≤ if ε (σ 3) then -((P * pauliSiteN 4 (σ 3) 3).trace).re else ((P * pauliSiteN 4 (σ 3) 3).trace).re) :
+    let m : Fin 4 → ℝ := fun k =>
+      if ε (σ k) then -((P * pauliSiteN 4 (σ k) 3).trace).re else ((P * pauliSiteN 4 (σ k) 3).trace).re
+    let h : ℝ := (8 - (m 0 + m 1)) / 2
+    let d : ℝ := m 0 - m 1
+    ∃ z w δ p a b E s : ℝ,
+      0 ≤ z ∧ 0 ≤ w ∧ z ^ 2 + w ^ 2 ≤ A_sec 4 P ∧
+      0 ≤ δ ∧ δ ≤ h ∧ 0 ≤ p ∧ p ≤ h - δ ∧
+      0 ≤ a ∧ 0 ≤ b ∧ a + b + p = 1 ∧
+      0 ≤ E ∧ E ^ 2 + (d / 2 - |a - b|) ^ 2 ≤ δ ^ 2 ∧
+      0 ≤ s ∧ s ≤ 1 ∧
+      |a - b| + (1 - p - |a - b|) * s ≤ z + p + 2 * δ ∧
+      2 * Real.sqrt (a * b) * Real.sqrt s - E ≤ w / Real.sqrt 2 ∧
+      2 * Real.sqrt (a * b) * Real.sqrt (2 - s) - 2 * E ≤ w / Real.sqrt 2 ∧
+      (h ≤ 1 / 4 →
+        Real.sqrt (max 0 (min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m 2 ^ 2 - m 3 ^ 2)
+          (1 + 2 * (max 0 (d / 2 - h)) ^ 2 - (m 2 + 2 * h) ^ 2 - (m 3 + 2 * h) ^ 2))) -
+          2 * Real.sqrt 3 * h ≤ z) := by
+  dsimp only
+  let e : Q4 ≃ Q4 :=
+    { toFun := fun x j => Bool.xor (x (σ.symm j)) (ε j)
+      invFun := fun y k => Bool.xor (y (σ k)) (ε (σ k))
+      left_inv := fun x => by ext k; simp
+      right_inv := fun y => by ext j; simp }
+  let P' : M4 := fun x y => P (e x) (e y)
+  have hP'H : P'ᴴ = P' := by
+    ext x y; rw [Matrix.conjTranspose_apply]; dsimp only [P']
+    have h := congr_fun (congr_fun hPH (e x)) (e y)
+    simpa [Matrix.conjTranspose_apply] using h
+  have hP'2 : P' * P' = P' := by
+    ext x y; rw [Matrix.mul_apply]; dsimp only [P']
+    rw [Equiv.sum_comp e (fun z => P (e x) z * P z (e y))]
+    have h := congr_fun (congr_fun hP2 (e x)) (e y)
+    simpa [Matrix.mul_apply] using h
+  have hP'tr : P'.trace = 5 := by
+    rw [← hPtr]; simp only [Matrix.trace, Matrix.diag_apply, P']
+    exact Equiv.sum_comp e (fun x => P x x)
+  have hP'trW' : ∀ w : W4,
+      (P' * pauli4 w).trace =
+        (∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+        (P * pauli4 (fun j => w (σ.symm j))).trace := by
+    intro w
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]; dsimp only [P']
+    simp only [Finset.mul_sum]
+    have h1 : ∀ x y : Q4, pauli4 w y x =
+        (∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+        pauli4 (fun j => w (σ.symm j)) (e y) (e x) := by
+      intro x y; unfold pauli4
+      rw [← Equiv.prod_comp σ (fun j => pauli1 (w (σ.symm j)) (e y j) (e x j)),
+        ← Finset.prod_mul_distrib]
+      refine Finset.prod_congr rfl fun k _ => ?_
+      simp only [Equiv.symm_apply_apply, e, Equiv.coe_fn_mk]
+      generalize w k = a; fin_cases a <;> cases ε (σ k) <;> cases y k <;> cases x k <;>
+        simp [pauli1]
+    trans (∑ x : Q4, ∑ y : Q4, P (e x) (e y) *
+      ((∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+       pauli4 (fun j => w (σ.symm j)) (e y) (e x)))
+    · exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [h1]
+    rw [Equiv.sum_comp e (fun u => ∑ y : Q4, P u (e y) *
+      ((∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+       pauli4 (fun j => w (σ.symm j)) (e y) u))]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [Equiv.sum_comp e (fun v => P u v *
+      ((∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1) *
+       pauli4 (fun j => w (σ.symm j)) v u))]
+    refine Finset.sum_congr rfl fun v _ => by ring
+  have hP'align : ∀ k : Fin 4, (P' * pauliSiteN 4 k 1).trace = 0 ∧ (P' * pauliSiteN 4 k 2).trace = 0 := by
+    intro k
+    have hupd : ∀ a : Fin 4, (fun j => Function.update (fun _ : Fin 4 => (0 : Fin 4)) k a (σ.symm j)) =
+        Function.update (fun _ : Fin 4 => (0 : Fin 4)) (σ k) a := by
+      intro a; ext j
+      by_cases h : j = σ k
+      · subst h; simp
+      · have h' : σ.symm j ≠ k := fun hc => h (by rw [← hc, Equiv.apply_symm_apply])
+        simp [h, h']
+    constructor
+    · change (P' * pauli4 (Function.update (fun _ => 0) k 1)).trace = 0
+      rw [hP'trW', hupd 1]
+      change _ * (P * pauliSiteN 4 (σ k) 1).trace = 0
+      rw [(halign (σ k)).1, mul_zero]
+    · change (P' * pauli4 (Function.update (fun _ => 0) k 2)).trace = 0
+      rw [hP'trW', hupd 2]
+      change _ * (P * pauliSiteN 4 (σ k) 2).trace = 0
+      rw [(halign (σ k)).2, mul_zero]
+  have hP'm : ∀ k : Fin 4, ((P' * pauliSiteN 4 k 3).trace).re =
+      if ε (σ k) then -((P * pauliSiteN 4 (σ k) 3).trace).re else ((P * pauliSiteN 4 (σ k) 3).trace).re := by
+    intro k
+    have hupd : (fun j => Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 3 (σ.symm j)) =
+        Function.update (fun _ : Fin 4 => (0 : Fin 4)) (σ k) 3 := by
+      ext j; by_cases h : j = σ k
+      · subst h; simp
+      · have h' : σ.symm j ≠ k := fun hc => h (by rw [← hc, Equiv.apply_symm_apply])
+        simp [h, h']
+    change ((P' * pauli4 (Function.update (fun _ => 0) k 3)).trace).re = _
+    rw [hP'trW', hupd]
+    have hprod : (∏ j : Fin 4, if ε (σ j) = true ∧
+        (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 3 j = 2 ∨
+         Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 3 j = 3) then (-1 : ℂ) else 1) =
+        if ε (σ k) then (-1 : ℂ) else 1 := by
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k), Function.update_self]
+      have hrest : ∏ j ∈ Finset.univ.erase k,
+          (if ε (σ j) = true ∧
+            (Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 3 j = 2 ∨
+             Function.update (fun _ : Fin 4 => (0 : Fin 4)) k 3 j = 3) then (-1 : ℂ) else 1) = 1 :=
+        Finset.prod_eq_one fun j hj => by
+          rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]; simp
+      rw [hrest, mul_one]; simp
+    rw [hprod]
+    cases ε (σ k) <;> simp [pauliSiteN] <;> rfl
+  have hP'A4 : A_sec 4 P' = A_sec 4 P := by
+    unfold A_sec
+    let g : W4 ≃ W4 :=
+      { toFun := fun w i => w (σ.symm i)
+        invFun := fun w k => w (σ k)
+        left_inv := fun w => by ext k; simp
+        right_inv := fun w => by ext i; simp }
+    have hwt : ∀ w : W4, pauliWeight (g w) = pauliWeight w := by
+      intro w; unfold pauliWeight
+      refine Finset.card_bij (fun i _ => σ.symm i) ?_ ?_ ?_
+      · intro i hi; simp only [Finset.mem_filter, Finset.mem_univ, true_and, g] at hi ⊢; exact hi
+      · intro i1 _ i2 _ h; exact σ.symm.injective h
+      · intro k hk; refine ⟨σ k, ?_, by simp⟩
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, g] at hk ⊢; simpa using hk
+    refine Finset.sum_bij (fun w _ => g w) ?_ ?_ ?_ ?_
+    · intro w hw; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢; rw [hwt, hw]
+    · intro w1 _ w2 _ h; exact g.injective h
+    · intro w hw; refine ⟨g.symm w, ?_, g.apply_symm_apply w⟩
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
+      have := hwt (g.symm w); rw [g.apply_symm_apply] at this; linarith
+    · intro w _
+      rw [Matrix.trace_mul_comm (pauli4 w) P', hP'trW' w, Matrix.trace_mul_comm P, norm_mul]
+      have hsign_norm : ‖∏ k : Fin 4, if ε (σ k) = true ∧ (w k = 2 ∨ w k = 3) then (-1 : ℂ) else 1‖ = 1 := by
+        rw [norm_prod]; refine Finset.prod_eq_one fun k _ => by split_ifs <;> simp
+      rw [hsign_norm, one_mul]; rfl
+  have hmain := thm1_orthogonal_sectors_bounds P' hP'H hP'2 hP'tr hP'align
+    (by rw [hP'm 0, hP'm 1]; exact hm_ge)
+    (by rw [hP'm 2]; exact hm2_nn)
+    (by rw [hP'm 3]; exact hm3_nn)
+  simp only [hP'm, hP'A4] at hmain
+  exact hmain
+
+end
+
+end IsotropicZeroErrorSchmidt.OrthogonalSectors
+

@@ -85,3 +85,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Exact sign balance
 
 ## Reassessment after fourth-order phase cost and cycle geometry (2026-12-31)
 O/90 retained (23/24/18/14/6/5), same project. [Fourth-order audit](fourth-order-phase-cycle-geometry/AUDIT.md) gives explicit metric correction, uniqueness per minimizing sign class, O(n⁻⁴) discrete surrogate, and necessary cycle area/global approximate potential conditions. No additional O admission, score increase, Lean, release or external review. Finite exact optimizers remain open.
+
+## Reassessment after linear edit-stability continuation (2026-12-31)
+O/90 retained (23/24/18/14/6/5), same project. [Audit](linear-edit-phase-stability/AUDIT.md) proves linear edit stability toward Brualdi–Li and explicit next asymptotic coefficient with O(n⁻²) error, strengthens structural reach. No additional O admission, score increase, Lean, release or external review. Exact finite optimizer remains open.

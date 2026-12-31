@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.77in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Quantitative Edit Stability of Even-Cluster Phase Minimizers toward Brualdi--Li Tournaments}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that every global minimizing even-cluster skew circulation, at sufficiently large even order $n$, has a sign tournament at edit distance $O(n)$ from a simultaneous permutation of the classical Brualdi--Li tournament. The proof introduces a positive-resolvent weighted majorization inequality for arbitrary skew sign matrices, giving the sharp limiting lower constant directly and quantitatively controlling backward edges. Switching by the exact integer imbalance vector and stably interleaving its two signs then transfers the estimate to the original nonlinear phase minimizer. We also determine the next term of the phase deficit: $n^3\Delta_n=4\tanh(1)+(12\tanh(1)-4\operatorname{sech}^2(1))/n+O(n^{-2})$. These are asymptotic structural and sharp expansion theorems; the exact finite-order sign optimizer remains open.
+\end{abstract}
+
+\section{A positive-resolvent majorization inequality}
+For any skew sign matrix $T$ on $n$ vertices ($T_{ii}=0,T_{ij}=\pm1$ for $i\ne j$), put
+\[
+ z=(I-T/n)^{-1}\one_n,\qquad q=n^{-1}\one_n^T(I+TT^T/n^2)^{-1}\one_n.
+\tag{1}
+\]
+Then $\sum z_i=\|z\|^2=nq$: the first equality follows by dotting $(I-T/n)z=\one_n$ with $z$, and the second follows from the symmetric part of the inverse. Also $\|z\|\le\sqrt n$ since $I-T/n$ has smallest singular value at least one. Each entry satisfies $z_i=1+(Tz)_i/n\ge1-\sqrt{n-1}\|z\|/n>0$. It follows that $1-q\le z_i\le1+q$, and for even $n$ we have $q<1$: equality in the inverse norm would force $T\one_n=0$, impossible with odd row sums.
+
+Order vertices by decreasing $z_i$. Define $p_i=z_i/(nq)$, $t_k=\sum_{i\le k}p_i$, and the step function $f(t)=z_i$ on $[t_{i-1},t_i)$. Let $g(t)=1+q-2qt$ for $0\le t\le1$. Both have integral one. For $I_k=\{1,\ldots,k\}$, skew symmetry cancels internal terms and gives
+\[
+ \int_0^{t_k}f(t)dt=t_k+\frac1{n^2q}\sum_{i\in I_k,j\notin I_k}z_i T_{ij}z_j
+ \le t_k+qt_k(1-t_k)=\int_0^{t_k}g(t)dt.
+\]
+Writing $D(t)=\int_0^t(g-f)$, this is the exact cut identity
+\[
+ D(t_k)=2q\sum_{i\le k<j,\ T_{ij}=-1}p_i p_j.\tag{2}
+\]
+Between grid points $D$ is concave, thus $D\ge0$ everywhere and $D(0)=D(1)=0$. This exhibits ordinary continuous majorization of $f$ by the affine $g$.
+
+\begin{theorem}\label{thm:res}
+For every even skew sign matrix, $q\ge\tanh(1)$. If additionally $q\le\tanh(1)+\epsilon$ with $\epsilon$ sufficiently small, the number of backward edges in the order of decreasing $z$ is at most $O(n^2\sqrt\epsilon+n)$, uniformly over all matrices. More precisely,
+\[
+ \int_0^1(f-g)^2\,dt=O(\epsilon),\qquad
+ \sum_{i<j,\,T_{ij}=-1}(j-i)=O(n^3\epsilon).
+\tag{3}
+\]
+\end{theorem}
+
+\begin{proof}
+For any differentiable convex $\phi$ on a compact interval containing both ranges, the tangent inequality and integration by parts give $\int\phi(g)\ge\int\phi(f)$: indeed $\phi'(f)$ decreases, and $\int \phi'(f)(g-f)=-\int D\,d\phi'(f)\ge0$. For $\phi(u)=1/u$ this reads
+\[
+ 1/q=\int_0^1\frac1{f(t)}dt\le \int_0^1\frac1{g(t)}dt
+ =\frac{\operatorname{artanh}(q)}q,
+\]
+so $q\ge\tanh(1)$. (For finite even $n$ strict positivity of the two ranges holds as shown above.) Under the additional upper bound, both ranges are confined to an absolute compact positive interval, and $\phi''\ge c_0>0$ there. Apply majorization to $\phi(u)-c_0u^2/2$, obtaining
+\[
+ O(\epsilon)=\frac{\operatorname{artanh}(q)-1}{q}
+ \ge\frac{c_0}2\int_0^1(g^2-f^2).
+\]
+The last integral equals $\int(g-f)^2+2\int f(g-f)\ge\int(g-f)^2$, by the same integration-by-parts argument with the decreasing $f$. Also
+$\int(g^2-f^2)=-\int D\,d(g+f)\ge2q\int D$. Hence both $\int(f-g)^2$ and $\int D$ are $O(\epsilon)$.
+
+Every $p_i$ is bounded above and below by absolute multiples of $1/n$. Since $D$ lies above the linear interpolant on each interval, $\int D\ge(c/n)\sum_{k=1}^{n-1}D(t_k)$ for an absolute $c>0$. In (2) each backward edge contributes its positive weight to exactly $j-i$ cuts, and $p_i p_j\ge c'/n^2$. Thus its total length sum is $O(n^3\epsilon)$. For any integer $L\ge1$, there are at most $nL$ pairs of length at most $L$, and at most $O(n^3\epsilon/L)$ remaining backward edges. Taking $L=\max(1,\lceil n\sqrt\epsilon\rceil)$ proves the assertion. No tournament extremality theorem is needed for this majorization inequality.
+\end{proof}
+
+\section{Application to nonlinear phase minimizers}
+We use the normalization of the preceding even-cluster supplements: minimize $h(f_0)=f_0^TM f_0$ on $Dx=0,\|x\|^2=N=n(n-1)/2$, where $f_0=x^{\circ2}-\one_N$, $M=2I-A^TA/n$ and $D,A$ are signed and unsigned incidence. For every sufficiently large even $n$, by the earlier uniform rigidity and exact near-regularity theorem, a global optimizer has skew signs $S$, integer imbalance $d=S\one_n$ with all $d_i=\pm1$, and relative deviations $e=\lvert x\rvert-\one_N$ satisfying $\|e\|_\infty=O(n^{-1})$. The prior quantitative constant and quadratic-cost comparison give
+\[
+ \min h(f_0)=8\tanh(1)+O(n^{-1}),\quad
+ \min h(f_0)=4d^TG^\dagger d+O(n^{-1}),\quad
+ d^TG^\dagger d=\frac2n d^T(I+SS^T/n^2)^{-1}d+O(n^{-1}).
+\tag{4}
+\]
+All estimates are uniform over the global optimizers; the last follows from the incidence formula $G=\frac n2P_n-dd^T/(2N)+KP_n K^T/(2(n+2))$, $K=S+\diag(d)$ and bounded inverse norms.
+
+\begin{theorem}
+The sign tournament of every global even-cluster minimizer at sufficiently large even $n$ differs on at most $O(n^{3/2})$ oriented edges from a simultaneous permutation of the Brualdi--Li tournament. Equivalently its normalized edit distance to that family is $O(n^{-1/2})$. In the switched order of (1), the weighted quantile profile $f$ satisfies $\int_0^1(f-(1+q-2qt))^2dt=O(n^{-1})$.
+\end{theorem}
+
+\begin{proof}
+Switch by the imbalance vector: $T=\diag(d) S\diag(d)$. Its resolvent scalar in (1) is $q=n^{-1}d^T(I+SS^T/n^2)^{-1}d$. By (4), $q=\tanh(1)+O(n^{-1})$. Theorem~\ref{thm:res} shows that in decreasing $z$ order it has at most $b=O(n^{3/2})$ backward edges. Denote by $K_0$ the transitive sign matrix pointing from smaller to larger index in that order, so $T$ differs from $K_0$ on exactly $b$ unordered pairs. We must also control the ordering of the two switching signs: $Td=\one_n$, since $S\one_n=d$. Therefore
+\[
+ \sum_i|(K_0d)_i-1|=\|(K_0-T)d\|_1\le4b.
+\tag{5}
+\]
+Let $s_i=\sum_{j\le i}d_j$, $s_0=s_n=0$. Then $(K_0d)_i=-2s_{i-1}-d_i$. The target alternating sequence is $d_i^*=(-1)^i$ with partial sums $s_i^*= -1$ if $i$ odd, $0$ otherwise. It satisfies $K_0d^*=\one_n$. Subtracting gives $|(s_{i-1}-s_{i-1}^*)+(s_i-s_i^*)|=|(K_0d)_i-1|$. For an easier uniform bound, directly $2|s_{i-1}|\le |(K_0d)_i-1|+2$, so
+\[
+ \sum_{i=1}^n|s_i-s_i^*|\le 2b+2n.
+\]
+
+Both sign sequences contain $n/2$ plus signs. The minimum adjacent interchange distance to the alternating sequence equals the sum of absolute differences of prefix plus-counts, $\frac12\sum_i|s_i-s_i^*|$: matching the $j$th plus to the $j$th target plus and moving in that order gives this standard line-transport identity, each adjacent interchange changes exactly one prefix count. Thus at most $b+n$ adjacent vertex swaps suffice to arrange the actual labels in exact alternating order, preserving their relative order within each sign. Each adjacent swap reverses exactly one edge of the transitive tournament, so the transitive matrix $K_1$ in this new order differs from $K_0$ by at most $b+n$ oriented edges. Hence $T$ and $K_1$ differ by at most $2b+n$ edges. Switching back by the same actual signs preserves edit count.
+
+Finally in alternating order, $\diag(d)K_1\diag(d)$ is precisely Brualdi--Li up to permutation. Indeed listing the odd (negative) positions first in increasing order then the even (positive) positions in increasing order, within each group all edges are forward (strict upper triangular $U$ of size $n/2$); cross edges from negative position $2i-1$ to positive position $2j$ are positive exactly for $i>j$. Hence the ordinary tournament blocks are $\begin{pmatrix}U&U^T\\U^T+I&U\end{pmatrix}$. This proves the edit bound and the quantile assertion.
+\end{proof}
+
+\section{The next asymptotic coefficient}
+The edit bound also identifies the term of order $1/n$. In the circulation normalization the phase excess is $\Delta_n=h_{\min}/[2n(n-1)^2]$. We prove
+\[
+ n^3\Delta_n=4\tanh(1)+\frac{12\tanh(1)-4\operatorname{sech}^2(1)}{n}
+ +O(n^{-2}).\tag{6}
+\]
+
+For an almost-regular sign matrix put $D_0=\diag(d)$, $V=S/n$, $\alpha=(I+VV^T)^{-1}d$, $\beta=V^T\alpha$. The normalized vertex metric $G_0=2G/n+J_n/n$ obeys
+\[
+ G_0=I+VV^T+\frac{E}{n}+O(n^{-2}),\qquad E=-2VV^T+VD_0-D_0V,
+\]
+in spectral norm, by the exact incidence formula with $K=S+D_0$, $K\one=2d$, and $D_0^2=I$. Inverting, with $\|d\|^2=n$, gives
+\[
+ 4d^TG^\dagger d=8q+\frac{16}{n^2}(\|\beta\|^2-\langle\beta,D_0\alpha\rangle)+O(n^{-2}).\tag{7}
+\]
+Here $q=n^{-1}d^T\alpha$ as before. Signs are fixed only for this quadratic model. Set $y=-M^{-1}C^TG^\dagger d$ on the mean-zero space, as in the previous supplements. The cubic approximation for a global optimizer and the normalized trial for any almost-regular signs gives $4d^TG^\dagger d+4\langle My,y^2\rangle+O(n^{-2})$. All error bounds used here are uniform.
+
+For an unordered edge $ij$ use $U_{ij}=S_{ij}(\alpha_i-\alpha_j)$, $W_{ij}=\beta_i+\beta_j$. Uniform row-sum inverse bounds show $nG^\dagger d=2\alpha+O_\infty(1/n)$: the difference between $G_0$ and $I+VV^T$ is entrywise $O(n^{-2})$ and hence maximum-row-sum $O(n^{-1})$. Then $nMy=-2U+O_\infty(1/n)$ (the edge mean subtracted in $C^T$ is $O(1/n)$). The unsigned incident sums of $-2U$ are $-2d_i\alpha_i+2(S\alpha)_i=-2n\beta_i+O(1)$. Using $M^{-1}=I/2+A^TP_nA/[2(n+2)]$ on the mean-zero edge space and the zero mean of $My$ gives $ny=-(U+W)+O_\infty(1/n)$. Thus
+\[
+ 4n\langle My,y^2\rangle=-\frac8{n^2}\sum_{i<j}U_{ij}(U_{ij}+W_{ij})^2+O(1/n).
+ \tag{8}
+\]
+
+For every global minimizing sign let $\delta=q-\tanh(1)\ge0$. Choose the alternating order as in the edit proof, retaining the dependence on $\delta$ from Theorem~\ref{thm:res}. The reference Brualdi--Li matrix $S_0=D_0T_0D_0$ differs on $b_*=O(n^2\sqrt\delta+n)$ edges. Use an entry-sum rather than spectral error: $\sum_{ij}|V_{ij}-(V_0)_{ij}|=4b_*/n$, and both $V,V_0$ have maximum-column-sum norm at most one. The inverse of $I+VV^T$ has bounded maximum-column-sum norm: with $T'=VV^T$ all entries are $O(1/n)$, and the identity $ (I+T')^{-1}=I-T'+T'(I+T')^{-1}T'$ has last term entrywise $O(1/n)$ by row Euclidean norms $O(n^{-1/2})$ and bounded spectral inverse. The same establishes bounded inverse row sums and thus bounded entries of $\alpha,\beta,\alpha_0,\beta_0$. Resolvent subtraction, splitting $V_0V_0^T-VV^T=(V_0-V)V_0^T+V(V_0^T-V^T)$, then gives
+\[
+ \frac{\|\alpha-\alpha_0\|_1+\|\beta-\beta_0\|_1}{n}
+ =O(b_*/n^2)=O(\sqrt\delta+1/n).
+\]
+In (7) the two quadratic averages divided by $n$ hence differ from reference by $O(b_*/n^2)$. The normalized sum in (8) has the same difference: on unchanged edges apply the bounded-entry Lipschitz estimate of the cubic, summing vector differences replicated over $n-1$ edges; changed edges contribute only $O(b_*/n^2)$. Thus all scaled corrections differ from the reference by $O(\sqrt\delta+1/n)$.
+
+Write $a=D_0\alpha_0$, $b=D_0\beta_0$, and $V_*=T_0/n$. The two resolvents $z_\pm=(I\mp V_*)^{-1}\one$ obey $a=(z_++z_-)/2$, $b=(z_--z_+)/2$. The forward transitive equations give
+\[
+ (z_+)_i=\frac n{n+1}(1+q_*)\left(\frac{n-1}{n+1}\right)^{i-1},\qquad
+ q_*=\tanh(n\operatorname{artanh}(1/n)),\qquad (z_-)_i=(z_+)_{n+1-i}.
+\]
+This follows by subtracting consecutive row equations and summing the resulting geometric progression. In particular $q_*=\tanh(1)+O(n^{-2})$. The two sequences converge uniformly with $O(1/n)$ error to profiles $a(t)=\cosh(1-2t)/\cosh 1$, $b(t)=-\sinh(1-2t)/\cosh 1$, at $t=i/n$; adjacent increments are $O(1/n)$. Therefore
+\[
+ \frac{\|\beta_0\|^2}{n}=\frac12\big(\tanh(1)-\operatorname{sech}^2(1)\big)+O(1/n),\qquad
+ \frac{\langle\beta_0,D_0\alpha_0\rangle}{n}
+ =\frac1n\sum_i d_i b_i a_i=O(1/n).
+\]
+The last bound follows by alternating pair cancellation. Similarly for $i<j$, the reference $U_{ij}=d_j a_i-d_i a_j$, $W_{ij}=d_i b_i+d_j b_j$. The cubic $U_{ij}(U_{ij}+W_{ij})^2$ is an odd polynomial in the two signs, so reduces to $d_i$ and $d_j$ times bounded, uniformly discrete-Lipschitz coefficients in the two indices. Summing alternately over one index for each fixed other index costs only $O(1)$ per fixed index (pair terms and at most one endpoint); the full sum divided by $n^2$ is $O(1/n)$. Hence the entire scaled cubic correction vanishes in the reference limit.
+
+Combining (7)--(8) with the refined stability estimate gives
+\[
+ h_{\min}=8\tanh(1)+8\delta+\frac8n(\tanh(1)-\operatorname{sech}^2(1))
+ +O(\sqrt\delta/n+n^{-2}).
+\]
+The normalized feasible trial with Brualdi--Li signs attains the reference value $8\tanh(1)+8(\tanh(1)-\operatorname{sech}^2(1))/n+O(n^{-2})$. Comparing and writing $t=\sqrt\delta$ shows $8t^2\le C t/n+C/n^2$, hence $t=O(1/n)$ and $\delta=O(n^{-2})$. Therefore all minimizing signs have $b_*=O(n)$, and the backward length sum in their weighted-resolvent order is also $O(n)$ by (3). Their weighted quantile squared error is $O(n^{-2})$; the minimum value has the displayed expansion with error $O(n^{-2})$. Finally $n^3\Delta_n=(1-1/n)^{-2}h_{\min}/2$ gives (6). This is linear edit stability, not exact classification.
+
+\paragraph{Scope and priority.}
+Classical Brualdi--Li Perron extremality (Drury 2012), quantitative Perron limit (Kirkland 1996), prior nonlinear divergence and exact near-regularity theorems are credited. The weighted-resolvent inequality gives a different lower-bound route; the new result is the quantitative stability and transfer through imbalance switching to all nonlinear minimizers. The initial $O(n^{3/2})$ edit estimate and final linear $O(n)$ estimate do not assert exact optimizing signs or full cardinality classification. Targeted priority checks remain provisional. AI-assisted research and drafting, no Lean or external peer review.
+\end{document}

@@ -1,0 +1,1 @@
+PASS {'geometric profile': 40, 'resolvent': 1650, 'weighted cut': 2640, 'majorization identities': 330, 'concave interpolant': 165, 'reciprocal exact': 165, 'bounds': 1320, 'switched divergence': 480, 'backward row estimate': 480, 'alternating transport': 120, 'metric expansion': 4320, 'first correction': 60, 'odd cubic reduction': 4} total 11774

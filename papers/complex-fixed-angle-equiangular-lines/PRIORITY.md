@@ -78,3 +78,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased fourth-order phase cost and cycle geometry (2026-12-31)
 [Fourth-order phase minimizers](fourth-order-phase-cycle-geometry/) gives the metric second correction, higher-order nonlinear cost and geometric orientation constraints. Credits prior incidence rigidity and classical tournament Perron extremality and cycle switches. Targeted fresh literature check found no equivalent nonlinear theorem; priority provisional.
+
+## Unreleased linear edit stability and sharp next coefficient (2026-12-31)
+[Continuation](linear-edit-phase-stability/) gives a weighted positive-resolvent majorization, explicit control of backward edges and self-consistent nonlinear metric correction. Drury 2012 classical Perron extremality, Kirkland limit, prior phase-divergence and exact near-regularity are credited; targeted checks found no same nonlinear stability or next term. Priority provisional.

@@ -53,7 +53,8 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [← Finset.mul_sum]
     congr 1
-    rw [← Matrix.det_transpose (Matrix.of fun i j : Fin 5 => V (f i) j), Matrix.det_apply]
+    change _ = (Matrix.of fun i j : Fin 5 => V (f i) j).det
+    rw [← Matrix.det_transpose, Matrix.det_apply]
     rfl
   have hterm : ∀ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
@@ -96,7 +97,9 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         Matrix.det (fun i j : Fin 5 => V (f i) j) =
       120 * Matrix.det (Vᴴ * Matrix.diagonal z * V) := by
     simp_rw [hterm]
-    simp [Fintype.card_perm, Nat.factorial]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
+    have hfac : ((Nat.factorial 5 : ℕ) : ℂ) = 120 := by norm_num [Nat.factorial]
+    rw [hfac]
   have hswap : ∑ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
         (∏ i : Fin 5, z (f i)) *

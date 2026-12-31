@@ -24,3 +24,6 @@ Targeted web searches of the all-copy qutrit maximum output infinity norm and an
 [Complete equality cases](complete-bell-pair-rigidity/PRIORITY.md): full even diagonal and odd alternating equality classification; classical determinant preservers credited, targeted search and provisional priority only.
 
 [Unrestricted input and separable-face equality](all-input-equality-separable-face/PRIORITY.md): explicitly credits Carando–Rodríguez Theorem 1.1 (2019) for the even non-diagonal triple step and Vollbrecht–Werner for twirling; new all-input classification and matching-polytope consequences depend on the preceding rigidity theorem. No earlier identical all-length result found in targeted search; priority provisional.
+
+
+[Exact twirled equality-face affine geometry](twirled-face-affine-geometry/PRIORITY.md): uses the prior equality classification and classical orthogonal invariant theory and matching-polytope theory. New affine geometry and reconstruction consequences; no external priority certification.

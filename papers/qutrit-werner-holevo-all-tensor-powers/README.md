@@ -24,6 +24,10 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 [Supplement PDF](all-input-equality-separable-face/paper.pdf) · [Audit](all-input-equality-separable-face/AUDIT.md). All unrestricted even maximizing triples are collinear Bell-pair products by Carando–Rodríguez Theorem 1.1 and prior diagonal rigidity. All maximizing mixed channel inputs are pure Bell products for even lengths, and Bell products times a rank-at-most-two local density for odd lengths. Exact output spectra and top eigenspaces; all maximizing separable states form the explicit product-vector convex hull; relative-entropy minimizers satisfy omega P=(q_n/3^n)P. Independently twirled nearest separable states have exactly the labeled matching vertices (one unpaired site for odd lengths). 36,872 exact checks. Consequences of the parent norm and preceding rigidity plus established results; no new norm, Lean or higher-dimensional claim. O/92 provisional retained.
 
+## December 31: exact affine geometry of the twirled face (new, not Lean-formalized)
+
+[Supplement PDF](twirled-face-affine-geometry/paper.pdf) · [Audit](twirled-face-affine-geometry/AUDIT.md). Complete affine hull of the independently twirled optimal separable face: dimensions binom(2m,m)/2−1 and binom(2m+1,m)−1; explicit odd-to-next-even affine isomorphism transports the full face lattice. Low marginals project exactly onto the classical perfect-matching polytope, with sharp reconstruction threshold (even n≤6, odd n≤5) and exact higher-order fiber dimensions. Explicit distinct optimal mixtures at n=8 and n=7 have identical one-/two-site marginals. 8,856 exact checks; standard orthogonal FFT and Edmonds credited. Parent O/92 retained, no new Lean or norm claim.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

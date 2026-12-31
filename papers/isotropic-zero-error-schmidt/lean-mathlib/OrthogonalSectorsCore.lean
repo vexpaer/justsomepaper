@@ -46,7 +46,7 @@ lemma sq_div_affine_secant {c b h δ : ℝ}
 `B_h = 1 + 2 max(0, d/2 - h)² - (m3 + 2h)² - (m4 + 2h)²`. -/
 theorem z_star_purity_endpoint_min {h δ p d m3 m4 : ℝ}
     (hh0 : 0 ≤ h) (hh14 : h ≤ 1 / 4) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h)
-    (hp0 : 0 ≤ p) (hph : p ≤ h - δ) (hd0 : 0 ≤ d) :
+    (_hp0 : 0 ≤ p) (hph : p ≤ h - δ) (hd0 : 0 ≤ d) :
     min (1 - 4 * h + 6 * h ^ 2 + d ^ 2 / 2 - m3 ^ 2 - m4 ^ 2)
         (1 + 2 * (max 0 (d / 2 - h)) ^ 2 - (m3 + 2 * h) ^ 2 - (m4 + 2 * h) ^ 2) ≤
       1 - 4 * p + 6 * p ^ 2 + 2 * (max 0 (d / 2 - δ)) ^ 2 - (m3 + 2 * δ) ^ 2 - (m4 + 2 * δ) ^ 2 := by
@@ -190,10 +190,10 @@ theorem w_star_endpoint_min {h d δ p a b : ℝ}
 
 /-! ## Section 3: Coupled Ellipse & Cubic Bound -/
 
+set_option maxHeartbeats 800000 in
 /-- **Section 3 triangle bound**: From `(1 - p)² ≤ (z + e₁)² + (w / √2 + e₂)²`,
 `z² + w² ≤ q²`, `e₁ = p + 2δ`, `e₂ = 2δ`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, we get
 `1 - 2√2 h ≤ q`. -/
-set_option maxHeartbeats 800000 in
 theorem coupled_ellipse_triangle_bound {h δ p z w q : ℝ}
     (_hh0 : 0 ≤ h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
@@ -239,15 +239,12 @@ theorem coupled_ellipse_triangle_bound {h δ p z w q : ℝ}
       have h1 : e1 ^ 2 + e2 ^ 2 ≤ (h + δ) ^ 2 + (2 * δ) ^ 2 := by
         simp only [e2]; nlinarith
       have h2 : ((h - δ) + 2 * Real.sqrt 2 * δ) ^ 2 - ((h + δ) ^ 2 + (2 * δ) ^ 2) =
-          4 * (Real.sqrt 2 - 1) * δ * (h - δ) + 4 * (2 - Real.sqrt 2) * δ ^ 2 := by
+          4 * (Real.sqrt 2 - 1) * δ * (h - δ) := by
         linear_combination 4 * δ ^ 2 * hsq2
       have hs2_ge : (1 : ℝ) ≤ Real.sqrt 2 := by nlinarith only [Real.sqrt_nonneg 2, hsq2]
-      have hs2_le : Real.sqrt 2 ≤ 2 := by nlinarith only [Real.sqrt_nonneg 2, hsq2]
       have ht1 : 0 ≤ 4 * (Real.sqrt 2 - 1) * δ * (h - δ) :=
         mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hs2_ge)) hδ0) (sub_nonneg.mpr hδh)
-      have ht2 : 0 ≤ 4 * (2 - Real.sqrt 2) * δ ^ 2 :=
-        mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hs2_le)) (sq_nonneg δ)
-      linarith only [h1, h2, ht1, ht2]
+      linarith only [h1, h2, ht1]
     exact Real.sqrt_le_iff.mpr ⟨hrhs_nn, hsq⟩
   have h2 : 1 - 2 * Real.sqrt 2 * h ≤ 1 - h + δ - ((h - δ) + 2 * Real.sqrt 2 * δ) := by
     have hs2_ge : (1 : ℝ) ≤ Real.sqrt 2 := by
@@ -255,11 +252,11 @@ theorem coupled_ellipse_triangle_bound {h δ p z w q : ℝ}
     nlinarith
   linarith
 
+set_option maxHeartbeats 800000 in
 /-- **Section 3 coupled ellipse cubic exclusion**:
 Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w² ≤ q²`,
 `(1 - p)² ≤ (z + p + 2δ)² + (w / √2 + 2δ)²`,
 if `q < 1 - 2h` and `(q + 2h)² + 4 h² (1 + q / (q + 4h)) < 1`, then `False`. -/
-set_option maxHeartbeats 800000 in
 theorem coupled_ellipse_cubic_bound {h δ p z w q : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
@@ -324,7 +321,7 @@ theorem coupled_ellipse_cubic_bound {h δ p z w q : ℝ}
         have hR : (e2 ^ 2 * (q / (q + 2 * e1)) + (q + 2 * e1) / (2 * q) * w ^ 2) *
               (2 * q * (q + 2 * e1)) =
             2 * q ^ 2 * e2 ^ 2 + (q + 2 * e1) ^ 2 * w ^ 2 := by
-          field_simp; ring
+          field_simp
         linarith
       linarith
     have hfin : (q + e1) ^ 2 + e2 ^ 2 + e2 ^ 2 * (q / (q + 2 * e1)) =
@@ -389,12 +386,15 @@ theorem coupled_ellipse_cubic_bound {h δ p z w q : ℝ}
         δ * ((1 - 2 * h - q) * (1 + q + 2 * h) - 4 * h ^ 2 - 4 * q * (h ^ 2 / (q + 4 * h))) ≤
       h * ((1 - 2 * h - q) * (1 + q + 2 * δ) - 4 * δ ^ 2 -
             4 * q * (δ ^ 2 / (q + 2 * h + 2 * δ))) := by
-    have h1 : δ * (h ^ 2 / (q + 4 * h)) = h * (δ * h / (q + 4 * h)) := by ring
-    have h2 : 4 * h * δ ^ 2 ≤ 4 * δ * h ^ 2 := by nlinarith
+    have hsec_h : h * (4 * q * (δ ^ 2 / (q + 2 * h + 2 * δ))) ≤
+        h * (4 * q * (δ * h / (q + 4 * h))) :=
+      mul_le_mul_of_nonneg_left hsec_mul (le_of_lt hh_pos)
+    have h1 : δ * (4 * q * (h ^ 2 / (q + 4 * h))) = h * (4 * q * (δ * h / (q + 4 * h))) := by ring
+    have h2 : 4 * h * δ ^ 2 ≤ 4 * δ * h ^ 2 := by nlinarith only [hδ0, hδh, hh_pos]
     have hlin :
         (h - δ) * ((1 - 2 * h - q) * (1 + q)) + δ * ((1 - 2 * h - q) * (1 + q + 2 * h)) =
           h * ((1 - 2 * h - q) * (1 + q + 2 * δ)) := by ring
-    nlinarith [hsec_mul, h1, h2, hlin]
+    linarith only [hsec_h, h1, h2, hlin]
   have hpos_lhs :
       0 < (h - δ) * ((1 - 2 * h - q) * (1 + q)) +
         δ * ((1 - 2 * h - q) * (1 + q + 2 * h) - 4 * h ^ 2 - 4 * q * (h ^ 2 / (q + 4 * h))) := by
@@ -427,10 +427,10 @@ theorem shared_axis_paired_ineq {R0 r T W E Z s : ℝ}
   have hr_sq : r ^ 2 ≤ Z ^ 2 := by nlinarith
   exact ⟨hT_bd, by linarith⟩
 
+set_option maxHeartbeats 800000 in
 /-- **Section 4 triangle bound**: From `R₀² ≤ (z + p + 2δ)² + (w/√2 + 3E/2)² + E²/4`,
 `z² + w² ≤ q²`, `0 ≤ E ≤ δ ≤ h ≤ 1`, `0 ≤ p ≤ h - δ`, we get
 `min (1 - 2h) (√(1 - h²/4) - 5h/2) ≤ q`. -/
-set_option maxHeartbeats 800000 in
 theorem shared_axis_triangle_bound {h δ p z w q E : ℝ}
     (hh0 : 0 ≤ h) (hh1 : h ≤ 1) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h)
     (hp0 : 0 ≤ p) (hph : p ≤ h - δ) (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q)
@@ -505,18 +505,23 @@ theorem shared_axis_triangle_bound {h δ p z w q E : ℝ}
       have hsr_le : Real.sqrt (1 - h ^ 2 / 4) ≤ 1 :=
         Real.sqrt_le_iff.mpr ⟨by norm_num, by nlinarith⟩
       have hident :
-          h ^ 2 * ((1 - h + δ) ^ 2 - δ ^ 2 / 4) -
-            ((h - δ) ^ 2 * (1 - h) ^ 2 + δ ^ 2 * (1 - h ^ 2 / 4) +
-              2 * (h - δ) * δ * (1 - h)) =
-          (h - δ) * δ * (2 * h * (1 - h) + 3 * h ^ 2 / 4) := by ring
+          h ^ 2 * ((1 - h + δ) ^ 2 - δ ^ 2 / 4) =
+            (h - δ) ^ 2 * (1 - h) ^ 2 + δ ^ 2 * (1 - h ^ 2 / 4) +
+              2 * (h - δ) * δ * (1 - h) := by ring
       have hsimp :
           (h - δ) ^ 2 * (1 - h) ^ 2 + δ ^ 2 * (1 - h ^ 2 / 4) +
               2 * (h - δ) * δ * (1 - h) * Real.sqrt (1 - h ^ 2 / 4) ≤
             (h - δ) ^ 2 * (1 - h) ^ 2 + δ ^ 2 * (1 - h ^ 2 / 4) +
               2 * (h - δ) * δ * (1 - h) := by
-        have : 0 ≤ 2 * (h - δ) * δ * (1 - h) := by nlinarith
-        nlinarith
-      nlinarith [hsq_e, hident, hsimp]
+        have hcoef : 0 ≤ 2 * (h - δ) * δ * (1 - h) :=
+          mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hδh)) hδ0) (sub_nonneg.mpr hh1)
+        nlinarith only [hcoef, hsr_le]
+      have hexp :
+          ((h - δ) * (1 - h) + δ * Real.sqrt (1 - h ^ 2 / 4)) ^ 2 =
+            (h - δ) ^ 2 * (1 - h) ^ 2 + δ ^ 2 * (1 - h ^ 2 / 4) +
+              2 * (h - δ) * δ * (1 - h) * Real.sqrt (1 - h ^ 2 / 4) := by
+        linear_combination δ ^ 2 * hsq_e
+      linarith only [hexp, hsimp, hident]
     nlinarith
   have hlin :
       (h - δ) * (1 - 2 * h) + δ * (Real.sqrt (1 - h ^ 2 / 4) - 5 * h / 2) ≤
@@ -535,11 +540,11 @@ theorem shared_axis_triangle_bound {h δ p z w q E : ℝ}
   have hres := le_of_mul_le_mul_left hmul hh_pos
   linarith
 
+set_option maxHeartbeats 800000 in
 /-- **Section 4 sharper shared-axis relation**:
 Under `R₀ = 1 - p`, `r² + T² = R₀²`, `Z = z + p + 2δ`, `Z ≥ r + (R₀ - r) s`,
 `w / √2 ≥ T √(2 - s) - 2E`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ E ≤ δ`, `w ≤ q`,
 if `q < 1 - 2h`, then `R₀ / 2 ≤ Z` and `R₀² ≤ Z² + (w / 2 + √2 E)²`. -/
-set_option maxHeartbeats 800000 in
 theorem shared_axis_sharper_ineq {h δ p z w q R0 r T E s : ℝ}
     (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hwq : w ≤ q)
@@ -627,7 +632,9 @@ theorem shared_axis_sharper_ineq {h δ p z w q R0 r T E s : ℝ}
       have hEq : (w / Real.sqrt 2 + 2 * E) ^ 2 = 2 * (w / 2 + Real.sqrt 2 * E) ^ 2 := by
         have hs2_ne : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
         have hmul : Real.sqrt 2 * (w / 2 + Real.sqrt 2 * E) = w / Real.sqrt 2 + 2 * E := by
-          field_simp [hs2_ne]; linear_combination (w / 2 + 2 * E) * hsq2
+          have h1 : w / Real.sqrt 2 = Real.sqrt 2 * (w / 2) := by
+            rw [div_eq_iff hs2_ne]; linear_combination -(w / 2) * hsq2
+          rw [h1]; linear_combination E * hsq2
         rw [← hmul, mul_pow, hsq2]
       linarith
     linarith
@@ -651,6 +658,7 @@ lemma imb_error_sq_le {h δ E κ dr : ℝ}
     mul_nonneg (sq_nonneg κ) (by nlinarith only [hδ0, hδh])
   linarith only [h1, h2]
 
+set_option maxHeartbeats 800000 in
 /-- **Section 4 Test 1 (Paired imbalance-sensitive endpoint test)**:
 Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w² ≤ q²`,
 `r ≤ 1`, `r ≤ z + p + 2δ`, `d_lo ≤ d`, `0 ≤ E`, `E² + (d/2 - r)² ≤ δ²`,
@@ -658,7 +666,6 @@ Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w
 for any `0 ≤ J < 1 - 2h`, setting `κ = max 0 (max (d_lo/2 - 1) (d_lo/2 - J - 2h))`
 and `G = max 0 (h² - κ²)`, if
 `(16 * (J + 2h)² + 40 * G) * (J + 4h) + 36 * G * J < 16 * (J + 4h)`, then `J < q`. -/
-set_option maxHeartbeats 800000 in
 theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
@@ -716,7 +723,12 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     have hexp :
         (z + e1) ^ 2 + (w / Real.sqrt 2 + 3 * E / 2) ^ 2 + E ^ 2 / 4 ≤
           (J + e1) ^ 2 + 5 / 2 * E ^ 2 - (1 / 2 + e1 / J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w := by
-      nlinarith [hdiv_sq, h2e, hzwJ]
+      have hlin :
+          (z + e1) ^ 2 + (w / Real.sqrt 2 + 3 * E / 2) ^ 2 + E ^ 2 / 4 -
+            ((J + e1) ^ 2 + 5 / 2 * E ^ 2 - (1 / 2 + e1 / J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w) =
+          (z ^ 2 + w ^ 2 - J ^ 2) + (2 * e1 * z - (2 * e1 * J - e1 / J * w ^ 2)) := by
+        linear_combination hdiv_sq + h2e
+      linarith only [hlin, hzwJ, he1z]
     have hcomp :
         -(1 / 2 + e1 / J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w ≤
           9 / 4 * E ^ 2 * (J / (J + 2 * e1)) := by
@@ -847,6 +859,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
       nlinarith
   nlinarith
 
+set_option maxHeartbeats 800000 in
 /-- **Section 4 Test 2 (Sharper shared-axis endpoint test)**:
 Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w² ≤ q²`,
 `r ≤ 1`, `r ≤ z + p + 2δ`, `d_lo ≤ d`, `0 ≤ E`, `E² + (d/2 - r)² ≤ δ²`,
@@ -856,7 +869,6 @@ and `G = max 0 (h² - κ²)`, if
 `[2 * ((J + 2h)² - 1) + 4 * G] * (3 * J + 8 * h) + 4 * G * J < 0`
 (in integer units with `g = 2hD`, `G_int = g² - km²`:
 `[2 * ((j + g)² - D²) + G_int] * (3j + 4g) + G_int * j < 0`), then `J < q`. -/
-set_option maxHeartbeats 800000 in
 theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
@@ -912,8 +924,13 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
         (z + e1) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2 ≤
           (J + e1) ^ 2 + 2 * E ^ 2 - (3 / 4 + e1 / J) * w ^ 2 + Real.sqrt 2 * E * w := by
       have hsq_rhs : (w / 2 + Real.sqrt 2 * E) ^ 2 = w ^ 2 / 4 + Real.sqrt 2 * E * w + 2 * E ^ 2 := by
-        nlinarith [hsq2]
-      nlinarith [hsq_rhs, hzwJ]
+        linear_combination E ^ 2 * hsq2
+      have hlin :
+          (z + e1) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2 -
+            ((J + e1) ^ 2 + 2 * E ^ 2 - (3 / 4 + e1 / J) * w ^ 2 + Real.sqrt 2 * E * w) =
+          (z ^ 2 + w ^ 2 - J ^ 2) + (2 * e1 * z - (2 * e1 * J - e1 / J * w ^ 2)) := by
+        linear_combination hsq_rhs
+      linarith only [hlin, hzwJ, he1z]
     have hcomp :
         -(3 / 4 + e1 / J) * w ^ 2 + Real.sqrt 2 * E * w ≤
           2 * E ^ 2 * (J / (3 * J + 4 * e1)) := by
@@ -1041,12 +1058,12 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
       nlinarith
   nlinarith
 
+set_option maxHeartbeats 800000 in
 /-- **Section 4 Test 3 (Coupled `κ₀` endpoint test)**:
 Under the same hypotheses as `shared_axis_test2_sharper`, setting
 `κ₀ = max 0 (d_lo / 2 - J - 2h)` and `G = max 0 (h² - κ₀²)`, if
 `[2 * ((J + 2h)² - 1) + 4 * G] * (3 * J + 8 * h + 8 * κ₀) + 4 * G * J < 0`,
 then `J < q`. -/
-set_option maxHeartbeats 800000 in
 theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
@@ -1079,8 +1096,8 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
         (J + e1) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * e1 + 8 * κ0)) := by
     by_cases hJ_zero : J = 0
     · subst hJ_zero
-      have hz0' : z = 0 := by nlinarith only [hz0, hw0, hq0, hqJ, hzw]
-      have hw0' : w = 0 := by nlinarith only [hz0, hw0, hq0, hqJ, hzw]
+      have hz0' : z = 0 := by nlinarith only [hz0, hw0, hq0, hq_le', hzw]
+      have hw0' : w = 0 := by nlinarith only [hz0, hw0, hq0, hq_le', hzw]
       subst hz0'; subst hw0'
       have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
       simp only [zero_div, add_zero, mul_one, zero_add] at hsharp ⊢
@@ -1116,7 +1133,9 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       have hE_le1 : E ^ 2 ≤ δ ^ 2 - κ0 ^ 2 - κ0 * w ^ 2 / J := by linarith
       have hδκ : δ ^ 2 - κ0 ^ 2 ≤ (G / h ^ 2) * δ ^ 2 := by
         rw [hG_eq, div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0 : ℝ) < h ^ 2)]
-        nlinarith
+        have h0 : 0 ≤ κ0 ^ 2 * (h ^ 2 - δ ^ 2) :=
+          mul_nonneg (sq_nonneg κ0) (by nlinarith only [hδ0, hδh])
+        linarith only [h0]
       linarith
     have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     have he1z : 2 * e1 * z ≤ 2 * e1 * J - (e1 / J) * w ^ 2 := by
@@ -1134,13 +1153,18 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
           (J + e1) ^ 2 + 2 * ηδ ^ 2 - (3 / 4 + (e1 + 2 * κ0) / J) * w ^ 2 +
             Real.sqrt 2 * ηδ * w := by
       have hsq_rhs : (w / 2 + Real.sqrt 2 * E) ^ 2 = w ^ 2 / 4 + Real.sqrt 2 * E * w + 2 * E ^ 2 := by
-        nlinarith [hsq2]
-      have hEw : Real.sqrt 2 * E * w ≤ Real.sqrt 2 * ηδ * w := by
-        have : 0 ≤ Real.sqrt 2 * w := by positivity
-        nlinarith
-      have hdiv_add : (e1 + 2 * κ0) / J * w ^ 2 = (e1 / J) * w ^ 2 + 2 * (κ0 * w ^ 2 / J) := by
-        ring
-      nlinarith [hsq_rhs, hzwJ, hE_coupled, hηδ_sq, hEw, hdiv_add]
+        linear_combination E ^ 2 * hsq2
+      have hEw : Real.sqrt 2 * E * w ≤ Real.sqrt 2 * ηδ * w :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE_le_ηδ (Real.sqrt_nonneg 2)) hw0
+      have hlin :
+          (z + e1) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2 -
+            ((J + e1) ^ 2 + 2 * ηδ ^ 2 - (3 / 4 + (e1 + 2 * κ0) / J) * w ^ 2 +
+              Real.sqrt 2 * ηδ * w) =
+          (z ^ 2 + w ^ 2 - J ^ 2) + (2 * e1 * z - (2 * e1 * J - e1 / J * w ^ 2)) +
+            2 * (E ^ 2 - ((G / h ^ 2) * δ ^ 2 - κ0 * w ^ 2 / J)) +
+            (Real.sqrt 2 * E * w - Real.sqrt 2 * ηδ * w) := by
+        linear_combination hsq_rhs - 2 * hηδ_sq
+      linarith only [hlin, hzwJ, he1z, hE_coupled, hEw]
     have hcomp :
         -(3 / 4 + (e1 + 2 * κ0) / J) * w ^ 2 + Real.sqrt 2 * ηδ * w ≤
           2 * ηδ ^ 2 * (J / (3 * J + 4 * e1 + 8 * κ0)) := by

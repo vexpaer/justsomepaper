@@ -109,3 +109,6 @@ O/91 provisional retained (23/24/18/15/6/5), same parent. [Audit](regular-weight
 
 ## Reassessment after sharp single-transposition rotation (2026-12-31)
 [Audit](sharp-single-transposition-rotation/AUDIT.md): exact local rigidity and optimization of the full rotational certificate (strict threshold 4.434109479 versus 4.409985574), including a construction-specific obstruction. 59,708 new exact checks, 7,398,476 cumulative. Same provisional O/91 (23/24/18/15/6/5) retained: no separate O admission or score inflation; nonstrict endpoint and general complex realization remain open. No Lean/release or external review.
+
+## Reassessment after negative-edge mixed realization (2026-12-31)
+[Audit](negative-edge-mixed-realization/AUDIT.md): Complete negative-edge transposition local classification: symmetric branch 1+√17≤t≤6 and asymmetric branch 4<t≤4.340172973. Exactly two skew-matched mixed negative-/zero-edge complex pairs globally realized at t≈4.059395513 and 4.154466544, with rigorous strict self-pair single-rotation obstruction at both. Exact resultant and Sturm root counts, 28 rational interval LDL pivots and 66 self-obstruction interval nodes. Parent O/91 (23/24/18/15/6/5) provisional retained; no Lean/release or separate O admission. General complex realization and exact integer cardinalities remain open.

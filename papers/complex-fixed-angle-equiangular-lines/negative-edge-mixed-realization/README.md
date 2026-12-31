@@ -1,0 +1,4 @@
+# Negative-edge transposition classification and mixed pairing
+[Paper](paper.pdf) · [Audit](AUDIT.md) · [Priority](PRIORITY.md).
+Completes all rank-three, positive-kernel four-point local residual Grams invariant under one transposition for t>4 together with the prior zero-edge classification. For the asymmetric negative-edge branch exactly two matches to the zero-edge normalized skew give new global mixed realization at t≈4.059395513 and 4.154466544. Strict self-pair single-rotation obstruction at both, not a general obstruction. Parent O/91 provisional retained, no new rating admission, Lean or release.
+Run certificate.py, certificate2.py, roots.py, and self_obstruction.py from this folder (Python + SymPy, NumPy for numerical witness proposals only). Exact rational arithmetic encloses each interval and checks every certificate.

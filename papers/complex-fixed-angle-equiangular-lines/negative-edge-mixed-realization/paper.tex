@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Complete Negative-Edge Transposition Classification and Two Mixed Complex Cluster Realizations}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the local positive-kernel rank-three classification of four-point residual Grams invariant under one transposition for $t>4$, including the previously untreated negative residual edge. The negative-edge class has a continuous asymmetric branch with $4<t\le4.340172973\ldots$ and a separate symmetric branch. Exactly two parameters of the asymmetric branch have matching normalized skew with the earlier zero-edge branch. At both, a mixed weighted rotational construction yields asymptotically optimal global equiangular systems, despite strict self-pair rotational infeasibility for the negative-edge cluster. Arbitrary complex clusters and unrestricted exact cardinalities remain open.
+\end{abstract}
+
+\section{Local classification}
+Let $A$ be Hermitian of rank three with constant diagonal $t>4$, $|1+A_{ij}|=1$ off diagonal, invariant under $(12)$, and positive kernel. In the preceding manuscript the real edge $A_{12}=0$ was classified. Symmetry forces this edge real, so the only other value is $-2$. Normalize the kernel to $p=(1,1,u,v)^T$ and write
+\[
+R=\begin{pmatrix}t&-2&-a&-b\\-2&t&-a&-b\\-a&-a&t&-c\\-b&-b&-c&t\end{pmatrix},\quad
+Y=h\begin{pmatrix}0&0&v&-u\\0&0&v&-u\\-v&-v&0&2\\u&u&-2&0\end{pmatrix},\quad A=R+iY.
+\]
+The kernel and modulus conditions are
+\[
+ a=(tu-cv)/2,\ b=(tv-cu)/2,\quad c=\frac{t(u^2+v^2)-2(t-2)}{2uv},\quad
+ a(2-a)=v^2h^2,\ b(2-b)=u^2h^2,\ c(2-c)=4h^2 .
+\]
+In the symmetric case $u=v=s$, the equation $4a(2-a)=s^2c(2-c)$ factors as
+$(t-2)(s^3t-2st+2s+4)/s=0$. Thus
+\[
+t=\frac{2(s+2)}{s(2-s^2)},\quad a=b=\frac{t-2}{2s},\quad c=t-\frac{t-2}{s^2},
+\qquad \frac{\sqrt{17}-1}{4}\le s\le1.
+\]
+Indeed positivity of $t$ requires $s<\sqrt2$; $c\ge0,c\le2$ give the displayed closed interval, and there $0\le a\le2$. The function $t(s)$ is strictly increasing there, from $1+\sqrt{17}$ to 6. The interior is genuinely complex; at either endpoint $h=0$.
+
+For $u\ne v$ set $U=u+v$, $V=uv$. Subtracting the first two modulus equations after weighting by $u^2,v^2$ and dividing by $u-v$ gives
+\[
+ P(U,t)=Ut^2-(U^2+2U+2)t+4=0.
+\]
+Summing the weighted equations, using the third, and reducing modulo $P$ gives
+\[
+V=\frac{N}{D},\quad N=(U+2)((U^2-2)t+4),\quad D=(U^2+4U+2)t-4,
+\quad c=\frac{(U^2+2U-2)t-4}{2(U+2)} .
+\]
+These are reversible for $U,V>0,u\ne v$. In particular $D>0$. The admissible root is the larger
+\[
+t=t_2(U)=\frac{U^2+2U+2+\sqrt{(U^2+2U+2)^2-16U}}{2U},
+\]
+as $P(U,4)=-4(U-1)^2$. The condition $V>0$ is equivalent to $Ut>4$: use $(U^2-2)t+4=(t-2)(Ut-4)$. To see $U>1$, note $P(U,4/U)=4(1-U)(U+2)/U$, which for $U<1$ places $4/U$ above the larger root. The point $U=1$ has $t=4$ and is excluded. For $U>1$, $4<t<2U+2$ by $P(U,2U+2)=2U(U-1)(U+2)>0$, and implicit differentiation gives $t'(U)>0$.
+
+Then $c(U)$ is strictly increasing, starts at zero and reaches two at the unique root $U_*$ of $U^3+2U^2-4U-4=0$ in $(1,2)$, as follows by eliminating $t$ from $P=0,c=2$ and monotonicity. Also $U^2-4V>0$: the numerator $U^2D-4N$ can vanish only if
+\[
+\operatorname{Res}_t(P,U^2D-4N)=-8U^2(U+2)^2(3U^3-24U+32)=0.
+\]
+The last factor is positive for $U>1$ (its minimum is $32-16\sqrt{8/3}>0$), and $U^2-4V$ tends to 1 as $U\downarrow1$. Therefore $u,v=(U\pm\sqrt{U^2-4V})/2$ are positive and unequal throughout $1<U\le U_*$. The reversed modulus identities give $a,b\in[0,2]$ using $h^2=c(2-c)/4$. This yields the entire asymmetric local family, up to exchanging labels 3 and 4 and conjugating all entries, with $t$ ranging from 4 to $t_2(U_*)=4.340172973\ldots$.
+
+For both negative-edge families, $\ell=(1,-1,0,0)^T$ has eigenvalue $t+2$. In the remaining orthonormal coordinates $(e_1+e_2)/\sqrt2,e_3,e_4$, the three diagonal entries are $t-2,t,t$ and the squared off-diagonal moduli are $4a,4b,2c$. Thus all three two-by-two principal minors are positive for $t>4$ and $a,b,c\le2$. The remaining matrix has a kernel, positive trace and positive sum of principal minors of order two; hence has two positive eigenvalues and rank two. This completes admissibility and classification. It is a statement about transposition-symmetric clusters with strictly positive kernel only.
+
+\section{Mixed pairing}
+For each negative-edge asymmetric $A_2$ and zero-edge symmetric $A_0$ at common $t$, their real rank factor splits into the twin contrast and a two-dimensional plane. The weighted moment requirement of the earlier single-channel criterion is automatic: first two kernel coordinates agree, twin contrast is antisymmetric, and plane columns have equal first two entries. Write $e=2$ or $0$ for the negative of the twin edge, and define the explicit factors
+\[
+\ell_e=\sqrt{(t+e)/2}(1,-1,0,0)^T,\quad
+ X_e=\begin{pmatrix}x&0\\x&0\\r&z\\w&j\end{pmatrix},
+\]
+where $x=\sqrt{(t-e)/2},\ r=-a/x,\ w=-b/x,\ z=\sqrt{t-r^2},\ j=(-c-rw)/z$.
+Then $R=\ell_e\ell_e^T+X_eX_e^T$ and $Y=\kappa_e X_e J X_e^T$, $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, with positive $\kappa_e=Y_{13}/(xz)$ in the interiors. For $A_0$, let $s>1$, $t=t_0(s)=2(s^3-s-2)/(s(s^2-2))$ and use the exact zero-edge formulas from the previous paper. We require $\kappa_2^2=\kappa_0^2$.
+
+The matching condition has exactly two solutions in the asymmetric interval. Indeed
+\[
+\kappa_2^2=\frac{h^2(2(U^2-2V)+4)}{2t(t-2)-2(a^2+b^2)+t^2-c^2},
+\quad a^2+b^2=\frac{(t^2+c^2)(U^2-2V)-4tcV}{4}.
+\]
+The earlier zero-edge formula is $(s-1)(s+1)(2s^2-s-2)/((2s^2-1)(s^3-s-2))$. Substitute $t_0(s)$ into $P$ and the equality of these rational expressions, clear denominators and eliminate $U$. In addition to factors with no roots in $1<s<1.2$ (or the excluded endpoint $s=1$), the resultant factors into
+\[
+2s^4-7s^2-2s+8,\quad
+2s^7+4s^6-3s^5-12s^4-10s^3+6s^2+12s+4.
+\]
+The asymmetric range lies in $1<s<1.2$ because $t_2(U_*)<92/21=t_0(1.2)$; exact Sturm counts give one root of each factor in this interval. Exact rational enclosure of $\kappa_2^2-\kappa_0^2$ gives opposite signs across both intervals below, establishing existence by continuity; thus there are exactly two matching parameters since both $t_2$ and $t_0$ are strictly increasing.
+\[
+\begin{array}{c|c|c}
+U\ \text{interval}&t\ \text{interval (outward decimal)}&s\ \text{interval (outward decimal)}\\\hline
+[1.24334666,1.24334667]&[4.0593955124,4.0593955167]&[1.0920282924,1.0920282956]\\
+{}[1.42830404,1.42830405]&[4.1544665431,4.1544665491]&[1.1401179566,1.1401179589]
+\end{array}
+\]
+\begin{theorem}
+At each of the two matching parameters, the asymmetric negative-edge cluster and the conjugate zero-edge cluster occur with equal asymptotic proportions in globally realizable asymptotically optimal equiangular systems.
+\end{theorem}
+\begin{proof}
+Set $A'=\bar A_0$, and take the rational rotation $O=41^{-1}\left(\begin{smallmatrix}-9&40\\-40&-9\end{smallmatrix}\right)$. In the earlier weighted single-channel criterion use the cross squared moment
+\[
+D=(\ell_2\ell_0^T)^{\circ2}+(1-\kappa_2^2)(X_2OX_0^T)^{\circ2}.
+\]
+The real modal cross is a normalized isometry with matched skew, since $O$ commutes with $J$. Exact interval certificates on the above isolating parameter ranges verify positivity of $H=\left(\begin{smallmatrix}A_2&-D/2\\-D^T/2&\bar A_0\end{smallmatrix}\right)$ compressed to $\one_8^\perp$ in basis $e_i-e_8$, $i=1,\dots,7$. Each of seven interval LDL pivots at the first solution exceeds 3.39 and at the second exceeds 3.42. Independent replay at lower enclosure precision with basis $e_i-e_1$ and rotation $61^{-1}\left(\begin{smallmatrix}-11&60\\-60&-11\end{smallmatrix}\right)$ gives all pivots positive (smallest above 1.06 across both). No eigenvalue approximation is relied upon. The weighted single-channel criterion in the alternating-diamond manuscript now gives $8Lq$ lines with rank at most $3L(q-1)+8L$, coefficient $8/3$, at common absolute inner product $1/(1+t)$, fixed large $L$ and arbitrarily large Walsh orders $q$.
+\end{proof}
+
+\paragraph{Strict self-pair obstruction at the two realized parameters.}
+For the asymmetric $A_2$ paired with its own conjugate, no single planar rotation gives a strictly positive compression there. Because changing the sign of the cross rotation is conjugate block exchange and adding $\pi$ changes only the sign before squaring, it suffices to consider $r=\tan(\theta/2)\in[0,1]$. The accompanying closed dyadic covering uses a rationalized numerical proposal for each quadratic witness and verifies its entire interval evaluation with rational enclosures; no numerical eigenvalue determines correctness. The first and second parameter boxes require 35 and 31 nodes respectively, with each resolved subinterval having a strictly negative witness (largest certified upper bounds below $-0.40$ and $-0.09$). Thus mixed pairing genuinely rescues the stated strict single-rotation method at both parameters. This is not an obstruction to other self-pair constructions, larger modal mixtures or global realization at other angles.
+
+\paragraph{Evidence and priority.}
+The new results are the negative-edge local classification, exactly two skew-matched mixed pairs and their global realization, not a recrediting of the weighted Walsh criterion or the earlier real endpoints. The exact resultant, sign tests, interval pivots and self-obstruction cover are provided. Fixed-angle background: Balla arXiv:2110.15842, Jiang--Tidor--Yao--Zhang--Zhao, Jedwab--Wiebe. Priority preliminary, AI-assisted mathematical work, no Lean or external peer review.
+\end{document}

@@ -102,3 +102,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased sharp single-transposition rotation (2026-12-31)
 [Priority](sharp-single-transposition-rotation/PRIORITY.md). Complete local zero-edge transposition rigidity and sharp strict feasibility threshold for every single-plane rotation; prior weighted Walsh criterion credited, no claim of global nonrealizability or exhaustive priority.
+
+## Unreleased negative-edge mixed realization (2026-12-31)
+[Priority](negative-edge-mixed-realization/PRIORITY.md). Complete local transposition classification with positive kernel and two exact mixed realization angles; prior single-channel criterion credited, scope-specific self-pair obstruction only; no exhaustive priority claim.

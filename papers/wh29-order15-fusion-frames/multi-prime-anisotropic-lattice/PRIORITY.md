@@ -1,0 +1,3 @@
+# Priority
+
+Extends the fixed R413/R414 shell criterion and prior lift theorems; scope is new three-, four-, five-prime anisotropic certificates and extended single split primes, not the prior finite census or all possible moduli. [PC-90950](https://github.com/OpenRSI-Foundation/physics-commons/issues/8419) remains open generally; competing earlier submissions concern distinct weight/modulus regimes. Prior Kloosterman and algebraic projection formulas are credited via previous audited supplements. New lower bounds are certificate values rather than sharp optima. Parent E/89 unchanged; provisional priority only.

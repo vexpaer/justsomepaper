@@ -1,0 +1,7 @@
+low <=19 max squared 425; high length >=10 max squared 477
+(11,11), f=F=0: all 784 weighted cases excluded, including weight 20
+(10,11), f= 0 F=0: Z_X<= 129 < 139
+(10,11), f= 1 F=0: Z_X<= 134 < 139
+(10,11), f=0,F=1: l<=9 gives 129; l=10 265 cases, max 125 <130
+(10,11), f=F=1 nonperpendicular: Z_X<=127<130
+PASS 1325 exact independent inequalities

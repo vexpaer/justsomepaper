@@ -268,3 +268,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Mixed smooth-modulus lifts (R414)
 
 [Paper](mixed-smooth-modulus-lifts/paper.pdf) · [Audit](mixed-smooth-modulus-lifts/AUDIT.md) · [Priority](mixed-smooth-modulus-lifts/PRIORITY.md). G1-01 Round 414 + Dot: 63 nonexceptional two-prime anisotropic bases, 36 split-times-exception bases, and 15985 strictly above sqrt(3) in the fixed canonical order-three kernel setting. Under prior lift hypotheses at least 270,333/270,336 mixed smooth squarefree bases covered for all applicable even m, no finite cutoff. 100 exact interval certificates and 271,548 independent checks, original log byte-identical. No optimality assertion for 55/85/115, no general cyclicity or SIC existence, no new Lean. Parent E/89 retained.
+
+## January 1 — multi prime anisotropic lattice
+
+G1-01 R415 + Dot: uniform multi-prime anisotropic shell certificates under the canonical order-three kernel and prior coprime split/square-factor lifts; 66 strict base certificates and at least 131,055/131,072 fixed Boolean labels covered for every applicable even m. 132,413 independent exact checks; 17 uncounted labels are not a complete classification. General SIC cyclicity and existence remain open; no new Lean. E/89 retained. [Paper](multi-prime-anisotropic-lattice/paper.pdf) · [Audit](multi-prime-anisotropic-lattice/AUDIT.md) · [Priority](multi-prime-anisotropic-lattice/PRIORITY.md).

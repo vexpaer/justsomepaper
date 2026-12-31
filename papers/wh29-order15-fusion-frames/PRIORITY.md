@@ -78,3 +78,7 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 
 
 December 31: [Mixed smooth-modulus lifts (R414)](mixed-smooth-modulus-lifts/PRIORITY.md). Targeted priority search and exact scope recorded; no new general conclusion.
+
+## January 1 — multi prime anisotropic lattice
+
+G1-01 R415 + Dot: uniform multi-prime anisotropic shell certificates under the canonical order-three kernel and prior coprime split/square-factor lifts; 66 strict base certificates and at least 131,055/131,072 fixed Boolean labels covered for every applicable even m. 132,413 independent exact checks; 17 uncounted labels are not a complete classification. General SIC cyclicity and existence remain open; no new Lean. E/89 retained. [Paper](multi-prime-anisotropic-lattice/paper.pdf) · [Audit](multi-prime-anisotropic-lattice/AUDIT.md) · [Priority](multi-prime-anisotropic-lattice/PRIORITY.md).

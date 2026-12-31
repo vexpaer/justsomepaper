@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharper degree-ten and degree-eleven exclusions for 114-point spectral pairs over $\mathbb F_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For a hypothetical 114-point spectral pair whose first nonzero moment degrees are both at least ten, we refine the remaining cases from the previous high-degree reduction. For degree pair $(11,11)$ both full counts cannot be zero. For degree pair $(10,11)$ the only remaining choice of full counts is $(1,1)$, with the full normals perpendicular under the pairing. We repair the incoming finite certificate by retaining weight-twenty profiles in the high ordinary-pencil class rather than assuming their length-ten configurations have been eliminated. All inequalities and degree-seven profile checks are exact. The general multiplier-six question remains open.
+\end{abstract}
+\begin{theorem}
+Let $X,Y$ be a spectral pair of cardinality 114 in $\mathbb F_{19}^3$, with moment degrees $d_X,d_Y\ge10$. Use $f,F$ for their full-normal counts. Then for $(d_X,d_Y)=(11,11)$, $(f,F)\ne(0,0)$. If $(d_X,d_Y)=(10,11)$, then $f=F=1$ and their respective full normals pair to zero. The roles of $X,Y$ may be exchanged. There is no assertion here for $(10,10)$, or degrees at most nine.
+\end{theorem}
+\paragraph{Pencil notation and independent arithmetic.}
+Use the Peng--Wu definitions \cite{pw} and the preceding high-degree exclusion \cite{prior}; in particular $d,D\le14$, only pairs $(10,10),(10,11),(11,11)$ remain when both degrees are at least ten, and $f,F\le1$. A full normal has six levels of 19 points, and any affine line has at most six points. With $p=19,k=6$, write $H=39$, $W=355/13$, $Q_0=381$, and $P_0=\binom{114}{2}=6441$. Normalize the pencil energies by $z_S=e_S/(2p)$. On an injective pencil the sum of positive weights is $H$; the opposite normalized weight is $w_S=z_S/H$, of total $W$. A nonfull injective pencil has at least six positive weights; an ordinary degree-$d$ pencil has at least $20-d$ positive weights. The exceptional injective pencils are line factors of the nonzero homogeneous moment form of degree $d$, so there are at most $d$ such lines. Each exceptional nonfull pencil for $d=11$ has maximal profile degree at most six, minimum positive weight at least three, and maximum weight at most 18 (for grade six, at least eight positive profiles, with better bounds for lower grades). Its squared sum is at most 387. These follow from the prior profile enumerations, not from a new preset heuristic.
+ 
+Let $r_S(v)$ count unordered chords in projective direction $v$. The incidence matrix of the projective plane gives
+\[
+ \sum_{u\in v^\perp}z_S(u)=H+r_S(v),\quad
+ \sum_v r_S(v)^2=p U_S+(WH)^2-Q_0H^2-2HP_0,
+ \quad U_S=\sum_u z_S(u)^2.
+\]
+In particular
+\[
+ |D(S)|\ge L(U_S):=\left\lceil\frac{P_0^2}{p\lfloor U_S\rfloor+(WH)^2-Q_0H^2-2HP_0}\right\rceil,
+\]
+where the bound is applied only with positive denominator; a nonpositive denominator is impossible. Spectrality gives $D(X)\subset Z_Y$, $D(Y)\subset Z_X$, where $Z$ is the balanced set, $B$ its complement. For $u\in B_X$, the opposite pencil is injective, so the sum of incident opposite weights is one. Double counting consequently gives the weighted pencil identities for $B_X$ and $U_X$.
+
+\section*{Degree-eleven ordinary-pencil bounds}
+A degree-eleven ordinary pencil has at least nine positive profiles; the minimal positive weight is two. The degree-seven profiles can be translated and dilated to leading coefficient one, degree-six coefficient zero, since $7$ is invertible modulo 19 and raising to the seventh power permutes $\mathbb F_{19}^{\times}$. The independent code enumerates all $19^6=47,045,881$ such centered septics including every possible lift of the zero residues to 19; the projected mass is 114. For weight 2 all four polynomials have $c_4=c_2=0,c_0=6$, no lifts. At weights 3 and 4 with $c_4=c_2=0$, the only constant is 6, and at weight 3, $c_4=0$ already forces $c_2=0$. At weight 5 with both even coefficients zero the constants are 5,6,15. At weight 20 with both zero the constants are 1,2,10,11; at weight 22 they are 1,2,10.
+
+The exceptional length-nine partitions containing a weight at least 20 are precisely the following (exponents denote multiplicities):
+\[
+\begin{array}{c|l}
+23,22 &(2^8,23),\ (2^7,3,22)\\
+21 &(2^7,4,21),\ (2^6,3^2,21)\\
+20 &(2^7,5,20),\ (2^6,3,4,20),\ (2^5,3^3,20).
+\end{array}
+\]
+Every length-nine ordinary pencil has nine grade-seven profiles. Translate two independent forms to center their degree-six coefficients; the remaining seven degree-six powers are independent by Vandermonde, so all nine are centered simultaneously. The degree-four relation forces $c_4=0$ on all, because at most four profiles are not weight 2. Similarly the degree-two relation forces $c_2=0$ when there are at most three non-weight-two profiles; for the last partition the three weight-3 profiles also have $c_2=0$, so the conclusion still holds. The constant relation is $\sum c_0=8\cdot6$ modulo 19 because the other eleven balanced profiles have constant 6. This rules out $(2^7,3,22)$, $(2^6,3,4,20)$ and $(2^5,3^3,20)$ immediately. For $(2^7,5,20)$ the only constant pairs are $(5,1),(15,10)$. The other four remaining cases are exhausted by the supplied exact C++ homogeneous coefficient tests: normalize three designated directions by projective linear changes, enumerate the remaining slopes and the unique degree-seven relation up to scale (which a scalar dilation removes), and check all degree-five, three and one relations in the appropriate centered lists. Replays find no survivors. These are the length-nine tests only. No claim that a length-ten pencil with weight 20 is eliminated by centering is needed or made.
+
+Since $H=39$, a positive weight above 21 requires one of the excluded length-nine lists, and weights 20 and 21 cannot coexist with another such weight in the same pencil. Every ordinary pencil containing weight 20 or 21 now has length at least ten. Call these high ordinary pencils; all others have weights at most 19. An exact partition enumeration gives squared-sum bound 477 for a high ordinary pencil, 425 for the low ordinary pencils. For exceptional nonfull pencils the earlier 387 bound applies. Thus $V_o(11)\le477$, $m_{\max}(11)\le21$, and the distinction between high and low applies even if the remaining length-ten weight-20 profiles exist.
+
+\section*{Eliminating $(11,11)$ with no full normals}
+Let $t_X$ be the total opposite weight of high ordinary pencils for $X$. Every normal of $X$ of weight 20 or 21 lies only on ordinary injective pencils incident with $B_Y$, since exceptional ones have maximum weight 18. Each such normal has total incident opposite weight one, and every high pencil contains exactly one of these normals. Thus $t_X$ is the integer number of weight-20 or weight-21 normals of $X$ and lies in $[0,27]$. Define $t_Y$ analogously; retain both weight classes here. The total exceptional weight for $X$ is bounded by
+\[
+ E_X\le\frac{21\min(11,t_Y)+19(11-\min(11,t_Y))}{39}.
+\]
+Each of at most eleven exceptional lines can carry at most the opposing weight indicated; at most $t_Y$ high weights can be used. Therefore
+\[
+ U_X\le477t_X+425(W-t_X),\quad
+ |B_X|\ge9W+t_X-3E_X .
+\]
+The same bounds hold after exchange. The exact rational replay visits every integer $(t_X,t_Y)\in[0,27]^2$ and every pair violates at least one necessary inequality $|Z_X|\ge L(U_Y)$ or $|Z_Y|\ge L(U_X)$. This repairs the earlier premature elimination of the length-ten weight-20 class by including it in $t$. The case is impossible.
+
+\section*{Eliminating $(10,11)$ except perpendicular full normals}
+Now $d_X=10,d_Y=11$. If $F=0$, then $U_Y\le477W$ so $L(U_Y)\ge139$. Exceptional weight for $X$ obeys $E_X\le210/39$. The ordinary length bound ten and nonfull exceptional length six give
+\[
+ |B_X|\ge f+10(W-f)-4(E_X-f).
+\]
+Hence $|Z_X|\le129$ if $f=0$ and at most 134 if $f=1$, contradiction.
+
+Suppose $f=0,F=1$. Now $U_Y\le H^2+(W-1)477$, so $L(U_Y)\ge130$. If at most nine exceptional pencils of $X$ with positive opposite weights occur then $E_X\le1+8\cdot21/39$ and $|Z_X|\le129$. Otherwise there are ten such distinct factor lines and the degree-ten form splits into them, so $Z_X$ is contained in their union. Each line has at most 14 balanced points, because $f=0$ and each incident pencil is injective and nonfull. If the full opposite normal is not among their ten labels, $E_X\le210/39$ is too small. Otherwise their weights are 39 and nine integers $z_i\le21$; necessary $|Z_X|\ge130$ implies $\sum_{i=1}^9z_i\ge177$. We enumerate all multisets of deficits $21-z_i\ge0$ with total at most 12.
+
+For each multiset, let $z_*=381-\lceil10W-4\sum z_i/39\rceil$ (sum includes the full weight 39), a preliminary upper bound for $|Z_X|$. Discard $z_*<130$. For any direction $Q$, Cauchy on all other chords and the line cap yield
+\[
+ r_Y(Q)^2+\frac{(P_0-r_Y(Q))^2}{z_*-1}\le
+ p\bigl(H^2+(W-1)477\bigr)+(WH)^2-Q_0H^2-2HP_0,
+ \qquad 0\le r_Y(Q)\le285.
+\]
+The maximum integral $r$ satisfying this bounds $r_Y(Q)$, so the sum of all the selected line weights through $Q$ is at most $H+r$ by the incidence identity. Thus the number $c(Q)$ of selected lines through $Q$ is bounded by $c_*$, found by taking the largest possible number of smallest weights with sum at most $H+r$.
+
+Any pair of selected lines of weights $z_i+z_j\ge32$ must meet in $Z_X$. If their intersection were in $B_X$, their labels would belong to an injective pencil of $Y$ of budget 39. If one weight is full, any other positive weight contradicts this budget. Otherwise there are at least six positive normals each of weight at least two, so the two weights sum at most 31. If $A$ is the number of forced pairs, then $\sum_{Q\in Z_X}\binom{c(Q)}2\ge A$. Since $c(Q)\le c_*$, the overlap excess $\sum_{Q\in Z_X}(c(Q)-1)$ is at least $\lceil2A/c_*\rceil$ (sum over covered points). Hence
+\[
+ |Z_X|\le\min(z_*,140-\lceil2A/c_*\rceil).
+\]
+The exact independent enumeration of all 265 remaining deficit partitions yields maximum 125, contradicting 130.
+
+Finally suppose $f=F=1$ with full normals $u_0$ of $X$ and $v_0$ of $Y$ not perpendicular. The pencil $u_0^\perp$ of $Y$ is injective since $u_0\in B_X$, and nonfull since $v_0$ does not lie on it. Hence at least six labels in $B_Y$ there have total normalized weight one. Their opposite injective pencils all contain $u_0$ and are full pencils for $X$, hence distinct factor lines of its moment form. Of at most ten exceptional labels, the remaining four have total weight at most $1+3\cdot21/39$ (at most one is full in $Y$). Thus $E_X\le47/13$, giving $|Z_X|\le127<130$. The perpendicular full-normal case remains open.
+
+\paragraph{Audit and scope.}
+The source archive and original programs were hash-checked and replayed. The independent proof above corrects the weight-20 classification and avoids using the unproved simultaneous centering in length ten. Extra exact checks include 47,045,881 centered septics with all admissible lifts, and 1,325 rational global inequalities; the necessary length-nine C++ tests are attached with logs. The degree-seven enumeration does not claim all surviving length-ten pencils are classified. The previously reported five-direction claim is not needed; the classical direction theorem of R\'edei--Megyesi applies directly to a full 19-point layer. No Lean or external review. Parent A/72 provisional unchanged; actual original target remains open.
+\begin{thebibliography}{3}
+\bibitem{pw} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, \href{https://hexagonmath.org/pdf/2612.01266v1}{hexagon:2612.01266v1}, 2026.
+\bibitem{prior} X. Wang, High-degree exclusion for 114-point spectral pairs, \href{https://github.com/vexpaer/justsomepaper/tree/64367110acab4239f0d86f3f8a9decd8618bb88a/papers/fuglede-f19-intermediate-multipliers/k6-high-degree-exclusion}{fixed prior supplement}.
+\bibitem{redei} G. Somlai, A new proof of R\'edei's theorem on the number of directions, \href{https://arxiv.org/abs/2212.12823}{arXiv:2212.12823}.
+\end{thebibliography}
+\end{document}

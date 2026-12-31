@@ -1,0 +1,3 @@
+[SELF-TEST] z2=4 (4), z3=1 (1), z4=37 (37), z21(c0=0)=16 (16)
+k=6 d=11 [2^7, 4, 21] (sq=485) in 0.466087s: valid_deg5=3661, valid_deg3=0, valid_deg1=0
+k=6 d=11 [2^6, 3, 3, 21] (sq=483) in 0.57491s: valid_deg5=72, valid_deg3=0, valid_deg1=0

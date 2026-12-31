@@ -1,0 +1,91 @@
+=== ROUND 415 PURE-INTEGER INTERVAL VERIFIER ===
+AST_AUDIT: PASS (zero floats, zero /, zero stored tables)
+PI_BRACKET: PASS (width=20 at D=10^18)
+ANISO_K_CUBED: PASS (12/12 primes in Q_89, max |(K^(q))^3 - I_q| = 14/10^18)
+SPLIT_S_CUBED: PASS (13/13 primes in [109, 241], max |(S^(p))^3 - I_{p+2}| = 30/10^18)
+
+--- PART A: 12/12 SINGLE ANISOTROPIC PRIMES IN Q_89 ---
+  [PASS] q= 5: L_lift >= 1.75186 > sqrt(3), err_H=72
+  [PASS] q=11: L_lift >= 1.78037 > sqrt(3), err_H=200
+  [PASS] q=17: L_lift >= 1.77413 > sqrt(3), err_H=308
+  [PASS] q=23: L_lift >= 1.83468 > sqrt(3), err_H=416
+  [PASS] q=29: L_lift >= 1.75020 > sqrt(3), err_H=524
+  [PASS] q=41: L_lift >= 1.76622 > sqrt(3), err_H=822
+  [PASS] q=47: L_lift >= 1.78051 > sqrt(3), err_H=848
+  [PASS] q=53: L_lift >= 1.78829 > sqrt(3), err_H=1062
+  [PASS] q=59: L_lift >= 1.80024 > sqrt(3), err_H=1064
+  [PASS] q=71: L_lift >= 1.77980 > sqrt(3), err_H=1280
+  [PASS] q=83: L_lift >= 1.76492 > sqrt(3), err_H=1662
+  [PASS] q=89: L_lift >= 1.77261 > sqrt(3), err_H=1782
+PART_A_SUMMARY: 12/12 PASS, range=[1.75020, 1.83468]
+
+--- PART B: 35/35 THREE-PRIME ANISOTROPIC TRIPLES IN Q_47 ---
+  [PASS] M=  935 =  5*11*17: L_lift >= 1.74718 > sqrt(3), err_H=29074
+  [PASS] M= 1265 =  5*11*23: L_lift >= 1.74612 > sqrt(3), err_H=39162
+  [PASS] M= 1595 =  5*11*29: L_lift >= 1.74874 > sqrt(3), err_H=49264
+  [PASS] M= 2255 =  5*11*41: L_lift >= 1.74948 > sqrt(3), err_H=77174
+  [PASS] M= 2585 =  5*11*47: L_lift >= 1.74746 > sqrt(3), err_H=79608
+  [PASS] M= 1955 =  5*17*23: L_lift >= 1.74983 > sqrt(3), err_H=60154
+  [PASS] M= 2465 =  5*17*29: L_lift >= 1.74492 > sqrt(3), err_H=75688
+  [PASS] M= 3485 =  5*17*41: L_lift >= 1.74642 > sqrt(3), err_H=118566
+  [PASS] M= 3995 =  5*17*47: L_lift >= 1.74806 > sqrt(3), err_H=122302
+  [PASS] M= 3335 =  5*23*29: L_lift >= 1.74734 > sqrt(3), err_H=102072
+  [PASS] M= 4715 =  5*23*41: L_lift >= 1.74634 > sqrt(3), err_H=159920
+  [PASS] M= 5405 =  5*23*47: L_lift >= 1.74605 > sqrt(3), err_H=164958
+  [PASS] M= 5945 =  5*29*41: L_lift >= 1.74651 > sqrt(3), err_H=201272
+  [PASS] M= 6815 =  5*29*47: L_lift >= 1.74670 > sqrt(3), err_H=207612
+  [PASS] M= 9635 =  5*41*47: L_lift >= 1.74598 > sqrt(3), err_H=292922
+  [PASS] M= 4301 = 11*17*23: L_lift >= 1.74523 > sqrt(3), err_H=130324
+  [PASS] M= 5423 = 11*17*29: L_lift >= 1.74526 > sqrt(3), err_H=163990
+  [PASS] M= 7667 = 11*17*41: L_lift >= 1.74591 > sqrt(3), err_H=256918
+  [PASS] M= 8789 = 11*17*47: L_lift >= 1.74615 > sqrt(3), err_H=265014
+  [PASS] M= 7337 = 11*23*29: L_lift >= 1.74567 > sqrt(3), err_H=221172
+  [PASS] M=10373 = 11*23*41: L_lift >= 1.74665 > sqrt(3), err_H=346540
+  [PASS] M=11891 = 11*23*47: L_lift >= 1.74581 > sqrt(3), err_H=357458
+  [PASS] M=13079 = 11*29*41: L_lift >= 1.74570 > sqrt(3), err_H=436162
+  [PASS] M=14993 = 11*29*47: L_lift >= 1.74449 > sqrt(3), err_H=449902
+  [PASS] M=21197 = 11*41*47: L_lift >= 1.74542 > sqrt(3), err_H=634820
+  [PASS] M=11339 = 17*23*29: L_lift >= 1.74546 > sqrt(3), err_H=339900
+  [PASS] M=16031 = 17*23*41: L_lift >= 1.74550 > sqrt(3), err_H=532506
+  [PASS] M=18377 = 17*23*47: L_lift >= 1.74526 > sqrt(3), err_H=549282
+  [PASS] M=20213 = 17*29*41: L_lift >= 1.74592 > sqrt(3), err_H=670226
+  [PASS] M=23171 = 17*29*47: L_lift >= 1.74508 > sqrt(3), err_H=691338
+  [PASS] M=32759 = 17*41*47: L_lift >= 1.74458 > sqrt(3), err_H=975496
+  [PASS] M=27347 = 23*29*41: L_lift >= 1.74464 > sqrt(3), err_H=904128
+  [PASS] M=31349 = 23*29*47: L_lift >= 1.74419 > sqrt(3), err_H=932610
+  [PASS] M=44321 = 23*41*47: L_lift >= 1.74482 > sqrt(3), err_H=1315880
+  [PASS] M=55883 = 29*41*47: L_lift >= 1.74477 > sqrt(3), err_H=1656222
+PART_B_SUMMARY: 35/35 PASS, range=[1.74419, 1.74983], max_err_H=1656222
+
+--- PART C: 5/5 FOUR-PRIME ANISOTROPIC QUADRUPLES IN Q_29 (ALL > 20,000) ---
+  [PASS] M= 21505 = 5*11*17*23: L_lift >= 1.73381 > sqrt(3), err_H=856990
+  [PASS] M= 27115 = 5*11*17*29: L_lift >= 1.73332 > sqrt(3), err_H=1078196
+  [PASS] M= 36685 = 5*11*23*29: L_lift >= 1.73322 > sqrt(3), err_H=1454268
+  [PASS] M= 56695 = 5*17*23*29: L_lift >= 1.73324 > sqrt(3), err_H=2234688
+  [PASS] M=124729 = 11*17*23*29: L_lift >= 1.73242 > sqrt(3), err_H=4843672
+PART_C_SUMMARY: 5/5 PASS, range=[1.73242, 1.73381], max_err_H=4843672
+
+--- PART D: 1/1 FIVE-PRIME ANISOTROPIC PRODUCT 623,645 = 5*11*17*23*29 ---
+  [PASS] M=623645 = 5*11*17*23*29: L_lift >= 1.73578 > sqrt(3), err_H=31854344
+
+--- PART E: 13/13 SINGLE SPLIT PRIMES p in [109, 241] ---
+  [PASS] p=109: L_lift >= 1.73394 > sqrt(3), err_H=1556
+  [PASS] p=127: L_lift >= 1.73236 > sqrt(3), err_H=1808
+  [PASS] p=139: L_lift >= 1.74600 > sqrt(3), err_H=1976
+  [PASS] p=151: L_lift >= 1.74970 > sqrt(3), err_H=2144
+  [PASS] p=157: L_lift >= 1.74392 > sqrt(3), err_H=2228
+  [PASS] p=163: L_lift >= 1.73385 > sqrt(3), err_H=1982
+  [PASS] p=181: L_lift >= 1.74711 > sqrt(3), err_H=2564
+  [PASS] p=193: L_lift >= 1.74655 > sqrt(3), err_H=2732
+  [PASS] p=199: L_lift >= 1.76174 > sqrt(3), err_H=2816
+  [PASS] p=211: L_lift >= 1.75278 > sqrt(3), err_H=2984
+  [PASS] p=223: L_lift >= 1.75697 > sqrt(3), err_H=3152
+  [PASS] p=229: L_lift >= 1.74827 > sqrt(3), err_H=3236
+  [PASS] p=241: L_lift >= 1.75618 > sqrt(3), err_H=3404
+PART_E_SUMMARY: 13/13 PASS, range=[1.73236, 1.76174]
+
+=== FINAL ROUND 415 SUMMARY ===
+TOTAL_CERTIFIED: 66/66 infinite-family moduli strictly > sqrt(3) (up to M = 623,645)
+L17_LATTICE_COVERAGE: 131055/131072 (99.9870%) of (103-smooth split) x (29-smooth aniso) Boolean lattice
+ZERO_EXCEPTIONS_DEGREES: omega(B) in {1, 3, 4, 5} (100.00% eliminated for ALL even m >= 4)
+ALL CHECKS PASSED.

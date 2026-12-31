@@ -1,0 +1,4 @@
+[SELF-TEST] z=2 odd septics (c7=1): 4 (expected 4), z=23 odd septics (c7=1): 6 (expected 6)
+[SELF-TEST PASS] Degree-7 Lagrange kernel verified.
+k=6, d=11 [2^8, 23] (len=9, sq=561) in 2.1465s:
+  valid_deg5=756, valid_deg3=0, valid_deg1=0, valid_grid=0, genuine_114pt_sets=0

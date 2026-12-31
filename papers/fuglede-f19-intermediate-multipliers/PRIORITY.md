@@ -8,3 +8,7 @@ Closest public source: Qian Peng and Peiwei Wu, [Fuglede's conjecture in F_17^3 
 
 
 December 31: [High-degree exclusion at multiplier six](k6-high-degree-exclusion/PRIORITY.md). Targeted priority search and exact scope recorded; no new general conclusion.
+
+## January 1 — k6 degree ten eleven exclusion
+
+G1-02 + Dot: for k=6, (10,11) requires two perpendicular full normals; (11,11) requires at least one full normal. Independent 47,045,881 centered septics plus 1,325 exact inequalities; corrected invalid length-ten centering by grouping high weights 20 and 21. (10,10), lower degrees and the remaining full-normal cases remain open. No Lean; A/72 retained. [Paper](k6-degree-ten-eleven-exclusion/paper.pdf) · [Audit](k6-degree-ten-eleven-exclusion/AUDIT.md) · [Priority](k6-degree-ten-eleven-exclusion/PRIORITY.md).

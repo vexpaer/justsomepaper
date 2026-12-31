@@ -14,3 +14,7 @@ Run `bash REPRODUCE.sh` and `python verify_independent_lists.py` from this direc
 ## December 31 — High-degree exclusion at multiplier six
 
 [Paper](k6-high-degree-exclusion/paper.pdf) · [Audit](k6-high-degree-exclusion/AUDIT.md) · [Priority](k6-high-degree-exclusion/PRIORITY.md). G1-02 + Dot: k=6 both first moment degrees ≤14; if both ≥10, only unordered pairs (10,10),(10,11),(11,11) remain. Four cubic partitions excluded after removing symmetry pruning; independent profile scan 15,001,773 choices. Corrected (12,12) cap 169 by separating exceptional injective from residual noninjective factor lines; both exact margins -1. All 12 unordered pairs in [10,14] touching a degree ≥12 excluded. No full k6 or Lean, parent A/72 retained.
+
+## January 1 — k6 degree ten eleven exclusion
+
+G1-02 + Dot: for k=6, (10,11) requires two perpendicular full normals; (11,11) requires at least one full normal. Independent 47,045,881 centered septics plus 1,325 exact inequalities; corrected invalid length-ten centering by grouping high weights 20 and 21. (10,10), lower degrees and the remaining full-normal cases remain open. No Lean; A/72 retained. [Paper](k6-degree-ten-eleven-exclusion/paper.pdf) · [Audit](k6-degree-ten-eleven-exclusion/AUDIT.md) · [Priority](k6-degree-ten-eleven-exclusion/PRIORITY.md).

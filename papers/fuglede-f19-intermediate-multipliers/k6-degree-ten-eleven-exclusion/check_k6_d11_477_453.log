@@ -1,0 +1,4 @@
+[SELF-TEST] z2=4 (4), z5(5)=1 (1), z5(15)=13 (13), z20(1)=22 (22), z20(10)=10 (10), z21(0)=16 (16)
+k=6 d=11 [2^7, 5, 20] (c0=5,1, sq=453) in 0.952001s: valid_deg5=175, valid_deg3=0, valid_deg1=0
+k=6 d=11 [2^7, 5, 20] (c0=15,10, sq=453) in 0.764982s: valid_deg5=840, valid_deg3=0, valid_deg1=0
+k=6 d=11 [2^9, 21] (len=10, sq=477) in 1.21067s (tuples=194480): valid_deg5=23304, valid_deg3=24, valid_deg1=24

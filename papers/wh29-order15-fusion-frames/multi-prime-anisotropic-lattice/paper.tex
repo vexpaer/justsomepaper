@@ -1,0 +1,57 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Multi-prime anisotropic shell witnesses beyond modulus 623,645}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+In the specified canonical order-three stabilizer setting for odd twin dimensions $d=m^2-1$, we extend the strict algebraic shell criterion above $\sqrt3$ to 66 base moduli, including all anisotropic triples from the first seven primes, all quadruples from the first five, and their fivefold product. Together with earlier split and mixed-pair certificates, this gives a conservative coverage of at least 131,055 of 131,072 squarefree bases on a fixed 17-prime grid, uniformly for every applicable even $m$, without a finite $m$ cutoff. This is not a full odd-order cyclicity or SIC existence theorem, nor a statement of sharpness for unclassified bases.
+\end{abstract}
+
+\section{Scope and exact witness method}
+We use the canonical projected Weyl-shell witness and lifting theorem of the earlier supplements \cite{base,lift}. In the Bos--Waldron near-balanced odd-twin setting the relevant multiplier $X$ satisfies $X/m<\sqrt3$ and $m\ge4$ is even. The previous exact coprime split-prime and square-factor quotient lifts transfer a strict base certificate to $X=A_{\rm ext} S^2 M$ under the stated coprimality and canonical phase hypotheses. We do not extend that theorem to arbitrary shell groups or arbitrary Clifford phases.
+
+For the squarefree base $M$ with split local factors $p\equiv1\pmod3$ and anisotropic local factors $q\equiv2\pmod3$, let $T$ be the product of their shell-convolution matrices $S^{(p)}$ and $K^{(q)}$. These are the prior exact normalized order-three actions; in particular $T^3=I$ holds analytically. For a real shell vector $z$ set $h=e_0+2z+2\Re[T(e_0-z)]$. The previously proved projection identity gives a zero-identity Hermitian witness on the canonical fixed space,
+\[
+ W(z)=\frac{\mathcal O(h)-h_0I}{3-h_0},\qquad
+ L(M)\ge\frac{M(3-h_0)}{3-h_0+\sum_{j\ne0}n_j|h_j|},
+\]
+when $3-h_0>0$. Here $\mathcal O$ is the shell operator, and $n_j$ is the product of the local shell cardinalities. This criterion is the earlier theorem, not a new eigenvalue claim. A strict lower bound greater than $\sqrt3$ excludes every applicable lifted canonical case by that theorem.
+
+The new verifier obtains integer seeds using a deterministic weighted ADMM search; its convergence and optimality are not proof assumptions. It certifies each chosen seed by directed integer arithmetic at scale $D=10^{18}$. The local trigonometric enclosures use Machin's identity and alternating Taylor bounds on the first quadrant, transported by symmetry. The local matrices are computed from the exact Kloosterman shell sums. For a tensor contraction with coordinatewise input error at most $\delta$ in each of its real and imaginary parts, entrywise matrix error at most $\eta$, $B$ the sum of the two input magnitude maxima, and $R$ the largest row sum of $|\Re K_{ij}|+|\Im K_{ij}|$, the output error is bounded by
+\[
+ dB\eta+R\delta+2d\eta\delta
+\]
+in the corresponding scale, plus directed rounding. This follows by expanding the product of the matrix and vector enclosures; it applies at each of the up to five tensor modes, starting with a real exact seed. Every final certificate uses $\mathrm{den}_{\rm lo}>0$ and a directed absolute-shell-norm upper bound $U$, and checks the strict integer inequality $3(U+\mathrm{den}_{\rm lo})^2<M^2\mathrm{den}_{\rm lo}^2$. The numerical check of $T^3\approx I$ is only a diagnostic, not the justification of the exact identity.
+
+\section{Verified families and their coverage}
+\begin{theorem}
+All the following listed bases have a certified strict threshold above $\sqrt3$:
+\begin{enumerate}
+\item 12 single anisotropic primes in $\{5,11,17,23,29,41,47,53,59,71,83,89\}$, with smallest certified lower bound $1.75020$.
+\item All 35 triples of distinct primes from $\{5,11,17,23,29,41,47\}$ (maximal product $55,883$), lower bound at least $1.74419$.
+\item All five quadruples of distinct primes from $\{5,11,17,23,29\}$, lower bound at least $1.73242$.
+\item Their fivefold product $623,645$, lower bound at least $1.73578$.
+\item All 13 split primes between 109 and 241, lower bound at least $1.73236$.
+\end{enumerate}
+The corresponding canonical families with the previous lift hypotheses are excluded uniformly.
+\end{theorem}
+The proof is the exact interval algorithm above, applied to the enumerated bases, with the complete replay attached. We retain strict lower-bound wording rather than claiming these approximate values are sharp minima.
+
+For coverage take the 12 split primes at most 103 and the five anisotropic primes at most 29. The earlier R413 theorem covers any pure split subset containing one of 65 certified distinct split pairs, leaving 14 uncounted subsets under that conservative rule (empty, singletons, and the pair $7\cdot13$). R414 covers every two-prime anisotropic component except $55,85,115$ and also covers these three whenever a split prime occurs. The new theorem covers every anisotropic component with one, three, four or five primes. The full grid therefore has at least
+\[
+ 4082+5\cdot4096+\bigl(7\cdot4096+3\cdot4095\bigr)
+ +10\cdot4096+5\cdot4096+4096=131055
+\]
+certified subset labels out of $2^{17}=131072$. This is conservative sufficient coverage, not a claim that the other 17 are mathematically impossible to certify; earlier singleton certificates may also apply. In particular we make no assertion of optimal LP thresholds for the three anisotropic pair exceptions or for any omitted split label.
+
+\paragraph{Audit.}
+All 66 exact certificates were replayed from the original hash-matched Gemini1 R415 verifier; the recomputed log is byte-identical. An independent replay verifies sampled exact cyclotomic coefficient identities for all 25 local primes, the complete list of base certificates and all 131,072 subset labels (132,413 independent exact assertions). The new five-mode contraction uses the same directed interval recurrence as the earlier two-mode proof, not a new assumed numerical spectrum. Earlier finite census completion and R414 are credited. No Lean or external review. General stabilizer cyclicity and SIC existence remain open. Parent E/89 unchanged.
+\begin{thebibliography}{3}
+\bibitem{base} X. Wang, Algebraic shell census closure, \href{https://github.com/vexpaer/justsomepaper/tree/c50821f4/papers/wh29-order15-fusion-frames/algebraic-shell-census-closure}{fixed R411--413 baseline}, 2026.
+\bibitem{lift} X. Wang, Mixed smooth-modulus lifts, \href{https://github.com/vexpaer/justsomepaper/tree/64367110acab4239f0d86f3f8a9decd8618bb88a/papers/wh29-order15-fusion-frames/mixed-smooth-modulus-lifts}{fixed R414 baseline}, 2026, and earlier square-factor and split lift references therein.
+\bibitem{pc} Physics Commons, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8419}{PC-90950}, general odd-order stabilizer problem.
+\end{thebibliography}
+\end{document}

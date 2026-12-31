@@ -119,10 +119,12 @@ open CertTree in
 def certTree : CertTree :=
 (N 0 256 (N 0 128 (N 1 256 (N 1 128 (N 1 64 (N 1 32 (N 1 16 (N 1 8 (N 1 4 (N 0 64 (N 0 32 (H 0 0 15 16) (N 1 2 (H 0 0 1 18) (H 0 0 4 15))) (N 1 2 (H 0 0 1 18) (H 0 0 1 5))) (N 2 64 (H 0 0 4 15) (B 1 1))) (N 2 64 (H 0 0 1 3) (B 1 1))) (N 2 64 (N 2 32 (N 1 24 (N 1 20 (H 0 0 2 5) (N 2 16 (N 1 22 (H 0 0 5 12) (N 1 23 (H 0 0 4 9) (N 2 8 (N 2 4 (N 2 2 (N 2 1 (N 0 64 (H 0 0 3 5) (N 3 12 (N 3 6 (N 0 96 (H 0 0 1 2) (N 0 112 (H 0 0 9 20) (N 0 120 (H 0 0 4 9) (N 0 124 (H 0 0 4 9) (N 0 126 (N 0 125 (H 0 0 5 12) (B 0 1)) (B 0 1)))))) (H 0 1 3 8)) (H 0 1 4 15))) (H 0 0 4 9)) (H 0 0 4 9)) (H 0 0 4 9)) (H 0 0 4 9)))) (H 0 0 9 20))) (N 2 16 (N 2 8 (N 1 28 (N 2 4 (N 1 26 (N 2 2 (N 1 25 (N 2 1 (N 0 64 (H 0 0 3 5) (N 3 12 (N 0 96 (H 0 0 1 2) (N 3 6 (N 0 112 (H 0 0 9 20) (N 0 120 (H 0 0 9 20) (N 0 124 (N 0 122 (H 0 0 4 9) (B 0 1)) (B 0 1)))) (B 0 1))) (B 0 1))) (N 0 64 (H 0 0 5 8) (N 3 12 (N 0 96 (H 0 0 1 2) (N 3 6 (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 9 20) (N 0 124 (H 0 0 4 9) (B 0 1)))) (B 0 1))) (B 0 1)))) (N 2 1 (N 0 64 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (N 0 116 (H 0 0 9 20) (N 0 118 (H 0 0 9 20) (B 0 1))) (B 0 1)))) (H 0 1 2 5)) (B 0 1))) (N 0 64 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 9 20) (B 0 1)))) (H 0 1 2 5)) (B 0 1))))) (N 1 25 (N 2 3 (N 0 65 (H 0 0 5 8) (N 3 12 (N 0 96 (H 0 0 1 2) (N 3 6 (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 9 20) (N 0 124 (H 0 0 4 9) (B 0 1)))) (H 0 1 2 5))) (B 0 1))) (H 0 0 4 9)) (N 2 3 (N 0 65 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 9 20) (B 0 1)))) (H 0 1 2 5)) (B 0 1))) (N 0 65 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 9 20) (N 0 124 (H 0 0 9 20) (B 0 1))))) (H 0 1 2 5)) (B 0 1)))))) (N 2 2 (N 1 27 (N 2 1 (N 0 64 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (N 0 116 (H 0 0 1 2) (B 0 1)) (B 0 1)))) (H 0 1 2 5)) (B 0 1))) (N 0 64 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (N 0 116 (H 0 0 1 2) (B 0 1)) (B 0 1)))) (H 0 1 5 12)) (B 0 1)))) (N 2 1 (N 0 64 (H 0 0 2 3) (N 3 14 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (B 0 1))) (B 0 1))) (N 0 64 (H 0 0 2 3) (N 3 14 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (B 0 1))) (B 0 1))))) (N 1 27 (N 2 3 (N 0 65 (H 0 0 5 8) (N 3 13 (N 3 6 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 1 2) (B 0 1)))) (H 0 1 5 12)) (B 0 1))) (N 0 65 (H 0 0 2 3) (N 3 13 (N 0 96 (H 0 0 8 15) (N 3 6 (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 1 2) (B 0 1))) (B 0 1))) (B 0 1)))) (N 2 3 (N 0 65 (H 0 0 2 3) (N 3 14 (N 0 96 (H 0 0 8 15) (N 0 112 (H 0 0 1 2) (B 0 1))) (B 0 1))) (N 3 14 (N 0 65 (H 0 0 4 5) (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 4 9) (B 0 1))))) (B 1 1)))))) (N 1 26 (H 0 0 9 20) (N 2 6 (N 1 27 (N 2 5 (N 0 66 (H 0 0 2 3) (N 3 13 (N 0 97 (H 0 0 8 15) (N 3 6 (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 1 2) (B 0 1))) (B 0 1))) (B 0 1))) (H 0 0 9 20)) (N 2 5 (N 3 14 (N 0 66 (H 0 0 4 5) (N 3 7 (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 1 2) (B 0 1)))) (H 0 1 5 12))) (B 1 1)) (N 0 66 (H 1 0 2 3) (N 3 14 (N 3 7 (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (N 0 120 (H 0 0 1 2) (B 0 1)))) (H 0 1 5 12)) (B 0 1))))) (H 0 0 1 2)))) (N 2 4 (N 2 2 (N 1 30 (N 2 1 (N 1 29 (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 4 9) (N 0 112 (N 3 14 (H 0 0 1 2) (B 0 1)) (B 0 1)))) (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 9 20) (N 0 112 (N 3 15 (H 0 0 1 2) (B 0 1)) (B 0 1))))) (N 1 29 (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 4 9) (N 0 112 (N 3 14 (H 0 0 1 2) (B 0 1)) (B 0 1)))) (N 3 15 (N 0 64 (H 0 0 4 5) (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 0 1)))) (N 2 1 (N 1 31 (N 3 15 (N 0 64 (H 0 0 4 5) (N 0 96 (H 0 0 5 9) (B 0 1))) (B 0 1)) (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (B 0 1)))) (N 1 31 (N 3 15 (N 0 64 (H 0 0 5 6) (N 0 96 (H 0 0 9 16) (B 0 1))) (B 0 1)) (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (B 0 1)))))) (N 1 30 (N 2 3 (N 1 29 (N 0 65 (H 0 0 2 3) (N 3 14 (N 3 7 (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1))) (H 0 1 5 12)) (B 0 1))) (N 3 15 (N 0 65 (H 0 0 4 5) (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 0 1))) (N 1 29 (N 0 65 (H 0 0 2 3) (N 3 14 (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1))) (B 0 1))) (N 3 15 (N 0 65 (H 0 0 4 5) (N 0 96 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 0 1)))) (N 2 3 (N 1 31 (N 3 15 (N 0 65 (H 0 0 5 6) (N 0 96 (H 0 0 9 16) (B 0 1))) (B 0 1)) (N 0 65 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (B 0 1)))) (N 1 31 (N 0 65 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (N 0 112 (N 0 104 (H 0 0 5 12) (B 0 1)) (B 0 1)))) (N 0 65 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (B 0 1))))))) (N 2 6 (N 1 30 (N 2 5 (N 1 29 (N 0 66 (H 0 0 2 3) (N 3 14 (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1))) (B 0 1))) (N 3 15 (N 0 66 (H 0 0 4 5) (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 1 1))) (N 1 29 (N 3 14 (N 0 66 (H 1 0 4 5) (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 1 1)) (N 3 15 (N 0 66 (H 1 0 5 6) (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 1 1)))) (N 2 5 (N 1 31 (N 0 66 (H 0 0 2 3) (N 0 97 (H 0 0 1 2) (N 0 112 (N 0 104 (H 0 0 5 12) (B 0 1)) (B 0 1)))) (N 0 66 (H 0 0 2 3) (N 0 97 (H 0 0 1 2) (B 0 1)))) (N 1 31 (N 0 66 (H 1 0 2 3) (N 0 97 (H 0 0 1 2) (N 0 112 (N 0 104 (H 0 0 5 12) (B 0 1)) (B 0 1)))) (N 0 66 (H 1 0 3 4) (N 0 97 (H 0 0 1 2) (B 0 1)))))) (N 1 30 (N 2 7 (N 1 29 (N 3 14 (N 0 67 (H 1 0 4 5) (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 1 2) (B 0 1)))) (B 1 1)) (N 3 15 (N 0 67 (H 1 0 5 6) (N 0 97 (H 0 0 5 9) (N 0 112 (H 0 0 8 15) (B 0 1)))) (B 1 1))) (H 0 0 1 2)) (N 2 7 (N 1 31 (N 0 67 (H 1 0 2 3) (N 3 15 (N 0 97 (H 0 0 9 16) (N 0 112 (H 0 0 8 15) (B 0 1))) (B 0 1))) (N 0 67 (H 1 0 3 4) (N 0 97 (H 0 0 1 2) (B 0 1)))) (N 1 31 (N 0 67 (H 1 0 2 3) (N 3 15 (N 0 97 (H 0 0 9 16) (N 0 112 (H 0 0 8 15) (B 0 1))) (B 0 1))) (N 0 67 (H 1 0 3 4) (N 0 97 (H 0 0 1 2) (N 0 112 (N 0 104 (H 0 0 4 9) (B 0 1)) (B 0 1)))))))))) (N 1 28 (H 0 0 1 2) (N 1 30 (H 0 0 1 2) (N 1 31 (H 0 0 1 2) (N 2 12 (N 2 10 (N 2 9 (N 0 68 (H 1 0 3 4) (N 3 16 (N 0 98 (H 0 0 3 5) (N 0 113 (H 0 0 8 15) (B 0 1))) (B 1 1))) (H 0 0 8 15)) (H 0 0 8 15)) (H 0 0 8 15)))))) (H 0 0 8 15))) (B 1 1)) (B 1 1))) (N 2 64 (N 2 32 (N 1 48 (N 1 40 (N 2 16 (N 2 8 (N 1 36 (N 2 4 (N 0 64 (H 0 0 2 3) (N 0 96 (H 0 0 1 2) (B 0 1))) (N 2 6 (N 2 5 (N 1 34 (N 1 33 (N 0 66 (H 0 0 3 4) (N 0 97 (H 0 0 1 2) (B 0 1))) (N 0 66 (H 0 0 3 4) (N 0 97 (H 0 0 1 2) (B 0 1)))) (N 0 66 (H 0 0 3 4) (N 0 97 (H 0 0 8 15) (B 0 1)))) (N 1 34 (N 1 33 (N 3 16 (N 0 66 (H 1 0 8 9) (N 0 97 (H 0 0 3 5) (B 0 1))) (B 1 1)) (N 0 66 (H 1 0 3 4) (N 0 97 (H 0 0 1 2) (B 0 1)))) (N 0 66 (B 1 1) (N 0 97 (H 0 0 8 15) (B 0 1))))) (N 2 7 (N 1 34 (N 1 33 (N 3 16 (N 0 67 (H 1 0 8 9) (N 0 97 (H 0 0 3 5) (B 0 1))) (B 1 1)) (N 0 67 (B 1 1) (N 0 97 (H 0 0 8 15) (B 0 1)))) (N 0 67 (B 1 1) (N 0 97 (H 0 0 8 15) (B 0 1)))) (N 1 34 (N 1 33 (N 3 16 (N 0 67 (H 1 0 8 9) (N 0 97 (H 0 0 3 5) (B 0 1))) (B 1 1)) (N 0 67 (B 1 1) (N 0 97 (H 0 0 8 15) (B 0 1)))) (N 1 35 (N 0 67 (B 1 1) (N 0 97 (B 1 1) (B 0 1))) (N 0 67 (B 1 1) (N 0 97 (B 1 1) (B 0 1)))))))) (N 0 64 (H 0 0 4 5) (B 0 1))) (N 1 36 (N 2 12 (N 2 10 (N 2 9 (N 1 34 (N 1 33 (N 0 68 (B 1 1) (N 0 98 (H 0 0 1 2) (B 0 1))) (N 3 17 (N 0 68 (B 1 1) (N 0 98 (B 1 1) (B 0 1))) (B 1 1))) (N 1 35 (N 0 68 (B 1 1) (N 0 98 (B 1 1) (B 0 1))) (N 0 68 (B 1 1) (N 0 98 (B 1 1) (B 0 1))))) (N 1 34 (N 1 33 (H 0 0 8 15) (N 3 17 (N 0 68 (B 1 1) (N 0 98 (B 1 1) (B 0 1))) (B 1 1))) (N 0 68 (B 1 1) (N 0 98 (B 1 1) (B 0 1))))) (N 1 34 (H 0 0 8 15) (B 1 1))) (B 1 1)) (B 1 1))) (B 1 1)) (N 2 16 (B 0 1) (B 1 1))) (B 0 1)) (B 1 1)) (B 1 1))) (B 1 1)) (B 1 1)) (D 0 1)) (N 1 256 (N 1 128 (N 2 128 (N 2 64 (N 2 32 (N 2 16 (N 1 64 (N 1 32 (N 3 16 (N 3 8 (N 1 16 (N 3 4 (N 1 8 (N 0 192 (H 0 0 1 8) (H 0 0 1 9)) (H 0 0 1 4)) (H 0 1 1 6)) (N 1 24 (N 0 192 (N 0 160 (N 3 4 (N 3 2 (N 1 20 (N 0 144 (H 0 0 3 8) (N 0 152 (H 0 0 3 8) (N 0 156 (H 0 0 3 8) (N 1 18 (H 0 0 1 3) (B 0 1))))) (N 0 144 (N 2 8 (N 0 136 (N 1 22 (H 0 0 2 5) (N 2 4 (N 2 2 (N 3 1 (N 0 132 (N 0 130 (N 1 23 (H 0 0 5 12) (B 0 0)) (B 0 0)) (B 0 0)) (B 0 1)) (N 1 23 (H 0 0 5 12) (B 0 0))) (H 0 0 5 12))) (N 1 22 (N 2 4 (N 1 21 (H 0 0 3 8) (B 0 1)) (H 0 0 2 5)) (B 0 0))) (H 0 0 5 12)) (N 2 8 (B 0 1) (N 1 22 (H 0 0 3 8) (B 0 0))))) (H 0 1 3 8)) (H 0 1 1 3)) (N 0 176 (N 0 168 (N 0 164 (N 0 162 (N 0 161 (N 1 20 (N 1 18 (H 0 0 5 16) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1))) (B 0 1)) (N 0 192 (N 0 160 (N 0 144 (N 1 28 (N 2 8 (N 0 136 (N 0 132 (N 0 130 (N 0 129 (N 1 26 (N 2 4 (B 0 1) (H 0 0 4 9)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (N 0 136 (N 1 26 (H 0 0 4 9) (N 0 132 (H 0 0 9 20) (B 0 1))) (N 2 12 (B 0 1) (N 0 140 (H 0 0 4 9) (B 0 1))))) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)))) (N 0 192 (H 0 1 1 4) (B 0 1))) (B 0 1)) (B 0 1)) (B 0 1)) (N 0 192 (N 0 160 (N 1 64 (N 1 32 (N 3 16 (N 3 8 (N 1 16 (N 3 4 (H 0 0 1 4) (H 0 1 1 5)) (N 1 24 (H 0 0 2 5) (N 1 28 (N 0 144 (H 0 0 9 20) (N 2 24 (N 2 20 (B 0 1) (N 0 152 (H 0 0 4 9) (B 0 1))) (B 1 1))) (N 0 144 (N 1 30 (H 0 0 1 2) (B 1 1)) (B 0 1))))) (H 0 1 5 18)) (B 1 1)) (B 1 1)) (B 0 1)) (N 1 64 (N 1 32 (N 3 16 (N 3 8 (N 1 16 (N 3 4 (H 0 0 5 24) (H 0 1 3 16)) (N 1 24 (N 0 176 (N 0 168 (H 0 0 3 8) (N 1 20 (H 0 0 1 3) (B 0 1))) (B 0 1)) (B 0 1))) (H 0 1 1 4)) (B 0 1)) (B 0 1)) (B 0 1))) (N 0 224 (N 0 208 (N 1 64 (N 1 32 (N 1 16 (N 3 8 (N 3 4 (H 0 0 1 5) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)) (B 0 1)))) (N 1 64 (N 1 32 (N 3 16 (N 3 8 (N 1 16 (N 3 4 (H 0 0 2 9) (H 0 1 3 16)) (N 1 24 (N 1 20 (H 0 0 3 10) (N 0 192 (B 1 1) (N 0 224 (B 1 1) (B 0 1)))) (N 0 192 (B 1 1) (B 0 1)))) (H 0 1 4 15)) (B 1 1)) (B 1 1)) (B 1 1))) (B 1 1)) (B 1 1)) (D 1 1)) (D 0 1))) (N 0 384 (N 2 192 (N 2 96 (B 0 1) (B 1 1)) (B 1 1)) (N 2 256 (D 0 1) (N 0 448 (D 1 1) (N 0 480 (D 1 1) (N 0 496 (D 1 1) (N 1 256 (D 1 1) (N 3 256 (D 0 0) (D 0 1)))))))))
 
-/-- **Exact integer certificate validity** (508 leaves, zero `sqrt`s, checked by kernel `decide`). -/
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Exact integer certificate validity** (508 leaves, zero `sqrt`s, checked by kernel `rfl`). -/
 theorem certTree_valid :
     checkTree certTree 0 S_rw 0 S_rw 0 S_rw 0 S_rw = true := by
-  decide
+  rfl
 
 /-! ## Soundness of `checkTree` -/
 
@@ -157,7 +159,8 @@ private lemma quad1d_convex_le (a b c lo hi t : ℝ) (ha : 0 ≤ a) (hlo : lo �
 private lemma int_ceil_div_mul_ge (n d : Int) (hd : 0 < d) :
     (n : ℝ) ≤ (((n + d - 1) / d : Int) : ℝ) * (d : ℝ) := by
   have h1 : n ≤ (n + d - 1) / d * d := by
-    have hdiv := Int.ediv_add_emod (n + d - 1) d
+    have hdiv := Int.mul_ediv_add_emod (n + d - 1) d
+    have hcomm : d * ((n + d - 1) / d) = (n + d - 1) / d * d := Int.mul_comm _ _
     have hlt := Int.emod_lt_of_pos (n + d - 1) hd
     omega
   exact_mod_cast h1
@@ -210,7 +213,10 @@ private lemma q1_ub_sound (a L lo hi : Int) (t : ℝ) (hlo : (lo : ℝ) ≤ t) (
     have haR : (0 : ℝ) ≤ (a : ℝ) := by exact_mod_cast (not_lt.mp ha)
     have h := quad1d_convex_le (a : ℝ) (L : ℝ) 0 (lo : ℝ) (hi : ℝ) t haR hlo hhi
     simp only [add_zero] at h
-    push_cast; linarith [le_max_iff.mp h]
+    have hlo_sq : (a : ℝ) * (lo : ℝ) ^ 2 = (a : ℝ) * (lo : ℝ) * (lo : ℝ) := by ring
+    have hhi_sq : (a : ℝ) * (hi : ℝ) ^ 2 = (a : ℝ) * (hi : ℝ) * (hi : ℝ) := by ring
+    rw [hlo_sq, hhi_sq] at h
+    push_cast; exact h
 
 private lemma quad2d_ub_sound (A B C Dx Dy xl xh yl yh : Int) (X Y : ℝ)
     (hABC : 0 ≤ A + B + C)
@@ -331,23 +337,23 @@ private lemma evalD_box_sound (s1 s2 xl xh yl yh ul uh vl vh : Int)
   have hv := quad1d_convex_le ((320 + 400 * s2 : Int) : ℝ) (-800 * (s2 : ℝ) * (S_rw : ℝ)) 0
     (vl : ℝ) (vh : ℝ) V (by rcases hs2 with rfl | rfl <;> norm_num) hvl hvh
   unfold evalD_box
-  push_cast at hxy hu hv ⊢
+  push_cast at hD_le hxy hu hv ⊢
   have hu' : ((320 : ℝ) + 400 * (s1 : ℝ)) * U ^ 2 - 800 * (s1 : ℝ) * (S_rw : ℝ) * U ≤
       max (((320 : ℝ) + 400 * (s1 : ℝ)) * (ul : ℝ) * (ul : ℝ) - 800 * (s1 : ℝ) * (S_rw : ℝ) * (ul : ℝ))
           (((320 : ℝ) + 400 * (s1 : ℝ)) * (uh : ℝ) * (uh : ℝ) - 800 * (s1 : ℝ) * (S_rw : ℝ) * (uh : ℝ)) := by
-    have : ∀ t : ℝ, ((320 : ℝ) + 400 * (s1 : ℝ)) * t ^ 2 + (-800 * (s1 : ℝ) * (S_rw : ℝ)) * t + 0 =
+    have hU : ((320 : ℝ) + 400 * (s1 : ℝ)) * U ^ 2 - 800 * (s1 : ℝ) * (S_rw : ℝ) * U =
+        ((320 : ℝ) + 400 * (s1 : ℝ)) * U ^ 2 + (-800 * (s1 : ℝ) * (S_rw : ℝ)) * U + 0 := by ring
+    have hpt : ∀ t : ℝ, ((320 : ℝ) + 400 * (s1 : ℝ)) * t ^ 2 + (-800 * (s1 : ℝ) * (S_rw : ℝ)) * t + 0 =
         ((320 : ℝ) + 400 * (s1 : ℝ)) * t * t - 800 * (s1 : ℝ) * (S_rw : ℝ) * t := fun t => by ring
-    rw [← this U, ← this ul, ← this uh]; exact hu
+    rw [hU, ← hpt ul, ← hpt uh]; exact hu
   have hv' : ((320 : ℝ) + 400 * (s2 : ℝ)) * V ^ 2 - 800 * (s2 : ℝ) * (S_rw : ℝ) * V ≤
       max (((320 : ℝ) + 400 * (s2 : ℝ)) * (vl : ℝ) * (vl : ℝ) - 800 * (s2 : ℝ) * (S_rw : ℝ) * (vl : ℝ))
           (((320 : ℝ) + 400 * (s2 : ℝ)) * (vh : ℝ) * (vh : ℝ) - 800 * (s2 : ℝ) * (S_rw : ℝ) * (vh : ℝ)) := by
-    have : ∀ t : ℝ, ((320 : ℝ) + 400 * (s2 : ℝ)) * t ^ 2 + (-800 * (s2 : ℝ) * (S_rw : ℝ)) * t + 0 =
+    have hV : ((320 : ℝ) + 400 * (s2 : ℝ)) * V ^ 2 - 800 * (s2 : ℝ) * (S_rw : ℝ) * V =
+        ((320 : ℝ) + 400 * (s2 : ℝ)) * V ^ 2 + (-800 * (s2 : ℝ) * (S_rw : ℝ)) * V + 0 := by ring
+    have hpt : ∀ t : ℝ, ((320 : ℝ) + 400 * (s2 : ℝ)) * t ^ 2 + (-800 * (s2 : ℝ) * (S_rw : ℝ)) * t + 0 =
         ((320 : ℝ) + 400 * (s2 : ℝ)) * t * t - 800 * (s2 : ℝ) * (S_rw : ℝ) * t := fun t => by ring
-    rw [← this V, ← this vl, ← this vh]; exact hv
-  have hxy' : ((-56 : ℝ) + 400 * (s1 : ℝ)) * X ^ 2 + ((-56 : ℝ) + 400 * (s2 : ℝ)) * Y ^ 2 +
-      2032 * X * Y + -904 * (S_rw : ℝ) * X + -2296 * (S_rw : ℝ) * Y ≤
-      (quad2d_ub (-56 + 400 * s1) (-56 + 400 * s2) 2032 (-904) (-2296) xl xh yl yh : ℝ) := by
-    linarith
+    rw [hV, ← hpt vl, ← hpt vh]; exact hv
   linarith
 
 private lemma evalB_uv_sound (s1 s2 ul uh vl vh : Int)
@@ -386,7 +392,6 @@ private lemma evalB_uv_sound (s1 s2 ul uh vl vh : Int)
     have hev : ∀ v : Int, f u v = (evalB_uv s1 s2 u v : ℝ) := fun v => by
       dsimp only [f]; unfold evalB_uv; push_cast; ring
     rw [heq V, heq vl, heq vh, hev vl, hev vh] at h; exact h
-  simp only [Int.cast_max]
   exact le_trans hf_u (max_le (le_trans (hf_v ul) (le_max_left _ _))
     (le_trans (hf_v uh) (le_max_right _ _)))
 
@@ -425,7 +430,7 @@ private lemma evalB_box_sound (s1 s2 xl xh yl yh ul uh vl vh : Int)
     hxl hxh hyl hyh
   have huv := evalB_uv_sound s1 s2 ul uh vl vh hs1 hs2 U V hul huh hvl hvh
   unfold evalB_box
-  push_cast at hxy huv ⊢
+  push_cast at hB_le hxy huv ⊢
   linarith
 
 private lemma am_gm_h_rw (p q : Int) (hp : 0 < p) (hq : 0 < q)
@@ -439,10 +444,10 @@ private lemma am_gm_h_rw (p q : Int) (hp : 0 < p) (hq : 0 < q)
   have hpR : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp
   have hqR : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
   have hdiv_q : ((720 / q : Int) : ℝ) * (q : ℝ) = 720 := by
-    have h : 720 / q * q = 720 := by omega
+    have h : 720 / q * q = 720 := Int.ediv_mul_cancel (Int.dvd_of_emod_eq_zero hq720)
     exact_mod_cast h
   have hdiv_p : ((720 / p : Int) : ℝ) * (p : ℝ) = 720 := by
-    have h : 720 / p * p = 720 := by omega
+    have h : 720 / p * p = 720 := Int.ediv_mul_cancel (Int.dvd_of_emod_eq_zero hp720)
     exact_mod_cast h
   have hsq : 0 ≤ ((p : ℝ) * Real.sqrt ((1 - v) * (x - u)) - (q : ℝ) * Real.sqrt (y - v)) ^ 2 :=
     sq_nonneg _

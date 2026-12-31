@@ -47,31 +47,27 @@ private lemma B_sec_rw_self (k : ℕ) (L : M4) : B_sec_rw k L L = (A_sec k L : �
   refine Finset.sum_congr rfl fun w _ => by
     rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
 
-private lemma A_sec_nonneg_rw (k : ℕ) (L : M4) : 0 ≤ A_sec k L :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
+private lemma A_sec_nonneg_rw (k : ℕ) (L : M4) : 0 ≤ A_sec k L := by
+  unfold A_sec
+  exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+private lemma hsNormSq_eq_trace_conj_rw (M : M4) : (hsNormSq M : ℂ) = (Mᴴ * M).trace := by
+  unfold hsNormSq
+  rw [Complex.ofReal_sum]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun y _ => by
+    rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
 
 private lemma A_sec_sum_eq_16_hsNormSq_rw (L : M4) :
     ∑ k : Fin 5, A_sec k.val L = 16 * hsNormSq L := by
-  have h1 := pauli4_parseval_hs L
-  have hpart : ∑ w : W4, ‖(pauli4 w * L).trace‖ ^ 2 = ∑ k : Fin 5, A_sec k.val L := by
-    have hdisj : (Finset.univ : Finset W4) =
-        Finset.univ.biUnion (fun k : Fin 5 => Finset.univ.filter (fun w : W4 => pauliWeight w = k.val)) := by
-      ext w; simp only [Finset.mem_univ, Finset.mem_biUnion, Finset.mem_filter, true_and, true_iff]
-      have hle : pauliWeight w ≤ 4 := by
-        unfold pauliWeight
-        calc (Finset.univ.filter (fun j : Fin 4 => w j ≠ 0)).card
-            ≤ (Finset.univ : Finset (Fin 4)).card := Finset.card_le_card (Finset.filter_subset _ _)
-          _ = 4 := by simp
-      exact ⟨⟨pauliWeight w, Nat.lt_succ_of_le hle⟩, rfl⟩
-    conv_lhs => rw [hdisj]
-    rw [Finset.sum_biUnion]
-    · rfl
-    · intro k₁ _ k₂ _ hne
-      rw [Finset.disjoint_left]
-      intro w hw1 hw2
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw1 hw2
-      exact hne (Fin.ext (hw1.symm.trans hw2))
-  linarith
+  have hpar := (pauli4_orthonormal_and_parseval L).2.2.1
+  rw [Fin.sum_univ_five]
+  rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
+    Finset.sum_range_succ, Finset.sum_range_one] at hpar
+  simpa using hpar
 
 private lemma Psi_rw_quad_bounds (L : M4) :
     -16 * c_rw * hsNormSq L ≤ Psi_rw L ∧ Psi_rw L ≤ 16 * hsNormSq L := by
@@ -93,15 +89,19 @@ private lemma rank5_proj_A_sec_zero_and_sum_rw (P : M4)
     unfold A_sec
     have hfilt : Finset.univ.filter (fun w : W4 => pauliWeight w = 0) = {fun _ => 0} := by
       ext w
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, pauliWeight]
+      simp only [Finset.mem_singleton]
       constructor
       · intro h
-        rw [Finset.card_eq_zero] at h
+        have hcard : (Finset.univ.filter (fun i : Fin 4 => w i ≠ 0)).card = 0 :=
+          (Finset.mem_filter.mp h).2
+        rw [Finset.card_eq_zero] at hcard
         funext j
         by_contra hne
-        have hmem : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) := by simp [hne]
-        rw [h] at hmem; exact Finset.notMem_empty j hmem
-      · intro hw; subst hw; simp
+        have hmem : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) :=
+          Finset.mem_filter.mpr ⟨Finset.mem_univ j, hne⟩
+        rw [hcard] at hmem; exact Finset.notMem_empty j hmem
+      · intro hw; subst hw
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by decide⟩
     rw [hfilt, Finset.sum_singleton]
     have hp0 : pauli4 (fun _ => 0) = 1 := by
       ext x y
@@ -119,7 +119,7 @@ private lemma rank5_proj_A_sec_zero_and_sum_rw (P : M4)
         cases hx : x k <;> cases hy : y k <;> simp_all [pauli1]
     rw [hp0, Matrix.one_mul, hP5]; norm_num
   have hhs : hsNormSq P = 5 := by
-    have h := hsNormSq_eq_trace_conj P
+    have h := hsNormSq_eq_trace_conj_rw P
     rw [hPH, hP2, hP5] at h
     exact_mod_cast h
   have hsum := A_sec_sum_eq_16_hsNormSq_rw P
@@ -150,16 +150,9 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
   let v : Q4 → ℂ := prodDiag u
   let U : M4 := prodDiagMat u
   have horth : ∀ k : ℕ, A_sec k P = A_sec k R + A_sec k (P - R) :=
-    fun k => pinch_pauli_orthogonality u hu P k
-  have hhs_orth : hsNormSq P = hsNormSq R + hsNormSq (P - R) := by
-    have h1 := A_sec_sum_eq_16_hsNormSq_rw P
-    have h2 := A_sec_sum_eq_16_hsNormSq_rw R
-    have h3 := A_sec_sum_eq_16_hsNormSq_rw (P - R)
-    have hsum : ∑ k : Fin 5, A_sec k.val P =
-        (∑ k : Fin 5, A_sec k.val R) + ∑ k : Fin 5, A_sec k.val (P - R) := by
-      rw [← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun k _ => horth k.val
-    linarith
+    (pinch_pauli_orthogonality u hu P).1
+  have hhs_orth : hsNormSq P = hsNormSq R + hsNormSq (P - R) :=
+    (pinch_pauli_orthogonality u hu P).2.2.2
   have hPsi_split : Psi_rw P = Psi_rw R + Psi_rw (P - R) := by
     unfold Psi_rw
     rw [horth 1, horth 3, horth 4]; ring
@@ -168,10 +161,12 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
     simp only [Matrix.conjTranspose_apply, R, pinch, Matrix.of_apply]
     by_cases hxy : v y = v x
     · have hyx : v x = v y := hxy.symm
+      dsimp only [v] at hxy hyx
       simp only [hxy, hyx, ↓reduceIte]
       have h := congr_fun (congr_fun hPH x) y
       simpa [Matrix.conjTranspose_apply] using h.symm
     · have hyx : v x ≠ v y := Ne.symm hxy
+      dsimp only [v] at hxy hyx
       simp [hxy, hyx]
   have sum_subtype_eq : ∀ (a : ℂ) (f : Q4 → ℂ), (∀ z : Q4, v z ≠ a → f z = 0) →
       ∑ z : Q4, f z = ∑ z : {x : Q4 // v x = a}, f z.1 := by
@@ -325,6 +320,7 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
           refine Finset.sum_eq_zero fun w _ => ?_
           by_cases hwx : v w = v x
           · have hwz : v w ≠ v z := fun h => hxy (hwx.symm.trans (h.trans hzy))
+            dsimp only [v] at hwz
             simp [R, pinch, hwz]
           · simp [W, hwx]
         rw [h0, zero_mul]
@@ -347,6 +343,7 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
       by_cases hzx : v z = v x
       · by_cases hwx : v w = v x
         · have hzw : v z = v w := hzx.trans hwx.symm
+          dsimp only [v] at hzw
           simp [R, pinch, hzw]
         · rw [hψ_supp w hwx, mul_zero, mul_zero]
       · rw [hψ_supp z hzx, star_zero, zero_mul, zero_mul, zero_mul, zero_mul]
@@ -577,15 +574,15 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
     rw [hL, hR, hA_var 1, hA_var 3, hA_var 4]; ring
   have hhs_var : ∑ I ∈ S, wt I * hsNormSq (Qmat I - R) = hsNormSq (P - R) := by
     have hPnorm : hsNormSq P = 5 := by
-      have h := hsNormSq_eq_trace_conj P
+      have h := hsNormSq_eq_trace_conj_rw P
       rw [hPH, hP2, hP5] at h; exact_mod_cast h
     have hC : ((∑ I ∈ S, wt I * hsNormSq (Qmat I - R) : ℝ) : ℂ) = ((5 - hsNormSq R : ℝ) : ℂ) := by
-      rw [Complex.ofReal_sum, Complex.ofReal_sub, hsNormSq_eq_trace_conj R]
+      rw [Complex.ofReal_sum, Complex.ofReal_sub, hsNormSq_eq_trace_conj_rw R]
       have hterm : ∀ I ∈ S, ((wt I * hsNormSq (Qmat I - R) : ℝ) : ℂ) =
           (wt I : ℂ) * 5 - (wt I : ℂ) * (Qmat I * R).trace - (wt I : ℂ) * (R * Qmat I).trace +
           (wt I : ℂ) * (Rᴴ * R).trace := by
         intro I hI
-        rw [Complex.ofReal_mul, hsNormSq_eq_trace_conj]
+        rw [Complex.ofReal_mul, hsNormSq_eq_trace_conj_rw]
         have ⟨hQH, hQ2, hQ5, _⟩ := hQ_props I hI
         have hmul : (Qmat I - R)ᴴ * (Qmat I - R) =
             Qmat I - Qmat I * R - R * Qmat I + Rᴴ * R := by
@@ -649,8 +646,10 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
     · intro hx; exact absurd (Finset.mem_univ x) hx
   rw [hcomm_entry, norm_mul, mul_pow]
   by_cases hxy : v x = v y
-  · simp [R, pinch, hxy]
-  · simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_zero]
+  · dsimp only [v] at hxy
+    simp [R, pinch, hxy]
+  · dsimp only [v] at hxy
+    simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_zero]
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (le_of_lt hδ) (hgap x y hxy) 2) (sq_nonneg _)
 
@@ -748,7 +747,8 @@ theorem cor1_reweighted_symmetry_gap {ι : Type*} [Fintype ι]
       (lam_rw * (1 + c_rw) / 5) σ hμ_nn hX1 hsupp hmean_tr hmean_p (by norm_num) hw_ge
       hα_pos hσ_nn hb_le
   have hrew : (8223099853 / 8288000000 : ℝ) * H_wt w_rw_vec F / (lam_rw * (1 + c_rw) / 5) =
-      (5 * (8223099853 / 8288000000 : ℝ) / (lam_rw * (1 + c_rw))) * H_wt w_rw_vec F := by ring
+      (5 * (8223099853 / 8288000000 : ℝ) / (lam_rw * (1 + c_rw))) * H_wt w_rw_vec F := by
+    unfold lam_rw c_rw; ring
   rw [hrew] at hσ_lb
   have htab := sec4_reweighted_rational_table
   have hfl : f_lo_pst < f_end := f_end_bounds.1

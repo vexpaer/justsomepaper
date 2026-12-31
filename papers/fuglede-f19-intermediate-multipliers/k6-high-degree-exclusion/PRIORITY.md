@@ -1,0 +1,2 @@
+# Priority
+Peng–Wu https://hexagonmath.org/pdf/2612.01266v1 Section 8, Appendix A supplies the pencil, residue and energy framework; their F_17^3 proof and F_19^3 quadric exclusions are prior. The prior JustSomePaper 95-point/114-point local rigidity supplements are credited. Targeted search Dec31 did not find the exact general 114-point high-degree elimination for the stated range; priority provisional. Remaining general p=19 multiplier six open.

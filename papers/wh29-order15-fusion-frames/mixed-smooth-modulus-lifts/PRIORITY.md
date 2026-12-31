@@ -1,0 +1,2 @@
+# Priority
+Prior exact shell and lifting results in the pinned parent supplements are credited, as is Bos–Waldron J. Phys. A 52 (2019) 105301 (DOI 10.1088/1751-8121/aafff3) for canonical order-three classification. Public PC-90950 problem and existing related work do not imply this specific mixed smooth cover. Targeted search Dec31 found no earlier identical 63+37 certificate family; priority provisional. E/89 parent unchanged, no global cyclicity or SIC-existence result.

@@ -9,3 +9,8 @@ Run `bash REPRODUCE.sh` and `python verify_independent_lists.py` from this direc
 [Full-layer parabolic rigidity](full-layer-parabolic-rigidity/). G1-02 full-layer rigidity and dot sharpening: at p=19 and moment degree ≥k+6 every occupied full layer is parabolic; odd k≤9 excluded under those hypotheses, k=4,6,8 Fourier zero counts ≤57,76,95 (improves 82 at k6). For k6 and d≥10 at most one full normal. 137,541 normalized tuples and 27,132 level sets with 18 multipliers independently checked. Remaining global multipliers open; no Lean. A/72 retained.
 
 [Degree-nine full-normal rigidity](degree-nine-full-normal-rigidity/). G1-02 and dot: for k=6, moment degree d≥9 implies at most one full normal, strengthening d≥10. Exact affine numerator interpolation and exhaustive 86²×19³=50,729,164 tests, none satisfy capped row sums. No global k6 closure or Lean; A/72 retained.
+
+
+## December 31 — High-degree exclusion at multiplier six
+
+[Paper](k6-high-degree-exclusion/paper.pdf) · [Audit](k6-high-degree-exclusion/AUDIT.md) · [Priority](k6-high-degree-exclusion/PRIORITY.md). G1-02 + Dot: k=6 both first moment degrees ≤14; if both ≥10, only unordered pairs (10,10),(10,11),(11,11) remain. Four cubic partitions excluded after removing symmetry pruning; independent profile scan 15,001,773 choices. Corrected (12,12) cap 169 by separating exceptional injective from residual noninjective factor lines; both exact margins -1. All 12 unordered pairs in [10,14] touching a degree ≥12 excluded. No full k6 or Lean, parent A/72 retained.

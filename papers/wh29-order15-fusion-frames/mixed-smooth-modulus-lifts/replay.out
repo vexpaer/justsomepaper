@@ -1,0 +1,119 @@
+=== ROUND 414 PURE-INTEGER INTERVAL VERIFIER ===
+AST_AUDIT: PASS (zero floats, zero /, zero stored tables)
+PI_BRACKET: PASS (width=20 at D=10^18)
+ANISO_K_CUBED: PASS (12/12 primes in Q_small, max |(K^(q))^3 - I_q| = 14/10^18)
+SPLIT_S_CUBED: PASS (13/13 primes in P_small U {139}, max |(S^(p))^3 - I_{p+2}| = 20/10^18)
+
+--- PART A: 63/63 NON-EXCEPTIONAL 89-SMOOTH TWO-PRIME ANISOTROPIC BASES ---
+  [PASS] M= 145 =  5*29 (iters=80): L_lift >= 1.73880 > sqrt(3), err_H=2884
+  [PASS] M= 205 =  5*41 (iters=80): L_lift >= 1.75400 > sqrt(3), err_H=4100
+  [PASS] M= 235 =  5*47 (iters=80): L_lift >= 1.75390 > sqrt(3), err_H=4662
+  [PASS] M= 265 =  5*53 (iters=80): L_lift >= 1.75960 > sqrt(3), err_H=5296
+  [PASS] M= 295 =  5*59 (iters=80): L_lift >= 1.75894 > sqrt(3), err_H=5846
+  [PASS] M= 355 =  5*71 (iters=80): L_lift >= 1.76090 > sqrt(3), err_H=7030
+  [PASS] M= 415 =  5*83 (iters=80): L_lift >= 1.76712 > sqrt(3), err_H=8284
+  [PASS] M= 445 =  5*89 (iters=80): L_lift >= 1.76817 > sqrt(3), err_H=8876
+  [PASS] M= 187 = 11*17 (iters=80): L_lift >= 1.74444 > sqrt(3), err_H=4436
+  [PASS] M= 253 = 11*23 (iters=80): L_lift >= 1.75310 > sqrt(3), err_H=5986
+  [PASS] M= 319 = 11*29 (iters=80): L_lift >= 1.76133 > sqrt(3), err_H=7530
+  [PASS] M= 451 = 11*41 (iters=80): L_lift >= 1.76333 > sqrt(3), err_H=10646
+  [PASS] M= 517 = 11*47 (iters=35): L_lift >= 1.75545 > sqrt(3), err_H=12174
+  [PASS] M= 583 = 11*53 (iters=35): L_lift >= 1.76181 > sqrt(3), err_H=13744
+  [PASS] M= 649 = 11*59 (iters=35): L_lift >= 1.75983 > sqrt(3), err_H=15268
+  [PASS] M= 781 = 11*71 (iters=35): L_lift >= 1.76385 > sqrt(3), err_H=18368
+  [PASS] M= 913 = 11*83 (iters=35): L_lift >= 1.76248 > sqrt(3), err_H=21488
+  [PASS] M= 979 = 11*89 (iters=35): L_lift >= 1.76397 > sqrt(3), err_H=23044
+  [PASS] M= 391 = 17*23 (iters=80): L_lift >= 1.76134 > sqrt(3), err_H=9150
+  [PASS] M= 493 = 17*29 (iters=80): L_lift >= 1.77142 > sqrt(3), err_H=11516
+  [PASS] M= 697 = 17*41 (iters=35): L_lift >= 1.76123 > sqrt(3), err_H=16258
+  [PASS] M= 799 = 17*47 (iters=35): L_lift >= 1.76293 > sqrt(3), err_H=18616
+  [PASS] M= 901 = 17*53 (iters=35): L_lift >= 1.76478 > sqrt(3), err_H=20994
+  [PASS] M=1003 = 17*59 (iters=35): L_lift >= 1.76234 > sqrt(3), err_H=23346
+  [PASS] M=1207 = 17*71 (iters=35): L_lift >= 1.76453 > sqrt(3), err_H=28080
+  [PASS] M=1411 = 17*83 (iters=35): L_lift >= 1.76821 > sqrt(3), err_H=32828
+  [PASS] M=1513 = 17*89 (iters=20): L_lift >= 1.75305 > sqrt(3), err_H=35194
+  [PASS] M= 667 = 23*29 (iters=35): L_lift >= 1.76385 > sqrt(3), err_H=15518
+  [PASS] M= 943 = 23*41 (iters=35): L_lift >= 1.76258 > sqrt(3), err_H=21902
+  [PASS] M=1081 = 23*47 (iters=35): L_lift >= 1.76235 > sqrt(3), err_H=25082
+  [PASS] M=1219 = 23*53 (iters=35): L_lift >= 1.76513 > sqrt(3), err_H=28278
+  [PASS] M=1357 = 23*59 (iters=35): L_lift >= 1.76408 > sqrt(3), err_H=31456
+  [PASS] M=1633 = 23*71 (iters=20): L_lift >= 1.74855 > sqrt(3), err_H=37830
+  [PASS] M=1909 = 23*83 (iters=20): L_lift >= 1.75165 > sqrt(3), err_H=44220
+  [PASS] M=2047 = 23*89 (iters=20): L_lift >= 1.74954 > sqrt(3), err_H=47410
+  [PASS] M=1189 = 29*41 (iters=35): L_lift >= 1.76549 > sqrt(3), err_H=27554
+  [PASS] M=1363 = 29*47 (iters=35): L_lift >= 1.76638 > sqrt(3), err_H=31560
+  [PASS] M=1537 = 29*53 (iters=20): L_lift >= 1.74984 > sqrt(3), err_H=35576
+  [PASS] M=1711 = 29*59 (iters=20): L_lift >= 1.75282 > sqrt(3), err_H=39580
+  [PASS] M=2059 = 29*71 (iters=20): L_lift >= 1.75117 > sqrt(3), err_H=47602
+  [PASS] M=2407 = 29*83 (iters=20): L_lift >= 1.75243 > sqrt(3), err_H=55634
+  [PASS] M=2581 = 29*89 (iters=20): L_lift >= 1.75213 > sqrt(3), err_H=59646
+  [PASS] M=1927 = 41*47 (iters=20): L_lift >= 1.75027 > sqrt(3), err_H=49454
+  [PASS] M=2173 = 41*53 (iters=20): L_lift >= 1.75074 > sqrt(3), err_H=55744
+  [PASS] M=2419 = 41*59 (iters=20): L_lift >= 1.75057 > sqrt(3), err_H=62024
+  [PASS] M=2911 = 41*71 (iters=20): L_lift >= 1.75161 > sqrt(3), err_H=74596
+  [PASS] M=3403 = 41*83 (iters=20): L_lift >= 1.75213 > sqrt(3), err_H=87174
+  [PASS] M=3649 = 41*89 (iters=15): L_lift >= 1.73638 > sqrt(3), err_H=93460
+  [PASS] M=2491 = 47*53 (iters=20): L_lift >= 1.75006 > sqrt(3), err_H=57500
+  [PASS] M=2773 = 47*59 (iters=20): L_lift >= 1.74997 > sqrt(3), err_H=63978
+  [PASS] M=3337 = 47*71 (iters=20): L_lift >= 1.75197 > sqrt(3), err_H=76946
+  [PASS] M=3901 = 47*83 (iters=15): L_lift >= 1.73811 > sqrt(3), err_H=89918
+  [PASS] M=4183 = 47*89 (iters=15): L_lift >= 1.73723 > sqrt(3), err_H=96402
+  [PASS] M=3127 = 53*59 (iters=20): L_lift >= 1.75047 > sqrt(3), err_H=80106
+  [PASS] M=3763 = 53*71 (iters=15): L_lift >= 1.73523 > sqrt(3), err_H=96342
+  [PASS] M=4399 = 53*83 (iters=15): L_lift >= 1.73787 > sqrt(3), err_H=112584
+  [PASS] M=4717 = 53*89 (iters=15): L_lift >= 1.73646 > sqrt(3), err_H=120700
+  [PASS] M=4189 = 59*71 (iters=15): L_lift >= 1.73691 > sqrt(3), err_H=96518
+  [PASS] M=4897 = 59*83 (iters=15): L_lift >= 1.73718 > sqrt(3), err_H=112788
+  [PASS] M=5251 = 59*89 (iters=15): L_lift >= 1.73645 > sqrt(3), err_H=120922
+  [PASS] M=5893 = 71*83 (iters=15): L_lift >= 1.73792 > sqrt(3), err_H=135664
+  [PASS] M=6319 = 71*89 (iters=15): L_lift >= 1.73653 > sqrt(3), err_H=145446
+  [PASS] M=7387 = 83*89 (iters=15): L_lift >= 1.73683 > sqrt(3), err_H=188830
+PART_A_SUMMARY: 63/63 PASS, range=[1.73523, 1.77142], min_at=53*71, max_err_H=188830
+
+--- PART B: 36/36 MIXED 3-PRIME BASES p * E_aniso (p in P_small) ---
+  [PASS] M=  385 =   7*5*11: L_lift >= 1.74120 > sqrt(3), err_H=11464
+  [PASS] M=  595 =   7*5*17: L_lift >= 1.74371 > sqrt(3), err_H=17540
+  [PASS] M=  805 =   7*5*23: L_lift >= 1.74426 > sqrt(3), err_H=23634
+  [PASS] M=  715 =  13*5*11: L_lift >= 1.74485 > sqrt(3), err_H=21642
+  [PASS] M= 1105 =  13*5*17: L_lift >= 1.74884 > sqrt(3), err_H=33122
+  [PASS] M= 1495 =  13*5*23: L_lift >= 1.74872 > sqrt(3), err_H=44634
+  [PASS] M= 1045 =  19*5*11: L_lift >= 1.74920 > sqrt(3), err_H=31812
+  [PASS] M= 1615 =  19*5*17: L_lift >= 1.75002 > sqrt(3), err_H=48690
+  [PASS] M= 2185 =  19*5*23: L_lift >= 1.75196 > sqrt(3), err_H=65614
+  [PASS] M= 1705 =  31*5*11: L_lift >= 1.75278 > sqrt(3), err_H=52140
+  [PASS] M= 2635 =  31*5*17: L_lift >= 1.75207 > sqrt(3), err_H=79804
+  [PASS] M= 3565 =  31*5*23: L_lift >= 1.75306 > sqrt(3), err_H=107550
+  [PASS] M= 2035 =  37*5*11: L_lift >= 1.75153 > sqrt(3), err_H=62398
+  [PASS] M= 3145 =  37*5*17: L_lift >= 1.75278 > sqrt(3), err_H=95362
+  [PASS] M= 4255 =  37*5*23: L_lift >= 1.75218 > sqrt(3), err_H=128516
+  [PASS] M= 2365 =  43*5*11: L_lift >= 1.75418 > sqrt(3), err_H=72582
+  [PASS] M= 3655 =  43*5*17: L_lift >= 1.75274 > sqrt(3), err_H=110920
+  [PASS] M= 4945 =  43*5*23: L_lift >= 1.75369 > sqrt(3), err_H=149484
+  [PASS] M= 3355 =  61*5*11: L_lift >= 1.75451 > sqrt(3), err_H=103116
+  [PASS] M= 5185 =  61*5*17: L_lift >= 1.75507 > sqrt(3), err_H=157590
+  [PASS] M= 7015 =  61*5*23: L_lift >= 1.75486 > sqrt(3), err_H=212376
+  [PASS] M= 3685 =  67*5*11: L_lift >= 1.75395 > sqrt(3), err_H=113300
+  [PASS] M= 5695 =  67*5*17: L_lift >= 1.75490 > sqrt(3), err_H=173150
+  [PASS] M= 7705 =  67*5*23: L_lift >= 1.75424 > sqrt(3), err_H=233344
+  [PASS] M= 4015 =  73*5*11: L_lift >= 1.75227 > sqrt(3), err_H=123480
+  [PASS] M= 6205 =  73*5*17: L_lift >= 1.75347 > sqrt(3), err_H=188706
+  [PASS] M= 8395 =  73*5*23: L_lift >= 1.75428 > sqrt(3), err_H=254308
+  [PASS] M= 4345 =  79*5*11: L_lift >= 1.75445 > sqrt(3), err_H=133652
+  [PASS] M= 6715 =  79*5*17: L_lift >= 1.75361 > sqrt(3), err_H=204258
+  [PASS] M= 9085 =  79*5*23: L_lift >= 1.75492 > sqrt(3), err_H=275270
+  [PASS] M= 5335 =  97*5*11: L_lift >= 1.75405 > sqrt(3), err_H=164196
+  [PASS] M= 8245 =  97*5*17: L_lift >= 1.75401 > sqrt(3), err_H=250932
+  [PASS] M=11155 =  97*5*23: L_lift >= 1.75425 > sqrt(3), err_H=338414
+  [PASS] M= 5665 = 103*5*11: L_lift >= 1.75255 > sqrt(3), err_H=174376
+  [PASS] M= 8755 = 103*5*17: L_lift >= 1.75420 > sqrt(3), err_H=266488
+  [PASS] M=11845 = 103*5*23: L_lift >= 1.75362 > sqrt(3), err_H=359132
+PART_B_SUMMARY: 36/36 PASS, range=[1.74120, 1.75507], min_at=7*5*11, max_err_H=359132
+
+--- PART C: INFINITE-FAMILY UPGRADE OF 15985 = 139 * 5 * 23 ---
+  [PASS] M=15985 = 139*5*23: L_lift >= 1.75429 > sqrt(3), err_H=484920
+
+=== FINAL ROUND 414 SUMMARY ===
+TOTAL_CERTIFIED: 100/100 infinite-family moduli strictly > sqrt(3)
+GRID_COVERAGE: 270333/270336 (99.9989%) of (103-smooth split) x (89-smooth 2-prime aniso) bases
+UNELIMINATED_PURE_EXCEPTIONS: 3 (M in {55, 85, 115}, each with exact LP opt < sqrt(3))
+ALL CHECKS PASSED.

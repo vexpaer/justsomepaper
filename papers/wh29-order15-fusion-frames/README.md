@@ -263,3 +263,8 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Algebraic shell census closure (R411–413 + dot)
 
 [Paper](algebraic-shell-census-closure/paper.pdf) · [Audit](algebraic-shell-census-closure/AUDIT.md) · [Priority](algebraic-shell-census-closure/PRIORITY.md). R411–413 and dot: exact rational-orbit and algebraic shell projection witnesses exclude all 31 residual rows of the fixed 4,819-row canonical split census (even m≤20000), plus 65 of 66 split-prime pairs ≤103 and five extra prime bases; at least 4,082/4,096 squarefree products contain a certified pair. Three verifiers replayed, 21,644 independent exact assertions; ancillary incorrect Möbius claim omitted. E/89 retained, no general cyclicity/SIC existence or Lean.
+
+
+## December 31 — Mixed smooth-modulus lifts (R414)
+
+[Paper](mixed-smooth-modulus-lifts/paper.pdf) · [Audit](mixed-smooth-modulus-lifts/AUDIT.md) · [Priority](mixed-smooth-modulus-lifts/PRIORITY.md). G1-01 Round 414 + Dot: 63 nonexceptional two-prime anisotropic bases, 36 split-times-exception bases, and 15985 strictly above sqrt(3) in the fixed canonical order-three kernel setting. Under prior lift hypotheses at least 270,333/270,336 mixed smooth squarefree bases covered for all applicable even m, no finite cutoff. 100 exact interval certificates and 271,548 independent checks, original log byte-identical. No optimality assertion for 55/85/115, no general cyclicity or SIC existence, no new Lean. Parent E/89 retained.

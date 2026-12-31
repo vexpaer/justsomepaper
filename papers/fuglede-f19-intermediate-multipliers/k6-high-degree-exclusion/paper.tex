@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{High-degree exclusion for 114-point spectral pairs in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For any hypothetical spectral pair of size $114$ both first nonzero moment degrees are at most fourteen. If both are at least ten, neither can exceed eleven. The finite exact proof refines the Peng--Wu weighted pencil method and uses the preceding parabolic full-layer bound. We remove a symmetry pruning in the cubic test and repair the cap on exceptional noninjective factor lines. The multiplier six problem is not solved.
+\end{abstract}
+\begin{theorem}
+Let $(X,Y)$ be an intermediate spectral pair of size $114$ in $\mathbb F_{19}^3$. Then $d_X,d_Y\le14$. If $d_X,d_Y\ge10$, the only remaining unordered degree pairs are $(10,10),(10,11),(11,11)$, with at most one full normal on either side. No claim is made when a degree is at most nine.
+\end{theorem}
+\paragraph{Notation and exact pencil bounds.}
+Use Peng--Wu \cite[Sections 2,8, Appendix A]{pw}. Here $p=19$, $k=6$, $N=114$, $M=1482$, $H=39$, $W=355/13$, and $Q_0=381$. On the range $d\ge10$ every normalized profile energy $z=e/(2p)$ is integral; an injective pencil has sum $H$. Nonconstant reduced profiles of degree $j\le18-d$ have the finite weight sets from the exact scanner. The coefficients have sum constraints from the quotient incidence identity; at maximal grade $j$ at least $j+2$ nonconstant forms occur by the binary Vandermonde relation. In a nonfull injective pencil the constant reduced profiles contribute zero, and the weights sum to 39.
+No linear or quadratic profile of mass 114 exists. At grade three the weight set is $\{6,9,10,12,13,15,16\}$. There are precisely four partitions of 39 into at least five such entries: $(6^5,9),(6^4,15),(6,6,6,9,12),(6,6,9,9,9)$. Centering two coordinate profiles by translation makes the cubic quadratic-coefficient relation have full rank for length five; hence all five are centered. At length six the unique partition has zero centered linear coefficients. The cubic leading coefficient space after normalizing three forms has dimension two and the translation relation has dimension one. The provided corrected exact script checks all slope sets, all scalars, all distinct assignments (no symmetry pruning of the two sorted slopes), and necessary lower-coefficient and constant relations. No candidate survives. Thus every nonfull injective pencil has at least six positive weights, and no degree at least fifteen can occur, since positive nonfull total opposite weight is $W-f>0$, where $f\le k$.
+
+For grade four length six, all six profiles have this grade, and centering two makes all other translations zero by the four independent cubic coefficient equations. For grade five length seven the same argument uses five quartic equations. These permit the supplied modular kernel tests and necessary pointwise lift intervals. The exact enumeration yields upper bounds $255,283$ on squared sums of every nonfull injective pencil at $d=14,13$ respectively: at larger lengths the arithmetic upper bounds are $231,233$, and lower grade pencils obey the previous smaller upper bound. For $d=12,11,10$ the arithmetic bounds on ordinary squared sums are $387,561,909$ from length at least $8,9,10$ and minimum weights $3,2,1$, also bounding exceptional lower grades. The maximal individual nonfull weights at $d=13,12$ are $15,18$. These bounds need not assert actual realizability of the extremal lists.
+
+\paragraph{Global energy checks.}
+Write $d,D$ for the two indices, $f,F$ for full counts. For $d,D\ge10$ the previous one-full theorem gives $f,F\le1$; for index at least 12 with a full normal the parabolic bound gives $|Z|\le76$ \cite{parab}. Write $U_X=\sum z_X^2$, $B_X$ for the unbalanced set size, and $Z_X$ its balanced complement. Interchanging the weighted pencil incidences of \cite[Eq. 8.2]{pw}, the full pencils have total opposite weight $f$ and the nonfull pencils weight $W-f$. The total weight $E_X$ of exceptional pencils is at most $\min(d,F)+(d-\min(d,F))m'_+/H$, where $m'_+$ is the opposite maximal nonfull weight. Each exceptional nonfull pencil has length at least 6, and each ordinary length at least $20-d$. Thus
+\[
+ B_X\ge f+(W-f)(20-d)-(E_X-f)(14-d).
+\]
+Use the energy bound $U_X\le fH^2+(W-f)V_d$ with the preceding $V_d$. The weighted chord Cauchy inequality \cite[Eq. 2.1]{pw} gives
+\[
+ |D(X)|\ge L(U_X):=\left\lceil
+ \frac{p^2[N(N-1)]^2}{p(2p)^2\lfloor U_X\rfloor+
+ (N(p^2-k))^2-Q_0M^2-2pMN(N-1)}
+ \right\rceil .
+\]
+A nonpositive denominator is impossible. Since $D(Y)\subset Z_X$, compare $L(U_Y)$ with $Q_0-B_X$ in both orders, using outward integer floors and ceilings. All arithmetic is in exact rational numbers.
+
+At $d=14$, the maximal nonfull length is seven, so a full normal would imply $|Z_X|\ge196>76$; thus $f=0$. The resulting $L(255W)=225$ exceeds the opposite $|Z_Y|\le222$. At $d=13$, analogous maximal nonfull length nine gives $|Z_X|\ge144>76$ if full, forcing $f=0$. Against indexes ten through twelve the exceptional-weight length inequality and $L(283W)=209$ exclude the pairs. At $(13,13)$, the exceptional grade-four pencils have squared sum at most 255 and length at least six. If their total weight is $t$, then $U\le283W-28t$, $B\ge7W-t$. Enumerate every integer $u\le\lfloor283W\rfloor$, using $t\le\min(W,(283W-u)/28)$; for the relevant range the maximum possible $|Z|-L(u)$ is $-8$. For $(10,12)$ and $(11,12)$ test all four possible full-count pairs, using the stated $E$ bound and, if the degree-12 side is full, its bound $|Z|\le76$. All reject.
+
+\paragraph{The critical pair $(12,12)$.}
+The general estimate gives $L(H^2+(W-1)387)=152>76$, so neither side is full. Let $a,b$ be the total opposite weights of exceptional injective pencils of maximal grade five and four. Then
+\[
+ U\le387W-104a-132b,\quad B\ge8W-a-2b,\qquad a,b\ge0.
+\]
+If there are at most ten exceptional injective pencils, $a+b\le60/13$. Otherwise at least eleven projective lines are exceptional injective pencils, hence distinct linear factors of the degree-12 first-moment form. The remaining degree is at most one, and every balanced normal lies on their union; each injective factor line has at least six unbalanced normals. Any remaining (possibly noninjective) factor line has at least five unbalanced normals: it cannot be entirely balanced because the quotient incidence identity would force its multiplicity to equal $6/19$ everywhere. With no full normal it has a nonconstant profile, necessarily of grade at least three, so Vandermonde supplies at least five. Consequently $|Z|\le11\cdot14+15=169$ (or $12\cdot14$ if all twelve factors are injective), while $a+b\le72/13$. This repairs the incoming claim of six unbalanced normals even on noninjective pencil lines, which was not justified by the injective census.
+
+For each possible integer $u=U$, intersect $a+b\le C$ and $104a+132b\le387W-u$, where $C=60/13$ or $72/13$. Maximize $a+2b$ at the polygon vertices. Then $|Z|\le\min(Z_*,381-\lceil8W-\max(a+2b)\rceil)$ with $Z_*=381$ or 169 respectively. One can extend the integer range down to $\lfloor387W-132C\rfloor$, because any smaller $u$ only increases $L(u)$ and leaves the maximum feasible bonus unchanged. The exact verifier obtains maximum $|Z|-L(u)=-1$ in both cases. This comparison is valid separately for each side even if their cases differ: each side has $|Z_X|<L(U_X)\le |D(X)|$, and similarly for $Y$. The two inclusions $D(X)\subset Z_Y$, $D(Y)\subset Z_X$ contradict their strict sum. The same paired comparison applies to $(13,13)$. This completes the claimed degree reduction.
+
+\paragraph{Verification and scope.}
+Original G1-02 proof/code and independent Dot repairs; proof is a finite necessary-condition exclusion, not a realizability assertion. All four cubic partitions fail even without the incoming symmetry pruning; supplied C++ enumerations and exact arithmetic replay, including the repaired cap 169. Parent A/72 provisional unchanged, no Lean or external peer review. The cases involving index nine or below and the three remaining pairs in the high-index range are not settled here.
+\begin{thebibliography}{9}
+\bibitem{pw} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, \href{https://hexagonmath.org/pdf/2612.01266v1}{hexagon:2612.01266v1}, 2026.
+\bibitem{parab} X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/b87bafca01470b835b7ee0d546d0c1d585a59313/papers/fuglede-f19-intermediate-multipliers/full-layer-parabolic-rigidity}{Full-layer parabolic rigidity}, and \href{https://github.com/vexpaer/justsomepaper/tree/b6b6da9e91c4c57581780240634cc0a4618941c0/papers/fuglede-f19-intermediate-multipliers/degree-nine-full-normal-rigidity}{degree-nine full-normal rigidity}, 2026.
+\end{thebibliography}
+\end{document}

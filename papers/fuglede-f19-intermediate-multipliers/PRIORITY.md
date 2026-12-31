@@ -5,3 +5,6 @@ Closest public source: Qian Peng and Peiwei Wu, [Fuglede's conjecture in F_17^3 
 [Full-layer rigidity priority](full-layer-parabolic-rigidity/PRIORITY.md): new finite polynomial and two-normal obstructions, improved zero counts; standard Peng–Wu inputs credited.
 
 [Degree-nine full-normal rigidity](degree-nine-full-normal-rigidity/PRIORITY.md): exact affine grid obstruction, subsumes the d≥10 result without double-counting or a general k6 claim.
+
+
+December 31: [High-degree exclusion at multiplier six](k6-high-degree-exclusion/PRIORITY.md). Targeted priority search and exact scope recorded; no new general conclusion.

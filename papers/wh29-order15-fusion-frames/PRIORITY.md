@@ -75,3 +75,6 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 ## December 31 — Algebraic shell census closure (R411–413 + dot)
 
 [Paper](algebraic-shell-census-closure/paper.pdf) · [Audit](algebraic-shell-census-closure/AUDIT.md) · [Priority](algebraic-shell-census-closure/PRIORITY.md). R411–413 and dot: exact rational-orbit and algebraic shell projection witnesses exclude all 31 residual rows of the fixed 4,819-row canonical split census (even m≤20000), plus 65 of 66 split-prime pairs ≤103 and five extra prime bases; at least 4,082/4,096 squarefree products contain a certified pair. Three verifiers replayed, 21,644 independent exact assertions; ancillary incorrect Möbius claim omitted. E/89 retained, no general cyclicity/SIC existence or Lean.
+
+
+December 31: [Mixed smooth-modulus lifts (R414)](mixed-smooth-modulus-lifts/PRIORITY.md). Targeted priority search and exact scope recorded; no new general conclusion.

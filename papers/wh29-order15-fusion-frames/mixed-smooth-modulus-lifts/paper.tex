@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Mixed smooth-modulus shell witnesses for odd-twin SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Within the canonical Bos--Waldron odd-twin split and its previously proved lifting hypotheses, we certify 63 two-prime anisotropic bases and 37 mixed three-prime bases strictly above the threshold $\sqrt3$. The resulting lifts cover at least 270,333 of the 270,336 squarefree bases in the specified mixed smooth grid, with no upper cutoff on the even twin parameter. This strengthens the finite census without resolving unrestricted SIC cyclicity or existence.
+\end{abstract}
+Let $Q=\{5,11,17,23,29,41,47,53,59,71,83,89\}$ and $P=\{7,13,19,31,37,43,61,67,73,79,97,103\}$; put $E=\{55,85,115\}$. The prior exact shell algebra and lifting criterion \cite{shell,lift} apply to a canonical order-three fixed space $V_0(M)$, not to arbitrary Clifford phases. Recall the zero-identity Hermitian witness $W$ with restriction $W|_{V_0(M)}\succeq I$ and threshold $L=M/(1+\|W\|_1)$ in Weyl coefficient norm. A threshold above $\sqrt3$ excludes the qualifying candidate whenever $X/m<\sqrt3$, where $m\ge4$ is even and $X$ is the relevant lifted factor of the odd twin dimension $m^2-1$. The stated coprime split and odd square lifts preserve this lower bound, including the previously verified allowable repeated-prime square lift. All other hypotheses are retained from \cite{shell,lift}.
+\begin{theorem}
+For every $M=q_1q_2$ with $q_1<q_2\in Q$ and $M\notin E$, there is such a witness with $L\ge1.73523>\sqrt3$. For every $M=pe$ with $p\in P$ and $e\in E$, there is a witness with $L\ge1.74120>\sqrt3$. The additional base $15985=139\cdot5\cdot23$ has $L\ge1.75429>\sqrt3$. All bounds hold for the stated infinite-family lifts and do not impose any finite cutoff on $m$.
+\end{theorem}
+\begin{proof}
+For coprime squarefree $M$ use the Hermitian shells $A_t$ for anisotropic primes and $B_t$ for split primes of \cite[Sections 1--2]{shell}. Let $T$ denote the tensor product of their exact left-multiplication matrices $K,S$ of the canonical Zauner unitary. These are the previously proved cyclotomic formulas; in particular with $\tau(k)=(k-3)/(k+1)$ and $\mu=(\lambda+1)/(2(\lambda-1))$,
+\[
+ K_{st}=-\delta_{s0}\zeta_q^t+q^{-1}\sum_{k\ne-1}\zeta_q^{\tau(k)s-kt},
+\]
+\[
+ S_{2+s,2+r}=p^{-1}\zeta_p^{-\mu(s+r)}
+   \sum_{x\ne0}\zeta_p^{(\mu+1/2)sx+(\mu-1/2)r/x}
+ \quad(r,s\ne0).
+\]
+The other split entries are those of \cite{shell}; the disjoint shell sizes $N_t$ are $1,q+1,\dots$ or $1,p-1,\dots$, respectively. For a real rational shell coefficient vector $z$, put $h=e_0+2z+2\Re[T(e_0-z)]$. The projection identity from \cite{shell} gives $\mathcal O(h)=3I$ on $V_0(M)$, exactly, because the shell operators commute with the unitary. Whenever $h_0<3$, subtract the identity component and divide by $3-h_0$. This yields a Hermitian witness with restriction $I$, norm $\sum_{t\ne0}N_t|h_t|/(3-h_0)$, and
+\[
+ L=\frac{M(3-h_0)}{(3-h_0)+\sum_{t\ne0}N_t|h_t|}.
+\]
+The attached integer-only verifier generates rational seeds $z$ at scale $10^{12}$, independently of the certification; an iterative projection/thresholding computation need not be optimal. At scale $D=10^{18}$ use Machin's identity with alternating arctangent bounds, monotone quadrant reduction and alternating Taylor bounds with outward rounding. In a complex tensor-mode contraction of dimension $d$, if coordinate errors are at most $e$, matrix coordinate error at most $\eta$, $B$ is the sum of real and imaginary magnitude maxima of the input midpoints, and $R$ the maximum row sum of the absolute real and imaginary matrix midpoints, then both output coordinate errors are at most $d B\eta+Re+2d\eta e$ plus final rounding (in unscaled units). The first input is exactly rational. This follows by expanding the two complex products. Thus every entry of $h$ has a certified interval, $b=3D-h_0^{\rm upper}>0$ and $c\ge D\sum_{t\ne0}N_t|h_t|$. The test
+\[
+   3(c+b)^2<M^2b^2
+\]
+implies $L\ge Mb/(c+b)>\sqrt3$. All 100 strict comparisons pass; displayed decimal bounds are rounded down, not floating-point estimates. A repeat of the original script gives byte-identical output. The independent integer checker recomputes sampled exact cyclotomic Weyl convolution identities on all 25 primes, verifies strict rational thresholds and the subset count. The exact order-three property follows from the algebraic proof in \cite{shell}, not an approximate matrix-cube test.
+\end{proof}
+\begin{theorem}
+Of the $2^{12}\binom{12}{2}=270336$ squarefree bases formed by a subset of $P$ and a pair from $Q$, at least $270333$ have a certified lift with threshold $>\sqrt3$ under the preceding hypotheses.
+\end{theorem}
+\begin{proof}
+The 63 nonexceptional anisotropic pairs have witnesses; append any split subset by coprime lifting. For the three remaining pairs and any nonempty split subset, select one of its primes and use the corresponding mixed certificate, appending the other split primes. The count is $63\cdot4096+3\cdot4095=270333$. Only the three unlifted bases in $E$ are not covered by this certificate family. We make no assertion of optimality or impossibility for those three, or of nonexistence of additional certificates for them. The $15985$ threshold upgrades its prior dimension-specific census exclusion to an infinite-family bound.
+\end{proof}
+\paragraph{Verification and scope.}
+Gemini1 Round 414 supplied the new integer seeds and certificates; Dot independently replayed and checked the formulas and set coverage. The finite evidence is 100 strict interval certificates plus 271,548 exact ancillary assertions. General mathematical scope is conditional on the canonical candidate assumptions, not an arbitrary-dimensional exclusion, complete odd-order cyclicity, or SIC nonexistence. Earlier finite census closure and pure-split coverage are not counted again. No Lean or external review. Parent E/89 provisional, unchanged.
+\begin{thebibliography}{9}
+\bibitem{shell} X. Wang, Exact shell projection witnesses and closure of the finite Bos--Waldron SIC split census, \href{https://github.com/vexpaer/justsomepaper/tree/c50821f490a5d1af9a956062791cd22da0f44b56/papers/wh29-order15-fusion-frames/algebraic-shell-census-closure}{pinned supplement}, 2026.
+\bibitem{lift} X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/e069a81fcb82e065a86a6af0fcede6b493e4512c/papers/wh29-order15-fusion-frames/square-factor-torus-lifting}{Square-factor torus lifting}, 2026 (includes previous coprime split lift).
+\end{thebibliography}
+\end{document}

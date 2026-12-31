@@ -69,7 +69,9 @@ private lemma sbc_pauli4_parseval (L : M4) :
     exact ⟨pauliWeight w, by
       unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp)), rfl⟩
   rw [hpart, Finset.sum_biUnion]
-  · exact (pauli4_orthonormal_and_parseval L).2.2.1
+  · have h := (pauli4_orthonormal_and_parseval L).2.2.1
+    unfold A_sec at h
+    exact h
   · intro a _ b _ hab
     dsimp only [Function.onFun]
     rw [Finset.disjoint_left]; intro w ha hb
@@ -242,7 +244,7 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
         hsInner u u + hsInner v v - hsInner u v - star (hsInner u v) := by
       unfold hsInner
       simp only [Matrix.sub_apply, star_sub, sub_mul, mul_sub, Finset.sum_sub_distrib,
-        Finset.sum_add_distrib, star_sum, star_mul, star_star]
+        star_sum, star_mul, star_star]
       ring
     have huv : hsInner u v = ((‖X.trace‖ / Real.sqrt 5 : ℝ) : ℂ) := hζ_inner
     rw [hexp, huv] at h1
@@ -293,11 +295,9 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
     have hsum_nn : 0 ≤ ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ :=
       Finset.sum_nonneg fun _ _ => by positivity
     nlinarith [Real.sqrt_nonneg (1 - ‖X.trace‖ ^ 2 / 5)]
-  calc |∑ w : W4, ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)|
-      ≤ (R / 2) * ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ := hsum_abs
-    _ ≤ (R / 2) * (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) :=
-        mul_le_mul_of_nonneg_left hsum_le (by linarith)
-    _ = R * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5) := by ring
+  have hfin : (R / 2) * (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) =
+      R * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5) := by ring
+  exact le_trans hsum_abs (hfin ▸ mul_le_mul_of_nonneg_left hsum_le (by linarith))
 
 /-- **Lipschitz bound on `g_sbc(F)` (Section 3)**:
 For `0 ≤ F ≤ f ≤ 1`, `g_sbc(f) - g_sbc(F) ≤ 3520 * (f - F)`. -/

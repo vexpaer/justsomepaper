@@ -191,7 +191,7 @@ theorem sec2_jsp_rank_one_four_contradiction (R S : M3) (z κ : ℝ)
       have hm1 := hm_le1 k
       nlinarith
     have h4 : ∑ k : Fin 3, (1 - m k ^ 2) / 2 = (3 - A_sec3 1 R) / 2 := by
-      rw [hA1R, Fin.sum_univ_three, Fin.sum_univ_three]; ring
+      rw [hA1R, Fin.sum_univ_three]; ring
     linarith
   set δ : ℝ := A_sec3 3 R - 1
   have hδ_nn : 0 ≤ δ := by
@@ -361,7 +361,7 @@ theorem sec2_jsp_rank_one_four_contradiction (R S : M3) (z κ : ℝ)
           · simp [e0, hψ'_0]
           · intro x _ hx; simp [e0, hx]
           · intro h; exact absurd (Finset.mem_univ q0_3) h
-        rw [he0_1, hψ'_norm, hin]; ring
+        rw [he0_1, show ∑ x : Q3, ‖ψ' x‖ ^ 2 = 1 from hψ'_norm, hin]; ring
       have hle1 : ‖ψ q0_3‖ ≤ 1 := by
         have hsq : ‖ψ q0_3‖ ^ 2 ≤ 1 := by
           rw [← hψ1]

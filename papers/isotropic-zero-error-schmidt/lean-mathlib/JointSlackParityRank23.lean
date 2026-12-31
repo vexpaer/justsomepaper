@@ -78,7 +78,8 @@ private lemma rank2_proj_basis_jsp (R : M3) (hRH : Rᴴ = R) (hR2 : R * R = R) (
     rw [hin] at horth'
     simpa [hij] using horth'
   · have hsp := hHerm.spectral_theorem
-    rw [← Fin.sum_univ_two]
+    rw [show outer3 (u 0) + outer3 (u 1) = ∑ j : Fin 2, outer3 (u j) from
+      (Fin.sum_univ_two (fun j => outer3 (u j))).symm]
     ext x y
     conv_lhs => rw [hsp]
     simp only [Unitary.conjStarAlgAut_apply, Matrix.mul_apply, Matrix.diagonal_apply,
@@ -616,7 +617,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     · rw [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
         Finset.sum_singleton]
       simp only [v, wvec, ↓reduceIte, h01.symm, h02.symm, h12.symm, star_div₀, w0, w1, w2,
-        star_star, Complex.star_def, Complex.conj_ofReal]
+        Complex.star_def, Complex.conj_ofReal, starRingEnd_self_apply]
       fin_cases i <;> · simp only [Fin.zero_eta, Fin.mk_one]; dsimp only [a0, a1, a2, b0, b1, b2]; ring
     · intro x _ hx
       have hnot : ¬isCorner3 x := by simpa [isCorner3] using hx
@@ -760,13 +761,19 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
     linarith
   -- Eq. (4): |a_ssn - 2 * l0| ≤ E, so l_lo ≤ l0 ≤ l_hi:
   have hZZZ_RS : |((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re| ≤ q0 := by
-    have hsq : (((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re) ^ 2 ≤
-        L3_distSq R S a_ssn := by
-      exact Finset.single_le_sum
+    have hZ_eq : pureToW3 (fun _ => 2) = Z3_jsp := rfl
+    have hR_L3 : ((pauli3 Z3_jsp * R).trace).re = L3_vec R (fun _ => 2) := by
+      unfold L3_vec; rw [hZ_eq]
+    have hS_L3 : ((pauli3 Z3_jsp * S).trace).re = L3_vec S (fun _ => 2) := by
+      unfold L3_vec; rw [hZ_eq]
+    rw [hR_L3, hS_L3]
+    have hsq : (L3_vec R (fun _ => 2) - a_ssn * L3_vec S (fun _ => 2)) ^ 2 ≤
+        L3_distSq R S a_ssn :=
+      Finset.single_le_sum
         (f := fun u : W3Pure => (L3_vec R u - a_ssn * L3_vec S u) ^ 2)
         (fun _ _ => sq_nonneg _) (Finset.mem_univ (fun _ => 2))
-    calc |((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re|
-        = Real.sqrt ((((pauli3 Z3_jsp * R).trace).re - a_ssn * ((pauli3 Z3_jsp * S).trace).re) ^ 2) :=
+    calc |L3_vec R (fun _ => 2) - a_ssn * L3_vec S (fun _ => 2)|
+        = Real.sqrt ((L3_vec R (fun _ => 2) - a_ssn * L3_vec S (fun _ => 2)) ^ 2) :=
           (Real.sqrt_sq_eq_abs _).symm
       _ ≤ q0 := Real.sqrt_le_sqrt hsq
   have ha_nn : 0 ≤ a_ssn := le_of_lt (sec1_slack_identities.1).2.2.2.2.1

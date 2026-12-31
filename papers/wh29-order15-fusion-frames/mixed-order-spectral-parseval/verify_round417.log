@@ -1,0 +1,18 @@
+AST AUDIT PASSED | pi bracket width = 20 / 10^18
+
+PART 1: EXACT MULTI-MODE WEIGHTED PARSEVAL & UNIVERSAL BOUND ON COMPOSITE MODULI
+  ell= 5 M= 341 (11(S)*31(S)       , r=0, dim=  429) | L_zero>=2.431494 > sqrt( 5) | B_univ=1.973969 > sqrt(3) | err=12/10^18
+  ell= 5 M= 551 (19(A)*29(A)       , r=2, dim=  551) | L_zero>=2.445704 > sqrt( 5) | B_univ=1.983805 > sqrt(3) | err=8/10^18
+  ell= 5 M= 209 (11(S)*19(A)       , r=1, dim=  247) | L_zero>=2.469407 > sqrt( 5) | B_univ=2.004848 > sqrt(3) | err=12/10^18
+  ell= 5 M=6061 (11(S)*19(A)*29(A) , r=2, dim= 7163) | L_zero>=2.465338 > sqrt( 5) | B_univ=1.998516 > sqrt(3) | err=8/10^18
+  ell= 7 M= 377 (29(S)*13(A)       , r=1, dim=  403) | L_zero>=3.008331 > sqrt( 7) | B_univ=2.456388 > sqrt(3) | err=18/10^18
+  ell= 7 M= 533 (13(A)*41(A)       , r=2, dim=  533) | L_zero>=2.961215 > sqrt( 7) | B_univ=2.422475 > sqrt(3) | err=12/10^18
+  ell= 9 M= 323 (19(S)*17(A)       , r=1, dim=  357) | L_zero>=3.439166 > sqrt( 9) | B_univ=2.843310 > sqrt(3) | err=24/10^18
+  ell=15 M= 899 (31(S)*29(A)       , r=1, dim=  957) | L_zero>=4.634899 > sqrt(15) | B_univ=3.757464 > sqrt(3) | err=28/10^18
+
+PART 2: SOLE FINITE EXCEPTION CLOSURE (M=11, ell=5)
+  split M=11 ell=5 | L_lift >= 1.857202 > sqrt(3) | err_H=763/10^18
+
+PART 3 (Elementary Algebraic Thresholds): ALL PASSED (Case A, B1 M>=31, B2a M>=29, B2b m>=8)
+
+ALL ROUND 417 CHECKS PASSED (8/8 multi-mode Parseval & >sqrt(ell), 1/1 M=11 closure, 100% of all ell>=5 squarefree moduli > sqrt(3))

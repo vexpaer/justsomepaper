@@ -1,0 +1,9 @@
+R417 trace identity 5 341 multiplicities [69, 68, 68, 68, 68] weighted sum 469200
+R417 trace identity 5 551 multiplicities [111, 110, 110, 110, 110] weighted sum 1221000
+R417 trace identity 5 209 multiplicities [41, 42, 42, 42, 42] weighted sum 172200
+R417 trace identity 5 6061 multiplicities [1213, 1212, 1212, 1212, 1212] weighted sum 147015600
+R417 trace identity 7 377 multiplicities [53, 54, 54, 54, 54, 54, 54] weighted sum 841428
+R417 trace identity 7 533 multiplicities [77, 76, 76, 76, 76, 76, 76] weighted sum 1720488
+R417 trace identity 9 323 multiplicities [35, 36, 36, 36, 36, 36, 36, 36, 36] weighted sum 816480
+R417 trace identity 15 899 multiplicities [59, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] weighted sum 11151000
+local spectra 364 mixed-order phase entries 190097 R417 exact identities 8 PASS

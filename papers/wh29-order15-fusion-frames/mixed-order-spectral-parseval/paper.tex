@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=.9in}
+\newtheorem{theorem}{Theorem}
+\title{Spectral multiplicities and multi-mode Weyl Parseval:\\ mixed odd orders and arbitrary supported eigenphases}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We audit the same-order squarefree multi-mode Parseval formula of Gemini1 Round 417 and extend it to mixed local odd orders and arbitrary eigenphases by exact cyclic spectral convolution. In the actual reduced-state eigenphase-support setting, a dimension--purity inequality strengthens the universal threshold from $\sqrt3$ to $\sqrt{24/7}$, whenever one canonical semisimple prime factor has order at least five. This includes mixtures with order three and trivial factors, without requiring equal local orders or local phase one. The one exceptional prime spectrum is handled by a previously certified order-five seed. A general global stabilizer need not give an eigenphase-supported reduced state; no such inference or general odd cyclicity is claimed.
+\end{abstract}
+\section{Exact trace and Parseval}
+Take a squarefree odd-dimensional Weyl subsystem of size $M=\prod p_i$. Each nonidentity local canonical normalized torus unitary $U_i$ has exact odd order $\ell_i\mid p_i-\sigma_i$, where $\sigma_i=1$ for split and $-1$ for anisotropic. The exact Weyl chirp normalization and multiplication were proved in the preceding R416 supplement. In particular $\operatorname{Tr}U_i^j=\sigma_i$ for $j\not\equiv0\pmod{\ell_i}$, and $p_i$ otherwise; identity factors have order one. By discrete Fourier inversion, the multiplicities of the $\ell_i$-th roots of unity are
+\[
+ a_i(j)=\frac{p_i-\sigma_i}{\ell_i}+\sigma_i\mathbf1_{j=0}.
+\]
+For identity factors put $a_i(0)=p_i$. Thus for $L=\operatorname{lcm}_i\ell_i$, the eigenvalue multiplicities $b_j$ of $U=\otimes U_i$ are the exact integer cyclic convolution of the $a_i$ embedded at indices $(L/\ell_i)j$. Arbitrary scalar phases merely relabel the eigenvalues. Write $P_j$ for the corresponding spectral projector and $t_j=b_j/M$.
+
+\begin{theorem}[All eigenphases, mixed orders]
+For $H_j=LP_j$ with normalized Weyl coefficients $h_v=M^{-1}\operatorname{Tr}(D_v^*H_j)$,
+\[
+ h_0=Lt_j,\qquad \sum_{v\ne0}|h_v|^2=L^2t_j(1-t_j).
+\]
+On the canonical shell algebra this is the shell-weighted identity. If all local orders equal $\ell$, put $m=\ell-1$ and $\sigma=\prod\sigma_i$. At the phase-one projector,
+\[
+ h_0=1+\sigma m/M,\quad
+ \sum_{v\ne0}|Mh_v|^2=mM^2+\sigma m(m-1)M-m^2.
+\]
+\end{theorem}
+\begin{proof}
+Weyl orthogonality gives $\sum |h_v|^2=\operatorname{Tr}(H_j^2)/M=L^2t_j$ since $P_j^2=P_j$. Subtract $|h_0|^2$. When all orders are faithful and equal, every nontrivial power has trace $\sigma$, hence $b_0=(M+\sigma m)/\ell$. Substitution gives the claimed polynomial identity. The chirp shell basis is preserved under local torus conjugation; weighting each shell by its cardinality simply groups equal coefficients. Hermiticity makes the coefficients real on sign-invariant shells. No false assumption of a surjective M\"obius map to the whole field is needed.
+\end{proof}
+The R417 zero-seed lifting coefficient follows by Cauchy--Schwarz on the $M^2-1$ nonidentity coefficients and the earlier split-lift lemma:
+\[
+ B(M,m,\sigma)=\frac{Mm(1-\sigma/M)}
+ {m(1-\sigma/M)+M^{-1}\sqrt{(M^2-1)(mM^2+\sigma m(m-1)M-m^2)}}.
+\]
+The original elementary inequalities prove $B>\sqrt3$ for $m\ge4$ with the single possible pair $(M,\ell)=(11,5)$, closed by the prior explicit seed. The original script independently replays eight mixed or pure composite cases with strict zero-seed bounds beyond $\sqrt\ell$ and the finite $11$ case. These claims concern the precise supported-state hypothesis, not the restriction of a general larger symmetry to a quotient.
+
+\section{Direct density support and the stronger threshold}
+The following elementary rank--purity observation avoids the loss in a split-lifting coefficient when one can work with the entire actually supported Weyl block. Suppose a density state $\rho$ on the $M$-dimensional subsystem is supported in one eigenspace $P_j$ of $U$, and its nonidentity Weyl expectations have absolute value at most $1/\sqrt{d+1}$. This applies to a reduced state of a dimension-$d$ WH-SIC fiducial whenever the support condition is established independently. The Weyl expansion and the rank bound give
+\[
+ \frac1{b_j}\le\operatorname{Tr}\rho^2\le\frac1M\left(1+\frac{M^2-1}{d+1}\right).
+\]
+Consequently, with $t_j>0$, $\frac{M^2}{d+1}\ge\frac{M^2}{M^2-1}\frac{1-t_j}{t_j}$. Empty eigenphases cannot support a state.
+
+\begin{theorem}[Variable orders and phases]
+If at least one local canonical semisimple prime action has odd order at least five, the stated support condition implies
+\[
+ M>\sqrt{24/7}\,\sqrt{d+1}>\sqrt3\,\sqrt{d+1}.
+\]
+It is not necessary for the local orders or the phase to agree.
+\end{theorem}
+\begin{proof}
+Normalized spectral multiplicities convolve as probability measures on the finite cyclic group. The supremum of a convolution is at most the smaller of the two suprema. For a split prime $p$ of odd order $\ell\ge7$, $p\ge2\ell+1$ and
+$\max_j a(j)/p=(p+\ell-1)/(p\ell)\le3/(2\ell+1)\le1/5$.
+For an anisotropic prime of order $\ell\ge5$, $p\ge2\ell-1$ and the maximum is $(p+1)/(p\ell)\le 2/(2\ell-1)\le2/9<7/31$. For split order five, either $p=11$ or $p\ge31$, and in the latter case $(p+4)/(5p)\le7/31$. Thus if a nonexceptional local factor of order at least five is present, $t_j\le7/31$ for every eigenphase and the purity inequality is strict at the stated coefficient.
+
+In the remaining case the only active factor of order at least five is split $p=11$, order five. Other active factors, if any, have order three. Their joint phase lives in the order-three subgroup, independent of the order-five phase by coprimality. Every order-three local probability has maximum at most $3/7$ (split $p\ge7$, anisotropic $p\ge5$). With at least one such factor the product multiplicity fraction is at most $(3/11)(3/7)<7/31$. If all other factors are identities, tracing them out gives an actually supported eigenphase on the 11-dimensional factor. For a nonprincipal phase the multiplicity fraction is $2/11$, so purity suffices. For the principal phase the R416 exact rational seed has lifting threshold at least $1.857202_{\phantom1}$ whose square is greater than $24/7$; apply that result with split extension one to the reduced 11-dimensional state. Since $M\ge11$, the asserted bound follows. This also covers pure scalar phases after relabeling.
+\end{proof}
+
+The use of the whole supported block is essential. If a tensor product eigenvector has entangled correlations between the block and a nontrivially acted-on complement, its reduced density can occupy several eigenspaces, even though the full vector has one eigenphase. We never assert that restriction of the symplectic stabilizer alone implies the required support. In an actual kernel with identity complement the support is legitimate; for more general kernels one still needs a separate structural argument. Neither pure order-three actions, nonsemisimple prime powers nor arbitrary projective Clifford stabilizers are resolved here.
+
+\section*{Reproduction and priority}
+Round 417 original ZIP, source and script hashes were verified, and the original script rerun byte-identically. The new independent integer verifier uses exact cyclic convolutions and trace orthogonality: all eight composite Parseval identities, 364 local spectra, and 190,097 mixed-order phase entries verify. These finite checks supplement the analytic universal proof. The canonical Weyl trace formulas and purity/rank inequality are classical ingredients; the contribution is their exact multi-mode combination and phase/order-uniform exclusion within the supported-state setting. See prior R416 supplement (\texttt{05273077}) for the canonical trace proof and exact exceptional seed. AI-assisted research, provisional targeted novelty, not external review or Lean verification.
+\begin{thebibliography}{9}
+\bibitem{A} D. M. Appleby, Symmetric informationally complete-positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{BW} L. Bos and S. Waldron, SICs and the elements of order three in the Clifford group, J. Phys. A 49 (2016), 475301.
+\bibitem{AFK} D. M. Appleby, S. T. Flammia and G. S. Kopp, A constructive approach to Zauner's conjecture via the Stark conjectures, arXiv:2501.03970.
+\bibitem{R416} X. Wang, Odd-order canonical Weyl-shell witnesses: uniform Parseval bounds beyond order three, accompanying R416 supplement.
+\end{thebibliography}
+\end{document}

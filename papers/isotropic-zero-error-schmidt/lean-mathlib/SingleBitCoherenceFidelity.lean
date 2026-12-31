@@ -65,7 +65,6 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       exact_mod_cast h1
     unfold hsNormSq u
     simp only [Matrix.smul_apply, smul_eq_mul, norm_mul, mul_pow]
-    rw [← Finset.mul_sum]
     have : ∀ x : Q4, ∑ y : Q4, ‖(1 / (Real.sqrt 5 : ℂ))‖ ^ 2 * ‖P x y‖ ^ 2 =
         ‖(1 / (Real.sqrt 5 : ℂ))‖ ^ 2 * ∑ y : Q4, ‖P x y‖ ^ 2 := fun x => by rw [← Finset.mul_sum]
     simp_rw [this, ← Finset.mul_sum]
@@ -105,9 +104,11 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
               rw [Complex.ofReal_pow]; field_simp [hne]
   let v : M4 := ζ • X
   have hv_norm : hsNormSq v = 1 := by
-    unfold hsNormSq v
-    simp only [Matrix.smul_apply, smul_eq_mul, norm_mul, hζ_norm, one_mul]
-    exact hX1
+    rw [← hX1]
+    unfold hsNormSq
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+    change ‖(ζ • X) x y‖ ^ 2 = ‖X x y‖ ^ 2
+    rw [Matrix.smul_apply, smul_eq_mul, norm_mul, hζ_norm, one_mul]
   have hp_v : ∀ k : ℕ, p_bell k v = p_bell k X := fun k => by
     unfold p_bell A_sec v
     congr 1
@@ -307,9 +308,20 @@ theorem g_sbc_lipschitz_3520 (F f : ℝ) (hF0 : 0 ≤ F) (hFf : F ≤ f) (hf1 : 
     dsimp only [a, b]; ring
   rw [hdiff]
   refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-  have h1 : (f ^ 2 + f * F + F ^ 2) * (1 - f) ≤ 3 := by nlinarith
-  have h2 : f * (a ^ 2 + a * b + b ^ 2) ≤ 3 := by nlinarith
-  have h3 : (a + b) * (a ^ 2 + b ^ 2) ≤ 4 := by nlinarith
+  have h1 : (f ^ 2 + f * F + F ^ 2) * (1 - f) ≤ 3 := by
+    have hf2 : f ^ 2 ≤ 1 := by nlinarith
+    have hfF : f * F ≤ 1 := by nlinarith
+    have hF2 : F ^ 2 ≤ 1 := by nlinarith
+    nlinarith
+  have h2 : f * (a ^ 2 + a * b + b ^ 2) ≤ 3 := by
+    have ha2 : a ^ 2 ≤ 1 := by nlinarith
+    have hab : a * b ≤ 1 := by nlinarith
+    have hb2 : b ^ 2 ≤ 1 := by nlinarith
+    nlinarith
+  have h3 : (a + b) * (a ^ 2 + b ^ 2) ≤ 4 := by
+    have ha2 : a ^ 2 ≤ 1 := by nlinarith
+    have hb2 : b ^ 2 ≤ 1 := by nlinarith
+    nlinarith
   have h4 : 0 ≤ F ^ 3 := by positivity
   have h5 : 0 ≤ a ^ 3 := by positivity
   linarith
@@ -370,7 +382,13 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
       simp_rw [hterm, ← Finset.sum_div]; ring
     have heq : ∑ k : Fin 5, c k * (p_bell k ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell k (X i)) =
         Psi_sbc (P i) - 80 * (p_bell 1 (X i) - p_bell 3 (X i) - 10 * p_bell 4 (X i)) := by
-      simp only [Fin.sum_univ_five, c, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      rw [Fin.sum_univ_five]
+      change 0 * (p_bell 0 ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell 0 (X i)) +
+          80 * (p_bell 1 ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell 1 (X i)) +
+          0 * (p_bell 2 ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell 2 (X i)) +
+          (-80) * (p_bell 3 ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell 3 (X i)) +
+          (-800) * (p_bell 4 ((1 / Real.sqrt 5 : ℂ) • P i) - p_bell 4 (X i)) =
+        Psi_sbc (P i) - 80 * (p_bell 1 (X i) - p_bell 3 (X i) - 10 * p_bell 4 (X i))
       unfold Psi_sbc
       linarith [hpsi_eq 1, hpsi_eq 3, hpsi_eq 4]
     rw [heq] at hdiff
@@ -420,8 +438,14 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
       exact div_le_div_of_nonneg_right (by linarith) (le_of_lt hfpos)
     have hfac : 1 - (F / f_end) ^ 4 = (1 - F / f_end) * (1 + F / f_end + (F / f_end) ^ 2 + (F / f_end) ^ 3) := by ring
     rw [hfac]
-    have hsum4 : 1 + F / f_end + (F / f_end) ^ 2 + (F / f_end) ^ 3 ≤ 4 := by nlinarith
-    nlinarith
+    have hsum4_nn : 0 ≤ 1 + F / f_end + (F / f_end) ^ 2 + (F / f_end) ^ 3 := by positivity
+    have hsum4 : 1 + F / f_end + (F / f_end) ^ 2 + (F / f_end) ^ 3 ≤ 4 := by
+      have hq2 : (F / f_end) ^ 2 ≤ 1 := by nlinarith
+      have hq3 : (F / f_end) ^ 3 ≤ 1 := by nlinarith
+      linarith
+    calc (1 - F / f_end) * (1 + F / f_end + (F / f_end) ^ 2 + (F / f_end) ^ 3)
+        ≤ (ε / f_end) * 4 := mul_le_mul h1q hsum4 hsum4_nn (by linarith)
+      _ = 4 * ε / f_end := by ring
   have hsqrt_le : Real.sqrt (1 - (F / f_end) ^ 4) ≤ Real.sqrt (4 * ε / f_end) :=
     Real.sqrt_le_sqrt h1mF4
   have hlip := g_sbc_lipschitz_3520 F f_end hF0 hF_le hf1
@@ -444,7 +468,8 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
             have ht := thm1_single_bit_coherence_bound (P i) (hPH i) (hP2 i) (hP5 i)
             linarith [ht.2.2.1, ht.2.2.2.2.1]
       _ = 22 * (∑ i : ι, wt i) + 80 * ∑ i : ι, wt i * E_ham 1 (P i) := by
-            simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]; ring
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+            exact Finset.sum_congr rfl fun i _ => by ring
       _ = 22 + 80 * ∑ i : ι, wt i * E_ham 1 (P i) := by rw [hwt_sum, mul_one]
   have h48_bound : (∀ i, B_trans (P i) = 0) →
       ∑ i : ι, wt i * Psi_sbc (P i) ≤ 22 + 48 * ∑ i : ι, wt i * E_ham 1 (P i) := by
@@ -455,7 +480,8 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
             have ht := thm1_single_bit_coherence_bound (P i) (hPH i) (hP2 i) (hP5 i)
             linarith [ht.2.2.1, ht.2.2.2.2.2 (hB0 i)]
       _ = 22 * (∑ i : ι, wt i) + 48 * ∑ i : ι, wt i * E_ham 1 (P i) := by
-            simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]; ring
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+            exact Finset.sum_congr rfl fun i _ => by ring
       _ = 22 + 48 * ∑ i : ι, wt i * E_ham 1 (P i) := by rw [hwt_sum, mul_one]
   refine ⟨hmain_psi, ?_, ?_⟩
   · intro hε1
@@ -468,7 +494,7 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
         div_le_div_of_nonneg_left (by norm_num) (by norm_num) (le_of_lt hf74)
       linarith [show 4 * ((1 : ℝ) / 10 ^ 6) / (74 / 100) ≤ ((2326 : ℝ) / 10 ^ 6) ^ 2 by norm_num]
     have hLgt : (2666138 : ℝ) / 10 ^ 5 < L_sbc := hep.2.2.2.2.1
-    rw [hε1] at hmain_psi
+    rw [hε1] at hmain_psi hsqrt1
     have hpsi1 : (2461098 : ℝ) / 10 ^ 5 < ∑ i : ι, wt i * Psi_sbc (P i) := by linarith
     exact ⟨by linarith, fun hB0 => by linarith [h48_bound hB0], by linarith⟩
   · intro hε5
@@ -481,7 +507,7 @@ theorem finite_fidelity_coherence_thresholds_and_cor2 {ι : Type*} [Fintype ι]
         div_le_div_of_nonneg_left (by norm_num) (by norm_num) (le_of_lt hf74)
       linarith [show 4 * ((5 : ℝ) / 10 ^ 6) / (74 / 100) ≤ ((52 : ℝ) / 10 ^ 4) ^ 2 by norm_num]
     have hLgt : (2666138 : ℝ) / 10 ^ 5 < L_sbc := hep.2.2.2.2.1
-    rw [hε5] at hmain_psi
+    rw [hε5] at hmain_psi hsqrt5
     have hpsi5 : (2206778 : ℝ) / 10 ^ 5 < ∑ i : ι, wt i * Psi_sbc (P i) := by linarith
     refine ⟨hpsi5, by linarith, fun hB0 => by linarith [h48_bound hB0], ?_⟩
     intro hall22

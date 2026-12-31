@@ -1,0 +1,3 @@
+# Anisotropic product-torus positivity certificates (R405 + independent audit)
+[Paper](paper.pdf) · [Audit](AUDIT.md) · [Priority](PRIORITY.md). Explicit twisted torus representation, exact product spectral duals for X=55,145,445,745,895,1537. Five new residuals over protected R404+dot baseline, 4672/4819 certified and 147 remaining. E/89 parent unchanged, not Lean-formalized or the general SIC cyclicity theorem.
+Run `python verify_round405.py` (original five vectors) and `python verify_independent.py` (all six, different modular generator and 10^23 exact brackets). Fixed original residual list and updated list supplied.

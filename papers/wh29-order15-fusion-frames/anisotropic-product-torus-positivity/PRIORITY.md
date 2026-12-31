@@ -1,0 +1,2 @@
+# Priority
+Parent R404+dot da353b9957497962b9de68bb523e739376949cd3. Gurevich–Hadani finite oscillator transform and standard Weil representation character theory are background; twisted torus multiplicities not claimed original. Targeted SIC/torus positivity search did not find these explicit qualifying modulus exclusions. Priority provisional; scoped new application, not a claim to solve SIC or general odd cyclicity.

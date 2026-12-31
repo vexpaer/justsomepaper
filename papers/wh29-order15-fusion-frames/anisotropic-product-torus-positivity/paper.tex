@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Anisotropic Product-Torus Positivity Certificates Beyond $\sqrt3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a product-torus spectral positivity test for the trivial-eigenphase regular order-three mixed-split kernels of the preceding odd-twin WH-SIC reduction. An explicit twisted torus normalization avoids a character sign error. Rational dual vectors, with exact trigonometric bounds, exclude six anisotropic squarefree moduli without any dimension cutoff, including five actual residual splits of the preceding public census. General odd-order cyclicity and SIC existence remain open.
+\end{abstract}
+\section{Local torus normalization}
+For an odd prime $p\equiv2\pmod3$, let $F^2+F+I=0$ be a regular order-three symplectic matrix, $Q(u)=\omega(u,Fu)/6$, and $\zeta=e^{2\pi i/p}$. Use $D_uD_v=\zeta^{\omega(u,v)/2}D_{u+v}$. The quadratic form is anisotropic of discriminant square class $-3$. In symplectic coordinates we identify the centralizer with the norm-one torus $T\subset\mathbb F_{p^2}^\times$, $|T|=p+1$, using the standard $F$; any regular order-three matrix is conjugate to it by an $\mathrm{SL}_2$ matrix, since the norm map of its nonsplit centralizer in $\mathrm{GL}_2$ is surjective. Parametrize nonidentity elements by $M_k=(k-\sqrt{-3})/(k+\sqrt{-3})$, $k\in\mathbb F_p$, where $M_1=F$.
+
+The constant $-1$ trace on the nonidentity torus elements does \emph{not} apply to the ordinary Weil representation: its missing character on a nonsplit torus is the quadratic character. We instead directly construct the twisted torus representation
+\[
+ W_k=-p^{-1}\sum_u\zeta^{kQ(u)}D_u^\dagger,\qquad W(I)=I .
+\]
+In particular $W_1$ is the canonical order-three lift $U$, with trace $-1$, by the Weyl formula in the preceding manuscripts.
+\begin{theorem}
+$W(M_k)=W_k$ is a linear unitary torus representation, with every nontrivial character occurring once. Its restriction to $\langle F\rangle$ is the original order-three representation.
+\end{theorem}
+\begin{proof}
+For $a+b\ne0$, the Weyl coefficient of the product is a sum with exponent
+$aQ(v)+bQ(u-v)+\omega(v,u)/2$. By $B_Q((I+2F)u,v)=\omega(u,v)/2$, complete the square using the shift $(bI+I+2F)u/(a+b)$. The invariant quadratic norm of $bI+I+2F$ is $b^2+3$, so the constant exponent is $(ab-3)Q(u)/(a+b)$. The nondegenerate binary Gauss sum is $-p$, giving $W_aW_b=W_{(ab-3)/(a+b)}$. If $a+b=0$, the exponent is linear in $v$; it is zero for $u=0$ and nonzero for $u\ne0$ because $(bI+I+2F)$ is invertible by anisotropy. Orthogonality then gives $W_aW_{-a}=I$. Since $W_{-a}=W_a^\dagger$, the operators are unitary. This is the multiplication law of the displayed Cayley torus. Their trace is $-1$ for each nonidentity element, and $p$ at identity. Character orthogonality proves the spectrum claim.
+\end{proof}
+ Choose generator $g$ with $g^{(p+1)/3}=M_1$, and $M_k=g^{d_k}$. The labels $j=1,\dots,p$ correspond to eigenvalues $e^{2\pi i j/(p+1)}$ of $W(g)$; $U$ has eigenphase $\omega_3^j$. For $q\in\mathbb F_p$, each nonzero $Q$-fiber has size $p+1$ and is a torus orbit; the zero fiber is just zero. The orbit sum $B_q=\sum_{Q(u)=q}D_u^\dagger$ commutes with this representation. One can see covariance directly from the Weyl expansion ($W_k$ is a lift of $M_k$), or note the $p$ nonidentity Weyl-symbol functions are constant on fibers and span the $p$-dimensional algebra of fiber-constant Weyl symbols: their Fourier transform is invertible, including the zero fiber. Consequently each $B_q$ is a linear combination of the commuting $W_k$. Taking the character projector gives exact real eigenvalues
+\[
+ \lambda_j(0)=1,\qquad
+ \lambda_j(q)=-\sum_{k=0}^{p-1}\cos\left(2\pi\left(\frac{j d_k}{p+1}-\frac{kq}{p}\right)\right)\quad(q\ne0).
+\]
+The sign and labels here use the twisted torus, not the ordinary untwisted Weil labels.
+
+\section{Product positivity and exact exclusion}
+Let the active factor $X=\prod_i p_i$ be squarefree anisotropic, with all primes $p_i\equiv2\pmod3$. In the qualifying regime of the parent mixed-split reduction the residual state $\rho$ has trace one, $|\mathrm{Tr}(\rho D_u)|\le1/m$ for $u\ne0$, and is supported on the unit eigenspace of $U_X$. This follows from the preceding cubic-phase exclusion of other phases. Chinese remainder factorization (absorbing the local invertible phase multipliers into $q_i$) gives the joint eigenlabels $1\le j_i\le p_i$, $\sum_i j_i\equiv0\pmod3$. An orbit tuple $q$ has size $N(q)=\prod_i N_{p_i}(q_i)$ where $N_p(0)=1,N_p(q\ne0)=p+1$.
+\begin{theorem}
+For an integer dual vector $y_q$ on nonzero orbit tuples and integer $S>0$, suppose
+\[
+ \sum_{q\ne0} y_q\prod_i\lambda_{j_i}^{(p_i)}(q_i)\ge S
+\]
+for every admissible joint label. Set $N_y=\sum |y_q|N(q)$. Then $N_y<mS$ excludes the kernel. If $3N_y^2<X^2S^2$, the exclusion is universal over the qualifying near-balanced regime $X/m<\sqrt3$.
+\end{theorem}
+\begin{proof}
+The dual orbit-sum operator divided by $S$ dominates the identity on the supported eigenspace; the expectation in $\rho$ is at least one and at most $N_y/(mS)$ by the modulus bound. The final assertion follows immediately from $N_y/S<X/\sqrt3<m$.
+\end{proof}
+R405 provides the first five vectors with $S=10^5$. A sixth vector comes from numerical linear-programming proposals with rational rounding ($S=10^6$), verified independently with exact integer trigonometric enclosures at scale $10^{23}$. Machin's formula and alternating arctangent brackets give rational bounds on $\pi$. Exact quadrant reduction, interval multiplication, and the alternating cosine remainder bound give the full eigenvalue test for every joint label. The second replay chooses a different oriented torus generator where available, verifies every modular Cayley multiplication and uses independent cosine recurrences. No floating-point linear program or approximate eigenvalue is used for proof.
+\[
+\begin{array}{c|r|r|c}
+X & \dim V_0 & \text{nonzero dual entries} & XS/N_y\ \text{(lower rounded)}\\\hline
+55&19&19&1.736390\\
+145&49&49&1.757128\\
+445&149&149&1.770374\\
+745&249&248&1.772201\\
+895&299&299&1.768453\\
+1537&513&513&1.785363
+\end{array}
+\]
+All exceed $\sqrt3$. The fixed R404+dot public baseline had 4667/4819 eligible splits certified through $m=20000$. Modulus 55 was already excluded there; the other five remove five actual residuals, giving 4672/4819 and 147 remaining. The new certificates apply to all admissible $m$, irrespective of the finite census. The finite residue list is supplied; larger products, split primes and prime powers are not solved by this finite certificate collection.
+
+\paragraph{Provenance and scope.}
+Gemini1 R405 proposed the five torus duals, independently verified by dot with corrected twist and product law, and dot supplied an additional rational dual at 1537. The finite Weil character and oscillator transform background are standard (Gurevich--Hadani, \emph{On the diagonalization of the discrete Fourier transform}, Appl. Comput. Harmon. Anal. 27 (2009), and the finite harmonic oscillator work). The new contribution is the exact positivity certificates in the stipulated mixed-split SIC regime. No claim of general odd-order cyclicity, SIC existence, Lean verification or external review. AI assistance used.
+\end{document}

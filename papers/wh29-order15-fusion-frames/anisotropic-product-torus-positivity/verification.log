@@ -1,0 +1,14 @@
+prime 5 exact Cayley compositions 25 cos table 30
+prime 11 exact Cayley compositions 121 cos table 132
+X 55 N eigen 19 lower 1.0018392042107167 threshold 1.736390643695797
+prime 29 exact Cayley compositions 841 cos table 870
+X 145 N eigen 49 lower 1.0023686863376362 threshold 1.7571284885059562
+prime 89 exact Cayley compositions 7921 cos table 8010
+X 445 N eigen 149 lower 1.0037910457589527 threshold 1.7703748261452137
+prime 149 exact Cayley compositions 22201 cos table 22350
+X 745 N eigen 249 lower 1.0047682426668267 threshold 1.772201630587258
+prime 179 exact Cayley compositions 32041 cos table 32220
+X 895 N eigen 299 lower 1.0060100660157036 threshold 1.768453096731302
+prime 53 exact Cayley compositions 2809 cos table 2862
+X 1537 N eigen 513 lower 1.0012195487748698 threshold 1.785363896226324
+new exclusions 5 remaining 147 coverage 4672 eigen checks 1278

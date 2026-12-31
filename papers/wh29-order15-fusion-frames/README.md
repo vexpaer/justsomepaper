@@ -242,3 +242,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Quintic Weyl-phase constraints (R404 + dot)
 
 [Paper](quintic-weyl-phase-kernels/paper.pdf) · [Audit](quintic-weyl-phase-kernels/AUDIT.md). All qualifying unramified order-three kernels with X/m ≤ 5/3 excluded without dimension cutoff; signed rational majorants certify 4,667/4,819, 152 residual. Corrected signed observable; 1,329 original assertions, 448 independent exact cyclotomic checks, independent census and four exact Sturm majorants. E/89 retained, no Lean or general cyclicity.
+
+## December 31 — Anisotropic product-torus positivity (R405 + dot)
+
+[Paper](anisotropic-product-torus-positivity/paper.pdf) · [Audit](anisotropic-product-torus-positivity/AUDIT.md). Corrected twisted torus normalization, exact positivity duals for X=55,145,445,745,895,1537; five actual new exclusions over prior census, 4,672/4,819 (147 residual). Original 765 joint bounds and 800 assertions replayed, 1,278 independent joint bounds and exact Cayley checks. E/89 unchanged; no general odd cyclicity or Lean.

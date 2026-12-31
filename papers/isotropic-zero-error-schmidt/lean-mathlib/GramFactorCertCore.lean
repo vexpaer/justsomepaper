@@ -123,8 +123,7 @@ lemma indVec_suppOfG2 {n : ℕ} (u : G2 n) : indVec (suppOfG2 u) = u := by
 
 lemma suppOfG2_indVec {n : ℕ} (U : Finset (Fin n)) : suppOfG2 (indVec U) = U := by
   ext i
-  simp only [suppOfG2, indVec, Finset.mem_filter, Finset.mem_univ, true_and]
-  by_cases h : i ∈ U <;> simp [h]
+  by_cases h : i ∈ U <;> simp [suppOfG2, indVec, h]
 
 lemma indVec_empty {n : ℕ} : indVec (∅ : Finset (Fin n)) = 0 := by
   ext i; simp [indVec]
@@ -335,14 +334,18 @@ lemma evalTree_swapTree {α : Type*} :
     have htail : (fun i => (a + evalBits (.cons b bs)) i.succ) = (fun i => a i.succ) + evalBits bs := by
       ext i; simp [evalBits]
     cases b <;> rcases zmod2_eq_zero_or_one (a 0) with ha | ha
-    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte, ha]
-      rw [add_zero, htail]; exact evalTree_swapTree bs l _
-    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte, ha, one_ne_zero]
-      rw [add_zero, htail]; exact evalTree_swapTree bs r _
-    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte, ha, zero_add]
+    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte,
+        Fin.cons_zero, ha, add_zero]
+      rw [htail]; exact evalTree_swapTree bs l _
+    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte,
+        Fin.cons_zero, ha, add_zero, one_ne_zero]
       rw [htail]; exact evalTree_swapTree bs r _
-    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte, ha, one_ne_zero]
-      rw [h11, if_pos rfl, htail]; exact evalTree_swapTree bs l _
+    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte,
+        Fin.cons_zero, ha, zero_add, one_ne_zero]
+      rw [htail]; exact evalTree_swapTree bs r _
+    · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte,
+        Fin.cons_zero, ha, h11]
+      rw [htail]; exact evalTree_swapTree bs l _
 
 /-- Pure-integer Fast Walsh-Hadamard Transform on `BinTree ℤ n`. -/
 def fwhtTree : {n : ℕ} → BinTree ℤ n → BinTree ℤ n
@@ -489,12 +492,12 @@ private lemma card_inter_pauliSupp_cons {n : ℕ} (U : Finset (Fin (n + 1)))
   · have hmem : (0 : Fin (n + 1)) ∈ S := h0mem.mpr h0
     have hcard := Finset.card_erase_add_one hmem
     rw [hmap, Finset.card_map] at hcard
-    rw [if_pos h0]
+    simp only [h0, ↓reduceIte]
     omega
   · have hmem : (0 : Fin (n + 1)) ∉ S := mt h0mem.mp h0
     have herase : S.erase 0 = S := Finset.erase_eq_of_notMem hmem
     rw [herase] at hmap
-    rw [hmap, Finset.card_map, if_neg h0, zero_add]
+    rw [hmap, Finset.card_map]; simp only [h0, ↓reduceIte, zero_add]
 
 lemma evalTree_fwht_orCollapse : {n : ℕ} → (bs : Bits n) → (t : BinTree ℤ n) → (U : Finset (Fin n)) →
     ((evalTree (fwhtTree (orCollapse bs t)) (indVec U) : ℤ) : ℝ) =
@@ -556,7 +559,7 @@ lemma evalTree_fwht_orCollapse : {n : ℕ} → (bs : Bits n) → (t : BinTree �
         have hind' : (fun i : Fin n => if i.succ ∈ U then (1 : ZMod 2) else 0) = indVec U' := hind_succ
         rw [hind', hlr, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun z _ => ?_
-        simp only [zero_add]; ring
+        ring
 
 /-- Structural recursion sum over all `Bits m` producing a `BinTree ℤ n`. -/
 def sumOverBits {n : ℕ} : {m : ℕ} → (Bits m → BinTree ℤ n) → BinTree ℤ n
@@ -721,8 +724,7 @@ theorem cardSumsTree_eq : {n : ℕ} → (t : BinTree ℤ n) → (c : ℕ) →
     have hsplit : ∑ U ∈ S, ((evalTree (.node l r) (indVec U) : ℤ) : ℝ) =
         (∑ U ∈ S0, ((evalTree (.node l r) (indVec U) : ℤ) : ℝ)) +
         (∑ U ∈ S1, ((evalTree (.node l r) (indVec U) : ℤ) : ℝ)) := by
-      rw [add_comm]
-      exact (Finset.sum_filter_add_sum_filter_not S (fun U => (0 : Fin (n + 1)) ∈ U) _).symm
+      exact (Finset.sum_filter_add_sum_filter_not S (fun U => (0 : Fin (n + 1)) ∈ U) _).symm.trans (add_comm _ _)
     rw [hsplit]
     let emb : Fin n ↪ Fin (n + 1) := ⟨Fin.succ, Fin.succ_injective n⟩
     have hS0 : ((cardSumsTree l).getD c 0 : ℝ) =
@@ -751,7 +753,7 @@ theorem cardSumsTree_eq : {n : ℕ} → (t : BinTree ℤ n) → (c : ℕ) →
         have h0 : (0 : Fin (n + 1)) ∉ V.map emb := by
           simp [emb]
         simp only [evalTree, indVec, h0, ↓reduceIte]
-        congr 2; ext i; simp [emb]
+        congr 2; ext i; simp [emb, indVec]
     have hS1 : (((0 :: cardSumsTree r).getD c 0 : ℤ) : ℝ) =
         ∑ U ∈ S1, ((evalTree (.node l r) (indVec U) : ℤ) : ℝ) := by
       cases c with
@@ -768,7 +770,7 @@ theorem cardSumsTree_eq : {n : ℕ} → (t : BinTree ℤ n) → (c : ℕ) →
         · intro V hV
           simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hV
           have h0 : (0 : Fin (n + 1)) ∉ V.map emb := by simp [emb]
-          simp only [S1, S, Finset.mem_filter, Finset.mem_univ, true_and,
+          simp only [S1, S, Finset.mem_filter, Finset.mem_univ,
             Finset.card_insert_of_notMem h0, Finset.card_map, hV, Finset.mem_insert_self, and_self]
         · intro V1 _ V2 _ h
           have h01 : (0 : Fin (n + 1)) ∉ V1.map emb := by simp [emb]
@@ -792,7 +794,7 @@ theorem cardSumsTree_eq : {n : ℕ} → (t : BinTree ℤ n) → (c : ℕ) →
           omega
         · intro V _
           simp only [evalTree, indVec, Finset.mem_insert_self, ↓reduceIte, one_ne_zero]
-          congr 2; ext i; simp [emb]
+          congr 2; ext i; simp [emb, indVec]
     rw [hS0, hS1]
 
 private lemma card_perm_map_eq {n : ℕ} (U V : Finset (Fin n)) (hcard : V.card = U.card) :
@@ -881,10 +883,12 @@ private lemma card_perm_map_eq {n : ℕ} (U V : Finset (Fin n)) (hcard : V.card 
       right_inv := fun ⟨p1, p2⟩ => by
         ext ⟨i, hi⟩
         · simp only [Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
+          change (Equiv.sumCompl (· ∈ U)) ((Equiv.sumCongr p1 p2) ((Equiv.sumCompl (· ∈ U)).symm i)) = (p1 ⟨i, hi⟩).val
           have h1 : (Equiv.sumCompl (· ∈ U)).symm i = Sum.inl ⟨i, hi⟩ := by
             apply (Equiv.sumCompl (· ∈ U)).injective; simp
           rw [h1]; simp
         · simp only [Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
+          change (Equiv.sumCompl (· ∈ U)) ((Equiv.sumCongr p1 p2) ((Equiv.sumCompl (· ∈ U)).symm i)) = (p2 ⟨i, hi⟩).val
           have h1 : (Equiv.sumCompl (· ∈ U)).symm i = Sum.inr ⟨i, hi⟩ := by
             apply (Equiv.sumCompl (· ∈ U)).injective; simp
           rw [h1]; simp }
@@ -963,8 +967,11 @@ lemma neumannCellCeil_bound (M_V Q_err : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
   have hdiff : (if isDiag then (1 : ℝ) else 0) - (dotVC : ℝ) / ((M_V : ℝ) * (cDen : ℝ)) =
       (resZ : ℝ) / ((M_V : ℝ) * (cDen : ℝ)) := by
     have hdR_ne : (M_V : ℝ) * (cDen : ℝ) ≠ 0 := ne_of_gt hdR_pos
-    cases isDiag <;> simp only [resZ, dZ, Bool.false_eq_true, ↓reduceIte, Int.cast_sub,
-      Int.cast_mul, Int.cast_natCast, Int.cast_zero] <;> (field_simp [hdR_ne]; ring)
+    cases isDiag
+    · simp only [resZ, dZ, Bool.false_eq_true, ↓reduceIte, Int.cast_sub,
+        Int.cast_mul, Int.cast_natCast, Int.cast_zero]; ring
+    · simp only [resZ, dZ, ↓reduceIte, Int.cast_sub,
+        Int.cast_mul, Int.cast_natCast, Int.cast_zero]; field_simp [hdR_ne]
   rw [hdiff, abs_div, abs_of_pos hdR_pos, div_le_div_iff₀ hdR_pos hQR_pos]
   have hdNat_pos : 0 < dZ.toNat := by omega
   have hnat := le_mul_ceilDivNat (Q_err * resZ.natAbs) dZ.toNat hdNat_pos
@@ -972,7 +979,7 @@ lemma neumannCellCeil_bound (M_V Q_err : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
     exact_mod_cast hnat
   have hd_cast : (dZ.toNat : ℝ) = (M_V : ℝ) * (cDen : ℝ) := by
     have h1 : (dZ.toNat : ℤ) = dZ := Int.toNat_of_nonneg (le_of_lt hdZ_pos)
-    calc (dZ.toNat : ℝ) = ((dZ.toNat : ℤ) : ℝ) := by simp
+    calc (dZ.toNat : ℝ) = ((dZ.toNat : ℤ) : ℝ) := (Int.cast_natCast dZ.toNat).symm
       _ = (dZ : ℝ) := by exact_mod_cast h1
       _ = (M_V : ℝ) * (cDen : ℝ) := by simp [dZ]
   have habs_cast : (resZ.natAbs : ℝ) = |(resZ : ℝ)| := by
@@ -1018,7 +1025,7 @@ private lemma rowErrTree_bound {n : ℕ} (M_V Q_err : ℕ) (vRow : BinTree ℤ n
     have hL := rowErrTree_bound M_V Q_err vRow hMV hQ bs (isDiag && !b) cl dl hDenL
     have hR := rowErrTree_bound M_V Q_err vRow hMV hQ bs (isDiag && b) cr dr hDenR
     have hConsEq : ∀ (x y : ZMod 2) (u v : G2 m),
-        (Fin.cons x u = Fin.cons y v) ↔ x = y ∧ u = v := fun x y u v => by
+        ((Fin.cons x u : G2 (m + 1)) = (Fin.cons y v : G2 (m + 1))) ↔ x = y ∧ u = v := fun x y u v => by
       constructor
       · intro h
         exact ⟨by simpa using congr_fun h 0, funext fun i => by simpa using congr_fun h i.succ⟩
@@ -1302,7 +1309,8 @@ theorem gramFactor_box_isSchmidtNumberLe_five {n m : ℕ}
         split_ifs with h
         · rw [h]
         · simp
-      rw [Finset.sum_congr rfl (fun p _ => hite p), Finset.sum_ite_eq, if_pos (Finset.mem_univ _)]
+      rw [Finset.sum_congr rfl (fun p _ => hite p), Finset.sum_ite_eq]
+      simp only [Finset.mem_univ, ↓reduceIte]
       have hCentry : C (indVec U) j =
           gramWalshMoment (XPair (evalTree pivK j, evalTree pivP j) *
             (XPair (evalTree pivK j, evalTree pivP j))ᵀ) U := by
@@ -1324,6 +1332,23 @@ theorem gramFactor_box_isSchmidtNumberLe_five {n m : ℕ}
   rw [Fintype.sum_equiv eIdx _ (fun p => wPair p * gramWalshMoment (XPair p * (XPair p)ᵀ) U)
     (fun _ => rfl)]
   exact hwalsh_pair U
+
+private lemma finset_prod_le_prod_of_nonneg {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.prod_insert ha]
+    have hf0 : 0 ≤ f a := h0 a (Finset.mem_insert_self a s)
+    have hfg : f a ≤ g a := h1 a (Finset.mem_insert_self a s)
+    have hp0 : 0 ≤ ∏ i ∈ s, f i :=
+      Finset.prod_nonneg fun i hi => h0 i (Finset.mem_insert_of_mem hi)
+    have hpg : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
+      ih (fun i hi => h0 i (Finset.mem_insert_of_mem hi))
+         (fun i hi => h1 i (Finset.mem_insert_of_mem hi))
+    exact mul_le_mul hfg hpg hp0 (le_trans hf0 hfg)
 
 /-- Full box theorem combining exact Schmidt number 5 (`IsSchmidtNumberLe 5 ∧ ¬ IsSchmidtNumberLe 4`)
 and unconditional factor-width `> 5` obstruction (`¬ HasFactorWidthLe 5 (coherenceKernel ...)`),
@@ -1357,8 +1382,9 @@ theorem gramFactor_box_exact_five_and_fw_gt_five {n : ℕ}
         have hconst : (2 * (f - ε)) ^ n = ∏ _i : Fin n, (2 * (f - ε)) := by
           simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
         rw [hconst]
-        exact Finset.prod_le_prod (fun _ _ => by linarith) (fun i _ =>
-          le_trans (by linarith [(abs_le.mp (hF i)).1]) (le_max_right 1 (2 * F i)))
+        exact finset_prod_le_prod_of_nonneg Finset.univ (fun _ => 2 * (f - ε)) (fun i => max 1 (2 * F i))
+          (fun _ _ => by linarith)
+          (fun i _ => le_trans (by linarith [(abs_le.mp (hF i)).1]) (le_max_right 1 (2 * F i)))
       linarith
     · intro hfw
       have hmono := coherenceKernel_dephasing_mono_fw (fun _ : Fin n => r_old)
@@ -1373,7 +1399,8 @@ theorem gramFactor_box_exact_five_and_fw_gt_five {n : ℕ}
       have hconst : (2 * F) ^ n = ∏ _i : Fin n, (2 * F) := by
         simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       rw [hconst]
-      exact Finset.prod_le_prod (fun _ _ => by linarith) (fun _ _ => le_max_right 1 (2 * F))
+      exact finset_prod_le_prod_of_nonneg Finset.univ (fun _ => 2 * F) (fun _ => max 1 (2 * F))
+        (fun _ _ => by linarith) (fun _ _ => le_max_right 1 (2 * F))
     exact le_trans hprod_ge hlb'
 
 end IsotropicZeroErrorSchmidt.GramFactorCertCore

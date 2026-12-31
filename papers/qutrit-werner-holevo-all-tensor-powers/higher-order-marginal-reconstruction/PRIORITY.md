@@ -1,0 +1,3 @@
+# Priority and scope
+
+Builds on the prior all-input equality classification and affine geometry at fixed commits b7dfa589aaad958d750a50662f99ca370f9306a0 and fde1e36260e9b5824119a6b949cddd430df1269c. Classical subset modules, invariant theory and matching-law techniques are not novelty claims. The new scoped increment is the exact all-order rank, explicit reconstruction threshold and kernel witnesses for this independently twirled equality face. A targeted search on Werner–Holevo channel tensor-power equality, matching laws and marginal recovery did not locate an identical result; this is not exhaustive priority certification. No new O-level project, no assertion of a general channel norm theorem, and no characterization of untwirled optima.

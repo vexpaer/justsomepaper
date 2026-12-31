@@ -27,3 +27,6 @@ Targeted web searches of the all-copy qutrit maximum output infinity norm and an
 
 
 [Exact twirled equality-face affine geometry](twirled-face-affine-geometry/PRIORITY.md): uses the prior equality classification and classical orthogonal invariant theory and matching-polytope theory. New affine geometry and reconstruction consequences; no external priority certification.
+
+
+[Higher-order marginal reconstruction](higher-order-marginal-reconstruction/PRIORITY.md): new exact all-order rank and distinguishability results in the established twirled equality face. Classical module decomposition and prior equality theorem credited; targeted search only.

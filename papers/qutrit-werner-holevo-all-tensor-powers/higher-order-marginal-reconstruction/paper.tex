@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact higher-order marginal reconstruction of the\\Werner--Holevo optimal twirled separable face}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the qutrit Werner--Holevo equality face, we determine the affine dimension of the image under all marginals of order at most $t$, for every tensor length $n$ and every $t$. At even length $n=2m$ the linear rank is the sum of $\binom nj-\binom n{j-1}$ over even $j\le\min(t,m)$; at odd length $n=2m+1$ it is $\binom n{\min(t,m)}$. Thus the exact reconstruction threshold is $2\lfloor m/2\rfloor$ for even length and $m$ for odd length. All relative-interior fibers have the corresponding explicit dimension. The proof uses the balanced-subset module and explicit alternating matching-law differences to certify every rank increment. The result concerns only the independently twirled optimal face.
+\end{abstract}
+\section{Statement}
+Let $Q=(2e_+\otimes e_++e_-\otimes e_-)/3$ and $w=(e_++e_-)/2$. By the earlier equality theorem and affine-hull computation \cite{wang,affine}, the independently twirled optimal separable face is affinely identified with $\mathcal P_n$, the convex hull of sign laws obtained by placing $Q$ on the edges of every perfect matching (even $n$), or by placing $Q$ on near-perfect matching edges and $w$ at the unique unmatched site (odd $n$). Denote its complex linear span by $L_n$. For $S\subseteq[n]$ put $p_S=\Pr(s_i=-\ \forall i\in S)$, allowing $p_\varnothing=1$. The moments of orders at most $t$ are equivalent, by inclusion-exclusion, to all marginals of orders at most $t$. Let $M_t$ denote this linear moment map, with $0\le t\le n$.
+\begin{theorem}\label{main}
+Set $m=\lfloor n/2\rfloor$, and $\binom n{-1}=0$. Then
+\[
+ r(n,t):=\operatorname{rank}(M_t|_{L_n})=
+ \begin{cases}
+ \displaystyle\sum_{\substack{0\le j\le\min(t,m)\\j\ \mathrm{even}}}
+ (\binom nj-\binom n{j-1}),&n=2m,\\[3pt]
+ \displaystyle\binom n{\min(t,m)},&n=2m+1.
+ \end{cases}
+\]
+The marginal image has affine dimension $r(n,t)-1$. For every point in its relative interior, the fiber has affine dimension $\dim L_n-r(n,t)$. The least $t$ for which the marginals identify every law in $\mathcal P_n$ is $2\lfloor m/2\rfloor$ for even $n$, and $m$ for odd $n$. Below this threshold there are explicit distinct mixtures of matching laws with identical marginals of all orders up to $t$.
+\end{theorem}
+\section{An elementary subset-module lemma}
+For a set of $n$ sites, let $B_r$ be the complex permutation module with orthonormal basis all $r$-subsets. The up operator $U:B_r\to B_{r+1}$ sends a subset to the sum of all its one-element extensions, and $D$ denotes its adjoint down operator. Directly comparing additions and deletions yields $(DU-UD)|_{B_r}=(n-2r)I$. Thus $\|Ux\|^2=\|Dx\|^2+(n-2r)\|x\|^2$, so $U$ is injective for $r<n/2$.
+\begin{lemma}\label{module}
+For $m=\lfloor n/2\rfloor$, $B_m$ is the multiplicity-free orthogonal sum of pairwise inequivalent irreducible modules $H_j$, $0\le j\le m$, with $\dim H_j=\binom nj-\binom n{j-1}$. The module $B_r$ for $r\le m$ is equivalent to $\bigoplus_{j=0}^r H_j$. When $n=2m$, complement exchange acts on $H_j$ by $(-1)^j$.
+\end{lemma}
+\begin{proof}
+In $B_m$, the subspace $F_j=U^{m-j}(B_j)$ has dimension $\binom nj$ by injectivity and consists of the span of functions $1_{J\subset S}$, $|J|=j$, on $m$-subsets $S$. These subspaces form a nested flag, with $F_{-1}=0$, and $F_m=B_m$. Let $H_j=F_j\ominus F_{j-1}$. All are nonzero invariant subspaces. The commuting algebra of the $S_n$ action on $B_m$ has dimension $m+1$: its matrix entries must be constant on simultaneous permutation orbits of pairs of $m$-subsets, exactly the $m+1$ possible intersection sizes. The orthogonal projections onto the $m+1$ nonzero $H_j$ already account for this dimension. Any further invariant splitting yields an extra projection, and any isomorphism between two distinct $H_j$ yields an extra off-diagonal intertwiner, both impossible. This proves irreducibility and multiplicity-freeness. Injectivity of $U^{m-r}$ identifies $B_r$ with $F_r$.
+ 
+For even $n$, exchange of complements sends $1_{J\subset S}$ to $1_{J\cap S=\varnothing}=\sum_{I\subseteq J}(-1)^{|I|}1_{I\subset S}$. Modulo $F_{j-1}$ only the term $I=J$ remains. Exchange is a unitary involution preserving the flag, hence on $H_j$ it acts by $(-1)^j$ exactly.
+\end{proof}
+\section{Upper bounds from the equality span}
+The split-metric change of local basis from \cite{affine} turns $Q$ into $u\otimes v+v\otimes u$. Orthogonal invariant theory \cite{brauer} identifies $L_{2m}$ with the subspace of $B_m$ fixed by exchanging every $u$ and $v$, i.e. complement exchange. By Lemma~\ref{module}, it contains exactly the irreducibles $H_j$ with even $j$.
+ 
+For odd $n=2m+1$, use the affine-hull proof of \cite{affine}: adjoin one dummy site, then contract its even matching tensor by $\ell=(3/4,3/2)$. The map is an equivariant isomorphism of spans for permutations of the $n$ genuine sites. In split coordinates, both evaluations of the transformed $\ell$ on $u,v$ are nonzero. The two weight sectors of the result have respectively $m$ and $m+1$ copies of $u$ among genuine sites; simultaneous complement invariance of the original tensor identifies their coefficients before contraction by nonzero scalar factors. Projecting onto the $m$-subset sector thus gives an equivariant isomorphism of $L_n$ to $B_m$. Consequently all $H_j$ occur once for odd $n$.
+ 
+The moment map is equivariant, with target $\bigoplus_{r=0}^t B_r$. For $t\le m$ this target contains only irreducibles $H_j$ with $j\le t$. Hence by the multiplicity-free decomposition, the rank is bounded above by the corresponding sum of allowed dimensions. For $t>m$ the entire span dimension is an upper bound.
+\section{Every eligible rank increment is genuine}
+Each $H_j$ allowed by the parity rule actually survives. It suffices to exhibit, for each allowed $j>0$, an element of $L_n$ annihilated by $M_{j-1}$ but not by $M_j$. Indeed the image and kernel of each moment map are invariant. Starting with the nonzero mass map on $H_0$, the upper bound limits the new image at order $j$ to $H_j$, since every eligible earlier one has already appeared. A witness of a strict rank increment forces this entire irreducible to appear. The following witnesses are in the real span, so there is no issue of complex positivity.
+ 
+On four sites choose two matchings $(12)(34)$ and $(13)(24)$, with laws $a,b$. Their difference $a-b$ has zero mass and all one-site moments zero, but $p_{\{1,2\}}(a-b)=1/3-1/9=2/9$. For an even allowed $j>0$, use $j/2$ disjoint four-site blocks, taking the tensor product of these differences, and fill remaining sites with a fixed matching law (near-perfect if $n$ is odd). The required $2j$ sites are available because $j\le m$. A moment below order $j$ uses fewer than two sites in some block, and hence vanishes on the product. At order $j$, choosing a differing pair in each block gives $(2/9)^{j/2}\ne0$.
+ 
+For odd $n$ and odd $j>0$, use $(j-1)/2$ four-site difference blocks and one three-site block. In the last block let $c$ be the law with site 1 unmatched and $d$ the law with site 2 unmatched. Then $c-d$ has zero mass and a nonzero first moment at site 1, equal to $1/2-1/3=1/6$. The total $2j+1\le n$ sites fit, and the remaining sites can be paired. The tensor product annihilates all moments below order $j$, but the product of the selected pair moments and one singleton moment equals $(2/9)^{(j-1)/2}/6\ne0$. This proves every required rank increment. There are no increments beyond $m$ because all summands of the source have already survived. For odd lengths the sum telescopes.
+ 
+Each difference witness expands as a signed sum of $2^b$ matching vertices, with half positive and half negative, where $b$ is its number of difference blocks. Normalizing each half gives distinct convex mixtures, not merely formal signed laws. They agree on every marginal of order less than $j$ and differ at order $j$. For any $t$ below the claimed threshold choose the least allowed $j>t$. This verifies the failure of recovery at every subthreshold order by explicit optimal states.
+\section{Affine fibers and scope}
+The mass functional is included in every $M_t$, so the mass-one slice of the image of $L_n$ has dimension $r(n,t)-1$. It is the affine hull of the image polytope, by the affine-hull description in \cite{affine}. The linear kernel has dimension $\dim L_n-r(n,t)$ and lies in the mass-zero space. A linear map carries relative interior onto relative interior; a fiber over a relative-interior image point contains a relative-interior point of the original polytope. A sufficiently small neighborhood along every kernel direction therefore remains in that fiber. Its affine dimension is exactly the kernel dimension. This also proves the asserted minimal reconstruction order, including the degenerate singleton polytopes $n=1,2$.
+ 
+For example $n=8$ has ranks $(1,1,21,21,35)$ at orders $0,1,2,3,4$; $n=9$ has $(1,9,36,84,126)$; $n=10$ has $(1,1,36,36,126,126)$. Independent modular rank checks on the actual matching-law moments at every length $1\le n\le10$ are attached. The representation argument supplies the general proof; modular computations are finite corroboration, not the proof of the rank upper bound. We make no assertions about the untwirled states or a new channel norm result. The classical subset-module and orthogonal invariant constructions are not originality claims; the supplement identifies their precise all-order reconstruction consequences for the earlier equality face. No Lean formalization or external referee verification is asserted.
+\begin{thebibliography}{9}
+\bibitem{wang} X. Wang, \emph{All channel optimizers and the optimal separable face for qutrit Werner--Holevo tensor powers}, \href{https://github.com/vexpaer/justsomepaper/tree/b7dfa589aaad958d750a50662f99ca370f9306a0/papers/qutrit-werner-holevo-all-tensor-powers/all-input-equality-separable-face}{repository supplement}, 2026.
+\bibitem{affine} X. Wang, \emph{Exact affine geometry of the qutrit Werner--Holevo optimal twirled separable face}, \href{https://github.com/vexpaer/justsomepaper/tree/fde1e36260e9b5824119a6b949cddd430df1269c/papers/qutrit-werner-holevo-all-tensor-powers/twirled-face-affine-geometry}{repository supplement}, 2026.
+\bibitem{brauer} G. I. Lehrer and R. B. Zhang, The Brauer category and invariant theory, J. Eur. Math. Soc. 17 (2015), 2311--2351. \href{https://arxiv.org/abs/1207.5889}{arXiv:1207.5889}.
+\end{thebibliography}
+\end{document}

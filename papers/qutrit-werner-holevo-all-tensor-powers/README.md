@@ -28,6 +28,12 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 [Supplement PDF](twirled-face-affine-geometry/paper.pdf) · [Audit](twirled-face-affine-geometry/AUDIT.md). Complete affine hull of the independently twirled optimal separable face: dimensions binom(2m,m)/2−1 and binom(2m+1,m)−1; explicit odd-to-next-even affine isomorphism transports the full face lattice. Low marginals project exactly onto the classical perfect-matching polytope, with sharp reconstruction threshold (even n≤6, odd n≤5) and exact higher-order fiber dimensions. Explicit distinct optimal mixtures at n=8 and n=7 have identical one-/two-site marginals. 8,856 exact checks; standard orthogonal FFT and Edmonds credited. Parent O/92 retained, no new Lean or norm claim.
 
+
+
+## January 1: exact higher-order marginal reconstruction (new, not Lean-formalized)
+
+[Supplement PDF](higher-order-marginal-reconstruction/paper.pdf) · [Audit](higher-order-marginal-reconstruction/AUDIT.md). Exact rank of all t-site-and-lower moments: for n=2m, sum of binom(n,j)−binom(n,j−1) over even j≤min(t,m); for n=2m+1, binom(n,min(t,m)). Subtract one for affine image dimension. Sharp full reconstruction thresholds 2 floor(m/2) and m; exact relative-interior fibers and explicit indistinguishable convex mixtures at every subthreshold order. Self-contained subset-module decomposition and switch witnesses, 35 exact modular ranks and 1,493,358 exact integer moment identities. Prior equality face and classical subset modules credited; not a new norm theorem, no untwirled claim, no new Lean. Parent O/92 retained.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

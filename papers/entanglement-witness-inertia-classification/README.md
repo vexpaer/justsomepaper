@@ -26,3 +26,8 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## January 1: border-rank-two witnesses in arbitrarily many factors
 
 [Supplement PDF](multipartite-border-rank-two-inertia/paper.pdf) · [Audit](multipartite-border-rank-two-inertia/AUDIT.md). Complete discrete border-rank-two witness inertia law for arbitrary numbers of factors and local dimensions. Exact downset image dimension 1+2v−b+τ from the pair graph and triple flag. Three integer budgets via component compression classify all signatures, with closed all-qubit formula and unrestricted-dimension maximum q=0 for r<8, 1 at r=8, 2 at r=9, and 2^s−2s−2 for r≥10, s=floor((r−2)/2). Thus minimum positives grow logarithmically with negatives when factor count is unrestricted. 9,955 modular CP2 Jacobian ranks and 44,510 combinatorial comparisons; actual secant chart rather than Tucker equality. Classical cumulant/toric methods credited. No numerical spectrum, APPT–AS, general higher-rank conclusion or new Lean. Parent O/92 retained.
+
+
+## January 1: border-rank-three minimum inertia and three-qutrit law
+
+[Supplement PDF](multipartite-border-rank-three-inertia/paper.pdf) · [Audit](multipartite-border-rank-three-inertia/AUDIT.md). At border rank three, exact universal first two positive-count rows and all-ambient minimum non-PSD rank 15/16/19 or nonexistence; complete 3×3×3 inertia and explicit rational minimum-rank witnesses. Simplicial moment complexes, exact degree≤k peeling and 5,442 exact modular rank certificates, with algebraic upper bounds. No general higher rows or numerical spectra, APPT–AS, Lean or external review. Provisional O/92 retained.

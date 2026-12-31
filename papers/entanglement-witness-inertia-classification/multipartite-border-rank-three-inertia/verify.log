@@ -1,0 +1,10 @@
+nonzero elimination resultant -302568 point [-8, -3, 5, 0, 0, 6, 2, 6, 2, 8, 8, 3, -6, -1, 2]
+core counts [((3, 8), 1), ((4, 11), 1), ((4, 12), 10), ((4, 13), 6), ((4, 14), 4), ((4, 15), 1), ((4, 16), 1), ((5, 14), 30), ((5, 15), 160), ((5, 16), 351), ((6, 15), 10), ((6, 16), 160)]
+types [('K5-pair', 1), ('full', 712), ('pair-times-star', 10), ('star-times-star', 10), ('tetrahedron', 1), ('tetrahedron-boundary', 1)]
+rank-increasing one-face extensions 100
+3x3x3 ideals 980 modular ranks 2937
+qutrit negative-count upper bounds at r=18,19,20,21 [1, 1, 1, 6]
+explicit four-qubit rank-15 witness eta 1/272747603165184
+explicit three-qutrit rank-19 witness eta 1/2469344201928
+exact modular Jacobian ranks 5442
+PASS

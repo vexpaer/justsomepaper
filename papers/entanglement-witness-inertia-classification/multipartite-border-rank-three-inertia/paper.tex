@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\title{The minimum inertia of multipartite border-rank-three witnesses:\\ a finite simplicial-core theorem}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary finite tensor products, we determine the first two nonzero rows of the negative-versus-positive inertia tradeoff for Hermitian operators nonnegative on tensors of border rank at most three. Four nontrivial factors are necessary and sufficient for a witness with fourteen positive eigenvalues, and at most two negative eigenvalues are possible at either fourteen or fifteen positives. With fifteen positives and one negative, existence is equivalent to a bipartition with both side dimensions at least four. We determine the minimum total non-PSD rank in every ambient tensor product: 15, 16, 19, or nonexistence, and give the complete inertia law for three qutrits. The proof reduces arbitrary product-order ideals to abstract simplicial moment complexes, peels low-incidence vertices exactly, and certifies the remaining finite cores by modular Jacobian minors. Upper dimension bounds are proved algebraically, not inferred from numerical or modular rank deficiencies.
+\end{abstract}
+
+\section{Statement}
+Let $V=\bigotimes_{i=1}^m\C^{d_i}$, $N=\prod_i d_i$, and $X_k$ be the affine closure of tensors that are sums of at most $k$ products. A witness at level $k$ is a Hermitian $W$ with $x^*Wx\geq0$ for $x\in X_k$. Write inertia as $(q,z,r)$: negative, zero, and positive counts. We restrict to $q>0$, since every positive semidefinite inertia is immediate. Factors of dimension one may be deleted. Call a bipartition \emph{large} if each side has product dimension at least four.
+
+\begin{theorem}[Uniform first rows and minimum rank]\label{thm:main}
+At level three, there is no non-PSD witness with $r<14$. Subject always to $r+q\leq N$, the following are exact:
+\[
+\begin{array}{c|c|l}
+r&q&\text{necessary and sufficient condition}\\\hline
+14&1,2&\text{at least four nontrivial factors}\\
+15&1&\text{a large bipartition}\\
+15&2&\text{at least four nontrivial factors}\\
+14,15&\geq3&\text{impossible.}
+\end{array}
+\]
+The minimum total rank of a non-PSD witness is 15 if there are at least four nontrivial factors, 16 if there are fewer but a large bipartition, and 19 if the nontrivial local dimensions are exactly $(3,3,3)$. In every other case there is no such witness.
+\end{theorem}
+
+\begin{theorem}[Three qutrits]\label{thm:qutrit}
+In dimension $3\times3\times3$, the maximum possible $q$ at fixed $r$ is
+\[
+ Q(r)=\begin{cases}
+0&r<18,\\
+1&18\leq r\leq20,\\
+27-r&21\leq r\leq27.
+\end{cases}
+\]
+Every smaller nonnegative $q$ occurs, with $z=27-q-r$.
+\end{theorem}
+In particular a rank-15 level-three witness exists although all bipartite level-three non-PSD witnesses have rank at least 16. The rank-15 phenomenon arises from the defect of the four-qubit third secant, but its minimality among arbitrary dimensions and numbers of factors requires a global obstruction.
+
+\section{From order ideals to moments}
+We use the product-order projection criterion of the accompanying Schmidt-number hierarchy supplement. For a coordinate order ideal $I$ of the product of the local index chains, let $D_k(I)=\dim\overline{\pi_I X_k}$ (affine dimension). The criterion states that an inertia is possible iff some ideal of cardinality $r+q$ has $D_k(I)\leq r$. Equivalently one can exhibit an ideal of cardinality at least $D_k(I)+q$, with $D_k(I)\leq r$, and $r+q\leq N$. The latter follows by downselecting a subset of $D_k(I)+q$ coordinates and using a generic $q$-plane avoiding the projected cone, followed by positive padding on null directions. For completeness, the necessity follows by factoring a Hermitian form through its nonzero spectral coordinates: the projection of $X_k$ avoids a negative $q$-plane, so its closure has affine dimension at most $r$ (projective compactness and the dimension theorem). The rank-$\leq r$ condition on row spaces is closed by tangent-space incidence. It is invariant under local upper triangular groups. Borel fixed point in an orbit closure gives a torus-weight coordinate space invariant under unipotents, i.e., an order ideal. Conversely a generic $q$-plane avoids the projected projective variety of dimension $\le r-1$, and compactness supplies a small negative coefficient preserving nonnegativity. See the cited supplement for the full criterion and next-level detector construction.
+
+Number local indices starting at zero. Replace each nonzero index $(i,a)$ seen in $I$ by a vertex, and each coordinate by the set $F$ of its nonzero categories. Because $I$ is an order ideal, these sets form a simplicial complex $\mathcal K$ (including the empty face); no face contains two vertices from the same mode. Write $v$ for the number of vertices and $R$ for the number of faces including the empty one. In the dense chart with each leading factor entry nonzero, the coordinate map is precisely
+\[
+ M_F=\sum_{\ell=1}^k w_\ell\prod_{j\in F}x_{\ell j},\qquad F\in\mathcal K.
+\]
+All $w_\ell,x_{\ell j}$ are independent parameters. Thus the dimension depends only on the abstract complex, not the vertex grouping into physical modes. Write $D_k(\mathcal K)$ for this dimension. Dominance of this dense chart in the secant and the characteristic-zero Jacobian criterion identify it with the generic Jacobian rank.
+
+\begin{lemma}[Exact low-incidence peeling]\label{lem:peel}
+If a vertex belongs to $t\leq k$ faces, then deleting it and all faces containing it decreases $D_k$ by exactly $t$. Consequently deletion preserves $R-D_k$.
+\end{lemma}
+\begin{proof}
+Old coordinates do not depend on the $k$ variables $x_{\ell j}$ of the removed vertex $j$. The derivative block for the $t$ new rows in those columns consists of $w_\ell$ times evaluations of the $t$ distinct squarefree monomials $\prod_{i\in F\setminus\{j\}}x_{\ell i}$. Distinct monomials are linearly independent; their evaluations at $t$ generic points are independent (otherwise the evaluation vectors would fail to span and a nonzero linear combination would vanish identically). This block has generic row rank $t$. Together with old rows it gives an increment at least $t$, and the number of new coordinates gives the reverse bound.
+\end{proof}
+This works for every $k$. In particular a minimal deficient complex has every vertex in at least $k+1$ faces. If it has at most $R$ faces, then its maximum face size is $L\leq\lfloor\log_2 R\rfloor$ and $kv\leq L(R-1-v)$ by incidence counting beyond singletons. This gives a finite, ambient-independent core search for small positive inertia.
+
+\section{All cores through sixteen faces}
+For $k=3$ peel until every vertex is in at least four faces. A core of size at most 16 containing a four-face is exactly the full tetrahedron. Otherwise let $e,t$ count edges and triangles; $1+v+e+t\leq16$ and $2e+3t\geq3v$. For $v\ge8$ these are inconsistent. For $v=7$, $e+t\leq8$ forces $t\ge5,e\le3$, impossible since three edges support at most one triangle. Thus $v\le6$.
+
+\begin{lemma}[Finite exact core certificate]\label{lem:census}
+Among cores through sixteen faces the only deficient complexes, up to relabeling, are:
+\[
+\begin{array}{l|r|r|r}
+\text{complex}&R&D_3&\text{labeled count}\\\hline
+\text{tetrahedron boundary}&15&14&1\\
+\text{full tetrahedron}&16&14&1\\
+\text{join of a full edge and a three-vertex discrete complex}&16&15&10\\
+\text{join of two three-vertex discrete complexes}&16&15&10\\
+\text{all pairs on five vertices}&16&15&1.
+\end{array}
+\]
+Each of the last three types has dimension at least 16 after adding any single permissible face on its existing vertices.
+\end{lemma}
+
+Here a discrete complex contains the empty face and its singletons, a join consists of all unions of a face from each side, and the tetrahedron boundary consists of all proper subsets of four vertices. We prove all lower bounds by the attached exact certificate \texttt{verify.py}. For every $v=1,\dots,6$ it enumerates all labeled graphs, all subsets of their triangles with the size cap, checks incidence, and adds the one full tetrahedron separately. The table of core counts (by vertices, total faces) is
+\[
+\begin{array}{c|rrrrrrr}
+v\backslash R&8&11&12&13&14&15&16\\\hline
+3&1&0&0&0&0&0&0\\
+4&0&1&10&6&4&1&1\\
+5&0&0&0&0&30&160&351\\
+6&0&0&0&0&0&10&160
+\end{array}
+\]
+There are 735 cores, of which 712 are full-dimensional. Rank witnesses are nonzero minors over the prime $1000003$, at three explicit lists of integer arguments generated by a fixed recurrence, with $w_\ell=1$ at evaluation (derivatives in the weights are included). Nonzero minors lift to nonzero integer polynomials. All 100 one-face extensions stated in the lemma have a rank-$\ge16$ witness. The finite enumeration is exhaustive by the incidence bound above; it is part of the proof, not an extrapolation from a finite sample of ambient dimensions.
+
+For upper bounds use the following algebraic identities. In the two join types, the moments form a $4\times4$ matrix of rank at most three: each summand is an outer product of the respective side monomials. For five vertices with all pairs, normalize the nonzero total weight and let $\mu_j$ be the means. The centered pair entries are off-diagonal entries of a symmetric matrix of rank at most two, since the three centered values lie in the two-dimensional weighted mean-zero plane. Symmetric rank-two $5\times5$ matrices have dimension $2\cdot5-1=9$ (factorization $UU^T$ modulo the one-dimensional orthogonal group). Adding five means and one scale gives dimension at most 15. This is the classical two-factor pentad mechanism.
+
+On the full tetrahedron, two different $4\times4$ flattening determinants vanish. Write the missing highest moment as $z=M_{1234}$. Each determinant is affine linear in $z$, so eliminating it gives one polynomial on the fifteen other moments. The polynomial is not identically zero: the certificate evaluates the linear resultant at the other entries $(-8,-3,5,0,0,6,2,6,2,8,8,3,-6,-1,2)$ in binary-mask order and obtains $-302568$. The cofactor of $z$ in the first flattening is not identically zero on the secant: take three distinct basis product summands giving its leading $3\times3$ identity. Thus on a dense chart $z$ is determined by the remaining moments. Both the boundary and the full complex have dimension at most 14. These algebraic bounds, combined with the modular lower bounds, prove the lemma.
+
+\section{Small inertia in arbitrary dimensions}
+By peeling and Lemma~\ref{lem:census}, a complex of size at most fourteen is full-dimensional. The only deficient complex of size fifteen is the tetrahedron boundary, with dimension fourteen. Deficient complexes of size sixteen are the five types in the core lemma of that size, or the tetrahedron boundary with one isolated vertex. In the latter case the dimension is fifteen.
+
+If $D_3\leq14$, any larger complex contains a downclosed subset of size fifteen (delete maximal faces), which must be the tetrahedron boundary. Its four vertices must belong to four distinct modes. Every additional vertex increases image dimension at least one by its independent singleton (Lemma~\ref{lem:peel} applied to the boundary plus that singleton). Hence the complex has at most sixteen faces, all on these four vertices. At dimension fifteen, any complex of size at least sixteen contains a deficient downclosed subset of size sixteen. A join or five-vertex pair core has rank fifteen and cannot extend, by the one-face certificate and the new-singleton argument. A full tetrahedron can add at most one new vertex; if there is an edge incident to that vertex, the cube with singleton and edge has dimension sixteen by peeling. For a boundary with an isolated vertex, the only dimension-preserving enlargement is filling the missing four-face: another vertex adds a dimension, and a new incident edge would also increase dimension by peeling. Thus the only size-seventeen possibility is the full tetrahedron with an isolated vertex, and no size-eighteen complex has dimension at most fifteen.
+
+The order-ideal criterion now gives necessity in Theorem~\ref{thm:main}. For a size-sixteen join, the two vertex groups must occupy disjoint physical modes, since every cross-pair is observed. Each group has four distinct coordinate monomials, so this implies a large bipartition. The five-vertex pair complex needs five distinct modes, also implying a large bipartition. The tetrahedral types need four distinct modes. Conversely, four distinct modes supply the qubit tetrahedron boundary or full tetrahedron at rank fourteen; positive padding gives the row $r=15$ when $N$ allows it. Any large bipartition allows a four-coordinate order ideal on each side (take an initial segment of a linear extension); their product gives a $4\times4$ flattening with dimension at most fifteen. This realizes $q=1,r=15$.
+
+If no large bipartition exists, two nontrivial modes cannot both have dimension at least four, and with three nontrivial modes all local dimensions are $2$ or $3$. If one factor is $2$, the full tensor space is the third secant: pad into $2\times3\times3$ and use generic simultaneous diagonalization of a matrix pair, then restrict. With at most two factors the analogous determinantal fact is immediate. The only remaining proper secant is three qutrits.
+
+\section{The complete three-qutrit law}
+The $3\times3\times3$ product ideal is encoded by a $3\times3$ weakly decreasing height array with entries $0,1,2,3$. The attached independent enumeration gives exactly 980 ideals including the empty ideal. With the same modular Jacobian method it proves, for all ideals with $D_3\leq r$, the bounds $|I|-D_3\leq0$ at $r<18$, $\leq1$ at $r=18,19,20$, and $\leq6$ at $r=21$. Specifically the code uses a certified lower rank $d\le D_3$; if $D_3\le r$ then $d\le r$ and $|I|-D_3\le |I|-d$. No unproved upper rank is used in this calculation.
+
+For attainability at eighteen positives, observe all moments of support size at most two: 19 coordinates, with two vertices in each of three modes. After centering, the three cross-covariance matrices $C_{ij}$ are $2\times2$, factored as $U_iU_j^T$ with $U_i$ of size $2\times2$. Generically $C_{12},C_{13}$ are invertible. Then
+\[
+ C_{12}^{-T}C_{23}C_{13}^{-1}=U_1^{-T}U_1^{-1}
+\]
+is symmetric. This is a nontrivial scalar constraint on the twelve free cross entries (take $C_{12}=C_{13}=I$ and nonsymmetric $C_{23}$). Thus the dimension of this projection is at most eighteen; the verified minor shows equality. For nineteen and twenty positives use positive padding. The full third secant has affine dimension at most $3(1+6)=21$ by parameter count, so the full box gives every $q\le27-r$ at $r\ge21$. This proves Theorem~\ref{thm:qutrit}, and completes the minimum-rank classification. The previous next-level detector argument applies to every allowed non-PSD signature: it can detect an actual sum of four products of border rank four.
+
+
+\section{Explicit rational witnesses at the two exceptional minima}
+The generic existence argument can be made concrete. Suppose a homogeneous degree-$h$ polynomial $f$ vanishes on a projected secant cone, has coefficient absolute sum at most $B$, and $f(w)\ne0$ at a rational vector $w$. On the complex unit ball, telescoping each monomial gives $|f(u)-f(v)|\le hB\|u-v\|_2$. With $n=\|w\|_2^2$ define
+\[
+ \eta=\frac{|f(w)|^2}{2(hB)^2 n^h}.
+\]
+For a unit projected cone vector $y$, align its phase with $w$ and use homogeneity. Its distance to $w/\sqrt n$ is at least $\sqrt{2\eta}$, hence $|\langle w/\sqrt n,y\rangle|\le1-\eta$ and its squared value is at most $1-\eta$. Therefore
+\[
+ W=I-(1+\eta)ww^*/n
+\]
+is nonnegative on the projected cone, has exactly one negative eigenvalue $-\eta$, and is strictly negative on $w$. Extend by zero to all omitted coordinates. This construction is rational for rational real $w,f$.
+
+For four qubits take the sum of four products with each local vector $(1,x_{\ell j})$, where the rows of $x$ are
+\[
+ (1,1,0,1),\quad(-1,-1,-1,0),\quad(0,-1,0,1),\quad(0,1,1,0).
+\]
+Delete the highest moment. The remaining $w$ has norm squared 32. For the two flattenings in the certificate the determinant constant terms are $(0,-4)$, and highest-moment coefficients $(-8,-8)$, so the resultant equals $-32$. Its degree is seven and its coefficient absolute sum is at most $2\cdot24\cdot6=288$. Use $hB=2016$. The rational operator on the fifteen coordinates has inertia $(1,1,14)$ after extending to the full sixteen-dimensional space. The detected tensor is an actual sum of four products and has border rank at least four by the nonzero resultant.
+
+For three qutrits use the sum of four products with local vectors $(1,x_{\ell,2i-1},x_{\ell,2i})$ (one-based column indices), where the rows are
+\[
+ (1,-1,1,0,1,-1),\quad(-1,0,1,-1,0,0),\quad
+ (0,-1,0,1,0,-1),\quad(-1,-1,-1,0,1,-1).
+\]
+Use precisely the nineteen observed moments from Section 5. In unnormalized coordinates form $A_{ij}=M_\emptyset M_{ij}-M_iM_j^T$. Let $f$ be the difference of the two off-diagonal entries of
+$\operatorname{adj}(A_{12})^T A_{23}\operatorname{adj}(A_{13})$.
+The symmetry identity proves $f=0$ on the rank-three cone. Each $A$ entry has two terms of degree two; the difference has at most eight products of three such entries, giving degree six and coefficient absolute sum at most 64. Exact evaluation gives $f(w)=64$, $n=57$. Use $hB=384$. The resulting rational witness has inertia $(1,8,18)$ and detects the displayed sum of four products, necessarily of border rank four. These explicit arithmetic data are independently checked in the replay.
+
+\section*{Scope and reproducibility}
+The classic four-qubit defect, determinantal identities and pentad are prior; the contribution is the uniform first-row obstruction, exact minimal witness ranks across arbitrary tensor products, and complete three-qutrit inertia, via simplicial-core peeling and finite rank certificates. The generic rank-three moment method gives a finite reduction also for higher thresholds; no general higher-row classification, arbitrary numerical spectrum, APPT--AS equivalence, or Lean verification is claimed. The file \texttt{verify.py} uses only standard Python and replays 5,442 exact modular ranks plus the nonzero integer resultant. Research and verification were AI-assisted; internal audit, not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, arXiv:2010.02876.
+\bibitem{bl} J. Buczy\'nski and J. M. Landsberg, On the third secant variety, arXiv:1111.7005.
+\bibitem{bbs} E. Ballico, A. Bernardi and P. Santarsiero, Identifiability of rank-3 tensors, arXiv:2001.10497.
+\bibitem{dss} M. Drton, B. Sturmfels and S. Sullivant, Algebraic factor analysis: tetrads, pentads and beyond, arXiv:math/0509390.
+\bibitem{w} X. Wang, Complete Schmidt-number hierarchy and extremal tensor-cone projections, accompanying supplement (2026--27).
+\end{thebibliography}
+\end{document}

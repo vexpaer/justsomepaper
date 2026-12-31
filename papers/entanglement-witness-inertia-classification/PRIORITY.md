@@ -22,3 +22,6 @@ Targeted searches for general block-positive inertia classifications, positive-e
 
 
 [Arbitrary-factor border-rank-two inertia](multipartite-border-rank-two-inertia/PRIORITY.md): credits Michałek–Oeding–Zwiernik, Alexandr–Kileel–Sturmfels, Lovitz–Johnston; no equivalent graph budget and coupled-sign law found in targeted searches. Provisional priority only.
+
+
+[Border-rank-three minima](multipartite-border-rank-three-inertia/PRIORITY.md): credits the four-qubit secant defect, classic pentad, rank-three normal forms and generic entangled-subspace dimension. No equivalent first two rows or all-ambient witness rank classification found in targeted review. Provisional.

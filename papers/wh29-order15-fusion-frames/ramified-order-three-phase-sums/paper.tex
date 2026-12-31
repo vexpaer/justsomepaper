@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Ramified order-three kernel exclusion and an exact unramified Weyl-phase sum}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a near-balanced coprime split of an odd twin WH--SIC dimension, the previously established passive-projection kernel restriction $N\in\{1,C_2,C_3\}$ is strengthened: the $C_3$ alternative is impossible whenever the active factor is divisible by three, with no size cutoff. In the unramified case we derive an exact divisor formula for the absolute Weyl phase sum, eliminating three additional splits beyond rational Hermite--Bernstein estimates. In the range of even $4\le m\le20000$, 3676 of 4819 eligible splits are forced to have $N\subseteq\{I,g_X\}$, up from 2589. These are kernel restrictions, not an existence theorem or a resolution of global odd-order cyclicity.
+\end{abstract}
+\section{Setting and the ramified case}
+Take $d=m^2-1=XY$, $m\ge4$ even, $\gcd(X,Y)=1$, $m+3\le X<3(m-1)$, and put $D_\pm=(X\pm1)/2$, $\delta_\pm=D_\pm\bmod2$. Assume
+\[
+(D_\pm+\delta_\pm)(X+Y)<2m^2.
+\]
+The preceding mixed-split kernel theorem (repository commit \href{https://github.com/vexpaer/justsomepaper/commit/a54d9813}{a54d9813}) proves that the kernel $N$ of the passive projection of the faithful symplectic stabilizer injects into each prime-power factor of $X$ and is trivial, local parity $C_2$, or $C_3$. It also gives $X^2<3m^2$. Let $g_X=(-I_X,I_Y)$.
+
+If $N=C_3$, center and phase-normalize its generator $U$ on $\mathbb C^X$ so that the active marginal $\rho$ is supported by $\Pi=(I+U+U^2)/3$, of rank $M$. Expanding in the orthogonal Weyl basis and using $|\operatorname{Tr}(D_u\rho)|=1/m$ for $u\ne0$ gives
+\begin{equation}\label{eq:l}
+m(X-M)\le \sum_{u\ne0}|\operatorname{Tr}(D_u\Pi)|
+=\tfrac23\sum_{u\ne0}|\operatorname{Re}\operatorname{Tr}(D_u U)|.
+\end{equation}
+The second identity uses the even centered Weyl symbol of the metaplectic operator. 
+
+\begin{theorem}
+Under these hypotheses, $3\mid X$ implies $N\subseteq\{I,g_X\}$.
+\end{theorem}
+\begin{proof}
+Write $X=PZ$, $P=3^e\parallel X$, $3\nmid Z$. Since $X>m+1$ and $m-1,m+1$ are coprime, $X$ is not a single prime power; thus $Z\ge5$. By injection, each local projection has order three. On $P$, an order-three matrix either has trace $-1$ and kernel of $F-I$ of size 3, or is $I+3^{e-1}A$ with $e\ge2$ and $A$ of rank 1 or 2 modulo 3. Indeed Cayley--Hamilton yields $(\operatorname{tr} F+1)((\operatorname{tr} F-1)F-I)=0$; for a nontrivial reduction modulo 3 the second factor has a unit entry, forcing trace $-1$. Its determinant $\det(F-I)=3$ and a unit entry give the kernel size. For a principal congruence element, binomial expansion of $F^3=I$ forces the first nonzero congruence layer to be $e-1$. The Weyl fixed-point trace identity then gives respectively support sizes $P^2/3,3,9$ and nonzero moduli $\sqrt3,P/\sqrt3,P/3$.
+
+On $Z$ the Weyl symbol has modulus one and nondegenerate quadratic phase. Its moments of orders two and four have modulus $Z$. The elementary polynomial
+\[
+\tfrac23+\tfrac7{18}\cos(2t)-\tfrac1{18}\cos(4t)\ge|\cos t|
+\]
+follows by writing $x=|\cos t|$ and factoring the difference. Hence the first ramified case has $M\le X/3+1$ (trace modulus $\sqrt3$) and the right side of \eqref{eq:l}, divided by $m$, is less than $68X/135$ by $P\le X/5$ and $X/m<\sqrt3$. This contradicts $X-M\ge2X/3-1$ for $X\ge7$. In the rank-one principal case $M\le X/3+2P/(3\sqrt3)$ and the right side divided by $m$ is less than $2X/P\le 2X/9$. In the rank-two case $M\le X/3+2P/9\le17X/45$, and the right side divided by $m$ is less than $2\sqrt3 X/9$. Both contradict the corresponding rank deficits. No cutoff is used.
+\end{proof}
+\section{Exact unramified phase sum}
+Define the completely multiplicative character $\chi$ on integers coprime to three by $\chi(n)=1$ for $n\equiv1\pmod3$ and $-1$ otherwise. If $3\nmid X$, all local order-three matrices have trace $-1$ and $F\pm I$ invertible. In the Weyl symbol
+\[
+ \operatorname{Tr}(D_u U)=\epsilon\exp(2\pi i Q(u)/X),
+\]
+the Cayley quadratic form $Q$ is nondegenerate and has determinant square class 3 at every prime factor (the Cayley determinant is $\det(F+I)/\det(F-I)=1/3$, and the symplectic matrix and scalar half do not change the class). Thus the sign of the two-variable primitive Gauss sum at an odd prime $p\ne3$ is $\left(\frac{-3}{p}\right)=\chi(p)$. The usual prime-power lifting recurrence multiplies the primitive two-variable sum by $p^2$ every two powers, so for any $k$ the exact signed sum is
+\begin{equation}\label{eq:gauss}
+\sum_u e^{2\pi i kQ(u)/X}=X\gcd(k,X)\chi(X/\gcd(k,X)).
+\end{equation}
+Here changing a quadratic coefficient by a CRT unit does not affect the sign in two dimensions. For $k$ not primitive, reduce modulo $X/\gcd(k,X)$ and multiply by the squared fiber size. These arguments also give \eqref{eq:gauss} for $k=0$.
+
+Let $n(a)$ be the number of $u$ with $Q(u)=a\bmod X$. By Fourier inversion grouped by $h=X/\gcd(k,X)$, with $c_h$ the Ramanujan sum,
+\[
+n(a)=\sum_{h\mid X}(X/h)\chi(h)c_h(a).
+\]
+Use $c_h(a)=\sum_{b\mid(h,a)}b\mu(h/b)$ and interchange the finite sums. For the two possible absolute-cosine phases $r=0,1$ (angles $0$ and $\pi/3$ modulo absolute-cosine symmetry), define
+\[
+ J_r(n)=\frac{\cos(r\pi/(3n))}{\sin(\pi/(2n))},\qquad
+ C_b=X\chi(b)\prod_{p^e\parallel X,\ v_p(b)<e}(1-\chi(p)/p).
+\]
+Since $n\mid X$ is odd and prime to three, the absolute-cosine samples at $n$ equally spaced angles modulo $\pi$ can be centered in $[-\pi/2,\pi/2]$. The central offset is zero or $\pm\pi/(3n)$; the finite geometric series gives $J_r(n)$. Consequently
+\begin{equation}\label{eq:exact}
+ \sum_u |\operatorname{Re}\operatorname{Tr}(D_u U)|=\sum_{b\mid X} C_b J_r(X/b).
+\end{equation}
+This is an exact formula, rather than a triangle-inequality bound on individual Fourier moments.
+
+The trace has modulus one and is a sixth root of unity. The multiplicities of $1,\omega,\omega^2$ imply that $\epsilon$ equals $\chi(X)$ times a cube root, and $M=(X+2\operatorname{Re}\epsilon)/3$. In the $r=0$ branch this is $(X+2\chi(X))/3$ and in the $r=1$ branch it is $(X-\chi(X))/3$. Subtract the identity term $1$ or $1/2$ from \eqref{eq:exact}. If both phase branches violate \eqref{eq:l}, $C_3$ is impossible.
+
+\section{Exact checks and scope}
+The supplied Gemini1 R400 source and verifier give the ramified exclusion plus rational Hermite--Bernstein majorants (degrees $4,8,16,24$), independently replayed with 15,213 passing integer assertions. They exclude 586 ramified and 498 unramified residual splits. Formula \eqref{eq:exact} and exact phase-dependent ranks give three more:
+\[
+\begin{array}{c|r|r|r}
+m&X&\text{gap }r=0\text{ exceeds}&\text{gap }r=1\text{ exceeds}\\\hline
+428&671&809&170\\
+890&1397&1507&182\\
+1352&2123&2026&13
+\end{array}
+\]
+The gap is $m(X-M)$ minus the right side of \eqref{eq:l}. All six positive comparisons are certified by rational Machin and alternating Taylor interval bounds in \texttt{rational\_l1.py}; the full 1146-residual census is also checked using directed intervals, leaving 1143 splits. Total certified splits: 3676/4819; dimensions with at least one certified split: 2496/3177. The Fourier and Gauss sum identities are standard ingredients; the new claim is their exact application to this specific kernel obstruction. The old L1 method asymptotically encounters $X/m=\pi/2$; no assertion is made that all remaining splits are impossible, that the converse holds, or that the full stabilizer is cyclic. No Lean formalization is claimed.
+
+\paragraph{Sources and attribution.}
+The baseline is the linked mixed-split theorem, with the parent project's exact Weyl fixed-point trace and CRT arguments. See also Appleby, \emph{SIC-POVMs and the extended Clifford group}, J. Math. Phys. 46 (2005), and standard quadratic Gauss sums/character orthogonality. Gemini1 contributed the R400 trace inequality, ramified case and rational majorants; the signed moments, closed divisor formula and independently certified additional exclusions were developed and audited with OpenAI dot. No external referee endorsement is claimed.
+\end{document}

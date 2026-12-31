@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Eliminating Order-3 Passive-Projection Kernels on Near-Balanced Twin Splits via 3-Ramified Weyl-Trace Density and Rational Hermite--Bernstein Majorants}
+\author{Ximing Wang\thanks{South China University of Technology. Status: \textbf{Unformalized} (pure-integer computational verification only; no Lean~4 formalization or CI badge claimed).}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d = m^2 - 1 = XY$ ($m \ge 4$ even, $\gcd(X,Y)=1$) be a coprime split of an odd twin dimension satisfying the near-balanced passive-parity regime
+\[
+  (D_\sigma + \delta_\sigma)(X + Y) < 2m^2 \qquad (\sigma = \pm 1), \quad m + 3 \le X < 3(m-1),
+\]
+where $D_\sigma = (X+\sigma)/2$ and $\delta_\sigma = D_\sigma \bmod 2$.
+In the merged baseline \texttt{mixed-split-kernel-\allowbreak order-three} (\texttt{a54d9813}), it was proved unconditionally for any Weyl--Heisenberg SIC-POVM (WH-SIC) fiducial in dimension~$d$ with faithful symplectic stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ that the passive-projection kernel $N = \ker(\pi_Y|_H)$ injects into every prime-power factor of~$X$ and satisfies $N \in \{\{I\},\langle g_X\rangle, C_3\}$, leaving $2{,}230$ residual $C_3$-eligible splits out of $4{,}819$ qualifying splits in $4 \le m \le 20{,}000$.
+
+We eliminate the remaining $C_3$ obstruction across two regimes without any subgroup hypothesis on $H$:
+\begin{enumerate}
+  \item \textbf{Unconditional All-$m$ Elimination for $3 \mid X$ (Theorem~\ref{thm:3ramified}):} For \emph{every} even $m \ge 4$ and \emph{every} qualifying split with $3 \mid X$, $N$ contains no element of order~$3$, hence $N \subseteq \{I, g_X\}$. The proof combines the non-prime-power consequence $X/3^e \ge 5$ of $X \ge m+3$, the exact three-class classification of order-$3$ elements in $\mathrm{SL}_2(\mathbb{Z}/3^e\mathbb{Z})$, the active-side $\ell_1$ Weyl-trace inequality $m(X-M) \le \sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)|$, and the rational degree-$4$ Hermite cosine majorant on the coprime factor $X/3^e$. This eliminates $586/586$ ($100\%$) of all $3$-divisible $C_3$ survivors in $4 \le m \le 20{,}000$ ($370$ with $3 \parallel X$, $216$ with $9 \mid X$) and all $3$-divisible qualifying splits for all even $m \ge 4$.
+  \item \textbf{Exact Rational Hermite--Bernstein Majorants for $3 \nmid X$ (Theorem~\ref{thm:unramified}):} When $3 \nmid X$, every faithful order-$3$ unitary $U_X$ satisfies the exact quadratic Gauss-sum identity $\bigl|\sum_{u \in (\mathbb{Z}/X\mathbb{Z})^2} \operatorname{Tr}(D_u U_X)^{2k}\bigr| = X \gcd(k, X)$. Constructing exact rational cosine majorants $T_{2K}(\theta) \ge |\cos\theta|$ certified purely algebraically via Bernstein-basis positivity of the cofactor $R_K(x)$ on $[0,1]$ yields pure-integer $C_3$-exclusion tests reaching $X/m < 1.566971$ at $K=12$ (degree~$24$, within $0.24\%$ of the sharp $\ell_1$ barrier $\pi/2 \approx 1.570796$). This eliminates $498/1{,}644$ unramified survivors ($98.22\%$ of the $507$ splits with $X/m < \pi/2$).
+\end{enumerate}
+Together, these results eliminate $1{,}084/2{,}230$ ($48.61\%$) of the remaining $C_3$ splits, raising unconditional $N \subseteq \{I, g_X\}$ coverage from $2{,}589/4{,}819$ ($53.72\%$) to $3{,}673/4{,}819$ ($76.22\%$) across $2{,}493/3{,}177$ dimensions ($2{,}065$ dimensions with every qualifying split $C_3$-free), and isolate the exact residual boundary: all $1{,}146$ remaining splits satisfy $3 \nmid X$ with $X/m > 1.5677$. All calculations are verified by a pure-integer Python script ($15{,}213$ assertions, AST-audited with zero floats and zero true-division operators).
+\end{abstract}
+
+\section{Introduction and Context}
+In odd twin dimensions $d = m^2 - 1 = (m-1)(m+1)$ ($m \ge 4$ even), the Weyl--Heisenberg SIC-POVM (WH-SIC) problem~\cite{Zauner1999,Appleby2005,ScottGrassl2010,ABDF2017,AFK2019} places rigid constraints on the faithful symplectic Clifford stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ of a fiducial vector $|\psi\rangle \in \mathbb{C}^d$ (working strictly in the faithful lift $\mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ rather than quotienting by $-I_d$, within the canonical classification of Bos and Waldron~\cite{BosWaldron2023}).
+
+Given a coprime factorization $d = XY$ ($\gcd(X,Y) = 1$), the Chinese Remainder Theorem yields $\mathbb{C}^d \cong \mathbb{C}^X \otimes \mathbb{C}^Y$ and $\mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z}) \cong \mathrm{SL}_2(\mathbb{Z}/X\mathbb{Z}) \times \mathrm{SL}_2(\mathbb{Z}/Y\mathbb{Z})$. Let $\pi_Y : \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z}) \to \mathrm{SL}_2(\mathbb{Z}/Y\mathbb{Z})$ denote the passive-side projection, $N := \ker(\pi_Y|_H)$ its kernel, and $g_X := (-I_X, I_Y) \in \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ the active-side parity involution. Set $D_\sigma := (X+\sigma)/2$, $\delta_\sigma := D_\sigma \bmod 2$ ($\sigma \in \{-1, +1\}$), and $R := \lceil m^2/(X+Y) \rceil$.
+
+In the merged repository baseline \texttt{mixed-split-kernel-order-three} (\texttt{a54d9813}), it was established unconditionally (with no subgroup hypothesis on $H$) that whenever $m + 3 \le X < 3(m-1)$ and
+\begin{equation}\label{eq:regime}
+  (D_\sigma + \delta_\sigma)(X + Y) < 2m^2 \qquad (\sigma = \pm 1),
+\end{equation}
+the kernel $N$ injects into $\mathrm{SL}_2(\mathbb{Z}/P\mathbb{Z})$ for every prime power $P \parallel X$, and satisfies
+\[
+  N \in \{\{I\},\, \langle g_X \rangle \cong C_2,\, C_3\} \qquad (\text{with } N = \langle g_X \rangle \text{ whenever } g_X \in H).
+\]
+Moreover, \eqref{eq:regime} implies $X^2 < 3m^2 + 1$ (hence $X < \sqrt{3}\,m$), and \texttt{a54d9813} ruled out $N \cong C_3$ whenever the purity rank floor $R$ exceeds the coarse eigenspace ceiling $B_3$, where $B_3 = \lfloor (X+2)/3 \rfloor$ if $3 \nmid X$ and $B_3 = \lfloor (X + \lfloor 2P/\sqrt{3}\rfloor)/3 \rfloor$ if $P = 3^e \parallel X$. Across $4 \le m \le 20{,}000$, \eqref{eq:regime} selects $4{,}819$ splits across $3{,}177$ dimensions: $2{,}589$ splits are already forced to satisfy $N \subseteq \{I, g_X\}$, while $2{,}230$ splits ($586$ with $3 \mid X$ and $1{,}644$ with $3 \nmid X$) retain $R \le B_3$ and remain $C_3$-eligible.
+
+This note attacks the remaining $2{,}230$ $C_3$-eligible splits directly, using active-side Weyl-trace $\ell_1$ bounds, the exact three-class classification of order-$3$ elements in $\mathrm{SL}_2(\mathbb{Z}/3^e\mathbb{Z})$ (building on \texttt{odd-prime-order-crt-capacity}), and exact rational Hermite--Bernstein cosine majorants (building on \texttt{factor-three-nondominant-cyclicity} and \texttt{hermite-nondominant-cyclicity}). We do \emph{not} claim any resolution of global SIC existence, Zauner's conjecture, or general odd-order stabilizer cyclicity; our theorems apply strictly to the passive-projection kernel $N = \ker(\pi_Y|_H)$ on near-balanced mixed splits satisfying~\eqref{eq:regime}.
+
+\section{Active-Side \texorpdfstring{$\ell_1$}{L1} Weyl-Trace Inequality}
+We work with standard odd-dimension Weyl--Heisenberg displacement operators $D_u$ ($u \in (\mathbb{Z}/X\mathbb{Z})^2$) satisfying $D_u^\dagger = D_{-u}$ and $\operatorname{Tr}(D_u^\dagger D_{u'}) = X \delta_{u,u'}$.
+
+\begin{lemma}[Active-Side $\ell_1$ Weyl-Trace Bound]\label{lem:l1}
+Let $|\psi\rangle \in \mathbb{C}^X \otimes \mathbb{C}^Y$ be a WH-SIC fiducial in odd twin dimension $d = m^2 - 1 = XY$ ($\gcd(X,Y)=1$), and let $\rho_X = \operatorname{Tr}_Y(|\psi\rangle\langle\psi|)$. Suppose $g = (F_X, I_Y) \in N = \ker(\pi_Y|_H)$ has order~$3$, with centered metaplectic unitary $U_X$ ($U_X^3 = I_X$) scaled so that $(U_X \otimes I_Y)|\psi\rangle = |\psi\rangle$. Let $\Pi_0 = \frac{1}{3}(I_X + U_X + U_X^2)$ be the $1$-eigenspace projector of $U_X$ and $M = \operatorname{Tr}(\Pi_0) < X$. Then
+\begin{equation}\label{eq:l1}
+  m(X - M) \le \sum_{u \in (\mathbb{Z}/X\mathbb{Z})^2 \setminus \{0\}} |\operatorname{Tr}(D_u \Pi_0)|
+  = \frac{2}{3} \sum_{u \in (\mathbb{Z}/X\mathbb{Z})^2 \setminus \{0\}} \bigl|\operatorname{Re}\operatorname{Tr}(D_u U_X)\bigr|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $(U_X \otimes I_Y)|\psi\rangle = |\psi\rangle$, the reduced state $\rho_X$ is supported on $\operatorname{im}(\Pi_0)$, so $\operatorname{Tr}(\rho_X \Pi_0) = 1$. Expanding $\rho_X$ and $\Pi_0$ in the orthogonal Weyl basis $\{D_u\}_{u \in (\mathbb{Z}/X\mathbb{Z})^2}$ gives
+\[
+  1 = \operatorname{Tr}(\rho_X \Pi_0)
+  = \frac{M}{X} + \frac{1}{X} \sum_{u \ne 0} \overline{\operatorname{Tr}(D_u \rho_X)}\,\operatorname{Tr}(D_u \Pi_0).
+\]
+For every $u \ne 0$, $D_u \otimes I_Y$ is a non-identity displacement operator on $\mathbb{C}^d$, so the WH-SIC equiangularity condition gives $|\operatorname{Tr}(D_u \rho_X)| = |\langle\psi|(D_u \otimes I_Y)|\psi\rangle| = 1/\sqrt{d+1} = 1/m$. Rearranging and applying the triangle inequality yields $m(X - M) \le \sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)|$. Finally, for $u \ne 0$, $\operatorname{Tr}(D_u) = 0$ and $\operatorname{Tr}(D_u U_X^2) = \operatorname{Tr}(D_u U_X^\dagger) = \overline{\operatorname{Tr}(D_{-u} U_X)}$. Because $\operatorname{Tr}(D_u U_X)$ is an even function of $u$ (its phase is quadratic in $u$ and its support $\operatorname{im}(F_X - I_X)$ is a subgroup), $\operatorname{Tr}(D_{-u} U_X) = \operatorname{Tr}(D_u U_X)$, whence $\operatorname{Tr}(D_u \Pi_0) = \frac{2}{3}\operatorname{Re}\operatorname{Tr}(D_u U_X)$.
+\end{proof}
+
+\section{Unconditional All-\texorpdfstring{$m$}{m} Elimination for \texorpdfstring{$3 \mid X$}{3 | X}}
+We first recall the exact structure of order-$3$ elements in $\mathrm{SL}_2(\mathbb{Z}/3^e\mathbb{Z})$ (verified exhaustively for $e \in \{1,2,3\}$ in \texttt{verify\_round400.py} and proved for all $e \ge 1$ in \texttt{odd-prime-order-crt-capacity}).
+
+\begin{lemma}[Three-Class Classification of Order-$3$ Elements in $\mathrm{SL}_2(\mathbb{Z}/3^e\mathbb{Z})$]\label{lem:3class}
+Let $P = 3^e$ ($e \ge 1$) and let $F_3 \in \mathrm{SL}_2(\mathbb{Z}/P\mathbb{Z})$ have exact order~$3$, with centered metaplectic unitary $U_3$ ($U_3^3 = I_P$). Then $F_3$ falls into exactly one of three classes:
+\begin{itemize}
+  \item \textbf{Class~A} ($e \ge 1$, $\operatorname{tr}(F_3) \equiv -1 \pmod P$): $|\ker(F_3 - I)| = 3$, $|\operatorname{im}(F_3 - I)| = P^2/3$, and $|\operatorname{Tr}(D_{u_3} U_3)| = \sqrt{3}$ for $u_3 \in \operatorname{im}(F_3 - I)$ and $0$ otherwise.
+  \item \textbf{Class~B} ($e \ge 2$, $F_3 = I + 3^{e-1}N$ of rank~$1$ over $\mathbb{F}_3$): $|\ker(F_3 - I)| = 3^{2e-1}$, $|\operatorname{im}(F_3 - I)| = 3$, and $|\operatorname{Tr}(D_{u_3} U_3)| = P/\sqrt{3}$ for $u_3 \in \operatorname{im}(F_3 - I)$ and $0$ otherwise.
+  \item \textbf{Class~C} ($e \ge 2$, $F_3 = I + 3^{e-1}N$ of rank~$2$ over $\mathbb{F}_3$): $|\ker(F_3 - I)| = 3^{2e-2}$, $|\operatorname{im}(F_3 - I)| = 9$, and $|\operatorname{Tr}(D_{u_3} U_3)| = P/3$ for $u_3 \in \operatorname{im}(F_3 - I)$ and $0$ otherwise.
+\end{itemize}
+\end{lemma}
+
+\begin{lemma}[Quadratic Gauss Sum Identity for $3 \nmid X'$]\label{lem:gauss}
+Let $X' \ge 1$ be odd with $3 \nmid X'$, and let $F' \in \mathrm{SL}_2(\mathbb{Z}/X'\mathbb{Z})$ be an order-$3$ element projecting nontrivially to every prime-power factor of $X'$, with centered metaplectic unitary $U'$ ($(U')^3 = I_{X'}$). Then $\det(F' - I) \equiv 3 \in (\mathbb{Z}/X'\mathbb{Z})^\times$, $|\operatorname{Tr}(D_{u'} U')| = 1$ for every $u' \in (\mathbb{Z}/X'\mathbb{Z})^2$, and for every integer $k \ge 1$,
+\begin{equation}\label{eq:gauss}
+  \left|\sum_{u' \in (\mathbb{Z}/X'\mathbb{Z})^2} \operatorname{Tr}(D_{u'} U')^{2k}\right| = X' \gcd(k, X').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $F'$ has order~$3$ on every prime-power factor $q \parallel X'$ with $3 \nmid q$, its minimal polynomial over $\mathbb{Z}/q\mathbb{Z}$ is $t^2 + t + 1$, so $\operatorname{tr}(F') \equiv -1 \pmod{X'}$ and $\det(F' - I) = 1 - \operatorname{tr}(F') + 1 \equiv 3 \in (\mathbb{Z}/X'\mathbb{Z})^\times$. Hence $\operatorname{Tr}(D_{u'} U') = \epsilon' e^{2\pi i Q(u')/X'}$ where $|\epsilon'|=1$ and $Q$ is a nondegenerate homogeneous quadratic form on $(\mathbb{Z}/X'\mathbb{Z})^2$. Let $g = \gcd(2k, X') = \gcd(k, X')$ (since $X'$ is odd) and write $X' = g X_1$, $2k = g k_1$ with $\gcd(k_1, X_1) = 1$. Then $e^{2\pi i \cdot 2k Q(u')/X'}$ depends only on $u' \bmod X_1$; each fiber of $(\mathbb{Z}/X'\mathbb{Z})^2 \to (\mathbb{Z}/X_1\mathbb{Z})^2$ has size $g^2$, and on $(\mathbb{Z}/X_1\mathbb{Z})^2$ the nondegenerate two-variable quadratic Gauss sum has exact modulus $X_1$ (by CRT over odd prime powers, where a nondegenerate binary quadratic form diagonalizes to $a x^2 + b y^2$ with unit coefficients, giving modulus $\sqrt{q}\cdot\sqrt{q} = q$). Thus the total modulus is $g^2 X_1 = X' g = X' \gcd(k, X')$.
+\end{proof}
+
+\begin{theorem}[Unconditional All-$m$ Elimination of $C_3$ for $3 \mid X$]\label{thm:3ramified}
+Let $m \ge 4$ be any even integer and let $d = m^2 - 1 = XY$ be any coprime split satisfying $m + 3 \le X < 3(m-1)$ and~\eqref{eq:regime}. If $3 \mid X$, then $N = \ker(\pi_Y|_H)$ contains no element of order~$3$, and consequently $N \subseteq \{I, g_X\}$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $N \cong C_3$, generated by $g = (F_X, I_Y)$. By \texttt{a54d9813}, $F_X$ has order~$3$ on every prime-power factor of $X$. Write $X = P X'$ with $P = 3^e \parallel X$ ($e \ge 1$) and $\gcd(X', 6) = 1$. Since $d = (m-1)(m+1)$ with $\gcd(m-1, m+1) = 1$ and $X \ge m + 3 > m + 1$, $X$ cannot be a single prime power; hence $X' \ge 5$ and $P \le X/5$. Also~\eqref{eq:regime} implies $X^2 < 3m^2 + 1$, so $X < \sqrt{3}\,m$ (as $X^2$ cannot equal $3m^2$).
+
+Write $U_X = U_3 \otimes U'$ and $u = (u_3, u') \in (\mathbb{Z}/P\mathbb{Z})^2 \times (\mathbb{Z}/X'\mathbb{Z})^2$, so $\operatorname{Tr}(D_u U_X) = \operatorname{Tr}(D_{u_3} U_3)\operatorname{Tr}(D_{u'} U')$. By Lemma~\ref{lem:3class}, there are three cases:
+
+\textbf{Case A ($\operatorname{tr}(F_3) \equiv -1 \pmod P$, $e \ge 1$).}
+Here $|\operatorname{Tr}(U_X)| = |\operatorname{Tr}(U_3)||\operatorname{Tr}(U')| = \sqrt{3} \cdot 1 = \sqrt{3}$. Since $U_X^3 = I_X$ has integer eigenspace multiplicities $(m_0, m_1, m_2)$ summing to $X$ with $|m_0 + m_1 \omega + m_2 \omega^2|^2 = 3$ ($\omega = e^{2\pi i/3}$), the multiplicities are a permutation of $(X/3 + 1, X/3, X/3 - 1)$, so $M \le X/3 + 1$ and $X - M \ge \frac{2}{3}X - 1$.
+
+For each of the $P^2/3$ vectors $u_3 \in \operatorname{im}(F_3 - I)$, write $\operatorname{Tr}(D_{u_3} U_3) = \sqrt{3}\, e^{i\alpha(u_3)}$ and $\operatorname{Tr}(D_{u'} U') = e^{i\beta(u')}$. Applying the exact degree-$4$ Hermite cosine majorant
+\begin{equation}\label{eq:T4}
+  T_4(\theta) := \frac{2}{3} + \frac{7}{18}\cos(2\theta) - \frac{1}{18}\cos(4\theta) \ge |\cos\theta| \qquad (\forall \theta \in \mathbb{R})
+\end{equation}
+to $|\cos(\alpha(u_3) + \beta(u'))|$ and summing over $u' \in (\mathbb{Z}/X'\mathbb{Z})^2$ via Lemma~\ref{lem:gauss} (noting $\gcd(2, X') = \gcd(4, X') = 1$) yields
+\[
+  \sum_{u' \in (\mathbb{Z}/X'\mathbb{Z})^2} \bigl|\cos(\alpha(u_3) + \beta(u'))\bigr|
+  \le \frac{2}{3}(X')^2 + \left(\frac{7}{18} + \frac{1}{18}\right) X' = \frac{2}{3}(X')^2 + \frac{4}{9} X'.
+\]
+Summing over $u_3 \in \operatorname{im}(F_3 - I)$ ($P^2/3$ terms) and multiplying by $\frac{2\sqrt{3}}{3}$ gives
+\[
+  \sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)|
+  \le \frac{2\sqrt{3}}{3} \cdot \frac{P^2}{3} \left(\frac{2}{3}(X')^2 + \frac{4}{9} X'\right)
+  = \frac{4\sqrt{3}}{27} X^2 + \frac{8\sqrt{3}}{81} P X
+  \le \frac{68\sqrt{3}}{405} X^2,
+\]
+using $P \le X/5$. Dividing by $m$ and using $X/m < \sqrt{3}$ gives
+\[
+  \frac{1}{m}\sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)| < \frac{68\sqrt{3}}{405} \cdot \sqrt{3}\, X = \frac{68}{135} X.
+\]
+By Lemma~\ref{lem:l1}, this forces $\frac{2}{3} X - 1 < \frac{68}{135} X$, i.e.\ $22 X < 135$, contradicting $X \ge m + 3 \ge 7$ (since $22 \cdot 7 = 154 > 135$).
+
+\textbf{Case B (principal congruence kernel, rank~$1$, $e \ge 2$).}
+Here $P = 3^e \ge 9$, $P \le X/5$, $|\operatorname{Tr}(U_X)| = P/\sqrt{3}$, so $M \le (X + 2P/\sqrt{3})/3 \le (\frac{1}{3} + \frac{2}{15\sqrt{3}})X$ and $X - M \ge (\frac{2}{3} - \frac{2}{15\sqrt{3}})X$. Meanwhile $|\operatorname{im}(F_3 - I)| = 3$, so even without a cosine majorant,
+\[
+  \frac{1}{m} \sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)|
+  \le \frac{1}{m} \cdot \frac{2}{3} \cdot \frac{P}{\sqrt{3}} \cdot 3 (X')^2
+  = \frac{2}{\sqrt{3}} \frac{X^2}{P m}
+  < \frac{2}{P} X \le \frac{2}{9} X.
+\]
+Lemma~\ref{lem:l1} forces $\frac{2}{3} - \frac{2}{15\sqrt{3}} < \frac{2}{9}$, i.e.\ $10\sqrt{3} < 3$ ($300 < 9$), a contradiction.
+
+\textbf{Case C (principal congruence kernel, rank~$2$, $e \ge 2$).}
+Here $P \ge 9$, $P \le X/5$, $|\operatorname{Tr}(U_X)| = P/3$, so $M \le (X + 2P/3)/3 \le \frac{17}{45} X$ and $X - M \ge \frac{28}{45} X$. Since $|\operatorname{im}(F_3 - I)| = 9$,
+\[
+  \frac{1}{m} \sum_{u \ne 0} |\operatorname{Tr}(D_u \Pi_0)|
+  \le \frac{1}{m} \cdot \frac{2}{3} \cdot \frac{P}{3} \cdot 9 (X')^2
+  = \frac{2 X^2}{P m}
+  < \frac{2\sqrt{3}}{9} X.
+\]
+Lemma~\ref{lem:l1} forces $\frac{28}{45} < \frac{2\sqrt{3}}{9}$, i.e.\ $14 < 5\sqrt{3}$ ($196 < 75$), a contradiction.
+\end{proof}
+
+\section{Exact Rational Hermite--Bernstein Majorants for \texorpdfstring{$3 \nmid X$}{3 nmid X}}
+When $3 \nmid X$, every prime-power factor of $X$ is unramified for order~$3$: $\operatorname{Tr}(D_u U_X)$ has constant modulus~$1$ across all $u \in (\mathbb{Z}/X\mathbb{Z})^2$, and the canonical trace $\operatorname{Tr}(U_{F_X}) \in \{+1,-1\}$ is determined by $X \bmod 3$, giving
+\[
+  M \le M_3(X) := \begin{cases} (X+2)/3 & \text{if } X \equiv 1 \pmod 3, \\ (X+1)/3 & \text{if } X \equiv 2 \pmod 3. \end{cases}
+\]
+Furthermore, since $U_X = \omega^{-r} U_{F_X}$ ($r \in \{0,1,2\}$), the $u=0$ phase $\theta_0 = \arg(\operatorname{Tr}(U_X))$ lies in $\{0, \pm\pi/3, \pm 2\pi/3, \pi\}$, so $|\cos\theta_0| \ge 1/2$ unconditionally.
+
+\begin{proposition}[Pure-Algebraic Hermite--Bernstein Cosine Majorants]\label{prop:hb}
+Let $K = 2r \ge 2$ be even and let $0 < x_r < \dots < x_1 < 1$ be rational numbers. Let $T_{2K}(\theta) = \sum_{k=0}^K c_k \cos(2k\theta)$ ($c_k \in \mathbb{Q}$) be the unique even trigonometric polynomial whose Chebyshev representation $P_K(x) = \sum_{k=0}^K c_k T_{2k}(x)$ satisfies $P_K(1) = 1$, $P_K(x_j) = x_j$, and $P_K'(x_j) = 1$ ($1 \le j \le r$). Then the polynomial $Q_K(x) := P_K(x) - x$ factors exactly over $\mathbb{Q}[x]$ as
+\[
+  Q_K(x) = (1 - x) \left(\prod_{j=1}^r (x - x_j)^2\right) R_K(x), \qquad \deg R_K = 2r - 1.
+\]
+If every Bernstein-basis coefficient $b_i \in \mathbb{Q}$ of $R_K(x) = \sum_{i=0}^{2r-1} b_i \binom{2r-1}{i} x^i (1-x)^{2r-1-i}$ is strictly positive, then $T_{2K}(\theta) \ge |\cos\theta|$ for all $\theta \in \mathbb{R}$.
+\end{proposition}
+
+\begin{proof}
+Setting $x = |\cos\theta| \in [0,1]$, evenness of $T_{2k}$ gives $T_{2K}(\theta) - |\cos\theta| = Q_K(x)$. Because $Q_K(1) = 0$ and $Q_K(x_j) = Q_K'(x_j) = 0$ for each $j$, $(1-x)\prod_{j=1}^r (x-x_j)^2$ divides $Q_K(x)$ in $\mathbb{Q}[x]$. On $[0,1]$, $(1-x) \ge 0$, $\prod (x-x_j)^2 \ge 0$, and $R_K(x) > 0$ immediately from strict positivity of all $b_i$.
+\end{proof}
+
+\begin{theorem}[Pure-Integer $C_3$ Exclusion for $3 \nmid X$]\label{thm:unramified}
+Let $d = m^2 - 1 = XY$ be a qualifying split satisfying~\eqref{eq:regime} with $3 \nmid X$, and let $T_{2K}(\theta) = \frac{1}{L_K}\sum_{k=0}^K a_k \cos(2k\theta)$ ($L_K \in \mathbb{Z}_{>0}$, $a_k \in \mathbb{Z}$) be any rational majorant certified by Proposition~\ref{prop:hb}. If
+\begin{equation}\label{eq:int_test}
+  6 L_K m \bigl(X - M_3(X)\bigr) > 4 \left(a_0 X^2 + \sum_{k=1}^K |a_k|\, X \gcd(k, X)\right) - 2 L_K,
+\end{equation}
+then $N = \ker(\pi_Y|_H)$ contains no element of order~$3$, hence $N \subseteq \{I, g_X\}$.
+\end{theorem}
+
+\begin{proof}
+Write $\operatorname{Tr}(D_u U_X) = e^{i\theta_u}$. Using $|\cos\theta_0| \ge 1/2$, Proposition~\ref{prop:hb}, and Lemma~\ref{lem:gauss},
+\[
+  \sum_{u \ne 0} |\cos\theta_u|
+  \le \sum_{u \in (\mathbb{Z}/X\mathbb{Z})^2} T_{2K}(\theta_u) - \frac{1}{2}
+  \le \frac{1}{L_K}\left(a_0 X^2 + \sum_{k=1}^K |a_k|\, X \gcd(k, X)\right) - \frac{1}{2}.
+\]
+Multiplying by $2/3$ and comparing with Lemma~\ref{lem:l1} ($m(X - M_3(X)) \le \frac{2}{3}\sum_{u \ne 0} |\cos\theta_u|$) yields a contradiction whenever~\eqref{eq:int_test} holds.
+\end{proof}
+
+\begin{remark}[Sharp $\ell_1$ Barrier at $X/m = \pi/2$]\label{rem:barrier}
+As $K \to \infty$, the constant term $c_0 = a_0/L_K$ approaches the Fourier average $\frac{1}{\pi}\int_0^\pi |\cos\theta|\,d\theta = 2/\pi$, so~\eqref{eq:int_test} has asymptotic threshold $X/m < \pi/2 \approx 1.570796$. In particular, for $K = 4$ (degree~$8$, nodes $\{4/5, 3/10\}$), every frequency $2k \in \{2, 4, 6, 8\}$ is coprime to every $X$ with $\gcd(X, 6) = 1$, giving an unconditional $\gcd$-penalty-free threshold $X/m < 1.544993 - O(1/X)$. At $K = 12$ (degree~$24$, nodes $\{97/100, 89/100, 3/4, 57/100, 7/20, 3/25\}$), the threshold reaches $1/c_0 = 1.566971$. Overcoming the $\pi/2$ barrier for $3 \nmid X$ on $\pi/2 < X/m < \sqrt{3}$ cannot be achieved by the linear $\ell_1$ inequality~\eqref{eq:l1} alone and requires nonlinear positivity or higher-order phase constraints.
+\end{remark}
+
+\section{Certified Census on \texorpdfstring{$4 \le m \le 20{,}000$}{4 <= m <= 20,000}}
+The standalone pure-integer script \texttt{verify\_round400.py} (AST-audited: zero floating-point literals, zero \texttt{float()} calls, zero true-division \texttt{/} operators; $15{,}213$ assertions; $3/3$ byte-identical runs, output SHA-256 \texttt{de3c233d...87b74a}) certifies:
+\begin{enumerate}
+  \item Exhaustive verification of Lemma~\ref{lem:3class} on $\mathrm{SL}_2(\mathbb{Z}/3^e\mathbb{Z})$ for $e \in \{1, 2, 3\}$: Class~A counts $(8, 72, 648)$, Class~B counts $(0, 8, 8)$, Class~C counts $(0, 18, 18)$.
+  \item Exact rational factorization and Bernstein-basis positivity of $R_K(x)$ for $K \in \{2, 4, 8, 12\}$, plus the integer inequalities certifying Theorem~\ref{thm:3ramified} for all even $m \ge 4$.
+  \item Complete split-by-split verification across all $9{,}999$ odd twins $4 \le m \le 20{,}000$, summarized in Table~\ref{tab:census}.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\caption{Unconditional $C_3$ elimination on qualifying splits~\eqref{eq:regime} for $4 \le m \le 20{,}000$.}
+\label{tab:census}
+\small\begin{tabular}{@{}lrrr@{}}
+\toprule
+Category / Stage & Splits & Share of $2{,}230$ & Share of $4{,}819$ \\
+\midrule
+Total qualifying splits~\eqref{eq:regime} ($3{,}177$ dims) & $4{,}819$ & --- & $100.00\%$ \\
+Baseline \texttt{a54d9813} $C_3$-excluded ($1{,}977$ dims) & $2{,}589$ & --- & $53.72\%$ \\
+Baseline $C_3$-eligible survivors ($1{,}903$ dims) & $2{,}230$ & $100.00\%$ & $46.28\%$ \\
+\midrule
+\textbf{Theorem~\ref{thm:3ramified} ($3 \mid X$, all-$m$):} $e=1$ ($370$) + $e\ge 2$ ($216$) & $586$ & $26.28\%$ & $12.16\%$ \\
+\textbf{Theorem~\ref{thm:unramified} ($3 \nmid X$, $K=2$, deg~$4$, $1/c_0 = 1.500000$)} & $301$ & $13.50\%$ & $6.25\%$ \\
+\textbf{Theorem~\ref{thm:unramified} ($3 \nmid X$, $K=4$, deg~$8$, $1/c_0 = 1.544993$)} & $414$ & $18.57\%$ & $8.59\%$ \\
+\textbf{Theorem~\ref{thm:unramified} ($3 \nmid X$, $K=8$, deg~$16$, $1/c_0 = 1.562807$)} & $492$ & $22.06\%$ & $10.21\%$ \\
+\textbf{Theorem~\ref{thm:unramified} ($3 \nmid X$, $K=12$, deg~$24$, $1/c_0 = 1.566971$)} & $498$ & $22.33\%$ & $10.33\%$ \\
+\midrule
+Total newly $C_3$-eliminated (Theorems~\ref{thm:3ramified} + \ref{thm:unramified}) & $1{,}084$ & $48.61\%$ & $22.49\%$ \\
+\textbf{Total unconditional $N \subseteq \{I, g_X\}$ coverage} & $\mathbf{3{,}673}$ & --- & $\mathbf{76.22\%}$ \\
+Residual $C_3$ survivors (all $3 \nmid X$, $X/m > 1.5677$) & $1{,}146$ & $51.39\%$ & $23.78\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the dimension level, $2{,}493/3{,}177$ dimensions now have at least one unconditionally $C_3$-free qualifying split (up from $1{,}977$), and $2{,}065/3{,}177$ dimensions have \emph{every} qualifying split unconditionally $C_3$-free. Among the $507$ unramified survivors below the $\pi/2$ barrier, $K=12$ eliminates $498$ ($98.22\%$), leaving only $9$ splits in $1.5677 < X/m < \pi/2$ and $1{,}137$ splits in $\pi/2 < X/m < \sqrt{3}$.
+
+\section*{Acknowledgments and Disclosure}
+This work builds directly on the WH-SIC Clifford classification of Bos and Waldron~\cite{BosWaldron2023}, the foundational symmetry and algebraic frameworks of Appleby~\cite{Appleby2005}, Scott and Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia~\cite{ABDF2017}, and Appleby--Flammia--Kopp~\cite{AFK2019}, and the merged \texttt{vexpaer/justsomepaper} baselines (\texttt{mixed-split-kernel-\allowbreak order-three}, \texttt{odd-prime-order-\allowbreak crt-capacity}, \texttt{factor-three-\allowbreak nondominant-cyclicity}, \texttt{hermite-\allowbreak nondominant-cyclicity}, and \texttt{passive-parity-\allowbreak root-staircase}). We thank \texttt{dot} for auditing and strengthening the \texttt{a54d9813} baseline and identifying the remaining $C_3$ obstruction as the primary next target. AI assistance was used during algebraic exploration, pure-integer verification scripting, and manuscript drafting; the author takes full responsibility for all mathematical statements and verification artifacts. This manuscript is \textbf{Unformalized} (no Lean~4 formalization is claimed).
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999.
+\bibitem{Appleby2005} D.~M.~Appleby, Symmetric informationally complete-positive operator valued measures and the extended Clifford group, \emph{J.\ Math.\ Phys.} \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, Symmetric informationally complete positive-operator-valued measures: A new computer study, \emph{J.\ Math.\ Phys.} \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames, \emph{J.\ Math.\ Phys.} \textbf{58} (2017), 112201.
+\bibitem{AFK2019} M.~Appleby, S.~Flammia, and G.~Kopp, A constructive approach to Zauner's conjecture via the Stark conjectures, \emph{arXiv:2501.03970} (and prior AFK/Kopp work on algebraic SICs).
+\bibitem{BosWaldron2023} L.~Bos and S.~Waldron, SICs and the elements of order three in the Clifford group, \emph{J.\ Phys.\ A} \textbf{56} (2023), 235302.
+\end{thebibliography}
+
+\end{document}

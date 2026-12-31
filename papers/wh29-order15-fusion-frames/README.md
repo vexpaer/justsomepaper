@@ -226,3 +226,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Binary icosahedral and anisotropic trace solvability (R399 independently strengthened)
 
 [Paper](icosahedral-anisotropic-solvability/paper.pdf) · [Audit](icosahedral-anisotropic-solvability/AUDIT.md). Corrected binary-icosahedral reduction, all complementary parity congruences and new anisotropic trace congruence prove full symplectic stabilizer solvability in every twin-prime dimension, without cutoff. 9,609/9,999 odd twins m≤20,000 certified, up from R399 8,661; first unresolved m182. Original 68,831 checks replayed, independently 72,677 checks. R399 tetrahedral corollary held, not admitted. E/89 retained, unrestricted solvability/odd-order cyclicity/SIC existence open, no Lean.
+
+## December 31 — Ramified order-three kernel exclusion (R400 independently strengthened)
+
+[Paper](ramified-order-three-phase-sums/paper.pdf) · [Audit](ramified-order-three-phase-sums/AUDIT.md). All qualifying near-balanced ramified active factors exclude order-three kernels; exact unramified phase sum strengthens finite coverage to 3,676/4,819. No general cyclicity or Lean. 15,213 original, 13,152 signed, 2,292 interval and 6 exact rational phase comparisons. Parent E/89 retained.

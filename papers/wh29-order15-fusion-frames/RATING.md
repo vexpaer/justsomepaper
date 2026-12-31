@@ -151,3 +151,6 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 ## December 31 reassessment: R399 anisotropic trace solvability
 [Audit](icosahedral-anisotropic-solvability/AUDIT.md): universal faithful symplectic stabilizer solvability on twin-prime dimensions, sharper 9,609/9,999 screen of odd twins. Original 68,831 replayed and independent 72,677 exact checks. Parent E/89 (22/24/13/18/7/5) retained, not a general SIC or odd-order cyclicity solution, no Lean.
+
+## December 31 reassessment: R400 exact Weyl phase sum
+[Audit](ramified-order-three-phase-sums/AUDIT.md): All qualifying near-balanced ramified active factors exclude order-three kernels; exact unramified phase sum strengthens finite coverage to 3,676/4,819. No general cyclicity or Lean. E/89 (22/24/13/18/7/5) retained; no O gate or Lean.

@@ -465,11 +465,12 @@ theorem b_wt_w4_le (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 
   have hpsi : A_sec 1 P - A_sec 3 P - 10 * A_sec 4 P ≤ 22 + 80 * E_ham 1 P := by
     unfold Psi_sbc at hthm1; linarith
   rw [Fin.sum_univ_five] at hAsum
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two] at hAsum
+  change A_sec 0 P + A_sec 1 P + A_sec 2 P + A_sec 3 P + A_sec 4 P = 80 at hAsum
   unfold b_wt q_bell w4_vec
   rw [Fin.sum_univ_five]
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val]
+  change (79989 / 80000 : ℝ) * (A_sec 0 P / 80) + (81349 / 80000) * (A_sec 1 P / 80) +
+    (79109 / 80000) * (A_sec 2 P / 80) + (76869 / 80000) * (A_sec 3 P / 80) +
+    (56709 / 80000) * (A_sec 4 P / 80) ≤ 1 + (7 / 250 : ℝ) * E_ham 1 P
   linarith
 
 /-- **Section 2 exact rational threshold table**:

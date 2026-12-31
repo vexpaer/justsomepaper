@@ -1132,12 +1132,15 @@ theorem b_wt_wa_le (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 
     b_wt wa_vec P ≤ 1 + (53 / 100000 : ℝ) * σ := by
   have ⟨hA0, hAsum⟩ := rank5_proj_A_sec_zero_and_sum P hPH hP2 hP5
   rw [Fin.sum_univ_five] at hAsum
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two] at hAsum
+  change A_sec 0 P + A_sec 1 P + A_sec 2 P + A_sec 3 P + A_sec 4 P = 80 at hAsum
   unfold Psi_Ma U_star_Ma at hPsi
   unfold b_wt q_bell wa_vec
   rw [Fin.sum_univ_five]
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val]
+  change (4879994409 / 4880000000 : ℝ) * (A_sec 0 P / 80) +
+    (4881263209 / 4880000000) * (A_sec 1 P / 80) +
+    (4878676809 / 4880000000) * (A_sec 2 P / 80) +
+    (4875831769 / 4880000000) * (A_sec 3 P / 80) +
+    (4868331209 / 4880000000) * (A_sec 4 P / 80) ≤ 1 + (53 / 100000 : ℝ) * σ
   linarith
 
 /-- **Section 3 exact rational threshold table**:
@@ -1187,9 +1190,7 @@ theorem section3_all_activity_and_parity_gaps {ι : Type*} [Fintype ι]
         hsNormSq (prodDiagMat (u i) * P i - P i * prodDiagMat (u i))) := by
   intro σ
   have hw_ge : ∀ k : Fin 5, (4868331209 / 4880000000 : ℝ) ≤ wa_vec k := by
-    intro k; fin_cases k <;> unfold wa_vec <;>
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val] <;>
-      norm_num
+    intro k; fin_cases k <;> unfold wa_vec <;> norm_num
   have hσ_nn : ∀ i, 0 ≤ σ i := fun i =>
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hb_le : ∀ i, b_wt wa_vec (P i) ≤ 1 + (53 / 100000 : ℝ) * σ i := fun i =>

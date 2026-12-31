@@ -1337,3 +1337,420 @@ theorem thm2_orthogonal_sectors_rank5_profile (P : M4)
       (m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2) - betaVal * A_sec 3 P ≤
         (1 + betaVal) * (m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2) -
         2 * betaVal * (m 0 * y_ord 0 + m 1 * y_ord 1 + m 2 * y_ord 2 + m 3 * y_ord 3) +
+        betaVal * ((∑ k : Fin 4, y_ord k ^ 2) - G4_triple y_ord a b c) := by
+    intro y_ord a b c hab hac hbc hmin_ord
+    let y_orig : Fin 4 → ℝ := fun j => sgn (π.symm j) * y_ord (π.symm j)
+    obtain ⟨τ, hτ⟩ := signedSum4_perm_equiv_local π sgn hsgn_pm y_ord
+    have hab' : τ a ≠ τ b := fun h => hab (τ.injective h)
+    have hac' : τ a ≠ τ c := fun h => hac (τ.injective h)
+    have hbc' : τ b ≠ τ c := fun h => hbc (τ.injective h)
+    have hmin_orig : ∀ v : Fin 8, v ≠ τ a → v ≠ τ b → v ≠ τ c →
+        signedSum4 y_orig (τ a) ≤ signedSum4 y_orig v ∧
+        signedSum4 y_orig (τ b) ≤ signedSum4 y_orig v ∧
+        signedSum4 y_orig (τ c) ≤ signedSum4 y_orig v := by
+      intro v hva hvb hvc
+      have hne_a : τ.symm v ≠ a := fun h => hva (by rw [← h, τ.apply_symm_apply])
+      have hne_b : τ.symm v ≠ b := fun h => hvb (by rw [← h, τ.apply_symm_apply])
+      have hne_c : τ.symm v ≠ c := fun h => hvc (by rw [← h, τ.apply_symm_apply])
+      have hord := hmin_ord (τ.symm v) hne_a hne_b hne_c
+      have hv_eq : signedSum4 y_orig v = signedSum4 y_ord (τ.symm v) := by
+        rw [← hτ (τ.symm v), τ.apply_symm_apply]
+      rw [hτ a, hτ b, hτ c, hv_eq]
+      exact hord
+    have hcor := cor_four_qubit_shifted_quadratic_bound P hPH hP2 hPtr halign y_orig
+      betaVal (by unfold betaVal; norm_num) (τ a) (τ b) (τ c) hab' hac' hbc' hmin_orig
+    have hsum_raw_sq : ∑ k : Fin 4, ((P * pauliSiteN 4 k 3).trace).re ^ 2 =
+        m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 + m 3 ^ 2 := by
+      rw [← Equiv.sum_comp π, Fin.sum_univ_four]
+      have hsq : ∀ k : Fin 4, raw (π k) ^ 2 = m k ^ 2 := fun k => by simp [m, absRaw, sq_abs]
+      simp only [raw] at hsq; simp_rw [hsq]
+    have hsum_dot : ∑ k : Fin 4, ((P * pauliSiteN 4 k 3).trace).re * y_orig k =
+        m 0 * y_ord 0 + m 1 * y_ord 1 + m 2 * y_ord 2 + m 3 * y_ord 3 := by
+      rw [← Equiv.sum_comp π, Fin.sum_univ_four]
+      have hpt : ∀ k : Fin 4, raw (π k) * y_orig (π k) = m k * y_ord k := fun k => by
+        simp only [y_orig, Equiv.symm_apply_apply]; rw [hm_sgn k]; ring
+      simp only [raw] at hpt; simp_rw [hpt]
+    have hsum_ysq : ∑ k : Fin 4, y_orig k ^ 2 = ∑ k : Fin 4, y_ord k ^ 2 := by
+      rw [← Equiv.sum_comp π]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      simp only [y_orig, Equiv.symm_apply_apply, mul_pow]
+      rcases hsgn_pm k with h | h <;> rw [h] <;> norm_num
+    have hG_eq : G4_triple y_orig (τ a) (τ b) (τ c) = G4_triple y_ord a b c := by
+      unfold G4_triple
+      congr 1
+      have hS1 : ∑ v ∈ ({τ a, τ b, τ c} : Finset (Fin 8)), signedSum4 y_orig v ^ 2 =
+          ∑ v ∈ ({a, b, c} : Finset (Fin 8)), signedSum4 y_ord v ^ 2 := by
+        have him : ({τ a, τ b, τ c} : Finset (Fin 8)) = ({a, b, c} : Finset (Fin 8)).image τ := by
+          ext v; simp only [Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+          constructor
+          · rintro (rfl | rfl | rfl) <;> exact ⟨_, by simp, rfl⟩
+          · rintro ⟨u, rfl | rfl | rfl, rfl⟩ <;> simp
+        rw [him, Finset.sum_image (fun x _ y _ h => τ.injective h)]
+        refine Finset.sum_congr rfl fun v _ => by rw [hτ v]
+      have hS2 : ∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ τ a ∧ v ≠ τ b ∧ v ≠ τ c),
+            (max 0 (signedSum4 y_orig v - 8)) ^ 2 =
+          ∑ v ∈ Finset.univ.filter (fun v : Fin 8 => v ≠ a ∧ v ≠ b ∧ v ≠ c),
+            (max 0 (signedSum4 y_ord v - 8)) ^ 2 := by
+        refine Finset.sum_bij (fun v _ => τ.symm v) ?_ ?_ ?_ ?_
+        · intro v hv
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
+          exact ⟨fun h => hv.1 (by rw [← h, τ.apply_symm_apply]),
+                 fun h => hv.2.1 (by rw [← h, τ.apply_symm_apply]),
+                 fun h => hv.2.2 (by rw [← h, τ.apply_symm_apply])⟩
+        · intro u _ v _ h; exact τ.symm.injective h
+        · intro v hv
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hv
+          exact ⟨τ v, by
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+            exact ⟨fun h => hv.1 (τ.injective h), fun h => hv.2.1 (τ.injective h), fun h => hv.2.2 (τ.injective h)⟩,
+            τ.symm_apply_apply v⟩
+        · intro v _
+          have hv_eq : signedSum4 y_orig v = signedSum4 y_ord (τ.symm v) := by
+            rw [← hτ (τ.symm v), τ.apply_symm_apply]
+          rw [hv_eq]
+      rw [hS1, hS2]
+    dsimp only at hcor
+    rw [hA1_eq, hsum_raw_sq, hsum_dot, hsum_ysq, hG_eq] at hcor
+    exact hcor
+  have hmain := checkTree_sound certTree 0 0 0 0 5120 5120 5120 5120
+    (m 0) (m 1) (m 2) (m 3) (Real.sqrt (A_sec 4 P)) (A_sec 3 P)
+    z w δ p a b E s
+    hm0 hm1 hm2 hm3 (Real.sqrt_nonneg _) hA3_nn
+    hpref.1 hpref.2.1 hpref.2.2.1 hc4 hpref.2.2.2.2 hA1_36 hbp
+    hz0 hw0 hzw hδ0 hδh hp0 hph ha0 hb0 habp hE0 hE_imb hs0 hs1 hZ hW1 hW2 hpur
+    hshift
+    (by norm_num; linarith only [hm0, hm1, hm2, hm3])
+    (by norm_num; linarith only [hm1, hm2, hm3])
+    (by norm_num; linarith only [hm2, hm3])
+    (by norm_num; linarith only [hm3])
+    (by have := hpref.1; norm_num; linarith only [this])
+    (by have := hpref.1; norm_num; linarith only [this, hm0])
+    (by have := hpref.1; norm_num; linarith only [this, hm0, hm1])
+    (by have := hpref.1; norm_num; linarith only [this, hm0, hm1, hm2])
+    certTree_valid
+  rw [← hA1_eq, Real.sq_sqrt hA4_nn] at hmain
+  exact hmain
+
+/-! ## Section 3: Paper Section 5 Witness Constants & Two-Sided Support Obstruction -/
+
+def S_min_orth : ℝ := 4228200 / 4411843
+def CVal_orth : ℝ := 55 / c1 - S_min_orth
+def pVal_orth : ℝ := 55 / CVal_orth
+def mStar_orth : ℝ := (5 / 16) * (121 / CVal_orth - dVal)
+
+/-- **Section 5a (Exact rational constants of Section 5 and strict improvement over `ParityCorner`)**:
+1. `ell2 * (55 - 2890 / 100) = 4228200 / 4411843 = S_min_orth`.
+2. `CVal_orth = 115836800 / 4411843`, `pVal_orth = 48530273 / 23167360`,
+   `mStar_orth = -25778137 / 1853388800 < 0`.
+3. Strictly sharper than `ParityCorner`:
+   `ParityCorner.S_min_parity < S_min_orth`, `CVal_orth < ParityCorner.CVal_parity`,
+   and `ParityCorner.mStar_parity < mStar_orth < 0`. -/
+theorem section5_orthogonal_sectors_constants_and_S_min :
+    ell2 * (55 - 2890 / 100) = S_min_orth ∧
+    CVal_orth = 115836800 / 4411843 ∧
+    pVal_orth = 48530273 / 23167360 ∧
+    mStar_orth = -25778137 / 1853388800 ∧
+    mStar_orth < 0 ∧
+    ParityCorner.S_min_parity < S_min_orth ∧
+    CVal_orth < ParityCorner.CVal_parity ∧
+    ParityCorner.mStar_parity < mStar_orth := by
+  simp only [ell2, S_min_orth, CVal_orth, pVal_orth, mStar_orth,
+    ParityCorner.S_min_parity, ParityCorner.CVal_parity, ParityCorner.mStar_parity, c0, c1, c2, dVal]
+  norm_num
+
+/-- **Section 5b (Strengthened uniform rank-five lower bound `q(L) ≥ m_* ‖L‖_HS²`)**:
+For any complex matrix `L ∈ M₁₆(ℂ)` admitting a rank-five left or right support projection `P`
+satisfying `A₁(P) - β A₃(P) - γ A₄(P) ≤ 2890 / 100`:
+1. `S_prof P ≥ 4228200 / 4411843`;
+2. `qWit L ≥ (-25778137 / 1853388800) * hsNormSq L`. -/
+theorem orthogonal_sectors_uniform_rank5_lower_bound (L P : M4)
+    (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
+    (hside : P * L = L ∨ L * P = L)
+    (hprof : A_sec 1 P - betaVal * A_sec 3 P - gammaVal * A_sec 4 P ≤ 2890 / 100) :
+    S_min_orth ≤ S_prof P ∧ mStar_orth * hsNormSq L ≤ qWit L := by
+  have hc := section5_orthogonal_sectors_constants_and_S_min
+  have hc4 := section4_constants_and_S_min
+  have hell2_pos : 0 < ell2 := witness_coeffs_and_threshold_identities.2.2.2.2.2.1
+  have hc1_pos : 0 < c1 := witness_coeffs_and_threshold_identities.2.2.2.2.1
+  have hsum55 : A_sec 1 P + A_sec 2 P + A_sec 3 P + A_sec 4 P = 55 := by
+    have hpars := (pauli4_orthonormal_and_parseval P).2.2.1
+    have hnormP : hsNormSq P = 5 := by
+      have h : hsInner P P = (5 : ℂ) := by
+        have htr : hsInner P P = (Pᴴ * P).trace := by
+          unfold hsInner
+          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
+          rw [Finset.sum_comm]
+        rw [htr, hPH, hP2, hPtr]
+      have hself : hsInner P P = (hsNormSq P : ℂ) := by
+        unfold hsInner hsNormSq
+        rw [Complex.ofReal_sum]
+        refine Finset.sum_congr rfl fun x _ => ?_
+        rw [Complex.ofReal_sum]
+        refine Finset.sum_congr rfl fun y _ => by
+          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+      rw [hself] at h; exact_mod_cast h
+    have hA0 : A_sec 0 P = 25 := by
+      unfold A_sec
+      have hfilt : Finset.univ.filter (fun w : W4 => pauliWeight w = 0) = {fun _ => 0} := by
+        ext w; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
+          pauliWeight, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        constructor
+        · intro h; funext k; by_contra hne; exact h trivial hne
+        · intro h k _; rw [h]; simp
+      rw [hfilt, Finset.sum_singleton]
+      have h01 : pauli4 (fun _ => 0) = (1 : M4) := by
+        ext x y; by_cases hxy : x = y
+        · subst hxy; simp [pauli4, pauli1]
+        · simp only [pauli4, Matrix.one_apply, hxy, ↓reduceIte]
+          have hex : ∃ k : Fin 4, x k ≠ y k := by
+            by_contra hall; push Not at hall; exact hxy (funext hall)
+          rcases hex with ⟨k, hk⟩
+          exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [pauli1, hk])
+      rw [h01, Matrix.one_mul, hPtr]; norm_num
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
+      Finset.sum_range_succ, Finset.sum_range_one] at hpars
+    linarith
+  have hS_ge : S_min_orth ≤ S_prof P := by
+    have hS_id : S_prof P = ell2 * (55 - (A_sec 1 P - betaVal * A_sec 3 P - gammaVal * A_sec 4 P)) := by
+      unfold S_prof
+      have hb : ell2 * betaVal = ell3 - ell2 := by
+        rw [hc4.1, mul_div_cancel₀ _ (ne_of_gt hell2_pos)]
+      have hg : ell2 * gammaVal = ell4 - ell2 := by
+        rw [hc4.2.1, mul_div_cancel₀ _ (ne_of_gt hell2_pos)]
+      have hA2 : A_sec 2 P = 55 - A_sec 1 P - A_sec 3 P - A_sec 4 P := by linarith
+      rw [hA2]
+      linear_combination -A_sec 3 P * hb - A_sec 4 P * hg
+    rw [hS_id, ← hc.1]
+    exact mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hell2_pos)
+  have hleft : ∀ M : M4, P * M = M → mStar_orth * hsNormSq M ≤ qWit M := by
+    intro M hPM
+    have hCpos : 0 < CVal_orth := by rw [hc.2.1]; norm_num
+    set p1 : ℝ := 55 / CVal_orth
+    have hp1_pos : 0 < p1 := div_pos (by norm_num) hCpos
+    have hPne : P ≠ 0 := by
+      intro h0; rw [h0, Matrix.trace_zero] at hPtr; norm_num at hPtr
+    obtain ⟨X₀, ⟨hPX₀, hPDX₀, ha_pos, hbound, _⟩, _⟩ :=
+      lemma1_compression_bound_and_sharpness hp1_pos P hPH hP2 hPne
+    obtain ⟨z, ⟨hQz, hQEz, _⟩, _⟩ :=
+      lemma1_schur_complement_identity hp1_pos P X₀ hPH hP2 hPX₀ hPDX₀
+    have hEq2 := (leakage_cauchy_schwarz_and_eigenvalue_bounds hp1_pos P X₀ z
+      hPH hP2 hPtr hPX₀ hPDX₀ hQz hQEz).2.2
+    have hminpos : 0 < min p1 c1 := lt_min hp1_pos hc1_pos
+    have hleak_nn : 0 ≤ min p1 c1 * hsNormSq ((1 - P) * Ep p1 P) :=
+      mul_nonneg (le_of_lt hminpos) (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    have ha_ub : (hsInner P X₀).re ≤ (25 / p1 + CVal_orth) / 16 := by
+      unfold CVal_orth
+      linarith only [hEq2, hS_ge, hleak_nn]
+    have hden_pos : 0 < (25 / p1 + CVal_orth) / 16 := by
+      have : (25 / p1 + CVal_orth) / 16 = (16 / 11) * CVal_orth / 16 := by
+        unfold p1; field_simp [ne_of_gt hCpos]; ring
+      linarith [hCpos]
+    have hinv_ge : ((25 / p1 + CVal_orth) / 16)⁻¹ ≤ (hsInner P X₀).re⁻¹ :=
+      (inv_le_inv₀ hden_pos ha_pos).mpr ha_ub
+    have hcoeff : ((25 / p1 + CVal_orth) / 16)⁻¹ - tVal p1 = (121 / CVal_orth - dVal) / 16 := by
+      unfold p1 tVal
+      field_simp [ne_of_gt hCpos]; ring
+    have htr_le : ‖M.trace‖ ^ 2 ≤ 5 * hsNormSq M := by
+      have hPM_inner : hsInner P M = M.trace := by
+        have h1 : hsInner P M = (Pᴴ * M).trace := by
+          unfold hsInner
+          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
+          rw [Finset.sum_comm]
+        rw [h1, hPH, hPM]
+      set α : ℂ := hsInner P M / 5
+      have hnn : 0 ≤ ∑ x : Q4, ∑ y : Q4, ‖M x y - α * P x y‖ ^ 2 :=
+        Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+      have hexp : ((∑ x : Q4, ∑ y : Q4, ‖M x y - α * P x y‖ ^ 2 : ℝ) : ℂ) =
+          ((hsNormSq M - ‖hsInner P M‖ ^ 2 / 5 : ℝ) : ℂ) := by
+        have hpt : ∀ x y : Q4, ((‖M x y - α * P x y‖ ^ 2 : ℝ) : ℂ) =
+            star (M x y) * M x y - α * (star (M x y) * P x y) -
+            star α * (star (P x y) * M x y) + (star α * α) * (star (P x y) * P x y) := by
+          intro x y
+          rw [Complex.ofReal_pow, ← Complex.conj_mul', ← Complex.star_def]
+          simp only [star_sub, star_mul']; ring
+        rw [Complex.ofReal_sum]
+        simp_rw [Complex.ofReal_sum, hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+          ← Finset.mul_sum]
+        have hMM : ∑ x : Q4, ∑ y : Q4, star (M x y) * M x y = (hsNormSq M : ℂ) := by
+          unfold hsNormSq; rw [Complex.ofReal_sum]
+          refine Finset.sum_congr rfl fun x _ => ?_
+          rw [Complex.ofReal_sum]
+          refine Finset.sum_congr rfl fun y _ => by
+            rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+        have hPP : ∑ x : Q4, ∑ y : Q4, star (P x y) * P x y = (5 : ℂ) := by
+          have h1 : ∑ x : Q4, ∑ y : Q4, star (P x y) * P x y = (Pᴴ * P).trace := by
+            simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
+            rw [Finset.sum_comm]
+          rw [h1, hPH, hP2, hPtr]
+        have hMP : ∑ x : Q4, ∑ y : Q4, star (M x y) * P x y = star (hsInner P M) := by
+          unfold hsInner; simp only [star_sum, star_mul', star_star]
+          refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => mul_comm _ _
+        have hPM' : ∑ x : Q4, ∑ y : Q4, star (P x y) * M x y = hsInner P M := by
+          unfold hsInner; simp only [Complex.star_def]
+        rw [hMM, hPP, hMP, hPM']
+        have hnorm_sq : ((‖hsInner P M‖ ^ 2 : ℝ) : ℂ) = star (hsInner P M) * hsInner P M := by
+          rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+        simp only [Complex.ofReal_sub, Complex.ofReal_div, hnorm_sq, α, Complex.ofReal_ofNat,
+          star_div₀, star_ofNat]
+        ring
+      have hre := congrArg Complex.re hexp
+      simp only [Complex.ofReal_re] at hre
+      rw [← hPM_inner]; linarith
+    have hneg_coeff : (121 / CVal_orth - dVal) / 16 < 0 := by
+      have hm_neg : mStar_orth < 0 := hc.2.2.2.2.1
+      unfold mStar_orth at hm_neg; linarith
+    have hqM := hbound M hPM
+    have hstep1 : ((121 / CVal_orth - dVal) / 16) * ‖M.trace‖ ^ 2 ≤
+        ((hsInner P X₀).re⁻¹ - tVal p1) * ‖M.trace‖ ^ 2 := by
+      rw [← hcoeff]
+      exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
+    have hstep2 : mStar_orth * hsNormSq M ≤ ((121 / CVal_orth - dVal) / 16) * ‖M.trace‖ ^ 2 := by
+      unfold mStar_orth; nlinarith
+    linarith
+  refine ⟨hS_ge, ?_⟩
+  rcases hside with hPL | hLP
+  · exact hleft L hPL
+  · rw [← (pauli4_orthonormal_and_parseval L).2.2.2.2]
+    have hnorm : hsNormSq Lᴴ = hsNormSq L := by
+      unfold hsNormSq
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by
+        simp [Matrix.conjTranspose_apply]
+    rw [← hnorm]
+    have hPLh : P * Lᴴ = Lᴴ := by
+      calc P * Lᴴ = Pᴴ * Lᴴ := by rw [hPH]
+        _ = (L * P)ᴴ := (Matrix.conjTranspose_mul L P).symm
+        _ = Lᴴ := by rw [hLP]
+    exact hleft Lᴴ hPLh
+
+/-- **Section 5c (Exact rational probability-mass ratios at `F = 0.7476, 0.74765, 0.74767`)**:
+1. At `F₁ = 1869/2500 = 0.7476`: `g(F₁) / m_* > 2176 / 10000` (`0.2176`).
+2. At `F₂ = 14953/20000 = 0.74765`: `g(F₂) / m_* > 2595 / 10000` (`0.2595`).
+3. At `F₃ = 74767/100000 = 0.74767`: `g(F₃) / m_* > 2763 / 10000` (`0.2763`). -/
+theorem orthogonal_sectors_three_fidelity_probability_thresholds :
+    gBernstein F1_thresh / mStar_orth = 4280763223736307449 / 19667157745361328125 ∧
+    (2176 : ℝ) / 10000 < gBernstein F1_thresh / mStar_orth ∧
+    gBernstein F2_thresh / mStar_orth = 20909435382208723186889 / 80556678125000000000000 ∧
+    (2595 : ℝ) / 10000 < gBernstein F2_thresh / mStar_orth ∧
+    gBernstein F3_thresh / mStar_orth = 13912361805846722871135849 / 50347923828125000000000000 ∧
+    (2763 : ℝ) / 10000 < gBernstein F3_thresh / mStar_orth := by
+  have hm := section5_orthogonal_sectors_constants_and_S_min.2.2.2.1
+  rw [hm]
+  simp only [gBernstein, F1_thresh, F2_thresh, F3_thresh, c0, c1, c2, c3, c4]
+  norm_num
+
+/-- **Section 5 Main Theorem (Orthogonal two-body sectors two-sided support obstruction)**:
+For any finite unit-norm ensemble `{(w_i, L_i)}_{i ∈ s}` with witness expectation `g(F)`
+at `F ∈ [0.7476, 1]`, the sub-ensemble `Bad` of rank-five seeds whose both support projections
+strictly fail the two-sided resolvent certificate satisfies:
+1. `A₃(P) < 25/2` and `A₄(P) < 123/50` on both supports;
+2. `∑_{i ∈ Bad} w_i ≥ g(F) / m_*`;
+3. `0.2176 < ∑_{i ∈ Bad} w_i` (for all `F ≥ 0.7476`);
+4. `F ≥ 0.74765 → 0.2595 < ∑_{i ∈ Bad} w_i`;
+5. `F ≥ 0.74767 → 0.2763 < ∑_{i ∈ Bad} w_i`. -/
+theorem thm_orthogonal_sectors_two_sided_support_obstruction {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (w : ι → ℝ) (L : ι → M4) (isR5 : ι → Prop) [DecidablePred isR5]
+    (P4 : ι → M4) (PL PR : ι → M4) (F : ℝ)
+    (hF_lo : F1_thresh ≤ F) (hF_hi : F ≤ 1)
+    (hw_nn : ∀ i ∈ s, 0 ≤ w i)
+    (hL_unit : ∀ i ∈ s, hsNormSq (L i) = 1)
+    (hR4 : ∀ i ∈ s, ¬ isR5 i →
+      (P4 i)ᴴ = P4 i ∧ P4 i * P4 i = P4 i ∧ ((P4 i).trace).re ≤ 4 ∧ P4 i * L i = L i)
+    (hR5 : ∀ i ∈ s, isR5 i →
+      (PL i)ᴴ = PL i ∧ PL i * PL i = PL i ∧ (PL i).trace = 5 ∧ PL i * L i = L i ∧
+      (PR i)ᴴ = PR i ∧ PR i * PR i = PR i ∧ (PR i).trace = 5 ∧ L i * PR i = L i ∧
+      (∀ k : Fin 4, (PL i * pauliSiteN 4 k 1).trace = 0 ∧ (PL i * pauliSiteN 4 k 2).trace = 0))
+    (hexp : ∑ i ∈ s, w i * qWit (L i) = gBernstein F) :
+    let fail3 (P : M4) : Prop := S_prof P + 16 * c1 * hsNormSq ((1 - P) * Ep p0 P) < T_cert
+    let Bad := s.filter (fun i => isR5 i ∧ fail3 (PL i) ∧ fail3 (PR i))
+    (∀ i ∈ Bad,
+      A_sec 3 (PL i) < 25 / 2 ∧ A_sec 4 (PL i) < 123 / 50 ∧
+      A_sec 3 (PR i) < 25 / 2 ∧ A_sec 4 (PR i) < 123 / 50) ∧
+    gBernstein F / mStar_orth ≤ ∑ i ∈ Bad, w i ∧
+    (2176 : ℝ) / 10000 < ∑ i ∈ Bad, w i ∧
+    (F2_thresh ≤ F → (2595 : ℝ) / 10000 < ∑ i ∈ Bad, w i) ∧
+    (F3_thresh ≤ F → (2763 : ℝ) / 10000 < ∑ i ∈ Bad, w i) := by
+  classical
+  dsimp only
+  let fail3 : M4 → Prop := fun P => S_prof P + 16 * c1 * hsNormSq ((1 - P) * Ep p0 P) < T_cert
+  let Bad := s.filter (fun i => isR5 i ∧ fail3 (PL i) ∧ fail3 (PR i))
+  have hc1pos : 0 < c1 := witness_coeffs_and_threshold_identities.2.2.2.2.1
+  have hBad_A34 : ∀ i ∈ Bad,
+      A_sec 3 (PL i) < 25 / 2 ∧ A_sec 4 (PL i) < 123 / 50 ∧
+      A_sec 3 (PR i) < 25 / 2 ∧ A_sec 4 (PR i) < 123 / 50 := by
+    intro i hi
+    have his : i ∈ s := (Finset.mem_filter.mp hi).1
+    rcases (Finset.mem_filter.mp hi).2 with ⟨hr5, hfailL, hfailR⟩
+    rcases hR5 i his hr5 with ⟨hPLH, hPL2, hPLtr, _, hPRH, hPR2, hPRtr, _, _⟩
+    have hSL : S_prof (PL i) < T_cert := by
+      have hnn : 0 ≤ 16 * c1 * hsNormSq ((1 - PL i) * Ep p0 (PL i)) :=
+        mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      exact lt_of_le_of_lt (le_add_of_nonneg_right hnn) hfailL
+    have hSR : S_prof (PR i) < T_cert := by
+      have hnn : 0 ≤ 16 * c1 * hsNormSq ((1 - PR i) * Ep p0 (PR i)) :=
+        mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      exact lt_of_le_of_lt (le_add_of_nonneg_right hnn) hfailR
+    have hL34 := failed_certificate_A3_A4_bounds (PL i) hPLH hPL2 hPLtr hSL
+    have hR34 := failed_certificate_A3_A4_bounds (PR i) hPRH hPR2 hPRtr hSR
+    exact ⟨hL34.2.1, hL34.2.2, hR34.2.1, hR34.2.2⟩
+  have hpt : ∀ i ∈ s, (if i ∈ Bad then mStar_orth * w i else 0) ≤ w i * qWit (L i) := by
+    intro i his
+    by_cases hiBad : i ∈ Bad
+    · simp only [hiBad, ↓reduceIte]
+      rcases (Finset.mem_filter.mp hiBad).2 with ⟨hr5, _, _⟩
+      rcases hR5 i his hr5 with ⟨hPLH, hPL2, hPLtr, hPLL, _, _, _, _, halignL⟩
+      have hprof := thm2_orthogonal_sectors_rank5_profile (PL i) hPLH hPL2 hPLtr halignL
+      have hlb := (orthogonal_sectors_uniform_rank5_lower_bound (L i) (PL i) hPLH hPL2 hPLtr (Or.inl hPLL) hprof).2
+      rw [hL_unit i his, mul_one] at hlb
+      rw [mul_comm]
+      exact mul_le_mul_of_nonneg_left hlb (hw_nn i his)
+    · simp only [hiBad, ↓reduceIte]
+      have hq_nn : 0 ≤ qWit (L i) := by
+        by_cases hr5 : isR5 i
+        · rcases hR5 i his hr5 with ⟨hPLH, hPL2, hPLtr, hPLL, hPRH, hPR2, hPRtr, hLPR, _⟩
+          have hnotboth : ¬ (fail3 (PL i) ∧ fail3 (PR i)) := fun h =>
+            hiBad (Finset.mem_filter.mpr ⟨his, hr5, h⟩)
+          have hcert : S_prof (PL i) + 16 * c1 * hsNormSq ((1 - PL i) * Ep p0 (PL i)) ≥ T_cert ∨
+              S_prof (PR i) + 16 * c1 * hsNormSq ((1 - PR i) * Ep p0 (PR i)) ≥ T_cert := by
+            by_contra h; push Not at h; exact hnotboth h
+          exact two_sided_support_certificate_eq3 (L i) (PL i) (PR i)
+            hPLH hPL2 hPLtr hPLL hPRH hPR2 hPRtr hLPR hcert
+        · rcases hR4 i his hr5 with ⟨hP4H, hP42, hP4tr, hP4L⟩
+          exact rank_le_four_witness_nonneg (L i) (P4 i) hP4H hP42 hP4tr hP4L
+      exact mul_nonneg (hw_nn i his) hq_nn
+  have hsum_le : mStar_orth * ∑ i ∈ Bad, w i ≤ gBernstein F := by
+    have h1 := Finset.sum_le_sum hpt
+    rw [hexp] at h1
+    have hbad_sum : ∑ i ∈ s, (if i ∈ Bad then mStar_orth * w i else 0) =
+        mStar_orth * ∑ i ∈ Bad, w i := by
+      rw [← Finset.sum_filter, Finset.mul_sum]
+      refine Finset.sum_congr ?_ fun _ _ => rfl
+      ext i; simp [Bad]
+    linarith only [h1, hbad_sum]
+  have hm_neg : mStar_orth < 0 := section5_orthogonal_sectors_constants_and_S_min.2.2.2.2.1
+  have hF_ge : gBernstein F / mStar_orth ≤ ∑ i ∈ Bad, w i :=
+    (div_le_iff_of_neg hm_neg).mpr (by linarith only [hsum_le])
+  have hmono : ∀ F_ref : ℝ, 0 ≤ F_ref → F_ref ≤ F →
+      gBernstein F_ref / mStar_orth ≤ gBernstein F / mStar_orth := by
+    intro F_ref h0 hle
+    have hg_le : gBernstein F ≤ gBernstein F_ref := by
+      by_cases hEq : F_ref = F
+      · rw [hEq]
+      · exact le_of_lt (bernstein_mean_antitone_and_F0_ratio.1 F_ref F h0
+          (lt_of_le_of_ne hle hEq) hF_hi)
+    exact (div_le_iff_of_neg hm_neg).mpr (by
+      rw [div_mul_cancel₀ _ (ne_of_lt hm_neg)]; exact hg_le)
+  have hth := orthogonal_sectors_three_fidelity_probability_thresholds
+  refine ⟨hBad_A34, hF_ge, ?_, ?_, ?_⟩
+  · exact lt_of_lt_of_le hth.2.1
+      (le_trans (hmono F1_thresh (by unfold F1_thresh; norm_num) hF_lo) hF_ge)
+  · intro hF2
+    exact lt_of_lt_of_le hth.2.2.2.1
+      (le_trans (hmono F2_thresh (by unfold F2_thresh; norm_num) hF2) hF_ge)
+  · intro hF3
+    exact lt_of_lt_of_le hth.2.2.2.2.2
+      (le_trans (hmono F3_thresh (by unfold F3_thresh; norm_num) hF3) hF_ge)
+
+end
+
+end IsotropicZeroErrorSchmidt.OrthogonalSectors

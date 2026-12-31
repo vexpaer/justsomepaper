@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\title{Joint slack and compressed parity obstructions for rank-five product-unitary symmetries}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the signed Pauli-profile bound for rank-five four-qubit projectors commuting with a nonscalar product unitary from $57839/2072-17/5000$ to $11149/400$. The one-site proof exploits the shared slack budget and a second-order cancellation in the principal-angle estimate. In the rank-two/rank-three split, a compression onto a three-vertex cube corner exposes the joint parity and single-flip obstruction. Two exact covers sharpen the three-site geometric estimate. The resulting restricted fidelity exclusion is $F<5^{1/4}/2-3.44\cdot10^{-7}$, over 73\% wider than the previous interval; the unrestricted endpoint remains open.
+\end{abstract}
+\section{Joint deficit and angular cancellation}
+Use the phase-free Pauli squared traces $A_j(P)$ and the preceding \href{https://github.com/vexpaer/justsomepaper/tree/d67319aa6e06fa5f8185f217eebdf46ac5ca6f88/papers/isotropic-zero-error-schmidt/rank-five-single-site-nonattainment}{single-site nonattainment theorem}. Write
+\[
+ b=9/8,\quad c=87/20,\quad p=1+b,\quad
+ K=4cp/(p+c),\quad a=(c-p)/(c+p),\quad
+ M=37-3b-K=57839/2072,
+\]
+$N=11149/400=27.8725$, $\varepsilon=M-N>0$, and $\Psi=A_1-bA_3-cA_4$.
+\begin{theorem}
+Every rank-five projector commuting with a nonscalar product unitary obeys $\Psi\le N$.
+\end{theorem}
+We first treat a projector classical at one site, $R\oplus S$ of ranks $r\le s$, $r+s=5$. Suppose $\Psi\ge N$. As in the preceding proof write $d_R,d_S$ for the three-body squared trace sums, $R_3,S_3$ for the vectors of three-body traces, and $z$ for the largest principal cosine of $S$ with its spin flip $\widetilde S$. For $(r,s)=(1,4)$ set $\delta=d_R-1$ and $q_0=\|S_3-aR_3\|$; for $(2,3)$ set $\delta=d_S-1+2z^2$ and $q_0=\|R_3-aS_3\|$. Retain the full nonnegative deficit identity:
+\[
+ C_r z^2+K\delta+(p+c)q_0^2+\kappa\le\varepsilon,
+ \quad C_1=8p-4(b^2-1),\quad C_2=8p-2K-8(b^2-1).
+\tag{1}
+\]
+Here $\kappa=C_{\max}-C\ge0$, $C=8\tr R[(b+1)S+(b-1)\widetilde S]-2brs$ and $C_{\max}=8r[b+\sqrt{1+(b^2-1)z^2}]-2brs$. These are the exact inequalities (1)--(2) of the preceding proof, adapting the structural estimate of \href{https://github.com/JRMark-Lab/openphysics/tree/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399}{Jiarong Ma}.
+Set $t=\|(I-S)R\|_F$, $k=b^2-1$ and $h=(b-1)\sqrt r\,z$. The bound $\sqrt{\tr R\widetilde S}\le\sqrt r\,z+t$ now gives
+\[
+ 2t^2-2ht\le (b-1)rz^2-r(\sqrt{1+kz^2}-1)+\kappa/8.
+\]
+The positive-root estimate and $\sqrt{1+u}\ge1+u/2-u^2/8$ for $u\ge0$ imply the stronger formula
+\[
+ t\le\tfrac12\big[h+\sqrt{\kappa/4+rk^2z^4/4}\big].
+\tag{2}
+\]
+Indeed the quadratic discriminant under the root has a term $r[(b-1)^2+2(b-1)-k]z^2=0$. Thus using the exact principal-angle cross maximum removes the entire leading squared-angle term from this part of the estimate.
+\section{Rank one against rank four}
+Choose a product $R_0=|000\rangle\langle000|$ with $\|R-R_0\|_F\le\sqrt\delta$ and phase-aligned unit vectors within $\sqrt\delta$, as in the previous proof. Let
+\[
+ q=q_0+a\sqrt{8\delta},\qquad \rho=t+\sqrt\delta,
+ \qquad e=\sqrt{2z^2+q^2/8},\qquad L=8(\rho+e)^2+e^2.
+\]
+The earlier Pauli expansion gives $|\tr S ZZZ-a|\le q$ and $L\ge\|S-\operatorname{diag}S\|_F^2$. Whenever $L<1/2$, let $D$ be the total absolute error in nearest-integer diagonal rounding. Idempotence implies $D\le2L<1$, so the rounded diagonal has exactly four ones. Its positive and negative rounding errors have identical sum $D/2$. The sum of their squares is at most $D^2/2$, whence $L\ge D-D^2/2$, or
+\[
+ D\le1-\sqrt{1-2L}.
+\tag{3}
+\]
+The enclosed parity trace is integral and within $q+D$ of $a$. We will verify on the entire joint deficit budget that $L<1/2$ and $q+1-\sqrt{1-2L}<a<1/2$, a contradiction.
+\section{Rank two against rank three}
+The three principal cosines of $S$ with its spin flip are $z,z,0$, giving one-body energy $11-6z^2-\delta$. Put $e_1=6z^2+\delta$, $g=2-2\sqrt{e_1}$. The stable top-three corner argument of the preceding proof gives a rank-three cube projector $S_0$ on $000,001,010$ with
+\[
+ s_0=e_1/(2g)\ge\tr[(I-S_0)S],
+ \qquad \ell=\tr[(I-S_0)R]\le L_2=(t+\sqrt{s_0})^2.
+\]
+All boxes used below have $g>0$ and $L_2<1$. The image of $R$ under $S_0$ is then rank two, with orthogonal projector $R_0=S_0-|v\rangle\langle v|$. Its compression $S_0RS_0=R_0-D_R$ has $D_R\ge0$ of trace $\ell$ (principal angles); similarly $S_0SS_0=S_0-D_S$ with $D_S\ge0$ of trace $\ell_S\le s_0$. Set $l=|v_{000}|^2$. Since $ZZZ$ commutes with $S_0$, the parity traces differ from those of $R_0,S_0$ by at most $2\ell,2\ell_S$. Those corner traces are $-2l,-1$. Thus
+\[
+ |a-2l|\le q_0+2L_2+2as_0=:E,
+ \quad l\in[l_-,l_+]=[(a-E)/2,(a+E)/2].
+\tag{4}
+\]
+Now retain the four weight-three words that flip exactly one of the last two bits, with $Z$ on the other two bits and $X$ or $Y$ on the flipped bit. Their trace vector on $R_0$ has norm $2\sqrt{l(1-l)}$, and on $S_0$ vanishes. The error on those four traces for $R$ is bounded by
+\[
+ (1+\sqrt2)\ell+2\sqrt\ell.
+\tag{5}
+\]
+To see this, identify each pair of real traces with twice the real and imaginary parts of the signed sum of entries on its bit-flip matching. The two internal entries are $(000,001)$ and $(000,010)$, whose compression errors have combined complex norm at most $\ell/2$ by positivity of $D_R$: $\sum_{j=1}^2 |(D_R)_{0j}|^2\le (D_R)_{00}\sum_{j=1}^2(D_R)_{jj}$. The two crossing entries both end at $011$, with combined norm at most $\|S_0R(I-S_0)\|_F\le\sqrt\ell$ by idempotence. The entirely outside entries for each fixed bit form a matching, whose sum of absolute values is at most $\ell/2$ from $2|R_{ij}|\le R_{ii}+R_{jj}$. Their combined two-coordinate norm is at most $\sqrt2\ell/2$. Multiplying by two proves (5). The identical argument for $S$ uses $D_S$ and $\ell_S$. Include only these four traces in $q_0$, which therefore satisfies
+\[
+ q_0\ge 2\sqrt{l(1-l)}-B,
+ \quad B=(1+\sqrt2)L_2+2\sqrt{L_2}
+       +a[(1+\sqrt2)s_0+2\sqrt{s_0}].
+\tag{6}
+\]
+We certify $0<l_-\le l_+<1/2$ and $2\sqrt{l_-(1-l_-)}-B>q_0$, contradicting (6).
+\section{Exact shared-budget certificate}
+For each split, parametrize the entire nonnegative deficit simplex (1) by $x,y,v\in[0,1]$:
+\[
+ z^2=\varepsilon x/C_r,\quad
+ \delta=\varepsilon(1-x)y/K,\quad
+ q_0^2=\varepsilon(1-x)(1-y)v/(p+c),\quad
+ \kappa\le\varepsilon(1-x)(1-y)(1-v).
+\]
+All smaller budgets are included by filling unused slack in $\kappa$ for the upper bound (2); zero denominators at the boundaries are harmless. The accompanying \texttt{split.py} uses rational boxes with dyadic scale $2^{16}$ and outward square-root floors/ceilings at scale $10^{12}$. For each box it bounds $z^2,\delta,q_0,\kappa$ above by monotone endpoint products, then substitutes upper bounds in (2), $q,\rho,e,L$, or $e_1,s_0,L_2,E,B$. For (3) and (6) use lower square-root bounds. A box closes only with strict positive contradiction margin; otherwise split the longest side. The complete covers contain 61 nodes (31 leaves) and 27 nodes (14 leaves), respectively, with minimum positive margins $>0.000679$ and $>0.003761$. These are exact rational enclosures; no floating-point eigenvalue inference is used. The remaining one-site split $(0,5)$ gives $36-4b-c<N$ by the earlier formula.
+\section{Other product symmetries}
+The established rounding for two-site singular blocks and three-active complementary phase classes is still valid at unchanged $(b,c)$. The full-rank two-site cases and four-active bound $32-c$ from the \href{https://github.com/vexpaer/justsomepaper/tree/d10fbdf34cee33c5c1172eb6673c9ed2113c6a95/papers/isotropic-zero-error-schmidt/rank-five-reweighted-symmetry-gap}{reweighted symmetry theorem} are strictly below $N$. In three-site parity, the rank-imbalance case $36-9b$ is also below $N$. For low polarization use the earlier estimate $\Psi\le39-b+2z^2-cw^2-8R$ in Ma's three-site notation. If the axial components have opposite signs, then $p_\Sigma\cdot q_\Sigma\le0$, $R\ge\max(1,3/2-|p_\Sigma|^2/2)$ and hence $\Psi\le39-b-8-(c-2)=27.525$ (split $|p_\Sigma|^2$ at 1). If $0\le s\le1$, $0\le t\le2$, the same calculation as Ma's Section 2, retaining the extra weight $c-4$, gives
+\[
+ \Psi\le25.875+2s^2+2t^2-16t+12st-.35(s-t)^2\le27.525
+\]
+by separate convexity and the four corners. The transverse term has nonpositive coefficient and can be dropped.
+For $s\ge1,t\ge0$, the previous reweighted three-site parameter inequalities $40\Psi\le\min(D,B,H)$ hold unchanged. Two independent complete outward integer covers of this same ordered four-cube now close at $40N=11149/10$. The expanded-polynomial cover (mesh $2^{-18}$) has 1,305,265 nodes, 652,633 leaves, minimum integer margin 488,960 in the comparison $400\min(D,B,H)\le445960$. The unexpanded cover (mesh $2^{-17}$) has 1,227,051 nodes, 613,526 leaves, minimum margin 74,240. The scripts \texttt{cover.py} and \texttt{independent.py} verify empty stacks and exact leaf counts. This closes the all-symmetry theorem.
+\section{Restricted fidelity and quantitative leakage}
+Retain the preceding transfer with cap $N$ and weights $\lambda=1612/10^6$, $\eta=819/10^6$, $v_j=(0,1,0,-b,-c)_j$,
+\[
+ w_j=1+\lambda(v_j-N/80)+\eta(\mathbf1_{j=0}-5/16).
+\]
+For squared full-product spectral-pinching leakage $\sigma$, the same hypersimplex rounding and weighted Cauchy--Schwarz proof yields
+\[
+ \E\sigma\ge\frac{5\min_j w_j}{\lambda(1+c)}
+ \left[\frac{16}{5}F^4-\sum_{j=0}^4\binom4jF^{4-j}(1-F)^j/w_j\right].
+\]
+With $f=5^{1/4}/2$, monotone Bernstein coefficients and exact rational fourth-power brackets imply strict lower bounds on the mean leakage:
+\[
+ \begin{array}{c|ccccc}
+ f-F\ \text{at most}&0&10^{-7}&2\cdot10^{-7}&3\cdot10^{-7}&3.44\cdot10^{-7}\\\hline
+ \E\sigma>&.001060&.000752&.000444&.000136&.00000122
+ \end{array}
+\]
+\begin{corollary}
+If every pure component has nontrivial product-unitary symmetry on at least one party's support, then $F<f-3.44\cdot10^{-7}$. The symmetry and party may vary componentwise.
+\end{corollary}
+The new cap is structural, using the exact principal-plane maximum and simultaneous slack, not weight retuning. Ma's independent original symmetry obstruction and geometric estimates are essential credited inputs. The unrestricted four-copy rank-five endpoint remains open; no Lean or independent external peer review is claimed. AI-assisted research.
+\end{document}

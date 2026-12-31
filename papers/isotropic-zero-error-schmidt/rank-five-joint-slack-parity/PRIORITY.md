@@ -1,0 +1,3 @@
+# Priority and scope
+
+Builds on [the prior Wang supplement](https://github.com/vexpaer/justsomepaper/tree/d67319aa6e06fa5f8185f217eebdf46ac5ca6f88/papers/isotropic-zero-error-schmidt/rank-five-single-site-nonattainment) and [Jiarong Ma's independently established symmetry obstruction](https://github.com/OpenRSI-Foundation/physics-commons/issues/15494), pinned [original proof](https://github.com/JRMark-Lab/openphysics/tree/300f33e65b08db7c2a0280395b64869b9f3a7073/PC-91399). The new result shares the same Pauli weights and strengthens the angular cancellation and compressed-corner parity estimates, with a tighter exact scalar certificate. No global priority claim or complete solution of PC-91399.

@@ -15,6 +15,15 @@ noncomputable section
 
 namespace IsotropicZeroErrorSchmidt.SingleBitCoherence
 
+private lemma det_eq_sum_row {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) :
+    M.det = ∑ σ : Equiv.Perm (Fin n), (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin n, M i (σ i) := by
+  rw [← Matrix.det_transpose, Matrix.det_apply]
+  rfl
+
+private lemma sum_perm_const {n : ℕ} (c : ℂ) :
+    ∑ _τ : Equiv.Perm (Fin n), c = ((Nat.factorial n : ℕ) : ℂ) * c := by
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
+
 /-- **Cauchy–Binet generating polynomial identity** (in permutation-averaged form):
 For any `16 × 5` matrix `V` and diagonal weights `z : Q4 → ℂ`,
 `det(Vᴴ diag(z) V) = (1 / 120) ∑_{f : Fin 5 → Q4} |det(V ∘ f)|² ∏_{i} z(f i)`. -/
@@ -53,9 +62,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [← Finset.mul_sum]
     congr 1
-    change _ = (Matrix.of fun i j : Fin 5 => V (f i) j).det
-    rw [← Matrix.det_transpose, Matrix.det_apply]
-    rfl
+    exact (det_eq_sum_row (fun i j : Fin 5 => V (f i) j)).symm
   have hterm : ∀ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
         (∏ i : Fin 5, z (f i)) *
@@ -97,7 +104,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         Matrix.det (fun i j : Fin 5 => V (f i) j) =
       120 * Matrix.det (Vᴴ * Matrix.diagonal z * V) := by
     simp_rw [hterm]
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
+    rw [sum_perm_const (n := 5)]
     have hfac : ((Nat.factorial 5 : ℕ) : ℂ) = 120 := by norm_num [Nat.factorial]
     rw [hfac]
   have hswap : ∑ τ : Equiv.Perm (Fin 5),

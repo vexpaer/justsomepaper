@@ -1,0 +1,32 @@
+ROUND 404 PURE-INTEGER VERIFICATION: ALL PASS
+Total assertions passed: 1329
+Theorem 1 (E_5 = eta_X E_2^dag U) algebraic square-completion verified on 10 moduli (incl. 7|X, p^2|X)
+Theorem 2 (deg-32 Chebyshev Sturm): c0=59874/100000, P32(1)=100004/100000, 0 roots in [-1, 1]
+Theorem 3 (ALL m >= 4, 3X <= 5m): analytic cutoff X >= 3845 + 1142/1142 finite census = 100% ZERO EXCEPTIONS
+Total qualifying splits (4 <= m <= 20,000): 4819
+Unramified (3 nmid X) C3-eligible splits: 1644
+R404 eliminated (|c_k| bound): 1469 / 1644
+R404 eliminated (exact signed Gauss sum): 1488 / 1644
+Newly eliminated vs R403 (703 -> 1488): 785 / 941
+Total unconditional N <= {I, g_X} coverage: 4663 / 4819 (residual 156)
+First 6 remaining splits (smallest X):
+  m=86, X=145, Y=51, eta_X=+1
+  m=266, X=445, Y=159, eta_X=+1
+  m=356, X=595, Y=213, eta_X=+1
+  m=446, X=745, Y=267, eta_X=+1
+  m=474, X=817, Y=275, eta_X=+1
+  m=536, X=895, Y=321, eta_X=+1
+exact strict majorant degree 32 scale 1000000000 constant 598658181
+exact strict majorant degree 48 scale 1000000000 constant 598334364
+exact strict majorant degree 64 scale 1000000000 constant 598207627
+exact strict majorant degree 96 scale 1000000000 constant 598102931
+symbolic general determinant-one trace-minus-one square completion PASS
+exact cyclotomic sums 448
+qual 4819 eligible 1644 old 708 original 1488 union 1492 covered 4667 remaining 152 all53 1142 individual [704, 705, 707, 708, 708, 1488, 1489, 1491, 1492, 1492]
+min remaining [(86, 145, 51), (266, 445, 159), (356, 595, 213), (446, 745, 267), (474, 817, 275), (536, 895, 321), (900, 1537, 527), (1198, 2071, 693), (1310, 2261, 759), (1676, 2881, 975)]
+thresholds/cutoffs
+32 1.6701740321341483 3845
+32 1.6704022958971307 3557
+48 1.671306313270685 2998
+64 1.671660398271719 2891
+96 1.6719530170635462 2864

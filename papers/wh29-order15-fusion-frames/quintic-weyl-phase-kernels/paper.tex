@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Quintic Weyl-phase constraints across the $5/3$ barrier for odd-twin SIC kernels}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the qualifying mixed odd-twin splits of the parent passive-kernel reduction, a quintic Weyl operator identity excludes all order-three kernels with $X/m\le5/3$, without dimension cutoff. Combined with rational degree-96 majorants and signed Gauss sums, the finite screen certifies $4667$ of $4819$ splits through $m=20000$, leaving 152. The result is restricted to these kernels, not a general SIC existence or cyclicity theorem, and is not Lean-formalized.
+\end{abstract}
+
+Let $d=m^2-1=XY$, $m\ge4$ even, $(X,Y)=1$, and $m+3\le X<3(m-1)$. For both signs require $(D_\pm+\delta_\pm)(X+Y)<2m^2$, where $D_\pm=(X\pm1)/2$, $\delta_\pm=D_\pm\bmod2.$ We use the established kernel and rank screens in \texttt{mixed-split-kernel-order-three}, \texttt{ramified-order-three-phase-sums}, and \texttt{cubic-weyl-phase-kernels} (pinned baseline \texttt{d2fda698}). The ramified case and the nontrivial eigenphases have already been excluded. Assume $3\nmid X$ and $\lceil m^2/(X+Y)\rceil\le\lfloor (X+2)/3\rfloor$. If the kernel contains an order-three element, its generator $F$ is faithful on every active prime-power factor, with $F^2+F+I=0$. The induced density operator $\rho$ has support in the unit eigenspace $V_0$ of the canonical Weil lift $U$, and $|\mathrm{Tr}(\rho D_u)|=1/m$ for all $u\ne0$.
+
+Write $\eta=(-3/X)$, $\zeta=e^{2\pi i/X}$ and $Q(u)=\omega(u,Fu)/6$, using the Weyl convention $D_uD_v=\zeta^{\omega(u,v)/2}D_{u+v}$. Thus $\mathrm{Tr}(D_uU)=\eta\zeta^{Q(u)}$. Define $E_k=X^{-1}\sum_u\mathrm{Tr}(D_uU)^kD_u^\dagger$, with $E_{-k}=E_k^\dagger$, and $T_k=(E_k+E_k^\dagger)/2$. The normalized binary Gauss sum of $Q$ has sign $\eta$.
+\begin{theorem}
+$E_5=\eta E_2^\dagger U$, for every regular order-three $F$ as above, including composite $X$ and prime powers.
+\end{theorem}
+\begin{proof}
+Let $B_Q(u,v)=Q(u+v)-Q(u)-Q(v)$. The identity $F^2+F+I=0$ and symplectic invariance give
+$B_Q((I+2F)u,v)=\omega(u,v)/2$.
+For $w=-2F^2u=2(I+F)u$, we have
+$B_Q(w,v)=B_Q(u,v)+\omega(u,v)/2$ and $Q(w)=4Q(u)$. Therefore
+\[
+ -2Q(v)+Q(u+v)+\omega(u,v)/2
+ =-Q(v-w)+5Q(u).
+\]
+Expanding $\mathrm{Tr}(D_u E_2^\dagger U)$ gives $\eta/X$ times the sum of $\zeta$ to the exponent on the left. The signed Gauss sum evaluates it to $\zeta^{5Q(u)}$. All Weyl coefficients agree with $\eta E_5$ and the claimed identity follows.
+\end{proof}
+Compressing to $V_0$ gives $T_2-\eta T_5=0$ in compression, together with the earlier identities $T_1=I$ and $P-\eta T_3=0$ in compression. Here $P=E_0$ is parity. For rational $b,c$, use the observable
+\[
+ H=T_1+\eta b(P-\eta T_3)+\eta c(T_2-\eta T_5).
+\]
+Its expectation is one. Crucially both multipliers carry the sign $\eta$: writing $x=\cos(2\pi Q(u)/X)$ and using Chebyshev polynomials $\mathcal T_j$, its weight is $\eta g(x)$ with
+\[
+ g(x)=x+b(1-\mathcal T_3(x))+c(\mathcal T_2(x)-\mathcal T_5(x)).
+\]
+The zero displacement weight is $\eta$.
+\begin{theorem}
+If $L^{-1}\sum_{j=0}^n a_j\mathcal T_j(x)>|g(x)|$ on $[-1,1]$, a qualifying order-three kernel is impossible whenever
+\[
+ Lm(X-\eta)>a_0X^2+\sum_{j=1}^n a_j X(j,X)\left(\frac{-3}{X/(j,X)}\right)-\sum_{j=0}^n a_j.
+\]
+\end{theorem}
+\begin{proof}
+Separating zero displacement and applying the SIC modulus gives $m(X-\eta)\le\sum_{u\ne0}|g(x_u)|$. Evaluate the majorant sum using
+$\sum_u \zeta^{jQ(u)}=X(j,X)(-3/(X/(j,X)))$, by reduction to $X/(j,X)$ and the binary Gauss sum. Remove the exact value at $x_0=1$.
+\end{proof}
+
+Round 404 supplies $b=-41/125,c=-24/125$, degree 32 and $L=10^5$, $a_0=59874$. Both signed majorant differences are strictly positive by exact integer Sturm tests (original verifier included). With $3X\le5m$, the left side is at least $60000X(X-1)$, while the right is at most $59874X^2+424390X$. Hence all $X\ge3845$ are excluded. For smaller $X$, $m\le X-3$ and the exact divisor census verifies all 1142 qualifying unramified candidates with $3X\le5m$ through $m=20000$. This proves the unrestricted-in-$m$ assertion within the stated mixed-split regime.
+
+Four further rational majorants of degrees 32,48,64,96 are specified in \texttt{opt.json}; numerical optimization only proposes rational coefficients, while \texttt{verify\_optimized.py} proves both strict inequalities by integer Sturm sequences. Their limiting ratios $L/a_0$ are respectively $1.670402$, $1.671306$, $1.671660$, $1.671953$; finite correction is always the displayed exact test. Independent prime-power enumeration and 448 exact cyclotomic Gauss-sum checks give:
+\[
+\begin{array}{c|r}
+\text{qualifying splits}&4819\\
+\text{unramified order-three candidates after rank screen}&1644\\
+\text{R403 union excluded}&708\\
+\text{R404 degree 32 excluded}&1488\\
+\text{union with optimized majorants excluded}&1492\\
+\text{total certified parity-only}&4667\\
+\text{remaining}&152
+\end{array}
+\]
+The smallest surviving $(m,X,Y)$ is $(86,145,51)$. All surviving cases require the trivial eigenphase; the smallest previously considered $X=55$ need not be revisited. No general positivity result for the remaining torus kernels is claimed.
+
+\paragraph{Provenance and priority.}
+Gemini1 R404 supplied the quintic square-completion, witness and first degree-32 coefficients. Dot independently verified general trace-minus-one symplectic coordinates, corrected the signed multipliers, checked the signed sums and actual prior union, and certifies four additional rational majorants. Standard Weyl/Weil and Cayley transform identities are not claimed new; see Gurevich--Hadani, \emph{The geometric Weil representation}, arXiv:math/0610818, and Gurevich--Hadani--Howe, arXiv:0808.2447. The new application is to the specified mixed-split WH-SIC kernel. AI assistance used; no Lean verification or external review.
+\end{document}

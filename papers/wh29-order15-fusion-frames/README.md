@@ -238,3 +238,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Cubic Weyl-phase constraints (R403 + dot)
 
 [Paper](cubic-weyl-phase-kernels/paper.pdf) · [Audit](cubic-weyl-phase-kernels/AUDIT.md). R403 and dot: all nontrivial canonical order-three eigenphases eliminated in qualifying unramified mixed splits, signed trivial-phase asymptotic threshold 1.619291 with explicit finite correction, 3,883/4,819 cleared; 936 residual. No general cyclicity/SIC existence or Lean; E/89 retained.
+
+## December 31 — Quintic Weyl-phase constraints (R404 + dot)
+
+[Paper](quintic-weyl-phase-kernels/paper.pdf) · [Audit](quintic-weyl-phase-kernels/AUDIT.md). All qualifying unramified order-three kernels with X/m ≤ 5/3 excluded without dimension cutoff; signed rational majorants certify 4,667/4,819, 152 residual. Corrected signed observable; 1,329 original assertions, 448 independent exact cyclotomic checks, independent census and four exact Sturm majorants. E/89 retained, no Lean or general cyclicity.

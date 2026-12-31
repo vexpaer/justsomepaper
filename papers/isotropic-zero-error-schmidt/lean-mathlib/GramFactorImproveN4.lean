@@ -68,6 +68,7 @@ private def M4_0 : BinTree ℤ 4 :=
         (.node (.leaf (319316265239064105509594548270233474626048)) (.leaf (784278916255488138320267473712207950752896)))
         (.node (.leaf (358137180044380036955283276631157061903488)) (.leaf (791592077329532531033894044167781944759296)))))
 
+set_option maxHeartbeats 4000000 in
 private lemma gramMomentsTree_X4_0 : gramMomentsTree X4_0 = M4_0 := rfl
 
 private def X4_1 : BinTree Vec5 4 :=
@@ -104,6 +105,7 @@ private def M4_1 : BinTree ℤ 4 :=
         (.node (.leaf (0)) (.leaf (0)))
         (.node (.leaf (0)) (.leaf (0)))))
 
+set_option maxHeartbeats 4000000 in
 private lemma gramMomentsTree_X4_1 : gramMomentsTree X4_1 = M4_1 := rfl
 
 private def X4_2 : BinTree Vec5 4 :=
@@ -140,6 +142,7 @@ private def M4_2 : BinTree ℤ 4 :=
         (.node (.leaf (26376797556947483120112847706973374279616)) (.leaf (57319770525640280730290361455535977574848)))
         (.node (.leaf (57319815822429668927445408234955945937536)) (.leaf (43529862584558696160247569893107913177600)))))
 
+set_option maxHeartbeats 4000000 in
 private lemma gramMomentsTree_X4_2 : gramMomentsTree X4_2 = M4_2 := rfl
 
 private def X4_3 : BinTree Vec5 4 :=
@@ -176,6 +179,7 @@ private def M4_3 : BinTree ℤ 4 :=
         (.node (.leaf (38168009909304137644448330136682851101600)) (.leaf (85683978535793944852395186495469276771456)))
         (.node (.leaf (85683985723981570357340270480969950246944)) (.leaf (68573996533614430018564224955714039056256)))))
 
+set_option maxHeartbeats 4000000 in
 private lemma gramMomentsTree_X4_3 : gramMomentsTree X4_3 = M4_3 := rfl
 
 private def X4_4 : BinTree Vec5 4 :=
@@ -212,6 +216,7 @@ private def M4_4 : BinTree ℤ 4 :=
         (.node (.leaf (40734187569479719069750440997507511009312)) (.leaf (90868650716763383916787255613425460552224)))
         (.node (.leaf (90868650159884581974338106107788427901248)) (.leaf (73116290406359095461629679528706690797472)))))
 
+set_option maxHeartbeats 4000000 in
 private lemma gramMomentsTree_X4_4 : gramMomentsTree X4_4 = M4_4 := rfl
 
 private def X4 : Fin 5 → BinTree Vec5 4
@@ -220,13 +225,17 @@ private def X4 : Fin 5 → BinTree Vec5 4
 private def M4 : Fin 5 → BinTree ℤ 4
   | ⟨0, _⟩ => M4_0 | ⟨1, _⟩ => M4_1 | ⟨2, _⟩ => M4_2 | ⟨3, _⟩ => M4_3 | ⟨4, _⟩ => M4_4
 
-private lemma gramMomentsTree_X4 (k : Fin 5) : gramMomentsTree (X4 k) = M4 k := by
-  fin_cases k <;> first | exact gramMomentsTree_X4_0 | exact gramMomentsTree_X4_1 | exact gramMomentsTree_X4_2 | exact gramMomentsTree_X4_3 | exact gramMomentsTree_X4_4
+private lemma gramMomentsTree_X4 : ∀ k : Fin 5, gramMomentsTree (X4 k) = M4 k
+  | ⟨0, _⟩ => gramMomentsTree_X4_0
+  | ⟨1, _⟩ => gramMomentsTree_X4_1
+  | ⟨2, _⟩ => gramMomentsTree_X4_2
+  | ⟨3, _⟩ => gramMomentsTree_X4_3
+  | ⟨4, _⟩ => gramMomentsTree_X4_4
 
 private lemma hD4_pos (k : Fin 5) : 0 < evalTree (M4 k) 0 := by
   fin_cases k <;> decide
 
-private def w4_base : Fin 5 → ℝ
+private noncomputable def w4_base : Fin 5 → ℝ
   | ⟨0, _⟩ => (76572739657631 : ℝ) / (10000000000000000 : ℝ)
   | ⟨1, _⟩ => (665189701033796 : ℝ) / (10000000000000000 : ℝ)
   | ⟨2, _⟩ => (3052753437772553 : ℝ) / (10000000000000000 : ℝ)
@@ -806,6 +815,8 @@ private def V4_tree : BinTree (BinTree ℤ 4) 4 :=
           (.node (.leaf (26278)) (.leaf (-3538)))
           (.node (.leaf (-3538)) (.leaf (20730))))))))))
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
 private lemma h4_err : checkRowsErr 100 1000 cCols4 cDens4 id V4_tree = true := rfl
 
 private lemma h4_V : checkRowsAbs 312753 V4_tree = true := rfl

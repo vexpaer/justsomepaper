@@ -594,13 +594,16 @@ private lemma evalTree_fwht_sumOverBits {n : ℕ} (z : G2 n) :
       one_ne_zero, not_false_eq_true, decide_true]
     rw [evalTree_fwht_sumOverBits z, evalTree_fwht_sumOverBits z]
 
+/-- Single `bs`-summand of `gramWeightTree X`. -/
+def gramWeightTerm {n : ℕ} (X : BinTree Vec5 n) (bs : Bits n) : BinTree ℤ n :=
+  let diag := zipTree Vec5.dot (swapTree bs X) X
+  let f := fwhtTree diag
+  let fsq := mapTree (fun v => v * v) f
+  orCollapse bs fsq
+
 /-- Unnormalized Pauli-support weight tree of a rank-5 integer Gram factor `X`. -/
 def gramWeightTree {n : ℕ} (X : BinTree Vec5 n) : BinTree ℤ n :=
-  sumOverBits fun bs =>
-    let diag := zipTree Vec5.dot (swapTree bs X) X
-    let f := fwhtTree diag
-    let fsq := mapTree (fun v => v * v) f
-    orCollapse bs fsq
+  sumOverBits (gramWeightTerm X)
 
 /-- Exact unnormalized Walsh-moment tree of `X`:
 leaf `0` is `2^n * ‖X Xᵀ‖_F^2`, and leaf `indVec U` is `2^n * ‖X Xᵀ‖_F^2 * R_U(X Xᵀ)`. -/
@@ -1351,7 +1354,7 @@ theorem gramFactor_box_exact_five_and_fw_gt_five {n : ℕ}
     (f ε r_old : ℝ)
     (h_sn5 : ∀ F : Fin n → ℝ, (∀ i, |F i - f| ≤ ε) →
       IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin n => 2) F))
-    (hf_lo : 0 ≤ f - ε) (hf_hi : f + ε ≤ 1)
+    (_hf_lo : 0 ≤ f - ε) (hf_hi : f + ε ≤ 1)
     (h_sn4_lb : (4 : ℝ) < (2 * (f - ε)) ^ n)
     (hr_old0 : 0 ≤ r_old) (hr_old_le : r_old ≤ 2 * (f - ε) - 1)
     (h_fw_old : ¬ HasFactorWidthLe 5 (coherenceKernel (fun _ : Fin n => 2) (fun _ => r_old))) :
@@ -1377,7 +1380,7 @@ theorem gramFactor_box_exact_five_and_fw_gt_five {n : ℕ}
           simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
         rw [hconst]
         exact finset_prod_le_prod_of_nonneg Finset.univ (fun _ => 2 * (f - ε)) (fun i => max 1 (2 * F i))
-          (fun _ _ => by linarith [hf_lo])
+          (fun _ _ => by linarith)
           (fun i _ => le_trans (by linarith [(abs_le.mp (hF i)).1]) (le_max_right 1 (2 * F i)))
       linarith
     · intro hfw

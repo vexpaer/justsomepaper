@@ -250,7 +250,6 @@ private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
         simp only [star_mul, star_prod, star_star]
         rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib,
           ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun j _ => by ring
     have hprodR : ∑ w ∈ Finset.univ.filter (fun w : W4 => Finset.univ.filter (fun j : Fin 4 => w j ≠ 0) = S),
         star (pauli4 w x y) * pauli4 w x' y' =
         ∏ j : Fin 4, ∑ a ∈ setJ j, star (pauli1 a (x j) (y j)) * pauli1 a (x' j) (y' j) := by
@@ -927,7 +926,7 @@ theorem thm1_quadratic_pinching_extension
           have h1s : ∀ t : Q4, star ((1 : M4) t z) = (1 : M4) z t := fun t => by
             by_cases htz : t = z
             · subst htz; simp
-            · simp [Matrix.one_apply, htz, Ne.symm htz]
+            · simp [htz, Ne.symm htz]
           simpa [Matrix.mul_apply, Matrix.conjTranspose_apply, h1s] using h
         rw [← Finset.sum_mul, ← Finset.mul_sum, hQzw]
       rw [h2]

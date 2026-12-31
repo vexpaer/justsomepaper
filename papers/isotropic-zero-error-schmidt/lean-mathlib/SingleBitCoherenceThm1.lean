@@ -101,15 +101,15 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
             rw [Fintype.prod_sum]
             refine Finset.sum_congr rfl fun w _ => ?_
             by_cases hwu : flipMask w = u
-            · rw [if_pos hwu]
+            · simp only [hwu, ↓reduceIte]
               have hwk : ∀ k : Fin 4, decide (w k = 1 ∨ w k = 2) = u k := fun k => congr_fun hwu k
-              simp_rw [hwk, if_true]
+              simp_rw [hwk, ite_true]
               unfold pauli4; rw [star_prod, ← Finset.prod_mul_distrib]
-            · rw [if_neg hwu]
+            · simp only [hwu, ↓reduceIte]
               have hex : ∃ k : Fin 4, decide (w k = 1 ∨ w k = 2) ≠ u k := by
                 by_contra hall; push Not at hall; exact hwu (funext hall)
               rcases hex with ⟨k, hk⟩
-              exact (Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)).symm
+              exact (Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])).symm
           rw [hprod]
           simp_rw [pauli1_flip_complete]
           by_cases hxx' : x = x'
@@ -128,21 +128,24 @@ private lemma pauli4_flip_mask_parseval (u : Q4) (P : M4) :
             rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
           rw [hnsq]; ring
         · simp [hxx']
-      simp [hinner]
+      simp_rw [hinner]; simp
     simp only [hswap, ← Finset.mul_sum, Complex.ofReal_sum]
-  have hre := congrArg Complex.re hC
   have h1 : ∑ w ∈ Finset.univ.filter (fun w : W4 => flipMask w = u), ‖(pauli4 w * P).trace‖ ^ 2 =
-      16 * ∑ x : Q4, ‖P (fun k => xor (x k) (u k)) x‖ ^ 2 := by simpa using hre
+      16 * ∑ x : Q4, ‖P (fun k => xor (x k) (u k)) x‖ ^ 2 := by
+    have hre := congrArg Complex.re hC
+    rw [Complex.ofReal_re, show (16 : ℂ) = ((16 : ℝ) : ℂ) by norm_num, ← Complex.ofReal_mul, Complex.ofReal_re] at hre
+    exact hre
   rw [h1]; congr 1
   let e : Q4 ≃ Q4 :=
     { toFun := fun x k => xor (x k) (u k)
       invFun := fun x k => xor (x k) (u k)
-      left_inv := fun x => by funext k; cases x k <;> cases u k <;> simp
-      right_inv := fun x => by funext k; cases x k <;> cases u k <;> simp }
+      left_inv := fun x => by funext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk]
+      right_inv := fun x => by funext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk] }
   exact Fintype.sum_equiv e _ _ fun x => by
     have hxx : (fun k => xor (xor (x k) (u k)) (u k)) = x := by
-      funext k; cases x k <;> cases u k <;> simp
-    simp [e, hxx]
+      funext k; cases hxk : x k <;> cases huk : u k <;> simp [hxk, huk]
+    dsimp only [e, Equiv.coe_fn_mk]
+    rw [hxx]
 
 /-- **Eq. (3) (Pauli flip-mask Parseval identity)**:
 For every `j ∈ {1, 2, 3, 4}` and every matrix `P : M4`,

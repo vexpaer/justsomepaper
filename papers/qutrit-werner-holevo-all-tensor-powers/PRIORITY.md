@@ -19,4 +19,6 @@ Targeted web searches of the all-copy qutrit maximum output infinity norm and an
 
 ## December 31 optimizer supplement
 
-[Trace-cubic proof and optimizer rigidity](flat-optimizer-rigidity/PRIORITY.md) reuses the original calibration and extendibility but replaces the sharp-moment estimate in the norm proof. The exact pair dichotomy and normalized restriction were not located in targeted searches; new proof depends on known reduction and squashed-entanglement results as explicitly credited. No global priority claim or complete optimizer classification.
+[Trace-cubic proof and optimizer rigidity](flat-optimizer-rigidity/PRIORITY.md) reuses the original calibration and extendibility but replaces the sharp-moment estimate in the norm proof. The exact pair dichotomy and normalized restriction were not located in targeted searches; new proof depends on known reduction and squashed-entanglement results as explicitly credited. No global priority claim or complete optimizer classification in that earlier supplement.
+
+[Complete equality cases](complete-bell-pair-rigidity/PRIORITY.md): full even diagonal and odd alternating equality classification; classical determinant preservers credited, targeted search and provisional priority only.

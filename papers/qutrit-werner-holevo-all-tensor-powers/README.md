@@ -16,6 +16,10 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 [Supplement PDF](flat-optimizer-rigidity/paper.pdf) · [Scope and reproduction](flat-optimizer-rigidity/README.md). The all-copy norm argument can be simplified by the exact trace-cubic identity, without the sharp adjoint moment/Casimir step. In every even diagonal optimizer each pair marginal is either I₉/9 or has largest eigenvalue strictly > 1/2 (NPT/distillable, trace-norm PPT separation > 1/6). The graph of nontrivial pairs has degree at most 5,695; maximally mixed pairs give an exact isometric restriction. 2,491 exact checks. No complete optimizer classification or higher-dimensional claim. The original parent Lean verification and historical releases remain unchanged; this supplement has no new Lean verification.
 
+## December 31: complete Bell-pair rigidity (new, not Lean-formalized)
+
+[Supplement PDF](complete-bell-pair-rigidity/paper.pdf) · [Audit](complete-bell-pair-rigidity/AUDIT.md). Complete equality-case theory: every even diagonal optimizer is a product of maximally entangled qutrit pairs over a perfect matching, and every odd maximizing unit triple is one local orthonormal basis times a fixed Bell-pair product. Uniform calibration gap plus optimal encoding composition and adjoint contraction prove each pair pure Bell or I9/9; connected matching and determinant-preserver induction exclude the all-mixed case. 158,642 exact checks/term evaluations. No claim for even non-diagonal maximizing triples or dimensions above three. No new Lean. This supersedes the earlier bounded-degree optimizer result. Parent O/92 provisional.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

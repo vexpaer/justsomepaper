@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\title{Complete Bell-pair rigidity of even qutrit determinant optimizers\\and of odd alternating maximizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We classify all even diagonal optimizers for the grouped qutrit determinant tensor powers: they are precisely products of maximally entangled qutrit pairs over perfect matchings of the sites. We also classify all maximizing unit triples of the odd alternating forms. A uniform gap for a nontrivial two-site channel, combined with composition of optimal encodings and adjoint twirling, forces each pair marginal to be either maximally mixed or a pure maximally entangled state. An inductive determinant-preserver argument then rules out optimizers with no pure pair. This is an equality-case theorem for all tensor powers, not merely a two-site spectral bound.
+\end{abstract}
+\section{Setup and a uniform composition gap}
+Let $E_n=\epsilon^{\otimes n}$ denote the grouped complex trilinear form of the qutrit determinant, where $\epsilon$ is the alternating volume form on $\C^3$. Write $t_n=\|E_n\|_{\rm inj}$, $t_0=1$, $\beta=2/\sqrt3$. We use the parent all-copy norm theorem $t_{2m}=t_{2m+1}=\beta^m$ and the calibrated cubic inequality from \cite{wang,flat}. A unit even diagonal optimizer is a vector $x$ satisfying $|E_N(x,x,x)|=t_N$, with $N$ even. As established in \cite{flat}, each site has reduced state $I_3/3$: its Schmidt expansion with coefficients $b_i$ gives the upper bound $6b_1b_2b_3t_{N-1}\le\beta t_{N-1}=t_N$, forcing equality in the arithmetic--geometric mean.
+
+Splitting off any reference site,
+\[
+ x=(I\otimes V)|\Omega\rangle,\qquad
+ |\Omega\rangle=3^{-1/2}\sum_{i=1}^3|i,i\rangle ,
+\]
+gives an isometry $V:\C^3\to(\C^3)^{\otimes(N-1)}$ and
+\[
+ E_{N-1}(Va,Vb,Vc)=z\,t_{N-1}\epsilon(a,b,c),\qquad |z|=1.
+\]
+Indeed the form on the left is alternating on a three-dimensional space and equality in the Schmidt bound identifies its single coefficient. In particular replacing any one site in any even diagonal optimizer by this encoding (with arbitrary intervening local unitary) gives a new even optimizer: the diagonal value multiplies in modulus by $t_{N-1}$ and $t_{L+N-2}=t_Lt_{N-1}$ for even $L,N$. If $N=2$ the encoding is already a unitary.
+
+Fix an output site of $V$. Its reduced channel $\Phi$ is completely positive, trace preserving and unital, because both site marginals of $x$ are $I_3/3$. Its normalized Choi state is the corresponding pair marginal $\rho=(\mathrm{id}\otimes\Phi)(|\Omega\rangle\langle\Omega|)$. On the eight-dimensional traceless Hilbert--Schmidt space write its matrix as $M$. Then
+\[
+ H=3\rho^{\mathsf T}-I_9/3,\qquad \|H\|_F=\|M\|_F,
+\]
+by expanding the maximally entangled projector in an orthonormal matrix basis (the full transpose does not change the norm).
+\begin{lemma}[Uniform gap]\label{gap}
+Each such channel has either $M=0$ or $\|M\|_F\ge1/3$.
+\end{lemma}
+\begin{proof}
+The parent calibration of the odd maximizing triple given by the remaining Schmidt vectors, with this chosen output site, sets $Y(U)=\langle U,HU\rangle$ on $SU(3)$ (matrix vectorization), $v=\EE Y^2=\Tr H^2/8$ and gives $1+4v\le1+3v+\EE Y^3$ since the odd/even norm ratio equals one. Thus $v\le\EE Y^3$. If $v>0$, then $|Y|\le3\|H\|_{\rm op}$ (because $\|U\|_F^2=3$), so $1\le3\|H\|_{\rm op}\le3\|M\|_F$. If $v=0$ then $H=M=0$. No sharp cubic moment estimate is needed.
+\end{proof}
+\begin{theorem}[Two-site purity dichotomy]\label{pure}
+In any even diagonal optimizer, each two-site marginal is either $I_9/9$ or a pure maximally entangled qutrit pair. In particular the graph of nontrivial marginals is a matching.
+\end{theorem}
+\begin{proof}
+A unital trace-preserving completely positive map contracts the Hilbert--Schmidt norm by the Schwarz inequality and trace preservation, hence $\|M\|_F^2\le8$. Equality implies $\Tr\rho^2=(1+\|M\|_F^2)/9=1$; the Choi state is then pure, and its two flat marginals make it maximally entangled. Suppose instead $0<\|M\|_F^2<8$ and put $\alpha=\|M\|_F^2/8$.
+
+Let $R(U)$ be the conjugation representation of $SU(3)$ on the traceless matrices. It is unitary and irreducible (an invariant complex subspace is, by differentiation and complexification, an ideal in the simple Lie algebra $\mathfrak{sl}_3(\C)$). For every nonzero matrix $T$ on this space Schur averaging gives
+\[
+ \int\|M R(U)T\|_F^2\,dU=\alpha\|T\|_F^2.
+\]
+Choose $\alpha<\gamma<1$. There is a $U$ with
+\[
+ 0<\|MR(U)T\|_F^2<\gamma\|T\|_F^2 .
+\]
+To see the strict lower bound, the norm-square is a real analytic function on the connected group $SU(3)$, not identically zero by its positive mean; its zero set has empty interior. The upper inequality holds on a nonempty open set from its mean, and one can choose a nonzero value there.
+
+Start with $T=M$. Apply the encoding $V$ to the chosen output site repeatedly, inserting the chosen unitaries between steps. Each resulting reference-plus-output system is in an even diagonal optimizer by the replacement identity above; its channel on the continuing output wire has traceless matrix $M R(U)T$. Thus one obtains nonzero matrices of arbitrarily small Frobenius norm while still subject to Lemma~\ref{gap}, contradiction. The only possibilities are $M=0$ (completely depolarizing, Choi $I_9/9$) or $\|M\|_F^2=8$ (pure maximally entangled Choi). A pure pair of a globally pure state factors from the rest, so no site belongs to two such pairs.
+\end{proof}
+
+\section{Classification of all diagonal optimizers}
+We recall the mixed-pair restriction from \cite{flat}. For a flat pair, choose coordinates and write $x=\frac13\sum_{i,a}|i,a\rangle w_{ia}$ with nine orthonormal rest vectors. Define $W(M)=\sum M_{ia} w_{ia}$. After a phase adjustment,
+\begin{equation}\label{rest}
+ \frac{E_{N-2}(W(M),W(M),W(M))}{t_{N-2}}=3\sqrt3\det M .
+\end{equation}
+For completeness, the flat pair gives $H=0$ in the calibrated cubic; the polynomial $p(U)$ on $SU(3)$ has mean one and modulus at most one, hence equals one everywhere. Its homogeneous cubic extension is the determinant by Zariski density of $SU(3)$ in $SL_3(\C)$ and scalar homogeneity. Substitution of the flat-pair Schmidt normalization gives \eqref{rest}. In particular $W(U/\sqrt3)$ is a unit even diagonal optimizer for every $U\in SU(3)$.
+
+\begin{lemma}[Linear subspace of product tensors]\label{seg}
+A complex linear subspace of a finite tensor product, all of whose nonzero vectors are decomposable, has all factors fixed except possibly one.
+\end{lemma}
+\begin{proof}
+The sum of two nonparallel product vectors is decomposable only if their factors are proportional at all but one site: if at least two factors differ, flatten across one such factor, with independent factors also in the complementary product, giving rank two. Fix one nonzero vector in the subspace. Each vector not proportional to it can therefore vary in only one factor. Two vectors varying at different factors would have a nondecomposable sum. All varying factors must consequently use a common site.
+\end{proof}
+
+\begin{theorem}[All even equality cases]\label{all}
+A unit vector $x$ is an optimizer of the even diagonal form $E_{2m}$ if and only if it is, up to an overall phase, a tensor product of $m$ maximally entangled qutrit pairs according to a perfect matching of its $2m$ labeled sites.
+\end{theorem}
+\begin{proof}
+The forward statement for $m=1$ follows from the determinant bound and equal singular values. Inductively suppose the classification for $2m-2$. If $x$ has a pure pair, Theorem~\ref{pure} factors off a Bell pair; the remaining normalized state is optimal by multiplicativity of the value and $t_{2m}=t_2t_{2m-2}$, so induction applies.
+
+Otherwise all pair marginals are maximally mixed. Choose one pair and the isometry $W$ of \eqref{rest}. By induction each $W(U/\sqrt3)$ is a product of Bell pairs in the remaining $2m-2$ sites. There are finitely many matchings; the respective sets of normalized products are compact (include phases) and disjoint, since a pure pair cannot overlap a different pure pair. The connected set $SU(3)$ therefore maps into one fixed matching. Flattening minors across the matched two-site blocks are homogeneous quadratic polynomials in the entries of $M$ and vanish for $M=U/\sqrt3$. They vanish identically: $SU(3)$ is Zariski dense in $SL_3(\C)$, and homogeneity extends from determinant-one matrices to all invertible matrices and then all matrices. For example the density follows from the complexified Lie algebra of the Zariski closure being $\mathfrak{sl}_3(\C)$, and connectedness of $SL_3(\C)$. All nonzero vectors in the nine-dimensional image of $W$ are therefore decomposable over the matched blocks.
+
+By Lemma~\ref{seg}, this image has fixed unit factors on every block except one. These fixed factors are Bell pairs since they occur in $W(U/\sqrt3)$. The varying block is itself nine-dimensional, so $W$ there is a surjective Hilbert--Schmidt isometry $A:M_3(\C)\to M_3(\C)$, and \eqref{rest} gives $\det A(M)=c\det M$ for some fixed $|c|=1$ after factoring out those optimal fixed factors. Use the classical Frobenius determinant-preserver theorem \cite{marcus}: by removing a scalar phase, $A(M)=PMQ$ or $PM^{\mathsf T}Q$, with $P,Q$ invertible. Isometry implies $P^*P=rI$, $QQ^*=r^{-1}I$, $r>0$ (apply the norm identity to every rank-one matrix), so $P,Q$ can be rescaled to unitaries. Inserting this into $x=\frac13\sum |i,a\rangle W(E_{ia})$ shows that the four sites consisting of the chosen mixed pair and the varying block are two crossed Bell pairs, up to local unitaries and a switch of the varying block's sites for the transposed case. Together with the fixed pairs this is a product of Bell pairs, contradicting the assumption that there is no pure pair. Therefore the pure-pair case must occur and the induction is complete. The reverse statement follows from the two-copy determinant equality and multiplicativity.
+\end{proof}
+\begin{theorem}[Odd alternating equality cases]
+For odd $n=2m+1$, every maximizing unit triple $(u_1,u_2,u_3)$ of $E_n$ is an orthonormal basis on one site tensored with the same fixed product of $m$ Bell pairs on the other sites, and every such triple maximizes.
+\end{theorem}
+\begin{proof}
+Gram--Schmidt in the alternating form gives $|E_n(u_1,u_2,u_3)|\le t_n\sqrt{\det(\langle u_i,u_j\rangle)}\le t_n$. Equality forces the unit vectors to be orthonormal. Encoding with one reference site gives an even diagonal optimizer by the Schmidt equality; Theorem~\ref{all} pairs the reference to one physical site and pairs the remaining sites. Taking reference coefficients yields the asserted triple. Conversely these triples attain the product of the one-copy and pair values.
+\end{proof}
+\paragraph{Scope.}
+This classifies all diagonal even and all odd unit-triple equality cases, not all non-diagonal optimizing triples of the even symmetric form. It relies on the earlier all-copy norm and calibration, and credits classical determinant preservers. The new step is the optimizer-preserving channel composition plus uniform-gap argument, followed by connected matching induction. The independent exact verifier covers the finite adjoint twirl identity, the Bell-product normalization and small matchings, not a substitute for the proof. No Lean verification or external peer review of this supplement.
+\begin{thebibliography}{9}
+\bibitem{wang} X. Wang, \emph{Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm}, Zenodo 25125987, 2026, revised repository source.
+\bibitem{flat} X. Wang, \emph{Flat optimizer rigidity and a trace-cubic proof of qutrit determinant tensor powers}, \href{https://github.com/vexpaer/justsomepaper/tree/4b986c58642d4073f8f8ab54969f4123865fdf39/papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity}{fixed repository supplement}, 2026.
+\bibitem{marcus} M. Marcus and B. N. Moyls, Linear transformations on algebras of matrices, Canadian Journal of Mathematics 11 (1959), 61--66, \href{https://doi.org/10.4153/CJM-1959-008-0}{doi:10.4153/CJM-1959-008-0}.
+\end{thebibliography}
+\end{document}

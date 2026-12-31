@@ -56,3 +56,5 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 [R397 passive root staircase](passive-parity-root-staircase/PRIORITY.md) combines Gemini1 basic trace bounds and independently derived orbit congruence/forced quaternion parity with existing two-sided kernel and Weil commutator theorems. Targeted priority check provisional. No unrestricted solution claim.
 
 [R398 mixed-split kernel order-three rigidity](mixed-split-kernel-order-three/AUDIT.md): Gemini1 R398 plus independently strengthened proper-support trace inequality, prime-factor injection, and exclusion of order six/nine. Standard Weyl fixed-point trace, CRT and finite-field torus theory credited; targeted searches found no equivalent result in examined sources, priority provisional.
+
+[R399 binary icosahedral and anisotropic trace solvability](icosahedral-anisotropic-solvability/AUDIT.md): corrected Gemini1 reduction plus local trace rationality/anisotropic cyclotomic congruence and universal twin-prime result; Dickson, Goursat, Weil trace and existing parent theory credited. Targeted literature search provisional. Original tetrahedral corollary not admitted.

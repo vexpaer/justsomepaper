@@ -148,3 +148,6 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 ## December 31 reassessment: R398 mixed-split kernel order-three rigidity
 [Audit](mixed-split-kernel-order-three/AUDIT.md): unconditional prime-factor injection and kernel size at most three in the stated mixed-split window, new fixed-point trace exclusion for order nine and six. Original 97,926 and independent 79,522 exact checks. E/89 (22/24/13/18/7/5) retained; no general solution or Lean.
+
+## December 31 reassessment: R399 anisotropic trace solvability
+[Audit](icosahedral-anisotropic-solvability/AUDIT.md): universal faithful symplectic stabilizer solvability on twin-prime dimensions, sharper 9,609/9,999 screen of odd twins. Original 68,831 replayed and independent 72,677 exact checks. Parent E/89 (22/24/13/18/7/5) retained, not a general SIC or odd-order cyclicity solution, no Lean.

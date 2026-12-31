@@ -222,3 +222,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Mixed-split kernel order-three rigidity (R398 independently strengthened)
 
 [Paper](mixed-split-kernel-order-three/paper.pdf) · [Audit](mixed-split-kernel-order-three/AUDIT.md). Without subgroup assumptions, every full stabilizer projection kernel on the stated near-balanced mixed split injects into each active prime-power factor and is trivial, local C₂ or C₃, never order six or nine. All 4,819 eligible splits in 3,177 dimensions have size at most three; stronger trace bound excludes C₃ on 2,589 splits in 1,977 dimensions. R398 original 97,926 checks and 79,522 independent checks. E/89 retained, general cyclicity and SIC existence open; no Lean.
+
+## December 31 — Binary icosahedral and anisotropic trace solvability (R399 independently strengthened)
+
+[Paper](icosahedral-anisotropic-solvability/paper.pdf) · [Audit](icosahedral-anisotropic-solvability/AUDIT.md). Corrected binary-icosahedral reduction, all complementary parity congruences and new anisotropic trace congruence prove full symplectic stabilizer solvability in every twin-prime dimension, without cutoff. 9,609/9,999 odd twins m≤20,000 certified, up from R399 8,661; first unresolved m182. Original 68,831 checks replayed, independently 72,677 checks. R399 tetrahedral corollary held, not admitted. E/89 retained, unrestricted solvability/odd-order cyclicity/SIC existence open, no Lean.

@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Binary Icosahedral Reduction and Anisotropic Cyclotomic Obstructions to Non-Solvable SIC Stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We independently audit the binary icosahedral reduction in Gemini1 Round 399, then prove a new cyclotomic obstruction using anisotropic local Weil quadratics. In every odd twin dimension $d=m^2-1$, a non-solvable faithful symplectic WH-SIC stabilizer contains a pure-local $\SL_2(\mathbb F_5)$ supported on a restricted coprime divisor. The new local congruence excludes such a subgroup in \emph{every twin-prime dimension}, without a size cutoff. Combining all split parity congruences and the anisotropic test certifies solvability in $9,609$ of the $9,999$ even $m$ from $4$ through $20,000$, improving the prior $8,661$ screen. The first unresolved dimension parameter is $m=182$. We do not claim general stabilizer solvability or SIC existence.
+\end{abstract}
+
+\section{Binary icosahedral reduction}
+Use the faithful linear symplectic image $H\le\SL_2(\mathbb Z/d\mathbb Z)$ of a WH-SIC line stabilizer for odd twin $d=m^2-1$, $m$ even, $m\ge4$. Prior project results: all odd-order subgroups are abelian; both twin projection kernels have size at most two, and the two local twin parities cannot both belong to $H$. A local parity supported on a coprime divisor $C<m-1$ is impossible. For coprime $d=TU$, the exact reduced-state purity is $(T+U)/m^2$; each nonzero Weyl expectation has modulus $1/m$. Every identity local action is scalar, and an affine action can be centered since all fixed Weyl labels have nonzero overlap. We use the prior Weil-commutator parity identity on $Q_8$: the commutator lift of $-I_T$ equals $(-1)^{(T-1)/2}P_T$.
+
+Set $T_5(d)=\prod_{\ell^e\parallel d,\ \ell\equiv\pm1\ (5)}\ell^e$, multiplied by $5$ if $5\parallel d$. We first justify the R399 reduction. If $H$ is non-solvable, take a subgroup $S$ minimal non-solvable. It is perfect and $S/\Phi(S)$ is simple nonabelian: a maximal normal subgroup giving a simple quotient lies in the Frattini subgroup, since otherwise a proper maximal subgroup surjects onto the non-solvable quotient. Conversely the Frattini subgroup maps trivially into that simple quotient. Reduction modulo an odd prime has a solvable prime-power kernel. By Dickson's classification of subgroups of $\SL_2(\mathbb F_\ell)$ for prime $\ell$, their nonabelian simple factors are $\PSL_2(\mathbb F_\ell)$ or $A_5$ in the specified exceptional cases. Thus $S/\Phi(S)$ must be one of these; any nontrivial perfect local image has the same nonabelian simple quotient. For $\ell\ge7$, the simple quotient $\PSL_2(\mathbb F_\ell)$ would force support only on $\ell^e$, contained in one twin side. This contradicts the twin kernel bound. Only $A_5$ remains.
+
+For $5^e\mid d$, $e\ge2$, a subgroup surjecting onto $\SL_2(\mathbb F_5)$ surjects modulo $25$: the intersection with the mod-$5$ congruence kernel in $\SL_2(\mathbb Z/25)$ is a nonzero invariant subspace of $\mathfrak{sl}_2(\mathbb F_5)$, since each lift of the standard unipotent has nontrivial fifth power. The adjoint module is irreducible (the original exhaustive field calculation replays). Thus the full congruence kernel occurs, and the Sylow five-subgroup is nonabelian (e.g. the standard unipotent and $I+5E_{21}$ do not commute), prohibited in $H$ and its images. So this local projection is trivial. The exceptional image $A_5$ itself cannot embed in $\SL_2(\mathbb F_\ell)$: its involutions are not central whereas the only nontrivial involution of that ambient group is $-I$. The perfect nontrivial local images modulo primes are therefore $\SL_2(\mathbb F_5)$ at $5$ or primes $\ell\equiv\pm1\pmod5$.
+
+For clarity, the product of the local congruence kernels gives a normal subgroup $K\lhd S$ of order prime to $120$ (all active primes other than the exponent-one $5$ are $\ge11$). The image $S/K$ is a perfect subdirect product of binary icosahedral groups. After projectivizing each factor the resulting subdirect product of $A_5$'s is a direct product of diagonal simple groups (by Goursat's lemma, inductively); only one diagonal factor is possible by minimal non-solvability, since the preimage of one separate simple factor would be proper and non-solvable. The central extension $S/K$ of $A_5$ is perfect, and hence a quotient of its universal central extension $\SL_2(\mathbb F_5)$; its nontrivial local binary image forces equality. Schur--Zassenhaus gives a complement of $K$; minimality forces $K=1$. Consequently $S\cong\SL_2(\mathbb F_5)$ acts faithfully on each prime power of a coprime support $T\mid T_5(d)$ and trivially off $T$; its central involution is the local parity $g_T$.
+
+The binary group's quaternion subgroup forces $P_T$ eigenvalue $\varepsilon_T=(-1)^{(T-1)/2}$. Centering this parity centers the entire group, and the perfect group fixes the SIC vector under the exact linear Weil lift (the eigenphase character of the group is trivial). The marginal is supported in its invariant subspace. The fixed-point trace identity gives the bound
+\[
+ D_{\max}(T)=
+ \begin{cases}\lfloor (T+119)/120\rfloor,&5\nmid T,\\
+ \lfloor (T+148)/120\rfloor,&5\parallel T.
+ \end{cases}
+ \qquad D_{\max}(T)(T+d/T)\ge m^2.\tag{1}
+\]
+Indeed all nonidentity elements have trace modulus one away from characteristic five. At $5$ only the 24 elements of order five have nontrivial fixed label space, trace modulus $\sqrt5$; the 24 elements of order ten have eigenvalue $-1$ and trace modulus one (unlike the looser R399 estimate). Thus the nonidentity trace sum is bounded by $95+24\sqrt5<149$. Also $T>m+1$: smaller support is excluded by the parity bound, and equality to either twin side contradicts the kernel theorem.
+
+\section{All complementary parity congruences}
+For every coprime decomposition $T=AB$ with $A,B>1$, put $q_A=m\Tr(\rho_A P_A)$. The product parity fixes the line, hence $q_B=\varepsilon_T q_A$. Since the overlaps on the local label spaces are real signs divided by $m$, $Aq_A$ and $Bq_B$ are integers; coprimality implies $q_A,q_B\in\mathbb Z$. They are even because $m$ is even and the number of nonzero labels of each odd factor is even. Further $|q_A|,|q_B|\le m-2$: equality to $m$ in magnitude would force both local parities in the stabilizer. If at least one factor is smaller than $m-1$ this contradicts the local bound. Otherwise $T\le d$ and both factors $\ge m-1$ force the canonical twin split (odd factors, coprime), also impossible.
+
+If $5\nmid A$, all nonzero labels in $A$ are free $S$-orbits of size $120$, since every nonidentity element acts without fixed nonzero labels on each active non-five prime-power factor. Thus
+\[
+ Aq_A\equiv m+A^2-1\pmod {240},\qquad |Aq_A-m|\le A^2-1.\tag{2}
+\]
+If $5\mid A$, the sole nonfree orbit consists of the $24$ nonzero labels on the five factor alone. Its sign $s=\pm1$ gives instead
+\[
+ Aq_A-m-24s\equiv A^2-25\pmod {240},\qquad |Aq_A-m-24s|\le A^2-25.\tag{3}
+\]
+These also apply to $A=T$ with $q_T=\varepsilon_T m$ as an overall orbit test. For $T=d$, on the twin side free of five, (2) and $q_{m+1}=-q_{m-1}$ give $q_{m-1}\equiv m\pmod{240}$; then $|q_{m-1}|\le m-2$ implies $m\ge122$. These congruences and magnitude tests hold simultaneously for every complementary split.
+
+\section{New anisotropic trace congruence}
+\begin{theorem}
+Assume the binary subgroup above exists. Let $p\parallel T$ be a prime factor (exponent one). If $p\equiv-1\pmod3$, or $p\equiv-1\pmod4$, or $5\nmid T$ and $p\equiv-1\pmod5$, then
+\[
+ q_p\equiv m\pmod {p-1}.\tag{4}
+\]
+In particular the full faithful symplectic stabilizer is solvable in every twin-prime dimension $d=(m-1)(m+1)$, with no cutoff.
+\end{theorem}
+
+\begin{proof}
+Choose an element $g\in S$ of order $r=3,4,5$ respectively. In each case $\gcd(r,T)=1$; the active local reduction has order $r$, and $g-I$ is invertible at every active prime power. At $p$ the element has nonsplit eigenvalues, since $p\equiv-1\pmod r$ and its reduction is nontrivial of order $r>2$. Thus it has no eigenline over $\mathbb F_p$. Each such group element is conjugate to its inverse within $\SL_2(\mathbb F_5)$ (direct finite group check included); under the exact linear local Weil representation the trace is real and modulus one at every active factor.
+
+Write $A=p$, $B=T/p$. The perfect group fixes the line under the tensor product of the linear local lifts. Hence $t=\Tr(\rho_A U_{g,A})=\Tr(\rho_B U_{g,B}^{-1})$. For each side and displacement, the trace of $D_xU_g$ is the undisplaced trace times a cyclotomic phase: from $D_yU_gD_y^*=\zeta^{ -\omega(y,gy)/2}D_{(I-g)y}U_g$, use invertibility of $I-g$. Weyl expansion and the real signs imply $mAt\in\mathbb Z[\zeta_A]$ and $mBt\in\mathbb Z[\zeta_B]$. Since $A,B$ are coprime, their cyclotomic fields intersect in $\mathbb Q$, and the two algebraic integers show $mt\in\mathbb Z$.
+
+At $A=p$ the displacement trace has coefficient $\eta\in\{\pm1\}$ and phase $\zeta_p^{Q(x)}$. Here $Q(x)$ is a nonzero scalar multiple of $\omega(y,gy)$ with $y=(I-g)^{-1}x$; it vanishes only at zero because there is no eigenline. Consequently
+\[
+ \eta pmt=m+\sum_{x\ne0}s_x\zeta_p^{Q(x)}.
+\]
+Grouping terms by their phase exponent gives constant coefficient $m$, and integer coefficients $c_j$ ($1\le j\le p-1$). Since the value is rational, the minimal polynomial $1+z+\cdots+z^{p-1}$ implies all $c_j$ are equal to a single integer $c$. Evaluating the sum of coefficients gives $p q_p=m+(p-1)c$; hence (4). Equivalently $|mt|=(m-q_p)/(p-1)$ since $q_p<m$. If both complementary factors are nonsplit exponent-one primes for the same group element the two absolute ratios must coincide; this provides an optional redundant screen in the reported range.
+
+For twin primes with $m$ not divisible by $30$, $T_5(d)\le m+1$ (including $m=4,6$); so non-solvability is impossible already. Otherwise any non-solvable subgroup would have support $T=d$, and $p=m-1$ is a prime congruent to $-1$ modulo $3$. By (2) on the free twin side and the negative full parity, $q_p\equiv m\pmod{240}$. Equation (4) and $|q_p|\le m-2$ imply $m-q_p=k(m-2)$ for $k\in\{1,2\}$, since $m\ge30$. But $3\mid(m-q_p)$ while $m-2\equiv1\pmod3$, impossible for either $k$. This proves the universal assertion.
+\end{proof}
+
+\section{Exact screening}
+Independent integer enumeration gives the following successive necessary-condition screens for a hypothetical binary subgroup (all $9,999$ even $m$ in $[4,20000]$).
+\[
+\begin{array}{lr}
+\text{R399 binary reduction, loose trace and original orbit/sublattice tests}&8,661\\
+\text{Corrected order-ten trace bound}&8,661\\
+\text{All complementary parity congruences (2)--(3)}&8,876\\
+\text{Additional anisotropic local congruence (4)}&9,609
+\end{array}
+\]
+These counts certify solvability, not existence of SICs. First remaining $m=182$ ($T=61\cdot181$ passes these screens); $492/499$ for $m\le1000$; all $342$ enumerated twin-prime dimensions also follow independently from the universal theorem. Exact group-order / inverse-conjugacy / nonsplit quadratic tests and integer enumerations accompany the paper.
+
+\paragraph{Scope and attribution.}
+Gemini1 R399 supplied the initial binary reduction and orbit congruences; its original arithmetic verification replays 68,831 tests. The all-split and anisotropic trace results are independent extensions by dot. The separate binary-tetrahedral corollary of the original draft is not admitted: its CRT projection injectivity on an arbitrary two-subgroup needed additional proof. Standard Dickson subgroup classification, Schur--Zassenhaus, Weil fixed-point trace and CRT are credited, as are the parent odd-order abelianity and twin-kernel theorems. No claim of unrestricted solvability, general odd-order cyclicity or SIC existence. AI-assisted research and drafting; no Lean or external peer review.
+\end{document}

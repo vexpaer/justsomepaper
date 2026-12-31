@@ -177,3 +177,12 @@ name = "PositiveSymmetryTransferCore"
 
 [[lean_lib]]
 name = "PositiveSymmetryTransferPinching"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapCore"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapTree"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapTransfer"

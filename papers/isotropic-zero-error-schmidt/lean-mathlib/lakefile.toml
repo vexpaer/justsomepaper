@@ -252,3 +252,36 @@ name = "JointSlackParityRank14"
 
 [[lean_lib]]
 name = "JointSlackParityRank23"
+
+[[lean_lib]]
+name = "ExactFiveSixCore"
+
+[[lean_lib]]
+name = "ExactFiveSixN5Data"
+
+[[lean_lib]]
+name = "ExactFiveSixN5"
+
+[[lean_lib]]
+name = "ExactFiveSixN6X0"
+
+[[lean_lib]]
+name = "ExactFiveSixN6X1"
+
+[[lean_lib]]
+name = "ExactFiveSixN6Data"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V0"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V1"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V2"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V3"
+
+[[lean_lib]]
+name = "ExactFiveSixN6"

@@ -66,6 +66,9 @@ import JointSlackParitySimplex
 import JointSlackParityCompression
 import JointSlackParityRank14
 import JointSlackParityRank23
+import ExactFiveSixCore
+import ExactFiveSixN5
+import ExactFiveSixN6
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -683,3 +686,14 @@ import JointSlackParityRank23
 #print axioms IsotropicZeroErrorSchmidt.JointSlackParity.sec3_corner_compression_eq4_eq5
 #print axioms IsotropicZeroErrorSchmidt.JointSlackParity.sec2_jsp_rank_one_four_contradiction
 #print axioms IsotropicZeroErrorSchmidt.JointSlackParity.sec3_jsp_rank_two_three_contradiction
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.exists_sqrt_of_checkGramAdj
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.projMomentsTree_D_eq
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.projMomentsTree_walsh_eq
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.exactProjector_surface_isSchmidtNumberLe_five
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.prodIsoState_depolarize_site0
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixCore.exactEndpoint_box_criterion
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN5.f5_exact_pow
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN5.thm_exact_five_six_n5
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.f6_exact_pow
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.thm_exact_five_six_n6
+#print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.thm1_rank_five_exact_five_six

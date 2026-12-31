@@ -1,0 +1,5 @@
+# Prior work and scope
+
+Independent continuation of fixed manuscripts b077a18f0120b0924dceeeb376f1a9253864bc2e and e394234efa5c6b80fd0677d7157b6290b43e8afe on Borel projection criteria and Tucker inertia. Classical secant cumulants/toric charts (Michałek–Oeding–Zwiernik, arXiv:1212.1515) and moment varieties (Alexandr–Kileel–Sturmfels, arXiv:2301.09068) credited, as are Lovitz–Johnston (arXiv:2010.02876) for generic entangled subspace dimensions. No novelty claim for these parameterizations or full secant dimension or generic maximal negative count.
+
+Targeted searches did not identify the exact all-downset graph-rank formula, three coupled-sign budget families, or unrestricted-factor exponential negative multiplicity bound. The result is not inferred from equality of the second secant with a Tucker variety (which fails in four or more factors); the proof uses the actual rank-two mixture chart. Provisional priority, not global certification; no new Lean, APPT–AS claim, or higher-rank general classification.

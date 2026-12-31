@@ -19,3 +19,6 @@ Targeted searches for general block-positive inertia classifications, positive-e
 
 
 [Tensor subspace variety inertia](tucker-subspace-inertia/PRIORITY.md): targeted priority review credits Ye–Lim, Lovitz–Johnston, and Landsberg–Manivel; no equivalent exact coupled-sign budgets found. Provisional only.
+
+
+[Arbitrary-factor border-rank-two inertia](multipartite-border-rank-two-inertia/PRIORITY.md): credits Michałek–Oeding–Zwiernik, Alexandr–Kileel–Sturmfels, Lovitz–Johnston; no equivalent graph budget and coupled-sign law found in targeted searches. Provisional priority only.

@@ -1,0 +1,10 @@
+(2, 2) 6 exact Jacobians 6 budget checks 11 max 0
+(3, 4) 35 exact Jacobians 35 budget checks 48 max 2
+(2, 2, 2) 20 exact Jacobians 20 budget checks 29 max 0
+(2, 3, 4) 490 exact Jacobians 490 budget checks 515 max 10
+(3, 3, 3) 980 exact Jacobians 980 budget checks 1008 max 13
+(3, 4, 4) 24696 exact Jacobians 5030 budget checks 24745 max 30
+(2, 2, 2, 2) 168 exact Jacobians 168 budget checks 185 max 6
+(2, 2, 3, 3) 8790 exact Jacobians 1740 budget checks 8827 max 22
+(2, 2, 2, 2, 2) 7581 exact Jacobians 1486 budget checks 7614 max 20
+PASS 9955 modular Jacobian ranks; 42982 combinatorial equalities

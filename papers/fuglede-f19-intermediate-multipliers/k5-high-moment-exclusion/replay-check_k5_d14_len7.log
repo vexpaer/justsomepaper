@@ -1,0 +1,2 @@
+[SELF-TEST PASS] Found exact 9 centered z=5 quartics (all c1=0, c0=11, L=0).
+k=5 d=14 [5,5,5,5,5,5,5] (len=7) in 0.0201248s: valid_deg4=3780, valid_deg2=0, valid_deg1=0, valid_grid=0

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{High-moment exclusions for 95-point spectral pairs in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If an intermediate spectral pair of size $95$ exists in $\mathbb F_{19}^3$, both first nonzero moment degrees are at most twelve. We exclude all nonfull injective pencils whose maximal reduced profile degree is at most four, and all seven-profile nonfull pencils of maximal degree five. An incidence integrality contradiction then excludes first moment degree thirteen. The result is a finite, exact computer-assisted reduction, not an exclusion of the entire multiplier.
+\end{abstract}
+\begin{theorem}
+Let $(X,Y)$ be a spectral pair in $\mathbb F_{19}^3$ with $|X|=|Y|=95$. For each member $S$ write $d_S$ for the first nonzero moment degree, with the usual sentinel $18$. Then $d_X,d_Y\le12$. If $d_S\ge10$, each nonfull injective pencil has maximal reduced profile degree at least five and at least eight unbalanced normals.
+\end{theorem}
+\paragraph{Inputs and notation.}
+Use Peng--Wu \cite[Sections 2, 8 and Appendix A]{PW}. Put $p=19$, $k=5$, $N=95$, $M=1330$, $H=M/(2p)=35$, $W=(p^2-k)/(p-k)=178/7$. A projection profile $n_u(t)$ has mass $kp$, entries in $[0,p]$, energy $e_u=\sum_t(n_u(t)-k)^2$. Its reduction modulo $p$ has degree at most $18-d_S$. When $d_S\ge10$, $z_u=e_u/(2p)$ is integral. A constant reduced profile is balanced (weight zero) or full (weight $H$). In an injective pencil the sum of $z_u$ is $H$, and for any $u\in B_S$ (the unbalanced normals), incident opposite weights $w_{S'}=e/M$ sum to one, since each is an injective pencil for $S'$. Full pencils carry only one positive entry and have total opposite weight $f_S$, the number of full normals. The total opposite weight of all injective pencils is $W$. The full-normal bound $f_S\le k$ ensures positive nonfull weight.
+
+In a nonfull pencil with $\ell$ positive profiles the incidence identity for the 95-point projected set $U$ reads
+\[
+\sum_{i=1}^\ell n_i(L_i(x,y))=5(\ell-1)+19\,1_U(x,y).
+\]
+Here the $L_i$ are distinct projective linear forms. Reducing modulo $19$ gives constant $5(\ell-1)$, hence for each positive grade $g$,
+$\sum_i c_{i,g}L_i^g=0$. Any $g+1$ of these powers are independent when $g<19$ by the binary Vandermonde determinant, so at least $g+2$ profiles have the maximal positive degree $g$.
+
+\paragraph{Exact profile census.}
+For a polynomial of positive exact degree $j\le5$, center by translating to remove its coefficient at degree $j-1$ for $j>1$; this does not alter energy. Enumerate every nonzero leading coefficient and every remaining lower coefficient. If its residues $v_t\in[0,18]$ have $S_1=\sum v_t$, $S_2=\sum v_t^2$, $Z=\#\{t:v_t=0\}$, the only lifts are raising exactly $L=5-S_1/19$ zeros to 19, possible exactly when $0\le L\le Z$ is integral. Their weight is $(S_2-475+361L)/38$. The independent direct leading-coefficient enumeration gives:
+\begin{center}
+\begin{tabular}{c|l}
+$j$&possible weights\\\hline
+1,2&none\\
+3&6\\
+4&5,6,7,8,9,10,11,12,13,15,16\\
+5&4,5,6,7,8,9,10,11,12,13,14,15,16,17,20
+\end{tabular}
+\end{center}
+The supplied coset-reduced scanner and direct independent scanner agree. Degrees at most three cannot occur as a nonfull pencil: every positive weight would be six, which cannot sum to 35.
+
+\paragraph{Finite pencil exclusion.}
+For maximal grade four, the support length is at least six and at most seven. In length six all profiles have degree four by the independence argument; in length seven all weights must be five, and no lower grade can have weight five. The seven unordered length-six partitions of 35 with parts at least five, and the single length-seven list $(5,5,5,5,5,5,5)$, are tested as follows. A projective change of variables puts three forms at $x,y,x+y$, with specified weight assignments. Enumerate all ordered distinct remaining slopes in $\{2,\dots,18\}$, using only permutations of equal weights to prune. Translate the two independent coordinates to center the first two profiles. For length $j+2$ with $j=4$ or $5$, write the remaining $j$ slopes $s_r$ including 1. The leading coefficients on those slopes are proportional to
+\[
+ a_r=\frac{1}{s_r\prod_{h\ne r}(s_r-s_h)}.
+\]
+Indeed the middle powers give the $j-1$ Vandermonde equations, and the pure powers fix the first two coefficients. Test all nonzero scalars and all centered profiles of the specified grade, energy and leading coefficient. Lower-grade homogeneous equations are necessary; solving them by modular elimination and enforcing coordinatewise integer-lift intervals cannot exclude a genuine solution. At a given grid point a zero residue contributes either 0 or 19, forced when all or none of its zeros must be lifted. Requiring the attainable interval to intersect $[5(\ell-1),5(\ell-1)+19]$ is weaker than the exact incidence identity, hence sufficient for an exclusion if no candidates survive.
+
+For the length-seven quartic case, the direct census finds exactly nine centered weight-five quartics: the leading coefficient is a nonsquare, linear term vanishes, constant 11, and no lifts. Over $\binom{17}{4}=2380$ unordered slope choices, the degree-four homogeneous relation has dimension two, solved by all 361 scalar pairs; the degree-three relation has dimension one after centering $x,y$. The lower quadratic relation eliminates all 3780 admissible leading assignments and their 19 cubic choices. Thus no nonfull pencil of grade at most four survives.
+
+For maximal grade five, length is at least seven. Length seven forces all profiles to be quintic. There are exactly 15 partitions of 35 into seven parts at least four. The same kernel and lower-degree/interval test eliminates all 15. In particular any nonfull injective pencil of grade at most five has exactly eight positive weights.
+
+\paragraph{Conclusion.}
+If $d_S\ge14$, every profile has grade at most four, impossible because the total nonfull opposite weight $W-f_S>0$. If $d_S=13$, every nonfull pencil has grade at most five and thus exactly eight positive entries, whereas full pencils have one. Double-counting unbalanced normals via the opposite normalized weights gives
+\[
+|B_S| = f_S+8(W-f_S)=1424/7-7 f_S,
+\]
+not an integer. By symmetry both degrees are at most twelve. For any $d_S\ge10$ the pencil energy divisibility applies, and the local exclusions show that all nonfull injective pencils have at least eight positive profiles (if their grade is higher than five this follows by independence). This proves the claimed reduction. The finite searches are exact C++17, with independently regenerated weight sets and partition counts. No numerical approximation enters the rejection criteria. The remaining $k=5$ case with $d_X,d_Y\le12$ is open in this work. No Lean verification is claimed.
+\begin{thebibliography}{9}
+\bibitem{PW} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, hexagon:2612.01266v1, December 2026.
+\end{thebibliography}
+\end{document}

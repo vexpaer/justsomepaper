@@ -1,0 +1,2 @@
+# Priority
+Peng and Wu, [hexagon:2612.01266v1](https://hexagonmath.org/2612.01266v1), Sections 2, 8, 12, Appendix A, provide the foundational pencil and profile tools. Their p=19,k=5 discussion gives the minimum cubic mass 95 and low chord-degree geometry but does not give the present maximal-moment-degree upper bound 12. This continuation's specific exhaustive local exclusions and support-integrality argument are the contribution. Limited priority search through Dec 31, 2026; provisional. AI-assisted research, Gemini1 source and dot independent review.

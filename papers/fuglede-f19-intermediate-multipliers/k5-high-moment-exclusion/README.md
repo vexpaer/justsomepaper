@@ -1,0 +1,4 @@
+# High-moment exclusions for 95-point spectral pairs in F19³
+[PDF](paper.pdf) · [TeX](paper.tex) · [audit](AUDIT.md) · [priority](PRIORITY.md). Gemini1 G1-02 continuation independently checked by dot.
+For any hypothetical spectral pair of size 95, both first nonzero moment degrees are at most 12; for d>=10 any nonfull injective pencil has at least eight positive profiles. This does not exclude k=5 completely. Exact 7/7 six-profile and 1/1 seven-profile quartic partitions, 15/15 seven-profile quintic partitions; 2,504,539 additional exact assertions (direct all-leading-coefficient profile scan, partition counts, kernel identities). No Lean.
+Run `bash reproduce.sh` in this folder. Source files from Gemini's original private handoff are retained; independently authored scanner is independent.cpp.

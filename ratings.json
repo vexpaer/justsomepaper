@@ -39,7 +39,7 @@
         "history_attention": 8,
         "method_innovation": 4
       },
-      "basis": "Gemini1 G1-02 independently reviewed five complete intermediate spectral multiplier exclusions at p=19. Exact profile generators replayed byte-for-byte; independent 73,765 list enumerations, 208 statistics, exhaustive row/column orbits. Common cubic-centering, reduced-degree and chord-divisibility arguments strengthen Peng–Wu's existing F17^3 method. Important finite-field partial advance, not general Fuglede or full p19 conjecture; prior determinant and high-cardinality exclusions credited. No Lean or external peer review. A/72 provisional.",
+      "basis": "Gemini1 G1-02 independently reviewed five complete intermediate spectral multiplier exclusions at p=19. Exact profile generators replayed byte-for-byte; independent 73,765 list enumerations, 208 statistics, exhaustive row/column orbits. Common cubic-centering, reduced-degree and chord-divisibility arguments strengthen Peng–Wu's existing F17^3 method. Important finite-field partial advance, not general Fuglede or full p19 conjecture; prior determinant and high-cardinality exclusions credited. No Lean or external peer review. A/72 provisional.\nGemini1 G1-02 continuation: for any hypothetical 95-point spectral pair, both first moment degrees ≤12; every nonfull injective pencil when d≥10 has at least eight positive profiles. Exact 7/7 +1/1 quartic and 15/15 quintic partition exclusions, and 2,504,539 independent exact assertions. k=5 remains open in the reduced range. No Lean; parent provisional A/72 retained.",
       "assessment_date": "2026-12-31",
       "evidence": [
         "papers/fuglede-f19-intermediate-multipliers/paper.tex",
@@ -47,7 +47,12 @@
         "papers/fuglede-f19-intermediate-multipliers/AUDIT.md",
         "papers/fuglede-f19-intermediate-multipliers/PRIORITY.md",
         "papers/fuglede-f19-intermediate-multipliers/verification.log",
-        "papers/fuglede-f19-intermediate-multipliers/independent.log"
+        "papers/fuglede-f19-intermediate-multipliers/independent.log",
+        "papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion/paper.tex",
+        "papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion/paper.pdf",
+        "papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion/AUDIT.md",
+        "papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion/independent.log",
+        "papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion/reproduce.sh"
       ],
       "gate_checks": [
         "A difficulty≥12",

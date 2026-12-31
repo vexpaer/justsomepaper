@@ -210,3 +210,27 @@ name = "GramFactorImproveN5Data"
 
 [[lean_lib]]
 name = "GramFactorImproveN5"
+
+[[lean_lib]]
+name = "GramFactorImproveN6X0"
+
+[[lean_lib]]
+name = "GramFactorImproveN6X1"
+
+[[lean_lib]]
+name = "GramFactorImproveN6Data"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V0"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V1"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V2"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V3"
+
+[[lean_lib]]
+name = "GramFactorImproveN6"

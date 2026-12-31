@@ -269,7 +269,13 @@ private lemma cliffPow_twirl_bellProj1 (u v : ZMod 2) :
       (kronOp (cliffPow 0) ((cliffPow 0).map star))ᴴ = bellProj1 u v := by
     have hm : (1 : Matrix (ZMod 2) (ZMod 2) ℂ).map star = 1 := by
       ext i j; by_cases h : i = j <;> simp [Matrix.one_apply, h]
-    simp [cliffPow, hm, kronOp_one]
+    change kronOp (1 : Matrix (ZMod 2) (ZMod 2) ℂ) ((1 : Matrix (ZMod 2) (ZMod 2) ℂ).map star) *
+        bellProj1 u v *
+        (kronOp (1 : Matrix (ZMod 2) (ZMod 2) ℂ) ((1 : Matrix (ZMod 2) (ZMod 2) ℂ).map star))ᴴ =
+        bellProj1 u v
+    rw [hm, kronOp_one]
+    simp
+  have h1 : cliffPow 1 = cliffC := rfl
   have h2 : kronOp (cliffPow 2) ((cliffPow 2).map star) * bellProj1 u v *
       (kronOp (cliffPow 2) ((cliffPow 2).map star))ᴴ =
       kronOp cliffC (cliffC.map star) *
@@ -277,24 +283,44 @@ private lemma cliffPow_twirl_bellProj1 (u v : ZMod 2) :
         (kronOp cliffC (cliffC.map star))ᴴ := by
     have hm : (cliffC * cliffC).map star = cliffC.map star * cliffC.map star := by
       ext i j
-      simp [Matrix.mul_apply, Matrix.map_apply, star_sum, star_mul]
+      simp [Matrix.mul_apply, Matrix.map_apply]
     have hk : kronOp (cliffC * cliffC) ((cliffC * cliffC).map star) =
         kronOp cliffC (cliffC.map star) * kronOp cliffC (cliffC.map star) := by
       rw [hm, kronOp_mul]
-    simp only [cliffPow, hk, Matrix.conjTranspose_mul, Matrix.mul_assoc]
-  rw [Fin.sum_univ_three, h0, h2]
+    change kronOp (cliffC * cliffC) ((cliffC * cliffC).map star) * bellProj1 u v *
+        (kronOp (cliffC * cliffC) ((cliffC * cliffC).map star))ᴴ = _
+    rw [hk, Matrix.conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  rw [Fin.sum_univ_three, h0, h1, h2]
+  have hc00 : kronOp cliffC (cliffC.map star) * bellProj1 0 0 * (kronOp cliffC (cliffC.map star))ᴴ =
+      bellProj1 0 0 := by simpa using cliffC_conj_bellProj1 0 0
+  have hc01 : kronOp cliffC (cliffC.map star) * bellProj1 0 1 * (kronOp cliffC (cliffC.map star))ᴴ =
+      bellProj1 1 0 := by simpa using cliffC_conj_bellProj1 0 1
+  have hc10 : kronOp cliffC (cliffC.map star) * bellProj1 1 0 * (kronOp cliffC (cliffC.map star))ᴴ =
+      bellProj1 1 1 := by simpa using cliffC_conj_bellProj1 1 0
+  have hc11 : kronOp cliffC (cliffC.map star) * bellProj1 1 1 * (kronOp cliffC (cliffC.map star))ᴴ =
+      bellProj1 0 1 := by simpa using cliffC_conj_bellProj1 1 1
   fin_cases u <;> fin_cases v
-  · simp only [cliffC_conj_bellProj1, ↓reduceIte, isoBasisE, decide_false]
-    ext p q; simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]; push_cast; ring
-  · simp only [cliffC_conj_bellProj1, ↓reduceIte, one_ne_zero, zero_ne_one, and_false,
-      false_and, isoBasisE, ne_eq, not_false_eq_true, or_true, decide_true]
-    ext p q; simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]; push_cast; ring
-  · simp only [cliffC_conj_bellProj1, ↓reduceIte, one_ne_zero, zero_ne_one, and_false,
-      false_and, isoBasisE, ne_eq, not_false_eq_true, true_or, decide_true]
-    ext p q; simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]; push_cast; ring
-  · simp only [cliffC_conj_bellProj1, ↓reduceIte, one_ne_zero, zero_ne_one, and_false,
-      false_and, isoBasisE, ne_eq, not_false_eq_true, true_or, decide_true]
-    ext p q; simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]; push_cast; ring
+  · rw [hc00, hc00]
+    ext p q
+    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, isoBasisE, ne_eq,
+      not_true_eq_false, or_self, decide_false, Bool.false_eq_true, ↓reduceIte]
+    push_cast; ring
+  · rw [hc01, hc10]
+    ext p q
+    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, isoBasisE, ne_eq,
+      one_ne_zero, not_false_eq_true, or_true, decide_true, ↓reduceIte]
+    push_cast; ring
+  · rw [hc10, hc11]
+    ext p q
+    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, isoBasisE, ne_eq,
+      one_ne_zero, not_false_eq_true, true_or, decide_true, ↓reduceIte]
+    push_cast; ring
+  · rw [hc11, hc01]
+    ext p q
+    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, isoBasisE, ne_eq,
+      one_ne_zero, not_false_eq_true, true_or, decide_true, ↓reduceIte]
+    push_cast; ring
 
 private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
     ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
@@ -302,134 +328,147 @@ private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
       star (unitary12 g q.1 b.1 * star (unitary12 g q.2 b.2)) =
     ∑ u : ZMod 2, ∑ v : ZMod 2,
       isoBasisE (decide (u ≠ 0 ∨ v ≠ 0)) p q * bellProj1 u v a b := by
+  let K : Fin 3 → Matrix (ZMod 2 × ZMod 2) (ZMod 2 × ZMod 2) ℂ :=
+    fun m => kronOp (cliffPow m) ((cliffPow m).map star)
+  have hpair : ∀ (m : Fin 3) (x z : ZMod 2) (c d : ZMod 2 × ZMod 2),
+      unitary12 (m, x, z) c.1 d.1 * star (unitary12 (m, x, z) c.2 d.2) =
+      ∑ r : ZMod 2 × ZMod 2,
+        K m c r * (pauli1 x z r.1 d.1 * star (pauli1 x z r.2 d.2)) := by
+    intro m x z c d
+    simp only [unitary12, Matrix.mul_apply, star_sum, star_mul, Fintype.sum_prod_type,
+      K, kronOp, Matrix.map_apply]
+    rw [Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun r1 _ => Finset.sum_congr rfl fun r2 _ => by ring
   have hfactor : ∀ (m : Fin 3) (x z : ZMod 2),
       (unitary12 (m, x, z) p.1 a.1 * star (unitary12 (m, x, z) p.2 a.2)) *
       star (unitary12 (m, x, z) q.1 b.1 * star (unitary12 (m, x, z) q.2 b.2)) =
       ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
-        kronOp (cliffPow m) ((cliffPow m).map star) p r *
+        K m p r *
         ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
           star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) *
-        (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q := by
+        (K m)ᴴ s q := by
     intro m x z
-    have hmul : ∀ c d, unitary12 (m, x, z) c d = ∑ k : ZMod 2, cliffPow m c k * pauli1 x z k d :=
-      fun c d => by simp [unitary12, Matrix.mul_apply]
-    simp only [hmul, kronOp, Matrix.conjTranspose_apply, Matrix.map_apply,
-      Fintype.sum_prod_type, star_sum, star_mul, star_star]
-    simp_rw [Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun r1 _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun r2 _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun s1 _ => ?_
-    refine Finset.sum_congr rfl fun s2 _ => by ring
-  calc ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
+    rw [hpair m x z p a, hpair m x z q b, star_sum, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
+    simp only [Matrix.conjTranspose_apply, star_mul]
+    ring
+  have hstep1 :
+      ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
         (unitary12 g p.1 a.1 * star (unitary12 g p.2 a.2)) *
-        star (unitary12 g q.1 b.1 * star (unitary12 g q.2 b.2))
-      = ((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
-          ((1 / 4 : ℂ) * ∑ x : ZMod 2, ∑ z : ZMod 2,
-            ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
-              kronOp (cliffPow m) ((cliffPow m).map star) p r *
-              ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
-                star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) *
-              (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q) := by
-        rw [Fintype.sum_prod_type, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun m _ => ?_
-        rw [Fintype.sum_prod_type, ← mul_assoc]
-        have h12 : ((1 / 12 : ℚ) : ℂ) = ((1 / 3 : ℚ) : ℂ) * (1 / 4 : ℂ) := by norm_num
-        rw [h12]
-        congr 1
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => hfactor m x z
-    _ = ((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
+        star (unitary12 g q.1 b.1 * star (unitary12 g q.2 b.2)) =
+      ((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
+        ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
+          K m p r * (∑ u : ZMod 2, ∑ v : ZMod 2, bellProj1 u v r s * bellProj1 u v a b) *
+          (K m)ᴴ s q := by
+    rw [Fintype.sum_prod_type]
+    have h12 : ((1 / 12 : ℚ) : ℂ) = ((1 / 3 : ℚ) : ℂ) * (1 / 4 : ℂ) := by norm_num
+    rw [h12, mul_assoc, Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [Fintype.sum_prod_type]
+    simp_rw [hfactor m]
+    have hcomm :
+        (1 / 4 : ℂ) * ∑ x : ZMod 2, ∑ z : ZMod 2,
           ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
-            kronOp (cliffPow m) ((cliffPow m).map star) p r *
-            (∑ u : ZMod 2, ∑ v : ZMod 2, bellProj1 u v r s * bellProj1 u v a b) *
-            (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q := by
-        congr 1
-        refine Finset.sum_congr rfl fun m _ => ?_
-        simp_rw [← pauli_twirl_entry]
-        rw [Finset.mul_sum]
-        simp_rw [Finset.mul_sum]
-        rw [Finset.sum_comm]
-        simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-        refine Finset.sum_congr rfl fun r _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun s _ => ?_
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => by ring
-    _ = ∑ u : ZMod 2, ∑ v : ZMod 2,
-          (((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
-            (kronOp (cliffPow m) ((cliffPow m).map star) * bellProj1 u v *
-              (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ) p q) *
-          bellProj1 u v a b := by
-        simp_rw [Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-        -- Pull `u, v` sums to the outside
-        have hswap : ∀ m : Fin 3,
-            ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
-              ∑ u : ZMod 2, ∑ v : ZMod 2,
-                ((1 / 3 : ℚ) : ℂ) *
-                (kronOp (cliffPow m) ((cliffPow m).map star) p r *
-                  (bellProj1 u v r s * bellProj1 u v a b) *
-                  (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q) =
-            ∑ u : ZMod 2, ∑ v : ZMod 2,
-              ∑ s : ZMod 2 × ZMod 2, ∑ r : ZMod 2 × ZMod 2,
-                ((1 / 3 : ℚ) : ℂ) *
-                (kronOp (cliffPow m) ((cliffPow m).map star) p r * bellProj1 u v r s *
-                  (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q) *
-                bellProj1 u v a b := by
-          intro m
-          rw [Finset.sum_comm]
-          trans ∑ s : ZMod 2 × ZMod 2, ∑ u : ZMod 2, ∑ v : ZMod 2, ∑ r : ZMod 2 × ZMod 2,
-              ((1 / 3 : ℚ) : ℂ) *
-              (kronOp (cliffPow m) ((cliffPow m).map star) p r *
-                (bellProj1 u v r s * bellProj1 u v a b) *
-                (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q)
-          · refine Finset.sum_congr rfl fun s _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun u _ => Finset.sum_comm
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun u _ => ?_
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun v _ =>
-            Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun r _ => by ring
-        trans ∑ m : Fin 3, ∑ u : ZMod 2, ∑ v : ZMod 2,
-            ∑ s : ZMod 2 × ZMod 2, ∑ r : ZMod 2 × ZMod 2,
-              ((1 / 3 : ℚ) : ℂ) *
-              (kronOp (cliffPow m) ((cliffPow m).map star) p r * bellProj1 u v r s *
-                (kronOp (cliffPow m) ((cliffPow m).map star))ᴴ s q) *
-              bellProj1 u v a b
-        · refine Finset.sum_congr rfl fun m _ => ?_
-          simpa [Finset.mul_sum, Finset.sum_mul, mul_assoc] using hswap m
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun u _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun v _ => ?_
-        simp only [Finset.sum_mul, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun m _ =>
-          Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun r _ => by ring
-    _ = ∑ u : ZMod 2, ∑ v : ZMod 2,
-          isoBasisE (decide (u ≠ 0 ∨ v ≠ 0)) p q * bellProj1 u v a b := by
-        refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
-        have h := congr_fun (congr_fun (cliffPow_twirl_bellProj1 u v) p) q
-        simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at h
-        rw [h]
+            K m p r * ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
+              star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * (K m)ᴴ s q =
+        ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
+          K m p r * ((1 / 4 : ℂ) * ∑ x : ZMod 2, ∑ z : ZMod 2,
+            (pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
+            star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * (K m)ᴴ s q := by
+      simp_rw [Finset.mul_sum, Finset.sum_mul]
+      rw [Finset.sum_comm]
+      trans ∑ r : ZMod 2 × ZMod 2, ∑ x : ZMod 2, ∑ z : ZMod 2, ∑ s : ZMod 2 × ZMod 2,
+          (1 / 4 : ℂ) * (K m p r *
+            ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
+              star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * (K m)ᴴ s q)
+      · rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+      refine Finset.sum_congr rfl fun r _ => ?_
+      trans ∑ s : ZMod 2 × ZMod 2, ∑ x : ZMod 2, ∑ z : ZMod 2,
+          (1 / 4 : ℂ) * (K m p r *
+            ((pauli1 x z r.1 a.1 * star (pauli1 x z r.2 a.2)) *
+              star (pauli1 x z s.1 b.1 * star (pauli1 x z s.2 b.2))) * (K m)ᴴ s q)
+      · rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+      refine Finset.sum_congr rfl fun s _ =>
+        Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => by ring
+    rw [hcomm]
+    refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
+    rw [pauli_twirl_entry]
+  rw [hstep1]
+  have hstep2 :
+      ((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
+        ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
+          K m p r * (∑ u : ZMod 2, ∑ v : ZMod 2, bellProj1 u v r s * bellProj1 u v a b) *
+          (K m)ᴴ s q =
+      ∑ u : ZMod 2, ∑ v : ZMod 2,
+        (((1 / 3 : ℚ) : ℂ) * ∑ m : Fin 3,
+          (K m * bellProj1 u v * (K m)ᴴ) p q) * bellProj1 u v a b := by
+    have hinner : ∀ m : Fin 3,
+        ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2,
+          K m p r * (∑ u : ZMod 2, ∑ v : ZMod 2, bellProj1 u v r s * bellProj1 u v a b) *
+          (K m)ᴴ s q =
+        ∑ u : ZMod 2, ∑ v : ZMod 2,
+          (K m * bellProj1 u v * (K m)ᴴ) p q * bellProj1 u v a b := by
+      intro m
+      simp_rw [Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
+      trans ∑ u : ZMod 2, ∑ r : ZMod 2 × ZMod 2, ∑ s : ZMod 2 × ZMod 2, ∑ v : ZMod 2,
+          K m p r * (bellProj1 u v r s * bellProj1 u v a b) * (K m)ᴴ s q
+      · rw [Finset.sum_comm]
+        trans ∑ r : ZMod 2 × ZMod 2, ∑ u : ZMod 2, ∑ s : ZMod 2 × ZMod 2, ∑ v : ZMod 2,
+            K m p r * (bellProj1 u v r s * bellProj1 u v a b) * (K m)ᴴ s q
+        · refine Finset.sum_congr rfl fun r _ => Finset.sum_comm
+        exact Finset.sum_comm
+      refine Finset.sum_congr rfl fun u _ => ?_
+      trans ∑ v : ZMod 2, ∑ s : ZMod 2 × ZMod 2, ∑ r : ZMod 2 × ZMod 2,
+          K m p r * (bellProj1 u v r s * bellProj1 u v a b) * (K m)ᴴ s q
+      · rw [Finset.sum_comm]
+        trans ∑ s : ZMod 2 × ZMod 2, ∑ v : ZMod 2, ∑ r : ZMod 2 × ZMod 2,
+            K m p r * (bellProj1 u v r s * bellProj1 u v a b) * (K m)ᴴ s q
+        · refine Finset.sum_congr rfl fun s _ => Finset.sum_comm
+        exact Finset.sum_comm
+      refine Finset.sum_congr rfl fun v _ =>
+        Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun r _ => by ring
+    simp_rw [hinner]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun m _ => by ring
+  rw [hstep2]
+  refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
+  have h := congr_fun (congr_fun (cliffPow_twirl_bellProj1 u v) p) q
+  simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at h
+  rw [h]
+
+private lemma bellProj1Q_00 :
+    ∀ p q : ZMod 2 × ZMod 2,
+      bellProj1Q 0 0 p q = if p.1 = p.2 ∧ q.1 = q.2 then 1 / 2 else 0 := by
+  decide
 
 private lemma isoStateZ_two_eq (F : ℝ) (p q : ZMod 2 × ZMod 2) :
     isoStateZ 2 F p q =
       (F : ℂ) * isoBasisE false p q + ((1 - F : ℝ) : ℂ) * isoBasisE true p q := by
   have hsum := congr_arg (Rat.cast (K := ℂ)) (bellProj1Q_sum_one p q)
-  simp only [Rat.cast_add, Rat.cast_ite, Rat.cast_one, Rat.cast_zero] at hsum
   have h10 : bellProj1 1 0 p q + bellProj1 0 1 p q + bellProj1 1 1 p q =
       (if p = q then (1 : ℂ) else 0) - bellProj1 0 0 p q := by
-    have : bellProj1 0 0 p q + bellProj1 1 0 p q + bellProj1 0 1 p q + bellProj1 1 1 p q =
-        if p = q then (1 : ℂ) else 0 := by simpa [bellProj1] using hsum
-    linear_combination this
+    have hsum' : bellProj1 0 0 p q + bellProj1 1 0 p q + bellProj1 0 1 p q + bellProj1 1 1 p q =
+        if p = q then (1 : ℂ) else 0 := by
+      by_cases hpq : p = q
+      · simp only [hpq, ↓reduceIte] at hsum ⊢
+        simpa [bellProj1] using hsum
+      · simp only [hpq, ↓reduceIte] at hsum ⊢
+        simpa [bellProj1] using hsum
+    linear_combination hsum'
   have h00 : bellProj1 0 0 p q = (1 / 2 : ℂ) * (if p.1 = p.2 ∧ q.1 = q.2 then 1 else 0) := by
-    rcases p with ⟨p1, p2⟩; rcases q with ⟨q1, q2⟩
-    fin_cases p1 <;> fin_cases p2 <;> fin_cases q1 <;> fin_cases q2 <;>
-      simp [bellProj1, bellProj1Q, pauli1Q]
+    have hQ := congr_arg (Rat.cast (K := ℂ)) (bellProj1Q_00 p q)
+    by_cases h : p.1 = p.2 ∧ q.1 = q.2
+    · simp only [h, ↓reduceIte] at hQ ⊢
+      simpa [bellProj1] using hQ
+    · simp only [h, ↓reduceIte] at hQ ⊢
+      simpa [bellProj1] using hQ
   simp only [isoStateZ, isoBasisE, h10, h00, Bool.false_eq_true, ↓reduceIte]
   push_cast
   ring

@@ -134,23 +134,27 @@ lemma prod_one_add_X_coeffs (a : Fin 5 → ℂ) :
     P.coeff 1 = ∑ i : Fin 5, a i ∧
     2 * P.coeff 2 = (∑ i : Fin 5, a i) ^ 2 - ∑ i : Fin 5, a i ^ 2 := by
   intro P
-  have hP : P = (1 + Polynomial.X * Polynomial.C (a 0)) *
-      (1 + Polynomial.X * Polynomial.C (a 1)) *
-      (1 + Polynomial.X * Polynomial.C (a 2)) *
-      (1 + Polynomial.X * Polynomial.C (a 3)) *
-      (1 + Polynomial.X * Polynomial.C (a 4)) := by
-    simp only [P, Fin.prod_univ_five]
+  have hP_expand :
+      P = 1 + Polynomial.C (a 0 + a 1 + a 2 + a 3 + a 4) * Polynomial.X +
+          Polynomial.C (a 0 * a 1 + a 0 * a 2 + a 0 * a 3 + a 0 * a 4 +
+                        a 1 * a 2 + a 1 * a 3 + a 1 * a 4 +
+                        a 2 * a 3 + a 2 * a 4 + a 3 * a 4) * Polynomial.X ^ 2 +
+          Polynomial.X ^ 3 *
+            (Polynomial.C (a 0 * a 1 * a 2 + a 0 * a 1 * a 3 + a 0 * a 1 * a 4 +
+                           a 0 * a 2 * a 3 + a 0 * a 2 * a 4 + a 0 * a 3 * a 4 +
+                           a 1 * a 2 * a 3 + a 1 * a 2 * a 4 + a 1 * a 3 * a 4 +
+                           a 2 * a 3 * a 4) +
+             Polynomial.C (a 0 * a 1 * a 2 * a 3 + a 0 * a 1 * a 2 * a 4 +
+                           a 0 * a 1 * a 3 * a 4 + a 0 * a 2 * a 3 * a 4 +
+                           a 1 * a 2 * a 3 * a 4) * Polynomial.X +
+             Polynomial.C (a 0 * a 1 * a 2 * a 3 * a 4) * Polynomial.X ^ 2) := by
+    simp only [P, Fin.prod_univ_five, map_add, map_mul]
     ring
-  rw [hP]
+  rw [hP_expand]
   refine ⟨?_, ?_, ?_⟩
-  · simp [Polynomial.coeff_zero_eq_eval_zero]
-  · simp only [Fin.sum_univ_five, Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_succ,
-      Finset.Nat.sum_antidiagonal_zero, Polynomial.coeff_add, Polynomial.coeff_one,
-      Polynomial.coeff_X_mul, Polynomial.coeff_C]
-    ring
-  · simp only [Fin.sum_univ_five, Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_succ,
-      Finset.Nat.sum_antidiagonal_zero, Polynomial.coeff_add, Polynomial.coeff_one,
-      Polynomial.coeff_X_mul, Polynomial.coeff_C]
+  · simp [Polynomial.coeff_X_pow_mul']
+  · simp [Fin.sum_univ_five, Polynomial.coeff_X_pow_mul']
+  · simp [Fin.sum_univ_five, Polynomial.coeff_X_pow_mul']
     ring
 
 /-- Polynomial coefficients of `det(1 + X • M)` for a `5 × 5` matrix `M` at degrees 0, 1, 2. -/
@@ -160,6 +164,12 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     Q.coeff 1 = M.trace ∧
     2 * Q.coeff 2 = M.trace ^ 2 - (M * M).trace := by
   intro Q
+  have hcoeff_sum : ∀ {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) (k : ℕ),
+      (∑ x ∈ s, f x).coeff k = ∑ x ∈ s, (f x).coeff k := fun s f k =>
+    map_sum (Polynomial.lcoeff ℂ k) f s
+  have hcoeff_zsmul : ∀ (z : ℤ) (p : Polynomial ℂ) (k : ℕ),
+      (z • p).coeff k = z • p.coeff k := fun z p k =>
+    map_zsmul (Polynomial.lcoeff ℂ k) z p
   let A : Matrix (Fin 5) (Fin 5) (Polynomial ℂ) :=
     1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))
   have hQ_eq : Q = ∑ σ : Equiv.Perm (Fin 5), (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i := by
@@ -169,8 +179,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
                   else Polynomial.X * Polynomial.C (M (σ i) i) := by
     intro σ i
     by_cases h : σ i = i
-    · simp [A, h, Matrix.one_apply]
-    · simp [A, h, Matrix.one_apply]
+    · simp [A, h]
+    · simp [A, h]
   have hX_dvd : ∀ (σ : Equiv.Perm (Fin 5)),
       Polynomial.X ^ (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card ∣
         ∏ i : Fin 5, A (σ i) i := by
@@ -183,7 +193,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     rw [hpow]
     refine Finset.prod_dvd_prod_of_dvd _ _ fun i hi => ?_
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
-    rw [hterm_entry σ i, if_neg hi]
+    simp only [hterm_entry σ i, hi, ↓reduceIte]
     exact dvd_mul_right _ _
   have hcoeff_zero_of_moved : ∀ (σ : Equiv.Perm (Fin 5)) (k : ℕ),
       k < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card →
@@ -198,7 +208,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     rw [hterm_entry 1 i]; simp
   have h1c := prod_one_add_X_coeffs (fun i => M i i)
   refine ⟨?_, ?_, ?_⟩
-  · rw [hQ_eq, Polynomial.finset_sum_coeff, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
+  · rw [hQ_eq, hcoeff_sum, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
     · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod]; exact h1c.1
     · intro σ _ hσ
       have hpos : 0 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
@@ -209,9 +219,9 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
         by_contra hi
         have : i ∈ Finset.univ.filter (fun j : Fin 5 => σ j ≠ j) := by simp [hi]
         rw [hempty] at this; exact Finset.notMem_empty i this
-      rw [Polynomial.coeff_zsmul, hcoeff_zero_of_moved σ 0 hpos, smul_zero]
+      rw [hcoeff_zsmul, hcoeff_zero_of_moved σ 0 hpos, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
-  · rw [hQ_eq, Polynomial.finset_sum_coeff, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
+  · rw [hQ_eq, hcoeff_sum, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
     · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod, h1c.2.1]; rfl
     · intro σ _ hσ
       have hge2 : 1 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
@@ -220,7 +230,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
         rcases hpos with ⟨i, hi⟩
         have h2 : σ (σ i) ≠ σ i := fun h => hi (σ.injective h)
         exact Finset.one_lt_card.mpr ⟨i, by simp [hi], σ i, by simp [h2], hi.symm⟩
-      rw [Polynomial.coeff_zsmul, hcoeff_zero_of_moved σ 1 hge2, smul_zero]
+      rw [hcoeff_zsmul, hcoeff_zero_of_moved σ 1 hge2, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
   · let swaps : Finset (Equiv.Perm (Fin 5)) :=
       (Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 < p.2)).image (fun p => Equiv.swap p.1 p.2)
@@ -233,7 +243,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     have hsum_coeff2 : Q.coeff 2 =
         (∏ i : Fin 5, A ((1 : Equiv.Perm (Fin 5)) i) i).coeff 2 +
         ∑ σ ∈ swaps, ((Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i).coeff 2 := by
-      rw [hQ_eq, Polynomial.finset_sum_coeff]
+      rw [hQ_eq, hcoeff_sum]
       have hsub : insert (1 : Equiv.Perm (Fin 5)) swaps ⊆ Finset.univ := Finset.subset_univ _
       rw [← Finset.sum_subset hsub]
       · rw [Finset.sum_insert h1_not_swaps, Equiv.Perm.sign_one, one_zsmul]
@@ -281,7 +291,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
           rcases lt_or_gt_of_ne hab with hlt | hgt
           · exact ⟨(a, b), hlt, hσ_eq.symm⟩
           · exact ⟨(b, a), hgt, by rw [Equiv.swap_comm, hσ_eq]⟩
-        rw [Polynomial.coeff_zsmul, hcoeff_zero_of_moved σ 2 hgt2, smul_zero]
+        rw [hcoeff_zsmul, hcoeff_zero_of_moved σ 2 hgt2, smul_zero]
     have hswap_inj : Set.InjOn (fun p : Fin 5 × Fin 5 => Equiv.swap p.1 p.2)
         (Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 < p.2) : Set (Fin 5 × Fin 5)) := by
       intro ⟨a₁, b₁⟩ h₁ ⟨a₂, b₂⟩ h₂ heq
@@ -300,7 +310,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
           ∏ i : Fin 5, A ((Equiv.swap p.1 p.2) i) i).coeff 2 = -(M p.2 p.1 * M p.1 p.2) := by
       intro ⟨a, b⟩ hab
       have hne : a ≠ b := ne_of_lt hab
-      rw [Equiv.Perm.sign_swap hne, Polynomial.coeff_zsmul, neg_one_zsmul]
+      rw [Equiv.Perm.sign_swap hne, hcoeff_zsmul, neg_one_zsmul]
       congr 1
       have hprod : ∏ i : Fin 5, A ((Equiv.swap a b) i) i =
           (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) *
@@ -360,13 +370,13 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
           (Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.2 < p.1)) := by
         rw [Finset.disjoint_left]; intro ⟨a, b⟩ h1 h2
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2; omega
-      rw [hsplit, Finset.sum_union hd1, Finset.sum_union hd2]
+      conv_lhs => rw [hsplit, Finset.sum_union hd1, Finset.sum_union hd2]
       have hdiag : ∑ p ∈ Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 = p.2), M p.1 p.2 * M p.2 p.1 =
           ∑ i : Fin 5, M i i ^ 2 := by
         have himg : Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 = p.2) =
             Finset.univ.image (fun i : Fin 5 => (i, i)) := by
           ext ⟨a, b⟩; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-          exact ⟨fun h => ⟨a, Prod.ext rfl h.symm⟩, fun ⟨i, hi⟩ => by cases hi; rfl⟩
+          exact ⟨fun h => ⟨a, Prod.ext rfl h⟩, fun ⟨i, hi⟩ => by cases hi; rfl⟩
         rw [himg, Finset.sum_image (fun a _ b _ h => congrArg Prod.fst h)]
         refine Finset.sum_congr rfl fun i _ => by ring
       have hgt : ∑ p ∈ Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.2 < p.1), M p.1 p.2 * M p.2 p.1 =
@@ -426,7 +436,8 @@ lemma rank5_projector_isometry (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 
   let S : Finset Q4 := Finset.univ.filter (fun i : Q4 => hHerm.eigenvalues i = 1)
   have hScard : S.card = 5 := by
     have htr : P.trace = ∑ i : Q4, (hHerm.eigenvalues i : ℂ) := by
-      rw [hspec, Matrix.trace_mul_cycle, hU_left, one_mul, Matrix.trace_diagonal]
+      conv_lhs => rw [hspec]
+      rw [Matrix.trace_mul_cycle, hU_left, one_mul, Matrix.trace_diagonal]
     rw [hP5] at htr
     have hre := congrArg Complex.re htr
     simp only [Complex.ofReal_re, Complex.re_sum] at hre

@@ -60,9 +60,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     · refine Finset.sum_congr rfl fun σ _ => hpull σ
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun f _ => ?_
-    rw [← Finset.mul_sum]
-    congr 1
-    exact (det_eq_sum_row (fun i j : Fin 5 => V (f i) j)).symm
+    rw [← Finset.mul_sum, det_eq_sum_row (fun i j : Fin 5 => V (f i) j)]
   have hterm : ∀ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
         (∏ i : Fin 5, z (f i)) *
@@ -103,10 +101,18 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         ((Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, star (V (f i) (τ i))) *
         Matrix.det (fun i j : Fin 5 => V (f i) j) =
       120 * Matrix.det (Vᴴ * Matrix.diagonal z * V) := by
-    simp_rw [hterm]
-    rw [sum_perm_const (n := 5)]
-    have hfac : ((Nat.factorial 5 : ℕ) : ℂ) = 120 := by norm_num [Nat.factorial]
-    rw [hfac]
+    calc ∑ τ : Equiv.Perm (Fin 5),
+          ∑ f : Fin 5 → Q4,
+            (∏ i : Fin 5, z (f i)) *
+            ((Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, star (V (f i) (τ i))) *
+            Matrix.det (fun i j : Fin 5 => V (f i) j)
+        = ∑ _τ : Equiv.Perm (Fin 5), Matrix.det (Vᴴ * Matrix.diagonal z * V) :=
+          Finset.sum_congr rfl fun τ _ => hterm τ
+      _ = ((Nat.factorial 5 : ℕ) : ℂ) * Matrix.det (Vᴴ * Matrix.diagonal z * V) :=
+          sum_perm_const (n := 5) _
+      _ = 120 * Matrix.det (Vᴴ * Matrix.diagonal z * V) := by
+          have hfac : ((Nat.factorial 5 : ℕ) : ℂ) = 120 := by norm_num [Nat.factorial]
+          rw [hfac]
   have hswap : ∑ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
         (∏ i : Fin 5, z (f i)) *

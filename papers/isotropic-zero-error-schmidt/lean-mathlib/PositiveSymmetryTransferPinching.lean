@@ -103,8 +103,8 @@ private lemma pauli1_zero_conj_term (d : Bool → ℂ) (hd : ∀ b, ‖d b‖ = 
   rw [h0 x y, h0 x' y']
   by_cases hxy : x = y <;> by_cases hx'y' : x' = y' <;> simp [hxy, hx'y']
   subst hxy; subst hx'y'
-  calc star (star (d x) * d x) * (star (d x') * d x')
-      = (d x * star (d x)) * (d x' * star (d x')) := by rw [star_mul, star_star]; ring
+  calc d x * star (d x) * (star (d x') * d x')
+      = (d x * star (d x)) * (d x' * star (d x')) := by ring
     _ = 1 := by rw [hunit x, hunit x', mul_one]
 
 private lemma sum_comm5 {α β : Type*} [Fintype β] (s : Finset α)
@@ -119,6 +119,7 @@ private lemma sum_comm5 {α β : Type*} [Fintype β] (s : Finset α)
   refine Finset.sum_congr rfl fun x' _ => ?_
   rw [Finset.sum_comm]
 
+set_option maxHeartbeats 800000 in
 private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (k : ℕ) (A B : M4) :
     let U := prodDiagMat u
@@ -315,11 +316,11 @@ theorem pinch_pauli_orthogonality (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
     · simp [hxy]
   have hB_zero : ∀ k : ℕ, B_sec k R (P - R) = 0 := by
     intro k
-    let O := P - R
-    have hO_decomp : O = ∑ x : Q4, ∑ y : Q4,
-        Matrix.of (fun a b => if a = x ∧ b = y then O x y else 0) := by
+    let O : M4 := P - R
+    let E_xy : Q4 → Q4 → M4 := fun x y => Matrix.of (fun a b => if a = x ∧ b = y then O x y else 0)
+    have hO_decomp : O = ∑ x : Q4, ∑ y : Q4, E_xy x y := by
       ext a b
-      simp only [Matrix.sum_apply, Matrix.of_apply]
+      simp only [E_xy, Matrix.sum_apply, Matrix.of_apply]
       rw [Finset.sum_eq_single a]
       · rw [Finset.sum_eq_single b]
         · simp
@@ -333,31 +334,31 @@ theorem pinch_pauli_orthogonality (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun w _ => by
         rw [Matrix.mul_add, Matrix.trace_add, mul_add]
-    have hB_sum : ∀ {α : Type*} (s : Finset α) (f : α → M4),
+    have hB_sum : ∀ (s : Finset Q4) (f : Q4 → M4),
         B_sec k R (∑ a ∈ s, f a) = ∑ a ∈ s, B_sec k R (f a) := by
-      intro α s f
+      intro s f
       classical
       induction s using Finset.induction_on with
       | empty => simp [B_sec]
       | insert a s ha ih => rw [Finset.sum_insert ha, hB_add, ih, Finset.sum_insert ha]
     change B_sec k R O = 0
-    rw [hO_decomp]
-    rw [hB_sum Finset.univ (fun x : Q4 => ∑ y : Q4, Matrix.of (fun a b => if a = x ∧ b = y then O x y else 0))]
+    rw [hO_decomp, hB_sum]
     refine Finset.sum_eq_zero fun x _ => ?_
-    rw [hB_sum Finset.univ (fun y : Q4 => Matrix.of (fun a b => if a = x ∧ b = y then O x y else 0))]
+    rw [hB_sum]
     refine Finset.sum_eq_zero fun y _ => ?_
-    let E : M4 := Matrix.of (fun a b => if a = x ∧ b = y then O x y else 0)
+    let E : M4 := E_xy x y
+    change B_sec k R E = 0
     by_cases hxy : v x = v y
     · have hE0 : E = 0 := by
-        ext a b; simp only [E, O, R, pinch, Matrix.of_apply, Matrix.sub_apply, Matrix.zero_apply]
+        ext a b; simp only [E, E_xy, O, R, pinch, Matrix.of_apply, Matrix.sub_apply, Matrix.zero_apply]
         by_cases hab : a = x ∧ b = y
         · rcases hab with ⟨rfl, rfl⟩; simp [hxy]
         · simp [hab]
-      simp [E, hE0, B_sec]
+      simp [hE0, B_sec]
     · have hUE : U * E * Uᴴ = (v x * star (v y)) • E := by
         ext a b
         rw [hconj_entry]
-        simp only [E, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
+        simp only [E, E_xy, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
         by_cases hab : a = x ∧ b = y
         · rcases hab with ⟨rfl, rfl⟩; simp; ring
         · simp [hab]
@@ -668,6 +669,7 @@ commuting with `U`:
 1. `Ψ_Ma(P) ≤ U_* + 80 σ_U(P)`.
 2. If `δ_U > 0` is a lower bound on all nonzero distances `|u_x - u_y|` between distinct
    eigenvalues of `U`, then `σ_U(P) ≤ ‖[U, P]‖_F² / δ_U²`. -/
+set_option maxHeartbeats 800000 in
 theorem thm1_quadratic_pinching_extension
     (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5)
@@ -708,10 +710,11 @@ theorem thm1_quadratic_pinching_extension
   let Rblk : (a : ℂ) → Matrix {x : Q4 // v x = a} {x : Q4 // v x = a} ℂ :=
     fun _ x y => R x.1 y.1
   have hRblk_H : ∀ a : ℂ, (Rblk a).IsHermitian := fun a => by
+    show (Rblk a)ᴴ = Rblk a
     ext x y
+    rw [Matrix.conjTranspose_apply]
     have h := congr_fun (congr_fun hRH x.1) y.1
-    dsimp only [Rblk]
-    simpa [Matrix.conjTranspose_apply] using h
+    simpa [Rblk, Matrix.conjTranspose_apply] using h
   let Wblk : (a : ℂ) → Matrix {x : Q4 // v x = a} {x : Q4 // v x = a} ℂ :=
     fun a => ((hRblk_H a).eigenvectorUnitary : Matrix _ _ ℂ)
   have hWblk_unitL : ∀ a : ℂ, (Wblk a)ᴴ * Wblk a = 1 := fun a =>
@@ -731,7 +734,8 @@ theorem thm1_quadratic_pinching_extension
         = ((Wblk a)ᴴ * Wblk a) *
             Matrix.diagonal (fun z : {x : Q4 // v x = a} => ((hRblk_H a).eigenvalues z : ℂ)) *
             ((Wblk a)ᴴ * Wblk a) := by
-          rw [h1]; simp only [Matrix.mul_assoc]
+          conv_lhs => arg 1; arg 2; rw [h1]
+          simp only [Matrix.mul_assoc]
       _ = _ := by rw [hWblk_unitL a, Matrix.one_mul, Matrix.mul_one]
   let lam : Q4 → ℝ := fun x => (hRblk_H (v x)).eigenvalues ⟨x, rfl⟩
   let W : M4 := Matrix.of fun x y => if h : v x = v y then Wblk (v y) ⟨x, h⟩ ⟨y, rfl⟩ else 0
@@ -750,7 +754,7 @@ theorem thm1_quadratic_pinching_extension
             (Wblk (v y))ᴴ ⟨x, hxy⟩ z * Wblk (v y) z ⟨y, rfl⟩ := by
           intro z
           have hzx : v z.1 = v x := z.2.trans hxy.symm
-          rw [dif_pos hzx, dif_pos z.2, Matrix.conjTranspose_apply,
+          rw [dite_eq_left hzx, dite_eq_left z.2, Matrix.conjTranspose_apply,
             hW_eq hxy z.1 x hzx z.2 rfl hxy]
         simp_rw [hterm]
         have hmul := congr_fun (congr_fun (hWblk_unitL (v y)) ⟨x, hxy⟩) ⟨y, rfl⟩
@@ -762,8 +766,8 @@ theorem thm1_quadratic_pinching_extension
       refine Finset.sum_eq_zero fun z _ => ?_
       by_cases hzx : v z = v x
       · have hzy : v z ≠ v y := fun h => hxy (hzx.symm.trans h)
-        rw [dif_pos hzx, dif_neg hzy, mul_zero]
-      · rw [dif_neg hzx, star_zero, zero_mul]
+        rw [dite_eq_left hzx, dite_eq_right hzy, mul_zero]
+      · rw [dite_eq_right hzx, star_zero, zero_mul]
   have hW_unitR : W * Wᴴ = 1 := by
     ext x y
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, W, Matrix.of_apply, Matrix.one_apply]
@@ -776,7 +780,7 @@ theorem thm1_quadratic_pinching_extension
           intro z
           have hxz : v x = v z.1 := hxy.trans z.2.symm
           have hyz : v y = v z.1 := z.2.symm
-          rw [dif_pos hxz, dif_pos hyz, Matrix.conjTranspose_apply,
+          rw [dite_eq_left hxz, dite_eq_left hyz, Matrix.conjTranspose_apply,
             hW_eq z.2 x z.1 hxz hxy rfl z.2, hW_eq z.2 y z.1 hyz rfl rfl z.2]
         simp_rw [hterm]
         have hmul := congr_fun (congr_fun (hWblk_unitR (v y)) ⟨x, hxy⟩) ⟨y, rfl⟩
@@ -784,14 +788,14 @@ theorem thm1_quadratic_pinching_extension
         exact hmul
       · intro z hzy
         have hyz : v y ≠ v z := Ne.symm hzy
-        rw [dif_neg hyz, star_zero, mul_zero]
+        rw [dite_eq_right hyz, star_zero, mul_zero]
     · have hne : x ≠ y := fun h => hxy (congrArg v h)
       simp only [hne, ↓reduceIte]
       refine Finset.sum_eq_zero fun z _ => ?_
       by_cases hxz : v x = v z
       · have hyz : v y ≠ v z := fun h => hxy (hxz.trans h.symm)
-        rw [dif_pos hxz, dif_neg hyz, star_zero, mul_zero]
-      · rw [dif_neg hxz, zero_mul]
+        rw [dite_eq_left hxz, dite_eq_right hyz, star_zero, mul_zero]
+      · rw [dite_eq_right hxz, zero_mul]
   have hW_comm_U : U * W = W * U := by
     ext x y
     simp only [Matrix.mul_apply, U, prodDiagMat, Matrix.diagonal_apply]
@@ -820,7 +824,7 @@ theorem thm1_quadratic_pinching_extension
               have hwx : v w.1 = v x := w.2.trans hxy.symm
               rw [Matrix.conjTranspose_apply]
               dsimp only [W, Rblk, Matrix.of_apply]
-              rw [dif_pos hwx, hW_eq hxy w.1 x hwx w.2 rfl hxy]
+              rw [dite_eq_left hwx, hW_eq hxy w.1 x hwx w.2 rfl hxy]
             · intro w hwy
               have hwx : v w ≠ v x := fun h => hwy (h.trans hxy)
               simp [W, hwx]
@@ -891,7 +895,7 @@ theorem thm1_quadratic_pinching_extension
         ((∑ t : Q4, ‖∑ w : Q4, ((1 : M4) - P) t w * ψ w‖ ^ 2 : ℝ) : ℂ) := by
       have hQ : (1 - P)ᴴ * (1 - P) = 1 - P := by
         rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPH, Matrix.sub_mul,
-          Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hP2]
+          Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.one_mul, Matrix.mul_one, hP2]
         abel
       rw [Complex.ofReal_sub, Complex.ofReal_one, hlam_quad, ← hψ_norm, Complex.ofReal_sum]
       symm

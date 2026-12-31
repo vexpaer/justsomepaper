@@ -271,8 +271,8 @@ private lemma evalMat_triple_apply {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (a 
   rw [Matrix.mul_apply, Matrix.transpose_apply]
   rfl
 
-/-- Exact denominator identity for `projMomentsTree X A` at `0`. -/
 set_option maxHeartbeats 400000 in
+/-- Exact denominator identity for `projMomentsTree X A` at `0`. -/
 theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     (hSym : (evalMat5 A)ᵀ = evalMat5 A) :
     ((evalTree (projMomentsTree X A) 0 : ℤ) : ℝ) =
@@ -321,7 +321,6 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     gramWalshMoment (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) U =
       ((evalTree (projMomentsTree X A) (indVec U) : ℤ) : ℝ) /
         ((evalTree (projMomentsTree X A) 0 : ℤ) : ℝ) := by
-  let Y := mapTree (Vec5.matMul A) X
   have hnum : ((evalTree (projMomentsTree X A) (indVec U) : ℤ) : ℝ) =
       ∑ x : G2 n, ∑ z : G2 n,
         ((-1 : ℝ) ^ (U ∩ pauliSupp x z).card) *
@@ -336,13 +335,13 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     rw [evalTree_mapTree]
     push_cast
     rw [evalTree_fwhtTree, sq]
-    have hdiag : ∀ a : G2 n,
-        ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) Y) X) a : ℤ) : ℝ) =
-        (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := fun a => by
-      rw [evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
-      dsimp only [Y]
-      rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym, ← evalMat_triple_apply]
-    simp_rw [hdiag]
+    have hsum : (∑ a : G2 n, pauliSign a z *
+        ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) (mapTree (Vec5.matMul A) X)) X) a : ℤ) : ℝ)) =
+        ∑ a : G2 n, pauliSign a z * (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2,
+        evalTree_mapTree, Vec5.dot_matMul_eq A hSym, ← evalMat_triple_apply]
+    rw [hsum]
   unfold gramWalshMoment
   rw [hnum, projMomentsTree_D_eq X A hSym]
   have hD' : (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n,

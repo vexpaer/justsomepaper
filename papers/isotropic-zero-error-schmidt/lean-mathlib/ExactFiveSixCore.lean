@@ -262,7 +262,17 @@ private lemma evalTree_fwht_sumOverBits' {n : ℕ} (z : G2 n) :
       one_ne_zero, not_false_eq_true, decide_true]
     rw [evalTree_fwht_sumOverBits' z, evalTree_fwht_sumOverBits' z]
 
+private lemma evalMat_triple_apply {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (a b : G2 n) :
+    (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) a b =
+      ∑ i : Fin 5, (∑ j : Fin 5, ((evalTree X a).get j : ℝ) * evalMat5 A j i) *
+        ((evalTree X b).get i : ℝ) := by
+  rw [Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Matrix.mul_apply, Matrix.transpose_apply]
+  rfl
+
 /-- Exact denominator identity for `projMomentsTree X A` at `0`. -/
+set_option maxHeartbeats 400000 in
 theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     (hSym : (evalMat5 A)ᵀ = evalMat5 A) :
     ((evalTree (projMomentsTree X A) 0 : ℤ) : ℝ) =
@@ -277,19 +287,13 @@ theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
       (2 : ℝ) ^ n * ∑ a : G2 n, P (a + x) a ^ 2 := by
     intro x
     unfold projWeightTerm
-    rw [mapTree_sqInt, sumTree_orCollapse, sumTree_sq_fwhtTree]
-    push_cast
+    rw [mapTree_sqInt, sumTree_orCollapse, sumTree_sq_fwhtTree,
+      Int.cast_mul, Int.cast_pow, Int.cast_ofNat]
     congr 1
     rw [sumTree_eq]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [evalTree_mapTree, evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
-    push_cast
-    rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym]
-    have hP : P (a + x) a =
-        ∑ i : Fin 5, (∑ j : Fin 5, ((evalTree X (a + x)).get j : ℝ) * evalMat5 A j i) *
-          ((evalTree X a).get i : ℝ) := by
-      simp [P, evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
-    rw [hP, sq]
+    rw [evalTree_mapTree, evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2,
+      Int.cast_mul, evalTree_mapTree, Vec5.dot_matMul_eq A hSym, ← evalMat_triple_apply, sq]
   simp_rw [hterm]
   rw [← Finset.mul_sum]
   congr 1
@@ -337,8 +341,7 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
         (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := fun a => by
       rw [evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
       dsimp only [Y]
-      rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym]
-      simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
+      rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym, ← evalMat_triple_apply]
     simp_rw [hdiag]
   unfold gramWalshMoment
   rw [hnum, projMomentsTree_D_eq X A hSym]
@@ -851,8 +854,9 @@ private lemma single_qubit_pauli_depol (F : ℝ) (a1 b1 a2 b2 : ZMod 2) :
   rcases zmod2_cases a1 with rfl | rfl <;>
     rcases zmod2_cases b1 with rfl | rfl <;>
     rcases zmod2_cases a2 with rfl | rfl <;>
-    rcases zmod2_cases b2 with rfl | rfl <;>
-    (simp [pauli2, isoStateZ]; ring)
+    rcases zmod2_cases b2 with rfl | rfl
+  all_goals simp [pauli2, isoStateZ]
+  all_goals ring
 
 /-- Local depolarization on site `0` reduces `F' 0` down to `F 0` (`1/4 ≤ F 0 ≤ F' 0`)
 without increasing `IsSchmidtNumberLe k`. -/
@@ -1024,9 +1028,8 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
       rw [hrest1, hrest2]
       have hF0_lin : t * F0' + (1 - t) * (1 / 4 : ℝ) = F i0 := by
         have hden_ne : F0' - 1 / 4 ≠ 0 := ne_of_gt hden_pos
-        dsimp only [t]
-        field_simp [hden_ne]
-        ring
+        have hlin : t * (F0' - 1 / 4) = F i0 - 1 / 4 := div_mul_cancel₀ _ hden_ne
+        linarith
       have hsite0 : isoStateZ 2 (F i0) (pA i0, pB i0) (qA i0, qB i0) =
           ((t : ℝ) : ℂ) * isoStateZ 2 (F' i0) (pA i0, pB i0) (qA i0, qB i0) +
           (((1 - t : ℝ) : ℂ)) * isoStateZ 2 (Function.update F' i0 (1 / 4) i0) (pA i0, pB i0) (qA i0, qB i0) := by

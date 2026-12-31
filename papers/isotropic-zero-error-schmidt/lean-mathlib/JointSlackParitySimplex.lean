@@ -375,9 +375,11 @@ private lemma simplex_parametrization (A B C E eps : ℝ)
       let v : ℝ := C / (eps * (1 - x) * (1 - y))
       have hv0 : 0 ≤ v := div_nonneg hC (le_of_lt hrem2_pos)
       have hv1 : v ≤ 1 := (div_le_one hrem2_pos).mpr (by nlinarith)
-      have hCeq : C = eps * (1 - x) * (1 - y) * v := by dsimp only [v]; field_simp
+      have hCeq : C = eps * (1 - x) * (1 - y) * v := by
+        dsimp only [v]; exact (mul_div_cancel₀ C hrem2).symm
       refine ⟨x, y, v, hx0, hx1, hy0, hy1, hv0, hv1, hAeq, hBeq, hCeq, by nlinarith⟩
 
+set_option maxHeartbeats 400000 in
 private lemma checkR1Leaf_sound (xl xh yl yh vl vh
     uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad : Int)
     (hchk : checkR1Leaf xl xh yl yh vl vh uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad = true)
@@ -427,55 +429,56 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
   have h10R : (0 : ℝ) ≤ ue := by exact_mod_cast h10
   have h11R : (0 : ℝ) ≤ uL := by exact_mod_cast h11
   have h12R : (0 : ℝ) ≤ lrad := by exact_mod_cast h12
-  have hmx : 1 - x ≤ ((S_simp - xl : Int) : ℝ) / 64 := by push_cast; linarith
-  have hmy : 1 - y ≤ ((S_simp - yl : Int) : ℝ) / 64 := by push_cast; linarith
-  have hmv : 1 - v ≤ ((S_simp - vl : Int) : ℝ) / 64 := by push_cast; linarith
+  rw [hS] at hxl hxh hyl hyh hvl hvh
+  have hmx : 1 - x ≤ (64 - (xl : ℝ)) / 64 := by linarith
+  have hmy : 1 - y ≤ (64 - (yl : ℝ)) / 64 := by linarith
+  have hmv : 1 - v ≤ (64 - (vl : ℝ)) / 64 := by linarith
   have hz2_ub : z ^ 2 ≤ (uz2 : ℝ) / 10 ^ 9 := by
     have hc : 1453 * (xh : ℝ) * 10 ^ 9 ≤ (uz2 : ℝ) * 550375 * 64 := by
       have : ((1453 * xh * D2_simp : Int) : ℝ) ≤ ((uz2 * 550375 * S_simp : Int) : ℝ) := by
         exact_mod_cast hz2_c
       push_cast at this; rw [hD2, hS] at this; linarith
-    rw [hC1, heps] at hz2_le; nlinarith
+    rw [hC1, heps] at hz2_le; linarith
   have hδ_ub : δ ≤ (ud : ℝ) / 10 ^ 9 := by
-    have hc : 1453 * ((S_simp - xl : Int) : ℝ) * (yh : ℝ) * 10 ^ 9 ≤
+    have hc : 1453 * (64 - (xl : ℝ)) * (yh : ℝ) * 10 ^ 9 ≤
         (ud : ℝ) * 197200 * 64 * 64 := by
       have : ((1453 * (S_simp - xl) * yh * D2_simp : Int) : ℝ) ≤
           ((ud * 197200 * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hd_c
       push_cast at this; rw [hD2, hS] at this; linarith
-    have hprod : (1 - x) * y ≤ (((S_simp - xl : Int) : ℝ) / 64) * ((yh : ℝ) / 64) :=
+    have hprod : (1 - x) * y ≤ ((64 - (xl : ℝ)) / 64) * ((yh : ℝ) / 64) :=
       mul_le_mul hmx (by linarith) hy0 (by linarith)
-    rw [hK, heps] at hδ_le; nlinarith
+    rw [hK, heps] at hδ_le; nlinarith only [hδ_le, hprod, hc]
   have hq0_ub : q0 ≤ (uq0 : ℝ) / 10 ^ 6 := by
-    have hc : 4359 * ((S_simp - xl : Int) : ℝ) * ((S_simp - yl : Int) : ℝ) * (vh : ℝ) *
+    have hc : 4359 * (64 - (xl : ℝ)) * (64 - (yl : ℝ)) * (vh : ℝ) *
         (10 ^ 6) ^ 2 ≤ (uq0 : ℝ) ^ 2 * 670810 * 64 ^ 3 := by
       have : ((4359 * (S_simp - xl) * (S_simp - yl) * vh * D_simp * D_simp : Int) : ℝ) ≤
           ((uq0 * uq0 * 670810 * S_simp * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hq0_c
-      push_cast at this; rw [hD, hS] at this; nlinarith
+      push_cast at this; rw [hD, hS] at this; nlinarith only [this]
     have hprod1 : (1 - x) * (1 - y) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) :=
       mul_le_mul hmx hmy (by linarith) (by linarith)
     have hprod2 : (1 - x) * (1 - y) * v ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) * ((vh : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) * ((vh : ℝ) / 64) :=
       mul_le_mul hprod1 (by linarith) hv0 (by positivity)
     rw [hpc, heps] at hq0_le
-    have hsq : q0 ^ 2 ≤ ((uq0 : ℝ) / 10 ^ 6) ^ 2 := by nlinarith
+    have hsq : q0 ^ 2 ≤ ((uq0 : ℝ) / 10 ^ 6) ^ 2 := by nlinarith only [hq0_le, hprod2, hc]
     calc q0 = Real.sqrt (q0 ^ 2) := (Real.sqrt_sq hq0).symm
       _ ≤ Real.sqrt (((uq0 : ℝ) / 10 ^ 6) ^ 2) := Real.sqrt_le_sqrt hsq
       _ = (uq0 : ℝ) / 10 ^ 6 := Real.sqrt_sq (by positivity)
   have hκ_ub : κ ≤ (ukap : ℝ) / 10 ^ 9 := by
-    have hc : 4359 * ((S_simp - xl : Int) : ℝ) * ((S_simp - yl : Int) : ℝ) *
-        ((S_simp - vl : Int) : ℝ) * 10 ^ 9 ≤ (ukap : ℝ) * 103600 * 64 ^ 3 := by
+    have hc : 4359 * (64 - (xl : ℝ)) * (64 - (yl : ℝ)) *
+        (64 - (vl : ℝ)) * 10 ^ 9 ≤ (ukap : ℝ) * 103600 * 64 ^ 3 := by
       have : ((4359 * (S_simp - xl) * (S_simp - yl) * (S_simp - vl) * D2_simp : Int) : ℝ) ≤
           ((ukap * 103600 * S_simp * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hkap_c
-      push_cast at this; rw [hD2, hS] at this; nlinarith
+      push_cast at this; rw [hD2, hS] at this; nlinarith only [this]
     have hprod1 : (1 - x) * (1 - y) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) :=
       mul_le_mul hmx hmy (by linarith) (by linarith)
     have hprod2 : (1 - x) * (1 - y) * (1 - v) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) *
-        (((S_simp - vl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) *
+        ((64 - (vl : ℝ)) / 64) :=
       mul_le_mul hprod1 hmv (by linarith) (by positivity)
-    rw [heps] at hκ_le; nlinarith
+    rw [heps] at hκ_le; nlinarith only [hκ_le, hprod2, hc]
   have hz_ub : z ≤ (urz : ℝ) / 10 ^ 6 := by
     have hc : (uz2 : ℝ) * (10 ^ 6) ^ 2 ≤ (urz : ℝ) ^ 2 * 10 ^ 9 := by
       have : ((uz2 * D_simp * D_simp : Int) : ℝ) ≤ ((urz * urz * D2_simp : Int) : ℝ) := by
@@ -697,55 +700,56 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
   have h9R : (0 : ℝ) ≤ us0rt := by exact_mod_cast h9
   have h10R : (0 : ℝ) ≤ uE := by exact_mod_cast h10
   have h11R : (0 : ℝ) ≤ lrad := by exact_mod_cast h11
-  have hmx : 1 - x ≤ ((S_simp - xl : Int) : ℝ) / 64 := by push_cast; linarith
-  have hmy : 1 - y ≤ ((S_simp - yl : Int) : ℝ) / 64 := by push_cast; linarith
-  have hmv : 1 - v ≤ ((S_simp - vl : Int) : ℝ) / 64 := by push_cast; linarith
+  rw [hS] at hxl hxh hyl hyh hvl hvh
+  have hmx : 1 - x ≤ (64 - (xl : ℝ)) / 64 := by linarith
+  have hmy : 1 - y ≤ (64 - (yl : ℝ)) / 64 := by linarith
+  have hmv : 1 - v ≤ (64 - (vl : ℝ)) / 64 := by linarith
   have hz2_ub : z ^ 2 ≤ (uz2 : ℝ) / 10 ^ 9 := by
     have hc : 4359 * (xh : ℝ) * 10 ^ 9 ≤ (uz2 : ℝ) * 357850 * 64 := by
       have : ((4359 * xh * D2_simp : Int) : ℝ) ≤ ((uz2 * 357850 * S_simp : Int) : ℝ) := by
         exact_mod_cast hz2_c
       push_cast at this; rw [hD2, hS] at this; linarith
-    rw [hC2, heps] at hz2_le; nlinarith
+    rw [hC2, heps] at hz2_le; linarith
   have hδ_ub : δ ≤ (ud : ℝ) / 10 ^ 9 := by
-    have hc : 1453 * ((S_simp - xl : Int) : ℝ) * (yh : ℝ) * 10 ^ 9 ≤
+    have hc : 1453 * (64 - (xl : ℝ)) * (yh : ℝ) * 10 ^ 9 ≤
         (ud : ℝ) * 197200 * 64 * 64 := by
       have : ((1453 * (S_simp - xl) * yh * D2_simp : Int) : ℝ) ≤
           ((ud * 197200 * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hd_c
       push_cast at this; rw [hD2, hS] at this; linarith
-    have hprod : (1 - x) * y ≤ (((S_simp - xl : Int) : ℝ) / 64) * ((yh : ℝ) / 64) :=
+    have hprod : (1 - x) * y ≤ ((64 - (xl : ℝ)) / 64) * ((yh : ℝ) / 64) :=
       mul_le_mul hmx (by linarith) hy0 (by linarith)
-    rw [hK, heps] at hδ_le; nlinarith
+    rw [hK, heps] at hδ_le; nlinarith only [hδ_le, hprod, hc]
   have hq0_ub : q0 ≤ (uq0 : ℝ) / 10 ^ 6 := by
-    have hc : 4359 * ((S_simp - xl : Int) : ℝ) * ((S_simp - yl : Int) : ℝ) * (vh : ℝ) *
+    have hc : 4359 * (64 - (xl : ℝ)) * (64 - (yl : ℝ)) * (vh : ℝ) *
         (10 ^ 6) ^ 2 ≤ (uq0 : ℝ) ^ 2 * 670810 * 64 ^ 3 := by
       have : ((4359 * (S_simp - xl) * (S_simp - yl) * vh * D_simp * D_simp : Int) : ℝ) ≤
           ((uq0 * uq0 * 670810 * S_simp * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hq0_c
-      push_cast at this; rw [hD, hS] at this; nlinarith
+      push_cast at this; rw [hD, hS] at this; nlinarith only [this]
     have hprod1 : (1 - x) * (1 - y) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) :=
       mul_le_mul hmx hmy (by linarith) (by linarith)
     have hprod2 : (1 - x) * (1 - y) * v ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) * ((vh : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) * ((vh : ℝ) / 64) :=
       mul_le_mul hprod1 (by linarith) hv0 (by positivity)
     rw [hpc, heps] at hq0_le
-    have hsq : q0 ^ 2 ≤ ((uq0 : ℝ) / 10 ^ 6) ^ 2 := by nlinarith
+    have hsq : q0 ^ 2 ≤ ((uq0 : ℝ) / 10 ^ 6) ^ 2 := by nlinarith only [hq0_le, hprod2, hc]
     calc q0 = Real.sqrt (q0 ^ 2) := (Real.sqrt_sq hq0).symm
       _ ≤ Real.sqrt (((uq0 : ℝ) / 10 ^ 6) ^ 2) := Real.sqrt_le_sqrt hsq
       _ = (uq0 : ℝ) / 10 ^ 6 := Real.sqrt_sq (by positivity)
   have hκ_ub : κ ≤ (ukap : ℝ) / 10 ^ 9 := by
-    have hc : 4359 * ((S_simp - xl : Int) : ℝ) * ((S_simp - yl : Int) : ℝ) *
-        ((S_simp - vl : Int) : ℝ) * 10 ^ 9 ≤ (ukap : ℝ) * 103600 * 64 ^ 3 := by
+    have hc : 4359 * (64 - (xl : ℝ)) * (64 - (yl : ℝ)) *
+        (64 - (vl : ℝ)) * 10 ^ 9 ≤ (ukap : ℝ) * 103600 * 64 ^ 3 := by
       have : ((4359 * (S_simp - xl) * (S_simp - yl) * (S_simp - vl) * D2_simp : Int) : ℝ) ≤
           ((ukap * 103600 * S_simp * S_simp * S_simp : Int) : ℝ) := by exact_mod_cast hkap_c
-      push_cast at this; rw [hD2, hS] at this; nlinarith
+      push_cast at this; rw [hD2, hS] at this; nlinarith only [this]
     have hprod1 : (1 - x) * (1 - y) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) :=
       mul_le_mul hmx hmy (by linarith) (by linarith)
     have hprod2 : (1 - x) * (1 - y) * (1 - v) ≤
-        (((S_simp - xl : Int) : ℝ) / 64) * (((S_simp - yl : Int) : ℝ) / 64) *
-        (((S_simp - vl : Int) : ℝ) / 64) :=
+        ((64 - (xl : ℝ)) / 64) * ((64 - (yl : ℝ)) / 64) *
+        ((64 - (vl : ℝ)) / 64) :=
       mul_le_mul hprod1 hmv (by linarith) (by positivity)
-    rw [heps] at hκ_le; nlinarith
+    rw [heps] at hκ_le; nlinarith only [hκ_le, hprod2, hc]
   have hrz_ub : Real.sqrt 2 * z ≤ (urz : ℝ) / 10 ^ 6 := by
     have hc : 2 * (uz2 : ℝ) * (10 ^ 6) ^ 2 ≤ (urz : ℝ) ^ 2 * 10 ^ 9 := by
       have : ((2 * uz2 * D_simp * D_simp : Int) : ℝ) ≤ ((urz * urz * D2_simp : Int) : ℝ) := by

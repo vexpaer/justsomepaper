@@ -390,7 +390,10 @@ theorem coupled_ellipse_cubic_bound {h δ p z w q : ℝ}
         h * (4 * q * (δ * h / (q + 4 * h))) :=
       mul_le_mul_of_nonneg_left hsec_mul (le_of_lt hh_pos)
     have h1 : δ * (4 * q * (h ^ 2 / (q + 4 * h))) = h * (4 * q * (δ * h / (q + 4 * h))) := by ring
-    have h2 : 4 * h * δ ^ 2 ≤ 4 * δ * h ^ 2 := by nlinarith only [hδ0, hδh, hh_pos]
+    have h2 : 4 * h * δ ^ 2 ≤ 4 * δ * h ^ 2 := by
+      have h0 : 0 ≤ 4 * h * δ * (h - δ) :=
+        mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (le_of_lt hh_pos)) hδ0) (sub_nonneg.mpr hδh)
+      linarith only [h0]
     have hlin :
         (h - δ) * ((1 - 2 * h - q) * (1 + q)) + δ * ((1 - 2 * h - q) * (1 + q + 2 * h)) =
           h * ((1 - 2 * h - q) * (1 + q + 2 * δ)) := by ring
@@ -399,10 +402,20 @@ theorem coupled_ellipse_cubic_bound {h δ p z w q : ℝ}
       0 < (h - δ) * ((1 - 2 * h - q) * (1 + q)) +
         δ * ((1 - 2 * h - q) * (1 + q + 2 * h) - 4 * h ^ 2 - 4 * q * (h ^ 2 / (q + 4 * h))) := by
     by_cases hδ_zero : δ = 0
-    · subst hδ_zero; nlinarith
+    · subst hδ_zero
+      simp only [sub_zero, zero_mul, add_zero]
+      exact mul_pos hh_pos hF0
     · have hδ_pos : 0 < δ := lt_of_le_of_ne hδ0 (Ne.symm hδ_zero)
-      nlinarith
-  nlinarith
+      have h1 : 0 ≤ (h - δ) * ((1 - 2 * h - q) * (1 + q)) :=
+        mul_nonneg (sub_nonneg.mpr hδh) (le_of_lt hF0)
+      have h2 : 0 < δ * ((1 - 2 * h - q) * (1 + q + 2 * h) - 4 * h ^ 2 - 4 * q * (h ^ 2 / (q + 4 * h))) :=
+        mul_pos hδ_pos hFh
+      linarith only [h1, h2]
+  have hrhs_le :
+      h * ((1 - 2 * h - q) * (1 + q + 2 * δ) - 4 * δ ^ 2 -
+            4 * q * (δ ^ 2 / (q + 2 * h + 2 * δ))) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (le_of_lt hh_pos) hFδ_le
+  linarith only [hcomb, hpos_lhs, hrhs_le]
 
 /-! ## Section 4: Shared Pauli Axis & Imbalance-Sensitive Cross Errors -/
 
@@ -547,7 +560,7 @@ Under `R₀ = 1 - p`, `r² + T² = R₀²`, `Z = z + p + 2δ`, `Z ≥ r + (R₀ 
 if `q < 1 - 2h`, then `R₀ / 2 ≤ Z` and `R₀² ≤ Z² + (w / 2 + √2 E)²`. -/
 theorem shared_axis_sharper_ineq {h δ p z w q R0 r T E s : ℝ}
     (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
-    (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hwq : w ≤ q)
+    (hz0 : 0 ≤ z) (_hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hwq : w ≤ q)
     (hr0 : 0 ≤ r) (hrR : r ≤ R0) (hT0 : 0 ≤ T) (hE0 : 0 ≤ E) (hEδ : E ≤ δ)
     (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hR0 : R0 = 1 - p) (hrT : r ^ 2 + T ^ 2 = R0 ^ 2)
@@ -708,8 +721,8 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     have hJ_pos : 0 < J := lt_of_le_of_ne hJ0 (Ne.symm hJ_zero)
     have hden_pos : 0 < J + 2 * e1 := by linarith
     have hz_sharp : 2 * J * z ≤ 2 * J ^ 2 - w ^ 2 := by
-      have : (J + z) * (J - z) = J ^ 2 - z ^ 2 := by ring
-      nlinarith
+      have hsq : 0 ≤ (J - z) ^ 2 := sq_nonneg (J - z)
+      linarith only [hsq, hzwJ]
     have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     have hdiv_sq : (w / Real.sqrt 2) ^ 2 = w ^ 2 / 2 := by rw [div_pow, hsq2]
     have h2e : 2 * (w / Real.sqrt 2) * (3 * E / 2) = 3 * Real.sqrt 2 / 2 * E * w := by
@@ -719,7 +732,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
       have hmul := mul_le_mul_of_nonneg_left hz_sharp (show 0 ≤ e1 by linarith)
       have : (e1 / J) * w ^ 2 = e1 * w ^ 2 / J := by ring
       rw [this, le_sub_iff_add_le, ← le_sub_iff_add_le', div_le_iff₀ hJ_pos]
-      nlinarith
+      linarith only [hmul]
     have hexp :
         (z + e1) ^ 2 + (w / Real.sqrt 2 + 3 * E / 2) ^ 2 + E ^ 2 / 4 ≤
           (J + e1) ^ 2 + 5 / 2 * E ^ 2 - (1 / 2 + e1 / J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w := by
@@ -912,14 +925,14 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
     have hJ_pos : 0 < J := lt_of_le_of_ne hJ0 (Ne.symm hJ_zero)
     have hden_pos : 0 < 3 * J + 4 * e1 := by linarith
     have hz_sharp : 2 * J * z ≤ 2 * J ^ 2 - w ^ 2 := by
-      have : (J + z) * (J - z) = J ^ 2 - z ^ 2 := by ring
-      nlinarith
+      have hsq : 0 ≤ (J - z) ^ 2 := sq_nonneg (J - z)
+      linarith only [hsq, hzwJ]
     have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     have he1z : 2 * e1 * z ≤ 2 * e1 * J - (e1 / J) * w ^ 2 := by
       have hmul := mul_le_mul_of_nonneg_left hz_sharp (show 0 ≤ e1 by linarith)
       have : (e1 / J) * w ^ 2 = e1 * w ^ 2 / J := by ring
       rw [this, le_sub_iff_add_le, ← le_sub_iff_add_le', div_le_iff₀ hJ_pos]
-      nlinarith
+      linarith only [hmul]
     have hexp :
         (z + e1) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2 ≤
           (J + e1) ^ 2 + 2 * E ^ 2 - (3 / 4 + e1 / J) * w ^ 2 + Real.sqrt 2 * E * w := by
@@ -1176,7 +1189,14 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       have hcs' :
           0 ≤ (3 * J + 4 * e1 + 8 * κ0) ^ 2 * w ^ 2 -
                 4 * Real.sqrt 2 * J * ηδ * (3 * J + 4 * e1 + 8 * κ0) * w +
-                8 * J ^ 2 * ηδ ^ 2 := by nlinarith [hcs, hsq2]
+                8 * J ^ 2 * ηδ ^ 2 := by
+        have hid :
+            (3 * J + 4 * e1 + 8 * κ0) ^ 2 * w ^ 2 -
+              4 * Real.sqrt 2 * J * ηδ * (3 * J + 4 * e1 + 8 * κ0) * w +
+              8 * J ^ 2 * ηδ ^ 2 =
+            ((3 * J + 4 * e1 + 8 * κ0) * w - 2 * Real.sqrt 2 * J * ηδ) ^ 2 +
+              (8 - 4 * (Real.sqrt 2) ^ 2) * J ^ 2 * ηδ ^ 2 := by ring
+        rw [hid, hsq2]; linarith only [hcs]
       rw [show -(3 * J + 4 * e1 + 8 * κ0) / (4 * J) * w ^ 2 + Real.sqrt 2 * ηδ * w =
           Real.sqrt 2 * ηδ * w - (3 * J + 4 * e1 + 8 * κ0) / (4 * J) * w ^ 2 by ring,
         sub_le_iff_le_add]

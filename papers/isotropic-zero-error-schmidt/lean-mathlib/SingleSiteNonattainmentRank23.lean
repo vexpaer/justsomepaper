@@ -79,7 +79,7 @@ private lemma rank_proj_orthonormal_basis (P : M3) (r : ℕ)
   have hev01 : ∀ i : Q3, ev i = 0 ∨ ev i = 1 := by
     intro i
     have hmul : P.mulVec (b i) = (ev i : ℂ) • (b i : Q3 → ℂ) := hHerm.mulVec_eigenvectorBasis i
-    have h2 : P.mulVec (P.mulVec (b i)) = (ev i : ℂ) * (ev i : ℂ) • (b i : Q3 → ℂ) := by
+    have h2 : P.mulVec (P.mulVec (b i)) = ((ev i : ℂ) * (ev i : ℂ)) • (b i : Q3 → ℂ) := by
       rw [hmul, Matrix.mulVec_smul, hmul, smul_smul]
     have h1 : P.mulVec (P.mulVec (b i)) = (ev i : ℂ) • (b i : Q3 → ℂ) := by
       rw [Matrix.mulVec_mulVec, hP2, hmul]
@@ -123,29 +123,29 @@ private lemma rank_proj_orthonormal_basis (P : M3) (r : ℕ)
   let v : Fin r → Q3 → ℂ := fun j x => (b (equiv j).1) x
   refine ⟨v, ?_, ?_, ?_⟩
   · intro i j
-    have hin : inner ℂ (b (equiv j).1) (b (equiv i).1) =
+    have hin : inner ℂ (b (equiv i).1) (b (equiv j).1) =
         ∑ x : Q3, star (v i x) * v j x := by
       simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, v, mul_comm]
     have hij : (equiv i).1 = (equiv j).1 ↔ i = j := by
       constructor
       · intro h; exact equiv.injective (Subtype.ext h)
       · rintro rfl; rfl
-    have horth' := orthonormal_iff_ite.mp b.orthonormal (equiv j).1 (equiv i).1
+    have horth' := orthonormal_iff_ite.mp b.orthonormal (equiv i).1 (equiv j).1
     rw [hin] at horth'
-    simpa [hij, eq_comm] using horth'
+    simpa [hij] using horth'
   · intro i
-    have hi : ev (equiv i).1 = 1 := (Finset.mem_filter.mp (equiv i).2).2
+    have hi : hHerm.eigenvalues (equiv i).1 = 1 := (Finset.mem_filter.mp (equiv i).2).2
     have hmul := hHerm.mulVec_eigenvectorBasis (equiv i).1
     rw [hi] at hmul
     simpa [v] using hmul
   · have hsp := hHerm.spectral_theorem
     ext x y
-    have h1 := congr_fun (congr_fun hsp x) y
-    simp only [Matrix.mul_apply, Matrix.diagonal_apply, Function.comp_def,
-      Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply, Matrix.sum_apply,
-      outer3, Matrix.of_apply] at h1 ⊢
+    conv_lhs => rw [hsp]
+    simp only [Unitary.conjStarAlgAut_apply, Matrix.mul_apply, Matrix.diagonal_apply,
+      Function.comp_def, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
+      Matrix.sum_apply, outer3, Matrix.of_apply]
     have hU : ∀ a c : Q3, (hHerm.eigenvectorUnitary : M3) a c = (b c) a := fun a c => rfl
-    simp_rw [hU] at h1
+    simp_rw [hU]
     have hsum : ∑ i : Q3, (∑ j : Q3, (b j) x * if j = i then (ev j : ℂ) else 0) * star ((b i) y) =
         ∑ i : Q3, (ev i : ℂ) * ((b i) x * star ((b i) y)) := by
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -153,8 +153,7 @@ private lemma rank_proj_orthonormal_basis (P : M3) (r : ℕ)
       · simp; ring
       · intro j _ hj; simp [hj]
       · intro h; exact absurd (Finset.mem_univ i) h
-    rw [hsum] at h1
-    rw [h1]
+    rw [hsum]
     rw [← Finset.sum_subset (Finset.subset_univ idxSet)]
     · symm
       refine Finset.sum_bij (fun j _ => (equiv j).1) ?_ ?_ ?_ ?_
@@ -202,11 +201,11 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
     have hC : (S * spinFlip3 S).trace = ∑ j : Fin 3, ∑ k : Fin 3, ((‖B j k‖ ^ 2 : ℝ) : ℂ) := by
       unfold spinFlip3
       conv_lhs => rw [hS_eq]
-      rw [Matrix.transpose_sum, Matrix.sum_mul, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
-        Matrix.trace_sum]
+      rw [Matrix.transpose_sum, Matrix.mul_sum, Matrix.sum_mul, Matrix.sum_mul, Matrix.trace_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.trace_sum]
+      rw [Matrix.mul_sum, Matrix.trace_sum]
       refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc]
       have h1 : (outer3 (v j) * Y3 * (outer3 (v k))ᵀ * Y3).trace =
           (∑ x : Q3, ∑ y : Q3, star (v j x) * Y3 x y * star (v k y)) *
           (∑ p : Q3, ∑ q : Q3, v k p * Y3 p q * v j q) := by
@@ -237,7 +236,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
       rw [hB_diag 0, hB_diag 1, hB_diag 2, hB_skew 0 1, hB_skew 0 2, hB_skew 1 2]
       simp only [norm_zero, norm_neg]; ring
     have hre' : (S * spinFlip3 S).trace.re = ∑ j : Fin 3, ∑ k : Fin 3, ‖B j k‖ ^ 2 := by
-      rw [hre]; refine Finset.sum_congr rfl fun j _ => by rw [Complex.re_sum]; simp
+      rw [hre]; refine Finset.sum_congr rfl fun j _ => by rw [Complex.re_sum]; simp only [Complex.ofReal_re]
     linarith
   have hvec_eval : ∀ c : Fin 3 → ℂ,
       let u : Q3 → ℂ := fun x => ∑ j : Fin 3, c j * v j x
@@ -256,40 +255,57 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
           Finset.sum_congr rfl fun x _ => by
             rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
         rw [h1]
-        dsimp only [u]
-        simp only [star_sum, star_mul, Finset.sum_mul, Finset.mul_sum]
-        rw [Finset.sum_comm]
+        have h1' : ∑ x : Q3, star (u x) * u x =
+            ∑ j : Fin 3, ∑ k : Fin 3, (star (c j) * c k) * ∑ x : Q3, star (v j x) * v k x := by
+          calc ∑ x : Q3, star (u x) * u x
+              = ∑ x : Q3, ∑ j : Fin 3, ∑ k : Fin 3, star (c j) * c k * (star (v j x) * v k x) := by
+                refine Finset.sum_congr rfl fun x _ => ?_
+                dsimp only [u]
+                rw [star_sum, Finset.sum_mul]
+                refine Finset.sum_congr rfl fun j _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun k _ => ?_
+                rw [star_mul]; ring
+            _ = ∑ j : Fin 3, ∑ x : Q3, ∑ k : Fin 3, star (c j) * c k * (star (v j x) * v k x) :=
+                Finset.sum_comm
+            _ = ∑ j : Fin 3, ∑ k : Fin 3, ∑ x : Q3, star (c j) * c k * (star (v j x) * v k x) :=
+                Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+            _ = ∑ j : Fin 3, ∑ k : Fin 3, (star (c j) * c k) * ∑ x : Q3, star (v j x) * v k x :=
+                Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => (Finset.mul_sum _ _ _).symm
+        rw [h1']
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Finset.sum_comm]
-        have h2 : ∑ k : Fin 3, ∑ x : Q3, star (c j) * star (v j x) * (c k * v k x) =
-            ∑ k : Fin 3, (star (c j) * c k) * (∑ x : Q3, star (v j x) * v k x) := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
-        rw [h2]; simp_rw [hv_orth]
+        simp_rw [hv_orth]
         rw [Finset.sum_eq_single j]
-        · simp [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+        · simp [Complex.conj_mul', Complex.ofReal_pow]
         · intro k _ hk; simp [Ne.symm hk]
         · intro h; exact absurd (Finset.mem_univ j) h
       have hre := congr_arg Complex.re hC
-      simpa using hre
+      simp only [Complex.ofReal_re, Complex.re_sum] at hre
+      exact hre
     refine ⟨?_, hu_norm⟩
     rw [hSu]
     let w : Fin 3 → Q3 → ℂ := fun k x => ∑ y : Q3, Y3 x y * star (v k y)
     have hw_orth : ∀ k₁ k₂ : Fin 3, ∑ x : Q3, star (w k₁ x) * w k₂ x = if k₁ = k₂ then 1 else 0 := by
       intro k₁ k₂
-      dsimp only [w]
-      simp only [star_sum, star_mul, star_star, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      have h1 : ∑ y₁ : Q3, ∑ x : Q3, ∑ y₂ : Q3, star (Y3 x y₁) * v k₁ y₁ * (Y3 x y₂ * star (v k₂ y₂)) =
+      have h1 : ∑ x : Q3, star (w k₁ x) * w k₂ x =
           ∑ y₁ : Q3, ∑ y₂ : Q3, (v k₁ y₁ * star (v k₂ y₂)) * (∑ x : Q3, Y3 y₁ x * Y3 x y₂) := by
-        refine Finset.sum_congr rfl fun y₁ _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun y₂ _ => ?_
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun x _ => ?_
-        have hY := congr_fun (congr_fun Y3_herm y₁) x
-        rw [Matrix.conjTranspose_apply] at hY
-        rw [hY]; ring
+        calc ∑ x : Q3, star (w k₁ x) * w k₂ x
+            = ∑ x : Q3, ∑ y₁ : Q3, ∑ y₂ : Q3, v k₁ y₁ * star (v k₂ y₂) * (Y3 y₁ x * Y3 x y₂) := by
+              refine Finset.sum_congr rfl fun x _ => ?_
+              dsimp only [w]
+              rw [star_sum, Finset.sum_mul]
+              refine Finset.sum_congr rfl fun y₁ _ => ?_
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun y₂ _ => ?_
+              have hY := congr_fun (congr_fun Y3_herm y₁) x
+              rw [Matrix.conjTranspose_apply] at hY
+              rw [star_mul, star_star, hY]; ring
+          _ = ∑ y₁ : Q3, ∑ x : Q3, ∑ y₂ : Q3, v k₁ y₁ * star (v k₂ y₂) * (Y3 y₁ x * Y3 x y₂) :=
+              Finset.sum_comm
+          _ = ∑ y₁ : Q3, ∑ y₂ : Q3, ∑ x : Q3, v k₁ y₁ * star (v k₂ y₂) * (Y3 y₁ x * Y3 x y₂) :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          _ = ∑ y₁ : Q3, ∑ y₂ : Q3, (v k₁ y₁ * star (v k₂ y₂)) * (∑ x : Q3, Y3 y₁ x * Y3 x y₂) :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => (Finset.mul_sum _ _ _).symm
       rw [h1]
       have hY2 : ∀ y₁ y₂ : Q3, ∑ x : Q3, Y3 y₁ x * Y3 x y₂ = if y₁ = y₂ then 1 else 0 := fun y₁ y₂ => by
         have h := congr_fun (congr_fun Y3_mul_self y₁) y₂
@@ -309,7 +325,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
       funext x
       unfold spinFlip3
       conv_lhs => rw [hS_eq]
-      rw [Matrix.transpose_sum, Matrix.mul_sum, Matrix.sum_mul, Matrix.mulVec_sum]
+      rw [Matrix.transpose_sum, Matrix.mul_sum, Matrix.sum_mul, Matrix.sum_mulVec]
       simp only [Finset.sum_apply]
       refine Finset.sum_congr rfl fun k _ => ?_
       have hterm : ((Y3 * (outer3 (v k))ᵀ * Y3).mulVec u) x =
@@ -370,7 +386,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
       refine Finset.sum_congr rfl fun k₁ _ => ?_
       simp_rw [hw_orth]
       rw [Finset.sum_eq_single k₁]
-      · simp [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+      · simp [Complex.conj_mul', Complex.ofReal_pow]
       · intro k₂ _ hk; simp [Ne.symm hk]
       · intro h; exact absurd (Finset.mem_univ k₁) h
     have hre := congr_arg Complex.re hC
@@ -418,7 +434,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
   have ht1 := htest ![star b, star cv, 0] (by simp; ring)
   have ht2 := htest ![star a, 0, -star cv] (by simp; ring)
   have ht3 := htest ![0, star a, star b] (by simp; ring)
-  simp [Fin.sum_univ_three, norm_star] at ht1 ht2 ht3
+  simp [Fin.sum_univ_three] at ht1 ht2 ht3
   have hr2_le : r2 ≤ z ^ 2 := by
     have hr2_nn : 0 ≤ r2 := by dsimp only [r2]; positivity
     have hsum : 2 * r2 * r2 ≤ 2 * z ^ 2 * r2 := by dsimp only [r2] at *; linarith
@@ -596,7 +612,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
       have hconj : (v q0_3 * star (v q1_3)).re = (star (v q0_3) * v q1_3).re := by
         rw [← Complex.conj_re (star (v q0_3) * v q1_3)]
-        simp [Complex.star_def, mul_comm]
+        simp [mul_comm]
       simp only [Complex.sub_re, Complex.add_re, Complex.zero_re, mul_zero, sub_zero,
         mul_comm (v q1_3) (star (v q0_3)), hconj]
       ring
@@ -650,7 +666,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
         or_self, true_or, or_true, ↓reduceIte, zero_mul, add_zero, zero_add, one_mul]
       have hconj : (v q0_3 * star (v q2_3)).re = (star (v q0_3) * v q2_3).re := by
         rw [← Complex.conj_re (star (v q0_3) * v q2_3)]
-        simp [Complex.star_def, mul_comm]
+        simp [mul_comm]
       simp only [Complex.sub_re, Complex.add_re, Complex.zero_re, mul_zero, sub_zero,
         mul_comm (v q2_3) (star (v q0_3)), hconj]
       ring
@@ -711,7 +727,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
 
 /-! ## Section 3: Unconditional Contradiction for the (2, 3) Rank Split -/
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 2000000 in
 /-- **Section 3 unconditional `(2, 3)` nonattainment theorem**:
 For any rank-2 orthogonal projector `R` and rank-3 orthogonal projector `S` on three qubits
 (in the aligned sorted 1-qubit basis of `S` with `m₀ ≥ m₁ ≥ m₂ ≥ 0`) with spin-flip operator norm
@@ -842,7 +858,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       have h1 : (S x x).re ^ 2 = ‖S x x‖ ^ 2 := by
         rw [Complex.sq_norm, Complex.normSq_apply, him]; ring
       rw [h1, hre]
-      exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ x)
+      exact Finset.single_le_sum (f := fun y => ‖S x y‖ ^ 2) (fun y _ => sq_nonneg _) (Finset.mem_univ x)
     constructor <;> nlinarith
   have hSdiag_sum : ∑ x : Q3, (S x x).re = 3 := by
     have h := congr_arg Complex.re hS_tr
@@ -934,11 +950,12 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         ∑ x ∈ Finset.univ.filter isCorner3, (S x x).re * H_ev x := by
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun x _ => by ring
-    linarith [htrSH, htop, hbal, hsplit_tr, hA, hB, hC]
+    rw [hbal] at hA
+    linarith [htrSH, htop, hsplit_tr, hA, hB, hC]
   have htop_nn : 0 ≤ ∑ x ∈ Finset.univ.filter isCorner3, (1 - (S x x).re) * (H_ev x - lam3) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (by linarith [(hSdiag_01 x).2]) ?_
     rcases (Finset.mem_filter.mp hx).2 with rfl | rfl | rfl <;>
-      · simp [H_ev, lam3, q0_3, q1_3, q2_3]; linarith
+      · simp [H_ev, lam3, q0_3, q1_3, q2_3]; try linarith
   have hbot_nn : 0 ≤ ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
     refine Finset.sum_nonneg fun x hx => mul_nonneg (hSdiag_01 x).1 ?_
     have hnot : ¬isCorner3 x := (Finset.mem_filter.mp hx).2
@@ -1019,10 +1036,13 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
         · by_cases hx : isCorner3 x <;> simp [hx]
         · intro y _ hy; simp [hy]
         · intro h; exact absurd (Finset.mem_univ x) h
-      simp_rw [hrow, Complex.re_sum, ← Finset.sum_filter]
-      refine Finset.sum_congr rfl fun x hx => ?_
-      have hnot : ¬isCorner3 x := (Finset.mem_filter.mp hx).2
-      simp [hnot]
+      simp_rw [hrow]
+      rw [Complex.re_sum]
+      have hite : ∀ x : Q3, (if isCorner3 x then (0 : ℂ) else S x x).re =
+          if ¬isCorner3 x then (S x x).re else 0 := fun x => by
+        by_cases hx : isCorner3 x <;> simp [hx]
+      simp_rw [hite]
+      exact (Finset.sum_filter (fun x => ¬isCorner3 x) (fun x => (S x x).re)).symm
     have hgb : g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re ≤ e1 / 2 := by
       have h1 : g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re ≤
           ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re * (lam3 - H_ev x) := by
@@ -1038,7 +1058,7 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
     linarith
   -- Eq. (3) leakage bound for (r, s) = (2, 3):
   have hEq3 := (sec1_leakage_bound_eq3 R S 2 3 z hRH hR2 (by simpa using hR_tr) (by norm_num)
-    hSH hS2 hz hop).2.2.2 (by linarith)
+    hSH hS2 hz hop).2.2.2 (by linarith [hCross])
   set t : ℝ := Real.sqrt (hsNormSq3 ((1 - S) * R))
   have ht_ub : t ≤ 2213 / 10 ^ 5 := by
     have ht2 : t ^ 2 ≤ (2213 / 10 ^ 5 : ℝ) ^ 2 := by

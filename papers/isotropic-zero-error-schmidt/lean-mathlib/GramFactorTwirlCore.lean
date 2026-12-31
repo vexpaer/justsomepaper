@@ -245,20 +245,73 @@ private lemma pauli_twirl_entry (p q a b : ZMod 2 × ZMod 2) :
   have hQ := congr_arg (Rat.cast (K := ℂ)) (pauli_twirl_entry_Q p q a b)
   simpa [pauli1, bellProj1, Complex.star_def, Complex.conj_ofReal] using hQ
 
-private lemma cliffC_conj_bellProj1 (u v : ZMod 2) :
-    kronOp cliffC (cliffC.map star) * bellProj1 u v * (kronOp cliffC (cliffC.map star))ᴴ =
-      bellProj1 (if u = 0 ∧ v = 0 then 0 else if u = 0 then 1 else if v = 0 then 1 else 0)
-                (if u = 0 ∧ v = 0 then 0 else if u = 0 then 0 else if v = 0 then 1 else 1) := by
+/-- Exhaustive case split on `ZMod 2` into literal `0` and `1`. -/
+private lemma zmod2_eq_zero_or_one (x : ZMod 2) : x = 0 ∨ x = 1 := by decide
+
+/-- Sum over `ZMod 2` equals `f 0 + f 1`. -/
+private lemma sum_zmod2 {M : Type*} [AddCommMonoid M] (f : ZMod 2 → M) :
+    ∑ x : ZMod 2, f x = f 0 + f 1 := by
+  have h : (Finset.univ : Finset (ZMod 2)) = {0, 1} := by decide
+  rw [h, Finset.sum_pair (by decide)]
+
+private lemma bellProj1_eq_smul_pureState (u v : ZMod 2) :
+    bellProj1 u v = ((1 / 2 : ℚ) : ℂ) • pureState (vecOfMat (pauli1 u v)) := by
   ext ⟨p1, p2⟩ ⟨q1, q2⟩
-  fin_cases u <;> fin_cases v <;>
-    fin_cases p1 <;> fin_cases p2 <;> fin_cases q1 <;> fin_cases q2 <;>
-    (simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.map_apply, kronOp,
-      bellProj1, bellProj1Q, pauli1Q, cliffC, Fintype.sum_prod_type, Fin.sum_univ_two,
-      ZMod.sum_univ_two, star_mul, star_neg, Complex.star_def, Complex.conj_I,
-      invSqrt2C_star, ↓reduceIte, one_ne_zero, zero_ne_one, add_zero, zero_add]
-     ring_nf
-     simp only [invSqrt2C_mul_self, Complex.I_sq]
-     ring)
+  simp only [bellProj1, bellProj1Q, Matrix.smul_apply, pureState, vecOfMat, pauli1, smul_eq_mul,
+    Complex.star_def, Complex.conj_ofReal, Rat.cast_mul, mul_assoc]
+  have hconj : (starRingEnd ℂ) (pauli1Q u v q1 q2 : ℂ) = (pauli1Q u v q1 q2 : ℂ) := by
+    rw [← Complex.ofReal_ratCast, Complex.conj_ofReal]
+  rw [hconj]
+
+private lemma cliffC_conj_pauli1_00 : cliffC * pauli1 0 0 * cliffCᴴ = pauli1 0 0 := by
+  ext a b
+  rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
+    (simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
+      ↓reduceIte, one_ne_zero, zero_ne_one, add_zero, zero_add, star_mul, star_neg,
+      Complex.star_def, Complex.conj_I, invSqrt2C_star]
+     norm_num; ring_nf; simp only [invSqrt2C_mul_self, Complex.I_sq]; ring)
+
+private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1 0 := by
+  ext a b
+  rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
+    (simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
+      ↓reduceIte, one_ne_zero, zero_ne_one, add_zero, zero_add, star_mul, star_neg,
+      Complex.star_def, Complex.conj_I, invSqrt2C_star]
+     norm_num; ring_nf; simp only [invSqrt2C_mul_self, Complex.I_sq]; ring)
+
+private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.I • pauli1 1 1 := by
+  ext a b
+  rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
+    (simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
+      sum_zmod2, cliffC, pauli1, pauli1Q, ↓reduceIte, one_ne_zero, zero_ne_one, add_zero,
+      zero_add, star_mul, star_neg, Complex.star_def, Complex.conj_I, invSqrt2C_star]
+     norm_num; ring_nf; simp only [invSqrt2C_mul_self, Complex.I_sq]; ring)
+
+private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Complex.I) • pauli1 0 1 := by
+  ext a b
+  rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
+    (simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
+      sum_zmod2, cliffC, pauli1, pauli1Q, ↓reduceIte, one_ne_zero, zero_ne_one, add_zero,
+      zero_add, star_mul, star_neg, Complex.star_def, Complex.conj_I, invSqrt2C_star]
+     norm_num; ring_nf; simp only [invSqrt2C_mul_self, Complex.I_sq]; ring)
+
+private lemma pureState_vecOfMat_smul_unit (c : ℂ) (hc : c * star c = 1)
+    (M : Matrix (ZMod 2) (ZMod 2) ℂ) :
+    pureState (vecOfMat (c • M)) = pureState (vecOfMat M) := by
+  ext p q
+  simp only [pureState, vecOfMat, Matrix.smul_apply, smul_eq_mul, star_mul]
+  calc c * M p.1 p.2 * (star c * star (M q.1 q.2))
+      = (c * star c) * (M p.1 p.2 * star (M q.1 q.2)) := by ring
+    _ = M p.1 p.2 * star (M q.1 q.2) := by rw [hc, one_mul]
+
+private lemma cliffC_conj_bellProj1_of_pauli (u v u' v' : ZMod 2) (c : ℂ) (hc : c * star c = 1)
+    (h : cliffC * pauli1 u v * cliffCᴴ = c • pauli1 u' v') :
+    kronOp cliffC (cliffC.map star) * bellProj1 u v * (kronOp cliffC (cliffC.map star))ᴴ =
+      bellProj1 u' v' := by
+  rw [bellProj1_eq_smul_pureState, bellProj1_eq_smul_pureState, Matrix.mul_smul, Matrix.smul_mul,
+    kronOp_pureState_conj]
+  have hT : (cliffC.map star)ᵀ = cliffCᴴ := rfl
+  rw [hT, h, pureState_vecOfMat_smul_unit c hc]
 
 private lemma cliffPow_twirl_bellProj1 (u v : ZMod 2) :
     ((1 / 3 : ℚ) : ℂ) • ∑ m : Fin 3,
@@ -293,14 +346,18 @@ private lemma cliffPow_twirl_bellProj1 (u v : ZMod 2) :
     simp only [Matrix.mul_assoc]
   rw [Fin.sum_univ_three, h0, h1, h2]
   have hc00 : kronOp cliffC (cliffC.map star) * bellProj1 0 0 * (kronOp cliffC (cliffC.map star))ᴴ =
-      bellProj1 0 0 := by simpa using cliffC_conj_bellProj1 0 0
+      bellProj1 0 0 :=
+    cliffC_conj_bellProj1_of_pauli 0 0 0 0 1 (by simp) (by simpa using cliffC_conj_pauli1_00)
   have hc01 : kronOp cliffC (cliffC.map star) * bellProj1 0 1 * (kronOp cliffC (cliffC.map star))ᴴ =
-      bellProj1 1 0 := by simpa using cliffC_conj_bellProj1 0 1
+      bellProj1 1 0 :=
+    cliffC_conj_bellProj1_of_pauli 0 1 1 0 1 (by simp) (by simpa using cliffC_conj_pauli1_01)
   have hc10 : kronOp cliffC (cliffC.map star) * bellProj1 1 0 * (kronOp cliffC (cliffC.map star))ᴴ =
-      bellProj1 1 1 := by simpa using cliffC_conj_bellProj1 1 0
+      bellProj1 1 1 :=
+    cliffC_conj_bellProj1_of_pauli 1 0 1 1 Complex.I (by simp [Complex.star_def]) cliffC_conj_pauli1_10
   have hc11 : kronOp cliffC (cliffC.map star) * bellProj1 1 1 * (kronOp cliffC (cliffC.map star))ᴴ =
-      bellProj1 0 1 := by simpa using cliffC_conj_bellProj1 1 1
-  fin_cases u <;> fin_cases v
+      bellProj1 0 1 :=
+    cliffC_conj_bellProj1_of_pauli 1 1 0 1 (-Complex.I) (by simp [Complex.star_def]) cliffC_conj_pauli1_11
+  rcases zmod2_eq_zero_or_one u with rfl | rfl <;> rcases zmod2_eq_zero_or_one v with rfl | rfl
   · rw [hc00, hc00]
     ext p q
     simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, isoBasisE, ne_eq,
@@ -322,6 +379,7 @@ private lemma cliffPow_twirl_bellProj1 (u v : ZMod 2) :
       one_ne_zero, not_false_eq_true, true_or, decide_true, ↓reduceIte]
     push_cast; ring
 
+set_option maxHeartbeats 400000 in
 private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
     ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
       (unitary12 g p.1 a.1 * star (unitary12 g p.2 a.2)) *
@@ -443,10 +501,13 @@ private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
   simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at h
   rw [h]
 
-private lemma bellProj1Q_00 :
-    ∀ p q : ZMod 2 × ZMod 2,
-      bellProj1Q 0 0 p q = if p.1 = p.2 ∧ q.1 = q.2 then 1 / 2 else 0 := by
-  decide
+private lemma bellProj1Q_00 (p q : ZMod 2 × ZMod 2) :
+    bellProj1Q 0 0 p q = if p.1 = p.2 ∧ q.1 = q.2 then (1 / 2 : ℚ) else 0 := by
+  rcases p with ⟨p1, p2⟩; rcases q with ⟨q1, q2⟩
+  rcases zmod2_eq_zero_or_one p1 with rfl | rfl <;>
+    rcases zmod2_eq_zero_or_one p2 with rfl | rfl <;>
+    rcases zmod2_eq_zero_or_one q1 with rfl | rfl <;>
+    rcases zmod2_eq_zero_or_one q2 with rfl | rfl <;> decide
 
 private lemma isoStateZ_two_eq (F : ℝ) (p q : ZMod 2 × ZMod 2) :
     isoStateZ 2 F p q =
@@ -467,7 +528,7 @@ private lemma isoStateZ_two_eq (F : ℝ) (p q : ZMod 2 × ZMod 2) :
     by_cases h : p.1 = p.2 ∧ q.1 = q.2
     · simp only [h, ↓reduceIte] at hQ ⊢
       simpa [bellProj1] using hQ
-    · simp only [h, ↓reduceIte] at hQ ⊢
+    · simp only [h] at hQ ⊢
       simpa [bellProj1] using hQ
   simp only [isoStateZ, isoBasisE, h10, h00, Bool.false_eq_true, ↓reduceIte]
   push_cast
@@ -487,7 +548,7 @@ def pauliSign {n : ℕ} (a z : G2 n) : ℝ :=
   ∏ i : Fin n, if z i = 0 ∨ a i = 0 then (1 : ℝ) else -1
 
 /-- Real Pauli-diagonal weight `p_T(P)` of a real matrix `P : Matrix (G2 n) (G2 n) ℝ`. -/
-def gramSupportWeight {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ) (T : Finset (Fin n)) : ℝ :=
+noncomputable def gramSupportWeight {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ) (T : Finset (Fin n)) : ℝ :=
   ((2 : ℝ) ^ n)⁻¹ *
     ∑ x : G2 n, ∑ z : G2 n,
       if pauliSupp x z = T then
@@ -495,7 +556,7 @@ def gramSupportWeight {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ) (T : Finset (Fin 
       else 0
 
 /-- Normalized Walsh moment `R_U(P)` of a real matrix `P : Matrix (G2 n) (G2 n) ℝ`. -/
-def gramWalshMoment {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ) (U : Finset (Fin n)) : ℝ :=
+noncomputable def gramWalshMoment {n : ℕ} (P : Matrix (G2 n) (G2 n) ℝ) (U : Finset (Fin n)) : ℝ :=
   (∑ a : G2 n, ∑ b : G2 n, P a b ^ 2)⁻¹ *
     (((2 : ℝ) ^ n)⁻¹ *
       ∑ x : G2 n, ∑ z : G2 n,
@@ -516,8 +577,8 @@ theorem gramFactor_perm_walshMoment {n k : ℕ} (σ : Equiv.Perm (Fin n))
   let eG : G2 n ≃ G2 n :=
     { toFun := fun a i => a (σ i)
       invFun := fun a i => a (σ.symm i)
-      left_inv := fun a => by ext i; simp
-      right_inv := fun a => by ext i; simp }
+      left_inv := fun a => by ext i; simp [Equiv.apply_symm_apply]
+      right_inv := fun a => by ext i; simp [Equiv.symm_apply_apply] }
   have hP : ∀ a b : G2 n,
       (permFactor σ X * (permFactor σ X)ᵀ) a b = (X * Xᵀ) (eG a) (eG b) := fun a b => by
     simp [Matrix.mul_apply, permFactor, eG]
@@ -1055,7 +1116,7 @@ private lemma sum_prod_r_parity {n : ℕ} (r : ℝ) :
       ((1 + r) ^ n - (1 - r) ^ n) / 2 := by
   have hplus : ∑ z : G2 n, ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) = (1 + r) ^ n := by
     have h := Fintype.prod_sum (fun (_ : Fin n) (b : ZMod 2) => if b = 0 then (1 : ℝ) else r)
-    simpa [ZMod.sum_univ_two] using h.symm
+    simpa [sum_zmod2] using h.symm
   have hminus : ∑ z : G2 n,
       (if bitParity z = 0 then (1 : ℝ) else -1) *
       ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) = (1 - r) ^ n := by
@@ -1070,9 +1131,9 @@ private lemma sum_prod_r_parity {n : ℕ} (r : ℝ) :
         | empty => simp
         | @insert a t ha ih =>
           rw [Finset.sum_insert ha, Finset.prod_insert ha, ← ih]
-          generalize (∑ i ∈ t, z i) = u
-          have ha' := z a
-          fin_cases ha' <;> fin_cases u <;> simp
+          rcases zmod2_eq_zero_or_one (z a) with hza | hza <;>
+            rcases zmod2_eq_zero_or_one (∑ i ∈ t, z i) with hu | hu <;>
+            simp [hza, hu]
       exact this Finset.univ
     simp_rw [hsign, ← Finset.prod_mul_distrib]
     have hsite : ∀ (z : G2 n) (i : Fin n),
@@ -1081,23 +1142,21 @@ private lemma sum_prod_r_parity {n : ℕ} (r : ℝ) :
     simp_rw [hsite]
     have h := Fintype.prod_sum (fun (_ : Fin n) (b : ZMod 2) => if b = 0 then (1 : ℝ) else -r)
     have h1 : (1 + -r) = 1 - r := by ring
-    simpa [ZMod.sum_univ_two, h1] using h.symm
+    simpa [sum_zmod2, h1] using h.symm
   have hsplit_p :
       (∑ z : G2 n, if bitParity z = 0 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) +
       (∑ z : G2 n, if bitParity z = 1 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) =
       (1 + r) ^ n := by
     rw [← Finset.sum_add_distrib, ← hplus]
     refine Finset.sum_congr rfl fun z _ => ?_
-    have hz := bitParity z
-    fin_cases hz <;> simp
+    rcases zmod2_eq_zero_or_one (bitParity z) with hz | hz <;> simp [hz]
   have hsplit_m :
       (∑ z : G2 n, if bitParity z = 0 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) -
       (∑ z : G2 n, if bitParity z = 1 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) =
       (1 - r) ^ n := by
     rw [← Finset.sum_sub_distrib, ← hminus]
     refine Finset.sum_congr rfl fun z _ => ?_
-    have hz := bitParity z
-    fin_cases hz <;> simp
+    rcases zmod2_eq_zero_or_one (bitParity z) with hz | hz <;> simp [hz]
   constructor <;> linarith
 
 /-- Unconditional factor-width `> 5` obstruction for binary coherence kernels
@@ -1226,8 +1285,8 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
-        have hx := bitParity x; have hy := bitParity y
-        fin_cases hx <;> fin_cases hy <;> simp
+        rcases zmod2_eq_zero_or_one (bitParity x) with hx | hx <;>
+          rcases zmod2_eq_zero_or_one (bitParity y) with hy | hy <;> simp [hx, hy]
       rw [hsplit, Complex.add_re, Complex.star_def, Complex.star_def,
         Complex.mul_conj, Complex.mul_conj, Complex.ofReal_re, Complex.ofReal_re,
         Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
@@ -1279,8 +1338,8 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
             have hsub : bitParity (x - y) = bitParity x - bitParity y := by
               simp [bitParity, Pi.sub_apply, Finset.sum_sub_distrib]
             rw [hsub]
-            have hx := bitParity x; have hy := bitParity y
-            fin_cases hx <;> fin_cases hy <;> decide
+            rcases zmod2_eq_zero_or_one (bitParity x) with hx | hx <;>
+              rcases zmod2_eq_zero_or_one (bitParity y) with hy | hy <;> simp [hx, hy]
           have hprod : (coherenceKernel (fun _ : Fin n => 2) (fun _ => r) x y).re =
               ((2 : ℝ) ^ n)⁻¹ * ∏ i : Fin n, (if (x - y) i = 0 then (1 : ℝ) else r) := by
             unfold coherenceKernel prodDim
@@ -1326,8 +1385,8 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
-        have hx := bitParity x; have hy := bitParity y
-        fin_cases hx <;> fin_cases hy <;> simp
+        rcases zmod2_eq_zero_or_one (bitParity x) with hx | hx <;>
+          rcases zmod2_eq_zero_or_one (bitParity y) with hy | hy <;> simp [hx, hy]
       rw [hsplit, Complex.add_re]
       have h1 : (a_j j * star (b_j j)).re ≤ ‖a_j j‖ * ‖b_j j‖ := by
         calc (a_j j * star (b_j j)).re ≤ ‖a_j j * star (b_j j)‖ := Complex.re_le_norm _
@@ -1521,8 +1580,8 @@ theorem coherenceKernel_dephasing_mono_fw {n k : ℕ} (r₁ r₂ : Fin n → ℝ
       rw [hsum]
       simp only [Matrix.sum_apply, Matrix.smul_apply, pureState, smul_eq_mul]
       rw [← Finset.sum_add_distrib]
-      have hx := x i₀; have hy := y i₀
-      fin_cases hx <;> fin_cases hy <;> simp
+      rcases zmod2_eq_zero_or_one (x i₀) with hx | hx <;>
+        rcases zmod2_eq_zero_or_one (y i₀) with hy | hy <;> simp [hx, hy]
     have hupdate_eq :
         coherenceKernel (fun _ : Fin n => 2) (Function.update r i₀ (t * r i₀)) =
         ((t : ℝ) : ℂ) • coherenceKernel (fun _ : Fin n => 2) r +

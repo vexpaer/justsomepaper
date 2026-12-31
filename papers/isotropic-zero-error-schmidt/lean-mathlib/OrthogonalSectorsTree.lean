@@ -196,6 +196,7 @@ def checkShiftZ (l0 l1 l2 l3 h0 h1 h2 h3 q Y0 Y1 Y2 Y3 : ℤ) (a b c : Fin 8) : 
           cTN * 8 * cM * cHM * cD2 * cDY * cDY)
 
 def checkTree (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (t : CertTree) : Bool :=
+  let l3 := max l3 0
   let l2 := max l2 l3
   let l1 := max l1 l2
   let l0 := max l0 l1

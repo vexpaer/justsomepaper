@@ -471,9 +471,10 @@ theorem shared_axis_triangle_bound {h δ p z w q E : ℝ}
   have he_le : Real.sqrt (e1 ^ 2 + e2 ^ 2) ≤ (h - δ) + 5 * δ / 2 := by
     have hrhs_nn : 0 ≤ (h - δ) + 5 * δ / 2 := by linarith
     have hsq : e1 ^ 2 + e2 ^ 2 ≤ ((h - δ) + 5 * δ / 2) ^ 2 := by
+      have he1_nn : 0 ≤ e1 := by dsimp only [e1]; linarith only [hp0, hδ0]
       have h1 : e1 ≤ h + δ := by dsimp only [e1]; linarith only [hph]
       have h1sq : e1 ^ 2 ≤ (h + δ) ^ 2 := by nlinarith only [he1_nn, h1]
-      have h2sq : e2 ^ 2 ≤ (3 * δ / 2) ^ 2 := by dsimp only [e2]; nlinarith only [hE0, hEδ]
+      have h2sq : e2 ^ 2 ≤ (3 * δ / 2) ^ 2 := le_refl _
       have hid : ((h - δ) + 5 * δ / 2) ^ 2 - ((h + δ) ^ 2 + (3 * δ / 2) ^ 2) = δ * (h - δ) := by ring
       have hnn : 0 ≤ δ * (h - δ) := mul_nonneg hδ0 (sub_nonneg.mpr hδh)
       linarith only [h1sq, h2sq, hid, hnn]
@@ -585,8 +586,7 @@ theorem shared_axis_sharper_ineq {h δ p z w q R0 r T E s : ℝ}
         have hrhs_nn : 0 ≤ Real.sqrt 2 * (T * Real.sqrt (2 - s)) := by positivity
         have hsq : (Real.sqrt 3 * R0) ^ 2 ≤ (Real.sqrt 2 * (T * Real.sqrt (2 - s))) ^ 2 := by
           rw [mul_pow, mul_pow, mul_pow, hsq3, hsq2, Real.sq_sqrt (by linarith only [hs1])]
-          have hR0Z : 3 * R0 ^ 2 ≤ 2 * (2 * R0 ^ 2 - R0 * Z) := by nlinarith only [hR0_nn, hZ_lt]
-          linarith only [hR0Z, hT2_ge]
+          linarith only [h32, hT2s]
         nlinarith
       have h2 : Real.sqrt 2 * (w / Real.sqrt 2) = w := by
         have hs2_ne : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))

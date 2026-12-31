@@ -117,3 +117,7 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased local skew landscape (2026-12-31)
 [Priority](local-skew-landscape/PRIORITY.md). New uniform strict local Hessian and exact unequal-skew real-channel rank cost; standard tools and earlier matched pairs credited, priority provisional.
+
+
+## Unreleased spectral real-channel rank (2026-12-31)
+[Priority](spectral-real-channel-rank/PRIORITY.md). Exact spectral count formula and near-matched continuity; classical Fan–Pall and skew interlacing tools credited. Priority provisional.

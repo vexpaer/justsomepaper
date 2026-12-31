@@ -1,0 +1,4 @@
+finite spectrum pairs: 5776 random rational pairs: 1200; residue identities: 8400 exact assertions: 173770
+rational six-by-six example rank: 7 all old positive skew magnitudes absent from new spectrum.
+new skew characteristic polynomial: Poly(x**6 + 304940964172618/215773585503125*x**4 + 76479323042298793/163494153291015625*x**2 + 3771022215744/108464413890625, x, domain='QQ')
+total exact assertions: 173782

@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Exact Spectral Rank Formula for the Real Common-Channel Problem}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The rank-three/four dichotomy of the preceding unequal-skew cluster construction extends to arbitrary dimensions, including singular diagonal blocks. The minimum complex rank of a positive semidefinite block with prescribed Hermitian diagonal blocks and arbitrary real cross is an explicit maximum of two differences of spectral counting functions. Equal real support dimensions $r$ give $r$ plus the largest discrepancy of positive skew counts. It is thus possible for every skew mode to change while only one extra dimension is required. We give a constructive proof, a rational rank-seven example with six-dimensional diagonal supports, and a near-matched continuity result for simple skew spectra. The rank formula is exact for the core problem, not a global equiangular cardinality theorem.
+\end{abstract}
+\section{The normalized problem}
+Let $A,B$ be arbitrary Hermitian positive semidefinite matrices and consider
+\[
+ M(C)=\begin{pmatrix}A&C\\ C^T&B\end{pmatrix}\succeq0,
+ \qquad C\text{ real}.
+\]
+The real parts $R_A,R_B$ are real positive semidefinite. A real vector in $\ker R_A$ is in $\ker A$, since its quadratic form is zero; positive semidefiniteness of $M$ further forces $C^T$ to kill that vector. The analogous statement holds for $B$. Restrict to the real supports and apply invertible real congruences separately. Thus without loss one has $A=I_m+iK$, $B=I_n+iL$, with $K,L$ real skew, $\|K\|,\|L\|\le1$, and $m=\rank R_A$, $n=\rank R_B$. The cross remains arbitrary real, and rank is preserved. Let $\kappa_1,\ldots,\kappa_{\lfloor m/2\rfloor}$ and $\lambda_1,\ldots,\lambda_{\lfloor n/2\rfloor}$ be the nonnegative canonical skew magnitudes, including zero pairs; an odd additional zero is omitted. For $0\le t<1$ let
+\[
+ k(t)=\#\{j:\kappa_j>t\},\qquad l(t)=\#\{j:\lambda_j>t\}.
+\]
+\begin{theorem}
+The exact minimum of $\rank M(C)$ over real $C$ with $M(C)\succeq0$ is
+\[
+ \boxed{\max\left\{m+\max_{0\le t<1}(l(t)-k(t)),\quad
+ n+\max_{0\le t<1}(k(t)-l(t))\right\}.}
+\]
+Conjugating either prescribed diagonal block does not change the answer. In equal real support dimensions $r$ the formula reduces to
+\[
+ r+\max_{0\le t<1}|k(t)-l(t)|.
+\]
+This includes repeated, vanishing and saturated skew magnitudes, and is constructive.
+\end{theorem}
+\section{A real skew compression lemma}
+\begin{lemma}
+Write the eigenvalues of $iT$ for a real skew matrix $T$ in decreasing order $\alpha_1\ge\cdots\ge\alpha_q$. A real skew matrix of size $n\le q$ with ordered eigenvalues of its $i$-multiple $\beta_1\ge\cdots\ge\beta_n$ is an orthogonal compression of $T$ if and only if
+\[
+ \alpha_j\ge\beta_j\ge\alpha_{j+q-n}\qquad (1\le j\le n).
+\]
+\end{lemma}
+\begin{proof}
+Necessity is Hermitian Cauchy interlacing. Both lists are symmetric under negation. For codimension one put $p(z)=\prod_j(z-\alpha_j)$ and $b(z)=\prod_j(z-\beta_j)$. Interlacing gives
+\[
+ \frac{b(z)}{p(z)}=\sum_{a}\frac{w_a}{z-a},
+ \qquad w_a\ge0,\qquad \sum_a w_a=1,
+\]
+where equal factors may first be cancelled. Each remaining pole is simple, residues have nonnegative sign by interlacing, and the sum follows from the asymptotic $1/z$. Symmetry gives $w_a=w_{-a}$. Choose a real unit vector $v$ with squared projection $w_a$ onto the eigenspace of $iT$ at each $a$: for a nonzero conjugate pair choose total $2w_a$ in a corresponding real two-plane, and choose $w_0$ in the real kernel. The compression onto $v^\perp$ has characteristic polynomial $p(z)v^*(zI-iT)^{-1}v=b(z)$ by the cofactor identity.
+
+For general codimension $h=q-n>1$, choose a symmetric intermediate list $\gamma$ of length $q-1$ between the bounds
+\[
+ \max\{\alpha_{j+1},\beta_j\}\le\gamma_j\le
+ \min\{\alpha_j,\beta_{j-h+1}\},\qquad 1\le j<q,
+\]
+where absent lower/upper entries are ignored. The original inequalities ensure the intervals are nonempty. Both endpoint lists decrease and are related by negation and reversal, so their midpoints give a decreasing symmetric list, interlacing $\alpha$ and with $\beta$ interlacing it in codimension $h-1$. Apply the codimension-one argument inductively. The final real skew matrix is orthogonally similar to the prescribed one by real skew canonical form.
+\end{proof}
+This is the real-skew version of the classical Fan--Pall embedding criterion; the direct residue argument handles the reality constraint and all repeated spectra.
+
+\section{Proof of the rank formula}
+A positive semidefinite matrix of rank at most $N$ is a Gram in $\mathbb C^N$. Regard this as $\mathbb R^{2N}$ with real inner product $\Re\langle x,y\rangle$ and orthogonal complex structure $Jx=ix$. The columns representing $I_m+iK$ are a real orthonormal frame spanning $X$. A real cross is exactly the requirement that the second frame lie in
+\[
+ W=(JX)^\perp,\qquad \dim_{\mathbb R}W=2N-m.
+\]
+Its required imaginary Gram is $L$. We compute the skew spectrum of the compression of $J$ to $W$ (the sign convention for $J$ does not affect magnitudes).
+
+For each $0\le\kappa<1$ canonical pair, in a separate complex two-plane use
+\[
+ x_1=e_1,\quad x_2=i\kappa e_1+\sqrt{1-\kappa^2}e_2.
+\]
+An orthonormal real basis of the corresponding part of $W$ is
+\[
+ w_1=e_2,\quad w_2=\sqrt{1-\kappa^2}e_1+i\kappa e_2.
+\]
+The compressed skew has the same magnitude $\kappa$. A saturated pair $\kappa=1$ occupies an entire complex line, leaving nothing in $W$. Each unpaired zero uses one complex line and leaves one real direction with zero skew. If $a$ is the number of saturated pairs, the first frame spans complex dimension $m-a$; hence $N\ge m-a$. The unused $N-m+a$ complex dimensions contribute that many unit skew magnitudes. This computes the spectrum for every realization, since realizations of the same Gram in $\mathbb C^N$ are unitarily equivalent.
+
+In particular the number of eigenvalues of $iJ|_W$ (orthogonal compression) exceeding $t\in[0,1)$ is
+\[
+ N-m+a+(k(t)-a)=N-m+k(t).
+\]
+The required second skew spectrum has $l(t)$ positive eigenvalues above $t$. For symmetric eigenvalue lists, the two-sided interlacing criterion of Lemma 1 is equivalent to upper interlacing at all real thresholds, because lower interlacing follows by reversing and negating. At nonnegative thresholds it is equivalent to
+\[
+ N-m+k(t)\ge l(t).
+\]
+At a negative threshold $-u$, $0<u\le1$, count using symmetry: the upper list has $(2N-m)-\#\{\alpha\ge u\}$ eigenvalues above $-u$, the lower list has $n-\#\{\beta\ge u\}$. The inequalities are therefore equivalent, using left limits at the positive thresholds, to
+\[
+ N-n+l(t)\ge k(t).
+\]
+Thresholds outside $[-1,1]$ add only the dimension requirement $2N-m\ge n$, which already follows by adding these two inequalities. Taking $t$ close to $1$ also implies $N\ge m-a$ and $N\ge n-b$ where $b$ counts saturated second pairs. Thus all feasibility conditions are exactly the two displayed count inequalities. The lemma constructs the required second real orthonormal frame in $W$; the joint Gram gives a real cross and rank at most $N$. Conversely every feasible Gram must satisfy the inequalities. The least integer $N$ is precisely the asserted maximum; at that value the Gram has rank $N$.
+\qed
+
+\section{One extra dimension for many unequal modes}
+For equal $r$, rank $r$ holds exactly when the magnitude multisets agree. If all modes differ but are strictly interleaved, the count discrepancy is one, hence the exact rank is $r+1$, not the larger rank from treating each unequal pair in isolation. At the other extreme, if every positive magnitude of one strictly positive spectrum exceeds all magnitudes of the other, the exact extra cost is $\lfloor r/2\rfloor$. In rank three the result specializes to the earlier rank-three/four dichotomy.
+
+\begin{corollary}
+Suppose $m=n=r$, and the matched limiting spectra have distinct strictly positive pair magnitudes in $(0,1)$ (plus the single zero in odd dimension). For any two sufficiently close normalized diagonal blocks, the minimum rank is at most $r+1$ and is $r+1$ if the spectra differ. A minimum-rank real cross can be chosen approaching any given matched rank-$r$ real cross at the limit. In particular any strict real-leading-core positivity test at such a matched cross persists for sufficiently close pairs.
+\end{corollary}
+\begin{proof}
+Separated spectra give count discrepancy at most one. For distinct nearby lists choose a two-step compression of the first complement enlarged by one complex line. In even dimension $r=2k$, its top positive list is $1,\kappa_1,\dots,\kappa_k$, in decreasing order. Choose intermediate positive magnitudes $\mu_i=\max(\kappa_i,\lambda_i)$, together with a single zero and their negatives. They interlace both lists for close enough pairs by the gaps. In odd dimension use the identical positive list with two zeros. As the lists match, the first residue ratio in Lemma 1 tends to $z/(z^2-1)$, so choose the first deleted real unit vector to approach the real direction of the unused complex line (choose fixed real axes in each canonical plane for its projection). The second residue ratio tends to $1/z$, so its deleted vector can approach the remaining real direction of that complex line. Indeed the zero spectral projector of the intermediate compression is continuous (its zero multiplicity is fixed, all other magnitudes stay away from zero); in odd dimension choose the zero component along the projection of the unused line's imaginary direction, rather than the existing unpaired zero. Nonzero components have norms tending to zero. The final real frame therefore approaches the original complement frame. Diagonalizing the resulting skew on its separated two-planes and matching it to the prescribed second skew can be done continuously using spectral projectors and oriented orthonormal frames; the single zero direction also varies continuously. The choice of final frame at the limiting matching can be prescribed, so the resulting cross approaches the specified cross. For exactly equal spectra choose the matching rank-$r$ cross directly by the same continuous alignment. Strict positivity on the fixed real compression is an open condition.
+\end{proof}
+\paragraph{Exact example and scope.}
+The accompanying Python/SymPy verifier constructs two six-column real orthonormal frames in $\mathbb C^7$ with real cross. The first skew magnitudes are $3/5,5/13,7/25$, the second all nonzero with none equal to any first magnitude. It verifies rationally that the joint complex rank is seven and both diagonal blocks are positive definite (the second is a positive Gram of full rank). Exact spectral-count checks include unequal sizes, repeated extrema, zeros and unit magnitudes. This improves the common-channel rank calculation itself and gives a stability criterion for applying the earlier Walsh construction if local shapes and its real leading-core hypotheses hold. It does not settle arbitrary complex cluster realization or prove an unrestricted extremal cardinality. 
+
+\paragraph{References and provenance.}
+K.~Fan and G.~Pall, \emph{Imbedding conditions for Hermitian and normal matrices}, Canad. J. Math. 9 (1957), 298--304, DOI 10.4153/CJM-1957-036-1. K.~Hassani Monfared and S.~Mallik, \emph{Construction of real skew-symmetric matrices from interlaced spectral data, and graph}, Linear Algebra Appl. 471 (2015), 241--263, DOI 10.1016/j.laa.2015.01.001. Prior manuscript \emph{The Local Skew Landscape and Exact Rank Cost of Unequal-Skew Complex Clusters} provides the rank-three application. Standard spectral embedding and canonical forms are credited, and priority for the exact real-cross rank formula is provisional; no exhaustive global novelty claim. AI-assisted research, no Lean formalization or external review.
+\end{document}

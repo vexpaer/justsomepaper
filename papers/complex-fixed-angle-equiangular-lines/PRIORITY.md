@@ -75,3 +75,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased almost-regular sign continuation (2026-12-31)
 [Almost-regular phase minimizers](almost-regular-phase-minimizers/) proves exact integer sign imbalance for the nonlinear objective by a joint feasible directed-path reflection and uniform multiplier asymptotics. Classical tournament Perron extremality and almost-regularity (Kirkland, Drury) and preceding divergence metric credited; the nonlinear cubic-corrected cost differs from the Perron problem. Targeted literature searches found no equivalent nonlinear theorem; priority provisional.
+
+## Unreleased fourth-order phase cost and cycle geometry (2026-12-31)
+[Fourth-order phase minimizers](fourth-order-phase-cycle-geometry/) gives the metric second correction, higher-order nonlinear cost and geometric orientation constraints. Credits prior incidence rigidity and classical tournament Perron extremality and cycle switches. Targeted fresh literature check found no equivalent nonlinear theorem; priority provisional.

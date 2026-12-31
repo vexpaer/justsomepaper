@@ -1,0 +1,114 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Fourth-Order Discrete Phase Cost and Directed-Cycle Geometry of Even-Cluster Minimizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We strengthen the preceding almost-regularity and cubic-correction theorem for even-cluster phase minima. An explicit second correction constructed by a metric projection gives a uniform $O(n^{-4})$ surrogate for the nonlinear optimum, and a quartic discrete expansion with $O(n^{-3})$ error. For sufficiently large even orders, a given sign tournament supports at most one global minimizing circulation. Moreover each bounded-length directed cycle in any minimizing tournament has nonnegative oriented area, up to $O(n^{-1})$, in a canonical two-coordinate multiplier embedding. The exact finite optimizing sign class remains open.
+\end{abstract}
+
+\section{Notation}
+Use the circulation normalization of the preceding three supplements: $N=n(n-1)/2$, signed and unsigned incidence $D,A$, $M=2I-A^TA/n$, $P=I-J_N/N$ and $P_n=I-J_n/n$. For $Dx=0,\|x\|^2=N$ minimize $h(f)=f^TMf$ with $f=x^{\circ2}-\one_N$. The even phase gap is $\Delta_n=(2/(n-1))^2\min h(f)/(8n)$. We use the earlier theorem that for every global minimizer at sufficiently large even $n$, $x=s\circ(1+e)$ has all signs nonzero, $d=D_s\one_N=S\one_n$ has $d_i=\pm1$, and $e-y=O_\infty(n^{-2})$, where $D_s=D\diag(s)$, $C=D_sP$, $K=\diag(d)+S$,
+\[
+ B=\tfrac12P+\frac{A^TP_n A}{2(n+2)},\qquad
+ G=CBC^T=\frac n2P_n-\frac{dd^T}{2N}+\frac{KP_nK^T}{2(n+2)},\qquad
+ \lambda=G^\dagger d,\quad y=-BC^T\lambda.
+\]
+Here $B$ inverts $M$ on $E_0=\one_N^\perp$ and is zero on constants; $G^\dagger$ inverts $G$ on $\one_n^\perp$. For every almost-regular sign matrix these definitions give $Py=y$, $D_sy=-d$, $\|y\|_\infty=O(n^{-1})$, $\|y\|=O(1)$. All asymptotic constants below are uniform over all such signs, except the explicitly fixed cycle-length bound.
+
+Let $W=\ker D_s\cap E_0$. Define
+\[
+ L=B-BC^TG^\dagger CB,\qquad
+ \ell=MP(y^{\circ2})+2\diag(y)My,\qquad z_0=-\tfrac12L\ell.
+\tag{1}
+\]
+The symmetric $L$ has range $W$ and acts as the inverse of the restriction of the $M$ quadratic form to $W$: for $w\in W$, $LMw=w$. Also $LMy=0$ and $L\one_N=0$. This follows directly by applying $C$ and using $CBMy=D_sy=-d$; equivalently $My=-C^T\lambda$. The maximum-row-sum norms of $B,L$ are bounded uniformly: $\|C\|_\infty=O(n)$, $\|C^T\|_\infty=O(1)$ and $\|G^\dagger\|_\infty=O(n^{-1})$ by the preceding uniform inverse argument. Thus $z_0=O_\infty(n^{-2})$, $\|z_0\|=O(n^{-1})$.
+
+\begin{theorem}
+For any mean-zero $q$ define
+\[
+ \mathcal F(q)=\frac{4h(q)+4\langle Mq,Pq^{\circ2}\rangle+h(Pq^{\circ2})}
+ {(1+\|q\|^2/N)^2},\qquad
+ \Psi(S)=\mathcal F(y+z_0).
+\]
+Writing $\mathcal S_n$ for all almost-regular skew sign matrices of order $n$, the global minimum satisfies
+\[
+ \min h(f)=\min_{S\in\mathcal S_n}\Psi(S)+O(n^{-4}).\tag{2}
+\]
+For every global minimizer with sign $S$, the unique normalized affine coordinate $q=y+z$ defined below satisfies $z-z_0=O_\infty(n^{-3})$. In particular at most one global minimizer has any given sign matrix for sufficiently large even $n$.
+
+The explicit quartic cost is
+\[
+ \begin{split}
+ \Psi(S)={}&4d^TG^\dagger d+4\langle My,y^{\circ2}\rangle
+ +h(Py^{\circ2})-\frac{8h(y)\|y\|^2}{N}
+ -\langle\ell,L\ell\rangle+O(n^{-3}).
+ \end{split}\tag{3}
+\]
+Finally, for a minimizing sign matrix set $u=n\lambda$ and $v=K^T\lambda$. Every directed simple cycle $i_1\to i_2\to\cdots\to i_k\to i_1$ of any fixed bounded length satisfies
+\[
+ \sum_{a=1}^k(u_{i_a}v_{i_{a+1}}-u_{i_{a+1}}v_{i_a})\ge-O_k(n^{-1}).
+ \tag{4}
+\]
+Moreover there are uniformly bounded vertex potentials $\phi_i$ with\[u_iv_j-u_jv_i+\phi_i-\phi_j\ge-o(1)\quad\text{on every arrow }i\to j,\tag{5a}\] uniformly over minimizing signs. These are oriented-area and approximate potential constraints, not an assertion that the finite minimizing sign matrix is Brualdi--Li.
+\end{theorem}
+
+\section{Exact affine coordinates and second correction}
+For $q=y+z$ with $z\in W$, set $r=(1+\|q\|^2/N)^{-1/2}$, $x=s\circ r(1+q)$. This is exactly feasible, since $D_s(1+y+z)=0$ and $q\perp\one_N$; signs equal $s$ if $1+q>0$. Conversely every global minimizer with sign $S$ has $r=1+\bar e>0$ and $q=(1+e)/r-1$, hence $q\in y+W$. The prior rigidity and sphere identity give $z=O_\infty(n^{-2})$ and $\|z\|=O(n^{-1})$. Its deviation $f=r^2(2q+Pq^{\circ2})$ proves the exact objective formula $h(f)=\mathcal F(q)$.
+
+Let $H(q)$ be the numerator in $\mathcal F$. For mean-zero variations its derivative is represented by
+\[
+ \nabla H=8Mq+4MPq^{\circ2}+8\diag(q)Mq+4\diag(q)MPq^{\circ2}.
+\]
+Constants in this gradient are immaterial on $W$. At the minimum the directional derivative of $\mathcal F$ vanishes on $W$: all coordinates of $1+q$ are positive. Applying $L$ to the derivative and cancelling the positive scale gives
+\[
+ 0=L\left(\nabla H-\frac{4H q}{N(1+\|q\|^2/N)}\right)=8z+4L\ell+O_\infty(n^{-3}).
+\]
+Indeed $\|q\|=O(1)$, $q, Mq=O_\infty(n^{-1})$, $q-y=O_\infty(n^{-2})$, and $M,P,L$ have bounded maximum-row-sum norms. The displayed remainder follows entrywise, including the quartic derivative and the normalization derivative. This proves the improved coordinate estimate.
+
+On the convex segment between $y+z$ and $y+z_0$ (and any pair of optimal coordinates with the same signs), $\mathcal F$ has Hessian restricted to $W$ equal to $8M|_W+O(n^{-1})$ in operator norm. To see the bound, every derivative of the cubic beyond $8M$ involves $\diag(q)$ or $\diag(Mq)$ and bounded fixed operators; the quartic Hessian contains two such small factors or $MPq^2=O_\infty(n^{-2})$. The normalization factor differs from one by $O(n^{-2})$, with first and second derivative operator norms $O(n^{-2})$ on the segment since $\|q\|=O(1)$ and $N=\Theta(n^2)$. Thus the Hessian is bounded above and is positive definite on $W$ for sufficiently large $n$, since $M\ge I$ on $E_0$. Strict convexity proves uniqueness; stationarity and $\|z-z_0\|=O(n^{-2})$ give $|\mathcal F(y+z)-\Psi(S)|=O(n^{-4})$. For every almost-regular $S$, $y+z_0$ yields a feasible positive-sign trial, giving the other bound in (2).
+
+To get (3), expand at $y$: $\langle My,z\rangle=0$, and the linear part of the cubic is $4\langle\ell,z\rangle$. The remaining cubic variation is $O(n^{-3})$ using $\|z\|=O(n^{-1})$, $y,z=O_\infty(n^{-1}),O_\infty(n^{-2})$. The quartic term changes only by $O(n^{-3})$ because $\|P(q^2-y^2)\|=O(n^{-2})$ and $\|Py^2\|=O(n^{-1})$. The leading normalization correction is $-8h(y)\|y\|^2/N$ up to $O(n^{-3})$. At $z=z_0$, the expression $4h(z)+4\langle\ell,z\rangle$ equals $-\langle\ell,L\ell\rangle$, using $LML=L$. These estimates are uniform over all almost-regular signs.
+
+\section{Directed-cycle reversal}
+Reverse a directed cycle of fixed length $k$; denote changes with primes and $E=S'-S$. The scores $d$ are unchanged. Both signs are almost regular; $E\one=E^T\one=0$, $K'=K+E$, and
+\[
+ \delta G=\frac{EK^T+KE^T+EE^T}{2(n+2)}.
+\]
+Its product $\delta G\lambda$ has size $O_k(n^{-1})$ on the at most $k$ affected vertices and $O_k(n^{-2})$ elsewhere, by $\|\lambda\|_\infty=O(n^{-1})$, $\|K^T\lambda\|_\infty=O(1)$. Consequently its Euclidean norm is $O_k(n^{-1})$. Exact resolvent subtraction gives
+\[
+ d^T(G'^\dagger-G^\dagger)d
+ =-\lambda^T\delta G\lambda+\lambda^T\delta G G'^\dagger\delta G\lambda
+ =-\frac{\langle E^T\lambda,K^T\lambda\rangle}{n+2}+O_k(n^{-3}).
+ \tag{5}
+\]
+
+We verify that the remaining terms of (3) change only by $O_k(n^{-3})$. The off-diagonal entries of $G^\dagger$ are $O(n^{-2})$ and diagonal $O(n^{-1})$: $G_0=2G/n+J_n/n=I+T$ has all entries of $T$ of order $O(n^{-1})$, and $G_0^{-1}=I-T+TG_0^{-1}T$ with bounded spectral inverse. The last term is entrywise $O(n^{-1})$ by row Euclidean norms $O(n^{-1/2})$. Thus $\lambda'-\lambda=-G'^\dagger\delta G\lambda$ is $O_k(n^{-2})$ on affected vertices and $O_k(n^{-3})$ elsewhere. The difference of $D_s^T\lambda$ after reversal is $O_k(n^{-1})$ on flipped edges, $O_k(n^{-2})$ on the other incident edges, $O_k(n^{-3})$ elsewhere. $P$ and $B$ have bounded $\ell_1,\ell_2$ norms, so
+\[
+ \|y'-y\|_1=O_k(n^{-1}),\qquad \|y'-y\|_2=O_k(n^{-1}).
+\]
+In particular the cubic difference is $O_k(n^{-3})$ by the uniform $\ell_\infty$ bounds on $y,My$ and the $\ell_1$ bound; the squared-deviation quartic difference is $O_k(n^{-3})$ by the $\ell_2$ bound, and the normalization term has the same bound. Also $\|\ell'-\ell\|=O_k(n^{-2})$, $\|\ell\|=O(n^{-1})$.
+
+For the last quadratic correction use $\ell^TL\ell=\ell^TB\ell-(CB\ell)^TG^\dagger(CB\ell)$. Changing $\ell$ to $\ell'$ costs $O_k(n^{-3})$ by the bounded operator norm of $L$. At fixed $\ell$, $C'-C=\delta C$ has only the $k$ flipped columns (because $\delta D_s\one=0$). Thus $\delta C B\ell=O_\infty(n^{-2})$ supported on affected vertices, and $\gamma=G^\dagger CB\ell$ is $O_\infty(n^{-2})$. Changing $CB\ell$ to $C'B\ell$ costs $O_k(n^{-4})$ by the same uniform inverse bounds. For the inverse difference,
+$\gamma^T\delta G\gamma=2\langle BC^T\gamma,\delta C^T\gamma\rangle+\langle B\delta C^T\gamma,\delta C^T\gamma\rangle=O_k(n^{-4})$, since $\delta C^T\gamma$ is supported on the flipped columns. Also $\|\delta G\gamma\|=O_k(n^{-3/2})$: the term $\delta C BC^T\gamma$ is supported on the cycle with entries $O_k(n^{-2})$, and $\|C\|=O(\sqrt n)$ bounds the other term. Exact inverse subtraction gives an additional $O_k(n^{-4})$. Hence this correction also changes by $O_k(n^{-3})$.
+
+Since the original sign is globally minimizing, (2) and its sign-specific estimate imply $0\le\Psi(S')-\Psi(S)+O(n^{-4})$. Combining (3),(5) and the preceding variation bounds yields $\langle E^T\lambda,K^T\lambda\rangle\le O_k(n^{-2})$. Along cycle arrows, $E_{ij}=-2$, $E_{ji}=2$, so this pairing equals $-2\sum_{i\to j}(\lambda_i v_j-\lambda_j v_i)$; multiplying by $n/2$ proves (4).
+
+\section{Global approximate potential}
+All $u_i,v_i$ are uniformly bounded. Put $w_{ij}=u_i v_j-u_jv_i$ on arrows and let $B_*$ be an absolute bound for $|w_{ij}|$. The earlier rigidity theorem gives directed diameter at most three. Fix $T\ge1$. Any directed walk of length at most $T$ can be closed by a return walk of length at most three. Decompose the closed walk into simple directed cycles of length at most $T+3$. Applying (4), its total weight is at least $-O_T(n^{-1})$, hence the original walk weighs at least $-3B_*-O_T(n^{-1})$.
+
+Let $p_t(j)$ be the least weight of any directed walk of length at most $t$ ending at $j$, allowed to start anywhere, including the empty walk of weight zero. Hence $-3B_*-O_T(n^{-1})\le p_t(j)\le0$, and every arrow satisfies $p_{t+1}(j)\le p_t(i)+w_{ij}$. Average over $t=0,\ldots,T-1$ to obtain, for $\phi_j=T^{-1}\sum_{t=0}^{T-1}p_t(j)$,
+\[
+ \phi_j-\phi_i\le w_{ij}+\frac{p_0(j)-p_T(j)}T
+ \le w_{ij}+\frac{3B_*+O_T(n^{-1})}T.
+\]
+For any desired accuracy choose $T$ fixed and sufficiently large, then $n$ sufficiently large uniformly over minimizing signs. Equivalently choose a sufficiently slowly growing $T=T(n)$; the potentials remain bounded and the error tends to zero, proving (5a). In particular whenever the signed margin of a pair is separated from zero, its sign determines the possible orientation asymptotically. This does not yet classify the near-zero pairs or the minimizing tournament.
+
+\paragraph{Scope.}
+The expansion is a uniform discrete surrogate, not an exact finite-order formula. Classical tournament Perron results (Drury 2012, Kirkland 1996), the prior incidence-metric divergence theorem and almost-regularity proof are credited; the second-order metric correction and directed-cycle area condition concern the nonlinear phase objective. Targeted literature screening is provisional. AI-assisted research and drafting, no Lean or external peer review.
+\end{document}

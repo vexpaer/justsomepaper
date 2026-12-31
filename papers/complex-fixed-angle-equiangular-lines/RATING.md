@@ -82,3 +82,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Entrywise rigidity
 
 ## Reassessment after almost-regular sign continuation (2026-12-31)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Exact sign balance and cubic cost](almost-regular-phase-minimizers/AUDIT.md) strengthens the structural theorem to exact integer imbalance ±1 at sufficiently large even orders and obtains a uniform cubic-corrected discrete minimum with O(n⁻²) error. No additional O admission, score increase, Lean, release or external review. Finite exact optimizers remain open.
+
+## Reassessment after fourth-order phase cost and cycle geometry (2026-12-31)
+O/90 retained (23/24/18/14/6/5), same project. [Fourth-order audit](fourth-order-phase-cycle-geometry/AUDIT.md) gives explicit metric correction, uniqueness per minimizing sign class, O(n⁻⁴) discrete surrogate, and necessary cycle area/global approximate potential conditions. No additional O admission, score increase, Lean, release or external review. Finite exact optimizers remain open.

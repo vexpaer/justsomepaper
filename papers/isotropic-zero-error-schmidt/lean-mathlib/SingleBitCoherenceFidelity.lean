@@ -47,6 +47,12 @@ private lemma sbc_hsInner_cs (X Y : M4) : ‖hsInner X Y‖ ^ 2 ≤ hsNormSq X *
 
 /-! ## Section 5: Finite Fidelity Gap, Threshold Table, and Corollary 2 -/
 
+private lemma sbc_hsNormSq_smul (ζ : ℂ) (X : M4) (hζ : ‖ζ‖ = 1) :
+    hsNormSq (ζ • X) = hsNormSq X := by
+  unfold hsNormSq
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+  rw [Matrix.smul_apply, smul_eq_mul, norm_mul, hζ, one_mul]
+
 /-- **Pure-state Bell-statistic perturbation bound (Section 3)**:
 For any unit-Frobenius matrix `X` (`hsNormSq X = 1`), any rank-5 orthogonal projector `P` with
 `P * X = X`, and any real sector weights `c : Fin 5 → ℝ` with `m ≤ c k ≤ m + R` (`R ≥ 0`):
@@ -103,12 +109,8 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
           _ = (‖X.trace‖ : ℂ) / (Real.sqrt 5 : ℂ) := by
               rw [Complex.ofReal_pow]; field_simp [hne]
   let v : M4 := ζ • X
-  have hv_norm : hsNormSq v = 1 := by
-    rw [← hX1]
-    unfold hsNormSq
-    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-    change ‖(ζ • X) x y‖ ^ 2 = ‖X x y‖ ^ 2
-    rw [Matrix.smul_apply, smul_eq_mul, norm_mul, hζ_norm, one_mul]
+  have hv_norm : hsNormSq v = 1 :=
+    (sbc_hsNormSq_smul ζ X hζ_norm).trans hX1
   have hp_v : ∀ k : ℕ, p_bell k v = p_bell k X := fun k => by
     unfold p_bell A_sec v
     congr 1
@@ -308,20 +310,28 @@ theorem g_sbc_lipschitz_3520 (F f : ℝ) (hF0 : 0 ≤ F) (hFf : F ≤ f) (hf1 : 
     dsimp only [a, b]; ring
   rw [hdiff]
   refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+  have hf0 : 0 ≤ f := by linarith
+  have h1mf : 0 ≤ 1 - f := by linarith
   have h1 : (f ^ 2 + f * F + F ^ 2) * (1 - f) ≤ 3 := by
     have hf2 : f ^ 2 ≤ 1 := by nlinarith
     have hfF : f * F ≤ 1 := by nlinarith
     have hF2 : F ^ 2 ≤ 1 := by nlinarith
-    nlinarith
+    calc (f ^ 2 + f * F + F ^ 2) * (1 - f)
+        ≤ 3 * 1 := mul_le_mul (by linarith) (by linarith) h1mf (by norm_num)
+      _ = 3 := mul_one 3
   have h2 : f * (a ^ 2 + a * b + b ^ 2) ≤ 3 := by
     have ha2 : a ^ 2 ≤ 1 := by nlinarith
     have hab : a * b ≤ 1 := by nlinarith
     have hb2 : b ^ 2 ≤ 1 := by nlinarith
-    nlinarith
+    calc f * (a ^ 2 + a * b + b ^ 2)
+        ≤ 1 * 3 := mul_le_mul hf1 (by linarith) (by positivity) (by norm_num)
+      _ = 3 := one_mul 3
   have h3 : (a + b) * (a ^ 2 + b ^ 2) ≤ 4 := by
     have ha2 : a ^ 2 ≤ 1 := by nlinarith
     have hb2 : b ^ 2 ≤ 1 := by nlinarith
-    nlinarith
+    calc (a + b) * (a ^ 2 + b ^ 2)
+        ≤ 2 * 2 := mul_le_mul (by linarith) (by linarith) (by positivity) (by norm_num)
+      _ = 4 := by norm_num
   have h4 : 0 ≤ F ^ 3 := by positivity
   have h5 : 0 ≤ a ^ 3 := by positivity
   linarith

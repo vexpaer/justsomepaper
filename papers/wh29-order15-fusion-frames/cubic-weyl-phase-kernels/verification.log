@@ -1,0 +1,7 @@
+PASS exact Sturm 24 100000000 61839417
+PASS exact Sturm 32 100000000 61800630
+PASS exact Sturm 48 100000000 61767010
+PASS exact Sturm 64 100000000 61755422
+4819 1644 [704, 705, 707, 708, 708] 708 936 covered 3883
+min residual (1.6176470588235294, 34, 55, 21)
+PASS exact cyclotomic sums 432 independent divisor census 4819 1644 708 [704, 705, 707, 708, 708]

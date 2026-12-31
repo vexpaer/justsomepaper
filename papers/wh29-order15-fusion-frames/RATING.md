@@ -158,3 +158,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 31 reassessment: universal odd-twin solvability
 
 [Audit](universal-odd-twin-solvability/AUDIT.md): global odd-twin solvability and stronger regular order-three parity exclusion with 18,723 original and 146,201 independent checks. Provisional E/89 retained (22/24/13/18/7/5); general cyclicity and SIC existence not established, no Lean.
+
+## December 31 reassessment: cubic Weyl-phase constraints
+
+[Audit](cubic-weyl-phase-kernels/AUDIT.md). R403 and dot: all nontrivial canonical order-three eigenphases eliminated in qualifying unramified mixed splits, signed trivial-phase asymptotic threshold 1.619291 with explicit finite correction, 3,883/4,819 cleared; 936 residual. No general cyclicity/SIC existence or Lean; E/89 retained.

@@ -1,0 +1,9 @@
+# Independent audit, December 31, 2026
+
+Owner-supplied Gemini1 R403 original Python replay: 2,470 assertions, output SHA-256 1c5150ef0aa8c4ae6533aededa6b851be100e7adb230c2c8d7c026912d3d51b2. The original was checked against the private source's MD5, and the replay matches its reported digest. The original verifier is preserved to reproduce its narrower unsigned census.
+
+The nontrivial-phase proof follows from the cubic Weyl coefficients of parity times the inverse Weil lift. The degree-eight polynomial is even, with exact squared-factor certificate for P4(x)-x^3; the trigonometric constants and all-m slope and cutoff are verified using pure integers. Rank-screen and ramified prerequisites are explicitly stated.
+
+Correction: the original trivial-phase proof wrote a fixed negative multiplier for both signs of the Weil trace. Choose the multiplier eta_X b/L instead; it gives the intended absolute test weight for either sign. Use signed Gauss sums X gcd(k,X) eta_(X/gcd(k,X)), rather than triangle bounds. Exact degree-24,32,48,64 polynomial coefficients were proposed by LP but positivity was proved by exact Sturm root counts and positive endpoint values. Independent cyclotomic reductions: 432 exact checks; independent enumeration using divisors of m-1 and m+1 confirms 4,819 qualifying splits, 1,644 unramified eligible candidates, and five signed majorant counts 704,705,707,708,708 (union 708). This increases prior original R403 3,878/4,819 to 3,883/4,819. The smallest surviving ratio is 55/34, so do not say all finite residual ratios exceed the asymptotic threshold. All scope is conditional on existence of the fiducial, not existence claimed.
+
+No Lean proof. The numerical LP used for proposing coefficients is not a proof; the exact polynomial certificate is. The proposed future PSD duals are not certified here.

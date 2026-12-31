@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Cubic Weyl-phase constraints for near-balanced odd-twin SIC kernels}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+For the qualifying mixed odd-twin splits of the previously established passive-kernel reduction, we exclude both nontrivial order-three eigenphases without a dimension cutoff. A projected cubic Weyl-phase identity also improves the exact trivial-phase exclusion past $\pi/2$. The signed Gauss-sum test and rational degree-64 majorant certify an asymptotic threshold of $1.619291$, with explicit finite correction. Among the $4,819$ qualifying splits through $m=20,000$, $3,883$ are parity-only and $936$ remain possible order-three cases. This does not prove general SIC existence or odd-order cyclicity; not Lean-formalized.
+\end{abstract}
+
+Let $d=m^2-1=XY$, $m\ge4$ even, $(X,Y)=1$. Use the qualifying regime and passive-kernel reduction in the parent results \texttt{mixed-split-kernel-order-three} and \texttt{ramified-order-three-phase-sums} (fixed commit \texttt{1234645c}). Thus $m+3\le X<3(m-1)$, $(D_\pm+\delta_\pm)(X+Y)<2m^2$ where $D_\pm=(X\pm1)/2$, $\delta_\pm=D_\pm\bmod2$, and $X<\sqrt3m$. The ramified cases are already excluded. The parent rank screen also excludes order three if $\lceil m^2/(X+Y)\rceil>\lfloor(X+2)/3\rfloor$. In the remaining cases $3\nmid X$, suppose there is a hypothetical order-three generator $F$ faithfully acting on each prime-power factor of $X$, passive on $Y$. The reduced state $\rho$ is supported on the $\omega^r$ eigenspace of its canonical linear Weil lift $U$ and obeys $|\operatorname{Tr}(\rho D_u)|=1/m$ for $u\ne0$, with $\omega=e^{2\pi i/3}$. Write $\eta_n=(-3/n)$ for odd $n$ prime to 3 (including $\eta_1=1$).
+
+Since $F^2+F+I=0$, the Weyl trace formula gives $\operatorname{Tr}(D_uU)=\eta_X\zeta_X^{Q(u)}$, where $Q(u)=\pm\omega_s(u,Fu)/6$ is a nondegenerate binary quadratic form of discriminant square class $-3$ ($\omega_s$ denotes the symplectic form). All phases use a consistent Weyl convention. For $k\ge1$, $g=(k,X)$, the signed sum is
+\[
+\sum_u\zeta_X^{kQ(u)}=Xg\eta_{X/g}.
+\]
+Indeed reduce modulo $X/g$ (each vector has $g^2$ lifts); a unit scaling of a nondegenerate binary form does not change its quadratic Gauss sign. Local prime-power Gauss sums and CRT give the stated sign. The parity $P=X^{-1}\sum D_u^\dagger$ has $\operatorname{Tr}(PU^\dagger)=1$ by the same sum. Since $-F^{-1}=I+F$, its Weyl quadratic form is $3Q$, so comparison of Weyl coefficients gives
+\[
+ X^{-1}\sum_u\operatorname{Tr}(D_uU)^3D_u^\dagger=\eta_X PU^\dagger .
+\]
+Set $e^{i\theta_u}=\omega^{-r}\operatorname{Tr}(D_uU)$, and let $T_j,S_j$ be the Weyl expansions with coefficients $\cos(j\theta_u),\sin(j\theta_u)$ respectively. They are Hermitian since $\theta_{-u}=\theta_u$. On the support of $\rho$, $T_1=I,S_1=0$ in compression. The cubic identity gives compressed $T_3=\eta_X\cos(2\pi r/3)P$, $S_3=-\eta_X\sin(2\pi r/3)P$.
+
+\begin{theorem}
+In the qualifying regime, $r=1,2$ are impossible for all $m$.
+\end{theorem}
+For $\sigma=1$ when $r=1$ and $-1$ when $r=2$, the compression of $\sqrt3T_3-\sigma S_3$ is zero. Combine it with $T_1-\sigma\tan(\pi/18)S_1$ and coefficient $1/(6\cos(\pi/18))$ to get a unit-expectation observable with weight $f(\theta)=4\cos^3(\theta+\sigma\pi/18)/(3\cos(\pi/18))$. At $u=0$, $|\cos(\theta_0+\sigma\pi/18)|=\sin(\pi/9)<7/20$, hence $f(\theta_0)<1/16$ using $\cos(\pi/18)>1231/1250$. Consequently
+\[
+m(X-1/16)<\frac4{3\cos(\pi/18)}\sum_u |\cos(\theta_u+\sigma\pi/18)|^3.
+\]
+The exact even majorant $P_4(x)=2508x^2/10985+44335x^4/35152-340625x^6/474552+1953125x^8/8541936$ majorizes $|x|^3$: factor $P_4(x)-x^3$ as $x^2(x-3/5)^2(x-24/25)^2$ times a positive quadratic, as checked exactly in the accompanying R403 verifier. Its Fourier frequencies $2,4,6,8$ are prime to $X$. The constant coefficient $a_0$ and sum of absolute nonconstant coefficients $a_*$ satisfy
+\[
+ \frac{X-1/16}{\sqrt3}>\frac{4}{3(1231/1250)}(a_0 X+a_*)\quad(X\ge1900).
+\]
+The verifier checks positive slope and the endpoint by integer squares. Since $m>X/\sqrt3$, this contradicts the preceding inequality (after division by $X$). For $X<1900$, $m<1897$; the complete exact divisor census in the verifier proves the same contradiction in every eligible split. \qed
+
+\begin{theorem}
+For $r=0$ let $L>0,b\in\mathbb Z$ and (using $T_j(x)$ for Chebyshev polynomials) $P_*(x)=L^{-1}\sum_{j=0}^n c_jT_j(x)>|x+(b/L)(1-T_3(x))|$ on $[-1,1]$. The order-three kernel is excluded if
+\[
+ Lm(X-\eta_X)>c_0X^2+\sum_{j=1}^n c_j X(j,X)\eta_{X/(j,X)}-L .
+\]
+\end{theorem}
+The zero compression $P-\eta_X T_3$ permits the observable $T_1+\eta_X(b/L)(P-\eta_XT_3)$. In particular the sign of its multiplier depends on $\eta_X$. Its weight is $\eta_X[x+(b/L)(1-T_3(x))]$ with $x=\cos(2\pi Q(u)/X)$; at zero its value is $\eta_X$. The SIC Weyl modulus condition bounds the other terms by their absolute weights divided by $m$. Apply the majorant, subtract the exact zero contribution 1, and use the signed quadratic sums. This gives the claimed contradiction. \qed
+
+The integer coefficient files include the original degree-16 majorant and newly optimized degree $24,32,48,64$ majorants. Optimization only proposed coefficients; exact polynomial Sturm certificates prove the strict majorization globally. The degree-64 constant is $61,755,422$ with $L=10^8$, giving $L/c_0=1.619291\ldots$ with the explicit finite correction above. The signed union test clears $708/1,644$ unramified candidates, where the prior R403 unsigned test cleared $703$. The total coverage is $3,883/4,819$; 936 remain. See audit and verifier for exact comparisons.
+
+\paragraph{Scope and provenance.} Gemini1 Round 403 provided the cubic identity, nontrivial-phase proof and first degree-16 majorant. Dot independently checked the proofs, corrected the sign of the trivial-phase multiplier, used signed divisor sums and improved the majorant. Standard Weil trace identities are not claimed new. See Bos and Waldron, J. Phys. A 52 (2019), 105301, and Appleby, J. Math. Phys. 46 (2005), 052107. This is a new application to the parent mixed-split kernel restrictions, not a general SIC solution. AI-assisted research and writing; no Lean badge.
+\end{document}

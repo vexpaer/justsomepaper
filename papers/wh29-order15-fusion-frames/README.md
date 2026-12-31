@@ -234,3 +234,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Universal odd-twin solvability (R402 + dot)
 
 [Paper](universal-odd-twin-solvability/paper.pdf) · [Audit](universal-odd-twin-solvability/AUDIT.md). Every faithful symplectic WH-SIC stabilizer in all odd twin dimensions d=m²−1 (even m≥4) is solvable. Stronger exclusion of locally regular coprime-to-six order-three stabilizers with real local overlaps. Original 18,723 and independent 146,201 exact checks. Parent E/89; no general cyclicity, SIC existence or Lean.
+
+## December 31 — Cubic Weyl-phase constraints (R403 + dot)
+
+[Paper](cubic-weyl-phase-kernels/paper.pdf) · [Audit](cubic-weyl-phase-kernels/AUDIT.md). R403 and dot: all nontrivial canonical order-three eigenphases eliminated in qualifying unramified mixed splits, signed trivial-phase asymptotic threshold 1.619291 with explicit finite correction, 3,883/4,819 cleared; 936 residual. No general cyclicity/SIC existence or Lean; E/89 retained.

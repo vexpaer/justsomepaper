@@ -62,3 +62,5 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 [R400 ramified kernels and exact phase sums](ramified-order-three-phase-sums/PRIORITY.md): scope-specific exclusion and exact signed Gauss/Ramanujan phase formula, with standard classification and existing kernel theorem credited. Targeted priority provisional.
 
 [R402 universal solvability](universal-odd-twin-solvability/PRIORITY.md): global odd-twin result and regular coprime-to-six parity obstruction, standard Weil and Ramanujan tools and old binary reduction credited. Priority provisional.
+
+[R403 cubic Weyl-phase constraints](cubic-weyl-phase-kernels/PRIORITY.md): correction of the sign in the trivial-phase majorant, signed divisor sums, and new rational degree-64 certificate. Standard metaplectic phase identities credited. Targeted scope-specific priority provisional.

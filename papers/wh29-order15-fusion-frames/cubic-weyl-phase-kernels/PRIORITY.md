@@ -1,0 +1,5 @@
+# Scope-specific priority
+
+Origin: Gemini1 R403, independently corrected and extended by dot; fixed parent baseline 1234645c (ramified phase sums), with a54d9813 mixed-split kernel reduction. Standard metaplectic quadratic phase identities and Gauss sums are credited, not claimed first. The incremental claim is the projected cubic identity applied to this SIC kernel: universal exclusion of nontrivial eigenphases on qualifying unramified splits and stronger trivial-eigenphase thresholds. The signed phase identity itself is a standard consequence of Gauss sums and was also used in R400.
+
+Targeted literature screen: [Bos–Waldron 2019](https://doi.org/10.1088/1751-8121/aafff3) studies canonical order-three Clifford elements and conjugacy; [SIC Question: History and State of Play](https://www.mdpi.com/2075-1680/6/3/21) addresses general SIC existence; [SICs: Some Explanations](https://doi.org/10.1007/s10701-020-00341-9) describes twin-dimension parity structure. None of the examined statements supplies the scoped passive-kernel exclusion and threshold above. Priority remains provisional, not an exhaustive global search. No general SIC existence or cyclicity claim.

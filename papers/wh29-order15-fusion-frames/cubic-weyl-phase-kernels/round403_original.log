@@ -1,0 +1,17 @@
+ROUND 403 PURE-INTEGER VERIFICATION: ALL PASS
+Total assertions passed: 2470
+Total qualifying splits (4 <= m <= 20,000): 4819
+Unramified (3 nmid X) C3-eligible splits: 1644
+Theorem 2 (r in {1,2}) eliminated: 1644 / 1644 (100% + ALL m >= 4 via X >= 1900)
+Theorem 3 (r = 0, deg-16 Sturm) total eliminated: 703 / 1644
+Theorem 3 newly eliminated STRICTLY ABOVE pi/2: 196 / 1137
+Total residual remaining after R403 (all r=0, X/m > 1.613): 941
+First 8 newly eliminated splits above pi/2 (m, X, Y, eta_X, int_margin):
+  m=496, X=781, Y=315, eta_X=+1, margin=812895039
+  m=804, X=1265, Y=511, eta_X=-1, margin=2471637155
+  m=958, X=1507, Y=609, eta_X=+1, margin=3372897099
+  m=1220, X=1961, Y=759, eta_X=-1, margin=830646559
+  m=1266, X=1991, Y=805, eta_X=-1, margin=6298698459
+  m=1592, X=2537, Y=999, eta_X=-1, margin=4870019359
+  m=1728, X=2717, Y=1099, eta_X=-1, margin=11848835271
+  m=1882, X=2959, Y=1197, eta_X=+1, margin=13708941147

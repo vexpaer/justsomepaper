@@ -633,7 +633,7 @@ theorem gramMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) :
         ∑ j : Fin 5, ((evalTree X (a + x)).get j : ℝ) * ((evalTree X a).get j : ℝ) := by
       simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
     rw [hP, sq]
-  simp_rw [hterm, ← Finset.mul_sum]
+  simp_rw [gramWeightTerm, hterm, ← Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -659,6 +659,7 @@ theorem gramMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (U : Finset (Fin
     unfold gramMomentsTree gramWeightTree
     rw [evalTree_fwht_sumOverBits]
     refine Finset.sum_congr rfl fun x _ => ?_
+    dsimp only [gramWeightTerm]
     rw [evalTree_fwht_orCollapse, evalBits_bitsOfG2]
     refine Finset.sum_congr rfl fun z _ => ?_
     congr 1

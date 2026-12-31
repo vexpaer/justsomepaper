@@ -1,0 +1,3 @@
+# Priority and scope
+
+The prior order-three shell program and split lifts at 012ad687777ecf9e369a25f55d6d05a07558f1dd and earlier supplements are credited. Classical finite-field Weil representation and Cayley formulas: Gurevich–Hadani, arXiv:math/0610818. The new verified increment is the uniform strict zero-seed Parseval lower bounds for all odd ℓ≥5 and specified prime tori, the exact small split certificate, and additional finite strict bounds, all under the explicit canonical fixed-space hypothesis. Targeted search did not locate the identical scoped estimates. No exhaustive priority certification or claim that arbitrary global stabilizer eigenvectors yield fixed-space quotient states. General cyclicity/SIC existence remain open; parent E/89 retained.

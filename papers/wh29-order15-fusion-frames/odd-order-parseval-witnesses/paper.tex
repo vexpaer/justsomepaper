@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Odd-order canonical Weyl-shell witnesses:\\uniform Parseval bounds beyond order three}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For canonical normalized semisimple Weyl--Heisenberg stabilizers of odd order $\ell\ge5$ at an odd prime, we prove that the fixed-space shell witness has a lifting threshold strictly exceeding $\sqrt3$ for every split prime $p\equiv1\pmod\ell$ and anisotropic prime $p\equiv-1\pmod\ell$, with no exceptional prime. The proof uses exact Cayley chirps, distinct nonzero frequencies, and finite Parseval; the single small split case $(p,\ell)=(11,5)$ is certified by an independently checked rational seed. Fifteen additional explicit certificates exceed $\sqrt\ell$. The result applies to the stated canonical fixed-space reduced-state setting and coprime split lifts. It does not assert that arbitrary global stabilizer eigenvectors give fixed-space quotients, nor resolve general SIC stabilizer cyclicity or SIC existence.
+\end{abstract}
+\section{Canonical normalization and powers}
+Let $D_{(a,b)}=\zeta^{ab/2}X^a Z^b$ with $X|x\rangle=|x+1\rangle$, $Z|x\rangle=\zeta^x|x\rangle$, $\zeta=e^{2\pi i/p}$. Write $\omega((a,b),(c,d))=bc-ad$ so $D_uD_v=\zeta^{\omega(u,v)/2}D_{u+v}$. Our Cayley convention is
+\[
+ Q_G(v)=-\tfrac14\omega(v,(G+I)(G-I)^{-1}v)
+\]
+for $G-I$ invertible. The factor $-1/4$ is essential with this orientation; the original candidate's $+1/2$ convention was inconsistent with its own chirps. For a split element $F=\operatorname{diag}(\lambda,\lambda^{-1})$ of exact odd order $\ell$, put $\mu_j=(\lambda^j+1)/(2(\lambda^j-1))$. Then
+\[
+ U^j=\frac1p\sum_{a,b}\zeta^{-\mu_j ab}D_{(a,b)},\quad 1\le j<\ell .
+\]
+Indeed summing over $b$ in the action on $|x\rangle$ gives exactly $|\lambda^j x\rangle$. Thus $U^\ell=I$ with no projective phase ambiguity, and $\operatorname{Tr}U^j=1$. Both the zero vector of the position basis and the uniform vector are fixed.
+ 
+For an anisotropic element with eigenvalues $\alpha,\alpha^{-1}$ of exact odd order $\ell$ in $\mathbb F_{p^2}$, we have $\alpha^p=\alpha^{-1}$ and may use a symplectic basis with the corresponding anisotropic form $Q=Q_F$. Every nontrivial power has no eigenvalue one. Let
+\[
+ y_j=\frac{\alpha^j+1}{\alpha^j-1},\qquad \gamma_j=y_j/y_1\in\mathbb F_p^\times .
+\]
+The conjugation $y_j^p=-y_j$ puts these in a common one-dimensional trace-zero line, so the ratios are in the base field. Cayley transforms are scaled by $\gamma_j$, whence $Q_{F^j}=\gamma_j Q$. The canonical powers are
+\[
+ U^j=-\frac1p\sum_v\zeta^{\gamma_j Q(v)}D_v,\quad 1\le j<\ell.
+\]
+For completeness, the latter quadratic chirp intertwines $D_w$ with $D_{F^jw}$. Substituting the multiplication rule gives the identity $B_{Q_G}(v,(G-I)w)=-\omega(v,(G+I)w)/2$, where $B$ is the polar bilinear form, and $Q_G(Gw)=Q_G(w)$. Nonzero normalized intertwiners are unitary: by irreducibility their squared modulus is scalar, and Weyl orthogonality with coefficients of absolute value $1/p$ gives scalar one. Multiplication of two such intertwiners is proportional to the intertwiner of the product. The identity coefficient of their product is $p^{-2}\sum_v\zeta^{(\gamma_j+\gamma_k)Q(v)}$. A nonzero scalar multiple of an anisotropic norm has Gauss sum $-p$ (each nonzero value occurs $p+1$ times); the sum is $p^2$ when the scalar vanishes. Since $\gamma_j+\gamma_k=0$ precisely for $j+k=0\pmod\ell$, these identity coefficients fix the proportionality constants to one for the stated normalization. Hence $U^\ell=I$ and all nontrivial powers have trace $-1$. This direct argument is consistent with the classical Weil formula \cite{weil}.
+ 
+We use split shells consisting of zero, the two nonzero axes, and each nonzero hyperbola $ab=r$ (size $p-1$); anisotropic shells are zero and norm-level sets $Q(v)=r\ne0$ (size $p+1$). The full centralizer torus acts transitively on each shell. Its Clifford intertwiners commute with $U^j$, because conjugation gives a proportional intertwiner for the same symplectic power and the nonzero trace fixes the phase. Therefore left multiplication preserves the shell span. For a shell-basis element indexed by $b$ and representative $w$ of an output shell, its coefficient in $U^j\mathcal O(e_b)$ is exactly
+\[
+ \frac{\sigma}{p}\sum_{v\in b}\zeta^{Q_{F^j}(w-v)+\omega(w,v)/2},
+\]
+where $\sigma=1$ in the split case and $-1$ in the anisotropic case. This direct finite sum suffices for the exact audit; no assumed numerical order relation or additional rational Kloosterman parametrization is needed.
+\section{Projection witnesses and the precise lifting hypothesis}
+Let $M$ be a squarefree product of odd primes with local canonical operators of the same odd order $\ell$ in the above setting. Put $U_M$ equal to their tensor product, $\Pi=\ell^{-1}\sum_{j=0}^{\ell-1}U_M^j$, the projection onto its fixed space. For a real shell vector $z$, write $Z=\mathcal O(z)$ for its Hermitian operator. All shells are closed under sign negation and $Z$ commutes with $U_M$. Define $H=\ell\Pi+\ell(I-\Pi)Z$, with Weyl shell coefficients $h$. Thus $H$ is Hermitian, and $\Pi H\Pi=\ell\Pi$. In shell coordinates this is exactly the candidate's expression $h=e_0+(\ell-1)z+\sum_{j=1}^{\ell-1}T^j(e_0-z)$, where $T$ denotes left multiplication. If $c=\ell-h_0>0$, put $W=(H-h_0 I)/c$. It has zero identity coefficient, $W\Pi=\Pi$, and coefficient norm $\|W\|_1=\sum_{b\ne0}N_b|h_b|/c$. Define its achievable threshold $L=M/(1+\|W\|_1)$.
+\begin{theorem}\label{lift}
+Let $A$ be a coprime product of split primes with canonical dilation actions of order $\ell$. Suppose a density matrix $\rho$ on the $AM$-dimensional Weyl subsystem is supported in the fixed space of $U_A\otimes U_M$, and every nonidentity Weyl expectation of $\rho$ has absolute value at most $1/\sqrt{d+1}$. Then $AM\ge L\sqrt{d+1}$ for every witness $W$ above. In particular a strict lower bound $L>\sqrt3$ excludes the qualifying case $AM<\sqrt{3(d+1)}$.
+\end{theorem}
+\begin{proof}
+Let $B_A$ be the sum of all $A$ Weyl displacements on the product of one fixed isotropic axis per split factor, including identity. It is $A$ times the projector onto the tensor product of uniform vectors. In particular $U_AB_A=B_A$. The Hermitian operator $(W-I)\otimes B_A$ annihilates the ambient fixed space (reorder factors as needed): on the range of $B_A$ the fixed-space condition requires the $M$ factor to be fixed. Its expectation in $\rho$ is zero. The coefficient of identity is $-1$; the sum of absolute coefficients of the other displacements is exactly $(A-1)+A\|W\|_1$. Thus $\sqrt{d+1}\le A(1+\|W\|_1)-1<A(1+\|W\|_1)$, implying the stated bound. This is the prior split-lift principle \cite{prior} generalized to the stated same-order action.
+\end{proof}
+Here the fixed-space density-matrix hypothesis is indispensable: an arbitrary fixed vector of a larger tensor-product action can have nonzero local phase balanced by another factor. We do not replace this hypothesis merely by a restriction of its global Clifford symmetry to a quotient. Likewise arbitrary Clifford phases, smaller local orders and nonsemisimple factors are not included.
+\section{Uniform analytic lower bounds}
+\begin{theorem}\label{pars}
+Write $k=\ell-1$. For every odd $\ell\ge5$, the zero seed $Z=0$ yields the respective achievable lower bounds
+\[
+ L_{\mathrm{aniso}}\ge
+ \frac{p\sqrt k}{\sqrt k+\sqrt{(p-1)(p-k)}}>\sqrt k>\sqrt3,\quad
+ L_{\mathrm{split}}\ge
+ \frac{p\sqrt k}{3\sqrt k+\sqrt{(p-1)(p-k)}} .
+\]
+The split bound exceeds $\sqrt3$ for every $\ell\ge7$, and also for $\ell=5$, $p\ge31$. The remaining split prime $p=11$ at order five has an explicit certified seed with $L\ge1.857202>\sqrt3$.
+\end{theorem}
+\begin{proof}
+In the anisotropic case the distinct numbers $\gamma_j$ have no repetitions, since $x\mapsto(x+1)/(x-1)$ is injective away from 1 (its image omits 1). The Weyl coefficient of $H=\ell\Pi$ at zero is $1-k/p$ and at norm $r\ne0$ equals $-p^{-1}\sum_{j=1}^k\zeta^{\gamma_j r}$. By discrete Parseval the sum of squared magnitudes of these unnormalized Fourier sums over $r\ne0$ is $pk-k^2$. Cauchy--Schwarz bounds the sum of absolute values by $\sqrt{(p-1)k(p-k)}$. Using the shell multiplicity $p+1$ and $c=k(p+1)/p$ gives the first expression. The split case has zero coefficient $1+k/p$, two axis coefficients $k/p$, and each nonzero hyperbola a Fourier sum on the distinct frequencies $-\mu_j$, divided by $p$. The same calculation with $c=k(p-1)/p$ and shell size $p-1$ gives the second.
+ 
+Since $p>k$ and $k>1$, the strict AM--GM estimate $\sqrt{(p-1)(p-k)}<p-(k+1)/2$ gives the anisotropic bound $>\sqrt k$, and split bound
+\[
+ L>\frac{\sqrt k}{1+(6\sqrt k-k-1)/(2p)}.
+\]
+For $k\ge6$, use $6\sqrt k-k-1=8-(\sqrt k-3)^2\le8$ and odd $p\equiv1\pmod{\ell}$ implies $p\ge2k+3\ge15$. Consequently the bound is at least $15\sqrt6/19>\sqrt3$. For $k=4$ it is greater than $4p/(2p+7)>\sqrt3$ for $p\ge23$, since $4p^2-84p-147>0$ there. The only smaller odd prime in the progression is 11. The seed from the exact finite replay, recorded in the attached independent log, has denominator $10^{12}$ and numerator vector \[
+\begin{aligned}
+(&0,99999999367,99999999367,90255432219,0,-55888910464,\\
+ &0,0,0,0,-55888910464,0,90255432219)
+\end{aligned}
+\] in zero/axes/hyperbola order. Direct Weyl convolution and rational Taylor enclosures give the stated strict bound. The group projection is unchanged upon replacing a generator by another generator of its cyclic subgroup; symplectic conjugation simply permutes Weyl labels. Thus the local result is uniform over the stated prime torsion.
+\end{proof}
+\section{Independent finite audit and scope}
+All original certificates were independently checked by direct Weyl multiplication of every nontrivial power, rather than powering the original Kloosterman matrices. Integer residues encode the exact cyclotomic coefficients, and cosine enclosures use independently computed rational Machin and Taylor bounds; the original deterministic seed search is not a proof assumption. The original log is byte-identical on replay. Fifteen test pairs beyond the order-five exception have strictly certified thresholds exceeding $\sqrt\ell$, including $(p,\ell)=(29,15)$ with lower bound $6.974840$. Approximate computed matrix powers are diagnostic only and not proofs of exact order; the analytic chirp argument above supplies that identity. No optimality of the numerical search is claimed. The result extends the earlier order-three shell certificates \cite{prior}; a targeted literature search identified classical Weil theory, but did not locate these precise zero-seed bounds in this conditional fixed-space setting. The general odd-order cyclicity question and general SIC existence remain open. No Lean or external peer review.
+\begin{thebibliography}{9}
+\bibitem{weil} S. Gurevich and R. Hadani, The geometric Weil representation, \href{https://arxiv.org/abs/math/0610818}{arXiv:math/0610818}.
+\bibitem{prior} X. Wang, Multi-prime anisotropic shell witnesses, \href{https://github.com/vexpaer/justsomepaper/tree/012ad687777ecf9e369a25f55d6d05a07558f1dd/papers/wh29-order15-fusion-frames/multi-prime-anisotropic-lattice}{fixed R415 supplement}, 2027, and earlier splitting and lifting references therein.
+\end{thebibliography}
+\end{document}

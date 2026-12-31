@@ -1,0 +1,43 @@
+AST AUDIT PASSED | pi bracket width = 20 / 10^18
+
+PART 1: EXACT KLOOSTERMAN MATRICES (T^ell = I) & ZERO-SEED PARSEVAL
+  split M=11 ell= 5 | |T^ell-I|<=10 (rad 32007) | L_zero>=1.688842 >= B_Pars=1.531329
+  split M=31 ell= 5 | |T^ell-I|<=18 (rad 315126) | L_zero>=2.130019 >= B_Pars=1.799161
+  split M=41 ell= 5 | |T^ell-I|<=15 (rad 635736) | L_zero>=2.203595 >= B_Pars=1.843907
+  aniso M=19 ell= 5 | |T^ell-I|<=15 (rad 223497) | L_zero>=2.472736 >= B_Pars=2.061667
+  aniso M=29 ell= 5 | |T^ell-I|<=15 (rad 556108) | L_zero>=2.459882 >= B_Pars=2.038125
+  split M=29 ell= 7 | |T^ell-I|<=16 (rad 15292764) | L_zero>=2.432493 >= B_Pars=2.170628
+  split M=43 ell= 7 | |T^ell-I|<=21 (rad 49499685) | L_zero>=2.620975 >= B_Pars=2.252077
+  aniso M=13 ell= 7 | |T^ell-I|<=20 (rad 2188859) | L_zero>=3.171703 >= B_Pars=2.741656
+  aniso M=41 ell= 7 | |T^ell-I|<=31 (rad 83705921) | L_zero>=2.952190 >= B_Pars=2.519161
+  split M=19 ell= 9 | |T^ell-I|<=18 (rad 160926262) | L_zero>=2.774102 >= B_Pars=2.382463
+  split M=37 ell= 9 | |T^ell-I|<=23 (rad 1703562705) | L_zero>=2.947147 >= B_Pars=2.565229
+  aniso M=17 ell= 9 | |T^ell-I|<=24 (rad 215388431) | L_zero>=3.543679 >= B_Pars=3.242640
+  split M=23 ell=11 | |T^ell-I|<=27 (rad 12594328083) | L_zero>=3.083780 >= B_Pars=2.755184
+  aniso M=43 ell=11 | |T^ell-I|<=35 (rad 479247234370) | L_zero>=4.350889 >= B_Pars=3.366514
+  split M=31 ell=15 | |T^ell-I|<=34 (rad 146649613486618) | L_zero>=3.854294 >= B_Pars=3.430869
+  aniso M=29 ell=15 | |T^ell-I|<=40 (rad 218466376413203) | L_zero>=5.292835 >= B_Pars=4.477224
+
+PART 2: SOLE FINITE ORDER-5 SPLIT EXCEPTION CLOSURE (p=11, ell=5)
+  split M=11 ell=5 | L_lift >= 1.857202 > sqrt(3) | err_H=763/10^18 | CERTIFIED > sqrt(3): True
+
+PART 3: SHARP PURE-INTEGER ADMM CERTIFICATES BEATING sqrt(ell)
+  split M=31 ell= 5 | L_lift >= 2.493605 > sqrt( 5) | err_H=1976/10^18
+  split M=41 ell= 5 | L_lift >= 2.618961 > sqrt( 5) | err_H=2681/10^18
+  aniso M=19 ell= 5 | L_lift >= 3.188673 > sqrt( 5) | err_H=2210/10^18
+  aniso M=29 ell= 5 | L_lift >= 3.127346 > sqrt( 5) | err_H=3477/10^18
+  split M=29 ell= 7 | L_lift >= 2.972740 > sqrt( 7) | err_H=16688/10^18
+  split M=43 ell= 7 | L_lift >= 3.425710 > sqrt( 7) | err_H=26667/10^18
+  aniso M=13 ell= 7 | L_lift >= 4.032817 > sqrt( 7) | err_H=9033/10^18
+  aniso M=41 ell= 7 | L_lift >= 4.115656 > sqrt( 7) | err_H=45407/10^18
+  split M=19 ell= 9 | L_lift >= 3.115552 > sqrt( 9) | err_H=58551/10^18
+  split M=37 ell= 9 | L_lift >= 4.521299 > sqrt( 9) | err_H=163218/10^18
+  aniso M=17 ell= 9 | L_lift >= 5.212791 > sqrt( 9) | err_H=78831/10^18
+  split M=23 ell=11 | L_lift >= 3.697608 > sqrt(11) | err_H=512555/10^18
+  aniso M=43 ell=11 | L_lift >= 6.337148 > sqrt(11) | err_H=3318231/10^18
+  split M=31 ell=15 | L_lift >= 5.108692 > sqrt(15) | err_H=46225313/10^18
+  aniso M=29 ell=15 | L_lift >= 6.974840 > sqrt(15) | err_H=76092067/10^18
+
+PART 4 (Analytic Parseval Inequalities): ALL PASSED (m=4 p>=23, m in [6,34], m>=34)
+
+ALL ROUND 416 CHECKS PASSED (16/16 T^ell=I & Parseval, 1/1 ell=5 p=11 > sqrt(3), 15/15 > sqrt(ell))

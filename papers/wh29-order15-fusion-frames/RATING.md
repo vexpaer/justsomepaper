@@ -184,3 +184,7 @@ G1-01 Round 414 + Dot: 63 nonexceptional two-prime anisotropic bases, 36 split-t
 ## January 1 — multi prime anisotropic lattice
 
 G1-01 R415 + Dot: uniform multi-prime anisotropic shell certificates under the canonical order-three kernel and prior coprime split/square-factor lifts; 66 strict base certificates and at least 131,055/131,072 fixed Boolean labels covered for every applicable even m. 132,413 independent exact checks; 17 uncounted labels are not a complete classification. General SIC cyclicity and existence remain open; no new Lean. E/89 retained. [Paper](multi-prime-anisotropic-lattice/paper.pdf) · [Audit](multi-prime-anisotropic-lattice/AUDIT.md) · [Priority](multi-prime-anisotropic-lattice/PRIORITY.md).
+
+## January 1 — odd-order Parseval witnesses
+
+G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for every odd order ℓ≥5 and split/anisotropic prime in the stated ±1 residue classes (the single split (11,5) certified at 1.857202). Fifteen additional finite strict >√ℓ bounds. Corrected Cayley sign/factor and actual quotient fixed-space requirement; direct exact Weyl convolution independently checked 3,869,460 terms, original replay byte-identical. No general reduction from arbitrary Clifford symmetry, cyclicity or SIC existence; no new Lean. Parent E/89 retained. [Paper](odd-order-parseval-witnesses/paper.pdf) · [Audit](odd-order-parseval-witnesses/AUDIT.md) · [Priority](odd-order-parseval-witnesses/PRIORITY.md).

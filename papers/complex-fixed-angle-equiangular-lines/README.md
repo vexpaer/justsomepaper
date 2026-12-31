@@ -80,3 +80,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: third exact even-phase coefficient (2026-12-31)
 [New manuscript](third-even-phase-gap-coefficient/). Third exact even phase-gap coefficient τ⁴/2+259τ³/6+272τ²/3−107τ/2−121/6 (τ=tanh 1), about 10.9138764486, with O(n⁻³) error for n³Δₙ. Full nonlinear optimizer via actual sign theorem, all quartic/normalization/metric projection terms retained. Eight exact symbolic integral checks; 7,298,653 cumulative across twenty-six manuscripts. O/91 unchanged, no Lean/release.
+
+## Unreleased continuation: regular weighted Walsh realization of nonuniform complex clusters (2026-12-31)
+[New manuscript](regular-weighted-complex-realization/). New weighted complex moment criterion, improved regular convolution bound L⁻¹/², exact global realization of nonuniform complex triangle–apex clusters throughout 4<t≤t₀≈4.489308251, including the marginal endpoint via positive Schur correction. Sharp obstruction only for the specified two-sided real-isometry construction beyond t₀. 9,577 exact checks, 7,308,230 cumulative across twenty-seven manuscripts. General complex clusters and unrestricted cardinalities remain open. O/91 retained; no Lean/release.

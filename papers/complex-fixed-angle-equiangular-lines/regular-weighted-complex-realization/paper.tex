@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Regular Weighted Walsh Realization of Nonuniform Complex Four-Point Clusters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We combine the previous weighted real and paired flat complex local-to-global constructions using regular, mutually commuting quadratic Walsh convolutions. This gives a weighted complex realization criterion with nonuniform positive kernels and improves the nonconstant moment error to $L^{-1/2}$. For the genuinely complex four-point triangle--apex family, we realize every parameter $4<t\le t_0$, where $t_0=4.489308251\ldots$ is the unique root in $(4,5)$ of $5t^3-18t^2-36t+72=0$. The endpoint requires a positive first-order Schur correction rather than strict positivity of the limiting matrix. For $t_0<t<6$, we prove an obstruction for the entire two-sided real normalized-isometry construction with the unmodified leading constant-core real part, not for the line families themselves. The realized family consists of $8Lq$ lines of angle $\arccos(1/(1+t))$ in rank at most $3L(q-1)+8L$, for fixed $L$ and arbitrarily large $q$. General complex local cluster realization and unrestricted integer cardinalities remain open.
+\end{abstract}
+
+\section{Weighted complex criterion}
+A locally admissible $k$-point cluster $A=R+iY$ is Hermitian positive semidefinite of rank $k-1$, with $A_{ii}=t$, $|1+A_{ij}|=1$ for $i\ne j$, and positive real unit kernel $p$. The real part $R$ is positive on $p^\perp$, and $Y$ is real skew with $Yp=0$. Choose a real full-column factor $X$ of $R$, so
+\[
+ A=X(I+iK)X^T,\qquad M=X^T\operatorname{diag}(p)X,
+\]
+where $K$ is real skew, $\|K\|<1$. Assume $KM=MK$. Orthogonal mode changes give real lines with $K=0$ and real planes with $K=\kappa_j J$, $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$; $M$ is scalar on each plane and diagonal in this block decomposition. This follows by first diagonalizing the symmetric matrix $M$, then reducing the restrictions of the skew matrix $K$. Use a second cluster $A'$ at the same $t$ with corresponding $X',M',p'$ satisfying the same assumption and with matched opposite normalized planar skews $K'_j=-K_j$. In particular take $A'=\bar A$. Define real channel matrices
+\[
+ C_j=X_jX_j'^T\quad\text{(line)},\qquad
+ C_j^0=\sqrt{(1-\kappa_j^2)/2}\,X_jX_j'^T,\quad
+ C_j^1=\sqrt{(1-\kappa_j^2)/2}\,X_jJX_j'^T\quad\text{(plane)}.
+\]
+Here $X_j$ denotes the factor columns of the given mode. Let $D_0=\sum_\ell C_\ell^{\circ2}$ and
+\[
+ H=\begin{pmatrix}A&-D_0/2\\-D_0^T/2&A'\end{pmatrix}.
+\]
+\begin{theorem}\label{criterion}
+If $H$ is strictly positive on $\one_{2k}^\perp$, there are exact equiangular families of $2Lqk$ vectors of rank at most $L(q-1)(k-1)+2Lk$, with fixed $L$ and arbitrarily large $q$ along a Sylvester Hadamard subsequence; residual clusters tend to $A,A'$ in equal proportions.
+\end{theorem}
+
+\paragraph{Regular channels.}
+Set $F=\mathbb F_{2^m}$, $L=|F|^2$. For distinct linearly independent nonzero $s_\ell\in F$ (one per channel) use the symmetric convolution
+\[
+ U_s(a,b)=L^{-1/2}(-1)^{\operatorname{Tr}_{F/\mathbb F_2}(s(a_1+b_1)(a_2+b_2))},\quad a,b\in F^2.
+\]
+The normalized row sum is one: summing first over the second coordinate leaves only the first coordinate zero. Distinct row correlations vanish by summing a nontrivial linear character, so $U_s$ is orthogonal. All are convolutions on an abelian group, so commute. In a plane the matrix $(U_{s_0}\otimes I_2+U_{s_1}\otimes J)/\sqrt2$ is orthogonal and commutes with $J$, since $U_{s_0}^TU_{s_1}$ is symmetric. Every nonempty parity product of independent channel signs is again a nonzero quadratic convolution sign matrix of norm $\sqrt L$. This replaces the rank-deficient parity products of the earlier shear construction.
+
+Write $B_{ab}=\sum_\ell U_{s_\ell}(a,b)C_\ell$. On the local kernel complement,
+\[
+ B(I_L\otimes A')^+ B^T=I_L\otimes A .
+\tag{1}
+\]
+Indeed in factor coordinates the line is an orthogonal channel and a plane is $\sqrt{1-\kappa^2}$ times the above orthogonal matrix, using $(I+i\kappa J)(I-i\kappa J)=(1-\kappa^2)I$. All local kernels are annihilated. The notation $+$ means the inverse restricted to the complement, extended by zero; the factor calculation is legitimate there since $X,X'$ have full column rank. Distinct channels have
+\[
+ (C_i\circ C_j)p'=0,\qquad (C_i\circ C_j)^Tp=0.
+\tag{2}
+\]
+To check this, weighted matrix products between distinct modes vanish by block orthogonality of $M'$ and $M$. Within a plane the two products are skew because the weighted mode Gram is scalar. Diagonals vanish. Consequently with $\eta=L^{-1/2}$,
+\[
+ B^{\circ2}=(J_L/L)\otimes D_0+E_2,\quad \|E_2\|=O(\eta),\qquad
+ B^{\circ4}=(J_L/L^2)\otimes D_4+E_4,\quad \|E_4\|=O(\eta/L),
+\tag{3}
+\]
+where $D_4$ collects even-multiplicity products and (2) implies $E_2$ kills every local kernel on both sides. All these matrices are translation invariant in the macro coordinate, including their exact square roots and higher entrywise powers.
+
+\paragraph{Core and repair.}
+Delete the first row and column of a normalized Sylvester Hadamard matrix of order $h$ to get $H_0$ of order $q=h-1$, with $H_0\one=-\one$, $H_0H_0^T=hI-J_q$. Use side diagonal blocks $I_q\otimes I_L\otimes A+J_q\otimes J_{Lk}$ (and $A'$), and cross block
+\[
+ J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h .
+\tag{4}
+\]
+All diagonals are $1+t$, all off-diagonal entries have modulus one. Equation (1) gives positive nonconstant-core sector of rank $L(q-1)(k-1)$. The constant-core cross is
+\[
+ qJ_{Lk}-qB^{\circ2}/(2h)-qB^{\circ4}/(8h^2)-iB/\sqrt h+O(1/(L^2h^2)).
+\tag{5}
+\]
+The remainder bound follows from the entry bound $O(L^{-1/2})$ and row sums. Write $V$ for the two sides' macro-nonconstant local kernels $\one_L^\perp\otimes p$ and $\one_L^\perp\otimes p'$. Equation (2) kills second-moment coupling to $V$ exactly. The leading operator on $V^\perp$ has a fixed positive gap for large $L,h$ by the criterion: macro-constant modes use $qLJ_{2k}+H+O(\eta)+o_h(1)$, macro contrasts outside $V$ use the positive gaps of $A,A'$. The remaining errors on/from $V$ are $O(\eta/(Lh))$ by (3) and the imaginary term kills $V$.
+ 
+Within each side change the inter-macro blocks to $\exp(i\theta\Sigma_{ab}Z_{uv})$ entrywise for a fixed nonzero real skew $Zp=0$, and analogously on the other side; $\Sigma$ is an unnormalized real convolution sign matrix above with diagonal removed, and $\theta^2=c\eta/(Lh^2)$. This is constant in the core indices, hence rank on nonconstant core is unaffected. The imaginary linear correction has norm $O(\sqrt{c\eta})$ and kills $V$; the real quadratic correction compresses to $q\theta^2 p^TZ^{\circ2}p/2>0$ on each macro kernel contrast, with coupling $O(q\theta^2)$ out of it. The global quadratic norm is $O(c\eta/h)$; higher orders are $o_h(\eta/(Lh))$ by the odd/even series and $\|\Sigma\|\le\sqrt L+1$. Choose $c$ large, then $L$ large, then $h$ large. The Schur loss from $V$ is quadratic in the small error and the positive gap dominates. The constant core has rank at most $2Lk$, so this proves Theorem~\ref{criterion}. For fixed $L$, the full Gram minus the all-ones matrix has bounded operator norm as $h\to\infty$; its top represented component tends entrywise to one (the top unit vector is $O(1/(2Lqk))$ from the normalized constant). Thus the stated local limits hold.
+
+\section{A continuous nonuniform complex four-point branch}
+For $4<t<6$ let $a=(t-12/t)/2$, $y=\sqrt{1-(a-1)^2}>0$. The triangle--apex cluster $A=R+iyS$ is given by
+\[
+ R=\begin{pmatrix}t&-a&-a&-2\\-a&t&-a&-2\\-a&-a&t&-2\\-2&-2&-2&t\end{pmatrix},\quad
+ S=\begin{pmatrix}0&1&-1&0\\-1&0&1&0\\1&-1&0&0\\0&0&0&0\end{pmatrix}.
+\]
+The positive kernel is proportional to $(1,1,1,b)$ with $b=6/t$. The triangle contrast plane has real eigenvalue $r=t+a$ and skew eigenvalues $\pm i\sqrt3 y$; $r>\sqrt3 y$. The remaining line along $v=(b,b,b,-3)^T$ has real eigenvalue $\lambda=2t-2a=t+12/t$. Thus $A$ has rank three and meets all admissibility conditions, and its kernel is nonuniform for $t<6$. The weighted factor criterion holds because the weight is constant on the triangle, is block diagonal between the plane and line, and scalar on the plane. Use $A'=\bar A$. The moment matrix is
+\[
+ D_0=\lambda^2\frac{(v^{\circ2})(v^{\circ2})^T}{(v^Tv)^2}
+       +\frac{2(r^2-3y^2)}9\,J_3\oplus0
+\tag{6}
+\]
+(with the last summand embedded on the triangle). The plane-square formula follows from $(xz^T)^2+(xJz^T)^2=\|x\|^2\|z\|^2$. Both blocks of the constant-core $H$ decouple triangle contrasts, where they are strictly positive, from the real triangle--apex quotient. On this two-dimensional quotient, symmetric and antisymmetric side coordinates give $H_-=R-D_0/2,H_+=R+D_0/2$. Put $w=(1,1,1,-3)^T$, $P=[(1,1,1,0)^T,(0,0,0,1)^T]$. Exact identities are
+\[
+\begin{split}
+w^TH_-w&=-\frac{3(t+2)}{2t^2}(5t^3-18t^2-36t+72),\\
+\det(P^TH_+P)&=\frac{3(t+2)^2(t+3)(t^2-6t+12)}{2t}>0.
+\end{split}
+\tag{7}
+\]
+The diagonal of $P^TH_+P$ is positive because $R,D_0$ are positive semidefinite and together have no kernel; equivalently its second entry is $t(t+2)/2>0$. The cubic in (7) is strictly increasing for $t\ge4$ and changes sign in $(4,5)$; denote its root by $t_0$. Therefore Theorem~\ref{criterion} proves exact asymptotically optimal realization for all $4<t<t_0$.
+
+\begin{theorem}\label{endpoint}
+The endpoint $t=t_0$ also admits the same global realization.
+\end{theorem}
+\begin{proof}
+With regular convolution channels all macro Fourier modes are invariant, so no coupling is possible between macro constants and macro contrasts. On the latter the proof of Theorem~\ref{criterion} works without change, since its local nonkernel gap is independent of the macro-constant test (7). On the macro constants the only new zero in the leading compressed operator is the symmetric-side vector $w$ (up to normalization). Every nonconstant square-product label matrix $C_i\circ C_j$ annihilates the entire triangle--apex quotient, not just $p$: the products remain zero on summing either group separately by the same weighted orthogonality, here with either group indicator instead of $p$. The normalized regular line channel acts as identity on macro constants; plane channels kill the quotient. Hence on that quotient the normalized imaginary cross in (5) is exactly $-iR/\sqrt h$ (where $R$ denotes its line-supported restriction). Choose $Z=S$ on both sides of the repair; its odd linear correction kills this entire quotient and its real correction is $O(c\eta/h)$ in the constant block.
+
+In symmetric/antisymmetric side coordinates the leading diagonal blocks are $2qLJ_4+H_-$ and $H_+$; the real second-moment term is reduced by the factor $q/h=1-1/h$. On $w$ this gives positive correction $w^TD_0w/(2h)=w^TRw/h$ by (7); the imaginary coupling goes to the antisymmetric quotient and subtracts
+\[
+ h^{-1} (P^TRw)^T(P^TH_+P)^{-1}(P^TRw).
+\]
+The resulting coefficient equals
+\[
+ \mathcal M=\frac{9(t+2)(t^3-3t^2-6t+24)}{(t+3)(t^2-6t+12)}>0\quad (t=t_0).
+\tag{8}
+\]
+For clarity, the elimination of the common all-one direction costs $O(1/(Lh))$ (its eigenvalue grows as $qL$). The fourth-moment term has norm $O(1/(Lh))$ in the constant block by (3); the repair real term costs $O(c\eta/h)$ and higher orders are smaller. The imaginary repair is $O(\sqrt{c\eta})$ off the quotient, where the unperturbed gap remains positive; it has zero quotient coupling at linear order. The remaining cross couplings from $w$ to the positive sectors are at most $O((1/L+c\eta)/h)$ except the displayed normalized imaginary term and bounded all-one coupling. Eliminate these sectors by Schur complements, first for the positive $H_+$ quotient and then other positive sectors. The scalar is $h^{-1}(\mathcal M+O(1/L+c\eta))+o_h(h^{-1})$. Choose $c$ for the nonconstant-kernel repair, then fixed $L$ large enough for the error constant to be less than $\mathcal M/2$, then $h$ sufficiently large. Thus all sectors are positive semidefinite; the rank and local limit estimates are unchanged.
+\end{proof}
+The $4<t\le t_0$ family has $8Lq$ lines in rank at most $3L(q-1)+8L$. The parent fixed-angle extremal coefficient in this range is $8/3$, so these are asymptotically optimal families realizing individual nonuniform, nonreal shapes.
+
+\section{Construction-specific sharp obstruction}
+\begin{theorem}
+For $t_0<t<6$, no fixed-size two-sided real normalized cross isometry $B$ between copies of $A,\bar A$ with the leading real constant-core block (5) can yield positivity for arbitrarily large $h$. This also holds under macro-phase repairs whose real quadratic form on the symmetric macro-constant test $w$ tends to zero. This is not a nonrealizability theorem for the clusters themselves.
+\end{theorem}
+\begin{proof}
+In normalized factor coordinates write the arbitrary cross as $\mathcal B$, and the common local skew as $\mathcal K=I_L\otimes K$. Equation (1) and its real and imaginary parts give
+\[
+ O=\mathcal B(I+\mathcal K^2)^{-1/2}\text{ orthogonal},\qquad O\mathcal K O^T=\mathcal K .
+\]
+Hence $O$ preserves the line and plane macro sectors (since $\kappa\ne0$), and $\mathcal B=O\sqrt{I+\mathcal K^2}$. The squared cross therefore has fixed aggregate group-constant compression: for either group indicator $E$ in the labels, $X^TEX$ is scalar on the plane and scalar on the line, so
+\[
+ L^{-1}\sum_{a,b}\sum_{u\in G,v\in G'}B_{au,bv}^2
+\]
+depends only on the two scalar weights for $G,G'$ and the squared Frobenius masses $L$ and $2L(1-\kappa^2)$ of the normalized line and plane crosses. These are precisely the group sums of (6), independently of $O$. Testing the symmetric side vector $\one_L/\sqrt L\otimes w$ in (5) thus gives limiting quadratic form $w^TH_-w<0$ by (7). The all-one term vanishes, imaginary parts do not contribute to this real quadratic form, and the remaining terms tend to zero. This proves impossibility within the stated construction. The point $t=6$, where $\kappa=0$ and mode mixing becomes possible, is deliberately excluded.
+\end{proof}
+
+\paragraph{Priority and scope.}
+The prior weighted real and paired flat-mode constructions are extended, not recredited. The regular convolution identities are classical quadratic Hadamard facts; the weighted complex moment criterion, the new nonuniform complex continuous interval and its marginal endpoint Schur analysis are the new results. Original fixed-angle and projection framework: Balla, arXiv:2110.15842, Adv. Math. 2025; prior real fixed-angle results of Jiang--Tidor--Yao--Zhang--Zhao; Hadamard constructions of Jedwab--Wiebe credited. Targeted literature search found no equivalent local-to-global interval theorem. Exact algebraic and integer checks accompany the proof; finite eigenvalue computations are supplementary. No general complex cluster realization, unrestricted integer cardinality, Lean verification or external peer review asserted. AI-assisted mathematical exploration and drafting.
+\end{document}

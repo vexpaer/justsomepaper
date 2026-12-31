@@ -90,3 +90,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased third exact phase-gap coefficient (2026-12-31)
 [Priority](third-even-phase-gap-coefficient/PRIORITY.md), follows exact sign theorem and prior quartic expansion. Targeted priority provisional; not a finite closed-value claim.
+
+## Unreleased regular weighted complex realization (2026-12-31)
+[Priority](regular-weighted-complex-realization/PRIORITY.md). Exact new nonuniform complex interval, weighted criterion and marginal endpoint; prior flat-mode and real cases credited. Construction-specific obstruction, not unrestricted nonrealizability.

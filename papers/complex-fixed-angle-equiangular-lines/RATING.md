@@ -97,3 +97,6 @@ O/90 retained (23/24/18/14/6/5), same project. [Audit](weighted-resolvent-second
 
 ## Reassessment after third coefficient (2026-12-31)
 O/91 retained (23/24/18/15/6/5), same project. [Audit](third-even-phase-gap-coefficient/AUDIT.md) establishes the exact next coefficient of the full nonlinear phase minimum, not another O admission. No Lean, release or external review.
+
+## Reassessment after nonuniform complex realization (2026-12-31)
+O/91 provisional retained (23/24/18/15/6/5), same parent. [Audit](regular-weighted-complex-realization/AUDIT.md) proves the continuous new triangle–apex interval with exact endpoint and a weighted complex criterion extending earlier constructions. No new independent O gate or extra score for standard convolution or numerical checks; parent major significance remains the previously proved fixed-angle theorem and exact nonlinear optimizer. General complex clusters and exact integer cardinalities open. No Lean/release.

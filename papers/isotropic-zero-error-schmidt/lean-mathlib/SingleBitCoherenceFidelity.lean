@@ -294,10 +294,10 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       rw [mul_pow, Real.sq_sqrt hnn]; linarith
     have hsum_nn : 0 ≤ ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ :=
       Finset.sum_nonneg fun _ _ => by positivity
-    nlinarith [Real.sqrt_nonneg (1 - ‖X.trace‖ ^ 2 / 5)]
+    nlinarith only [hsq, hsum_nn, Real.sqrt_nonneg (1 - ‖X.trace‖ ^ 2 / 5)]
   have hfin : (R / 2) * (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) =
       R * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5) := by ring
-  exact le_trans hsum_abs (hfin ▸ mul_le_mul_of_nonneg_left hsum_le (by linarith))
+  exact le_trans hsum_abs (hfin ▸ mul_le_mul_of_nonneg_left hsum_le (div_nonneg hR (by norm_num)))
 
 /-- **Lipschitz bound on `g_sbc(F)` (Section 3)**:
 For `0 ≤ F ≤ f ≤ 1`, `g_sbc(f) - g_sbc(F) ≤ 3520 * (f - F)`. -/

@@ -146,14 +146,12 @@ private lemma rank_proj_orthonormal_basis (P : M3) (r : ℕ)
       Matrix.sum_apply, outer3, Matrix.of_apply]
     have hU : ∀ a c : Q3, (hHerm.eigenvectorUnitary : M3) a c = (b c) a := fun a c => rfl
     simp_rw [hU]
-    have hsum : ∑ i : Q3, (∑ j : Q3, (b j) x * if j = i then (hHerm.eigenvalues j : ℂ) else 0) * star ((b i) y) =
-        ∑ i : Q3, (ev i : ℂ) * ((b i) x * star ((b i) y)) := by
-      refine Finset.sum_congr rfl fun i _ => ?_
+    trans (∑ i : Q3, (ev i : ℂ) * ((b i) x * star ((b i) y)))
+    · refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.sum_eq_single i]
       · simp [ev]; ring
       · intro j _ hj; simp [hj]
       · intro h; exact absurd (Finset.mem_univ i) h
-    rw [hsum]
     rw [← Finset.sum_subset (Finset.subset_univ idxSet)]
     · symm
       refine Finset.sum_bij (fun j _ => (equiv j).1) ?_ ?_ ?_ ?_
@@ -167,7 +165,7 @@ private lemma rank_proj_orthonormal_basis (P : M3) (r : ℕ)
       have h0 : ev i = 0 := (hev01 i).resolve_right (by simpa [idxSet] using hi)
       simp [h0]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 2000000 in
 /-- **Section 3 rank-3 Kramers spin-flip bound**:
 For any rank-3 orthogonal projector `S` on three qubits with principal-cosine bound
 `‖spinFlip3(S) S v‖₂ ≤ z ‖v‖₂`, we have `Tr(S · spinFlip3 S) ≤ 2 z²` and hence
@@ -349,6 +347,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
               rw [Finset.sum_mul, Finset.sum_mul]; refine Finset.sum_congr rfl fun q _ => by ring
           _ = ∑ z : Q3, ∑ p : Q3, (v k p * Y3 p z * u z) * w k x := by
               refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun p _ => ?_
+              dsimp only [w]
               exact (Finset.mul_sum _ _ _).symm
           _ = (∑ z : Q3, ∑ p : Q3, v k p * Y3 p z * u z) * w k x := by
               rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun z _ => (Finset.sum_mul _ _ _).symm
@@ -1085,7 +1084,8 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       rw [le_div_iff₀ (by linarith)]
       have hcomm : (∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) * (2 * g_lo) =
           2 * (g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) := by ring
-      linarith
+      rw [hcomm]
+      linarith [hgb]
     linarith
   -- Eq. (3) leakage bound for (r, s) = (2, 3):
   have hEq3 := (sec1_leakage_bound_eq3 R S 2 3 z hRH hR2 (by simpa using hR_tr) (by norm_num)
@@ -1096,8 +1096,9 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       have h1 : (3 - b_rw) * t ^ 2 ≤ eps_ssn / 8 + 4 * (b_rw - 1) * (eps_ssn / C2_ssn) := by
         have hb1 : 0 ≤ b_rw - 1 := by unfold b_rw; norm_num
         nlinarith
-      unfold b_rw eps_ssn C2_ssn K_rw p_rw c_rw at h1
-      nlinarith
+      simp only [eps_ssn, C2_ssn, K_rw, p_rw, b_rw, c_rw] at h1
+      norm_num at h1
+      linarith
     calc t = Real.sqrt (t ^ 2) := (Real.sqrt_sq (Real.sqrt_nonneg _)).symm
       _ ≤ Real.sqrt ((2213 / 10 ^ 5 : ℝ) ^ 2) := Real.sqrt_le_sqrt ht2
       _ = 2213 / 10 ^ 5 := Real.sqrt_sq (by norm_num)

@@ -172,6 +172,7 @@ private lemma dpp_weight_sum_one (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1
   rw [hR] at hre
   exact hre.symm
 
+set_option maxRecDepth 2000 in
 private lemma dpp_complex_second_moment (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (h : Q4 → ℝ) :
     ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
       (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V).trace ^ 2 +

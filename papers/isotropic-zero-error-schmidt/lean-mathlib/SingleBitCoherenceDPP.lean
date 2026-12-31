@@ -16,6 +16,35 @@ noncomputable section
 
 namespace IsotropicZeroErrorSchmidt.SingleBitCoherence
 
+private lemma dpp_det_poly_eq (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (g : Q4 → ℝ) :
+    Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C
+        ((Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V) i j))) =
+      ∑ f : Fin 5 → Q4,
+        Polynomial.C ((((1 / 120 : ℝ) * ‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)) *
+        ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (g (f i) : ℂ)) := by
+  apply Polynomial.funext
+  intro t
+  rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
+  have hL : (Polynomial.evalRingHom t).mapMatrix
+        (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C
+          ((Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V) i j))) =
+      Vᴴ * Matrix.diagonal (fun x => (1 : ℂ) + t * (g x : ℂ)) * V := by
+    have hdiag : Matrix.diagonal (fun x => (1 : ℂ) + t * (g x : ℂ)) =
+        (1 : M4) + t • Matrix.diagonal (fun x => (g x : ℂ)) := by
+      ext x y; by_cases hxy : x = y <;> simp [hxy]
+    rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
+    ext i j
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+      Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
+      Polynomial.coe_evalRingHom, Polynomial.eval_X, Polynomial.eval_C]
+    by_cases hij : i = j <;> simp [hij]
+  rw [hL, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * (g x : ℂ)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,
+    Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X,
+    Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+  ring
+
 /-- **Determinantal Point Process (DPP) variance identity**:
 For every rank-5 orthogonal projector `P` on four qubits, there exist nonnegative weights
 `p : (Fin 5 → Q4) → ℝ` supported on injective 5-tuples with `∑ f, p f = 1` such that for
@@ -56,36 +85,10 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
     have hcoeff_sum : ∀ (f : (Fin 5 → Q4) → Polynomial ℂ) (n : ℕ),
         (∑ i : Fin 5 → Q4, f i).coeff n = ∑ i : Fin 5 → Q4, (f i).coeff n :=
       fun f n => map_sum (Polynomial.lcoeff ℂ n) f Finset.univ
-    have hpoly_eval : ∀ t : ℂ,
-        (Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j)))).eval t =
-        (∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ))).eval t := by
-      intro t
-      rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
-      have hL : (Polynomial.evalRingHom t).mapMatrix
-            (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))) =
-          Vᴴ * Matrix.diagonal (fun x => (1 : ℂ) + t * (h x : ℂ)) * V := by
-        have hdiag : Matrix.diagonal (fun x => (1 : ℂ) + t * (h x : ℂ)) =
-            (1 : M4) + t • Matrix.diagonal (fun x => (h x : ℂ)) := by
-          ext x y; by_cases hxy : x = y <;> simp [hxy]
-        rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
-        ext i j
-        simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
-          Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
-          Polynomial.evalRingHom_apply, Polynomial.eval_X, Polynomial.eval_C, M]
-        by_cases hij : i = j <;> simp [hij]
-      rw [hL, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * (h x : ℂ))]
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun f _ => ?_
-      simp only [p, Polynomial.evalRingHom_apply, Polynomial.eval_mul, Polynomial.eval_C,
-        Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X,
-        Complex.ofReal_mul]
-      ring
     have hpoly : Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))) =
         ∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ)) := by
-      apply Polynomial.funext
-      exact hpoly_eval
+          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ)) :=
+      dpp_det_poly_eq V hVV h
     have hL := det_one_add_X_smul_coeffs M
     have hR2 : 2 * (∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
         ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ))).coeff 2 =
@@ -100,35 +103,10 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
           ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
       rw [← hL.2.2, hpoly, hR2]
     let M2 : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V
-    have hpoly2_eval : ∀ t : ℂ,
-        (Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j)))).eval t =
-        (∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C ((h (f i) ^ 2 : ℝ) : ℂ))).eval t := by
-      intro t
-      rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
-      have hL2 : (Polynomial.evalRingHom t).mapMatrix
-            (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j))) =
-          Vᴴ * Matrix.diagonal (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ)) * V := by
-        have hdiag : Matrix.diagonal (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ)) =
-            (1 : M4) + t • Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) := by
-          ext x y; by_cases hxy : x = y <;> simp [hxy]
-        rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
-        ext i j
-        simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
-          Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
-          Polynomial.evalRingHom_apply, Polynomial.eval_X, Polynomial.eval_C, M2]
-        by_cases hij : i = j <;> simp [hij]
-      rw [hL2, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ))]
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun f _ => ?_
-      simp only [p, Polynomial.evalRingHom_apply, Polynomial.eval_mul, Polynomial.eval_C,
-        Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X,
-        Complex.ofReal_mul]
-      ring
     have hpoly2 : Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j))) =
         ∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
           ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C ((h (f i) ^ 2 : ℝ) : ℂ)) :=
-      Polynomial.funext hpoly2_eval
+      dpp_det_poly_eq V hVV (fun x => h x ^ 2)
     have hc1_sq : M2.trace = ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2 := by
       have h1 := (det_one_add_X_smul_coeffs M2).2.1
       rw [← h1, hpoly2, hcoeff_sum]

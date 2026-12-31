@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Exact Global Realization of the Entire Alternating Complex Diamond Branch}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We further relax the weighted complex Walsh criterion: a single rotational Walsh channel on each skew plane requires only weighted block orthogonality, not scalar weighted planar moments. This realizes every genuinely complex alternating-diamond four-point cluster at $4<t<1+\sqrt{17}$, with explicitly nonuniform kernel, as a local limit of asymptotically optimal fixed-angle equiangular line families. The real diamond at the upper boundary is also obtained, though already known. A $45^\circ$ rotation makes the limiting squared cross positive semidefinite and the symmetric quotient contrast strictly positive throughout the entire interval. Together with the previous triangle--apex result, this gives a second full continuous branch of complex nonuniform realizations; arbitrary complex clusters and unrestricted cardinalities remain open.
+\end{abstract}
+
+\section{A single-channel weighted plane criterion}
+Use the normalization and assumptions of the companion regular weighted complex realization manuscript, with $A=X(I+iK)X^T$, $X$ a full-column real factor of the real part, positive kernel $p$, and real skew $K$. Decompose $K$ into real lines and skew planes, pair with a second admissible $A'$ having opposite normalized planar skews. Require only that the weighted Grams $X^T\operatorname{diag}(p)X$ and $X'^T\operatorname{diag}(p')X'$ be block diagonal across these modes. They need not be scalar within a plane. On each mode use one real channel
+\[
+ C_j=\sqrt{1-\kappa_j^2}\,X_j O_j X_j'^T,
+\]
+where $\kappa_j=0$ on a line, and $O_j$ is an orthogonal rotation commuting with $J$ on a plane. Put $D_0=\sum_j C_j^{\circ2}$.
+\begin{theorem}\label{criterion}
+If $\left(\begin{smallmatrix}A&-D_0/2\\-D_0^T/2&A'\end{smallmatrix}\right)$ is strictly positive on $\one_{2k}^\perp$, the two clusters occur globally with equal proportions in exact equiangular families of $2Lqk$ vectors of rank at most $L(q-1)(k-1)+2Lk$ for fixed $L$ and arbitrarily large $q$.
+\end{theorem}
+\begin{proof}
+Use independent nonzero field parameters $s_j$ in the regular quadratic Walsh convolutions $U_{s_j}$ of the companion manuscript and set $B_{ab}=\sum_j U_{s_j}(a,b)C_j$. The normalized isometry on a plane is $U_{s_j}\otimes O_j$ multiplied by $\sqrt{1-\kappa_j^2}$, commuting with the common $J$. Consequently $B(I_L\otimes A')^+B^T=I_L\otimes A$, and $B$ annihilates local kernels. For distinct modes $i,j$, $C_i\operatorname{diag}(p')C_j^T=0$ and likewise on the other side by block orthogonality; hence $(C_i\circ C_j)p'=0$ and the adjoint identity. No within-plane cancellation is needed because there is only one channel per plane. The squared and fourth-moment errors have bounds $O(L^{-1/2})$ and $O(L^{-3/2})$, and the second-moment error kills every local kernel exactly. The same proof using the normalized Hadamard core
+\[
+ J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h,\qquad q=h-1,
+\]
+and the small skew repair with $\theta^2=cL^{-3/2}/h^2$, as in the companion manuscript, therefore applies verbatim. Specifically, the nonconstant-core rank is exactly $L(q-1)(k-1)$ by the isometry, the constant-core compression on nonkernel directions has a positive gap by the hypothesis, and the correction on macro nonconstant local kernels dominates the fourth-order error while adding no nonconstant-core rank. The resulting constant-core rank is at most $2Lk$; the uniformly bounded difference from the all-ones Gram for fixed $L$ proves the local limits.
+\end{proof}
+
+\section{Alternating complex diamond}
+Let $4<t\le t_D=1+\sqrt{17}$, and write
+\[
+ a=\tfrac12\sqrt{t(t-2)},\quad y=\sqrt{1-(a-1)^2},\quad b=2a/t,
+\]
+\[
+ R=\begin{pmatrix}t&-2&-a&-a\\-2&t&-a&-a\\-a&-a&t&0\\-a&-a&0&t\end{pmatrix},\qquad
+ Y=y\begin{pmatrix}0&0&1&-1\\0&0&-1&1\\-1&1&0&0\\1&-1&0&0\end{pmatrix},\qquad A=R+iY.
+\]
+The positive kernel is proportional to $(1,1,b,b)$, with $b^2=(t-2)/t<1$. All required off-diagonal moduli $|1+A_{ij}|$ equal one. In the twin-difference plane with orthonormal axes $e_H=(1,-1,0,0)^T/\sqrt2$, $e_L=(0,0,1,-1)^T/\sqrt2$, the real eigenvalues are $r_H=t+2,r_L=t$ and the skew is $2yJ$. The plane block is positive definite since $t(t+2)>4y^2$ for $t>4$. In the twin-constant quotient the only nonzero eigenvalue is $\lambda=2t-2$ with vector $v=(b,b,-1,-1)^T$. It follows that $A$ has rank three and is nonreal for $t<t_D$.
+
+The normalized factor columns are $\sqrt{r_H}e_H,\sqrt{r_L}e_L,\sqrt\lambda,v/\|v\|$; $\kappa=2y/\sqrt{r_Hr_L}$, and the weighted Gram is block diagonal between the twin-difference plane and quotient line. Its planar weights are unequal, so scalar-weighted paired channels cannot simply be used. Take $A'=\bar A$ and use one planar rotation $O=(I+J)/\sqrt2$. Its four matrix entries have squared magnitude $1/2$. With $u=(r_H,r_H,r_L,r_L)^T$ the squared moment matrix is exactly
+\[
+ D_0=\lambda^2\frac{(v^{\circ2})(v^{\circ2})^T}{(v^Tv)^2}
+       +\frac{1-\kappa^2}{8}uu^T .
+\tag{1}
+\]
+In particular $D_0\succeq0$, has constant blocks on twin groups, and kills the twin-difference plane. On that plane the two sides decouple into the positive definite $A,A'$. On the two-dimensional real quotient, symmetric and antisymmetric side coordinates give $R-D_0/2$ and $R+D_0/2$. The latter is strictly positive: $R$ is positive semidefinite with positive kernel vector, $D_0$ is positive semidefinite and $u$ has strictly positive inner product with the kernel. For the former, the condition on $\one_{8}^\perp$ tests only the line $w=(1,1,-1,-1)^T$. Directly,
+\[
+ w^TRw=4(t-1)+8a,\quad
+ \lambda^2\frac{(w^Tv^{\circ2})^2}{(v^Tv)^2}=4,\quad
+ \frac{1-\kappa^2}{8}(w^Tu)^2=2(1-\kappa^2).
+\]
+Therefore
+\[
+ w^T(R-D_0/2)w=4t-7+8a+\kappa^2>0.
+\tag{2}
+\]
+All hypotheses of Theorem~\ref{criterion} hold. We obtain exact $8Lq$ lines in rank at most $3L(q-1)+8L$, at common angle $\arccos(1/(1+t))$, for every $4<t\le t_D$ with fixed $L$ and arbitrary large $q$ in the subsequence. The parent's fixed-angle coefficient is $8/3$ here, yielding asymptotically optimal local realization. At $t=t_D$ this is a second construction of the old real diamond, not a new priority claim. For $4<t<t_D$ it is a nonuniform genuinely complex continuous branch not covered by weighted-real or flat-mode complex realizations.
+
+\paragraph{Evidence and scope.}
+Standard regular Hadamard convolutions, Schur complements and the prior regular weighted criterion are credited rather than recounted. The new single-channel rotational criterion removes an unnecessary scalar-weighted plane hypothesis and covers the full alternating-diamond interval via (1)--(2). Targeted priority remains provisional. Earlier real diamonds, flat complex clusters and the triangle--apex interval are not claimed again. Original fixed-angle context: Balla (arXiv:2110.15842), Jiang--Tidor--Yao--Zhang--Zhao, Hadamard constructions Jedwab--Wiebe. Exact algebra checks accompany the proof, and finite Fourier Gram tests are supplementary. No general complex cluster realization, unrestricted exact cardinality, Lean or external peer review asserted. AI-assisted development and drafting.
+\end{document}

@@ -100,3 +100,6 @@ O/91 retained (23/24/18/15/6/5), same project. [Audit](third-even-phase-gap-coef
 
 ## Reassessment after nonuniform complex realization (2026-12-31)
 O/91 provisional retained (23/24/18/15/6/5), same parent. [Audit](regular-weighted-complex-realization/AUDIT.md) proves the continuous new triangle–apex interval with exact endpoint and a weighted complex criterion extending earlier constructions. No new independent O gate or extra score for standard convolution or numerical checks; parent major significance remains the previously proved fixed-angle theorem and exact nonlinear optimizer. General complex clusters and exact integer cardinalities open. No Lean/release.
+
+## Reassessment after alternating complex diamond realization (2026-12-31)
+[Audit](alternating-complex-diamond-realization/AUDIT.md): new full continuous complex diamond branch and less restrictive weighted criterion; parent provisional O/91 (23/24/18/15/6/5) retained without extra points or new O admission. General complex realization and exact integer cardinality remain open; no Lean/release.

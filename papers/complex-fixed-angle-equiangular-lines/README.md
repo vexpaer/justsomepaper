@@ -83,3 +83,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: regular weighted Walsh realization of nonuniform complex clusters (2026-12-31)
 [New manuscript](regular-weighted-complex-realization/). New weighted complex moment criterion, improved regular convolution bound L⁻¹/², exact global realization of nonuniform complex triangle–apex clusters throughout 4<t≤t₀≈4.489308251, including the marginal endpoint via positive Schur correction. Sharp obstruction only for the specified two-sided real-isometry construction beyond t₀. 9,577 exact checks, 7,308,230 cumulative across twenty-seven manuscripts. General complex clusters and unrestricted cardinalities remain open. O/91 retained; no Lean/release.
+
+## Unreleased continuation: entire alternating complex diamond branch (2026-12-31)
+[New manuscript](alternating-complex-diamond-realization/). Single rotational Walsh channels replace scalar weighted planar moments by block orthogonality, giving every nonuniform complex alternating diamond with 4<t<1+√17 and recovering the old real endpoint. Exact global asymptotically optimal realization, 1,538 new exact checks; 7,309,768 cumulative across twenty-eight manuscripts. O/91 retained; no Lean/release. General complex clusters remain open.

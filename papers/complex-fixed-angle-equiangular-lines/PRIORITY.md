@@ -93,3 +93,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased regular weighted complex realization (2026-12-31)
 [Priority](regular-weighted-complex-realization/PRIORITY.md). Exact new nonuniform complex interval, weighted criterion and marginal endpoint; prior flat-mode and real cases credited. Construction-specific obstruction, not unrestricted nonrealizability.
+
+## Unreleased alternating complex diamond realization (2026-12-31)
+[Priority](alternating-complex-diamond-realization/PRIORITY.md). Full continuous nonreal diamond branch via one rotated channel per weighted skew plane; prior real endpoint credited. Targeted priority provisional.

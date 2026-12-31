@@ -844,7 +844,7 @@ theorem sec3_jsp_rank_two_three_contradiction (R S : M3) (z κ : ℝ)
       rw [hc2, norm_neg, norm_mul, norm_star, mul_pow] at h2
       rw [hc1, norm_neg, norm_mul, norm_star, mul_pow] at h1
       dsimp only [l0, l1, l2] at hl_sum ⊢
-      linear_combination h2 + h1 - 4 * ‖v q0_3‖ ^ 2 * hl_sum
+      linear_combination h2 + h1 + 4 * ‖v q0_3‖ ^ 2 * hl_sum
     rw [hsum4, Real.sqrt_mul (by norm_num), show Real.sqrt 4 = 2 from by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
   have hS0_S4_zero : L3_vec S0_corner uZZX_jsp = 0 ∧ L3_vec S0_corner uZZY_jsp = 0 ∧

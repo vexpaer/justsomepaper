@@ -39,7 +39,7 @@ private lemma dpp_det_poly_eq (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (
     ext i j
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
       Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, Polynomial.coe_evalRingHom]
-    by_cases hij : i = j <;> simp [hij, mul_comm]
+    by_cases hij : i = j <;> simp [hij] <;> ring
   rw [hL, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * (g x : ℂ)), Finset.mul_sum]
   refine Finset.sum_congr rfl fun f _ => ?_
   simp only [dppWeight, Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,
@@ -159,7 +159,8 @@ private lemma dpp_variance_re_algebra (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P
 For every rank-5 orthogonal projector `P` on four qubits, there exist nonnegative weights
 `p : (Fin 5 → Q4) → ℝ` supported on injective 5-tuples with `∑ f, p f = 1` such that for
 every real diagonal observable `h : Q4 → ℝ`:
-`∑ f, p f * (∑ i, h (f i))² = (∑ x, (P x x).re * h x)² + (1/2) ∑_{x,y} ‖P x y‖² (h x - h y)²`. -/\ntheorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5) :
+`∑ f, p f * (∑ i, h (f i))² = (∑ x, (P x x).re * h x)² + (1/2) ∑_{x,y} ‖P x y‖² (h x - h y)²`. -/
+theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5) :
     ∃ p : (Fin 5 → Q4) → ℝ,
       (∀ f, 0 ≤ p f) ∧
       (∀ f, ¬ Function.Injective f → p f = 0) ∧

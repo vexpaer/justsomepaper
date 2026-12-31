@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact multichannel real-cross Gram rank via Gaussian marginal deficits}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the least complex rank of a positive semidefinite Hermitian block matrix with fixed diagonal blocks and arbitrary real off-diagonal blocks, when each diagonal has at most one nonzero normalized skew pair. The answer is a mode count plus the largest real radical dimension, with an extra dimension precisely when a Gaussian deficit violates the polygon inequality in a block having maximal radical dimension. Unequal radical sizes can absorb the entire deficit without increasing rank. This is a real-cross channel theorem, not a general fixed-angle extremal configuration theorem.
+\end{abstract}
+\section{Setup and formula}
+Let $D_i=A_i+iB_i\succeq0$, with $A_i$ real symmetric and $B_i$ real skew symmetric. We minimize the complex rank of $G\succeq0$ with $G_{ii}=D_i$ and $G_{ij}$ real for $i\ne j$. The real kernel of $A_i$ is annihilated by $D_i$ and by any such completion: embed a real vector $x$ in block $i$ and use $x^*Gx=0$. Hence we may quotient these kernels and normalize by a real congruence. On the resulting support, $D_i$ becomes $I+iK_i$; $K_i$ has singular values at most one. Real orthogonal congruence preserves our problem.
+
+Assume each $K_i$ has rank zero or two. Call the rank-two blocks mode blocks; write their nonzero pair as $\pm i\kappa_i$ with $0<\kappa_i\le1$. Let $\ell_i=\dim\ker K_i$ on the normalized real support, including the entire support for a real-only block. Let $M$ be the number of mode blocks and $L=\max_i\ell_i$ (zero if there are no blocks). Set $\nu_i=1/\kappa_i$ and $b_i=\nu_i-1$ for mode blocks.
+\begin{theorem}
+The minimum rank is
+\[
+M+L+\begin{cases}
+1,&\text{if some mode block }j\text{ has }\ell_j=L
+\text{ and } b_j>\sum_{i\ne j} b_i,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+The sum runs over other mode blocks. There can be at most one strict polygon offender.
+\end{theorem}
+For example, three unequal modes can share a rank-three core when their deficits satisfy the polygon inequalities. If a strict offender has fewer radical directions than another block, it can use a spare radical axis and no extra complex dimension.
+
+\section{Proof}
+We use the pure Gaussian marginal theorem of Eisert--Tyc--Rudolph--Sanders \cite[Corollary 2]{ETRS}: for $m$ canonical pairs, a positive real covariance $R$ with $R J_m R=J_m$ and one-mode diagonal blocks $\nu_i I_2$ exists exactly if $\nu_i\ge1$ and the numbers $\nu_i-1$ obey the polygon inequalities. Here $J_m=\bigoplus_1^m\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. For general positive one-mode blocks the same criterion applies to the square roots of their determinants by local symplectic congruence. Such a pure covariance is realized by a square real symplectic frame: if $R J_m R=J_m$ then its positive square root is symplectic (by spectral calculus), and its Gram in complex space is $R+iJ_m$. This Gram is PSD of rank $m$ by symplectic congruence to $I+iJ_m$.
+ 
+\paragraph{Lower bound.}
+Realize a completion in $\mathbb C^N$ with real metric $g$ and symplectic form $\omega$ given by the real and imaginary parts of the Hermitian product. Rescale each normalized mode pair by $1/\sqrt{\kappa_i}$ to have symplectic Gram $J_1$ and real Gram $\nu_i I_2$. Pair planes $E_i$ are mutually symplectically orthogonal. Their direct sum $E$ is nondegenerate of real dimension $2M$. The radical directions of all blocks span an isotropic subspace of $E^\omega$, containing a subspace of dimension $L$: their imaginary products vanish within and between blocks, and against every mode. Thus $N\ge M+L$. For $M=0$ equality is achieved by sharing real orthonormal axes in $\mathbb C^L$.
+
+Now suppose $M>0$ and $N=M+L$. A maximal radical frame spans a Lagrangian $Z$ in $E^\omega$; every radical lies in $Z$ since it is symplectically orthogonal to $Z$ there. The complex metric complement $H=(Z\oplus iZ)^{\perp_g}$ has complex dimension $M$, and $Z^\omega=H\oplus Z$. All mode vectors lie in $H\oplus Z$. Their projections to $H$ preserve their symplectic products and form a square symplectic frame, hence their real covariance $R$ is pure. For each mode the projected real block is
+\[
+R_i=\nu_i I_2-C_i^T C_i,
+\]
+where $C_i$ holds the two real components in $Z$. It is positive definite, and its symplectic eigenvalue $\nu_i'=\sqrt{\det R_i}$ satisfies $1\le\nu_i'\le\nu_i$ (the lower bound follows also from positivity of the Hermitian Gram). If $\ell_i=L$, the block's own radical spans $Z$, and orthogonality within that block gives $C_i=0$. Thus $\nu'_i=\nu_i$. If a maximal-radical block $j$ strictly violates the original polygon, it must still violate the projected polygon, since the other eigenvalues can only decrease. That contradicts the marginal theorem, giving the extra lower bound.
+ 
+\paragraph{Sharp constructions.}
+If no polygon fails, realize the pure covariance with local blocks $\nu_i I_2$ in $\mathbb C^M$ and use a shared real orthonormal $L$-frame in a separate $\mathbb C^L$ for every radical (select $\ell_i$ axes). Rescale each canonical mode pair by $\sqrt{\kappa_i}$. All interblock imaginary products are zero and the prescribed diagonal is recovered.
+
+If $j$ strictly violates the polygon, let $a=b_j-\sum_{i\ne j}b_i>0$. Add one auxiliary mode with deficit $a$. The enlarged polygon holds, at equality for $j$, since its deficit equals the sum of the rest. Use the pure covariance for $M+1$ modes, discard the auxiliary pair, and adjoin the shared real $L$-frame. This realizes rank at most $M+L+1$ in all cases.
+
+Finally, if $\ell_j<L$, no auxiliary mode is needed. Reduce the offender's marginal to $\mu=1+\sum_{i\ne j}b_i<\nu_j$, preserving all other $\nu_i$. The reduced polygon holds at equality. In the corresponding pure covariance apply a local symplectic scaling to the offender, changing its local real Gram from $\mu I_2$ to $\operatorname{diag}(\mu^2/\nu_j,\nu_j)$ while leaving its symplectic Gram unchanged. In the extra $\mathbb C^L$, add to the first offender vector a component along one of the shared real axes, of length $\sqrt{\nu_j-\mu^2/\nu_j}$. This restores $\nu_j I_2$ while leaving all imaginary products unchanged. Assign the offender's radicals to $\ell_j$ different axes avoiding that axis, possible since $\ell_j<L$; other radicals use any required subset of the shared axes. Every prescribed real inner product within the same block is preserved, while real interblock entries are free. Rescale pairs as above and undo the congruences. The rank is at most $M+L$, proving the formula including saturation, zero modes, and singular original real supports.\hfill$\square$
+
+\section{Scope and checks}
+This extends the two-block spectral rank criterion to arbitrarily many blocks with one nonzero skew pair per block, even when radical dimensions differ. The pure marginal polygon itself is prior work. The new reduction is the real-radical obstruction and absorption mechanism. The accompanying exact verifier exercises rational symplectic frames, strict and boundary polygons, the discarded auxiliary mode, and the absorption construction. It supports the proof rather than replacing it. No assertion is made about blocks with several nonzero pairs, fixed real interblock magnitudes, unrestricted equiangular-line realizability, or the exact integer extremal function. No Lean proof is claimed.
+\begin{thebibliography}{9}
+\bibitem{ETRS} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders,
+Gaussian quantum marginal problem, \emph{Communications in Mathematical Physics} \textbf{280} (2008), 263--280; arXiv:quant-ph/0703225.
+\end{thebibliography}
+\end{document}

@@ -121,3 +121,7 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased spectral real-channel rank (2026-12-31)
 [Priority](spectral-real-channel-rank/PRIORITY.md). Exact spectral count formula and near-matched continuity; classical Fan–Pall and skew interlacing tools credited. Priority provisional.
+
+
+## Unreleased multichannel Gaussian rank (2026-12-31)
+[Priority](multichannel-gaussian-rank/PRIORITY.md). Exact multiblock one-mode real-cross rank and radical absorption formula; pure Gaussian marginal polygon credited to Eisert–Tyc–Rudolph–Sanders. Priority provisional.

@@ -111,3 +111,7 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: spectral real-channel rank (2026-12-31)
 [New manuscript](spectral-real-channel-rank/). Exact minimum real-cross PSD core rank for arbitrary Hermitian diagonals, including singular real supports and saturated skews: max(m+max(l−k), n+max(k−l)); equal r gives r+max|k−l|. Near matched simple spectra a minimizing cross approaches the matched cross; exact rational six-support example has rank seven with all three skew modes changed. 173,782 exact supporting assertions; cumulative 7,744,595 across 36 manuscripts, plus 233,376 prior interval nodes. Parent provisional O/91 (23/24/18/15/6/5) retained; no unrestricted mixed realization, integer extremum, Lean or release.
+
+
+## Unreleased continuation: multichannel Gaussian rank (2026-12-31)
+[New manuscript](multichannel-gaussian-rank/). Exact multichannel real-cross PSD rank for arbitrary many blocks with at most one normalized skew pair per block: M+L, plus one exactly when the unique strict deficit-polygon offender has maximal radical dimension L. Smaller-radical offenders absorb the deficit along a spare shared real axis. 3,025 exact supporting assertions; cumulative 7,747,620 across 37 manuscripts, plus 233,376 prior interval nodes. Parent provisional O/91 (23/24/18/15/6/5) retained; no unrestricted mixed equiangular realization, integer extremum, Lean or release.

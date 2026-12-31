@@ -883,16 +883,15 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
     have hsq : (R * spinFlip3 S).trace.re ≤ (z * Real.sqrt r + t) ^ 2 := by
       have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hrt 2
       rwa [Real.sq_sqrt hSF_nn] at h
-    have halg : ∀ (sf r0 z0 tv : ℝ), 0 ≤ r0 → sf ≤ (z0 * Real.sqrt r0 + tv) ^ 2 →
-        sf ≤ 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 := by
-      intro sf r0 z0 tv hr0 hle
-      have hr2 : Real.sqrt r0 ^ 2 = r0 := Real.sq_sqrt hr0
-      have h2 := sq_nonneg (z0 * Real.sqrt r0 - tv)
-      have heq : 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 - (z0 * Real.sqrt r0 + tv) ^ 2 =
-          (z0 * Real.sqrt r0 - tv) ^ 2 := by
-        rw [← hr2]; ring
+    have halg : ∀ (sf s0 z0 tv : ℝ), sf ≤ (z0 * s0 + tv) ^ 2 →
+        sf ≤ 2 * s0 ^ 2 * z0 ^ 2 + 2 * tv ^ 2 := by
+      intro sf s0 z0 tv hle
+      have h2 := sq_nonneg (z0 * s0 - tv)
+      have heq : 2 * s0 ^ 2 * z0 ^ 2 + 2 * tv ^ 2 - (z0 * s0 + tv) ^ 2 =
+          (z0 * s0 - tv) ^ 2 := by ring
       linarith
-    exact halg (R * spinFlip3 S).trace.re r z t hr hsq
+    have h0 := halg (R * spinFlip3 S).trace.re (Real.sqrt r) z t hsq
+    rwa [Real.sq_sqrt hr] at h0
   rw [htrRS] at hC
   have hfinal : ∀ (b e r0 s0 z0 tv sf : ℝ), 0 ≤ b - 1 →
       sf ≤ 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 →
@@ -1038,15 +1037,15 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
   have hm_le1 : ∀ k : Fin 3, m k ≤ 1 := fun k => by
     calc m k = ∑ x : Q3, (if x k then -(1 : ℝ) else 1) * (R x x).re := hm_eq k
       _ ≤ ∑ x : Q3, (R x x).re :=
-          Finset.sum_le_sum fun x _ => by cases x k <;> simp <;> linarith [hRdiag_nn x]
+          Finset.sum_le_sum fun x _ => by cases x k <;> simp; linarith [hRdiag_nn x]
       _ = 1 := hRdiag_sum
   have h1_sub_m : ∀ k : Fin 3, (1 - m k) / 2 =
       ∑ x : Q3, (if x k then (1 : ℝ) else 0) * (R x x).re := fun k => by
     have h : 1 - m k = ∑ x : Q3, (if x k then (2 : ℝ) else 0) * (R x x).re := by
       rw [← hRdiag_sum, hm_eq k, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun x _ => by cases x k <;> simp <;> ring
+      refine Finset.sum_congr rfl fun x _ => by cases x k <;> simp; ring
     rw [h, Finset.sum_div]
-    refine Finset.sum_congr rfl fun x _ => by cases x k <;> simp <;> ring
+    refine Finset.sum_congr rfl fun x _ => by cases x k <;> simp
   have hunion : 1 - (R q0_3 q0_3).re ≤ (A_sec3 3 R - 1) / 2 := by
     have h1 : 1 - (R q0_3 q0_3).re = ∑ x : Q3, (if x = q0_3 then (0 : ℝ) else 1) * (R x x).re := by
       have hsplit : ∑ x : Q3, (R x x).re =

@@ -7467,7 +7467,7 @@
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim.",
+      "basis": "A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim. December 31 trace-cubic alternative proof removes the sharp third-moment/Casimir estimate from the all-copy norm argument. Every even diagonal optimizer has flat one-site marginals; each pair is either I/9 or has largest eigenvalue >1/2, with trace-norm PPT separation >1/6, distillability and bounded-degree graph (5695). Maximally mixed pairs give exact normalized two-copy determinant restriction. 2,491 independent exact checks. No general optimizer classification or higher-dimensional claim; six scores retained, O/90 provisional.",
       "total": 90,
       "gate_checks": {
         "A": true,
@@ -7484,10 +7484,18 @@
         "https://arxiv.org/abs/1112.5271",
         "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers",
         "https://github.com/vexpaer/justsomepaper/actions/runs/52106686939",
-        "https://github.com/vexpaer/justsomepaper/actions/runs/52310811965"
+        "https://github.com/vexpaer/justsomepaper/actions/runs/52310811965",
+        "https://arxiv.org/abs/quant-ph/9708015",
+        "https://arxiv.org/abs/1010.1750",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/paper.tex",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/paper.pdf",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/verify.py",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/verification.log",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/AUDIT.md",
+        "papers/qutrit-werner-holevo-all-tensor-powers/flat-optimizer-rigidity/PRIORITY.md"
       ],
-      "assessment_date": "2026-12-28",
-      "assessment_scope": "Unconditional full-paper end-to-end Lean 4.36.0 + Mathlib formalization verified in CI 52310811965 (49 libraries, 50 audit files, 635 unique audited theorems, 0 errors, 0 warnings, 0 sorry, strictly [propext, Classical.choice, Quot.sound], artifact 18060950279; prior main-norm CI 52106686939). Proves actual_calibration_gate, qutrit_determinant_all_tensor_powers, and qutrit_werner_holevo_all_tensor_powers directly for the unrestricted complex determinant tensor and mixed-input qutrit Werner–Holevo channel, plus the full E9 finite 48-element twirl, tensorized separable-cone invariance, Choi contraction equivalence, matrix-level IsLeast relative-entropy values (e9_matrixRelEntropy_isLeast, e9_matrixRelEntropy_even, e9_matrixRelEntropy_odd), and regularized limit (e9_matrixRelEntropy_limit). Mathematical priority remains provisional; independent specialist review remains pending.",
+      "assessment_date": "2026-12-31",
+      "assessment_scope": "Unconditional full-paper end-to-end Lean 4.36.0 + Mathlib formalization verified in CI 52310811965 (49 libraries, 50 audit files, 635 unique audited theorems, 0 errors, 0 warnings, 0 sorry, strictly [propext, Classical.choice, Quot.sound], artifact 18060950279; prior main-norm CI 52106686939). Proves actual_calibration_gate, qutrit_determinant_all_tensor_powers, and qutrit_werner_holevo_all_tensor_powers directly for the unrestricted complex determinant tensor and mixed-input qutrit Werner–Holevo channel, plus the full E9 finite 48-element twirl, tensorized separable-cone invariance, Choi contraction equivalence, matrix-level IsLeast relative-entropy values (e9_matrixRelEntropy_isLeast, e9_matrixRelEntropy_even, e9_matrixRelEntropy_odd), and regularized limit (e9_matrixRelEntropy_limit). Mathematical priority remains provisional; independent specialist review remains pending. December 31 supplement: an alternative norm argument using the earlier calibration/extendibility, strong pair-marginal optimizer rigidity and isometric restriction, separately not Lean-formalized. Existing full-paper Lean applies to original theorem only.",
       "review": {
         "type": "independent_scope_evidence_rerating",
         "previous_grade": "O",
@@ -7495,8 +7503,8 @@
         "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
         "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
         "breakthrough_significance": "A complete all-copy formula for the canonical qutrit example, if correct, closes an important longstanding regularization endpoint with consequences beyond fixed-copy certificates. Prior one/two-copy values excluded; no higher-dimensional all-copy claim.",
-        "independent_impact": "reach 13 / 15 reference; comparable-impact gate provisionally supported",
-        "priority_status": "provisional; original priority record retained"
+        "independent_impact": "Reach 13 / 15 retained: original all-copy formula plus a simpler reusable trace-cubic argument and exact quantitative pair constraints on diagonal optimizers. No complete optimizer classification or higher-dimensional endpoint; no numerical score inflation.",
+        "priority_status": "Provisional original and supplement; targeted prior-art checks not exhaustive."
       }
     },
     "papers/rfcs-projective-systems": {

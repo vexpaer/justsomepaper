@@ -12,6 +12,10 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 **Publication revision (2026-12-11) & full Lean upgrade (2026-12-28):** the LaTeX source contains expanded introduction, exact general calibration contraction, third-moment derivations, symmetric-extension and relative-entropy arguments, references, and AI/verification disclosures. The checked-in PDF is the previous release; the manuscript CI builds the revised PDF as an artifact. The earlier Lean 4.33.1 algebraic/conditional formalization has been superseded by the unconditional full-paper end-to-end Lean 4.36.0 + Mathlib formalization in `lean/` (`QutritFull.lean` + `QutritEntropy*.lean`, PR #17 & PR #18). See [publication audit](PUBLICATION_AUDIT.md) and [finite entropy bridge](LEAN-ENTROPY-BRIDGE.md). Independent specialist review remains pending.
 
+## December 31: flat optimizer rigidity (new, not Lean-formalized)
+
+[Supplement PDF](flat-optimizer-rigidity/paper.pdf) · [Scope and reproduction](flat-optimizer-rigidity/README.md). The all-copy norm argument can be simplified by the exact trace-cubic identity, without the sharp adjoint moment/Casimir step. In every even diagonal optimizer each pair marginal is either I₉/9 or has largest eigenvalue strictly > 1/2 (NPT/distillable, trace-norm PPT separation > 1/6). The graph of nontrivial pairs has degree at most 5,695; maximally mixed pairs give an exact isometric restriction. 2,491 exact checks. No complete optimizer classification or higher-dimensional claim. The original parent Lean verification and historical releases remain unchanged; this supplement has no new Lean verification.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

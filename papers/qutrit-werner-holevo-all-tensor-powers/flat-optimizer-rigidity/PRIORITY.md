@@ -1,0 +1,7 @@
+# Prior work and scope — December 31, 2026
+
+The original all-copy norm and the calibration are Wang's earlier parent result (Zenodo 25125987, fixed source at 6c314a8685487b006cbc1c3ee7511c662e0bea23). The new scope is an alternative norm argument based on flatness and the trace-cubic identity; spectral rigidity for diagonal even optimizers and encoded odd maximizing triples; quantitative PPT separation and bounded-degree graph; exact isometric restriction when a pair is maximally mixed. No claim of a fully independent original norm proof or general optimizer classification.
+
+Werner–Holevo (2002, quant-ph/0203003), Zhu–Chen–Hayashi (2010, 1002.2511) and Christandl–Schuch–Winter (2012, 0910.4151) supply the channel/antisymmetric-state context and earlier one/two-copy work. Reduction/distillability is Horodecki–Horodecki (quant-ph/9708015), and the faithful one-way LOCC squashed-entanglement bound and monogamy are credited to Brandão–Christandl–Yard (corrected arXiv:1010.1750) and Christandl–Winter. These known tools are not claimed as new.
+
+Targeted searches on Dec31 of qutrit determinant tensor injective norm optimizer, Werner–Holevo tensor powers equality characterization, antisymmetric-state pairwise maximally mixed optimizer, and geometric entanglement of determinant states did not identify this exact pair dichotomy or contraction restriction. The relevant earlier sources above and original parent proof were checked. Priority remains provisional, not a comprehensive novelty certification.

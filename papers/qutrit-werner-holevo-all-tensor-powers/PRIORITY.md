@@ -16,3 +16,7 @@ Other Schatten exponents, higher dimensions and Werner-state distillability are 
 ## Publication-readiness recheck (2026-12-11)
 
 Targeted web searches of the all-copy qutrit maximum output infinity norm and antisymmetric-state regularized separable relative entropy did not identify an earlier identical formula. [OQP E9](https://open-quantum-problems.vercel.app/p/E9) records the December 7 release as not peer reviewed; this is acknowledgement of a claim, not independent mathematical validation. Priority remains provisional.
+
+## December 31 optimizer supplement
+
+[Trace-cubic proof and optimizer rigidity](flat-optimizer-rigidity/PRIORITY.md) reuses the original calibration and extendibility but replaces the sharp-moment estimate in the norm proof. The exact pair dichotomy and normalized restriction were not located in targeted searches; new proof depends on known reduction and squashed-entanglement results as explicitly credited. No global priority claim or complete optimizer classification.

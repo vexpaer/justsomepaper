@@ -1,0 +1,3 @@
+EXACT CHECKS: 2491
+Haar identity: (7 Tr(H^3)+2 Tr((H^Gamma)^3))/60
+Strict active eigenvalue threshold > 1/2; degree < 5184 ln(3) < 5696.

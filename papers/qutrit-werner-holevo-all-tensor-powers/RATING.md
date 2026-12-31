@@ -37,3 +37,7 @@ A complete all-copy formula for the canonical qutrit example, if correct, closes
 Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
 
 The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
+
+## December 31 scope-and-evidence reassessment
+
+O/90 provisional (difficulty 23, originality 23, importance 18, reach 13, history 8, method 5) retained. The trace-cubic alternative norm proof removes the sharp adjoint third-moment/Casimir estimate from the norm argument; the new exact pair-marginal spectral dichotomy, quantitative PPT separation, bounded-degree graph, and contraction restriction strengthen the actual optimizer theory. [Supplement audit](flat-optimizer-rigidity/AUDIT.md) records 2,491 exact checks. This is not yet a complete optimizer classification, a higher-dimensional endpoint, a second O admission, or new Lean verification. The original theorem remains the O-gate basis; the six scores were reviewed without double-counting overlapping proof and result contributions.

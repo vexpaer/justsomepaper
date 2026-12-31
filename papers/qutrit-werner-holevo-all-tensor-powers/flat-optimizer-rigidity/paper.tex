@@ -1,0 +1,112 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\title{Flat optimizer rigidity and a trace-cubic proof\\ of qutrit determinant tensor powers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We simplify the all-copy grouped qutrit determinant norm proof by eliminating the sharp adjoint third-moment estimate from the norm argument. Every even diagonal optimizer has maximally mixed one-site marginals. We express the calibrated third moment as two cubic traces, one after partial transpose. Using the sharp moment estimate only for rigidity, we prove that every two-site marginal of any even diagonal optimizer is either $I_9/9$ or has largest eigenvalue strictly above $1/2$. The latter violates the reduction criterion and is at trace-norm distance greater than $1/6$ from normalized PPT states. A one-way LOCC separation and squashed-entanglement monogamy bound the number of such neighbors per site by $5695$ independently of tensor power. A maximally mixed pair forces an exact isometric restriction of the remaining determinant form. We do not classify all global optimizers or prove a higher-dimensional formula.
+\end{abstract}
+
+\section{Flatness and the exact third trace}
+Let $E_n=\epsilon^{\otimes n}$ be the grouped trilinear form of the qutrit determinant, and $t_n=\|E_n\|_{\rm inj}$, with $t_0=1$. Put $\beta=2/\sqrt3$. We use the parity identity $t_{2m}=\beta t_{2m-1}$ and the calibrated cubic from the parent proof (\cite{wang}, Sections 2--3). The identity does not use the all-copy answer. Indeed, for any unit diagonal tester of the even form, Schmidt expansion across any one site with Schmidt coefficients $b_1,b_2,b_3$ gives
+\[
+ |E_{2m}(x,x,x)|=6b_1b_2b_3
+ |E_{2m-1}(u_1,u_2,u_3)|\le\beta t_{2m-1}.
+\]
+Banach's theorem and an orthonormal maximizing alternating triple give sharpness. Equality forces $b_1=b_2=b_3=1/\sqrt3$, so \emph{every} one-site marginal of an even diagonal optimizer is $I_3/3$. In particular, appending a reference qutrit to any odd orthonormal maximizing triple $u_i$ produces an even diagonal optimizer
+$|\Psi\rangle=3^{-1/2}\sum_i|i\rangle\otimes u_i$, after choosing the overall phase. This is independent of the unknown odd-to-even ratio in the original norm proof.
+
+Separate any physical site of the odd triple, writing $u_i=\sum_a v_{ia}\otimes e_a$. The Gram $G=L^*L$, where $L(M)=\sum_{ia} M_{ia}v_{ia}$, is three times the full transpose of the reference--site reduced state. It obeys $G\succeq0$, $\Tr_1G=\Tr_2G=I_3$. Write $H=G-I_9/3$, $Y(U)=\langle U,HU\rangle$ on $SU(3)$, and $X=\Tr H^2$, $v=X/8$. Superscript $\Gamma$ transposes the second matrix factor.
+\begin{lemma}[Trace cubic]\label{trace}
+For every Hermitian $H$ with both partial traces zero,
+\[
+ \EE Y^3=\frac{7\Tr H^3+2\Tr((H^\Gamma)^3)}{60}.
+\]
+\end{lemma}
+\begin{proof}
+Expand $H=\sum_{ij}h_{ij}T_i\otimes T_j^{\mathsf T}$ in a real Hilbert--Schmidt orthonormal traceless Hermitian basis. With $d_{ijk}=\Re\Tr(T_iT_jT_k)$ and $f_{ijk}=\Im\Tr(T_iT_jT_k)$, use the degree-three adjoint invariants and their squared norms $20/3,12$ as in the parent calibration. Put $D=\sum h_{ii'}h_{jj'}h_{kk'}d_{ijk}d_{i'j'k'}$ and define $F$ with $f$ in place of $d$. Haar projection onto the two orthogonal invariant tensors gives $\EE Y^3=3D/20+F/12$. In the trace expansions, symmetric--alternating cross terms vanish, and reversing the second trace by transpose changes the sign of its imaginary part. Thus $\Tr H^3=D+F$ and $\Tr((H^\Gamma)^3)=D-F$. Equivalently, the third unitary Weingarten moment gives the same result: contractions with either permutation having a fixed point vanish by a partial trace, while the two equal three-cycles give $2(7/120)\Tr H^3$ and the two opposite three-cycles give $2(1/60)\Tr((H^\Gamma)^3)$. The moments are phase-invariant, so $U(3)$ and $SU(3)$ coincide.
+\end{proof}
+Let $A=E_{n-1}/t_{n-1}$ for odd $n$, $R=t_n/t_{n-1}$. The parent calibration (not its sharp third-moment bound) gives
+\begin{equation}\label{gate}
+ R^2(1+4v)\le\EE|A(L(U),L(U),L(U))|^2\le 1+3v+\EE Y^3.
+\end{equation}
+Also $G^\Gamma\preceq I_9$, since $Z\mapsto\Tr(Z)I-Z^{\mathsf T}$ is completely positive (Choi $I-\mathbb F\succeq0$); apply it to the second factor of $G$. Thus $H^\Gamma\preceq (2/3)I$, even if not positive.
+
+\begin{theorem}[Alternative all-copy norm argument]
+The proof of $t_{2m}=t_{2m+1}=\beta^m$ does not need the sharp signed third-moment inequality or its symmetric-square Casimir estimate.
+\end{theorem}
+\begin{proof}
+If $G$ is separable with first marginal $I_3$, then $G\preceq I_9$ by bounding its second positive factors by their traces. Consequently $H,H^\Gamma\preceq (2/3)I$. Since $\Tr(H^\Gamma)^2=\Tr H^2=8v$, Lemma~\ref{trace} bounds $\EE Y^3\le(4/5)v$. Equation~\eqref{gate} gives $R\le1$ at such a Gram. All bounds are continuous on the compact doubly normalized set. The common-reference symmetric-extension argument in the parent proof gives, for arbitrarily many odd sites, a Gram tending to separability; both marginals stay $I_3$ by flatness. Thus $R_n\to1$ along the odd integers (always $R_n\ge1$ from product testers). Put $a_m=t_{2m}/\beta^m$. Parity and supermultiplicativity imply $a_m\ge1$, $a_{m+k}\ge a_ma_k$, $a_m/a_{m-1}=R_{2m-1}$. Averaging the logarithms gives $a_m^{1/m}\to1$; for every fixed $k$, $a_{mk}\ge a_k^m$ yields $a_k=1$. This recovers the exact norm formula and its parent channel and entropy consequences with no new assumption.
+\end{proof}
+
+\section{Spectral rigidity of all optimizing pairs}
+From now on use the all-copy formula and the sharp third-moment bound of the parent proof, $|\EE Y^3|\le2v^{3/2}$. Hence $R=1$ in \eqref{gate}; if $H\ne0$, then $v\le\EE Y^3\le2v^{3/2}$, so $X\ge2$.
+\begin{lemma}[Weighted trace inequality]\label{weighted}
+If $K$ is a traceless Hermitian $9$-by-$9$ matrix, $K\preceq cI$, $c>0$, and $X=\Tr K^2$, then
+\[
+ \Tr K^3\le cX-\frac{X^2}{9c}.
+\]
+Equality requires each eigenvalue to be $c$ or $-X/(9c)$.
+\end{lemma}
+\begin{proof}
+For eigenvalues $z_i$, weights $c-z_i$ sum to $9c$ and their weighted sum of $z_i$ is $-X$. Weighted Cauchy--Schwarz gives $\sum(c-z_i)z_i^2\ge X^2/(9c)$, with equality as asserted.
+\end{proof}
+\begin{theorem}[Strict pair dichotomy]\label{dichotomy}
+In any unit even diagonal optimizer of $E_{2m}$, or the encoded state of any odd orthonormal maximizing triple, every two-site marginal of the even state is either $I_9/9$ or satisfies
+\[
+ \lambda_{\max}(\rho)>\tfrac12 .
+\]
+In particular, a nontrivial two-site marginal is distillable, NPT, and has trace-norm distance greater than $1/6$ from normalized PPT states.
+\end{theorem}
+\begin{proof}
+Choose either member of the pair as reference by splitting off its site in the even diagonal optimizer. The other member gives $G=3\rho^{\mathsf T}$ (up to factor order). If $H=0$, it is the maximally mixed pair. Otherwise let $a=\lambda_{\max}(H)>0$. Apply Lemma~\ref{weighted} to $H$ with $c=a$ and to $H^\Gamma$ with $c=2/3$. The necessary gate $\EE Y^3\ge X/8$ and Lemma~\ref{trace} give
+\[
+ \tfrac{15}{2}\le 7a+\tfrac43-
+ X\left(\tfrac7{9a}+\tfrac13\right)
+ \le7a+\tfrac23-\tfrac{14}{9a}.
+\]
+Equivalently $7a-14/(9a)\ge41/6$, whose exact positive threshold is $a=7/6$. At equality $X=2$ and Lemma~\ref{weighted} would give only eigenvalues $7/6,-4/21$ for $H$. Trace zero would require $24/19$ copies of $7/6$, impossible. Thus $\lambda_{\max}(G)>3/2$.
+
+Both local marginals of $\rho$ are $I_3/3$, so reduction positivity fails and the Horodecki reduction criterion \cite{horodecki} proves distillability and NPT. For any normalized PPT $\sigma$, $\sigma\preceq\sigma_A\otimes I$ by the same completely positive transpose-reduction map. Set $\varepsilon=\|\rho-\sigma\|_1$. Both $\rho-\sigma$ and their marginal difference are traceless Hermitian, so their operator norms are at most $\varepsilon/2$ (partial trace contracts trace norm). Hence $\lambda_{\max}(\rho)\le 1/3+\varepsilon$, proving strict separation.
+\end{proof}
+
+\section{A bounded-degree graph and exact restrictions}
+\begin{theorem}
+For every even diagonal optimizer, form the graph on its sites whose edges are non-maximally-mixed pair marginals. Every vertex has degree at most $5695$.
+\end{theorem}
+\begin{proof}
+For each edge take a unit top eigenvector $\phi=\sum_i r_i|ii\rangle$ in Schmidt bases, $r_i\ge0$, $\sum r_i^2=1$. Let $D_\phi=P_\phi-\phi_A\otimes I$, with $P_\phi=|\phi\rangle\langle\phi|$ and $\phi_A=\Tr_B P_\phi$. By Theorem~\ref{dichotomy}, $\Tr(D_\phi\rho)>1/6$; every separable $\sigma$ has $\Tr(D_\phi\sigma)\le0$ by reduction positivity.
+
+Write $S=(\sum_i r_i)^2\le3$. Average projectors onto the products of the unnormalized vectors $\sum_i\sqrt{r_i}\zeta_i|i\rangle$ and $\sum_j\sqrt{r_j}\bar\zeta_j|j\rangle$, with independent uniform cube-root phases. Phase matching gives
+$P_\phi+\sum_{i\ne j}r_i r_j|ij\rangle\langle ij|$.
+This is a positive combination of unit product effects of total weight $S$. Therefore $D_\phi$ is that combination minus product effects of total weight $S-1$ and minus the single local effect $\phi_A\otimes I$. For traceless $Z=\rho-\sigma$, each such effect $M$ is a binary one-way LOCC test, so $2|\Tr(MZ)|\le\|Z\|_{\mathrm{LOCC}\to}$. The total absolute coefficient weight is $2S\le6$. Thus $\|\rho-\sigma\|_{\mathrm{LOCC}\to}>1/18$, uniformly over separable $\sigma$ (the witness gap is strictly above $1/6$ independent of $\sigma$).
+
+The corrected faithful squashed-entanglement estimate of Brand\~ao--Christandl--Yard \cite{bcy} yields $E_{\rm sq}(\rho)>1/(16\ln2\cdot18^2)$ on every edge. Its monogamy and upper bound $E_{\rm sq}(A:B_1\cdots B_k)\le\log_2 3$ give degree $<5184\ln3<5696$. The final strict inequality follows from the rational positive series and a geometric tail bound: \[\ln3=2\sum_{j\ge0}\frac{(1/2)^{2j+1}}{2j+1}.\]
+\end{proof}
+\begin{theorem}[Restriction for a mixed pair]
+Let $x$ be an even diagonal optimizer, $n\ge4$, and suppose two sites have pair marginal $I_9/9$. After an overall phase, write $x=\sum_{ia}|i,a\rangle\otimes w_{ia}/3$, with nine orthonormal contraction vectors $w_{ia}$. The isometry $V(M)=\sum_{ia}M_{ia}w_{ia}$ from complex $3$-by-$3$ matrices (Hilbert--Schmidt metric) satisfies
+\[
+ \frac{E_{n-2}(V(M),V(M),V(M))}{t_{n-2}}=3\sqrt3\det M.
+\]
+Thus the restriction is exactly the normalized two-copy determinant form, including trilinear polarization.
+\end{theorem}
+\begin{proof}
+Use the first site as reference, so the triple contractions at the second site are $w_{ia}/\sqrt3$. The calibration gives $G=I_9/3$, $H=0$, $R=1$ and cubic $p(U)=1+q(U)$ on $SU(3)$ with Haar mean one and $|p(U)|\le1$. Hence $\EE|p-1|^2=0$, and continuity implies $p(U)=1$. The homogeneous cubic polynomial $p(M)-\det M$ vanishes on $SU(3)$; its determinant, adjoint and symmetric-cube components vanish by the Cauchy decomposition and Schur orthogonality from the parent calibration. Equivalently $SU(3)$ is Zariski dense in $SL_3(\mathbb C)$, and homogeneity gives equality on invertible matrices and their closure. Substitute $L=V/\sqrt3$. Finally $E_2(M,M,M)=6\det M$ and $t_2=2/\sqrt3$, giving precisely the asserted normalized restriction. Plugging nine mutually Hilbert--Schmidt orthogonal unitaries divided by $\sqrt3$ exhibits nine orthogonal maximizing diagonal vectors in the contraction subspace. This does not imply that $x$ is a tensor product of pairs.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The norm simplification relies on the parent calibration and extendibility argument; strict optimizer rigidity also invokes its sharp moment bound. The new third-trace identity and rational inequalities are checked independently by \texttt{verify.py} (2491 exact assertions), including direct degree-three Haar permutation contractions, rational spectra, phase matching, pairing examples and determinant normalization. Checks support, not replace, symbolic arguments. Targeted searches did not locate this exact optimizer dichotomy or restriction; priority is provisional. Earlier one/two-copy norm constructions, reduction and monogamy theorems are credited. No new Lean formalization, external review, unrestricted optimizer classification, or general-dimensional channel formula is claimed. AI assistance was used in proof development and verification.
+\begin{thebibliography}{6}
+\bibitem{wang} X. Wang, Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm, 2026, \href{https://doi.org/10.5281/zenodo.25125987}{Zenodo 25125987}; revised source, \href{https://github.com/vexpaer/justsomepaper/tree/6c314a8685487b006cbc1c3ee7511c662e0bea23/papers/qutrit-werner-holevo-all-tensor-powers}{fixed repository}.
+\bibitem{horodecki} M. Horodecki and P. Horodecki, Reduction criterion of separability and limits for a class of distillation protocols, Phys. Rev. A 59 (1999), 4206; \href{https://arxiv.org/abs/quant-ph/9708015}{quant-ph/9708015}.
+\bibitem{bcy} F. G. S. L. Brand\~ao, M. Christandl and J. Yard, Faithful squashed entanglement, Commun. Math. Phys. 306 (2011), 805--830; corrected version \href{https://arxiv.org/abs/1010.1750}{arXiv:1010.1750}.
+\end{thebibliography}
+\end{document}

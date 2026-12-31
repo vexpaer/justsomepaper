@@ -1,0 +1,11 @@
+# Internal proof and evidence audit
+
+2026-12-31, fixed input parent main 6c314a8685487b006cbc1c3ee7511c662e0bea23.
+
+- Flat one-site marginals follow at each site directly from the equality case of the alternating-Schmidt AM-GM bound. The encoded odd optimum is an even diagonal optimum even before the unknown all-copy theorem, avoiding circularity in the simplified proof.
+- Both partial traces of H vanish. The two cubic contractions are proved by invariant adjoint projection (parent d/f norm conventions), independently checked by 36 permutation contractions per rational-Gaussian-integer H. Fixed-point contractions vanish; same vs opposed three-cycles give Tr H^3 vs Tr (H^Gamma)^3. Partial transpose preserves the squared Hilbert-Schmidt norm. Complete positivity of transpose-reduction gives G^Gamma <= I for positive G; separability gives G <= I. The 4/5 moment comparison closes the prior asymptotic proof without relying on the sharp signed estimate.
+- For rigidity only, prior sharp bound gives X >= 2. Weighted Cauchy-Schwarz and the two trace cubes force a >= 7/6; equality would require noninteger 24/19 multiplicity. Hence largest marginal eigenvalue > 1/2. Trace-zero differences bound operator norm by half trace norm, giving strict PPT separation. Distillability is credited to the reduction criterion.
+- Phase-averaged product effects implement a finite sum witness. Total coefficient weight 2S <= 6, and binary tests are one-way LOCC under the corrected BCY distinguishability norm. A uniform witness gap >1/6 gives E_sq >1/(16 ln2 *18^2); monogamy and exact ln3 series bound imply degree <5696.
+- In the mixed-pair case, the cubic equals determinant on SU3, and homogeneous extension plus polarization gives the exact normalized restriction. Scope: no factorization claim.
+- Independent verifier: 2491 exact checks (12 arbitrary traceless-block H with integer Gaussian entries; exact third permutation contractions, trace-square equality, weighted trace inequalities, multiplicity obstruction, phase matching, ln3 estimate, two/four/six matched-pair states, determinant normalization).
+- PDF compiled twice, three pages visually inspected; author Ximing Wang, South China University of Technology. No new Lean, no new release or external review. Parent O/90 retained after six-component scope reassessment.

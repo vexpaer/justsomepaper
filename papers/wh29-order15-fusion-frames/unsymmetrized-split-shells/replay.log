@@ -1,0 +1,10 @@
+PASS 2split(7*19)       M= 133 nz=  53 eigs=  45 L_lift=1.74199 > sqrt(3)
+PASS 2split(19*43)      M= 817 nz= 296 eigs= 273 L_lift=1.78033 > sqrt(3)
+PASS 2split(19*61)      M=1159 nz= 416 eigs= 387 L_lift=1.78353 > sqrt(3)
+PASS 2split(43*61)      M=2623 nz= 912 eigs= 875 L_lift=1.78707 > sqrt(3)
+PASS 2split(43*67)      M=2881 nz=1000 eigs= 961 L_lift=1.78694 > sqrt(3)
+PASS mixed(5*23*7)      M= 805 nz= 308 eigs= 269 L_lift=1.77803 > sqrt(3)
+
+ALL 6 BASE CERTIFICATES PASSED PURE-INTEGER VERIFICATION.
+Total V_0 eigenvalues certified: 2810
+Residuals of e069a81f unconditionally cleared: 9/40 (4,779 -> 4,788/4,819 = 99.36%, 31 residual; 0 non-squarefree, 0 pure-split).

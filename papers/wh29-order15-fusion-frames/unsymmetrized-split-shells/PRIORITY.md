@@ -1,0 +1,2 @@
+# Priority
+WH torus harmonic analysis and canonical normalization previously established; prior split-ring and square-factor torus lifting at 0aff2d0c and e069a81f. New exact weights for unsymmetrized shell product blocks and 9 additional exclusions in the pinned census. Related original-source literature Bos–Waldron, Zauner, Appleby et al., and public PC-90950 competing partials credited. No exhaustive first-publication certification and no general solution. R410 Gemini-assisted; Dot corrected phase/rank descriptions and independently verified.

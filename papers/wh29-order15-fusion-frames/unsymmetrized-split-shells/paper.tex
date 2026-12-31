@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Split-Torus Shells with Unsymmetrized Phases: Six New SIC Kernel Certificates}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Continuing the canonical odd-twin Weyl--Heisenberg SIC stabilizer exclusion program, we give an exact split-torus shell decomposition without averaging opposite nonzero shell indices. Its real part is simultaneously diagonal in the Fourier eigenbasis, while each imaginary coupling is a multiple of a fixed Pauli matrix. Integer interval estimates and Weyl perturbation certify six new base moduli above the $\sqrt3$ threshold, eliminating nine of forty residual candidate splits in the fixed $4\le m\le20{,}000$ census. The remaining list has 31 entries, none pure split or nonsquarefree. This is a canonical order-three fixed-space exclusion result, not general odd-order cyclicity or SIC existence.
+\end{abstract}
+\section{Split shell calculation}
+Use the previous split-ring and square-factor lifting manuscripts at commits \texttt{0aff2d0c} and \texttt{e069a81f}. For odd split prime $p\equiv1\pmod3$, take a primitive root $g$, $\lambda=g^{(p-1)/3}$, $\omega=e^{2\pi i/p}$, and the displacement convention
+\[
+ D_{(a,b)}|k\rangle=\omega^{b(k+a/2)}|k+a\rangle .
+\]
+Let $L_1,L_2$ be the sums of the nonzero displacements on the two coordinate axes, and $H_r=\sum_{t\ne0}D_{(t,r/t)}$ for $r\ne0$. These Hermitian operators commute with all multiplicative dilations. In the multiplicative character basis
+\[
+ e_{00}=|0\rangle,\quad e_{01}=\tfrac1{\sqrt{p-1}}\sum_{k\ne0}|k\rangle,\quad
+ e_j=\tfrac1{\sqrt{p-1}}\sum_{k=0}^{p-2}e^{-2\pi i j k/(p-1)}|g^k\rangle,
+\]
+$1\le j\le p-2$, the only nontrivial multiplicity space is $E_0=\operatorname{span}(e_{00},e_{01})$. Dilation by $\lambda$ has sector $j\bmod3$ on $e_j$ and sector zero on $E_0$.
+
+\begin{theorem}
+On nontrivial characters, $L_1+L_2$ is $-2$ and
+\[
+ H_r:e_j\mapsto\left(\sum_{k=1}^{p-2}\cos 2\pi\left(\frac{jk}{p-1}
+ +\frac{r c_k}{p}\right)\right)e_j,qquad
+ c_k=\frac{g^k+1}{2(g^k-1)}\pmod p .
+\]
+Let $F= p^{-1/2}\begin{pmatrix}1&\sqrt{p-1}\\\sqrt{p-1}&-1\end{pmatrix}$ and $\theta=2\pi (r/2\bmod p)/p$. In $E_0$,
+\[
+ L_1+L_2=(p-2)I+\sqrt p F,qquad
+ H_r=\cos\theta(-I+\sqrt pF)+\sqrt{p-1}\sin\theta\,\sigma_y ,
+\]
+where $\sigma_y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$.
+\end{theorem}
+\begin{proof}
+For distinct nonzero $a,b$, the matrix element $\langle a|H_r|b\rangle=\omega^{r/2+rb/(a-b)}$. Setting $a/b=g^k$ gives the character formula, real by $c_{-k}=-c_k$. The diagonal entries at $0,0$ and at each nonzero basis vector vanish. The $00,01$ entry is $\sqrt{p-1}\omega^{-r/2}$, with conjugate reverse entry. Here the minus sign is essential for the displacement convention displayed above. The map $(x+1)/(2(x-1))$ sends $\mathbb F_p\setminus\{0,1\}$ bijectively to $\mathbb F_p\setminus\{1/2,-1/2\}$ by its inverse $(2y+1)/(2y-1)$; consequently the $01,01$ entry is $-2\cos\theta$. This gives the claimed $E_0$ block. The isotropic sum follows by explicitly adding the nonzero cyclic shifts and the nontrivial diagonal phases. All real parts are linear combinations of $I,F$; the imaginary term is a full-rank $2\times2$ Pauli term, not rank one.
+\end{proof}
+Diagonalize $F$ by a real orthogonal transformation. This produces diagonal shell values $(\sqrt p-1)\cos\theta$ and $-(\sqrt p+1)\cos\theta$ on the two Fourier eigenlines, with a possible common sign change of the Pauli coupling from the orientation of the real basis.
+\section{Tensor product certificates}
+For two distinct split primes take any real linear combination of tensor products of identity, combined isotropic sum and individual $H_r$ shells, excluding the identity--identity term. Canonical CRT coordinates identify the order-three fixed sector with the direct sum of the tensor character spaces having sector sum zero. Every scalar block is exactly a weighted sum of the shell character values. Each size-two block has diagonal $d_\pm$ and one Pauli coefficient $\eta$, yielding $\lambda_{\min}\ge\min(d_+,d_-)-|\eta|$. Each size-four block has diagonal $d_{\pm,\pm}$ and perturbation
+\[
+ \sigma_y\otimes\operatorname{diag}(\eta_{1,+},\eta_{1,-})
+ +\operatorname{diag}(\eta_{2,+},\eta_{2,-})\otimes\sigma_y
+ +\eta_{12}\sigma_y\otimes\sigma_y .
+\]
+Possible whole-factor signs do not change the following norm bound:
+\[
+ \lambda_{\min}\ge\min d_{\pm,\pm}
+ -\max(|\eta_{1,+}|,|\eta_{1,-}|)-\max(|\eta_{2,+}|,|\eta_{2,-}|)-|\eta_{12}|.
+\]
+It follows from the tensor product operator norm and Weyl inequality. For two anisotropic primes and one split prime the earlier multiplicity-free anisotropic eigenvalue formula gives only scalar and size-two blocks. Use the established canonical anisotropic character normalization from the previous anisotropic and mixed-split results; both split-phase sign choices have identical certified lower bounds. 
+
+The attached original integer weights and verifier use integer scale $10^8$, fixed-point precision $10^{24}$, exact Machin and alternating cosine bounds, and square-root integer brackets. The displacement coefficient $\ell^1$ norm counts each shell with its actual size ($2(p-1)$ for the combined isotropic sum, $p-1$ for a split nonzero shell, $p+1$ for an anisotropic shell). All six witnesses have zero identity term and lower bound at least one in every fixed-sector block. The norm formula from the two cited prior manuscripts preserves $M/(1+\|W_M\|_1)$ under arbitrary odd square-factor quotient lifts coprime to three and under split-ring lifts with coprime split cofactors. Thus the exact integer inequality $3(1+\|W_M\|_1)^2<M^2$ certifies all qualifying lifted canonical splits with $X/m<\sqrt3$. 
+\[
+\begin{array}{r|r|r|l}
+ M&\text{number of weights}&\dim V_0&\text{census moduli newly excluded}\\\hline
+ 133&53&45&12901,22477\\
+ 805&308&269&10465\\
+ 817&296&273&817,30229\\
+ 1159&416&387&15067,28975\\
+ 2623&912&875&34099\\
+ 2881&1000&961&2881
+\end{array}
+\]
+The two formerly nonsquarefree cases are $22477=13^2\cdot133$, $28975=5^2\cdot1159$. The five additional coprime split lifts are $10465=13\cdot805$, $12901=97\cdot133$, $15067=13\cdot1159$, $30229=37\cdot817$, $34099=13\cdot2623$; the other two are direct. The exact intersection with the pinned 40-row baseline is attached. 2,810 original integer lower-bound checks pass. The independent replay checks the shell phase and character symmetry algebra, alternative rational trigonometric intervals, and actual pinned census intersection with all six lift families. Consequently $4,788/4,819$ qualifying splits are eliminated, or about $99.36\%$ of the fixed census. The remaining list contains neither a pure-split nor a nonsquarefree modulus. 
+
+\paragraph{Scope and provenance.}
+The previous lifting lemmas and the canonical Bos--Waldron conditions are credited, as are the Zauner, Appleby, Scott--Grassl and Appleby--Flammia--Kopp framework. The new contribution is retaining individual split shells with corrected imaginary signs and norm certification, not a claim that all Clifford stabilizers are cyclic. Round 410 was produced with Gemini assistance; Dot independently reviewed the mathematical argument, corrected two sign/rank descriptions, inspected the canonical sector and lifting assumptions, and replayed the exact evidence. Priority provisional, no new Lean or external review.
+\end{document}

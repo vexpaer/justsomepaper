@@ -166,3 +166,8 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 31 reassessment: R408–409
 
 [Audit](square-factor-torus-lifting/AUDIT.md). R408–409 and dot: zero-loss square-factor quotient lift (including repeated primes), corrected Zak-basis prime-square torus spectrum and 44 exact base certificates. 11,428 original eigenvalue bounds plus 4,259 independent checks; 47 additional nonoverlapping qualifying canonical order-three kernel splits, 4,779/4,819 (40 residual). E/89 unchanged; no general cyclicity, SIC existence or Lean.
+
+
+## Reassessment after unsymmetrized split-shell certificates
+
+[Audit](unsymmetrized-split-shells/AUDIT.md). R410 and dot: exact unsymmetrized split-shell real Fourier-diagonal part and imaginary Pauli coupling; independent phase/rank correction and exact bounds for six new base moduli. 2,810 original eigenvalue bounds and 41,044 independent exact checks, 9 additional exclusions, 4,788/4,819 (31 residual, none nonsquarefree or pure-split in fixed census). E/89 unchanged, no general cyclicity/SIC existence or Lean.

@@ -66,3 +66,8 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 [R403 cubic Weyl-phase constraints](cubic-weyl-phase-kernels/PRIORITY.md): correction of the sign in the trivial-phase majorant, signed divisor sums, and new rational degree-64 certificate. Standard metaplectic phase identities credited. Targeted scope-specific priority provisional.
 
 [R408–409 square-factor torus lift](square-factor-torus-lifting/PRIORITY.md): standard quotient and Weil/Zak theory credited; application to exact normalized SIC witness threshold and 47 disjoint remaining splits, provisional priority.
+
+
+## Unsymmetrized split-shell certificates (R410 + dot)
+
+[Priority](unsymmetrized-split-shells/PRIORITY.md). Six new exact bases and nine further canonical exclusions; correction and replay; provisional priority.

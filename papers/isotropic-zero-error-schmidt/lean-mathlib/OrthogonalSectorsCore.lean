@@ -845,7 +845,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     have : J + 2 * h + 2 * h = J + 4 * h := by ring
     rw [← this]
     exact mul_le_mul_of_nonneg_left hsec (by positivity)
-  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := by nlinarith
+  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := mul_pos (by linarith) (by linarith)
   have hFh :
       0 < (1 - 2 * h - J) * (1 + J + 2 * h) - (5 / 2) * G -
             (9 / 4) * G * J / (J + 4 * h) := by
@@ -856,7 +856,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
         16 * (J + 4 * h) - ((16 * (J + 2 * h) ^ 2 + 40 * G) * (J + 4 * h) + 36 * G * J) := by
       field_simp; ring
     have hpos : 0 < 16 * (J + 4 * h) := by positivity
-    nlinarith [htest]
+    nlinarith only [htest, h1, hpos]
   have hFδ_le :
       (1 - 2 * h - J) * (1 + J + 2 * δ) - (5 / 2) * (G / h ^ 2) * δ ^ 2 -
           (9 / 4) * (G / h ^ 2) * J * (δ ^ 2 / (J + 2 * h + 2 * δ)) ≤ 0 := by
@@ -866,7 +866,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
             (9 / 4) * (G / h ^ 2) * J * (δ ^ 2 / (J + 2 * h + 2 * δ))) =
         (1 - 2 * h - J) * (1 + J + 2 * δ) - (5 / 2) * (G / h ^ 2) * δ ^ 2 -
           (9 / 4) * (G / h ^ 2) * J * (δ ^ 2 / (J + 2 * h + 2 * δ)) := by ring
-    linarith
+    linarith only [hEq, hδ_ineq]
   have hcomb :
       (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - (5 / 2) * G - (9 / 4) * G * J / (J + 4 * h)) ≤
@@ -881,21 +881,22 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
       have : h * ((5 / 2) * (G / h ^ 2) * δ ^ 2) = (5 / 2) * G * (δ ^ 2 / h) := by
         field_simp [hh_ne]
       rw [this]
-      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith
-      have : 0 ≤ (5 / 2 : ℝ) * G := by positivity
-      nlinarith
+      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith only [hδ0, hδh]
+      nlinarith only [hδ2h, hG_nn]
     have hlin :
         (h - δ) * ((1 - 2 * h - J) * (1 + J)) + δ * ((1 - 2 * h - J) * (1 + J + 2 * h)) =
           h * ((1 - 2 * h - J) * (1 + J + 2 * δ)) := by ring
-    nlinarith [hsec_mul, h1, h2, hlin]
+    have hsec_h := mul_le_mul_of_nonneg_left hsec_mul (le_of_lt hh_pos)
+    linarith only [hsec_h, h1, h2, hlin]
   have hpos_lhs :
       0 < (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - (5 / 2) * G - (9 / 4) * G * J / (J + 4 * h)) := by
     by_cases hδ_zero : δ = 0
-    · subst hδ_zero; nlinarith
+    · subst hδ_zero; simp only [sub_zero, zero_mul, add_zero]; exact mul_pos hh_pos hF0
     · have hδ_pos : 0 < δ := lt_of_le_of_ne hδ0 (Ne.symm hδ_zero)
-      nlinarith
-  nlinarith
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (le_of_lt hF0)) (mul_pos hδ_pos hFh)
+  have hneg := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hh_pos) hFδ_le
+  linarith only [hcomb, hpos_lhs, hneg]
 
 set_option maxHeartbeats 1600000 in
 /-- **Section 4 Test 2 (Sharper shared-axis endpoint test)**:
@@ -1073,7 +1074,7 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
     have : 3 * J + 4 * h + 4 * h = 3 * J + 8 * h := by ring
     rw [← this]
     exact mul_le_mul_of_nonneg_left hsec (by positivity)
-  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := by nlinarith
+  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := mul_pos (by linarith) (by linarith)
   have hFh :
       0 < (1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h) := by
     have hden : 0 < 3 * J + 8 * h := by linarith
@@ -1083,7 +1084,7 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
         -((2 * ((J + 2 * h) ^ 2 - 1) + 4 * G) * (3 * J + 8 * h) + 4 * G * J) := by
       field_simp; ring
     have hpos : 0 < 2 * (3 * J + 8 * h) := by positivity
-    nlinarith [htest]
+    nlinarith only [htest, h1, hpos]
   have hFδ_le :
       (1 - 2 * h - J) * (1 + J + 2 * δ) - 2 * (G / h ^ 2) * δ ^ 2 -
           2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 4 * δ)) ≤ 0 := by
@@ -1093,7 +1094,7 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
             2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 4 * δ))) =
         (1 - 2 * h - J) * (1 + J + 2 * δ) - 2 * (G / h ^ 2) * δ ^ 2 -
           2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 4 * δ)) := by ring
-    linarith
+    linarith only [hEq, hδ_ineq]
   have hcomb :
       (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h)) ≤
@@ -1107,20 +1108,22 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
       have hh_ne : h ≠ 0 := ne_of_gt hh_pos
       have : h * (2 * (G / h ^ 2) * δ ^ 2) = 2 * G * (δ ^ 2 / h) := by field_simp [hh_ne]
       rw [this]
-      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith
-      nlinarith
+      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith only [hδ0, hδh]
+      nlinarith only [hδ2h, hG_nn]
     have hlin :
         (h - δ) * ((1 - 2 * h - J) * (1 + J)) + δ * ((1 - 2 * h - J) * (1 + J + 2 * h)) =
           h * ((1 - 2 * h - J) * (1 + J + 2 * δ)) := by ring
-    nlinarith [hsec_mul, h1, h2, hlin]
+    have hsec_h := mul_le_mul_of_nonneg_left hsec_mul (le_of_lt hh_pos)
+    linarith only [hsec_h, h1, h2, hlin]
   have hpos_lhs :
       0 < (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h)) := by
     by_cases hδ_zero : δ = 0
-    · subst hδ_zero; nlinarith
+    · subst hδ_zero; simp only [sub_zero, zero_mul, add_zero]; exact mul_pos hh_pos hF0
     · have hδ_pos : 0 < δ := lt_of_le_of_ne hδ0 (Ne.symm hδ_zero)
-      nlinarith
-  nlinarith
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (le_of_lt hF0)) (mul_pos hδ_pos hFh)
+  have hneg := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hh_pos) hFδ_le
+  linarith only [hcomb, hpos_lhs, hneg]
 
 set_option maxHeartbeats 1600000 in
 /-- **Section 4 Test 3 (Coupled `κ₀` endpoint test)**:
@@ -1341,7 +1344,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
     have : 3 * J + 4 * h + 8 * κ0 + 4 * h = 3 * J + 8 * h + 8 * κ0 := by ring
     rw [← this]
     exact mul_le_mul_of_nonneg_left hsec (by positivity)
-  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := by nlinarith
+  have hF0 : 0 < (1 - 2 * h - J) * (1 + J) := mul_pos (by linarith) (by linarith)
   have hFh :
       0 < (1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h + 8 * κ0) := by
     have hden : 0 < 3 * J + 8 * h + 8 * κ0 := by linarith
@@ -1351,7 +1354,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
         -((2 * ((J + 2 * h) ^ 2 - 1) + 4 * G) * (3 * J + 8 * h + 8 * κ0) + 4 * G * J) := by
       field_simp; ring
     have hpos : 0 < 2 * (3 * J + 8 * h + 8 * κ0) := by positivity
-    nlinarith [htest]
+    nlinarith only [htest, h1, hpos]
   have hFδ_le :
       (1 - 2 * h - J) * (1 + J + 2 * δ) - 2 * (G / h ^ 2) * δ ^ 2 -
           2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 8 * κ0 + 4 * δ)) ≤ 0 := by
@@ -1361,7 +1364,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
             2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 8 * κ0 + 4 * δ))) =
         (1 - 2 * h - J) * (1 + J + 2 * δ) - 2 * (G / h ^ 2) * δ ^ 2 -
           2 * (G / h ^ 2) * J * (δ ^ 2 / (3 * J + 4 * h + 8 * κ0 + 4 * δ)) := by ring
-    linarith
+    linarith only [hEq, hδ_ineq]
   have hcomb :
       (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h + 8 * κ0)) ≤
@@ -1375,19 +1378,21 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       have hh_ne : h ≠ 0 := ne_of_gt hh_pos
       have : h * (2 * (G / h ^ 2) * δ ^ 2) = 2 * G * (δ ^ 2 / h) := by field_simp [hh_ne]
       rw [this]
-      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith
-      nlinarith
+      have hδ2h : δ ^ 2 / h ≤ δ := by rw [div_le_iff₀ hh_pos]; nlinarith only [hδ0, hδh]
+      nlinarith only [hδ2h, hG_nn]
     have hlin :
         (h - δ) * ((1 - 2 * h - J) * (1 + J)) + δ * ((1 - 2 * h - J) * (1 + J + 2 * h)) =
           h * ((1 - 2 * h - J) * (1 + J + 2 * δ)) := by ring
-    nlinarith [hsec_mul, h1, h2, hlin]
+    have hsec_h := mul_le_mul_of_nonneg_left hsec_mul (le_of_lt hh_pos)
+    linarith only [hsec_h, h1, h2, hlin]
   have hpos_lhs :
       0 < (h - δ) * ((1 - 2 * h - J) * (1 + J)) +
         δ * ((1 - 2 * h - J) * (1 + J + 2 * h) - 2 * G - 2 * G * J / (3 * J + 8 * h + 8 * κ0)) := by
     by_cases hδ_zero : δ = 0
-    · subst hδ_zero; nlinarith
+    · subst hδ_zero; simp only [sub_zero, zero_mul, add_zero]; exact mul_pos hh_pos hF0
     · have hδ_pos : 0 < δ := lt_of_le_of_ne hδ0 (Ne.symm hδ_zero)
-      nlinarith
-  nlinarith
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (le_of_lt hF0)) (mul_pos hδ_pos hFh)
+  have hneg := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hh_pos) hFδ_le
+  linarith only [hcomb, hpos_lhs, hneg]
 
 end IsotropicZeroErrorSchmidt.OrthogonalSectors

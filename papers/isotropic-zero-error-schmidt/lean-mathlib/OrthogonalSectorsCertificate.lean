@@ -140,8 +140,8 @@ private lemma checkZWit_sound (l0 l1 h1 h2 h3 gap : ℤ) (zw : ZWit)
       rw [hcD] at h1; dsimp only [h]; linarith only [h1, hl0, hl1]
     have hh_le_h' : h ≤ h' := by dsimp only [h']; linarith only [hgap_ge]
     have hh'_le : h' ≤ 1 / 4 := by
-      have h' : ((2 * gap : ℤ) : ℝ) ≤ ((cD : ℤ) : ℝ) := by exact_mod_cast hgap_le
-      simp only [cD] at h'; push_cast at h'; dsimp only [h']; linarith only [h']
+      have hgapR : ((2 * gap : ℤ) : ℝ) ≤ ((cD : ℤ) : ℝ) := by exact_mod_cast hgap_le
+      simp only [cD] at hgapR; push_cast at hgapR; dsimp only [h']; linarith only [hgapR]
     have hh_le_14 : h ≤ 1 / 4 := le_trans hh_le_h' hh'_le
     have hpur' := hpur hh_le_14
     set dlo : ℤ := max 0 (l0 - h1)
@@ -376,7 +376,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
   have hrT : |a - b| ^ 2 + (2 * Real.sqrt (a * b)) ^ 2 = (1 - p) ^ 2 := by
     rw [sq_abs, mul_pow, Real.sq_sqrt hab_nn]
     have : a + b = 1 - p := by linarith only [habp]
-    nlinarith only [this]
+    rw [← this]; ring
   have hr_le_R0 : |a - b| ≤ 1 - p := by
     rw [abs_le]; constructor <;> linarith only [ha0, hb0, habp]
   cases qw with
@@ -435,13 +435,14 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
     rcases hchk with ⟨⟨hgap0, hq0⟩, hq_le⟩
     have hqR : (0 : ℝ) ≤ (q_int : ℝ) := by exact_mod_cast hq0
     refine ⟨hqR, ?_⟩
-    have hgap_ge : 2048 * h ≤ (max 0 (8 * cD - l0 - l1) : ℝ) := by
-      have h1 : (8 * cD - l0 - l1 : ℝ) ≤ (max 0 (8 * cD - l0 - l1) : ℝ) := by
-        simp only [Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
+    set gap : ℤ := max 0 (8 * cD - l0 - l1)
+    have hgap_ge : 2048 * h ≤ (gap : ℝ) := by
+      have h1 : (8 * cD - l0 - l1 : ℝ) ≤ (gap : ℝ) := by
+        simp only [gap, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
         exact le_max_right _ _
       have hcD : (cD : ℝ) = 1024 := by unfold cD; norm_num
       rw [hcD] at h1; dsimp only [h]; linarith only [h1, hl0, hl1]
-    have hgapR : (max 0 (8 * cD - l0 - l1) : ℝ) = 0 := by exact_mod_cast hgap0
+    have hgapR : (gap : ℝ) = 0 := by exact_mod_cast hgap0
     have hh_zero : h = 0 := by linarith only [hh_nn, hgap_ge, hgapR]
     have hδ_zero : δ = 0 := by linarith only [hδ0, hδh, hh_zero]
     have hp_zero : p = 0 := by linarith only [hp0, hph, hh_zero, hδ_zero]
@@ -457,7 +458,11 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
     rw [hp_zero, hE_zero] at hpair
     have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     have hw_div_sq : (w / Real.sqrt 2) ^ 2 = w ^ 2 / 2 := by rw [div_pow, hsq2]
-    have h1_le_q2 : 1 ≤ q ^ 2 := by nlinarith only [hpair, hw_div_sq, hzw, sq_nonneg w]
+    have hab_le_z : |a - b| ≤ z := by
+      have : 0 ≤ (1 - p - |a - b|) * s := mul_nonneg (by linarith only [hr_le_R0]) hs0
+      linarith only [hZ, this, hp_zero, hδ_zero]
+    have hab_sq : |a - b| ^ 2 ≤ z ^ 2 := by nlinarith only [abs_nonneg (a - b), hab_le_z, hz0]
+    have h1_le_q2 : 1 ≤ q ^ 2 := by nlinarith only [hpair, hw_div_sq, hzw, hab_sq, sq_nonneg w]
     have h1_le_q : 1 ≤ q := by nlinarith only [h1_le_q2, hq_nn]
     have hq_leR : (q_int : ℝ) ≤ 1024 := by
       have h' : ((q_int : ℤ) : ℝ) ≤ ((cD : ℤ) : ℝ) := by exact_mod_cast hq_le
@@ -511,15 +516,15 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
           max 0 (max (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - 1)
                      (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - J - 2 * h')) := by
         simp only [km, cD, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
-        rw [max_div_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2048), zero_div,
-            max_div_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2048)]
+        rw [div_eq_inv_mul, mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ (2048 : ℝ)⁻¹), mul_zero,
+            mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ (2048 : ℝ)⁻¹)]
         dsimp only [J, h']; congr 1; congr 1 <;> ring
       have hgm_eq : (gm : ℝ) / (1024 : ℝ) ^ 2 =
           4 * max 0 (h' ^ 2 - (max 0 (max (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - 1)
                                           (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - J - 2 * h'))) ^ 2) := by
         rw [← hkm_eq]
         simp only [gm, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul]
-        rw [max_div_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ (1024 : ℝ) ^ 2), zero_div,
+        rw [div_eq_inv_mul, mul_max_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ ((1024 : ℝ) ^ 2)⁻¹), mul_zero,
             mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 4), mul_zero]
         dsimp only [h']; congr 1; ring
       have htest :
@@ -542,7 +547,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
         have hpos3 : (0 : ℝ) < (1024 : ℝ) ^ 3 := by positivity
         nlinarith only [hcast, hid, hpos3]
       have hJ_lt_q := shared_axis_test2_sharper hh'_pos hδ0 hδh' hp0 hph' hz0 hw0 hq_nn hzw
-        (by linarith only [hr_le_R0, hp0]) hrZ hd_lo hE0 hE_imb hsharp hJ0 hJ_lt htest
+        (by linarith only [hr_le_R0, hp0]) hrZ hd_lo hE0 hE_imb (by rw [← add_assoc]; exact hsharp) hJ0 hJ_lt htest
       dsimp only [J] at hJ_lt_q; linarith only [hJ_lt_q]
   | qc3 q_int =>
     unfold checkQWit at hchk
@@ -590,13 +595,13 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
       set Gi : ℤ := max 0 (gap * gap - K * K)
       have hK_eq : (K : ℝ) / 2048 = max 0 (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - J - 2 * h') := by
         simp only [K, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
-        rw [max_div_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2048), zero_div]
+        rw [div_eq_inv_mul, mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ (2048 : ℝ)⁻¹), mul_zero]
         dsimp only [J, h']; congr 1; ring
       have hGi_eq : (Gi : ℝ) / (1024 : ℝ) ^ 2 =
           4 * max 0 (h' ^ 2 - (max 0 (((l0 : ℝ) - (h1 : ℝ)) / 1024 / 2 - J - 2 * h')) ^ 2) := by
         rw [← hK_eq]
         simp only [Gi, Int.cast_max, Int.cast_zero, Int.cast_sub, Int.cast_mul]
-        rw [max_div_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ (1024 : ℝ) ^ 2), zero_div,
+        rw [div_eq_inv_mul, mul_max_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ ((1024 : ℝ) ^ 2)⁻¹), mul_zero,
             mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 4), mul_zero]
         dsimp only [h']; congr 1; ring
       have htest :
@@ -618,7 +623,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
         have hpos3 : (0 : ℝ) < (1024 : ℝ) ^ 3 := by positivity
         nlinarith only [hcast, hid, hpos3]
       have hJ_lt_q := shared_axis_test3_coupled_kappa0 hh'_pos hδ0 hδh' hp0 hph' hz0 hw0 hq_nn hzw
-        hrZ hd_lo hE0 hE_imb hsharp hJ0 hJ_lt htest
+        hrZ hd_lo hE0 hE_imb (by rw [← add_assoc]; exact hsharp) hJ0 hJ_lt htest
       dsimp only [J] at hJ_lt_q; linarith only [hJ_lt_q]
 
 set_option maxHeartbeats 800000 in
@@ -849,12 +854,12 @@ private lemma checkShiftZ_sound (l0 l1 l2 l3 h0 h1 h2 h3 qf Y0 Y1 Y2 Y3 : ℤ) (
   rw [hrhs_eq] at hcomb
   exact le_of_mul_le_mul_left hcomb hpos_all
 
+set_option maxHeartbeats 1600000 in
 /-- **Soundness of the 1,387-node pure-integer dyadic certificate tree (`checkTree`)**:
 If `checkTree l0 l1 l2 l3 h0 h1 h2 h3 t = true`, then every ordered feasible point
 `(m0, m1, m2, m3, q, A3)` in the box `[l0, h0] × [l1, h1] × [l2, h2] × [l3, h3] / 1024`
 satisfying the orthogonal-sector Theorem 1 constraints and shifted spin-flip quadratic envelope
 satisfies `(m0² + m1² + m2² + m3²) - β A₃ - γ q² ≤ 2890 / 100`. -/
-set_option maxHeartbeats 1600000 in
 theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     (m0 m1 m2 m3 q A3 z w δ p a b E s : ℝ)
     (hm0 : m1 ≤ m0) (hm1 : m2 ≤ m1) (hm2 : m3 ≤ m2) (hm3 : 0 ≤ m3)
@@ -1027,7 +1032,7 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hbet_nn : 0 ≤ betaVal * A3 := mul_nonneg (by unfold betaVal; norm_num) hA3_nn
     have hgam : gammaVal = 3672157 / 648000 := rfl
     rw [hgam]; nlinarith only [hdirR, hA1_hi, hqsq, hbet_nn]
-  | f qw Y0 Y1 Y2 Y3 a b c =>
+  | f qw Y0 Y1 Y2 Y3 a_v b_v c_v =>
     unfold checkTree at hchk; dsimp only at hchk
     set l3' : ℤ := max l3 0
     set l2' : ℤ := max l2 l3'
@@ -1082,7 +1087,7 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       m0 m1 m2 m3 q z w δ p a b E s hm0 (by linarith only [hm2, hm3]) hm3 hc2
       hq_nn hz0 hw0 hzw hδ0 hδh hp0 hph ha0 hb0 habp hE0 hE_imb hs0 hs1 hZ hW1 hW2 hpur
       hc_par hbp hl0' hl1' hl2' hl3' hh0' hh1' hh2' hh3' hqchk
-    exact checkShiftZ_sound l0' l1' l2' l3' h0' h1' h2' h3' (qWitVal qw) Y0 Y1 Y2 Y3 a b c
+    exact checkShiftZ_sound l0' l1' l2' l3' h0' h1' h2' h3' (qWitVal qw) Y0 Y1 Y2 Y3 a_v b_v c_v
       m0 m1 m2 m3 q A3 hl0' hl1' hl2' hl3' hh0' hh1' hh2' hh3' hc2 hqf_nn hqf_le hshift hshchk
   | s ax mid L R ihL ihR =>
     unfold checkTree at hchk; dsimp only at hchk

@@ -971,30 +971,26 @@ theorem perm_avg_walshMoment_eq {n k : ℕ} (X : Matrix (G2 n) (Fin k) ℝ) (U :
   field_simp [hfac_ne, hch_ne]
   linarith [hbinR]
 
-/-! ### Part 5: Pure-Integer Ceiling-Division Neumann Bounds & Master Box Theorems -/
+/-! ### Part 5: Zero-Division Pure-Integer Neumann Bounds & Master Box Theorems -/
 
-/-- Ceiling division `⌈a / d⌉` for natural numbers (`d > 0`). -/
-def ceilDivNat (a d : ℕ) : ℕ := (a + d - 1) / d
+/-- Zero-division pure-integer cell bound check:
+`Q_err * |(if isDiag then M_V * cDen else 0) - dotVC| ≤ eMax * (M_V * cDen)`. -/
+def checkCellErr (M_V Q_err eMax : ℕ) (isDiag : Bool) (cDen dotVC : ℤ) : Bool :=
+  withInt ((M_V : ℤ) * cDen) fun d =>
+  withInt ((if isDiag then d else 0) - dotVC) fun res =>
+  withInt ((Q_err : ℤ) * res) fun q =>
+  withInt ((eMax : ℤ) * d) fun b =>
+    decide (-b ≤ q) && decide (q ≤ b)
 
-lemma le_mul_ceilDivNat (a d : ℕ) (hd : 0 < d) : a ≤ d * ceilDivNat a d := by
-  unfold ceilDivNat
-  have hmod : (a + d - 1) % d < d := Nat.mod_lt _ hd
-  have hdiv : d * ((a + d - 1) / d) + (a + d - 1) % d = a + d - 1 := Nat.div_add_mod _ _
-  omega
-
-/-- Pure-integer ceiling bound on `Q_err * |(I - V C)_{i,j}|`. -/
-def neumannCellCeil (M_V Q_err : ℕ) (isDiag : Bool) (cDen : ℤ) (dotVC : ℤ) : ℕ :=
-  let d : ℤ := (M_V : ℤ) * cDen
-  let res : ℤ := (if isDiag then d else 0) - dotVC
-  ceilDivNat (Q_err * res.natAbs) d.toNat
-
-lemma neumannCellCeil_bound (M_V Q_err : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
-    (hMV : 0 < M_V) (hQ : 0 < Q_err) (hDen : 0 < cDen) :
+lemma checkCellErr_sound (M_V Q_err eMax : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
+    (hMV : 0 < M_V) (hQ : 0 < Q_err) (hDen : 0 < cDen)
+    (h : checkCellErr M_V Q_err eMax isDiag cDen dotVC = true) :
     |(if isDiag then (1 : ℝ) else 0) - (dotVC : ℝ) / ((M_V : ℝ) * (cDen : ℝ))| ≤
-      (neumannCellCeil M_V Q_err isDiag cDen dotVC : ℝ) / (Q_err : ℝ) := by
+      (eMax : ℝ) / (Q_err : ℝ) := by
+  unfold checkCellErr at h
+  simp only [withInt_eq, Bool.and_eq_true, decide_eq_true_eq] at h
   set dZ : ℤ := (M_V : ℤ) * cDen
   set resZ : ℤ := (if isDiag then dZ else 0) - dotVC
-  have hdZ_pos : 0 < dZ := mul_pos (by exact_mod_cast hMV) hDen
   have hdR_pos : (0 : ℝ) < (M_V : ℝ) * (cDen : ℝ) :=
     mul_pos (by exact_mod_cast hMV) (by exact_mod_cast hDen)
   have hQR_pos : (0 : ℝ) < (Q_err : ℝ) := by exact_mod_cast hQ
@@ -1005,57 +1001,52 @@ lemma neumannCellCeil_bound (M_V Q_err : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
     · simp only [resZ, dZ, Bool.false_eq_true, ↓reduceIte, Int.cast_sub, Int.cast_zero]; ring
     · simp only [resZ, dZ, ↓reduceIte, Int.cast_sub, Int.cast_mul, Int.cast_natCast]; field_simp [hdR_ne]
   rw [hdiff, abs_div, abs_of_pos hdR_pos, div_le_div_iff₀ hdR_pos hQR_pos]
-  have hdNat_pos : 0 < dZ.toNat := by omega
-  have hnat := le_mul_ceilDivNat (Q_err * resZ.natAbs) dZ.toNat hdNat_pos
-  have hnatR : ((Q_err * resZ.natAbs : ℕ) : ℝ) ≤ ((dZ.toNat * ceilDivNat (Q_err * resZ.natAbs) dZ.toNat : ℕ) : ℝ) := by
-    exact_mod_cast hnat
-  have hd_cast : (dZ.toNat : ℝ) = (M_V : ℝ) * (cDen : ℝ) := by
-    have h1 : (dZ.toNat : ℤ) = dZ := Int.toNat_of_nonneg (le_of_lt hdZ_pos)
-    calc (dZ.toNat : ℝ) = ((dZ.toNat : ℤ) : ℝ) := (Int.cast_natCast dZ.toNat).symm
-      _ = (dZ : ℝ) := by exact_mod_cast h1
-      _ = (M_V : ℝ) * (cDen : ℝ) := by simp [dZ]
-  have habs_cast : (resZ.natAbs : ℝ) = |(resZ : ℝ)| := by
-    simp
-  push_cast at hnatR
-  rw [hd_cast, habs_cast] at hnatR
-  change |(resZ : ℝ)| * (Q_err : ℝ) ≤ (ceilDivNat (Q_err * resZ.natAbs) dZ.toNat : ℝ) * ((M_V : ℝ) * (cDen : ℝ))
-  linarith
+  have h1 : -(((eMax : ℤ) * dZ : ℤ) : ℝ) ≤ (((Q_err : ℤ) * resZ : ℤ) : ℝ) := by
+    exact_mod_cast h.1
+  have h2 : (((Q_err : ℤ) * resZ : ℤ) : ℝ) ≤ (((eMax : ℤ) * dZ : ℤ) : ℝ) := by
+    exact_mod_cast h.2
+  push_cast [dZ] at h1 h2
+  have habs : |(Q_err : ℝ) * (resZ : ℝ)| ≤ (eMax : ℝ) * ((M_V : ℝ) * (cDen : ℝ)) :=
+    abs_le.mpr ⟨h1, h2⟩
+  rw [abs_mul, abs_of_pos hQR_pos, mul_comm] at habs
+  exact habs
 
-/-- Sum of `neumannCellCeil` across all `2^m` columns for one row `vRow` at index `rowIdx`. -/
-def rowErrTree {n : ℕ} (M_V Q_err : ℕ) (vRow : BinTree ℤ n) :
-    {m : ℕ} → Bits m → Bool → BinTree (BinTree ℤ n) m → BinTree ℤ m → ℕ
+/-- Recursive Boolean checker that every column in a row satisfies `checkCellErr`. -/
+def checkRowErr {n : ℕ} (M_V Q_err eMax : ℕ) (vRow : BinTree ℤ n) :
+    {m : ℕ} → Bits m → Bool → BinTree (BinTree ℤ n) m → BinTree ℤ m → Bool
   | 0, .nil, isDiag, .leaf cCol, .leaf cDen =>
-      neumannCellCeil M_V Q_err isDiag cDen (dotTree vRow cCol)
+      checkCellErr M_V Q_err eMax isDiag cDen (dotTree vRow cCol)
   | _ + 1, .cons b bs, isDiag, .node cl cr, .node dl dr =>
-      rowErrTree M_V Q_err vRow bs (isDiag && !b) cl dl +
-      rowErrTree M_V Q_err vRow bs (isDiag && b) cr dr
+      checkRowErr M_V Q_err eMax vRow bs (isDiag && !b) cl dl &&
+      checkRowErr M_V Q_err eMax vRow bs (isDiag && b) cr dr
 
-private lemma rowErrTree_bound {n : ℕ} (M_V Q_err : ℕ) (vRow : BinTree ℤ n)
+private lemma checkRowErr_sound {n : ℕ} (M_V Q_err eMax : ℕ) (vRow : BinTree ℤ n)
     (hMV : 0 < M_V) (hQ : 0 < Q_err) :
     {m : ℕ} → (rowIdx : Bits m) → (isDiag : Bool) →
       (cCols : BinTree (BinTree ℤ n) m) → (cDens : BinTree ℤ m) →
       (∀ j : G2 m, 0 < evalTree cDens j) →
+      checkRowErr M_V Q_err eMax vRow rowIdx isDiag cCols cDens = true →
       ∑ j : G2 m,
         |(if isDiag && decide (evalBits rowIdx = j) then (1 : ℝ) else 0) -
           (dotTree vRow (evalTree cCols j) : ℝ) / ((M_V : ℝ) * ((evalTree cDens j : ℤ) : ℝ))| ≤
-        (rowErrTree M_V Q_err vRow rowIdx isDiag cCols cDens : ℝ) / (Q_err : ℝ)
-  | 0, .nil, isDiag, .leaf cCol, .leaf cDen, hDen => by
+        ((2 ^ m * eMax : ℕ) : ℝ) / (Q_err : ℝ)
+  | 0, .nil, isDiag, .leaf cCol, .leaf cDen, hDen, hchk => by
     have hu : (Finset.univ : Finset (G2 0)) = {Fin.elim0} := by
       ext x; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]; exact Subsingleton.elim x Fin.elim0
     rw [hu, Finset.sum_singleton]
     have hEq : evalBits Bits.nil = (Fin.elim0 : G2 0) := rfl
-    simp only [hEq, decide_true, Bool.and_true, rowErrTree, evalTree]
-    exact neumannCellCeil_bound M_V Q_err isDiag cDen (dotTree vRow cCol) hMV hQ (hDen Fin.elim0)
-  | m + 1, .cons b bs, isDiag, .node cl cr, .node dl dr, hDen => by
+    simp only [hEq, decide_true, Bool.and_true, evalTree, pow_zero, one_mul]
+    exact checkCellErr_sound M_V Q_err eMax isDiag cDen (dotTree vRow cCol) hMV hQ (hDen Fin.elim0) hchk
+  | m + 1, .cons b bs, isDiag, .node cl cr, .node dl dr, hDen, hchk => by
+    simp only [checkRowErr, Bool.and_eq_true] at hchk
     rw [sum_G2_succ]
-    simp only [rowErrTree, Nat.cast_add, add_div, evalTree, Fin.cons_zero, Fin.cons_succ,
-      ↓reduceIte, one_ne_zero]
+    simp only [evalTree, Fin.cons_zero, Fin.cons_succ, ↓reduceIte, one_ne_zero]
     have hDenL : ∀ j : G2 m, 0 < evalTree dl j := fun j => by
       simpa [evalTree] using hDen (Fin.cons 0 j)
     have hDenR : ∀ j : G2 m, 0 < evalTree dr j := fun j => by
       simpa [evalTree] using hDen (Fin.cons 1 j)
-    have hL := rowErrTree_bound M_V Q_err vRow hMV hQ bs (isDiag && !b) cl dl hDenL
-    have hR := rowErrTree_bound M_V Q_err vRow hMV hQ bs (isDiag && b) cr dr hDenR
+    have hL := checkRowErr_sound M_V Q_err eMax vRow hMV hQ bs (isDiag && !b) cl dl hDenL hchk.1
+    have hR := checkRowErr_sound M_V Q_err eMax vRow hMV hQ bs (isDiag && b) cr dr hDenR hchk.2
     have hConsEq : ∀ (x y : ZMod 2) (u v : G2 m),
         ((Fin.cons x u : G2 (m + 1)) = (Fin.cons y v : G2 (m + 1))) ↔ x = y ∧ u = v := fun x y u v => by
       constructor
@@ -1071,33 +1062,35 @@ private lemma rowErrTree_bound {n : ℕ} (M_V Q_err : ℕ) (vRow : BinTree ℤ n
         ((isDiag && b) && decide (evalBits bs = j)) := fun j => by
       cases b <;> cases isDiag <;> simp [evalBits, hConsEq]
     simp_rw [hEqL, hEqR]
-    exact add_le_add hL hR
+    have hsum : ((2 ^ m * eMax : ℕ) : ℝ) / (Q_err : ℝ) + ((2 ^ m * eMax : ℕ) : ℝ) / (Q_err : ℝ) =
+        ((2 ^ (m + 1) * eMax : ℕ) : ℝ) / (Q_err : ℝ) := by
+      push_cast; ring
+    linarith
 
-/-- Recursive Boolean checker for `2 * rowErrTree ≤ Q_err` across all rows in a subtree. -/
-def checkRowsErr {n : ℕ} (M_V Q_err : ℕ) (cCols : BinTree (BinTree ℤ n) n) (cDens : BinTree ℤ n) :
+/-- Recursive Boolean checker for `checkRowErr` across all rows in a subtree. -/
+def checkRowsErr {n : ℕ} (M_V Q_err eMax : ℕ) (cCols : BinTree (BinTree ℤ n) n) (cDens : BinTree ℤ n) :
     {m : ℕ} → (Bits m → Bits n) → BinTree (BinTree ℤ n) m → Bool
   | 0, mkIdx, .leaf vRow =>
-      decide (2 * rowErrTree M_V Q_err vRow (mkIdx .nil) true cCols cDens ≤ Q_err)
+      checkRowErr M_V Q_err eMax vRow (mkIdx .nil) true cCols cDens
   | _ + 1, mkIdx, .node l r =>
-      checkRowsErr M_V Q_err cCols cDens (fun bs => mkIdx (.cons false bs)) l &&
-      checkRowsErr M_V Q_err cCols cDens (fun bs => mkIdx (.cons true bs)) r
+      checkRowsErr M_V Q_err eMax cCols cDens (fun bs => mkIdx (.cons false bs)) l &&
+      checkRowsErr M_V Q_err eMax cCols cDens (fun bs => mkIdx (.cons true bs)) r
 
-private lemma checkRowsErr_sound {n : ℕ} (M_V Q_err : ℕ)
+private lemma checkRowsErr_sound {n : ℕ} (M_V Q_err eMax : ℕ)
     (cCols : BinTree (BinTree ℤ n) n) (cDens : BinTree ℤ n) :
     {m : ℕ} → (mkIdx : Bits m → Bits n) → (vRows : BinTree (BinTree ℤ n) m) →
-      checkRowsErr M_V Q_err cCols cDens mkIdx vRows = true →
-      ∀ i : G2 m, 2 * rowErrTree M_V Q_err (evalTree vRows i) (mkIdx (bitsOfG2 i)) true cCols cDens ≤ Q_err
-  | 0, mkIdx, .leaf vRow, h, i => by
-    simp only [checkRowsErr, decide_eq_true_eq] at h
-    simpa [evalTree, bitsOfG2] using h
+      checkRowsErr M_V Q_err eMax cCols cDens mkIdx vRows = true →
+      ∀ i : G2 m, checkRowErr M_V Q_err eMax (evalTree vRows i) (mkIdx (bitsOfG2 i)) true cCols cDens = true
+  | 0, mkIdx, .leaf vRow, h, _ => by
+    simpa [checkRowsErr, evalTree, bitsOfG2] using h
   | _ + 1, mkIdx, .node l r, h, i => by
     simp only [checkRowsErr, Bool.and_eq_true] at h
     simp only [evalTree, bitsOfG2]
     rcases zmod2_eq_zero_or_one (i 0) with hi | hi
     · simp only [hi, ↓reduceIte, ne_eq, not_true_eq_false, decide_false]
-      exact checkRowsErr_sound M_V Q_err cCols cDens _ l h.1 (fun k => i k.succ)
+      exact checkRowsErr_sound M_V Q_err eMax cCols cDens _ l h.1 (fun k => i k.succ)
     · simp only [hi, one_ne_zero, ↓reduceIte, ne_eq, not_false_eq_true, decide_true]
-      exact checkRowsErr_sound M_V Q_err cCols cDens _ r h.2 (fun k => i k.succ)
+      exact checkRowsErr_sound M_V Q_err eMax cCols cDens _ r h.2 (fun k => i k.succ)
 
 /-- Recursive Boolean checker for `absSumTree vRow ≤ K_V_num` across all rows in a subtree. -/
 def checkRowsAbs {n : ℕ} (K_V_num : ℕ) : {m : ℕ} → BinTree (BinTree ℤ n) m → Bool
@@ -1145,9 +1138,10 @@ theorem gramFactor_box_isSchmidtNumberLe_five {n m : ℕ}
       evalTree (evalTree cCols j) u = evalTree (M (evalTree pivK j)) (permG2 (evalTree pivP j) u))
     (hcDens : ∀ j : G2 n, evalTree cDens j = evalTree (M (evalTree pivK j)) 0)
     (V_tree : BinTree (BinTree ℤ n) n)
-    (M_V Q_err K_V_num : ℕ)
+    (M_V Q_err eMax K_V_num : ℕ)
     (hMV : 0 < M_V) (hQ : 0 < Q_err)
-    (h_err : checkRowsErr M_V Q_err cCols cDens id V_tree = true)
+    (heMax : 2 * (2 ^ n * eMax) ≤ Q_err)
+    (h_err : checkRowsErr M_V Q_err eMax cCols cDens id V_tree = true)
     (h_V : checkRowsAbs K_V_num V_tree = true)
     (h_margin : 2 * ((K_V_num : ℝ) / (M_V : ℝ)) * (2 * (n : ℝ) * ε + r_base_bound) ≤
       w_min / (n.factorial : ℝ))
@@ -1172,12 +1166,11 @@ theorem gramFactor_box_isSchmidtNumberLe_five {n m : ℕ}
     exact div_le_div_of_nonneg_right (by exact_mod_cast hrow) (le_of_lt hMV_pos)
   have h_err_bound : ∀ i : G2 n, ∑ j : G2 n, |(1 - V * C) i j| ≤ 1 / 2 := by
     intro i
-    have hrow_nat := checkRowsErr_sound M_V Q_err cCols cDens id V_tree h_err i
-    have hrow_le : (rowErrTree M_V Q_err (evalTree V_tree i) (bitsOfG2 i) true cCols cDens : ℝ) /
-        (Q_err : ℝ) ≤ 1 / 2 := by
+    have hrow_chk := checkRowsErr_sound M_V Q_err eMax cCols cDens id V_tree h_err i
+    have hrow_le : ((2 ^ n * eMax : ℕ) : ℝ) / (Q_err : ℝ) ≤ 1 / 2 := by
       rw [div_le_div_iff₀ hQ_pos (by norm_num : (0 : ℝ) < 2)]
-      have : (2 * rowErrTree M_V Q_err (evalTree V_tree i) (bitsOfG2 i) true cCols cDens : ℝ) ≤ (Q_err : ℝ) := by
-        exact_mod_cast hrow_nat
+      have hnat : ((2 * (2 ^ n * eMax) : ℕ) : ℝ) ≤ (Q_err : ℝ) := by exact_mod_cast heMax
+      push_cast at hnat ⊢
       linarith
     have hcell : ∀ j : G2 n,
         (1 - V * C) i j =
@@ -1193,7 +1186,7 @@ theorem gramFactor_box_isSchmidtNumberLe_five {n m : ℕ}
       simp only [V, C]; ring
     simp_rw [hcell]
     exact le_trans
-      (rowErrTree_bound M_V Q_err (evalTree V_tree i) hMV hQ (bitsOfG2 i) true cCols cDens hDens_pos)
+      (checkRowErr_sound M_V Q_err eMax (evalTree V_tree i) hMV hQ (bitsOfG2 i) true cCols cDens hDens_pos hrow_chk)
       hrow_le
   let baseMom : Finset (Fin n) → ℝ := fun U =>
     ∑ k : Fin m, w_base k *

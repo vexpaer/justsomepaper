@@ -815,9 +815,8 @@ private def V4_tree : BinTree (BinTree ℤ 4) 4 :=
           (.node (.leaf (26278)) (.leaf (-3538)))
           (.node (.leaf (-3538)) (.leaf (20730))))))))))
 
-set_option maxRecDepth 8192 in
 set_option maxHeartbeats 4000000 in
-private lemma h4_err : checkRowsErr 100 1000 cCols4 cDens4 id V4_tree = true := rfl
+private lemma h4_err : checkRowsErr 100 1000 17 cCols4 cDens4 id V4_tree = true := rfl
 
 private lemma h4_V : checkRowsAbs 312753 V4_tree = true := rfl
 
@@ -840,7 +839,7 @@ theorem thm_rank_five_improvement_n4 :
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       X4 M4 gramMomentsTree_X4 hD4_pos w4_base hw4_min h4_base_match
       pivK4 pivP4 h_piv4_inj cCols4 cDens4 hcCols4 hcDens4
-      V4_tree 100 1000 312753 (by decide) (by decide)
+      V4_tree 100 1000 17 312753 (by decide) (by decide) (by decide)
       h4_err h4_V (by norm_num [Nat.factorial])
   have h_fw_old : ¬ HasFactorWidthLe 5 (coherenceKernel (fun _ : Fin 4 => 2) (fun _ => (2 * (7466605390 / 10000000000 : ℝ) - 1))) :=
     coherenceKernel_fw_gt_five_of_parity (n := 4) (2 * (7466605390 / 10000000000 : ℝ) - 1)

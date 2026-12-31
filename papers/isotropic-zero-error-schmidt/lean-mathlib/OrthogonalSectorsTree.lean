@@ -1,5 +1,4 @@
 import Mathlib
-import OrthogonalSectorsThm1
 
 /-!
 # Orthogonal Two-Body Sectors Certificate (`≤ 28.90`) — Pure-Integer Dyadic Tree
@@ -1629,10 +1628,229 @@ def certTree : CertTree := (
 (.f (.qp 1024) 736 736 736 736 3 5 6)
 (.d (.qp 1792))))))
 
-set_option maxHeartbeats 32000000 in
+private def subTree : List Bool → CertTree → CertTree
+  | [], t => t
+  | false :: ps, .s _ _ L _ => subTree ps L
+  | true :: ps, .s _ _ _ R => subTree ps R
+  | _, t => t
+
+private lemma checkTree_split_path (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (path : List Bool)
+    (ax : Fin 4) (mid : ℤ)
+    (ll0 ll1 ll2 ll3 lh0 lh1 lh2 lh3 rl0 rl1 rl2 rl3 rh0 rh1 rh2 rh3 : ℤ)
+    (hnode : subTree path certTree =
+      .s ax mid (subTree (path ++ [false]) certTree) (subTree (path ++ [true]) certTree))
+    (hstep : ∀ tL tR : CertTree,
+      checkTree l0 l1 l2 l3 h0 h1 h2 h3 (.s ax mid tL tR) =
+      (checkTree ll0 ll1 ll2 ll3 lh0 lh1 lh2 lh3 tL &&
+       checkTree rl0 rl1 rl2 rl3 rh0 rh1 rh2 rh3 tR))
+    (hL : checkTree ll0 ll1 ll2 ll3 lh0 lh1 lh2 lh3 (subTree (path ++ [false]) certTree) = true)
+    (hR : checkTree rl0 rl1 rl2 rl3 rh0 rh1 rh2 rh3 (subTree (path ++ [true]) certTree) = true) :
+    checkTree l0 l1 l2 l3 h0 h1 h2 h3 (subTree path certTree) = true := by
+  rw [hnode, hstep, hL, hR]; rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_0 :
+    checkTree 0 0 0 0 2560 5120 5120 5120 (subTree [false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_1 :
+    checkTree 2560 0 0 0 5120 2560 5120 5120 (subTree [true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_2 :
+    checkTree 2560 2560 0 0 3840 5120 2048 2048 (subTree [true, true, false, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_3 :
+    checkTree 3840 2560 0 0 4480 3456 512 1024 (subTree [true, true, false, false, true, false, false, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_4 :
+    checkTree 3840 2560 512 0 4480 3456 1024 512 (subTree [true, true, false, false, true, false, false, false, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_5 :
+    checkTree 3840 2560 512 512 4480 3008 1024 1024 (subTree [true, true, false, false, true, false, false, false, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_6 :
+    checkTree 3840 3008 512 512 4160 3456 1024 1024 (subTree [true, true, false, false, true, false, false, false, true, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_7 :
+    checkTree 4160 3008 512 512 4480 3456 768 1024 (subTree [true, true, false, false, true, false, false, false, true, true, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_8 :
+    checkTree 4160 3008 768 512 4480 3456 1024 1024 (subTree [true, true, false, false, true, false, false, false, true, true, true, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_9 :
+    checkTree 4480 2560 0 0 5120 3456 512 1024 (subTree [true, true, false, false, true, false, false, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_10 :
+    checkTree 4480 2560 512 0 5120 3456 1024 512 (subTree [true, true, false, false, true, false, false, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_11 :
+    checkTree 4480 2560 512 512 5120 3008 1024 1024 (subTree [true, true, false, false, true, false, false, true, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_12 :
+    checkTree 4480 3008 512 512 4800 3456 768 1024 (subTree [true, true, false, false, true, false, false, true, true, true, true, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_13 :
+    checkTree 4480 3008 768 512 4800 3456 1024 768 (subTree [true, true, false, false, true, false, false, true, true, true, true, false, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_14 :
+    checkTree 4480 3008 768 768 4800 3456 1024 1024 (subTree [true, true, false, false, true, false, false, true, true, true, true, false, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_15 :
+    checkTree 4800 3008 512 512 5120 3456 1024 1024 (subTree [true, true, false, false, true, false, false, true, true, true, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_16 :
+    checkTree 3840 3456 0 0 4288 4352 512 512 (subTree [true, true, false, false, true, false, true, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_17 :
+    checkTree 4288 3456 0 0 4736 4352 512 512 (subTree [true, true, false, false, true, false, true, false, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_18 :
+    checkTree 3840 3456 512 0 4736 4352 1024 512 (subTree [true, true, false, false, true, false, true, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_19 :
+    checkTree 3840 3456 512 512 4736 4352 1024 1024 (subTree [true, true, false, false, true, false, true, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_20 :
+    checkTree 3840 2560 1024 0 4480 3456 2048 1024 (subTree [true, true, false, false, true, true, false, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_21 :
+    checkTree 4480 2560 1024 0 5120 3456 1536 512 (subTree [true, true, false, false, true, true, false, false, true, false, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_22 :
+    checkTree 4480 2560 1024 512 5120 3008 1536 1024 (subTree [true, true, false, false, true, true, false, false, true, false, true, false] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_23 :
+    checkTree 4480 3008 1024 512 5120 3456 1536 1024 (subTree [true, true, false, false, true, true, false, false, true, false, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_24 :
+    checkTree 4480 2560 1536 0 5120 3456 2048 1024 (subTree [true, true, false, false, true, true, false, false, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_25 :
+    checkTree 3840 3456 1024 0 5120 4352 2048 1024 (subTree [true, true, false, false, true, true, false, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_26 :
+    checkTree 3840 2560 1024 1024 5120 4352 2048 2048 (subTree [true, true, false, false, true, true, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_27 :
+    checkTree 2560 2560 2048 0 5120 5120 4096 2560 (subTree [true, true, false, true] certTree) = true := by rfl
+
+set_option maxHeartbeats 4000000 in
+private theorem certTree_sub_28 :
+    checkTree 2560 2560 0 2560 5120 5120 4096 5120 (subTree [true, true, true] certTree) = true := by rfl
+
 /-- Kernel-verified validity of the 1,387-node orthogonal-sectors certificate tree (`2890/100`). -/
 theorem certTree_valid :
-    checkTree 0 0 0 0 (5 * cD) (5 * cD) (5 * cD) (5 * cD) certTree = true := by
-  rfl
+    checkTree 0 0 0 0 (5 * cD) (5 * cD) (5 * cD) (5 * cD) certTree = true :=
+  (checkTree_split_path 0 0 0 0 5120 5120 5120 5120 [] 0 2560
+    0 0 0 0 2560 5120 5120 5120 2560 0 0 0 5120 5120 5120 5120 rfl (fun _ _ => rfl)
+    certTree_sub_0
+    (checkTree_split_path 2560 0 0 0 5120 5120 5120 5120 [true] 1 2560
+      2560 0 0 0 5120 2560 5120 5120 2560 2560 0 0 5120 5120 5120 5120 rfl (fun _ _ => rfl)
+      certTree_sub_1
+      (checkTree_split_path 2560 2560 0 0 5120 5120 5120 5120 [true, true] 3 2560
+        2560 2560 0 0 5120 5120 4096 2560 2560 2560 0 2560 5120 5120 4096 5120 rfl (fun _ _ => rfl)
+        (checkTree_split_path 2560 2560 0 0 5120 5120 4096 2560 [true, true, false] 2 2048
+          2560 2560 0 0 5120 5120 2048 2560 2560 2560 2048 0 5120 5120 4096 2560 rfl (fun _ _ => rfl)
+          (checkTree_split_path 2560 2560 0 0 5120 5120 2048 2560 [true, true, false, false] 0 3840
+            2560 2560 0 0 3840 5120 2048 2048 3840 2560 0 0 5120 5120 2048 2048 rfl (fun _ _ => rfl)
+            certTree_sub_2
+            (checkTree_split_path 3840 2560 0 0 5120 5120 2048 2048 [true, true, false, false, true] 2 1024
+              3840 2560 0 0 5120 4352 1024 2048 3840 2560 1024 0 5120 4352 2048 2048 rfl (fun _ _ => rfl)
+              (checkTree_split_path 3840 2560 0 0 5120 4352 1024 2048 [true, true, false, false, true, false] 1 3456
+                3840 2560 0 0 5120 3456 1024 1024 3840 3456 0 0 5120 4352 1024 1024 rfl (fun _ _ => rfl)
+                (checkTree_split_path 3840 2560 0 0 5120 3456 1024 1024 [true, true, false, false, true, false, false] 0 4480
+                  3840 2560 0 0 4480 3456 1024 1024 4480 2560 0 0 5120 3456 1024 1024 rfl (fun _ _ => rfl)
+                  (checkTree_split_path 3840 2560 0 0 4480 3456 1024 1024 [true, true, false, false, true, false, false, false] 2 512
+                    3840 2560 0 0 4480 3456 512 1024 3840 2560 512 0 4480 3456 1024 1024 rfl (fun _ _ => rfl)
+                    certTree_sub_3
+                    (checkTree_split_path 3840 2560 512 0 4480 3456 1024 1024 [true, true, false, false, true, false, false, false, true] 3 512
+                      3840 2560 512 0 4480 3456 1024 512 3840 2560 512 512 4480 3456 1024 1024 rfl (fun _ _ => rfl)
+                      certTree_sub_4
+                      (checkTree_split_path 3840 2560 512 512 4480 3456 1024 1024 [true, true, false, false, true, false, false, false, true, true] 1 3008
+                        3840 2560 512 512 4480 3008 1024 1024 3840 3008 512 512 4480 3456 1024 1024 rfl (fun _ _ => rfl)
+                        certTree_sub_5
+                        (checkTree_split_path 3840 3008 512 512 4480 3456 1024 1024 [true, true, false, false, true, false, false, false, true, true, true] 0 4160
+                          3840 3008 512 512 4160 3456 1024 1024 4160 3008 512 512 4480 3456 1024 1024 rfl (fun _ _ => rfl)
+                          certTree_sub_6
+                          (checkTree_split_path 4160 3008 512 512 4480 3456 1024 1024 [true, true, false, false, true, false, false, false, true, true, true, true] 2 768
+                            4160 3008 512 512 4480 3456 768 1024 4160 3008 768 512 4480 3456 1024 1024 rfl (fun _ _ => rfl)
+                            certTree_sub_7
+                            certTree_sub_8)))))
+                  (checkTree_split_path 4480 2560 0 0 5120 3456 1024 1024 [true, true, false, false, true, false, false, true] 2 512
+                    4480 2560 0 0 5120 3456 512 1024 4480 2560 512 0 5120 3456 1024 1024 rfl (fun _ _ => rfl)
+                    certTree_sub_9
+                    (checkTree_split_path 4480 2560 512 0 5120 3456 1024 1024 [true, true, false, false, true, false, false, true, true] 3 512
+                      4480 2560 512 0 5120 3456 1024 512 4480 2560 512 512 5120 3456 1024 1024 rfl (fun _ _ => rfl)
+                      certTree_sub_10
+                      (checkTree_split_path 4480 2560 512 512 5120 3456 1024 1024 [true, true, false, false, true, false, false, true, true, true] 1 3008
+                        4480 2560 512 512 5120 3008 1024 1024 4480 3008 512 512 5120 3456 1024 1024 rfl (fun _ _ => rfl)
+                        certTree_sub_11
+                        (checkTree_split_path 4480 3008 512 512 5120 3456 1024 1024 [true, true, false, false, true, false, false, true, true, true, true] 0 4800
+                          4480 3008 512 512 4800 3456 1024 1024 4800 3008 512 512 5120 3456 1024 1024 rfl (fun _ _ => rfl)
+                          (checkTree_split_path 4480 3008 512 512 4800 3456 1024 1024 [true, true, false, false, true, false, false, true, true, true, true, false] 2 768
+                            4480 3008 512 512 4800 3456 768 1024 4480 3008 768 512 4800 3456 1024 1024 rfl (fun _ _ => rfl)
+                            certTree_sub_12
+                            (checkTree_split_path 4480 3008 768 512 4800 3456 1024 1024 [true, true, false, false, true, false, false, true, true, true, true, false, true] 3 768
+                              4480 3008 768 512 4800 3456 1024 768 4480 3008 768 768 4800 3456 1024 1024 rfl (fun _ _ => rfl)
+                              certTree_sub_13
+                              certTree_sub_14))
+                          certTree_sub_15)))))
+                (checkTree_split_path 3840 3456 0 0 5120 4352 1024 1024 [true, true, false, false, true, false, true] 2 512
+                  3840 3456 0 0 4736 4352 512 1024 3840 3456 512 0 4736 4352 1024 1024 rfl (fun _ _ => rfl)
+                  (checkTree_split_path 3840 3456 0 0 4736 4352 512 1024 [true, true, false, false, true, false, true, false] 0 4288
+                    3840 3456 0 0 4288 4352 512 512 4288 3456 0 0 4736 4352 512 512 rfl (fun _ _ => rfl)
+                    certTree_sub_16
+                    certTree_sub_17)
+                  (checkTree_split_path 3840 3456 512 0 4736 4352 1024 1024 [true, true, false, false, true, false, true, true] 3 512
+                    3840 3456 512 0 4736 4352 1024 512 3840 3456 512 512 4736 4352 1024 1024 rfl (fun _ _ => rfl)
+                    certTree_sub_18
+                    certTree_sub_19)))
+              (checkTree_split_path 3840 2560 1024 0 5120 4352 2048 2048 [true, true, false, false, true, true] 3 1024
+                3840 2560 1024 0 5120 4352 2048 1024 3840 2560 1024 1024 5120 4352 2048 2048 rfl (fun _ _ => rfl)
+                (checkTree_split_path 3840 2560 1024 0 5120 4352 2048 1024 [true, true, false, false, true, true, false] 1 3456
+                  3840 2560 1024 0 5120 3456 2048 1024 3840 3456 1024 0 5120 4352 2048 1024 rfl (fun _ _ => rfl)
+                  (checkTree_split_path 3840 2560 1024 0 5120 3456 2048 1024 [true, true, false, false, true, true, false, false] 0 4480
+                    3840 2560 1024 0 4480 3456 2048 1024 4480 2560 1024 0 5120 3456 2048 1024 rfl (fun _ _ => rfl)
+                    certTree_sub_20
+                    (checkTree_split_path 4480 2560 1024 0 5120 3456 2048 1024 [true, true, false, false, true, true, false, false, true] 2 1536
+                      4480 2560 1024 0 5120 3456 1536 1024 4480 2560 1536 0 5120 3456 2048 1024 rfl (fun _ _ => rfl)
+                      (checkTree_split_path 4480 2560 1024 0 5120 3456 1536 1024 [true, true, false, false, true, true, false, false, true, false] 3 512
+                        4480 2560 1024 0 5120 3456 1536 512 4480 2560 1024 512 5120 3456 1536 1024 rfl (fun _ _ => rfl)
+                        certTree_sub_21
+                        (checkTree_split_path 4480 2560 1024 512 5120 3456 1536 1024 [true, true, false, false, true, true, false, false, true, false, true] 1 3008
+                          4480 2560 1024 512 5120 3008 1536 1024 4480 3008 1024 512 5120 3456 1536 1024 rfl (fun _ _ => rfl)
+                          certTree_sub_22
+                          certTree_sub_23))
+                      certTree_sub_24))
+                  certTree_sub_25)
+                certTree_sub_26)))
+          certTree_sub_27)
+        certTree_sub_28)))
 
 end IsotropicZeroErrorSchmidt.OrthogonalSectors

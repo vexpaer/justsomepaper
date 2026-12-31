@@ -102,7 +102,7 @@ private lemma checkZWit_sound (l0 l1 h1 h2 h3 gap : ℤ) (zw : ZWit)
   have hh_nn : 0 ≤ h := by dsimp only [h]; linarith only [hc2]
   have hd_nn : 0 ≤ d := by dsimp only [d]; linarith only [hm0]
   cases zw with
-  | zProd zb =>
+  | zp zb =>
     unfold checkZWit at hchk
     simp only [zWitVal, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨hzb0, hzb_z | hzb_le⟩
@@ -124,7 +124,7 @@ private lemma checkZWit_sound (l0 l1 h1 h2 h3 gap : ℤ) (zw : ZWit)
         have h' : ((zb : ℤ) : ℝ) ≤ ((2 * l0 + l1 - 12 * cD : ℤ) : ℝ) := by exact_mod_cast hzb_le
         simp only [cD] at h'; push_cast at h'; linarith only [h']
       linarith only [h4, h5, hl0, hl1]
-  | zPur zb s0 s3 =>
+  | zu zb s0 s3 =>
     unfold checkZWit at hchk
     simp only [zWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨⟨⟨⟨⟨hzb0, _hs0_nn⟩, hs3_nn⟩, hgap_le⟩, hb0_le⟩, hbh_le⟩, hs3_ge⟩, hzb_le⟩
@@ -234,10 +234,10 @@ private lemma checkWWit_sound (l0 l1 h0 gap : ℤ) (ww : WWit)
     (hchk : checkWWit l1 h0 gap ww = true) :
     0 ≤ (wWitVal ww : ℝ) ∧ (wWitVal ww : ℝ) ≤ 1024 * w := by
   cases ww with
-  | wZero =>
+  | w0 =>
     simp only [wWitVal, Int.cast_zero]
     exact ⟨le_refl _, by linarith only [hw0]⟩
-  | wPos db sw0 swh s2 =>
+  | wp db sw0 swh s2 =>
     unfold checkWWit at hchk
     simp only [wWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hdb0, _hsw0_nn⟩, _hswh_nn⟩, hs2_nn⟩, hgap_le⟩, hl1_ge⟩, hsw0_le⟩, hswh_le⟩, hs2_ge⟩, hdb_le1⟩, hdb_le2⟩
@@ -380,7 +380,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
   have hr_le_R0 : |a - b| ≤ 1 - p := by
     rw [abs_le]; constructor <;> linarith only [ha0, hb0, habp]
   cases qw with
-  | qPar q_int =>
+  | qp q_int =>
     unfold checkQWit at hchk
     simp only [qWitVal, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨⟨⟨hq0, hl0_nn⟩, hl1_nn⟩, hl2_nn⟩, hl3_nn⟩, hcase⟩
@@ -411,7 +411,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
         nlinarith only [hq_cast, hl_sq, hbp_sc]
       have hpos : 0 < 32 * 1024 + 18 * ((q_int : ℝ) + 1024 * q) := by linarith only [hqR, hq_nn]
       nlinarith only [hfac, hpos]
-  | qOrth q_int zw ww =>
+  | qo q_int zw ww =>
     unfold checkQWit at hchk
     simp only [qWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨hq0, hzw_chk⟩, hww_chk⟩, hq_sq⟩
@@ -429,7 +429,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
     have hzw_sc : (zWitVal zw : ℝ) ^ 2 + (wWitVal ww : ℝ) ^ 2 ≤ (1024 * q) ^ 2 := by
       nlinarith only [hzb0, hzb_le, hdb0, hdb_le, hzw]
     nlinarith only [hq_sqR, hzw_sc, hqR, hq_nn]
-  | qGap0 q_int =>
+  | qg q_int =>
     unfold checkQWit at hchk
     simp only [qWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨hgap0, hq0⟩, hq_le⟩
@@ -463,7 +463,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
       have h' : ((q_int : ℤ) : ℝ) ≤ ((cD : ℤ) : ℝ) := by exact_mod_cast hq_le
       simp only [cD] at h'; push_cast at h'; linarith only [h']
     linarith only [hq_leR, h1_le_q]
-  | qC2 q_int =>
+  | qc2 q_int =>
     unfold checkQWit at hchk
     simp only [qWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨⟨hgap_pos, _hgap_lt⟩, hq0⟩, hq_lt⟩, hpoly⟩
@@ -544,7 +544,7 @@ private lemma checkQWit_sound (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (qw : QWit)
       have hJ_lt_q := shared_axis_test2_sharper hh'_pos hδ0 hδh' hp0 hph' hz0 hw0 hq_nn hzw
         (by linarith only [hr_le_R0, hp0]) hrZ hd_lo hE0 hE_imb hsharp hJ0 hJ_lt htest
       dsimp only [J] at hJ_lt_q; linarith only [hJ_lt_q]
-  | qC3 q_int =>
+  | qc3 q_int =>
     unfold checkQWit at hchk
     simp only [qWitVal, Bool.and_eq_true, decide_eq_true_eq] at hchk ⊢
     rcases hchk with ⟨⟨⟨⟨hgap_pos, _hgap_lt⟩, hq0⟩, hq_lt⟩, hpoly⟩
@@ -952,7 +952,7 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
           exact_mod_cast h
         simp only [cD2] at h''; push_cast at h''; nlinarith only [h'']
       nlinarith only [h', hA1_36, hl0_nn, hl1_nn, hl2_nn, hl3_nn, hl0', hl1', hl2', hl3']
-  | direct qw =>
+  | d qw =>
     unfold checkTree at hchk; dsimp only at hchk
     set l3' : ℤ := max l3 0
     set l2' : ℤ := max l2 l3'
@@ -1026,7 +1026,7 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
     have hbet_nn : 0 ≤ betaVal * A3 := mul_nonneg (by unfold betaVal; norm_num) hA3_nn
     have hgam : gammaVal = 3672157 / 648000 := rfl
     rw [hgam]; nlinarith only [hdirR, hA1_hi, hqsq, hbet_nn]
-  | shift qw Y0 Y1 Y2 Y3 a b c =>
+  | f qw Y0 Y1 Y2 Y3 a b c =>
     unfold checkTree at hchk; dsimp only at hchk
     set l3' : ℤ := max l3 0
     set l2' : ℤ := max l2 l3'
@@ -1082,7 +1082,7 @@ theorem checkTree_sound (t : CertTree) (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ)
       hc_par hbp hl0' hl1' hl2' hl3' hh0' hh1' hh2' hh3' hqchk
     exact checkShiftZ_sound l0' l1' l2' l3' h0' h1' h2' h3' (qWitVal qw) Y0 Y1 Y2 Y3 a b c
       m0 m1 m2 m3 q A3 hl0' hl1' hl2' hl3' hh0' hh1' hh2' hh3' hc2 hqf_nn hqf_le hshift hshchk
-  | split ax mid L R ihL ihR =>
+  | s ax mid L R ihL ihR =>
     unfold checkTree at hchk; dsimp only at hchk
     set l3' : ℤ := max l3 0
     set l2' : ℤ := max l2 l3'

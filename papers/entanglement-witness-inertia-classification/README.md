@@ -12,3 +12,7 @@ Every allowable inertia also occurs in the fully separable decomposable cone. Th
 The classification concerns inertia, not the full numerical spectrum, the narrower single-partial-transpose subclass, or absolute separability versus absolute PPT. No Lean formalization or external peer review is claimed.
 
 Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The finite checks support the analytic proof, not replace it.
+
+## January 1, 2027: complete Schmidt-number hierarchy
+
+[New supplement PDF](schmidt-number-inertia-hierarchy/paper.pdf) · [proof audit](schmidt-number-inertia-hierarchy/AUDIT.md). Complete k-block-positive inertia hierarchy for arbitrary Schmidt threshold and dimensions, sharp dimension-free r≥k(k+ceil(2√q)), rational exact Schmidt-rank k+1 witness realization, closed counts and integral saturation support. General Borel reduction of extremal tensor-cone projections to coordinate order ideals gives an exact finite criterion for multipartite border ranks and closed 2×b×n formula at k=b. 1,087,449 exact supporting assertions. Prior Sarbicki and Johnston–Lovitz–Puzzuoli maximal-negative results and Borel fixed-point theorem credited; not arbitrary numerical spectra, higher-k decomposable classification or APPT–AS equivalence. Internal review, provisional O/92 (21/25/18/15/8/5), no new O count, Lean or external review.

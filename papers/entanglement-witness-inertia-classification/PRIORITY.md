@@ -11,3 +11,8 @@ Provisional priority, not a certification of global first publication. The newly
 - [Song–Chen (2025)](https://arxiv.org/abs/2508.11308): extremal numerical spectral properties, not a full discrete inertia classification.
 
 Targeted searches for general block-positive inertia classifications, positive-eigenvalue bounds, projected Segre varieties and local compression found the above closest results, but no equivalent full law. A contradictory or earlier equivalent source should trigger reassessment. External peer review remains outstanding.
+
+
+## January 1, 2027: generalized Schmidt-number witness signatures
+
+[New supplement priority review](schmidt-number-inertia-hierarchy/PRIORITY.md). Sarbicki's prior maximum-negative and no-kernel-vector positive bound/diagonal construction, Johnston–Lovitz–Puzzuoli and classical Borel fixed-point theorem explicitly credited. Full arbitrary-nullity tradeoff at every k, rational exact-threshold realizations and fixed-rank projection minimization for invariant tensor cones are new supported claims; no corresponding complete hierarchy was located in targeted search.

@@ -18,3 +18,8 @@ Independent scope gate:
 - Independent theoretical impact: arbitrary-nullity compression preserves the entire positive/negative inertia, and extremal bipartite witnesses reduce in actual support; the same exact law holds for the multipartite fully separable cone.
 
 Evidence: [paper](paper.pdf), [proof audit](AUDIT.md), [targeted priority review](PRIORITY.md), [exact replay](verify.log). Internal evidence review; external peer review, Lean and exhaustive global priority remain pending. Reassess immediately if a proof gap or earlier equivalent result is found.
+
+
+## January 1, 2027: reassessment to provisional O/92
+
+Complete k-block-positive inertia hierarchy for arbitrary Schmidt threshold and dimensions, sharp dimension-free r≥k(k+ceil(2√q)), rational exact Schmidt-rank k+1 witness realization, closed counts and integral saturation support. General Borel reduction of extremal tensor-cone projections to coordinate order ideals gives an exact finite criterion for multipartite border ranks and closed 2×b×n formula at k=b. 1,087,449 exact supporting assertions. Prior Sarbicki and Johnston–Lovitz–Puzzuoli maximal-negative results and Borel fixed-point theorem credited; not arbitrary numerical spectra, higher-k decomposable classification or APPT–AS equivalence. Internal review, provisional O/92 (21/25/18/15/8/5), no new O count, Lean or external review. Originality 24→25 and reach 14→15; other four component scores unchanged. This is a substantive extension of the same project, not separate grade credit. [New rating evidence](schmidt-number-inertia-hierarchy/RATING.md).

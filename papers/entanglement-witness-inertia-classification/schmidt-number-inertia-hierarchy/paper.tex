@@ -1,0 +1,153 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\title{Complete inertia laws for the Schmidt-number hierarchy\\and Borel reductions of tensor projections}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We classify the possible numbers of positive, zero and negative eigenvalues of every Hermitian $k$-block-positive operator on $\C^m\otimes\C^n$, simultaneously in the dimensions and the Schmidt threshold $k$. In particular, in unrestricted dimensions, $q>0$ negative eigenvalues require and can attain at least $r=k(k+\lceil2\sqrt q\rceil)$ positive ones. Every permitted nonpositive-semidefinite signature is attained by a witness detecting a pure state of Schmidt rank exactly $k+1$. At the sharp integral boundary the operator is supported on a product-local rectangle. The proof gives a general extremal-projection theorem: for any irreducible locally invariant complex tensor cone, the minimum dimension of a linear image at fixed map rank is attained by a coordinate order ideal. This yields a finite exact inertia criterion also for multipartite secant and subspace varieties. No general numerical spectrum or absolute-separability equivalence is claimed.
+\end{abstract}
+
+\section{Exact signatures}
+The convention is that $k$-block-positive means nonnegative quadratic form on all vectors of Schmidt rank at most $k$; $k=1$ is ordinary block positivity. Write the inertia $(q,z,r)$ in the order negative, zero, positive, and suppose $1\le k\le\min(m,n)$. The Choi correspondence translates this question to the signs in the Choi spectrum of arbitrary $k$-positive maps. Set $D=mn$, $M=m-k$, $N=n-k$ and
+\[
+ Q_{m,n,k}(r)=\max\{xy:0\le x\le M,\ 0\le y\le N,\ x,y\in\mathbb Z,
+ \ k(k+x+y)\le r\},
+\]
+where the maximum over an empty set is zero.
+\begin{theorem}[Full Schmidt-number inertia law]\label{main}
+Every PSD signature occurs, including the zero operator. For $q>0$, a triple $(q,z,r)$ occurs for a $k$-block-positive Hermitian operator if and only if
+\[
+ q+z+r=D,\qquad q\le Q_{m,n,k}(r).
+\]
+Equivalently there are integers $k+1\le a\le m$, $k+1\le b\le n$ satisfying
+\[
+ r\ge k(a+b-k),\qquad q\le(a-k)(b-k),\qquad r+q\le mn.
+\]
+Every such signature has a rational Hermitian realization which is not $(k+1)$-block-positive, so it detects a pure vector of Schmidt rank exactly $k+1$.
+\end{theorem}
+Earlier work bounds the negative multiplicity by $(m-k)(n-k)$ and gives a positive-multiplicity constraint under restrictions on the kernel (Sarbicki \cite[Propositions 2--3]{sarbicki}); maximal-negative examples are also known \cite{jlp}. The present exact relation couples the positive and negative multiplicities without any assumption on the kernel. For $k=1$ the earlier complete block-positive inertia theorem \cite{wang} is recovered. We extend it here to every Schmidt threshold using a different projection-minimization approach.
+
+\section{Algebraic reduction to coordinate order ideals}
+Let $V=\bigotimes_{i=1}^t\C^{m_i}$, with fixed product bases, and let $X\subset V$ be an irreducible closed complex algebraic cone invariant under the product of the local general linear groups, spanning $V$. Its projectivization excludes the origin in the usual way. For a linear subspace $S\subset V^*$, define the surjection $\pi_S:V\to S^*$ by evaluation, and
+\[
+ d_X(S)=\dim\overline{\pi_S(X)}.
+\]
+All closures in this dimension are Zariski closures. A coordinate order ideal $I$ is a subset of the product index grid such that whenever $(j_1,\ldots,j_t)\in I$, decreasing any index keeps it in $I$. Write $S_I$ for the span of the associated dual product-coordinate functionals.
+\begin{theorem}[Extremal projection theorem]\label{borel}
+For every $1\le R\le\dim V$, 
+\[
+ \min_{S\in\Gr(R,V^*)}d_X(S)=\min_{I\text{ order ideal},\ |I|=R} d_X(S_I).
+\]
+More precisely, the closure of the local-general-linear orbit of every $S$ contains a coordinate order ideal of the same size whose projected dimension is at most $d_X(S)$.
+\end{theorem}
+\begin{proof}
+On the smooth locus $X_{\rm sm}$, the generic differential rank of the restricted linear map $\pi_S|_X$ equals the dimension of the image closure, since the ground field has characteristic zero. Its maximal differential rank equals the generic rank; the locus where a minor is nonzero is open. Thus
+\[
+ d_X(S)\le d\ \Longleftrightarrow\ 
+ \dim(S\cap(T_xX)^\circ)\ge R-d
+ \quad\text{for every }x\in X_{\rm sm}.
+\]
+Here $T_xX$ is the affine tangent subspace and $\circ$ denotes the annihilator, not the Hermitian orthogonal complement. For any fixed $x$ this is a closed Schubert-type incidence condition on the Grassmannian. Their intersection is closed, so projected dimension cannot increase in an orbit degeneration. It is constant along the local-general-linear orbit by invariance of $X$.
+
+The orbit closure is nonempty, invariant under the connected solvable group of local upper triangular matrices acting in the dual coordinate bases, and projective. By the Borel fixed-point theorem \cite[Ch. IV, section 10]{borel}, it has a fixed subspace $S_0$. The full coordinate torus in that group acts with distinct one-dimensional weights on the tensor coordinate functionals, hence $S_0$ is spanned by a subset of those functionals. The elementary upper triangular unipotent operations in each local factor replace a basis vector of index $j$ by itself plus a multiple of a vector of smaller index $i$; invariance of $S_0$ forces the lower index into the subset. Thus the subset is an order ideal. The dimension inequality follows from the closed condition already proved. The reverse inequality for the two minima is immediate.
+\end{proof}
+\begin{theorem}[Inertia criterion for invariant cones]\label{cone}
+Let $X$ be as above. For nonnegative integers $q,z,r$ summing to $\dim V$ and $R=r+q>0$, there exists a Hermitian form of inertia $(q,z,r)$ nonnegative on all of $X$ if and only if an order ideal $I$ of size $R$ satisfies
+\[
+ d_X(S_I)\le r.
+\]
+\end{theorem}
+\begin{proof}
+For necessity factor $W=L^*(I_r\oplus(-I_q))L$ with $L$ surjective onto $\C^R$, by spectral decomposition. The projective image of $X$ away from the base locus is constructible. The inequality $\|(Lx)_-\|^2\le\|(Lx)_+\|^2$ holds on all of the projective image closure, because a dense constructible subset of an irreducible complex variety is Euclidean dense. If $q>0$ the closure avoids the purely negative projective $(q-1)$-plane. The projective dimension theorem gives dimension at most $r-1$. Thus the affine image dimension is at most $r$ (if $q=0$ the bound is automatic). Apply Theorem~\ref{borel} to the row space of $L$.
+
+Conversely write $L=\pi_{S_I}$ in product coordinates and let $Y=\overline{L(X)}$. If $d_X(S_I)\le r$, a generic $q$-plane $N$ in $\C^R$ has projectivization disjoint from $\PP Y$ (by the dimension estimate on the incidence of such planes with $\PP Y$). On the compact intersection of the Euclidean unit sphere with $Y$, squared projection onto $N^\perp$ therefore has strictly positive minimum. Choose $\varepsilon>0$ smaller than that minimum. Then $W=L^*(P_{N^\perp}-\varepsilon P_N)L$ is nonnegative on $X$ and has the asserted inertia by Sylvester's law. For $q=0$ the PSD construction is automatic. The zero operator is always allowed.
+\end{proof}
+
+In particular, for the cone of border rank at most $k$ in any number of factors, one may parameterize it densely by $\sum_{\ell=1}^k u_{\ell,1}\otimes\cdots\otimes u_{\ell,t}$. For each of finitely many coordinate order ideals the dimension in Theorem~\ref{cone} equals the rank over the rational function field of the Jacobian of the selected coordinate polynomials. This is an exact finite symbolic algorithm, and positivity on actual tensor rank at most $k$ is equivalent by continuity to positivity on border rank at most $k$. The same criterion applies to locally invariant tensor subspace varieties given by polynomial factorization. We do not claim a simple closed dimension formula for all higher secant varieties.
+
+\section{Determinantal image dimension and the bipartite law}
+For bipartite tensors, $X_k$ is the determinantal cone of matrices of rank at most $k$. An order ideal is a Ferrers diagram $I$ of weakly decreasing row lengths. Define
+\[
+ B_k(I)=\#\{(i,j)\in I:i\le k\ \text{or}\ j\le k\},
+ \qquad C_k(I)=|I|-B_k(I).
+\]
+\begin{lemma}[Ferrers projection dimension]\label{ferrers}
+$d_{X_k}(S_I)=B_k(I)$.
+\end{lemma}
+\begin{proof}
+On the dense chart with the leading $k\times k$ block $U$ invertible, every rank-$k$ matrix is uniquely
+\[
+ \begin{pmatrix}U & V\\ T & TU^{-1}V\end{pmatrix}.
+\]
+The entries of $U,V,T$ are freely variable subject only to invertibility of $U$. Every selected coordinate in those blocks is therefore algebraically independent of the other selected coordinates there. If a selected entry lies outside these blocks, the Ferrers property ensures that all entries of $U$ and the necessary row of $T$ and column of $V$ are selected. That entry is a rational function of the selected boundary entries. If no interior entry is selected, only the independence assertion is needed. Hence the transcendence degree is exactly $B_k(I)$.
+\end{proof}
+For a non-PSD signature use Theorem~\ref{cone}, so some Ferrers diagram $I$ of size $R$ has $B_k(I)\le r$ and $C_k(I)\ge q>0$. Let $a$ be the number of rows of length greater than $k$, and $b$ the length of row $k+1$. Then $a,b\ge k+1$, all interior boxes lie in the $(a-k)\times(b-k)$ rectangle, and the boundary contains the first $k$ rows through column $b$ and the first $k$ columns through row $a$. Consequently
+\[
+ r\ge B_k(I)\ge k(a+b-k),\qquad
+ q\le C_k(I)\le(a-k)(b-k).
+\]
+This proves necessity in Theorem~\ref{main}.
+
+For sufficiency take a rectangle of dimensions $a,b$ satisfying these inequalities. The maximal dimension of a linear subspace $N$ avoiding nonzero matrices of rank at most $k$ is $(a-k)(b-k)$, by the determinantal dimension intersection theorem \cite{sarbicki,jlp}. The existence can be made rational using the earlier diagonal construction of \cite{sarbicki}: on each anti-diagonal of length $\ell>k$, choose the kernel of a $k\times\ell$ rational Vandermonde matrix with distinct nodes, and use zero for shorter diagonals. Every nonzero vector on a chosen diagonal has at least $k+1$ nonzero entries. For a nonzero matrix in the direct sum, the first nonzero anti-diagonal then supplies a triangular $(k+1)\times(k+1)$ minor after reversing the column order. Thus no nonzero matrix in $N$ has rank at most $k$, and the sum of the diagonal dimensions is $(a-k)(b-k)$. Moreover, taking any $k+1$ positions on a diagonal of sufficient length, the corresponding Vandermonde submatrix has a one-dimensional kernel with all entries nonzero. A vector supported only there has rank exactly $k+1$. It belongs to $N$.
+
+Choose a rational $q$-dimensional $Q\subset N$ containing that vector. The minimum of $\|P_{N^\perp}v\|^2$ over unit rank-at-most-$k$ matrices is strictly positive by compactness. Hence for sufficiently small positive rational $\varepsilon$, $P_{N^\perp}-\varepsilon P_Q$ is $k$-block-positive; the vector just constructed detects its failure of $(k+1)$-block positivity. All its orthogonal projectors are rational because the spaces have rational bases. This gives $r_0=k(a+b-k)$ positive eigenvalues and $q$ negatives. Extend by zero to the ambient space (local coordinate compression cannot increase matrix rank), and add a PSD rational projector of rank $r-r_0$ supported in the kernel. The condition $r+q\le D$ permits this rank. The negative detector remains negative, since the added PSD term vanishes there. This proves the full law.
+
+For a useful equivalent form assume $m\le n$ and put $s=\lfloor r/k\rfloor-k$. If $M=0$ or $s<2$, then $Q=0$; otherwise
+\[
+ Q_{m,n,k}(r)=
+ \begin{cases}
+ \lfloor s^2/4\rfloor,&2\le s\le 2M,\\
+ M(s-M),&2M\le s\le M+N,\\
+ MN,&s\ge M+N.
+ \end{cases}
+\]
+At interval boundaries the expressions agree. This follows from balancing $x,y$ until the smaller cap is saturated. The maximum negative multiplicity is $\min(D-r,Q_{m,n,k}(r))$. With no size caps every possible $q>0$ has minimum positive multiplicity
+\[
+ r_{\min}(k,q)=k\bigl(k+\lceil2\sqrt q\rceil\bigr).
+\]
+In particular, the least rank, when both local dimensions are at least $k+1$, of a non-PSD $k$-block-positive operator is $(k+1)^2$, and it has exactly one negative eigenvalue at that rank. For the count of distinct non-PSD inertia triples in fixed dimensions, let $J=MN$. Summing the displayed piecewise formula across the integral plateaus of width $k$ up to $r_*=k(m+n-k)$ and then $D-r$ gives
+\[
+ k\left(\frac{M(M-1)(4M+1)}6+\frac{M(N-M)(M+N-1)}2\right)+\frac{J(J+1)}2.
+\]
+The formula gives zero when $M=0$.
+
+\section{Integral saturation implies actual local support}
+\begin{theorem}\label{rigidity}
+Suppose $r$ is divisible by $k$, $q=Q_{m,n,k}(r)>0$, and $r+q\le mn$. Every $k$-block-positive $W$ of this inertia is supported on an $a\times b$ product-local rectangle with
+\[
+ k(a+b-k)=r,\qquad (a-k)(b-k)=q .
+\]
+In particular every minimum-rank non-PSD $k$-block-positive witness is supported on $(k+1)\times(k+1)$ local subspaces.
+\end{theorem}
+\begin{proof}
+The Borel degeneration in the necessity proof has $C_k(I)=q$ and the associated rectangle has $(a-k)(b-k)=q$: both are bounded by $Q$ and at least $q$. The maximum product with positive factors strictly increases with each additional unit of the integer budget unless both local caps are full. Since $r$ is a multiple of $k$, any maximizing rectangle uses the full budget; if both caps are full, $r+q\le mn$ forces equality with $k(m+n-k)$. Thus $k(a+b-k)=r$. The boundary and interior attain their respective rectangle sizes, leaving no extra boxes; the degenerate row space $S_I$ is exactly the coordinate rectangle of size $R=ab$.
+
+In the Grassmannian the condition that restriction of an $R$-dimensional row space to this coordinate rectangle has rank $R$ is open (a nonzero maximal minor), and holds at the degenerate point. Its intersection with the original orbit is therefore nonempty. Transporting that slice back, the original spectral map $L$ restricts to an isomorphism on some product-local $E\otimes F$ of dimensions $a,b$. Identify the target with this slice by the inverse isomorphism, giving a linear map $B:V\to E\otimes F$ which fixes the slice. The rank-at-most-$k$ images of the slice fill the smaller determinantal cone, of dimension exactly $r$, and the full image closure is irreducible of dimension at most $r$. Hence it is this same cone.
+
+For every rank-one input $u$, the matrix $B(u)$ must in fact have rank at most one. Otherwise its rank $h$ is between two and $k$ (the full image lies in the rank-at-most-$k$ cone). Since $a,b\ge k+1$, we can add a slice matrix $Z$ of rank $k+1-h\le k-1$ with independent complementary row and column directions so $B(u)+Z$ has rank $k+1$. But $u+Z$ has rank at most $k$ while $B(Z)=Z$, contradiction. (If $k=1$ rank-one preservation is already immediate.)
+
+Finally use the elementary product-map rigidity argument of \cite{wang}, reproduced here. A linear space consisting entirely of decomposable tensors or zero has one fixed tensor-factor ray. For fixed nonzero $y\in F$, $B(\C^m\otimes y)$ contains $E\otimes y$, so it has the fixed second ray $y$. Comparing two independent $y$'s and their sum shows $B(x\otimes y)=A_0x\otimes y$ on this part, with $A_0$ independent of $y$ and identity on $E$. Symmetrically $B(x\otimes y)=x\otimes B_0y$ for $x\in E$, with $B_0$ identity on $F$. On generic $x,y$ the same fixed-ray property forces $B(x\otimes y)$ collinear with $A_0x\otimes B_0y$. Fix such $y$; the first-factor map is linear and pointwise collinear with $A_0$, whose rank is at least two, so independence of two images makes it a scalar multiple (including its kernel by adding those independent vectors). Comparing on $E$ makes the scalar one. By density and bilinearity, $B=A_0\otimes B_0$ on all inputs. Thus the spectral factor, and hence $W$, is supported on the product of the adjoint ranges of the two local maps, of dimensions $a,b$.
+\end{proof}
+Divisibility is a substantive hypothesis in this support argument. For example a minimal $2$-block-positive witness in $3\times3$ with eight positives and one negative, embedded in a larger space and augmented by a PSD rank-one term outside its support, has nine positives and one negative. Its rank is ten and no $3\times3$ rectangle can retain the rank. The unrestricted inertia law does not require such a full-rank local slice.
+
+\section{A multipartite closed family}
+For $2\times b\times n$ with $n\ge b$, consider nonnegativity on tensors of border rank at most $b$ (not merely on product tensors). Their cone equals the flattening determinantal cone of rank at most $b$ across $(2b)\mid n$. Indeed any such tensor has support on at most $b$ dimensions in the last factor, reducing to $2\times b\times b$. A dense set of those cores is given by two matrix slices $U,V$ with $U$ invertible and $U^{-1}V$ diagonalizable with distinct eigenvalues. Independent invertible row and column transformations put these two slices into $I$ and a diagonal matrix, explicitly a sum of $b$ product terms. Density yields the entire smaller core as a border-rank-$b$ tensor. The converse flattening rank bound holds for every sum of $b$ product tensors and persists in the closure. Hence Theorem~\ref{main} gives the full inertia law for this entire multipartite family by substituting $(m,n,k)=(2b,n,b)$. More general multipartite border-rank cones have the exact order-ideal criterion in Theorem~\ref{cone}; no equality with a single flattening is assumed.
+
+All results concern allowed signs and zero multiplicities, not numerical eigenvalues, a complete cone description, decomposability at higher $k$, or the unrestricted APPT--absolute-separability conjecture. Internal finite checks support the combinatorial formulas and projection-rank calculations; external specialist review and Lean formalization remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{sarbicki} G. Sarbicki, Spectral properties of entanglement witnesses, J. Phys. A 41 (2008), 375303. \href{https://arxiv.org/abs/0711.1936}{arXiv:0711.1936}.
+\bibitem{jlp} N. Johnston, B. Lovitz, D. Puzzuoli, The non-$m$-positive dimension of a positive linear map, Quantum 3 (2019), 172. \href{https://arxiv.org/abs/1906.04517}{arXiv:1906.04517}.
+\bibitem{wang} X. Wang, Complete inertia classification of bipartite and multipartite entanglement witnesses by projected Segre varieties, December 31, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/453a449baa2a44c6d2d62d30848a308909b38de4/papers/entanglement-witness-inertia-classification}{fixed manuscript}.
+\bibitem{borel} A. Borel, Linear Algebraic Groups, 2nd ed., Springer, 1991, Borel fixed-point theorem. \href{https://doi.org/10.1007/978-1-4612-0941-6}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -21,3 +21,7 @@ It does not formalize the Routh–Hurwitz spectral bridge, the $I_2$ identity co
 - Johnson (1974), [Second, Third, and Fourth Order D-Stability (NIST PDF)](https://nvlpubs.nist.gov/nistpubs/jres/78B/jresv78Bn1p11_A1b.pdf)
 - Kanovei–Logofet (1998), *D-stability of 4-by-4 matrices*
 - Impram–Johnson–Pavani (2005), [The D-stability problem for 4×4 real matrices](https://www.researchgate.net/publication/251265258_The_D-stability_problem_for_44_real_matrices)
+
+
+## 2026-12-31 continuation
+[Complete-incidence scope](complete-incidence-p0-boundary/PRIORITY.md): exact singleton criterion and strict P counterexample for every nonsingleton size; distinct from the prior Y=P₄ witness, priority provisional.

@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A Sharp Size Boundary for the Principal-Minor Test of D-Stability in Complete-Incidence Blocks}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the complete-incidence subfamily of MathOverflow 518328 we obtain an exact principal-minor test and characterize D-stability when either guild is a singleton. In that case the $P_0$ condition together with nonsingularity is necessary and sufficient. However, for every pair of guild sizes at least two, positive stability and even strict positivity of every principal minor do not imply D-stability. A fully explicit rational $4\times4$ counterexample has a negative quartic Hurwitz determinant after positive diagonal scaling. A rank-one transfer-function identity supplies the singleton theorem and extends the counterexample to every larger complete-incidence size.
+\end{abstract}
+\section{Complete incidence and principal minors}
+Fix $0\le\rho<1$, put $a=1-\rho$, and write $E_k=aI_k+\rho J_k$. With $u\in\mathbb R^m_{>0}$, $v\in\mathbb R^n_{>0}$ and $\gamma>0$, the complete-incidence version of the problem is
+\[
+ B=\begin{pmatrix}E_m&-\gamma u\one_n^T\\-\gamma v\one_m^T&E_n\end{pmatrix}.
+\]
+Here D-stability means every $DB$ with $D$ positive diagonal has eigenvalues with strictly positive real parts. A $P_0$ matrix has all principal minors nonnegative, and a $P$ matrix has them strictly positive. For nonempty index sets $I,J$ on the two sides define
+\[
+ s_u(I)=\frac{\sum_{i\in I}u_i}{a+\rho|I|},\qquad
+ M_u=\max_{I\ne\varnothing}s_u(I),
+\]
+and define $s_v,M_v$ similarly.
+\begin{theorem}
+The matrix $B$ is $P_0$ if and only if $\gamma^2 M_u M_v\le1$, and is $P$ if and only if the inequality is strict. In either case, $B$ is positive stable if and only if $\det B>0$.
+\end{theorem}
+\begin{proof}
+The mixed principal determinant on $I\cup J$ is
+\[
+ \det E_{|I|}\det E_{|J|}\bigl(1-\gamma^2s_u(I)s_v(J)\bigr)
+\]
+by the Schur complement, the rank-one determinant identity and $\one_k^T E_k^{-1}=\one_k^T/(a+\rho k)$. Unmixed determinants are positive. All the tests follow by independent maxima. For the unscaled characteristic polynomial,
+\begin{align*}
+ \det(zI+B)=(z+a)^{m+n-2}\big[&(z+a+\rho m)(z+a+\rho n)\\
+ &-\gamma^2(\textstyle\sum_i u_i)(\textstyle\sum_j v_j)\big].
+\end{align*}
+The quadratic has positive linear coefficient and nonnegative constant by $P_0$; it is Hurwitz exactly when the constant is strictly positive. This is precisely nonsingularity in the $P_0$ family. In fact the quadratic's roots are real.
+\end{proof}
+\section{Singleton characterization}
+\begin{theorem}
+If $m=1$ or $n=1$, then $B$ is D-stable if and only if it is $P_0$ and $\det B>0$.
+\end{theorem}
+\begin{proof}
+Necessity follows from the standard principal-minor necessary condition for D-stability (or by scaling the complement of a principal submatrix to zero and taking limits); nonsingularity is necessary. For sufficiency assume $m=1$. For $D=\mathrm{diag}(D_u,D_v)>0$ and $\Re z\ge0$, the within-side matrices $D_w E+zI$ are invertible since $D_w E$ is similar to a positive definite symmetric matrix. A Schur complement gives
+\[
+ \det(DB+zI)=\det(D_u E_m+zI)\det(D_v E_n+zI)
+ (1-\gamma^2 U_u(z)U_v(z)),
+\]
+where $U_w(z)=\one^T(D_wE+zI)^{-1}D_w w$.
+Set $x_i=a d_i/(a d_i+z)$. Sherman--Morrison yields
+\[
+ U_w(z)=\frac{\sum_i w_i x_i}{a+\rho\sum_i x_i}.
+\]
+For $\Re z\ge0$, $0\le\Re x_i\le1$, and the imaginary parts have the sign opposite to $\Im z$. For $\beta=M_w$, the defining subset bound gives
+\[
+ \sum_i(w_i-\rho\beta)_+\le a\beta
+\]
+by selecting the indices with positive difference. Consequently
+$\Re\sum_i w_i x_i\le\beta\Re(a+\rho\sum_i x_i)$.
+
+When $\Im z>0$, both numerator and denominator lie in the closed lower right quadrant, with positive real part. If $U_w(z)$ has nonnegative imaginary part, the numerator argument is at least the denominator argument; its cosine is at least the denominator cosine. Combining the real-part inequality with these cosines yields $|U_w(z)|\le M_w$. When $z$ is nonnegative real, the same modulus inequality follows immediately.
+
+The singleton response is $U_u(z)=u_1 d_1/(d_1+z)$ and $M_u=u_1$. For nonzero $z$ in the closed right half-plane it has modulus strictly smaller than $M_u$, and for $\Im z>0$ it has strictly negative phase. A positive real product $U_uU_v$ then requires $U_v$ to have positive phase (both response arguments are between $-\pi/2$ and $\pi/2$), which implies $|U_v|\le M_v$. Hence $\gamma^2U_u U_v$ cannot equal one by the $P_0$ bound. For positive real $z$ the singleton strict modulus bound again excludes one, and conjugation handles negative imaginary part. At $z=0$, $\det B>0$ excludes one. Thus there is no eigenvalue of $DB$ in the closed left half-plane, for every positive $D$.
+\end{proof}
+The subset maxima can be computed by sorting weights and examining the largest $k$ entries for each size $k$. Thus the singleton criterion is an explicit finite test in arbitrary dimension.
+
+\section{Failure beyond the singleton boundary}
+\begin{theorem}
+For every $m,n\ge2$ there exist positive stable $P$ matrices of the complete-incidence form that are not D-stable. Already $m=n=2$ suffices, with
+\[
+ \rho=\tfrac45,\quad \gamma=\tfrac{999}{1000},
+ \quad u=(1,\tfrac45)^T,\quad v=(1,\tfrac15)^T.
+\]
+\end{theorem}
+\begin{proof}
+Both subset maxima are one, so Theorem 1 gives the strict $P$ property and positive stability. For completeness the smallest nonempty principal minor is $17991/25000000>0$. Take $D=\mathrm{diag}(80,12,2000,1)$ and write
+$\det(zI+DB)=z^4+c_1 z^3+c_2 z^2+c_3 z+c_4$. Exact rational arithmetic gives
+\[
+ (c_1,c_2,c_3,c_4)=
+ \left(2093,\frac{2460131493}{390625},
+ \frac{9756367173}{390625},\frac{1301181408}{15625}\right).
+\]
+All coefficients are positive but the necessary quartic Hurwitz determinant is
+\[
+ c_1c_2c_3-c_3^2-c_1^2c_4
+ =-\frac{5523361806994333760052}{152587890625}<0.
+\]
+In fact the Routh first column has signs $+,+,+,-,+$ (the second determinant $c_1c_2-c_3>0$), so two roots have strictly positive real parts. Thus $DB$ has eigenvalues strictly in the left half-plane. This is a counterexample even with complete incidence, not merely a generic signature-similar nonnegative matrix.
+
+For larger dimensions append positive weights $1/10$ to each two-entry list. The subset maxima remain one: each added weight is less than $\rho$, so adding it to a subset of ratio at most one keeps the bound; the old maximizing singleton still attains one. All principal minors remain strictly positive and Theorem 1 gives positive stability. Scale the original four coordinates by the displayed $D$, and all additional rows by $\epsilon>0$. At $\epsilon=0$ the scaled matrix is block upper triangular, with the original unstable block and a zero block. By continuity of polynomial roots, a strictly negative real-part eigenvalue persists for small positive $\epsilon$. This proves the statement for all larger sizes.
+\end{proof}
+
+\paragraph{Scope and priority.}
+This is a precise positive characterization in the complete-incidence singleton class and a negative answer to general sufficiency of the principal-minor test within the original incidence family, including the case with positive stability and strict principal minors. It does not characterize D-stability for arbitrary incidence or even all complete-incidence matrices with both sides nonsingleton. The original MO post (question 518328, by nezih, 2026) presents a different positive-stable example with a negative principal minor; its classical references include Cross (1978), Johnson (1974), Kanovei--Logofet (1998) and Hershkowitz (1992). General P-matrix counterexamples and quartic Routh--Hurwitz are classical. The earlier manuscript in this repository gives the $Y=I_2$ criterion and D-stable/non-diagonally-stable $Y=P_4$ witness. Targeted searches did not locate the singleton characterization or this complete-incidence counterexample; priority remains provisional. AI-assisted research, exact rational verifier, no new Lean or external review.
+\end{document}

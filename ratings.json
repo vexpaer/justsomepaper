@@ -10454,28 +10454,33 @@
       "assessment": "provisional",
       "dimensions": {
         "difficulty": 16,
-        "originality": 16,
+        "originality": 17,
         "importance": 10,
-        "reach": 9,
+        "reach": 12,
         "history_attention": 4,
         "method_innovation": 3
       },
-      "total": 58,
+      "total": 62,
       "gate_checks": {
         "A": false,
         "E": false,
         "O": false
       },
-      "basis": "The new scope is an exact rational 4×4 D-stable/non-Lyapunov-diagonally-stable witness inside the specified incidence family and the scoped Y=I₂ identity. General D-stability versus diagonal-stability separation is prior; the Lean artifact is partial and the paper's broader characterization claims are excluded.",
+      "basis": "The new scope is an exact rational 4×4 D-stable/non-Lyapunov-diagonally-stable witness inside the specified incidence family and the scoped Y=I₂ identity. General D-stability versus diagonal-stability separation is prior; the Lean artifact is partial and the paper's broader characterization claims are excluded. New audited complete-incidence singleton characterization, strict P counterexample and extension to every pair of nonsingleton sizes. Classical P0 obstruction and quartic criterion credited; no complete characterization for both nonsingleton sizes.",
       "evidence": [
         "papers/mo518328-bipartite-d-stability/README.md",
         "papers/mo518328-bipartite-d-stability/paper.tex",
         "papers/mo518328-bipartite-d-stability/FORMALIZATION_AUDIT.md",
         "papers/mo518328-bipartite-d-stability/PRIORITY.md",
-        "docs/owl-pending-assessment-2026-12-14.md"
+        "docs/owl-pending-assessment-2026-12-14.md",
+        "papers/mo518328-bipartite-d-stability/complete-incidence-p0-boundary/paper.tex",
+        "papers/mo518328-bipartite-d-stability/complete-incidence-p0-boundary/paper.pdf",
+        "papers/mo518328-bipartite-d-stability/complete-incidence-p0-boundary/AUDIT.md",
+        "papers/mo518328-bipartite-d-stability/complete-incidence-p0-boundary/verify.py",
+        "papers/mo518328-bipartite-d-stability/complete-incidence-p0-boundary/verification.log"
       ],
-      "assessment_date": "2026-12-14",
-      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+      "assessment_date": "2026-12-31",
+      "assessment_scope": "Internal proof and exact rational check of the complete-incidence continuation plus previous scope; provisional priority, no new Lean verification. Parent grade P retained."
     },
     "papers/mo163104-level-set-height": {
       "grade": "A",

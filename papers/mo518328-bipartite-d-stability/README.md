@@ -41,3 +41,7 @@ The original submitted bundle is preserved verbatim as `original_submission_bund
 - [Priority audit](PRIORITY.md)
 - [CI workflow](../../.github/workflows/mo518328-bipartite-d-stability-lean.yml)
 - [CI-gated release](https://github.com/vexpaer/justsomepaper/releases/tag/mo518328-bipartite-d-stability-v1.0.0)
+
+
+## Unreleased continuation: complete-incidence sharp size boundary (2026-12-31)
+[Manuscript](complete-incidence-p0-boundary/). For complete incidence, exact principal-minor test; D-stability iff P₀ and nonsingular when either side is singleton. Positive-stable P-matrices fail D-stability for every pair of sizes ≥2, with rational 4×4 witness and explicit larger-size extension. 3,553 exact supporting assertions, no new Lean or release. Parent provisional P/62 (16/17/10/12/4/3).

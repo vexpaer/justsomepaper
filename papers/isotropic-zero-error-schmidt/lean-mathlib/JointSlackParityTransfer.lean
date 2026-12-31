@@ -141,7 +141,7 @@ private lemma f_lo_ssn_lt_f_end_jsp : f_lo_ssn < f_end := by
       norm_num
     rw [hf4]; unfold f_lo_ssn; norm_num
   have hf_nn : 0 ≤ 2 * f_end := by
-    have := f_end_bounds.1; unfold f_lo_pst at this; linarith
+    have := f_end_bounds.1; linarith
   by_contra hge; push Not at hge
   have : (2 * f_end) ^ 4 ≤ (2 * f_lo_ssn) ^ 4 := pow_le_pow_left₀ hf_nn (by linarith) 4
   linarith

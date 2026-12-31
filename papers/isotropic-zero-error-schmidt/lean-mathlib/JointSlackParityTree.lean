@@ -310,7 +310,7 @@ private lemma g_rw_lower_jsp (s1 s2 : Int) (hs1 : s1 = 0 ∨ s1 = 1) (hs2 : s2 =
     rcases hs2 with rfl | rfl <;> simp
   linarith
 
-private lemma h_rw_amgm_pq (p q : Int) (hp : 0 < p) (hq : 0 < q) (x y u v : ℝ)
+private lemma h_rw_amgm_pq (p q : Int) (_hp : 0 < p) (_hq : 0 < q) (x y u v : ℝ)
     (hux : u ≤ x) (hvy : v ≤ y) (hv1 : v ≤ 1) :
     (p : ℝ) * (q : ℝ) * h_rw x y u v ≤
       (p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +

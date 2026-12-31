@@ -119,6 +119,14 @@ private lemma sum_comm5 {α β : Type*} [Fintype β] (s : Finset α)
   refine Finset.sum_congr rfl fun x' _ => ?_
   rw [Finset.sum_comm]
 
+private lemma prod_finset_sum {ι α : Type*} [Fintype ι] [DecidableEq ι]
+    (s : ι → Finset α) (f : ι → α → ℂ) :
+    ∏ j : ι, ∑ a ∈ s j, f j a = ∑ g : (j : ι) → s j, ∏ j : ι, f j (g j).1 := by
+  calc ∏ j : ι, ∑ a ∈ s j, f j a
+      = ∏ j : ι, ∑ a : s j, f j a.1 :=
+        Finset.prod_congr rfl fun j _ => (Finset.sum_coe_sort (s j) (f j)).symm
+    _ = ∑ g : (j : ι) → s j, ∏ j : ι, f j (g j).1 := Fintype.prod_sum _
+
 set_option maxHeartbeats 800000 in
 private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (k : ℕ) (A B : M4) :
@@ -228,8 +236,7 @@ private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
         ∏ j : Fin 4, ∑ a ∈ setJ j,
           star (star (u j (x j)) * pauli1 a (x j) (y j) * u j (y j)) *
             (star (u j (x' j)) * pauli1 a (x' j) (y' j) * u j (y' j)) := by
-      conv_rhs => simp only [← Finset.sum_coe_sort]
-      rw [Fintype.prod_sum]
+      rw [prod_finset_sum]
       refine Finset.sum_bij (fun w hw => fun j => ⟨w j, (hmem w).mpr (Finset.mem_filter.mp hw).2 j⟩) ?_ ?_ ?_ ?_
       · intro w _; exact Finset.mem_univ _
       · intro w₁ _ w₂ _ heq; funext j; exact congrArg Subtype.val (congr_fun heq j)
@@ -247,8 +254,7 @@ private lemma B_sec_prodDiag_conj (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, �
     have hprodR : ∑ w ∈ Finset.univ.filter (fun w : W4 => Finset.univ.filter (fun j : Fin 4 => w j ≠ 0) = S),
         star (pauli4 w x y) * pauli4 w x' y' =
         ∏ j : Fin 4, ∑ a ∈ setJ j, star (pauli1 a (x j) (y j)) * pauli1 a (x' j) (y' j) := by
-      conv_rhs => simp only [← Finset.sum_coe_sort]
-      rw [Fintype.prod_sum]
+      rw [prod_finset_sum]
       refine Finset.sum_bij (fun w hw => fun j => ⟨w j, (hmem w).mpr (Finset.mem_filter.mp hw).2 j⟩) ?_ ?_ ?_ ?_
       · intro w _; exact Finset.mem_univ _
       · intro w₁ _ w₂ _ heq; funext j; exact congrArg Subtype.val (congr_fun heq j)
@@ -919,7 +925,9 @@ theorem thm1_quadratic_pinching_extension
         have hQzw : ∑ t : Q4, star (((1 : M4) - P) t z) * ((1 : M4) - P) t w = ((1 : M4) - P) z w := by
           have h := congr_fun (congr_fun hQ z) w
           have h1s : ∀ t : Q4, star ((1 : M4) t z) = (1 : M4) z t := fun t => by
-            by_cases htz : t = z <;> simp [Matrix.one_apply, htz, eq_comm]
+            by_cases htz : t = z
+            · subst htz; simp
+            · simp [Matrix.one_apply, htz, Ne.symm htz]
           simpa [Matrix.mul_apply, Matrix.conjTranspose_apply, h1s] using h
         rw [← Finset.sum_mul, ← Finset.mul_sum, hQzw]
       rw [h2]
@@ -1133,7 +1141,7 @@ theorem thm1_quadratic_pinching_extension
           refine Finset.sum_congr rfl fun I _ => by
             rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
         rw [h2, hQ_mean, hRH]
-      rw [h1, hQR, hRQ]; ring
+      rw [h1, hQR, hRQ]; push_cast; ring
     have hR : ∑ I ∈ S, wt I * hsNormSq (Qmat I - R) = 5 - hsNormSq R := by exact_mod_cast hC
     linarith [horth.2.2.2]
   have hMa_avg : ∑ I ∈ S, wt I * Psi_Ma (Qmat I) ≤ U_star_Ma := by

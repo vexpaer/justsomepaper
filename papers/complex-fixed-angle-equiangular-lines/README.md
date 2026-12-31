@@ -59,3 +59,6 @@ The [new continuation](minimum-phase-energy/) determines the exact minimum imagi
 
 ## v1.18.0: sharp large-even-size maximum-phase deficit
 The [new continuation](even-phase-gap/) proves n³Δ_n=4 tanh(1)+O(n⁻¹/²) and stronger explicit finite parity lower bound for the second-order local phase-maximum coefficient. Exact weighted divergence cost is linked to the Perron-root deficit, using prior Drury Brualdi–Li theorem, Kirkland asymptotic and characteristic polynomial, with a feasible cyclic correction and independent Fourier computation. 31,311 exact checks, 6,798,456 cumulative across nineteen manuscripts. Exact even-size finite maxima and general complex global realization remain open.
+
+## Unreleased continuation after v1.18.0: uniform rigidity of even-phase minimizers
+The [new manuscript](uniform-phase-minimizers/) improves the asymptotic to n³Δₙ=4 tanh(1)+O(n⁻¹), proving every minimizing circulation has entrywise relative magnitude error O(n⁻¹), bounded sign-tournament score imbalance and directed diameter at most three. An exact feasible edge reflection propagates multiplier bounds. 137,926 new exact checks, 6,936,382 cumulative across twenty manuscripts. Exact finite even maxima and unrestricted integer cardinalities remain open.

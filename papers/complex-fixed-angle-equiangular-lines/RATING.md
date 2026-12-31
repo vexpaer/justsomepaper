@@ -76,3 +76,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Minimum phase ener
 
 ## Reassessment after v1.18.0 (2026-12-30)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Sharp even-phase gap](even-phase-gap/) identifies the exact asymptotic coefficient 4 tanh(1) with quantitative error, increasing structural reach; no distinct O admission, points increase, Lean or external review. General finite even-size phase maximum and complex global realization remain open.
+
+## Reassessment after unreleased uniform-rigidity continuation (2026-12-31)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Entrywise rigidity](uniform-phase-minimizers/AUDIT.md) proves a sharper O(n⁻¹) rate and uniform structural theorem for every even-optimizer. No additional O admission, score increase, Lean, release or external review. The exact finite maximum and general unrestricted integer cardinality remain open.

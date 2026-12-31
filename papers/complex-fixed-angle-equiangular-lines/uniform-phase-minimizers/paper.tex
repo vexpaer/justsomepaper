@@ -1,0 +1,132 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Uniform Entrywise Rigidity of Even-Cluster Phase Minimizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For even cluster order we strengthen the previous phase-gap asymptotic
+$n^3\Delta_n=4\tanh(1)+O(n^{-1/2})$ to $4\tanh(1)+O(n^{-1})$.
+More importantly, every global minimizing skew circulation has uniformly nearly constant magnitudes: the relative error in each entry is $O(n^{-1})$, and the score imbalance of its sign tournament is bounded independently of the order. The proof uses a projected single-edge reflection, exact preservation of divergence and norm, second variation, and propagation of the resulting one-sided multiplier inequality along short directed paths. The exact finite even-order minimum and sign-tournament classification remain open.
+\end{abstract}
+
+\section{Normalization and statement}
+Use the previous local circulation sphere and phase energy expansion at the upper fixed-angle transition. For the $n$-vertex complete graph, orient the $N=n(n-1)/2$ edges canonically. Let $D$ be its oriented incidence matrix (positive at the tail), $A$ its unsigned incidence matrix, and set
+\[
+ M=2I_N-A^TA/n,\quad a=\sqrt{2/(n-1)},\quad
+ x_{ij}=B_{ij}/a\quad(i<j).
+\]
+For $B^T=-B$, $B\one=0$, $\|B\|_F^2=2n$, precisely $Dx=0$, $\|x\|^2=N$.
+With $f=x^{\circ2}-\one_N$ and $h(f)=f^TMf$, the earlier exact identity gives
+\[
+ 8n\big(c(B)-1/[2(n-1)]\big)=a^4h(f),\qquad
+ \Delta_n=\min_{Dx=0,\|x\|^2=N}\frac{a^4h(f)}{8n}.
+\tag{1}
+\]
+Here $c(B)$ is the coefficient in the normalized local imaginary energy
+$2n(\varepsilon-c(B)\varepsilon^2+O_n(\varepsilon^3))$.
+All asymptotic constants below are absolute; inequalities with $O(\cdot)$ hold uniformly over all global minimizers for sufficiently large even $n$.
+\begin{theorem}
+Every global minimizer $x$ of (1) satisfies
+\[
+ \max_{ij}||x_{ij}|-1|=O(n^{-1}),\qquad
+ \max_i\left|\sum_{j\ne i}\operatorname{sgn}(B_{ij})\right|=O(1).
+\tag{2}
+\]
+In particular all entries are nonzero for sufficiently large even orders. The sign tournament has directed diameter at most three. Moreover
+\[
+ n^3\Delta_n=4\tanh(1)+O(n^{-1}).
+\tag{3}
+\]
+\end{theorem}
+The statement does not identify the exact signs or assert that the Brualdi--Li sign pattern is an exact nonlinear minimizer.
+
+\section{First and second variation}
+The preceding cyclic-deletion upper construction gives $h(f)=O(1)$ on every minimizer. On $\one_N^\perp$ one has $M\succeq(1+2/n)I$ and $\|M\|\le2$ on the entire edge space, since $AA^T=(n-2)I+J$. Hence $\|f\|=O(1)$, $\|x\|_\infty=O(1)$. Set $g=Mf$, so $\sum g=0$, $\|g\|=O(1)$ and
+\[
+ g_{ij}=2f_{ij}-((Af)_i+(Af)_j)/n
+       =2f_{ij}+O(n^{-1/2}).
+\tag{4}
+\]
+The sphere in $\ker D$ is smooth. Its multiplier equation is
+\[
+ 4x\circ g=\lambda x+D^T\mu,\quad
+ \lambda=4h(f)/N=O(n^{-2}),\quad \mu\perp\one_n.
+\tag{5}
+\]
+Indeed $x^T D^T\mu=0$, $\langle x^{\circ2},g\rangle=h(f)$ and $DD^T=nP_n$, where $P_n=I-J/n$. Applying $D$ to (5) yields $\|\mu\|=O(n^{-1/2})$.
+
+We first rule out small entries. The Hessian of $h(x^{\circ2}-\one_N)$ is
+$H=4\diag(g)+8\diag(x)M\diag(x)$, whose operator norm is $O(1)$. Let
+$P=I-D^TD/n$ be the orthogonal circulation projection. For edge $e$, with unit coordinate vector $u_e$, the tangent test vector is
+$v=Pu_e-x_e x/N$. Its squared distance to $u_e$ equals $2/n+x_e^2/N$, as the two subtracted components are orthogonal. The second-order condition is
+$v^T(H-\lambda I)v\ge0$.
+But $M_{ee}=2-2/n$, so (4) implies
+\[
+ H_{ee}\le24x_e^2-8+O(n^{-1/2}).
+\]
+If $|x_e|\le1/2$, then $H_{ee}\le-2+O(n^{-1/2})$; closeness of $v$ and boundedness of $H$ contradict the second-order condition for sufficiently large $n$. Thus $|x_e|>1/2$ for all edges. By (5), $g_e=O(n^{-1/2})$ uniformly and by (4), $f_e=O(n^{-1/2})$. Writing $s_e=\operatorname{sgn}(x_e)$, $e_e=|x_e|-1$ (the deviation vector denoted $e$ below), we have $|e_e|\le |f_e|$. In particular the tournament represented by $s$ has imbalance $d=D s=-D\diag(s)e$ with $\|d\|_\infty=O(\sqrt n)$.
+
+\section{Feasible edge reflections and multiplier rigidity}
+For any edge $i$, form the exact sphere reflection
+\[
+ q=Pu_i,\quad x'=x+z,\quad z=-\frac{2x_i}{q_i}q,\qquad
+ q_i=\|q\|^2=1-2/n.
+\]
+This preserves $Dx'=0$ and $\|x'\|^2=N$, and $x'_i=-x_i$. For $j\ne i$, $z_j=0$ on disjoint edges, and $|z_j|=2|x_i|/(n-2)$ on the $2(n-2)$ adjacent edges. Thus
+$\sum_{j\ne i}z_j^2=8x_i^2/(n-2)=O(n^{-1})$.
+Set $\delta f=(x')^{\circ2}-x^{\circ2}$. Then $\delta f_i=0$, $\delta f_j=2x_jz_j+z_j^2$, and $\|\delta f\|^2=O(n^{-1})$. Exactly
+\[
+ h(f+\delta f)-h(f)=2g^T\delta f+h(\delta f).
+\]
+The second term and $2\sum_{j\ne i}g_j z_j^2$ are $O(n^{-1})$. The remaining linear term is calculated using (5):
+\[
+ 4\sum_{j\ne i}g_jx_jz_j
+ =\lambda x^Tz-4g_i x_i z_i
+ =-2\lambda x_i^2+8g_i x_i^2,
+\]
+where $Dz=0$ and $x^Tz=-2x_i^2$. By global optimality the difference is nonnegative. The uniform lower bound $|x_i|>1/2$ gives
+\[
+ g_i\ge-O(n^{-1}).
+\tag{6}
+\]
+This bound is one-sided and holds on every edge, without fixing the signs in advance.
+
+Orient edges according to their signs. Equation (5) and (6) imply
+$\mu_u-\mu_v=|x_{uv}|(4g_{uv}-\lambda)\ge-O(n^{-1})$
+along every directed arc $u\to v$. Here $g_{uv}$ denotes the unoriented edge coordinate. All in- and out-degrees are at least $m=(n-1)/2-O(\sqrt n)$ by the preliminary imbalance bound. A tournament with minimum in- and out-degree $m>(2n-1)/5$ has directed diameter at most three: if $u$ cannot reach $v$ in three steps, their out- and in-neighborhoods $U,V$ are disjoint, no arc goes from $U$ to $V$, and the mean out-degree in $U$ is at most $n-|V|-(|U|+1)/2\le n-(3m+1)/2<m$, contradiction. Thus for every ordered pair, adding the multiplier inequalities along a path of at most three arcs gives $\mu_u-\mu_v\ge-O(n^{-1})$; reversing the pair gives the other direction. Using (5) again, $\|g\|_\infty=O(n^{-1})$.
+
+Since $g\perp\one_N$, the exact inverse on this space is
+\[
+ f=M^{-1}g=\tfrac12g+\frac{A^TP_n A g}{2(n+2)}.
+\]
+We have $\|Ag\|_\infty\le(n-1)\|g\|_\infty=O(1)$ and $Ag\perp\one_n$, so $\|f\|_\infty=O(n^{-1})$. Hence $\|e\|_\infty=O(n^{-1})$, $\|d\|_\infty\le(n-1)\|e\|_\infty=O(1)$, proving (2).
+
+\section{Improved asymptotic rate}
+For completeness, use the divergence metric of the previous even-phase-gap theorem. Let $P_E=I-J_N/N$, $C=D_sP_E$ with $D_s=D\diag(s)$, $K=\diag(d)+S$ where $S$ is the skew sign matrix. The positive divergence Gram on $\one_n^\perp$ is
+\[
+ G=CM^{-1}C^T=\frac n2P_n-\frac{dd^T}{2N}+\frac{KP_nK^T}{2(n+2)}.
+\]
+Its inverse has norm $O(1/n)$, since $CC^T=nP_n-dd^T/N$ and $\|d\|^2=O(n)$. The exact constraint $Cf=-2d+D_s e^{\circ2}$ holds by $f=2e+e^{\circ2}$. By (2) and $\|e\|=O(1)$, $\|D_s e^{\circ2}\|\le\sqrt n\|e^{\circ2}\|=O(n^{-1/2})$. The exact minimum divergence cost gives
+\[
+ h(f)\ge(Cf)^TG^{-1}(Cf)\ge4d^TG^{-1}d-O(n^{-1}).
+\tag{7}
+\]
+With $\|\diag(d)\|=O(1)$, $K\one=2d$, and $\|S\|\le n$, expansion of $G$ gives
+$\|2G/n+J/n-(I+SS^T/n^2)\|=O(n^{-1})$.
+The inverse comparison yields
+$d^TG^{-1}d=(2/n)d^T(I+SS^T/n^2)^{-1}d+O(n^{-1})$.
+The shifted tournament Perron root $R=\rho(J+S)$ satisfies the exact identity
+$n-R=d^T(R^2I+SS^T)^{-1}d$, so $R=n-O(n^{-1})$ (its row sums are $n+O(1)$), and the last divergence cost is $2n(n-R)+O(n^{-1})$.
+Drury's Brualdi--Li theorem gives $R\le R_{\mathrm{BL}}$, with
+$n(n-R_{\mathrm{BL}})=\tanh(1)+O(n^{-2})$ by the classical characteristic polynomial (see prior manuscript).
+Consequently (7) gives $h(f)\ge 8\tanh(1)-O(n^{-1})$. The earlier exact cyclic correction gives the matching upper $8\tanh(1)+O(n^{-1})$. Since $n^3 a^4/(8n)=n^2/[2(n-1)^2]$, (1) proves (3).
+
+\paragraph{Scope and priority.}
+This supplement strengthens only the previously derived even-order local coefficient and proves a uniform structural theorem for every optimizer. The exact finite optimizer classification, general complex global realization and unrestricted integer cardinalities remain open. We use the preceding \emph{Sharp large-even-cluster phase gap} (December 30, 2026), including the known Drury tournament extremality, Linear Algebra Appl. 436 (2012), 3392--3399, DOI 10.1016/j.laa.2011.11.031, and Kirkland's limit, Linear Algebra Appl. 248 (1996), 233--240, DOI 10.1016/0024-3795(95)00196-4. The new projected-edge reflection and multiplier propagation establish entrywise rigidity for the nonlinear objective; classical tournament theory and orthogonal projections are credited. Targeted literature checks found no equivalent nonlinear statement, not an exhaustive priority claim. Supporting exact rational identity tests accompany the analytic proof. AI-assisted research and drafting; no Lean or external peer review claimed.
+\end{document}

@@ -69,3 +69,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.18.0 (2026-12-30)
 [Sharp even-phase gap](even-phase-gap/) transfers the known Brualdi–Li tournament extremality (Drury 2012) and known Perron asymptotic (Kirkland 1996) to the new nonlinear squared-phase circulation coefficient, with exact feasible correction and rate. Classical tournament construction and spectral results credited; no matching phase theorem located in targeted fresh searches. Priority provisional.
+
+## Unreleased continuation (2026-12-31)
+[Uniform rigidity of even-phase minimizers](uniform-phase-minimizers/) introduces a feasible single-edge sphere reflection and directed multiplier propagation to strengthen the prior asymptotic rate and prove uniform structural rigidity for the nonlinear circulation minimizers. Drury, Kirkland, classical tournament properties, and preceding divergence metric credited. Targeted literature checks found no equivalent nonlinear result; priority provisional.

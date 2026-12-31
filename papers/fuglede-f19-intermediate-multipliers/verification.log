@@ -1,0 +1,94 @@
+Finished degree j=2 (2 cosets) in 1.4653e-05s
+Finished degree j=3 (3 cosets) in 0.000149606s
+Finished degree j=4 (2 cosets) in 0.000767156s
+Finished degree j=5 (1 cosets) in 0.0055472s
+Finished degree j=6 (6 cosets) in 0.53972s
+Finished degree j=7 (1 cosets) in 2.04044s
+Finished degree j=8 (d=10) at p=19 in 3.4659s
+PASS regenerated profile tables byte-identical
+k=8 (h=8), deg<=2 (d>=12): orbits=228, max_rows=11, admitting=3 (0.138315s)
+k=9 (h=9), deg<=2 (d>=14): orbits=280, max_rows=4, admitting=0 (0.195126s)
+k=10 (h=9), deg<=2 (d>=16): orbits=280, max_rows=1, admitting=0 (0.238792s)
+k=10 (h=9), deg<=3 (d>=15): orbits=280, max_rows=7, admitting=1 (1.10451s)
+Total admitting orbits at k=8, d=12: 3
+Orbit 0: J={0 1 2 3 6 7 8 9 }, #rows=8, #sols=16
+Orbit 1: J={0 3 4 5 6 7 8 11 }, #rows=8, #sols=2
+Orbit 2: J={0 2 3 5 6 7 10 12 }, #rows=5, #sols=2
+Total (J, sol, I) column-consistent matches: 0
+Total admitting orbits at k=10, d=15: 1
+Orbit 0: J={0 1 2 3 4 6 7 9 11 14 }, #rows=7, #sols=4
+Total (J, sol, I) column-consistent matches: 0
+k=8, j=3 (d=15): W_le3 = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  z= 6: n(0) in [8], c1!=0 in [False]
+  z= 8: n(0) in [8], c1!=0 in [True]
+  z= 9: n(0) in [7, 8, 17], c1!=0 in [False, True]
+  z=10: n(0) in [0, 7, 8, 16], c1!=0 in [True]
+  z=11: n(0) in [6, 7, 8, 17], c1!=0 in [True]
+  z=12: n(0) in [2, 5, 7, 14, 15, 16], c1!=0 in [False, True]
+  z=13: n(0) in [4, 5, 6, 8, 12, 14, 15, 16], c1!=0 in [True]
+  z=14: n(0) in [0, 1, 2, 3, 4, 6, 11, 12, 13, 14, 15], c1!=0 in [False, True]
+  z=15: n(0) in [1, 2, 3, 4, 5, 7, 12, 13, 14, 16], c1!=0 in [False, True]
+  z=16: n(0) in [0, 1, 2, 3, 4, 7, 10, 11, 12, 13, 15], c1!=0 in [True]
+  z=17: n(0) in [1, 2, 3, 4, 10, 12, 13, 16, 17], c1!=0 in [False, True]
+  z=18: n(0) in [0, 8, 10, 11, 12, 13], c1!=0 in [False, True]
+  z=19: n(0) in [11, 12], c1!=0 in [True]
+  z=20: n(0) in [2, 3, 10, 11], c1!=0 in [False, True]
+  z=21: n(0) in [1, 2, 17], c1!=0 in [False, True]
+  z=22: n(0) in [0, 1], c1!=0 in [True]
+
+Checking all 31 length-5 ordinary lists (target sum n(0) in {32, 51}, nz(c1) not in {1, 2}):
+  [6, 6, 6, 6, 20] (sq=544): KILLED!!
+  [6, 6, 6, 8, 18] (sq=496): KILLED!!
+  [6, 6, 6, 9, 17] (sq=478): KILLED!!
+  [6, 6, 6, 10, 16] (sq=464): KILLED!!
+  [6, 6, 8, 8, 16] (sq=456): SURVIVES ([(32, 3)])
+  [6, 6, 6, 11, 15] (sq=454): KILLED!!
+  [6, 6, 6, 12, 14] (sq=448): KILLED!!
+  [6, 6, 6, 13, 13] (sq=446): KILLED!!
+  [6, 6, 8, 9, 15] (sq=442): SURVIVES ([(32, 3)])
+  [6, 6, 8, 10, 14] (sq=432): SURVIVES ([(32, 3), (51, 3)])
+  [6, 6, 9, 9, 14] (sq=430): SURVIVES ([(32, 3), (51, 0), (51, 3)])
+  [6, 6, 8, 11, 13] (sq=426): KILLED!!
+  [6, 6, 8, 12, 12] (sq=424): KILLED!!
+  [6, 8, 8, 8, 14] (sq=424): SURVIVES ([(32, 4)])
+  [6, 6, 9, 10, 13] (sq=422): SURVIVES ([(32, 3), (51, 3)])
+  [6, 6, 9, 11, 12] (sq=418): KILLED!!
+  [6, 6, 10, 10, 12] (sq=416): SURVIVES ([(32, 3)])
+  [6, 6, 10, 11, 11] (sq=414): SURVIVES ([(32, 3)])
+  [6, 8, 8, 9, 13] (sq=414): KILLED!!
+  [6, 8, 8, 10, 12] (sq=408): KILLED!!
+  [6, 8, 8, 11, 11] (sq=406): KILLED!!
+  [6, 8, 9, 9, 12] (sq=406): SURVIVES ([(32, 3)])
+  [6, 8, 9, 10, 11] (sq=402): SURVIVES ([(32, 4)])
+  [6, 8, 10, 10, 10] (sq=400): SURVIVES ([(32, 4)])
+  [6, 9, 9, 9, 11] (sq=400): KILLED!!
+  [8, 8, 8, 8, 12] (sq=400): KILLED!!
+  [6, 9, 9, 10, 10] (sq=398): SURVIVES ([(32, 3), (32, 4)])
+  [8, 8, 8, 9, 11] (sq=394): KILLED!!
+  [8, 8, 8, 10, 10] (sq=392): SURVIVES ([(32, 5)])
+  [8, 8, 9, 9, 10] (sq=390): SURVIVES ([(32, 5)])
+  [8, 9, 9, 9, 9] (sq=388): KILLED!!
+
+Checking all 8 length-6/7 ordinary lists:
+  [6, 6, 6, 6, 6, 14] (sq=376)
+  [6, 6, 6, 6, 8, 12] (sq=352)
+  [6, 6, 6, 6, 9, 11] (sq=346)
+  [6, 6, 6, 6, 10, 10] (sq=344)
+  [6, 6, 6, 8, 8, 10] (sq=336)
+  [6, 6, 6, 8, 9, 9] (sq=334)
+  [6, 6, 8, 8, 8, 8] (sq=328)
+  [6, 6, 6, 6, 6, 6, 8] (sq=280)
+
+Checking j=2 exceptional lists (W_j2 = [10, 12, 13, 14, 15, 16, 18, 19]):
+  exc [10, 10, 10, 14] (sq=496)
+  exc [10, 10, 12, 12] (sq=488)
+
+[PASS] k=8, d=15 tightened ordinary bounds: Vo <= 456, m_max <= 16 (expected <= 478, <= 18).
+[SELF-CHECK PASS] p=17, k=6: L(389W)=123 (expected 123), L(103487/11)=129 (expected 129)
+[PASS] k=12 (N=228): valid ordinary degrees [14, 15]; 0 survivors under exact §8.2.
+[PASS] k=11 (N=209): valid ordinary degrees [13, 14, 15, 16]; 0 survivors under exact §8.2.
+[PASS] k=9  (N=171): valid ordinary degrees [11, 12, 13, 14, 15, 16, 17]; 0 survivors under §8.2 + f<=1 for d>=14 (0/280 orbits).
+[PASS] k=10 (N=190): valid degrees [12, 13, 14, 15, 16, 17]; unique §8.2 survivor (17,17)(1,1) killed by Mod-30 Theorem (min sum a_v^2 = 5453 > 5415).
+[PASS] k=8  (N=152): all 28/28 degree pairs (10<=d<=D<=16) excluded (0 survivors).
+
+[ALL 5 MULTIPLIERS VERIFIED] k in {8, 9, 10, 11, 12} completely excluded in F_19^3 (Unformalized).

@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Excluding Intermediate Spectral Multipliers $k \in \{8, 9, 10, 11, 12\}$ for Fuglede's Conjecture in $\mathbb{F}_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+
+\begin{document}\sloppy\hypersetup{hidelinks}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\maketitle
+
+\begin{abstract}
+We prove that no intermediate spectral pair $(X, Y)$ of cardinality $N = 19k$ exists in $\mathbb{F}_{19}^3$ for any multiplier $k \in \{8, 9, 10, 11, 12\}$ ($N \in \{152, 171, 190, 209, 228\}$). Combined with the odd-nonsquare determinant obstruction ($k \in \{3, 13, 15\}$) and Pullagurla's high-cardinality interval ($k \in \{14, 15, 16, 17, 18\}$), this eliminates $12$ of the $17$ intermediate multipliers at $p = 19$, leaving only $k \in \{2, 4, 5, 6, 7\}$. Beyond extending the weighted-pencil and two-full-normal Lagrange machinery of Peng and Wu (\texttt{hexagon:2612.01266v1}, December 2026), we introduce four new structural elimination mechanisms at $p = 19$: (i) a Mod-$30$ Chord Divisibility Theorem settling $k = 10$ at $(d, D) = (17, 17)$; (ii) a centered-cubic linear-independence rule tightening $k = 8$ at $(15, 15)$; (iii) a de Bruijn--Erd\H{o}s + B\'ezout reduced-degree theorem forcing a degree drop by repeated factors ($D_{\mathrm{red}} \le 9$) on high-full-normal configurations of $k = 8$ at $(11, 11)$ and $(10, 10)$; and (iv) an exact full-normal weight identity coupled with iterative $w$-coupling, squarefree plane quartic classification for $(6,6,6)$, and a $5$-line incidence contradiction for $(5,5,5)$ closing $k = 8$ at $(10, 10)$. All finite profile enumerations, orbit searches, and rational inequalities are independently verified by exact C++17 and Python \texttt{fractions.Fraction} scripts with complete logs. \textbf{Formalization status: Unformalized (no Lean~4 proof).}
+\end{abstract}
+
+\section{Background and Closest Prior Art}
+In prime three-space $\mathbb{F}_p^3$, every tile is spectral, and any non-tiling spectral pair $(X, Y)$ has common cardinality $N = kp$ with $2 \le k \le p - 1$ (an \emph{intermediate} spectral pair of multiplier $k$). Fuglede's conjecture in $\mathbb{F}_p^3$ was established for $p \le 7$, $p = 11$ (Ferguson--Iosevich), $p = 13$ (Peng--Wu), and most recently $p = 17$ by Qian Peng and Peiwei Wu, \emph{Fuglede's conjecture in $\mathbb{F}_{17}^3$ and polar bounds for chord cones over prime fields}, \texttt{hexagon:2612.01266v1} (12 December 2026).
+
+At $p = 19$, the closest prior art consists of:
+\begin{itemize}
+    \item \textbf{Odd nonsquares} (de Launey; Peng--Wu Section 2): the nonzero squares modulo $19$ are $\{1,4,5,6,7,9,11,16,17\}$; this excludes $k \in \{3, 13, 15\}$.
+    \item \textbf{High-cardinality interval} (Pullagurla, $2(p - k)^3 \le p^2$): at $p = 19$, $2(19 - k)^3 \le 361$ excludes $k \in \{14, 15, 16, 17, 18\}$.
+    \item \textbf{Peng--Wu (\texttt{hexagon:2612.01266v1}) at $p = 19$}: establishes the general polar lower bound $d, D \ge k + 2$ (Theorem~2(a)), excludes affine quadric spectral sets at $p = 19$ (Theorem~4(b)), and analyzes low chord degrees for $k = 5$ at $p = 19$ (Section 12), leaving all intermediate multipliers $k \in \{2, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$ open in general.
+\end{itemize}
+
+\section{Notation and Exact Computational Inputs}
+We follow Peng--Wu (\texttt{hexagon:2612.01266v1}, Section 2, Section 5, Section 8) verbatim. For $p = 19$ and multiplier $k$, set $N = 19k$, $r = 19 - k$, $h = \min(k, r)$, $Q_0 = 381$, $P = N(N-1)$, $M = 19kr$, $T = N(361 - k)$, $H = kr/2$, and $W = (361 - k)/r$. For each projective normal $u \in \mathbb{P}^2(\mathbb{F}_{19})$, $e_S(u) = \sum_{t \in \mathbb{F}_{19}} (n_u(t) - k)^2$ satisfies $38 \mid e_S(u)$ whenever $d_S > 9$, and we write $z_S(u) = e_S(u)/38 \in [0, H]$ and $w_S(u) = e_S(u)/M = z_S(u)/H$. The incidence identities (2.1) of Peng--Wu give
+\begin{equation}\label{eq:21}
+\sum_{u \in K_v} e_S(u) = M + 19 C_S(v), \qquad \sum_{v \in \mathbb{P}^2(\mathbb{F}_{19})} (M + 19 C_S(v))^2 = 19 \sum_{u} e_S(u)^2 + T^2.
+\end{equation}
+Exact univariate reduced-profile energy tables for all degrees $j = 1, \dots, 8$ ($d = 17, \dots, 10$) and all $k \in \{2, 4, \dots, 14\}$ at $p = 19$ were computed by exhaustive affine-reduced polynomial enumeration (\texttt{scan\_profiles\_p19.cpp} for $j = 1 \dots 7$; OpenMP \texttt{scan\_profiles\_p19\_j8.cpp} for $j = 8$). Our rational verifier \texttt{verify\_sec8\_p19.py} first reproduces Peng--Wu's exact $p = 17, k = 6$ benchmarks ($L(389W) = 123$, $L(103487/11) = 129$) before testing $p = 19$.
+
+\section{Analytic Structural Lemmas}
+
+\begin{lemma}[Exact Full-Normal Weight Identity and Pairing Symmetry]\label{lem:fullweight}
+Let $(X, Y)$ be an intermediate spectral pair in $\mathbb{F}_p^3$ with $f$ full normals on $X$ and $F$ full normals on $Y$. For every full normal $u$ of $X$, set $s_u = |K_u \cap B_Y| \ge 1$. Then:
+\begin{enumerate}
+    \item The sets $K_u \cap B_Y$ are pairwise disjoint as $u$ ranges over the full normals of $X$, and each satisfies $\sum_{v \in K_u \cap B_Y} w_Y(v) = 1$.
+    \item Consequently, $s_u = 1$ if and only if $K_u \cap B_Y = \{v\}$ where $v$ is a full normal of $Y$ with $s_v = 1$. In particular, the number $m_0$ of full normals of $X$ with $s_u = 1$ equals the number of full normals of $Y$ with $s_v = 1$.
+    \item Writing $L_X = \sum_{u \text{ full of } X} s_u \ge 2f - m_0$ and $R_X = d_X - L_X \le d_X - 2f + m_0$, the total $Y$-weight $w_X$ of nonfull exceptional pencils of $X$ (all of which are distinct linear factors of the residual form $Q_X = P_{X, d_X}/\prod_{j=1}^{L_X} K_{v_j}$) satisfies
+    \[
+    w_X \le \min(R_X, F - m_0) + \max(0, R_X - (F - m_0)) \cdot \frac{m_{\max}(Y)}{H}.
+    \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For any $v \in B_Y$, the pencil $K_v$ is injective for $X$ and therefore has total energy $\sum_{u' \in K_v} e_X(u') = M$; since a full normal of $X$ already carries energy $M$, $K_v$ contains at most one full normal of $X$. Hence the sets $K_u \cap B_Y$ are pairwise disjoint across full normals $u$ of $X$. Moreover, $u \in B_X$ implies $u \notin D(Y)$, so $C_Y(u) = 0$. Dividing \eqref{eq:21} for $Y$ at $u$ by $M$ gives $\sum_{v \in K_u \cap B_Y} w_Y(v) = \sum_{v \in K_u} w_Y(v) = 1$. If $s_u = 1$ with $K_u \cap B_Y = \{v\}$, then $w_Y(v) = 1$, so $v$ is a full normal of $Y$; symmetrically $u \in K_v \cap B_X$ has $w_X(u) = 1 = \sum_{u' \in K_v \cap B_X} w_X(u')$, forcing $K_v \cap B_X = \{u\}$ and $s_v = 1$. Finally, the $m_0$ full normals of $Y$ with $s_v = 1$ are already consumed by the $L_X$ full-normal line factors of $P_{X, d_X}$, leaving at most $F - m_0$ full normals of $Y$ among the at most $R_X = \deg Q_X$ distinct rational line factors of $Q_X$; all remaining line factors have weight at most $m_{\max}(Y)/H$.
+\end{proof}
+
+\begin{lemma}[de Bruijn--Erd\H{o}s + B\'ezout Reduced-Degree Lemma]\label{lem:dred}
+Let $Q \in \mathbb{F}_p[x, y, z]$ be a nonzero homogeneous polynomial of degree $\delta \ge 1$ having multiplicity at least $\mu \ge 2$ at $c$ distinct $\mathbb{F}_p$-rational points $p_1, \dots, p_c \in \mathbb{P}^2(\mathbb{F}_p)$. If $2\mu > \delta$ and $c > \delta$, then $p_1, \dots, p_c$ are collinear on a unique $\mathbb{F}_p$-rational line $L$, and $L^\mu \mid Q$.
+\end{lemma}
+\begin{proof}
+For every pair $i \ne j$, the $\mathbb{F}_p$-rational line $L_{ij}$ joining $p_i$ and $p_j$ meets $Q$ with total intersection multiplicity at least $\mu + \mu = 2\mu > \delta = \deg Q$, so $L_{ij} \mid Q$ by B\'ezout's theorem. If $p_1, \dots, p_c$ were not collinear, then by the de Bruijn--Erd\H{o}s theorem in the projective plane $\mathbb{P}^2(\mathbb{F}_p)$ they would determine at least $c$ distinct lines $L_{ij}$, forcing $Q$ to have at least $c > \delta = \deg Q$ distinct linear factors, impossible. Thus all $c$ points lie on a single line $L$. Inductively for $r = 0, 1, \dots, \mu - 1$, $Q/L^r$ has degree $\delta - r$ and multiplicity at least $\mu - r \ge 1$ at all $c$ points of $L$, so $L$ meets $Q/L^r$ with multiplicity at least $c(\mu - r) \ge c > \delta \ge \delta - r$, forcing $L \mid (Q/L^r)$. Hence $L^\mu \mid Q$.
+\end{proof}
+
+\begin{lemma}[Plane Quartic Classification for $(6,6,6)$]\label{lem:quad}
+Let $Q \in \mathbb{F}_{19}[x, y, z]$ be a nonzero homogeneous quartic ($\deg Q = 4$) having multiplicity at least $2$ at $6$ distinct $\mathbb{F}_{19}$-rational points $u_1, \dots, u_6 \in \mathbb{P}^2(\mathbb{F}_{19})$. Then either:
+\begin{enumerate}
+    \item $Q$ is not squarefree over $\overline{\mathbb{F}}_{19}$, in which case $Q$ has a repeated nonconstant irreducible factor over $\mathbb{F}_{19}$ and its squarefree radical $Q_{\mathrm{rad}} \in \mathbb{F}_{19}[x, y, z]$ has $\deg Q_{\mathrm{rad}} \le 3$ and the exact same $\mathbb{F}_{19}$-rational zero locus as $Q$; or
+    \item $Q = c L_1 L_2 L_3 L_4$ splits over $\mathbb{F}_{19}$ into $4$ distinct $\mathbb{F}_{19}$-rational lines in general position (a complete quadrilateral), and each line $L_r$ contains exactly $3$ of the points $\{u_1, \dots, u_6\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $\mathbb{F}_{19}$ is a perfect field, $Q \in \mathbb{F}_{19}[x, y, z]$ is squarefree over $\overline{\mathbb{F}}_{19}$ if and only if it is squarefree over $\mathbb{F}_{19}$. If $Q$ is not squarefree over $\mathbb{F}_{19}$, write $Q = \prod_j H_j^{e_j}$ with distinct irreducible $H_j \in \mathbb{F}_{19}[x, y, z]$ and some $e_{j_0} \ge 2$ ($\deg H_{j_0} \ge 1$); then $Q_{\mathrm{rad}} = \prod_j H_j \in \mathbb{F}_{19}[x, y, z]$ has $\deg Q_{\mathrm{rad}} \le 4 - \deg H_{j_0} \le 3$ (covering repeated lines, conjugate double lines, and squared irreducible conics $C^2$ uniformly) and vanishes at the exact same points of $\mathbb{P}^2(\mathbb{F}_{19})$ as $Q$, giving~(1).
+
+Assume now that $Q$ is squarefree over $\overline{\mathbb{F}}_{19}$, and factor $Q = \prod_i C_i$ into distinct geometrically irreducible components over $\overline{\mathbb{F}}_{19}$ of degrees $\delta_i$ ($\sum_i \delta_i = 4$). Every singular point of $Q$ over $\overline{\mathbb{F}}_{19}$ is either a singular point of some component $C_i$ (at most the arithmetic genus $p_a(C_i) = \binom{\delta_i - 1}{2}$, since each singular point lowers the geometric genus $p_g \ge 0$ by at least $1$) or an intersection point of two distinct components $C_i \cap C_j$ (at most $\delta_i \delta_j$ points by B\'ezout's theorem, regardless of whether the components are $\mathbb{F}_{19}$-rational or Galois-conjugate over $\overline{\mathbb{F}}_{19}$):
+\begin{itemize}
+    \item \emph{Geometrically irreducible quartic} ($4$): at most $p_a = \binom{3}{2} = 3$ singular points.
+    \item \emph{Irreducible cubic + line} ($3 + 1$): at most $p_a(3) + 3 \cdot 1 = 1 + 3 = 4$ singular points.
+    \item \emph{Two distinct irreducible conics} ($2 + 2$, rational or conjugate over $\mathbb{F}_{19^2}$): both smooth ($p_a = 0$), meeting in at most $2 \cdot 2 = 4$ points.
+    \item \emph{Irreducible conic + two distinct lines} ($2 + 1 + 1$, rational or conjugate): at most $0 + 2 + 2 + 1 = 5$ singular points.
+    \item \emph{Four distinct lines over $\overline{\mathbb{F}}_{19}$} ($1 + 1 + 1 + 1$): at most $\binom{4}{2} = 6$ pairwise intersection points, with equality if and only if no three lines are concurrent.
+\end{itemize}
+Since $Q$ has $6$ distinct $\mathbb{F}_{19}$-rational singular points $\{u_1, \dots, u_6\}$, only the $(1 + 1 + 1 + 1)$ configuration in general position is possible, and its $6$ pairwise intersections are precisely $\{u_1, \dots, u_6\}$. Each line $L_r$ therefore passes through $3$ distinct $\mathbb{F}_{19}$-rational points of $\{u_1, \dots, u_6\}$ and is thus itself $\mathbb{F}_{19}$-rational, giving~(2).
+\end{proof}
+
+\begin{lemma}[$5$-Line Incidence Obstruction for $(5,5,5)$]\label{lem:5line}
+Let $k = 8, d_X = 10$ at $p = 19$ with $f = F = m_0 = 5$, so $L_X = 5$ and $\deg Q_X = 5$ with $\mathrm{mult}_{u_i}(Q_X) \ge 2$ at all $5$ full normals $u_1, \dots, u_5$ of $X$. Then $w_X \le 4 \cdot \frac{35}{44}$.
+\end{lemma}
+\begin{proof}
+Since $F - m_0 = 0$, every nonfull exceptional pencil $K_v$ of $X$ ($v \in B_Y$) has weight $w_Y(v) \le \frac{35}{44}$. If $w_X > 4 \cdot \frac{35}{44}$, then $Q_X$ must contain at least $5$ distinct rational line factors $L_r = K_{v_r}$ ($r = 1, \dots, 5$) with $v_r \in B_Y$. Since $\deg Q_X = 5$, $Q_X = c \prod_{r=1}^5 L_r$ splits completely into these $5$ distinct lines. For each $r$, $v_r \in B_Y$ implies $v_r \notin D(X)$, so $C_X(v_r) = 0$; by \eqref{eq:21}, $\sum_{u \in L_r} e_X(u) = M$, so $L_r$ contains at most $1$ full normal of $X$ (each full normal already contributes $M$). Counting incidences between $\{L_1, \dots, L_5\}$ and $\{u_1, \dots, u_5\}$ gives
+\[
+\sum_{r=1}^5 |L_r \cap \{u_1, \dots, u_5\}| \le 5 \cdot 1 = 5.
+\]
+On the other hand, since $Q_X$ is the product of the $5$ distinct lines $L_1, \dots, L_5$ and $\mathrm{mult}_{u_i}(Q_X) \ge 2$ for every $i = 1, \dots, 5$, each $u_i$ lies on at least $2$ of the lines $L_r$, giving
+\[
+\sum_{r=1}^5 |L_r \cap \{u_1, \dots, u_5\}| = \sum_{i=1}^5 \mathrm{mult}_{u_i}(Q_X) \ge 5 \cdot 2 = 10,
+\]
+contradicting $10 \le 5$.
+\end{proof}
+
+\begin{lemma}[Common cubic center and linear restriction]
+At an ordinary injective pencil of exact reduced degree three with five nonconstant profiles, there is a common translation after which all five quadratic coefficients vanish. The linear coefficients cannot have exactly one or two nonzero entries.
+\end{lemma}
+\begin{proof}
+The quotient incidence identity (8.1) of Peng--Wu is zero modulo $19$. For the five distinct nonproportional binary linear forms $L_i$, write their profiles as $a_i L_i^3+b_i L_i^2+c_i L_i+d_i$ with $a_i\ne0$. The cubic relation $\sum_i a_i L_i^3=0$ is the unique relation modulo scalar because any four distinct binary cubes are independent (Vandermonde; characteristic 19). The quadratic relation $\sum_i b_i L_i^2=0$ belongs to a two-dimensional kernel, since any three distinct binary squares are independent. Translating by $v$ changes the quadratic coefficient vector by $(3a_iL_i(v))_i$. This map has rank two (all $a_i\ne0$, and two forms are independent), and its image lies in the quadratic kernel by differentiating the cubic identity. It is therefore onto that kernel, proving simultaneous centering. The remaining linear relation $\sum_i c_i L_i=0$ cannot involve just one or two nonzero summands. At the translated center the integer incidence identity gives $\sum n_i(0)=152-15\cdot 8+19m\in\{32,51\}$, since the projected set is injective. This is exactly the finite test in the cubic verifier.
+\end{proof}
+
+\section{Main Propositions}
+
+\begin{proposition}[Exclusion of $k = 12$, $N = 228$]
+No spectral pair of size $228$ exists in $\mathbb{F}_{19}^3$.
+\end{proposition}
+\begin{proof}
+By Peng--Wu Theorem~2(a) and Appendix~A, $14 \le d, D \le 16$. Exact profile enumeration shows no ordinary pencil list exists at $d = 16$ ($j = 2$), leaving $d, D \in \{14, 15\}$. Testing all $(f, F) \in [0, 12]^2$ across all three unordered degree pairs $(14, 14)$, $(14, 15)$, $(15, 15)$ in \texttt{verify\_k8\_to\_k12\_f19.py} yields $0$ survivors under Peng--Wu Section 8.2.
+\end{proof}
+
+\begin{proposition}[Exclusion of $k = 11$, $N = 209$]
+No spectral pair of size $209$ exists in $\mathbb{F}_{19}^3$.
+\end{proposition}
+\begin{proof}
+Here $13 \le d, D \le 16$. Testing all $10$ unordered degree pairs and all $(f, F) \in [0, 11]^2$ under exact Section 8.2 inequalities in \texttt{verify\_k8\_to\_k12\_f19.py} yields $0$ survivors.
+\end{proof}
+
+\begin{proposition}[Exclusion of $k = 9$, $N = 171$]
+No spectral pair of size $171$ exists in $\mathbb{F}_{19}^3$.
+\end{proposition}
+\begin{proof}
+Here $11 \le d, D \le 17$. The two-full-normals Lagrange test (\texttt{two\_full\_normals\_p19.cpp}) over all $280$ $\mathrm{AGL}(1, 19)$-orbits of $9$-subsets $J \subset \mathbb{F}_{19}$ with numerator degree $\le 2$ ($d \ge 14$) finds $0/280$ admitting orbits, proving $f, F \le 1$ whenever $d, D \ge 14$. With this bound, exact Section 8.2 verification eliminates all $28$ unordered degree pairs in $[11, 17]^2$ ($0$ survivors).
+\end{proof}
+
+\begin{proposition}[Exclusion of $k = 10$, $N = 190$]
+No spectral pair of size $190$ exists in $\mathbb{F}_{19}^3$.
+\end{proposition}
+\begin{proof}
+Here $12 \le d, D \le 17$. For $d \ge 16$ (numerator degree $\le 2$), \texttt{two\_full\_normals\_p19.cpp} finds $0/280$ admitting orbits. For $d = 15$ (numerator degree $\le 3$), there is a unique admitting orbit $J = \{0, 1, 2, 3, 4, 6, 7, 9, 11, 14\}$ yielding $4$ valid row-multisets, of which $0/4$ have column multisets matching any valid row of any orbit (\texttt{check\_k10\_d15\_cols.cpp}). Thus $f, F \le 1$ for all $d, D \ge 15$.
+
+Under Section 8.2, all degree pairs in $[12, 17]^2$ are eliminated except $(d, D) = (17, 17)$ with $(f, F) = (1, 1)$. At $k = 10, d = 17$ ($j = 1$), the unique nonfull profile weight is $z = 15$ and the full weight is $H = 45$, so $z_X(u) \in \{0, 15, 45\}$ for all $u \in \mathbb{P}^2(\mathbb{F}_{19})$. By \eqref{eq:21},
+\[
+19 C_X(v) = 38 \!\left(\sum_{u \in K_v} z_X(u) - 45\right) \implies 30 \mid C_X(v) \quad \forall v \in D(X).
+\]
+Writing $C_X(v) = 30 a_v$ ($a_v \in \mathbb{Z}_{\ge 1}$), we have $\sum_{v \in D(X)} a_v = P/30 = 1197$. Since $W = 39$ and every nonfull injective pencil has weight list $(15, 15, 15)$, we obtain exact values $U_X = 45^2 + 38 \cdot 675 = 27675$ and $|B_Y| = 1 + 38 \cdot 3 = 115$, whence $|D(X)| \le 381 - 115 = 266$. By \eqref{eq:21}, $\sum_{v \in D(X)} a_v^2 = 5415$. However, the minimum sum of squares of at most $266$ positive integers summing to $1197 = 266 \cdot 4 + 133$ is $133 \cdot 4^2 + 133 \cdot 5^2 = 5453 > 5415$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Exclusion of $k = 8$, $N = 152$]
+No spectral pair of size $152$ exists in $\mathbb{F}_{19}^3$.
+\end{proposition}
+\begin{proof}
+Here $10 \le d, D \le 16$ ($28$ unordered degree pairs), verified end-to-end in \texttt{verify\_k8\_to\_k12\_f19.py}:
+\begin{enumerate}
+    \item \emph{Full-normal bound for $d \ge 12$ and cubic tightening at $d = 15$.} The Lagrange orbit test gives $0/228$ admitting orbits for $d \ge 13$, and at $d = 12$ the $3$ admitting orbits yield $20$ row-multisets with $0/20$ column-consistent solutions (\texttt{check\_k8\_d12\_cols.cpp}), proving $f, F \le 1$ for $d \ge 12$. At $d = 15$ ($j = 3$), the centered-cubic + linear-independence rule ($\mathrm{nz}(c_1) \notin \{1, 2\}$, verified in \texttt{verify\_k8\_d15\_cubic.py}) eliminates the top four ordinary cubic lists $(6,6,6,6,20)$, $(6,6,6,8,18)$, $(6,6,6,9,17)$, and $(6,6,6,10,16)$, tightening $V_o \le 456$ (with $j=2$ exceptional bound $V_{\mathrm{exc}} = 496$) and $m_{\max} \le 16$. Exact Section 8.2 inequalities then eliminate all $26$ degree pairs except $(11, 11)$ and $(10, 10)$.
+    \item \emph{Elimination of $(11, 11)$.} Plain Section 8.2 leaves $17$ pairs $(f, F)$, all with $\max(f, F) \ge 6$; assume WLOG $F \ge 6$. By Peng--Wu Section 5, $L_{\mathrm{tot}} - s_v \le 7$ and $\mathrm{mult}_v(Q_Y) \ge 4 - s_v$, so the $c_1$ full normals of $Y$ with $s_v = 1$ satisfy $(c_1, \deg Q_Y) \in \{(6, 5), (\ge 5, 4), (\ge 4, 3)\}$ with $\mu = 3$. By Lemma~\ref{lem:dred}, $L'^3 \mid Q_Y$, so the reduced form $P_{Y,11}^{\mathrm{red}}$ vanishing on $Z_Y \supseteq D(X)$ has degree $D_{\mathrm{red}} \le 9$. Inserting $D_{\mathrm{red}} = 9$ into (8.4) gives $|D(X)| \le 124 < L_D(f) \ge 145$ for all $f \in [0, 8]$ (maximum gap $-21$).
+    \item \emph{Elimination of $(10, 10)$ with $\max(f, F) \ge 7$.} Assume WLOG $F \ge 7$. By Lemma~\ref{lem:dred} ($\mu = 2$, $c_1 \ge 6$, $\delta \in \{2, 3\}$), the singleton-paired full normals of $Y$ are collinear on $L'$ with $L'^2 \mid Q_Y$, so $D_{\mathrm{red}}(Y) \le 9$. For $F=8$, all are singleton-paired, as $L_Y\le8$; for $F=7$, either all are singleton-paired or $L_Y=8$, $\deg Q_Y=2$ and $Q_Y$ is proportional to $L'^2$. In the latter case the one other full normal has $s_v=2$ and multiplicity at least $10-8+1-2=1$ in $Q_Y$, hence also lies on $L'$. Thus all $F$ full normals lie on $L'$ in every case. The upper bound $L_Y\le8$ follows from a singleton and Peng--Wu's $L_Y-s_v\le7$; a singleton exists because otherwise $L_Y\ge2F>10$. With exact $d = 10$ stats ($a_o = 10, a = 4, V_o = 1234, V_{\mathrm{exc}} = 816, m_{\max} = 35$), this kills $f \le 6$ directly (gap $\le -3$). For $f \in \{7, 8\}$, symmetry puts all $f$ full normals of $X$ on $K_{v^*}$, forcing $C_X(v^*) \ge 88(f - 1)$ by \eqref{eq:21}; spike-adjusted Cauchy--Schwarz in \eqref{eq:21} gives $L_D^{\mathrm{spike}} = 124 > 122$ ($f = 7$) and $125 > 124$ ($f = 8$).
+    \item \emph{Elimination of $(10, 10)$ with $f, F \le 6$.} Combining Lemma~\ref{lem:fullweight} with Peng--Wu's iterative $w$-coupling ($V_o - V_{\mathrm{exc}} = 418$) eliminates all tuples $(f, F, m_0)$ except five up to symmetry:
+    \begin{itemize}
+        \item $(6, 6, 4)$, $(6, 6, 5)$, $(5, 6, 5)$: one side has $\delta = \deg Q \le 3$ with $\mu = 2$ at $m_0 \ge 4 > \delta$ points; Lemma~\ref{lem:dred} forces $L^2 \mid Q$, so $D_{\mathrm{red}} \le 9$, contradiction.
+        \item $(6, 6, 6)$: $\deg Q_X = 4$ with $\mathrm{mult}_{u_i}(Q_X) \ge 2$ at all $6$ full normals of $X$, and iterative $w$-coupling gives $w_X \ge 1.652 > 0$. By Lemma~\ref{lem:quad}, either $Q_X$ is not squarefree---so replacing $Q_X$ by its squarefree radical $Q_{X,\mathrm{rad}} \in \mathbb{F}_{19}[x,y,z]$ of degree $\le 3$ yields a nonzero form $P_{X,10}^{\mathrm{red}} = (\prod_{j=1}^6 K_{v_j}) Q_{X,\mathrm{rad}}$ vanishing on $Z_X \supseteq D(Y)$ of degree $D_{\mathrm{red}}(X) \le 9$, a contradiction---or $Q_X = c L_1 L_2 L_3 L_4$ with $4$ rational lines $L_r = K_{v_r}$ each containing $3$ full normals of $X$. In the latter case, \eqref{eq:21} gives $C_X(v_r) \ge 2M/19 = 176 > 0 \implies v_r \in D(X) \subseteq Z_Y$, so $v_r \notin B_Y$ for all $r$ and $w_X = 0$, contradicting $w_X \ge 1.652$.
+        \item $(5, 5, 5)$: iterative $w$-coupling gives $w_X \ge 3.818 > 4 \cdot \frac{35}{44} \approx 3.182$, directly contradicting Lemma~\ref{lem:5line}. \qedhere
+    \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\paragraph{Reproduction and status.} The source profile tables were regenerated byte-for-byte and the orbit tests independently repeated, including a dedicated exhaustive column-multiset test at $k=10,d=15$. All arithmetic estimates use exact integers or fractions. AI-assisted research, drafting and verification; mathematical scope is five intermediate multipliers, not the full conjecture over $\mathbb F_{19}^3$. No Lean or external peer review is claimed.
+\end{document}

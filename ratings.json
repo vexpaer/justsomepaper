@@ -20,13 +20,41 @@
   "counts": {
     "O": 3,
     "E": 37,
-    "A": 44,
+    "A": 45,
     "P": 171,
     "D": 56,
     "T": 11,
     "Pending": 13
   },
   "projects": {
+    "papers/fuglede-f19-intermediate-multipliers": {
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 72,
+      "dimensions": {
+        "difficulty": 20,
+        "originality": 16,
+        "importance": 14,
+        "reach": 10,
+        "history_attention": 8,
+        "method_innovation": 4
+      },
+      "basis": "Gemini1 G1-02 independently reviewed five complete intermediate spectral multiplier exclusions at p=19. Exact profile generators replayed byte-for-byte; independent 73,765 list enumerations, 208 statistics, exhaustive row/column orbits. Common cubic-centering, reduced-degree and chord-divisibility arguments strengthen Peng–Wu's existing F17^3 method. Important finite-field partial advance, not general Fuglede or full p19 conjecture; prior determinant and high-cardinality exclusions credited. No Lean or external peer review. A/72 provisional.",
+      "assessment_date": "2026-12-31",
+      "evidence": [
+        "papers/fuglede-f19-intermediate-multipliers/paper.tex",
+        "papers/fuglede-f19-intermediate-multipliers/paper.pdf",
+        "papers/fuglede-f19-intermediate-multipliers/AUDIT.md",
+        "papers/fuglede-f19-intermediate-multipliers/PRIORITY.md",
+        "papers/fuglede-f19-intermediate-multipliers/verification.log",
+        "papers/fuglede-f19-intermediate-multipliers/independent.log"
+      ],
+      "gate_checks": [
+        "A difficulty≥12",
+        "A originality≥12",
+        "A importance≥8"
+      ]
+    },
     "papers/erdos-selfridge-unbounded-height-divisibility": {
       "grade": "A",
       "assessment": "provisional",

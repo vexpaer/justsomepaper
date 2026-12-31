@@ -331,21 +331,19 @@ lemma evalTree_swapTree {α : Type*} :
   | 0, .nil, .leaf _, _ => rfl
   | _ + 1, .cons b bs, .node l r, a => by
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
-    have htail : (fun i => (a + evalBits (.cons b bs)) i.succ) = (fun i => a i.succ) + evalBits bs := by
-      ext i; simp [evalBits]
     cases b <;> rcases zmod2_eq_zero_or_one (a 0) with ha | ha
     · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte,
-        Fin.cons_zero, ha, add_zero]
-      rw [htail]; exact evalTree_swapTree bs l _
+        Fin.cons_zero, Fin.cons_succ, ha, add_zero]
+      exact evalTree_swapTree bs l _
     · simp only [swapTree, evalTree, Pi.add_apply, evalBits, Bool.false_eq_true, ↓reduceIte,
-        Fin.cons_zero, ha, add_zero, one_ne_zero]
-      rw [htail]; exact evalTree_swapTree bs r _
+        Fin.cons_zero, Fin.cons_succ, ha, add_zero, one_ne_zero]
+      exact evalTree_swapTree bs r _
     · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte,
-        Fin.cons_zero, ha, zero_add, one_ne_zero]
-      rw [htail]; exact evalTree_swapTree bs r _
+        Fin.cons_zero, Fin.cons_succ, ha, zero_add, one_ne_zero]
+      exact evalTree_swapTree bs r _
     · simp only [swapTree, evalTree, Pi.add_apply, evalBits, ↓reduceIte,
-        Fin.cons_zero, ha, h11]
-      rw [htail]; exact evalTree_swapTree bs l _
+        Fin.cons_zero, Fin.cons_succ, ha, h11, one_ne_zero]
+      exact evalTree_swapTree bs l _
 
 /-- Pure-integer Fast Walsh-Hadamard Transform on `BinTree ℤ n`. -/
 def fwhtTree : {n : ℕ} → BinTree ℤ n → BinTree ℤ n
@@ -492,7 +490,7 @@ private lemma card_inter_pauliSupp_cons {n : ℕ} (U : Finset (Fin (n + 1)))
   · have hmem : (0 : Fin (n + 1)) ∈ S := h0mem.mpr h0
     have hcard := Finset.card_erase_add_one hmem
     rw [hmap, Finset.card_map] at hcard
-    simp only [h0, ↓reduceIte]
+    simp [h0]
     omega
   · have hmem : (0 : Fin (n + 1)) ∉ S := mt h0mem.mp h0
     have herase : S.erase 0 = S := Finset.erase_eq_of_notMem hmem
@@ -881,14 +879,12 @@ private lemma card_perm_map_eq {n : ℕ} (U V : Finset (Fin n)) (hcard : V.card 
             apply (Equiv.sumCompl (· ∈ U)).injective; simp
           rw [h1]; simp
       right_inv := fun ⟨p1, p2⟩ => by
-        ext ⟨i, hi⟩
-        · simp only [Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
-          change (Equiv.sumCompl (· ∈ U)) ((Equiv.sumCongr p1 p2) ((Equiv.sumCompl (· ∈ U)).symm i)) = (p1 ⟨i, hi⟩).val
+        refine Prod.ext (Equiv.ext fun ⟨i, hi⟩ => Subtype.ext ?_) (Equiv.ext fun ⟨i, hi⟩ => Subtype.ext ?_)
+        · simp only [Equiv.coe_fn_mk, Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
           have h1 : (Equiv.sumCompl (· ∈ U)).symm i = Sum.inl ⟨i, hi⟩ := by
             apply (Equiv.sumCompl (· ∈ U)).injective; simp
           rw [h1]; simp
-        · simp only [Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
-          change (Equiv.sumCompl (· ∈ U)) ((Equiv.sumCongr p1 p2) ((Equiv.sumCompl (· ∈ U)).symm i)) = (p2 ⟨i, hi⟩).val
+        · simp only [Equiv.coe_fn_mk, Equiv.Perm.mul_apply, Equiv.apply_symm_apply, Equiv.trans_apply]
           have h1 : (Equiv.sumCompl (· ∈ U)).symm i = Sum.inr ⟨i, hi⟩ := by
             apply (Equiv.sumCompl (· ∈ U)).injective; simp
           rw [h1]; simp }
@@ -968,10 +964,8 @@ lemma neumannCellCeil_bound (M_V Q_err : ℕ) (isDiag : Bool) (cDen dotVC : ℤ)
       (resZ : ℝ) / ((M_V : ℝ) * (cDen : ℝ)) := by
     have hdR_ne : (M_V : ℝ) * (cDen : ℝ) ≠ 0 := ne_of_gt hdR_pos
     cases isDiag
-    · simp only [resZ, dZ, Bool.false_eq_true, ↓reduceIte, Int.cast_sub,
-        Int.cast_mul, Int.cast_natCast, Int.cast_zero]; ring
-    · simp only [resZ, dZ, ↓reduceIte, Int.cast_sub,
-        Int.cast_mul, Int.cast_natCast, Int.cast_zero]; field_simp [hdR_ne]
+    · simp only [resZ, dZ, Bool.false_eq_true, ↓reduceIte, Int.cast_sub, Int.cast_zero]; ring
+    · simp only [resZ, dZ, ↓reduceIte, Int.cast_sub, Int.cast_mul, Int.cast_natCast]; field_simp [hdR_ne]
   rw [hdiff, abs_div, abs_of_pos hdR_pos, div_le_div_iff₀ hdR_pos hQR_pos]
   have hdNat_pos : 0 < dZ.toNat := by omega
   have hnat := le_mul_ceilDivNat (Q_err * resZ.natAbs) dZ.toNat hdNat_pos
@@ -1383,7 +1377,7 @@ theorem gramFactor_box_exact_five_and_fw_gt_five {n : ℕ}
           simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
         rw [hconst]
         exact finset_prod_le_prod_of_nonneg Finset.univ (fun _ => 2 * (f - ε)) (fun i => max 1 (2 * F i))
-          (fun _ _ => by linarith)
+          (fun _ _ => by linarith [hf_lo])
           (fun i _ => le_trans (by linarith [(abs_le.mp (hF i)).1]) (le_max_right 1 (2 * F i)))
       linarith
     · intro hfw

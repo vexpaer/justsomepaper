@@ -10,7 +10,7 @@ This is a **review snapshot, not a new mathematical result or a replacement pape
 
 ## Claim-to-proof and verifier map
 
-All statements are conditional on SIC existence and the stated prime-order local-kernel reduction, for odd dimension d=AQ, Q the full power of largest prime q, gcd(A,Q)=1, at least three distinct prime factors, p_min(A)≥5, Q<A<4Q−5 and 3A≤10Q. The claimed cyclicity is for every odd-order subgroup of the projective unitary Clifford stabilizer; it is not a solution of PC-90950 in full.
+All statements are conditional on SIC existence and the stated prime-order local-kernel reduction, for odd dimension d=AQ, Q the full power of largest prime q, gcd(A,Q)=1, p_min(A)≥5, Q<A<4Q−5 and 3A≤10Q. Issue #10114's claimed full cyclicity windows and five R290 dimensions are restricted to dimensions with at least three distinct prime factors. The underlying R289 finite certificate also includes d=95749=23²·181 (A=529, Q=181), which has only two distinct prime factors and satisfies R289's own hypotheses; it is an additional finite local-dual verification, not one of the five R290 dimensions or a modification of the submitted claim. The claimed cyclicity is for every odd-order subgroup of the projective unitary Clifford stabilizer; it is not a solution of PC-90950 in full.
 
 | Claim in #10114 | Proof in this snapshot | Verification |
 |---|---|---|

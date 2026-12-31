@@ -238,8 +238,8 @@ def checkTree (l0 l1 l2 l3 h0 h1 h2 h3 : ℤ) (t : CertTree) : Bool :=
       | 2 => checkTree l0 l1 l2 l3 h0 h1 mid h3 L && checkTree l0 l1 mid l3 h0 h1 h2 h3 R
       | _ => checkTree l0 l1 l2 l3 h0 h1 h2 mid L && checkTree l0 l1 l2 mid h0 h1 h2 h3 R
 
-def certTree : CertTree :=
-.s 0 2560
+def certTree : CertTree := (
+  .s 0 2560
 (.d (.qp 0))
 (.s 1 2560
 (.s 0 3840
@@ -1625,7 +1625,7 @@ def certTree : CertTree :=
 (.f (.qp 256) 1088 742 640 454 3 5 6))))
 (.s 0 3328
 (.f (.qp 1024) 736 736 736 736 3 5 6)
-(.d (.qp 1792)))))
+(.d (.qp 1792))))))
 
 set_option maxHeartbeats 8000000 in
 /-- Kernel-verified validity of the 1,387-node orthogonal-sectors certificate tree (`2890/100`). -/

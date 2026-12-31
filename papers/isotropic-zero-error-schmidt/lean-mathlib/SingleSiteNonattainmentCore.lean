@@ -938,16 +938,23 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           funext j; by_cases hjk : j = k
           · subst hjk; simp [oneBodyWord]
           · simp [oneBodyWord, hjk, hother j hjk]
-        fin_cases hval : w k
-        · exact absurd hval hwk
-        · left; exact hfun.trans (by rw [hval])
-        · right; left; exact hfun.trans (by rw [hval])
-        · right; right; exact hfun.trans (by rw [hval])
-      · rintro ⟨k, rfl | rfl | rfl⟩ <;>
-        · unfold pauliWeight3 oneBodyWord
-          have hf : Finset.univ.filter (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k _ j ≠ 0) = {k} := by
-            ext j; by_cases hjk : j = k <;> simp [hjk]
+        match hval : w k with
+        | 0 => exact absurd hval hwk
+        | 1 => left; exact hfun.trans (by rw [hval])
+        | 2 => right; left; exact hfun.trans (by rw [hval])
+        | 3 => right; right; exact hfun.trans (by rw [hval])
+      · have h1w : ∀ (k : Fin 3) (a : Fin 4), a ≠ 0 → pauliWeight3 (oneBodyWord k a) = 1 := by
+          intro k a ha
+          unfold pauliWeight3 oneBodyWord
+          have hf : Finset.univ.filter
+              (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k a j ≠ 0) =
+              {k} := by
+            ext j; by_cases hjk : j = k <;> simp [hjk, ha]
           rw [hf]; simp
+        rintro ⟨k, rfl | rfl | rfl⟩
+        · exact h1w k 1 (by decide)
+        · exact h1w k 2 (by decide)
+        · exact h1w k 3 (by decide)
     unfold A_sec3
     rw [hfilt, Finset.sum_biUnion]
     · refine Finset.sum_congr rfl fun k _ => ?_
@@ -963,6 +970,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       rw [hX, hY, pauli3_norm_sq_eq_re_sq _ R hRH]
       simp [m]
     · intro k₁ _ k₂ _ hne
+      change Disjoint _ _
       rw [Finset.disjoint_left]; intro w h1 h2
       simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2
       rcases h1 with rfl | rfl | rfl <;> rcases h2 with h | h | h <;>
@@ -1303,7 +1311,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have h1SH : (1 - S)ᴴ = 1 - S := by
             rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hSH]
           have h1S2 : (1 - S) * (1 - S) = 1 - S := by
-            rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS2]
+            simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS2]
             abel
           rw [Complex.ofReal_add, hvec (1 - S) _ h1SH h1S2, hvec S _ hSH hS2,
             ← Finset.sum_add_distrib]
@@ -1343,7 +1351,10 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
             simpa [Matrix.mulVec, dotProduct, Matrix.mul_apply] using h
           rw [hS2_col]
           simp only [Matrix.mulVec, dotProduct, Matrix.mul_apply]
-        simpa [vecNormSq, heq] using hop (fun k => S k y)
+        have h := hop (fun k => S k y)
+        unfold vecNormSq at h
+        rw [← heq] at h
+        exact h
       have hShs : hsNormSq3 S = 4 := by
         rw [hsNormSq3_eq_trace_re, hSH, hS2, hS4]; norm_num
       calc hsNormSq3 (spinFlip3 S * S)
@@ -1446,10 +1457,10 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         have h0 : pauli3 (pureToW3 u) q0_3 q0_3 = 0 := by
           unfold pauli3
           refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
-          fin_cases huk : u k
-          · simp [pureToW3, q0_3, pauli1]
-          · simp [pureToW3, q0_3, pauli1]
-          · exact absurd huk hk
+          match huk : u k with
+          | 0 => simp [pureToW3, q0_3, pauli1, huk]
+          | 1 => simp [pureToW3, q0_3, pauli1, huk]
+          | 2 => exact absurd huk hk
         simp [h0]
     have hE_sum : ∑ w : W3, ‖(pauli3 w * E_mat).trace‖ ^ 2 =
         A_sec3 2 S + L3_distSq S R0 a_ssn := by
@@ -1494,7 +1505,9 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         unfold L3_distSq
         refine Finset.sum_bij (fun u _ => pureToW3 u) ?_ ?_ ?_ ?_
         · intro u _
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, pauliWeight3, pureToW3]
+          rw [Finset.mem_filter]
+          refine ⟨Finset.mem_univ _, ?_⟩
+          unfold pauliWeight3 pureToW3
           have hf : Finset.univ.filter (fun k : Fin 3 => (u k).succ ≠ 0) = Finset.univ := by
             ext k; simp [Fin.succ_ne_zero]
           rw [hf]; simp
@@ -1502,7 +1515,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         · intro w hw
           have h3 := (Finset.mem_filter.mp hw).2
           have hall : ∀ k : Fin 3, w k ≠ 0 := by
-            have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (by simp [h3])
+            have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+              (by rw [Finset.card_univ, Fintype.card_fin, h3])
             intro k
             have hk : k ∈ Finset.univ.filter (fun j : Fin 3 => w j ≠ 0) := by
               rw [heq]; exact Finset.mem_univ k
@@ -1571,16 +1585,23 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           funext j; by_cases hjk : j = k
           · subst hjk; simp [oneBodyWord]
           · simp [oneBodyWord, hjk, hother j hjk]
-        fin_cases hval : w k
-        · exact absurd hval hwk
-        · left; exact hfun.trans (by rw [hval])
-        · right; left; exact hfun.trans (by rw [hval])
-        · right; right; exact hfun.trans (by rw [hval])
-      · rintro ⟨k, rfl | rfl | rfl⟩ <;>
-        · unfold pauliWeight3 oneBodyWord
-          have hf : Finset.univ.filter (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k _ j ≠ 0) = {k} := by
-            ext j; by_cases hjk : j = k <;> simp [hjk]
+        match hval : w k with
+        | 0 => exact absurd hval hwk
+        | 1 => left; exact hfun.trans (by rw [hval])
+        | 2 => right; left; exact hfun.trans (by rw [hval])
+        | 3 => right; right; exact hfun.trans (by rw [hval])
+      · have h1w : ∀ (k : Fin 3) (a : Fin 4), a ≠ 0 → pauliWeight3 (oneBodyWord k a) = 1 := by
+          intro k a ha
+          unfold pauliWeight3 oneBodyWord
+          have hf : Finset.univ.filter
+              (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k a j ≠ 0) =
+              {k} := by
+            ext j; by_cases hjk : j = k <;> simp [hjk, ha]
           rw [hf]; simp
+        rintro ⟨k, rfl | rfl | rfl⟩
+        · exact h1w k 1 (by decide)
+        · exact h1w k 2 (by decide)
+        · exact h1w k 3 (by decide)
     rw [hfilt, Finset.sum_biUnion]
     · refine Finset.sum_congr rfl fun k _ => ?_
       have h12 : oneBodyWord k 1 ≠ oneBodyWord k 2 := fun h => by
@@ -1592,6 +1613,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       rw [Finset.sum_insert (by simp [h12, h13]), Finset.sum_insert (by simp [h23]),
         Finset.sum_singleton, add_assoc]
     · intro k₁ _ k₂ _ hne
+      change Disjoint _ _
       rw [Finset.disjoint_left]; intro w h1 h2
       simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2
       rcases h1 with rfl | rfl | rfl <;> rcases h2 with h | h | h <;>
@@ -1808,6 +1830,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have := congr_fun h k; simp [oneBodyWord] at this
         rw [Finset.sum_insert (by simp [h12]), Finset.sum_singleton]
       · intro k₁ _ k₂ _ hne
+        change Disjoint _ _
         rw [Finset.disjoint_left]; intro w h1 h2
         simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2
         rcases h1 with rfl | rfl <;> rcases h2 with h | h <;>

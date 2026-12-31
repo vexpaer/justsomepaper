@@ -477,7 +477,7 @@ lemma det_one_add_eval_coeffs {ι : Type*} (s : Finset ι)
       ext i j
       simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
         Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, Polynomial.coe_evalRingHom]
-      by_cases hij : i = j <;> simp [hij]
+      by_cases hij : i = j <;> simp [hij] <;> ring
     rw [hL, heval t]
     refine Finset.sum_congr rfl fun f _ => ?_
     simp only [Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,

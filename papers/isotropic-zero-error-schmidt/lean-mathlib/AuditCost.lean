@@ -58,6 +58,7 @@ import SingleSiteNonattainmentTransfer
 import GramFactorTwirlCore
 import GramFactorCertCore
 import GramFactorImproveN4
+import GramFactorImproveN5
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -653,3 +654,4 @@ import GramFactorImproveN4
 #print axioms IsotropicZeroErrorSchmidt.GramFactorCertCore.gramFactor_box_exact_five_and_fw_gt_five
 
 #print axioms IsotropicZeroErrorSchmidt.GramFactorImproveN4.thm_rank_five_improvement_n4
+#print axioms IsotropicZeroErrorSchmidt.GramFactorImproveN5.thm_rank_five_improvement_n5

@@ -843,8 +843,8 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
     exact Prod.ext (Fin.ext (by omega))
       (Prod.ext (Fin.ext (by omega)) (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
   unfold pauliEnergy
-  rw [hS_XY_eq, Finset.sum_image (fun _ _ _ _ h => hinj h),
-    Fintype.sum_prod_type, Fintype.sum_prod_type, Fintype.sum_prod_type]
+  rw [hS_XY_eq, Finset.sum_image (fun _ _ _ _ h => hinj h)]
+  simp_rw [Fintype.sum_prod_type]
   rw [Finset.mul_sum]
   -- Swap sums so `(a, b)` are outer and `(α, β)` are inner
   have hswap : ∑ α : Fin 2, ∑ β : Fin 2, ∑ a : Fin 3, ∑ b : Fin 3,
@@ -968,11 +968,11 @@ private lemma energy_XY_ge_8_P12 (P : M4) (hPH : Pᴴ = P) :
   change 8 * ‖T12‖ ^ 2 ≤ (‖c00‖ ^ 2 + ‖c01‖ ^ 2) + (‖c10‖ ^ 2 + ‖c11‖ ^ 2)
   linarith only [hT_sq, hn1, hn2, hpar1, hpar2]
 
+set_option maxHeartbeats 8000000 in
 /-- **Theorem 1 (Orthogonal two-body sectors and shared Pauli-axis operator bounds)**:
 For any four-qubit rank-five locally `Z`-aligned Hermitian orthogonal projector `P : M4`
 with `m 0 ≥ m 1`, `m 2 ≥ 0`, `m 3 ≥ 0`, there exist `z, w, δ, p, a, b, E, s : ℝ` realizing all
 Section 1, Section 2, and Section 4 bounds simultaneously. -/
-set_option maxHeartbeats 2400000 in
 theorem thm1_orthogonal_sectors_bounds (P : M4)
     (hPH : Pᴴ = P) (hP2 : P * P = P) (hPtr : P.trace = 5)
     (halign : ∀ k : Fin 4, (P * pauliSiteN 4 k 1).trace = 0 ∧ (P * pauliSiteN 4 k 2).trace = 0)
@@ -1084,11 +1084,17 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       invFun := fun q => (q 0, q 1, (q 2, q 3))
       left_inv := fun ⟨_, _, _, _⟩ => rfl
       right_inv := fun q => by ext k; fin_cases k <;> rfl }
+  have hsum4 : ∀ f : Q4 → ℝ, ∑ q : Q4, f q =
+      (∑ x : Q2, f (mkQ4 false false x.1 x.2)) + (∑ x : Q2, f (mkQ4 false true x.1 x.2)) +
+      (∑ x : Q2, f (mkQ4 true false x.1 x.2)) + (∑ x : Q2, f (mkQ4 true true x.1 x.2)) := by
+    intro f
+    rw [← Equiv.sum_comp eQ4, Fintype.sum_prod_type, Fintype.sum_bool]
+    rw [Fintype.sum_prod_type, Fintype.sum_bool, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [eQ4, Equiv.coe_fn_mk]; ring
   have hq00_eq : q00 = 4 - δ := by
     have htr : ((Q * cornerP0).trace).re = q00 := by
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, cornerP0, Complex.re_sum]
-      rw [← Equiv.sum_comp eQ4]
-      simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
+      rw [hsum4]
       have hterm : ∀ b0 b1 : Bool, ∀ x : Q2,
           (∑ y : Q4, Q (mkQ4 b0 b1 x.1 x.2) y *
             Matrix.diagonal (fun z : Q4 => if z 0 = false ∧ z 1 = false then (1 : ℂ) else 0)
@@ -1096,16 +1102,15 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           if b0 = false ∧ b1 = false then (Q (mkQ4 b0 b1 x.1 x.2) (mkQ4 b0 b1 x.1 x.2)).re else 0 := by
         intro b0 b1 x
         rw [Finset.sum_eq_single (mkQ4 b0 b1 x.1 x.2)]
-        · simp only [Matrix.diagonal_apply_eq, mkQ4]; split_ifs <;> simp
+        · cases b0 <;> cases b1 <;> simp [Matrix.diagonal_apply_eq, mkQ4]
         · intro y _ hy; simp [hy]
         · intro hx; exact absurd (Finset.mem_univ _) hx
       simp_rw [hterm]; simp [q00]
     dsimp only [δ]; rw [← hQP0_tr, htr]; ring
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
     have h4 : (Q.trace).re = 4 := by rw [hQtr]; rfl
-    rw [Matrix.trace, Complex.re_sum, ← Equiv.sum_comp eQ4] at h4
-    simp only [Matrix.diag_apply, Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk] at h4
-    dsimp only [q00, q11, q22, q33]; linarith
+    rw [Matrix.trace, Complex.re_sum, hsum4] at h4
+    dsimp only [q00, q11, q22, q33, Matrix.diag_apply] at h4 ⊢; linarith
   have hq_ext_sum : q11 + q22 + q33 = δ := by linarith [hq00_eq, hq_sum]
   have hδ_nn : 0 ≤ δ := by linarith
   let u1 : Q2 → ℂ := fun x => v (mkQ4 false true x.1 x.2)
@@ -1119,8 +1124,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
   have hp_nn : 0 ≤ p := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have habp : a + b + p = 1 := by
     have h1 := hv_unit
-    rw [← Equiv.sum_comp eQ4] at h1
-    simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk] at h1
+    rw [hsum4] at h1
     have h0 : ∑ x : Q2, ‖v (mkQ4 false false x.1 x.2)‖ ^ 2 = 0 :=
       Finset.sum_eq_zero fun x _ => by
         rw [hv_core (mkQ4 false false x.1 x.2) (by simp [isCore, mkQ4]), norm_zero, zero_pow (by norm_num)]
@@ -1128,8 +1132,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
   have hpm_decomp : pm = q33 + p := by
     have htr : pm = ∑ x : Q2, (P (mkQ4 true true x.1 x.2) (mkQ4 true true x.1 x.2)).re := by
       simp only [pm, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, cornerPmm, Complex.re_sum]
-      rw [← Equiv.sum_comp eQ4]
-      simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
+      rw [hsum4]
       have hterm : ∀ b0 b1 : Bool, ∀ x : Q2,
           (∑ y : Q4, P (mkQ4 b0 b1 x.1 x.2) y *
             Matrix.diagonal (fun z : Q4 => if z 0 = true ∧ z 1 = true then (1 : ℂ) else 0)
@@ -1137,7 +1140,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           if b0 = true ∧ b1 = true then (P (mkQ4 b0 b1 x.1 x.2) (mkQ4 b0 b1 x.1 x.2)).re else 0 := by
         intro b0 b1 x
         rw [Finset.sum_eq_single (mkQ4 b0 b1 x.1 x.2)]
-        · simp only [Matrix.diagonal_apply_eq, mkQ4]; split_ifs <;> simp
+        · cases b0 <;> cases b1 <;> simp [Matrix.diagonal_apply_eq, mkQ4]
         · intro y _ hy; simp [hy]
         · intro hx; exact absurd (Finset.mem_univ _) hx
       simp_rw [hterm]; simp
@@ -1163,8 +1166,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         2 * (∑ x : Q2, (P (mkQ4 false true x.1 x.2) (mkQ4 false true x.1 x.2)).re) -
         2 * (∑ x : Q2, (P (mkQ4 true false x.1 x.2) (mkQ4 true false x.1 x.2)).re) := by
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
-      rw [← Equiv.sum_comp eQ4]
-      simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
+      rw [hsum4]
       have hterm : ∀ b0 b1 : Bool, ∀ x : Q2,
           (∑ y : Q4, P (mkQ4 b0 b1 x.1 x.2) y *
             (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 b0 b1 x.1 x.2)).re =
@@ -1207,7 +1209,8 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
     have hd_nn : 0 ≤ d := by dsimp only [d, m]; linarith [hm_ge]
     have habs : (d / 2 - |a - b|) ^ 2 ≤ (d / 2 - (a - b)) ^ 2 := by
       have hid : (d / 2 - (a - b)) ^ 2 - (d / 2 - |a - b|) ^ 2 = d * (|a - b| - (a - b)) := by
-        rw [sq_abs]; ring
+        have hsq : |a - b| ^ 2 = (a - b) ^ 2 := sq_abs _
+        linear_combination -hsq
       have hnn : 0 ≤ d * (|a - b| - (a - b)) := mul_nonneg hd_nn (sub_nonneg.mpr (le_abs_self _))
       linarith only [hid, hnn]
     have hq_diff : d / 2 - (a - b) = q11 - q22 := by linarith only [hd_eq]
@@ -1255,7 +1258,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
   let Q12 : M2 := fun x y => Q (mkQ4 false true x.1 x.2) (mkQ4 true false y.1 y.2)
   let R12 : M2 := Matrix.of fun x y => u1 x * star (u2 y)
   have hP12_eq : P12 = Q12 + R12 := by
-    ext x y; simp only [P12, Q12, R12, Q, R, u1, u2]; ring
+    ext x y
+    change P (mkQ4 false true x.1 x.2) (mkQ4 true false y.1 y.2) =
+      (P (mkQ4 false true x.1 x.2) (mkQ4 true false y.1 y.2) -
+        v (mkQ4 false true x.1 x.2) * star (v (mkQ4 true false y.1 y.2))) +
+      v (mkQ4 false true x.1 x.2) * star (v (mkQ4 true false y.1 y.2))
+    ring
   have hW_P12 : 2 * Real.sqrt (∑ j : Fin 3, ∑ k : Fin 3,
       ‖(P12 * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2) ≤ w / Real.sqrt 2 := by
     have h8 := energy_XY_ge_8_P12 P hPH
@@ -1312,7 +1320,8 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun z _ => by rw [norm_mul, norm_star])
         have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun z : Q4 => ‖Q z x‖) (fun z : Q4 => ‖Q z y‖)
         have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-        simpa [sq] using le_trans hsq h2
+        rw [← sq, ← sq] at hsq
+        exact le_trans hsq h2
       calc ∑ x : Q2, ∑ y : Q2, ‖Q12 x y‖ ^ 2
           ≤ ∑ x : Q2, ∑ y : Q2,
               (Q (mkQ4 false true x.1 x.2) (mkQ4 false true x.1 x.2)).re *

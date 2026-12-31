@@ -890,20 +890,16 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
     have hr2 : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr
     nlinarith
   rw [htrRS] at hC
-  have hb1 : 0 ≤ 8 * (b_rw - 1) := by unfold b_rw; norm_num
-  have hmul : 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re ≤
-      8 * (b_rw - 1) * (2 * r * z ^ 2 + 2 * t ^ 2) :=
-    mul_le_mul_of_nonneg_left hSF_ub hb1
-  have hC' : 8 * (b_rw + 1) * t ^ 2 ≤ eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re := by
-    have heq : 8 * ((b_rw + 1) * (r - t ^ 2) + (b_rw - 1) * (R * spinFlip3 S).trace.re) -
-        2 * b_rw * r * s - (8 * r * (b_rw + 1) - 2 * b_rw * r * s - eps_ssn) =
-        eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re - 8 * (b_rw + 1) * t ^ 2 := by ring
-    linarith [hC, heq]
-  have hstep2 : 8 * (3 - b_rw) * t ^ 2 ≤ eps_ssn + 16 * r * (b_rw - 1) * z ^ 2 := by
-    have heq2 : 8 * (b_rw + 1) * t ^ 2 - 8 * (b_rw - 1) * (2 * r * z ^ 2 + 2 * t ^ 2) =
-        8 * (3 - b_rw) * t ^ 2 - 16 * r * (b_rw - 1) * z ^ 2 := by ring
-    linarith [hC', hmul, heq2]
-  linarith [hstep2]
+  have hfinal : ∀ (b e r0 s0 z0 tv sf : ℝ), 0 ≤ b - 1 →
+      sf ≤ 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 →
+      8 * r0 * (b + 1) - 2 * b * r0 * s0 - e ≤
+        8 * ((b + 1) * (r0 - tv ^ 2) + (b - 1) * sf) - 2 * b * r0 * s0 →
+      (3 - b) * tv ^ 2 ≤ e / 8 + 2 * r0 * (b - 1) * z0 ^ 2 := by
+    intro b e r0 s0 z0 tv sf hb1 hsf hle
+    have hmul := mul_le_mul_of_nonneg_left hsf (by linarith : 0 ≤ 8 * (b - 1))
+    nlinarith
+  exact hfinal b_rw eps_ssn r s z t (R * spinFlip3 S).trace.re
+    (by unfold b_rw; norm_num) hSF_ub hC
 
 /-! ## Section 2: Unconditional Contradiction for the (1, 4) Rank Split -/
 
@@ -1815,7 +1811,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         · rw [Finset.sum_eq_single k]
           · have h12 : oneBodyWord k 1 ≠ oneBodyWord k 2 := fun h => by
               have := congr_fun h k; simp [oneBodyWord] at this
-            simp [h12]; ring
+            simp [h12]
           · intro j _ hjk
             have h1 : oneBodyWord k 1 ≠ oneBodyWord j 1 := fun h => by
               have := congr_fun h k; simp [oneBodyWord, Ne.symm hjk] at this
@@ -1826,7 +1822,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         · rw [Finset.sum_eq_single k]
           · have h21 : oneBodyWord k 2 ≠ oneBodyWord k 1 := fun h => by
               have := congr_fun h k; simp [oneBodyWord] at this
-            simp [h21]; ring
+            simp [h21]
           · intro j _ hjk
             have h1 : oneBodyWord k 2 ≠ oneBodyWord j 1 := fun h => by
               have := congr_fun h k; simp [oneBodyWord, Ne.symm hjk] at this
@@ -1911,11 +1907,11 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
       unfold hsNormSq3
       refine Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => ?_
       by_cases hxy : x = y
-      · simp [hxy, sq_nonneg]
+      · simp [hxy]
       · simp only [hxy, ↓reduceIte]
         have hS := congr_fun (congr_fun hS_decomp x) y
         rw [Matrix.add_apply, hdiag_off x y hxy, zero_add] at hS
-        rw [hS]; exact le_rfl
+        rw [hS]
     have hL : 8 * (404 / 10 ^ 4 + 265 / 10 ^ 4 : ℝ) ^ 2 + (265 / 10 ^ 4 : ℝ) ^ 2 < 366 / 10 ^ 4 := by
       norm_num
     linarith
@@ -1989,9 +1985,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have hpar1 : |(par x : ℝ)| = 1 := by
             dsimp only [par]
             rw [Int.cast_prod, Finset.abs_prod]
-            have h1 : ∀ k : Fin 3, |((if x k then (-1 : ℤ) else 1 : ℤ) : ℝ)| = 1 := fun k => by
-              cases x k <;> norm_num
-            simp [h1]
+            refine Finset.prod_eq_one fun k _ => ?_
+            cases x k <;> norm_num
           rw [abs_mul, hpar1, one_mul]
           have hnn : 0 ≤ (S x x).re * (1 - (S x x).re) := by
             rw [hSdiag_id x]

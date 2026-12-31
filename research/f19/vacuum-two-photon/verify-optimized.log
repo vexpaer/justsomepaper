@@ -1,0 +1,3 @@
+Python version: 3.12.16
+VERIFIED ALL 53 BOXES covering [1/8, 12] with margin > 1/500.
+Minimum certified exact rational margin: 170663223956394947673554593/79228162514264337593543950336 (~0.0021540727254108) at box #31 [919/512, 1933/1024]

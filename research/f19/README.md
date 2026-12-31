@@ -15,5 +15,5 @@ Nested historical workflows are preserved only as files; they do not execute as 
 See [release scope and limitations](RELEASE_NOTES_v1.1.0.md).
 
 - [Degree-one Poisson–Gamma manuscript v3.1](poisson-gamma-bridge/n1_poisson_gamma_sharp_f19_proof_v3.1.md): reviewed manuscript; Lean pending.
-- [Vacuum–two-photon manuscript v3.1](vacuum-two-photon/n2_vacuum_two_photon_v3.1.md): analytic endpoints and previously independently checked rational certificate; fresh reproducibility artifacts and Lean pending.
+- [Vacuum–two-photon manuscript v3.1](vacuum-two-photon/n2_vacuum_two_photon_v3.1.md): analytic endpoints and original 53-box certificate now locally reproduced and archived. [Uniform quantitative gap supplement](vacuum-two-photon/UNIFORM_GAP.md) independently covers all $s\ge 0$ with strict unnormalized gap > 1/5 (79 exact certificate boxes and analytic tail); no Lean or unrestricted F19 claim.
 - [Lacunary multilevel v1.2.2](lacunary-multilevel/): reviewed v1.2.1 core, follow-up revision pending review; partial uncompiled Lean draft with three sorrys.

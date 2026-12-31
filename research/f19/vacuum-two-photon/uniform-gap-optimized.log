@@ -1,0 +1,4 @@
+Python 3.12.16
+Verified 79 contiguous boxes on [0,12], 327800 radial cells.
+Minimum exact gap = 16250075199546881172726190505/79228162514264337593543950336 at box 24 [33/64, 9/16]
+Global strict unnormalized gap > 1/5 (including analytical tail s>=12).

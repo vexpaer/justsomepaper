@@ -1,0 +1,11 @@
+AST AUDIT: 0 float constants, pure integer!
+TOTAL EXACT ASSERTIONS PASSED: 368980
+ALL ODD TWINS (4 <= m <= 20000): 9999
+  Case I Q8(g_M-) excluded: 8520/9999 (dominant-factor hits: 8520)
+  Case II(-1) Q8(g_M+) excluded: 8560/9999
+  Case II(+1) Q8(g_M+) excluded: 8521/9999 (both sigma: 8521/9999)
+PRIME-POWER ACTIVE CASE I (k1=1, k2>=2): 1495/1942 forced CYCLIC, 258 strict valuation-staircase drop, 215 to |P| | 8
+  Case I max drop: 2^11 at (8192, 8191, 8191, 14, 8193, 3, 3)
+PRIME-POWER ACTIVE CASE II (k2=1, k1>=2): 1500/1941 forced CYCLIC (both sigma), 249 strict valuation-staircase drop, 200 to |P| | 8
+  Case II max drop: 2^10 at (12288, 12289, 12289, 13, 12287, 3, 3)
+COMPOSITE-COMPOSITE (k1,k2>=2): Case I Q8 excl=4712/5744, Case II(both) Q8 excl=4707/5744, Case I strict r_max cap=42

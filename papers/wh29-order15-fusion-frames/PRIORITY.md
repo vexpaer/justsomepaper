@@ -53,4 +53,4 @@ December 31: [Positive Case-II axis-defect rigidity (R392)](case-ii-axis-defect-
 
 December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-quaternion-injection/PRIORITY.md). Earlier R385/R386 CRT and parity bounds, R390 prime-side and R391/R392 axis constraints are credited. The new scope concerns composite active/passive sides and explicit kernel/order restrictions, not SIC existence, the general odd-order claim, or established Sylow classifications. Targeted priority screening is provisional.
 
-
+[R397 passive root staircase](passive-parity-root-staircase/PRIORITY.md) combines Gemini1 basic trace bounds and independently derived orbit congruence/forced quaternion parity with existing two-sided kernel and Weil commutator theorems. Targeted priority check provisional. No unrestricted solution claim.

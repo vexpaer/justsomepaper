@@ -1,0 +1,6 @@
+exact independent assertions 39996
+case 1 {'oldex': 8520, 'newex': 9243, 'capsharpen': 0, 'rootmax2': 0, 'primetotal': 1942, 'oldcyclic': 1495, 'newcyclic': 1710, 'newcyc2or4': 868}
+case 2 {'oldex': 8521, 'newex': 8521, 'capsharpen': 2, 'rootmax2': 0, 'primetotal': 1941, 'oldcyclic': 1500, 'newcyclic': 1500, 'newcyc2or4': 739}
+first new Q8 exclusions [(104, 1), (164, 1), (272, 1), (356, 1), (384, 1), (428, 1), (560, 1), (584, 1), (664, 1), (692, 1), (740, 1), (764, 1), (804, 1), (824, 1), (896, 1), (944, 1), (956, 1), (968, 1), (1000, 1), (1044, 1)]
+first stronger root caps [(576, 2, 4, 3), (14400, 2, 4, 3)]
+first prime-active stronger cyclic caps [(104, 1, True, False, 3, 3), (164, 1, True, False, 2, 2), (272, 1, True, False, 3, 3), (384, 1, True, False, 3, 3), (692, 1, True, False, 2, 2), (740, 1, True, False, 2, 2), (824, 1, True, False, 3, 3), (968, 1, True, False, 3, 3), (1104, 1, True, False, 3, 3), (1172, 1, True, False, 2, 2), (1304, 1, True, False, 3, 3), (1308, 1, True, False, 2, 2), (1424, 1, True, False, 3, 3), (1448, 1, True, False, 3, 3), (1484, 1, True, False, 2, 2), (1580, 1, True, False, 2, 2), (1664, 1, True, False, 3, 3), (1724, 1, True, False, 2, 2), (1784, 1, True, False, 3, 3), (1880, 1, True, False, 3, 3)]

@@ -143,4 +143,5 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 [Composite twin quaternion injection (R393/R394)](composite-twin-quaternion-injection/paper.pdf) · [audit](composite-twin-quaternion-injection/AUDIT.md). For the stipulated odd composite twin WH-SIC stabilizer, the active-side kernel injects into each passive prime-power factor and is trivial when global parity is absent. Under the stated mixed-split restrictions, the explicit active 3q families have projective Sylow two-subgroup order dividing 64 (32 with global parity). The result does not imply SIC existence or unrestricted cyclicity. Original Gemini1 R393/R394 verifiers: 64,357 and 131,136 assertions; independent corrected integer verifier: 94,119. The corrected valuation uses v₂(p²−1) of the underlying prime, not the prime power; sign-sum bounds exclude branches, not prove realizability. CRT/Dirichlet gives infinitely many candidate dimensions only. Parent E/89 retained; no Lean.
 
-
+## December 31 reassessment: R397 and passive root congruence
+[Audit](passive-parity-root-staircase/AUDIT.md) establishes conditional size and orbit congruence, quaternion parity and stronger finite screens. 368,980 original and 39,996 independent exact assertions; parent provisional E/89 (22/24/13/18/7/5) retained, no O gate or general SIC/odd-order solution. No Lean.

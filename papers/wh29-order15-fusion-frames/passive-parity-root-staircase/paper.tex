@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Passive Parity Traces and Higher Two-Power Roots in Odd-Twin WH-SIC Stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a Weyl--Heisenberg SIC in odd dimension $m^2-1$, assume stabilization by a twin-side parity. We obtain exact passive-support size and congruence restrictions on higher two-power roots of that parity, and combine them with the quaternion Weil commutator and simultaneous CRT column tests. The basic size criterion from Gemini Round 397 is extended by a cyclic-orbit congruence and a stronger quaternion elimination. In particular the negative commutator sign eliminates every active-$m-1$ quaternion case with $4\mid m$. For $4\le m\le20000$ even, the supported sufficient exclusions of that quaternion branch increase from 8520 to 9243 of 9999 twins; the prime-power active-side cyclicity count increases from 1495 to 1710 of 1942 applicable twins. These restrictions do not settle the general SIC or odd-order cyclicity problem.
+\end{abstract}
+
+\section{Notation and prior structure}
+Let $d=m^2-1=MN$, $m\ge4$ even, $M=m-1$ (Case I) or $M=m+1$ (Case II); $N=d/M$. Work in the faithful symplectic image $H\le\SL(2,\mathbb Z/d\mathbb Z)$ of the projective unitary WH-SIC stabilizer, not its quotient by scalar $-I$. Let $g_M=(-I_M,I_N)\in H$. The established two-sided kernel theorem and complementary-parity exclusion (pinned parent \texttt{twin-parity-and-two-sided-kernels}) give $\pi_M$ injective, $\ker\pi_N=\{I,g_M\}$, and exclude $-I_d$. Center the parity on $M$. The standard CRT factorization, Weyl overlap modulus $1/m$, and marginal purity yield the following established marginal forms, where $P_M^\pm=(I\pm P_M)/2$ and $P_M$ is parity:
+\[
+ \rho_M=\frac{2}{m}
+ \begin{cases}
+ P_M^+,&M=m-1,\\
+ P_M^-,&M=m+1,\ \sigma=-1,\\
+ P_M^+-|w\rangle\langle w|,&M=m+1,\ \sigma=+1,
+ \end{cases}
+\]
+with $w$ a positive-parity unit vector. The first case has $\sigma=+1$ necessarily. Here $\sigma$ is the actual eigenvalue of $P_M$ on the global ray. The odd prime-power Sylow subgroup is generalized quaternion of order $2^{b_p}$, $b_p=v_2(p^2-1)$ for the underlying prime $p$. We retain faithful lift conventions and distinguish actual scalar signs from quotient signs.
+
+\section{Passive support and orbit congruence}
+\begin{theorem}\label{thm:root}
+Suppose $z\in H$ has order $2^r$, $r\ge2$, with $z^{2^{r-1}}=g_M$. Put $h=z^{2^{r-2}}$ and let $U$ be the product of passive prime powers where $h_N=-I$; $V=N/U$. Then $U>1$, $U\mid N_{\ge r}:=\prod_{p^a\parallel N,\ b_p\ge r}p^a$, and for some integer $T$ in the following table,
+\[
+ |m-2TU|\le U^2-1,\qquad m-2TU\equiv0\pmod{2^r}.
+\tag{1}
+\]
+\[
+\begin{array}{c|cc}
+ &4\mid m&m\equiv2\pmod4\\\hline
+ M=m-1 &\{0\}&\{-1,1\}\\
+ M=m+1,\ \sigma=-1 &\{0\}&\{-1,1\}\\
+ M=m+1,\ \sigma=+1 &\{-2,0,2\}&\{-1,1\}
+\end{array}
+\]
+Moreover $r\le\min_{p\mid M}(b_p-1)$. In Case II with $4\mid m$ and $r\ge3$, necessarily $T=0$ for either parity sign. A prime-power active side whose Sylow 2-subgroup is cyclic has order bounded by the largest $2^r$ passing these necessary conditions (include $r=1$).
+\end{theorem}
+\begin{proof}
+Each local active component of $z$ has order $2^r$; each passive component has order at most $2^{r-1}$. The local 2-group injects modulo the underlying odd prime, since the reduction kernel is an odd-primary group. A nonidentity power of a local 2-element has no eigenvalue $1$ modulo that prime (otherwise determinant one implies unipotence, incompatible with its nontrivial two-power order). Thus its difference from the identity is invertible. The support of $h_N$ is precisely the set of components of order $2^{r-1}$, proving the valuation bounds. The kernel theorem rules out $U=1$ for the order-four element $h$.
+
+We may center $z$ and $h$ simultaneously, preserving the centered $g_M$: the symplectic elements commute with $g_M$, and any affine commutator is a Weyl displacement fixing the SIC ray, so must be zero. Hence the active translation of $z$ vanishes; on each passive nonidentity component invert $z-I$ to remove its translation, while an identity component has translation zero by $z^{2^r}=I$ and odd modulus. This gives $h$ a centered lift $W_M\otimes P_U\otimes I_V$, with $W_M^2=P_M$. The trace of $W_M$ has modulus one because its adjoint permutation on Weyl labels has only the zero fixed label ($h_M-I$ is invertible); $|\Tr W_M|^2=1$. Thus writing its multiplicity differences on positive and negative parity as $d_+-d_-$ and $a_+-a_-$ (eigenvalues $\pm1$ and $\pm i$ respectively), we have
+\[
+ (d_+-d_-)^2+(a_+-a_-)^2=1.
+\]
+The even-dimensional parity sector has difference zero and the odd-dimensional sector has difference $\pm1$, by the integer parity of each difference. An invariant ray eigenphase $\lambda$ of $h$ obeys $\lambda^2=\sigma$. Contracting the eigenvector identity gives
+$\Tr(\rho_N(P_U\otimes I_V))=\lambda\Tr(\rho_M W_M^\dagger)=2T/m$.
+In the positive-defect marginal, $W_M$ preserves the line of $w$ by commuting with $\rho_M,P_M$, so subtract its eigenvalue $\pm1$. The table follows from the three prior forms, including the factor $\lambda=\pm i$ for negative parity.
+
+Parity on $U$ preserves the marginal, so its nonidentity Weyl overlaps are real signs $s_x/m$. The exact parity expansion yields
+$m+\sum_{x\ne0}s_x=2TU$.
+The absolute-value bound is the first part of (1). For the additional congruence, the centered $z_U$ preserves these signs, and acts freely with every orbit of length $2^{r-1}$ on nonzero labels: each nontrivial power has invertible difference from the identity on every component, as above. Therefore $\sum s_x\equiv U^2-1\pmod{2^r}$. Each $p$ dividing $U$ satisfies $b_p\ge r$, so $U^2-1\equiv0\pmod{2^r}$. This proves (1). In Case II with $4\mid m$, the table has $T=0,\pm2$. Reducing (1) modulo eight shows if $m\equiv0\pmod8$ then $T=0$. More generally the active local orders imply $M\equiv\pm1\pmod{2^r}$: each active underlying prime is $\pm1$ modulo $2^r$ (semisimple eigenvalues of order $2^r$ are in $\mathbb F_p$ or its norm-one extension), and this remains true of the product. For $M=m+1$, $4\mid m$ implies $M\equiv1\pmod{2^r}$, hence $2^r\mid m$. Thus $T=0$ for $r\ge3$. The cyclic group bound is obtained by testing a generator, whose unique involution is $g_M$.
+\end{proof}
+For orientation, discarding the congruence gives the Round 397 thresholds: $U>V$ when $T=0$ or Case II with $|T|\le1$, $U+2\ge V$ in Case I when $|T|\le1$ or Case II when $|T|\le2$. These follow by substituting $UV=m\pm1$ and using odd integer $U,V$. The congruence distinguishes eligible high-order supports even when the size-only threshold survives.
+
+\section{Quaternion support elimination}
+\begin{theorem}
+If $Q_8\subseteq H$ has central involution $g_M$, then $\sigma=(-1)^{(M-1)/2}$. In particular Case I with $4\mid m$ is impossible. Otherwise the three nontrivial passive supports must be of the form
+$U_1=A_1 A_3,U_2=A_2 A_3,U_3=A_1 A_2$ for a partition of the passive CRT prime powers into products $A_0,A_1,A_2,A_3$, and all three must pass (1) with $r=2$ and the forced sign $\sigma$. If no partition passes, such a quaternion group is excluded. For prime-power active side this exclusion forces the entire Sylow 2-subgroup containing $g_M$ to be cyclic, with the order cap of Theorem~\ref{thm:root}.
+\end{theorem}
+\begin{proof}
+Center the full finite group simultaneously (affine 2-group averaging is valid modulo odd $d$). The passive generator components are scalar signs, so their centered parity operators commute. On the active side the established quaternion Weil commutator identity (the parent \texttt{full-parity-order-caps}, valid in any odd modulus) is $(-1)^{(M-1)/2}P_M$. It fixes the invariant ray, giving the forced sign. In Case I $\sigma=+1$ necessarily, so $M\equiv3\pmod4$ is impossible. The passive projection of the quaternion group factors through $C_2^2$ and is injective there by the two-sided kernel theorem. The three nonzero binary functionals on the CRT factor signs give exactly the stated products (each support nonempty), to which Theorem~\ref{thm:root} applies. In a prime-power active factor $P\hookrightarrow Q_{2^{b_p}}$; a subgroup containing an involution is cyclic or generalized quaternion and its unique involution is $g_M$. Every generalized quaternion group contains such a $Q_8$, hence exclusion forces cyclicity.
+\end{proof}
+
+\section{Exact screen and scope}
+The original Round 397 integer replay (retained) gives 368,980 assertions for the size-only/dominant-prime-factor test. An independent enumeration evaluates every binary column partition and both appropriate Case II signs, and evaluates every admissible passive subset for a cyclic root with the congruence. Over 9999 even $m$ from 4 through 20000, 39,996 comparison assertions pass:
+\[
+\begin{array}{c|rr}
+&\text{Case I}&\text{Case II (both signs)}\\\hline
+\text{Prior size-only dominant-factor exclusion}&8520&8521\\
+\text{New quaternion exclusion}&9243&8521\\
+\text{Applicable prime-power active twins}&1942&1941\\
+\text{Prior forced cyclic}&1495&1500\\
+\text{New forced cyclic}&1710&1500
+\end{array}
+\]
+For example $m=576$ (Case II, $M=577,N=575=23\cdot25$) and $m=14400$ (Case II) have root exponent cap reduced from 4 to 3 relative to the size-only test. Finite enumeration concerns necessary conditions, not SIC realizability. The theorem is analytic; no Lean proof, complete odd-order cyclicity, or existence/nonexistence claim is made.
+
+\paragraph{Priority and credits.}
+Gemini1 Round 397 provided the Schmidt--Weil passive size threshold and valuation cutoff; Dot independently rederived the identities, added the orbit congruence, forced quaternion parity and exact full column-screen comparison. The underlying stabilizer kernels, marginal purity, Weyl parity expansions and Weil commutator are prior parent results; the standard Clifford theory is due to Appleby (2005), Scott--Grassl (2010), Appleby--Bengtsson--Dumitru--Flammia (2017), and Bos--Waldron (2025). Targeted internal comparison distinguishes the full-parity theorem, the partial-quaternion $d=195$ results, and earlier CRT sign-split constraints from this higher-root passive-support application. No external priority certification or peer review claimed. AI-assisted research and drafting.
+\end{document}

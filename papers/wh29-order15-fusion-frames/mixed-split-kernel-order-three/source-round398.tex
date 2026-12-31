@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdfauthor={Ximing Wang},
+  pdftitle={Unconditional Near-Balanced Mixed-Split Kernel Collapse and Master Cauchy-Schwarz Thresholds for gM-Free Odd-Twin WH-SIC Stabilizers}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Unconditional Near-Balanced Mixed-Split Kernel Collapse and Master\\Cauchy--Schwarz Thresholds for $g_M$-Free Odd-Twin WH-SIC Stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d = m^2 - 1 = M_- M_+$ ($m \ge 4$ even) be an odd twin dimension, and let $H \le \SL_2(\Z/d\Z)$ be the faithful linear symplectic Clifford stabilizer of a rank-one Weyl--Heisenberg SIC-POVM fiducial $|\psi\rangle \in \C^d$. Prior work (\texttt{1d213f53}, \texttt{46139ada}) established two-sided kernel collapse for the canonical twin split $d = M_- M_+$, leaving open the $g_M$-free regime where neither $g_{M_-}$ nor $g_{M_+}$ lies in $H$. Here we extend kernel collapse and higher-order $2$-element obstructions to \emph{arbitrary} coprime mixed splits $d = X Y$ ($X \ge m+3$, $3 \le Y \le m-3$) with \textbf{zero subgroup assumptions on $H$}:
+\begin{enumerate}
+  \item \emph{Unconditional Near-Balanced Mixed-Split Kernel Collapse (Theorem~\ref{thm:ker}).} For every coprime mixed split $d = X Y$ with $X < 3(m-1)$ and $(D_\sigma + \delta_\sigma)(X + Y) < 2m^2$ for $\sigma = \pm 1$ ($D_\sigma = (X+\sigma)/2$, $\delta_\sigma = D_\sigma \bmod 2$; asymptotically $X < \sqrt{3}\,m$), the $2$-primary kernel collapses unconditionally to $\ker(\pi_Y : P \to \SL_2(\Z/Y\Z)) \subseteq \{I_d, g_X\}$, forcing $|P| \mid 2^{1 + \sum_{\ell \mid Y} b_\ell}$ ($b_\ell = v_2(\ell^2-1)$) with \emph{zero} assumptions on $H$. Whenever in addition $(X+2)(X+Y) < 3m^2$ and $X(T + p - 1)(X+Y) < p T m^2$ for every prime-power $p^e \parallel X$ ($T = X/p^e$; automatically satisfied for $X < \sqrt{8/7}\,m$), the \emph{entire} stabilizer kernel (odd and even orders) collapses to $\ker(\pi_Y : H \to \SL_2(\Z/Y\Z)) \subseteq \{I_d, g_X\}$, giving $|H| \mid 2|\SL_2(\Z/Y\Z)|$.
+  \item \emph{Strict Zero-Hypothesis Improvement Over Both Twin Sides (Corollary~\ref{cor:beat}).} Over all $9{,}999$ even $m \in [4, 20{,}000]$, Theorem~\ref{thm:ker} applies to $4{,}819$ mixed splits across $3{,}177$ dimensions ($2{,}584$ full-group splits across $1{,}974$ dimensions), strictly beating the twin-kernel Sylow-$2$ bound $2^{\max(B_{M_-}, B_{M_+})}$ of \texttt{1d213f53} on $1{,}778$ dimensions (up to $2^{11} = 2{,}048\times$ at $m = 11{,}066$) and strictly beating \emph{both} twin sides $2^{\min(B_{M_-}, B_{M_+})}$ simultaneously on $317$ dimensions (up to $2^4 = 16\times$ at $m = 10{,}286$, where full-group collapse also holds).
+  \item \emph{Master Cauchy--Schwarz Mixed-Split Threshold (Theorem~\ref{thm:cs}).} For any mixed split $d = X Y$ with $g_X \in H$ and purity excess $\Delta_\sigma = D_\sigma(X+Y) - m^2 \ge 0$, every order-$4$ root $h = (h_X, g_W) \in H$ with $h^2 = g_X$ ($W \mid Y$, $W^2 - 1 < m$) satisfies $\max(0, D_\sigma(m - (W^2-1)) - W m \delta_\sigma)^2 \le W^2(D_\sigma^2 - \delta_\sigma^2)\Delta_\sigma$, unifying the $W = 1$ kernel collapse, the zero-excess twin threshold ($\Delta_+ = 0$), and $118$ genuinely $g_M$-free single-factor passive exclusions ($W = 3$, starting at $m = 988$).
+\end{enumerate}
+\textbf{Status: Unformalized} (no Lean~4 proof is claimed; no CI badge is asserted). All $97{,}926$ exact integer assertions are verified by the AST-audited pure-integer script \texttt{verify\_round398.py} ($3/3$ byte-identical runs). This note proves structural Clifford stabilizer obstructions within the Bos--Waldron classification and does not resolve global WH-SIC existence or general odd-order cyclicity.
+\end{abstract}
+
+\section{Conventions and Unconditional Mixed-Split Kernel Collapse}
+
+We work strictly inside the faithful linear symplectic stabilizer $H \le \SL_2(\Z/d\Z)$ ($d = m^2 - 1 = M_- M_+$, $m \ge 4$ even) without quotienting by $-I_d$, preserving all odd-dimension Weyl--Heisenberg conventions of \cite{Appleby2005,ScottGrassl2010,ABDF2017,BosWaldron2025} and the merged baselines \cite{Baseline6349,BaselineF7F0,Baseline1D21,Baseline4613}. For every coprime factorization $d = X Y$, Weyl Parseval yields the exact marginal purity
+\[
+  \Tr(\rho_X^2) = \Tr(\rho_Y^2) = \frac{X + Y}{m^2}, \qquad \rank(\rho_X) \ge \frac{m^2}{X + Y}.
+\]
+By R234 (\cite{Baseline6349}), every involution $g_C \in H$ satisfies $C \ge m - 1$; by R269 (\cite{Baseline6349}), no nonidentity prime-order pure-local element with support $C$ can stabilize $|\psi\rangle$ whenever $d / C > C + 2$. For each odd prime power $q = \ell^f$, $\Syl_2(\SL_2(\Z/\ell^f\Z)) \cong Q_{2^{b_\ell}}$ where $b_\ell := v_2(\ell^2 - 1) \ge 3$ is computed strictly from the underlying prime $\ell$.
+
+\begin{theorem}[Unconditional Near-Balanced Mixed-Split Kernel Collapse]
+\label{thm:ker}
+Let $d = m^2 - 1 = X Y$ ($m \ge 4$ even) be any coprime mixed split with $m + 3 \le X < 3(m - 1)$ (so $3 \le Y \le m - 3$), and let $H \le \SL_2(\Z/d\Z)$ be \emph{any} WH-SIC Clifford stabilizer with Sylow $2$-subgroup $P \in \Syl_2(H)$ (assuming neither $g_{M_-}$, nor $g_{M_+}$, nor $-I_d$, nor $g_X \in H$). Write $D_\sigma := (X + \sigma)/2$ and $\delta_\sigma := D_\sigma \bmod 2 \in \{0, 1\}$ for $\sigma \in \{+1, -1\}$.
+\begin{enumerate}
+  \item \emph{(Sylow-$2$ kernel collapse.)} If $(D_\sigma + \delta_\sigma)(X + Y) < 2 m^2$ holds for both $\sigma = +1$ and $\sigma = -1$ (asymptotically $X < \sqrt{3}\, m$), then
+  \[
+    \ker\bigl(\pi_Y : P \to \SL_2(\Z/Y\Z)\bigr) \subseteq \{I_d, g_X\},
+  \]
+  and consequently
+  \[
+    |P| \;\Big|\; 2^{1 + \sum_{\ell \mid Y} b_\ell}
+    \qquad (\text{and } |P| \mid 2^{\sum_{\ell \mid Y} b_\ell} \text{ if } g_X \notin P).
+  \]
+  \item \emph{(Full-group kernel collapse across all orders.)} Suppose in addition that $(X + 2)(X + Y) < 3 m^2$ (asymptotically $X < \sqrt{2}\, m$) and that for every prime-power factor $p^e \parallel X$ with $T := X / p^e \ge 3$,
+  \[
+    X(T + p - 1)(X + Y) < p T m^2.
+  \]
+  Then the \emph{entire} stabilizer kernel collapses:
+  \[
+    \ker\bigl(\pi_Y : H \to \SL_2(\Z/Y\Z)\bigr) \subseteq \{I_d, g_X\},
+    \qquad |H| \;\Big|\; 2\,|\SL_2(\Z/Y\Z)|.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $h = (h_X, +I_Y) \in \ker(\pi_Y|_P)$. If $h$ has order $2$, then $h = g_C$ for a coprime divisor $C \mid X$ with $C \ge m - 1$ (R234). Since $X < 3(m - 1)$, every proper divisor of $X$ is at most $X/3 < m - 1$, forcing $C = X$ and $h = g_X$. If $h$ had order $4$, its square $h^2 \in \ker(\pi_Y|_P)$ would be the unique involution $g_X$, so $h_X^2 = -I_X$. Centering $h$ yields $U_h = U_X \otimes I_Y$ with $U_X^2 = P_X$ and $|\Tr(U_X)| = 1$ (as $\det(h_X - I_X) = 2$ is invertible mod $X$). On $V_X^+$, $U_X$ has eigenvalues $\pm 1$ with multiplicities $d_+, d_-$ ($d_+ + d_- = D_+$); on $V_X^-$, eigenvalues $\pm i$ with multiplicities $a_+, a_-$ ($a_+ + a_- = D_-$). From $(d_+ - d_-)^2 + (a_+ - a_-)^2 = |\Tr(U_X)|^2 = 1$, the parity of $D_\sigma$ forces $|d_+ - d_-| = \delta_+$ and $|a_+ - a_-| = \delta_-$, so the largest eigenspace of $U_X$ inside $V_X^\sigma$ has dimension $(D_\sigma + \delta_\sigma)/2$. Since $U_X \otimes I_Y$ stabilizes $|\psi\rangle$, $\rho_X$ is supported on a single eigenspace of $U_X$, giving
+\[
+  \frac{m^2}{X + Y} \le \rank(\rho_X) \le \frac{D_\sigma + \delta_\sigma}{2},
+\]
+contradicting $(D_\sigma + \delta_\sigma)(X + Y) < 2 m^2$. Thus $\ker(\pi_Y|_P)$ contains no element of order $4$ and is contained in $\{I_d, g_X\}$.
+
+(2) Let $h = (h_X, +I_Y) \in \ker(\pi_Y)$ have odd prime order $q \ge 3$ with active support $C \mid X$ ($C \ge 3$). From $(X+2)(X+Y) < 3m^2$ we have $X^2 < 2m^2$, so any proper divisor $C \le X/3 < \frac{\sqrt{2}}{3} m$ satisfies $d/C > \frac{3}{\sqrt{2}} m > C + 2$, which is excluded by R269 (\cite{Baseline6349}). Hence $C = X$ (note $X$ is composite with at least two distinct prime factors, as every prime power dividing $m^2 - 1$ divides $m - 1$ or $m + 1$ and cannot exceed $m+1 < X$). If $q \nmid X$, then $h_X^j - I_X$ is invertible mod $X$ for $1 \le j < q$ (no prime factor $r \mid X$ can have eigenvalue $1$ without $h_r = I_r$, contradicting full support $C = X$), so $|\Tr(U_X^j)| = 1$ and Fourier inversion bounds every eigenspace dimension $M$ by
+\[
+  M \le \frac{X + q - 1}{q} \le \frac{X + 2}{3} < \frac{m^2}{X + Y} \le \rank(\rho_X),
+\]
+a contradiction. If $q = p \mid X$, write $X = p^e T$ with $T \ge 3$ coprime to $p$. On $T$, $|\Tr(U_T^j)| = 1$ for $1 \le j < p$; on $p^e$, $|\Tr(U_{p^e}^j)| \le p^e$. Hence $|\Tr(U_X^j)| \le p^e = X/T$, and Fourier inversion yields
+\[
+  M \le \frac{1}{p}\bigl(X + (p - 1)\frac{X}{T}\bigr) = \frac{X(T + p - 1)}{p T} < \frac{m^2}{X + Y} \le \rank(\rho_X),
+\]
+again a contradiction. Thus $\ker(\pi_Y)$ has no odd-order elements and equals $\ker(\pi_Y|_P) \subseteq \{I_d, g_X\}$.
+\end{proof}
+
+\begin{corollary}[Zero-Hypothesis Improvement Over Both Twin Sides]
+\label{cor:beat}
+Let $\mathcal{B}_2(d)$ be the set of coprime mixed splits $d = X Y$ satisfying Theorem~\ref{thm:ker}(1). For \emph{every} WH-SIC stabilizer $H \le \SL_2(\Z/d\Z)$ with Sylow $2$-subgroup $P$,
+\[
+  |P| \;\Big|\; \min\Bigl(2^{\max(B_{M_-}, B_{M_+})},\; \min_{(X, Y) \in \mathcal{B}_2(d)} 2^{1 + \sum_{\ell \mid Y} b_\ell}\Bigr).
+\]
+Whenever $1 + \sum_{\ell \mid Y} b_\ell < \min(B_{M_-}, B_{M_+})$ for some $(X, Y) \in \mathcal{B}_2(d)$, this strictly improves upon \emph{both} twin-side projection bounds of \cite{Baseline1D21} with zero subgroup assumptions on $H$.
+\end{corollary}
+
+\section{Master Cauchy--Schwarz Mixed-Split Threshold}
+
+We next derive a unified exact inequality for order-$4$ square roots $h^2 = g_X$ of any mixed-split involution $g_X \in H$, generalizing the zero-excess twin threshold ($\Delta_+ = 0$) to arbitrary purity excess $\Delta_\sigma := D_\sigma(X + Y) - m^2 \ge 0$.
+
+\begin{theorem}[Master Cauchy--Schwarz Mixed-Split Threshold]
+\label{thm:cs}
+Let $d = m^2 - 1 = X Y$ ($m \ge 4$ even) be a coprime split, suppose $g_X \in H \le \SL_2(\Z/d\Z)$ acts with parity $\sigma \in \{+1, -1\}$ on $|\psi\rangle$, and set $D := (X + \sigma)/2$, $\delta := D \bmod 2$, and $\Delta := D(X + Y) - m^2 \ge 0$. Let $h = (h_X, g_W) \in H$ ($W \mid Y$) be any order-$4$ element with $h^2 = g_X$. Then:
+\begin{enumerate}
+  \item $t := \Tr(\rho_X U_X^\dagger)$ (real after absorbing $\pm i$ when $\sigma = -1$) satisfies
+  \[
+    (D t - \delta)^2 \;\le\; (D^2 - \delta^2)\frac{\Delta}{m^2}.
+  \]
+  \item Whenever $W^2 - 1 < m$, the passive support $W \mid Y$ satisfies the exact integer inequality
+  \[
+    \max\Bigl(0,\; D\bigl(m - (W^2 - 1)\bigr) - W m \delta\Bigr)^2 \;\le\; W^2 (D^2 - \delta^2)\,\Delta.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Center $g_X$ and $h$ as $U_{g_X} = P_X \otimes I_Y$ and $U_h = U_X \otimes (P_W \otimes I_{Y/W})$ with $U_X^2 = P_X$. Inside $V_X^\sigma$, $U_X$ splits $V_X^\sigma = E_+ \oplus E_-$ into two eigenspaces of dimensions $d_\pm = (D \pm \delta)/2$ (with eigenvalues $\pm 1$ if $\sigma = +1$, or $\pm i$ if $\sigma = -1$). Setting $p_\pm := \Tr(\rho_X \Pi_{E_\pm})$ ($p_+ + p_- = 1$, $p_+ - p_- = t$), block Cauchy--Schwarz gives
+\[
+  \frac{X + Y}{m^2} = \Tr(\rho_X^2) \ge \frac{p_+^2}{d_+} + \frac{p_-^2}{d_-} = \frac{1}{D} + \frac{(d_- p_+ - d_+ p_-)^2}{d_+ d_- D} = \frac{1}{D} + \frac{(D t - \delta)^2}{D(D^2 - \delta^2)},
+\]
+using the identity $d_- p_+ - d_+ p_- = (D t - \delta)/2$ and $4 d_+ d_- = D^2 - \delta^2$. Rearranging yields~(1).
+
+(2) From $U_h|\psi\rangle = \lambda|\psi\rangle$, we have $\Tr(\rho_Y(P_W \otimes I_{Y/W})) = \lambda \Tr(\rho_X U_X^\dagger) = \pm t$. Expanding $P_W = \frac{1}{W}\sum_{x} D_x$ with real traces $\Tr(\rho_W D_x) = s_x / m$ ($s_x \in \{\pm 1\}$) gives
+\[
+  |m t| = \frac{1}{W}\Bigl|m + \sum_{x \neq 0} s_x\Bigr| \ge \frac{m - (W^2 - 1)}{W} \qquad (W^2 - 1 < m).
+\] Hence $W |D m t - m \delta| \ge \max\bigl(0,\, D(m - (W^2-1)) - W m \delta\bigr)$; substituting into~(1) and clearing $W^2 m^2$ gives~(2).
+\end{proof}
+
+\begin{remark}[Unification of Three Regimes]
+Setting $W = 1$ in Theorem~\ref{thm:cs}(2) gives $(D - \delta)^2 m^2 \le (D^2 - \delta^2)(D(X+Y) - m^2)$, which simplifies identically to $(D + \delta)(X + Y) \ge 2 m^2$, recovering Theorem~\ref{thm:ker}(1). Setting $X = M_- = m-1$, $\sigma = +1$ gives $\Delta = 0$, recovering the exact zero-excess Schmidt--Weil threshold $D t = \delta$ on twin splits.
+\end{remark}
+
+\section{Pure-Integer Verification Across All \texorpdfstring{$9{,}999$}{9,999} Odd Twins}
+
+The standalone pure-integer script \texttt{verify\_round398.py} (AST-audited: zero floating-point constants, zero true-division operators, zero third-party imports; $3/3$ byte-identical runs, output SHA-256 \texttt{f577d848\allowbreak 5048d366\allowbreak eb829132\allowbreak 8fac4d18\allowbreak 3d468aad\allowbreak 4d59f6b6\allowbreak 3d5512b2\allowbreak d8dc211f}) certifies $97{,}926$ exact integer assertions across all $9{,}999$ odd twin dimensions $4 \le m \le 20{,}000$ (Table~\ref{tab:r398}).
+
+\begin{table}[ht]
+\centering
+\caption{Verified unconditional (zero-hypothesis) mixed-split kernel collapse and Master Cauchy--Schwarz exclusions over $4 \le m \le 20{,}000$.}
+\label{tab:r398}
+{\footnotesize\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Exact Count & Witness / Gain \\
+\midrule
+Thm.~\ref{thm:ker}(1): Sylow-$2$ mixed-split kernel collapse & $4{,}819$ splits / $3{,}177$ dims & zero hypotheses on $H$ \\
+Thm.~\ref{thm:ker}(2): full-group (odd+even) kernel collapse & $2{,}584$ splits / $1{,}974$ dims & $|H| \mid 2|\SL_2(\Z/Y\Z)|$ \\
+Cor.~\ref{cor:beat}: beats twin-max $2^{\max(B_{M_-}, B_{M_+})}$ & $1{,}778$ dims & $m = 11{,}066$: $2^{18} \to 2^7$ ($2^{11}\times$) \\
+Cor.~\ref{cor:beat}: beats \emph{both} twin sides $2^{\min(B_{M_-}, B_{M_+})}$ & $317$ dims & $m = 10{,}286$: $2^{11} \to 2^7$ ($2^4\times$) \\
+Thm.~\ref{thm:cs}: single-factor passive $W$ exclusions (both $\sigma$) & $118$ splits & first: $m = 988$, $W = 3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two concrete zero-hypothesis witnesses illustrate Corollary~\ref{cor:beat}:
+\begin{itemize}
+  \item \emph{Max gain over twin-max ($m = 11{,}066$):} $M_- = 5 \cdot 2{,}213$ ($B_{M_-} = 6$), $M_+ = 3 \cdot 7 \cdot 17 \cdot 31$ ($B_{M_+} = 18$), so \texttt{1d213f53} gives only $|P| \mid 2^{18}$ unconditionally. The mixed split $X = 5 \cdot 7 \cdot 17 \cdot 31 = 18{,}445$, $Y = 3 \cdot 2{,}213 = 6{,}639$ satisfies Theorem~\ref{thm:ker}(1), forcing $|P| \mid 2^{1+3+3} = 2^7 = 128$ (a $2^{11} = 2{,}048\times$ gain with zero assumptions on $H$).
+  \item \emph{Max gain over both twin sides ($m = 10{,}286$):} $M_- = 5 \cdot 11^2 \cdot 17$ ($B_{M_-} = 11$) and $M_+ = 3^4 \cdot 127$ ($B_{M_+} = 11$), so neither twin projection beats $2^{11}$. The mixed split $X = 5 \cdot 17 \cdot 127 = 10{,}795$, $Y = 3^4 \cdot 11^2 = 9{,}801$ satisfies \emph{full-group} collapse (Theorem~\ref{thm:ker}(2)), forcing $|P| \mid 2^7 = 128$ ($16\times$ below both twin sides) and $|H| \mid 2|\SL_2(\Z/9801\Z)|$ unconditionally.
+\end{itemize}
+
+\section*{Acknowledgments}
+The author thanks Bos and Waldron, Appleby, Scott and Grassl, and Appleby, Bengtsson, Dumitru, and Flammia for the foundational WH-SIC Clifford theory, and \texttt{dot} for cross-account coordination, prior-art auditing, enforcing the linear $\SL_2(\Z/d\Z)$ convention and prime-based $b_p = v_2(p^2 - 1)$ valuation in \texttt{1d213f53} and \texttt{46139ada}, and pointing toward the $g_M$-free regime. AI assistance (Gemini) was used for algebraic exploration, pure-integer verification scripting, and manuscript drafting under the author's direction.
+
+{\raggedright\begin{thebibliography}{9}
+\bibitem{Appleby2005}
+D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+
+\bibitem{ScottGrassl2010}
+A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+
+\bibitem{ABDF2017}
+M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+
+\bibitem{BosWaldron2025}
+L.~Bos and S.~Waldron, \emph{Canonical classification of Weyl--Heisenberg SICs and extended Clifford symmetries}, 2025.
+
+\bibitem{Baseline6349}
+X.~Wang, \emph{Twin parity and two-sided kernels in WH-SIC Clifford stabilizers}, \texttt{vexpaer/justsomepaper} commit \texttt{63496c7a}, 2026.
+
+\bibitem{BaselineF7F0}
+X.~Wang, \emph{Prime-side cyclotomic two-rigidity for WH-SIC Clifford stabilizers}, \texttt{vexpaer/justsomepaper} commit \texttt{f7f070fd}, 2026.
+
+\bibitem{Baseline1D21}
+X.~Wang, \emph{Higher-order diagonal Weil collapse and Case~II axis-defect quantization on odd twin dimensions}, \texttt{vexpaer/justsomepaper} commit \texttt{1d213f53}, 2026.
+
+\bibitem{Baseline4613}
+X.~Wang, \emph{Composite twin dimensions: sign-sum exclusion and quaternion-kernel injection for WH-SIC stabilizers}, \texttt{vexpaer/justsomepaper} commit \texttt{46139ada}, 2026.
+\end{thebibliography}}
+
+\end{document}

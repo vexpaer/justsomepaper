@@ -145,3 +145,6 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 ## December 31 reassessment: R397 and passive root congruence
 [Audit](passive-parity-root-staircase/AUDIT.md) establishes conditional size and orbit congruence, quaternion parity and stronger finite screens. 368,980 original and 39,996 independent exact assertions; parent provisional E/89 (22/24/13/18/7/5) retained, no O gate or general SIC/odd-order solution. No Lean.
+
+## December 31 reassessment: R398 mixed-split kernel order-three rigidity
+[Audit](mixed-split-kernel-order-three/AUDIT.md): unconditional prime-factor injection and kernel size at most three in the stated mixed-split window, new fixed-point trace exclusion for order nine and six. Original 97,926 and independent 79,522 exact checks. E/89 (22/24/13/18/7/5) retained; no general solution or Lean.

@@ -1,0 +1,7 @@
+AST AUDIT: 0 float constants, pure integer!
+TOTAL EXACT ASSERTIONS PASSED: 97926
+Near-balanced mixed splits (Thm 1a ker2 collapse): 4819 splits across 3177 dims
+Full-group (odd+even) mixed splits (Thm 1b): 2584 splits across 1974 dims
+Unconditional |P| bound beats twin_max (1d213f53): 1778 dims (max gain 2^11 at m=11066)
+Unconditional |P| bound beats BOTH twin sides (twin_min): 317 dims (max gain 2^4 at m=10286)
+Master Cauchy-Schwarz (Thm 2) single-factor W exclusions (both sigma): 118 (first: (988, 1081, 903, 3, [3, 7, 43]))

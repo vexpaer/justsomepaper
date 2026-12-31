@@ -111,3 +111,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased common-channel fully asymmetric realization (2026-12-31)
 [Priority](common-channel-asymmetric-realization/PRIORITY.md). New shared-channel criterion and open two-dimensional fully asymmetric global family; prior symmetric and triple constructions credited. Priority provisional.
+
+## Unreleased continuously mixed asymmetric clusters (2026-12-31)
+[Priority](continuously-mixed-asymmetric-clusters/PRIORITY.md). Continuous matched distinct pairs at every angle in the prior strict interval and an exact regular three-parameter mixed family. Prior common-channel and isolated mixed angles credited; provisional priority.

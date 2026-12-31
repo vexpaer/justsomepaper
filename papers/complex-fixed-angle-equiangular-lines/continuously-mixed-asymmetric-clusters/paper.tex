@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.63in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Continuously Mixed Fully Asymmetric Complex Clusters at Fixed Equiangular Angles}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every $4<t<t_0=4.489308251\ldots$ we construct infinitely many genuinely distinct pairs of fully asymmetric complex four-point residual cluster Grams occurring jointly in asymptotically optimal exact equiangular systems at angle $\arccos(1/(1+t))$. Matching the normalized skew magnitude lets genuinely distinct shapes coexist, rather than pairing each shape with its conjugate. At $t=17/4$, a fifteen-dimensional rational interval contraction certificate gives two inequivalent mixed shapes with all six edges nonreal, each with four distinct kernel coordinates; the same certificate proves a smooth three-parameter family of such pairs locally, persisting on an open angle interval. Four finite systems are also certified. Arbitrary mixtures and the integer extremum remain open.
+\end{abstract}
+
+\section{Matching two local shapes}
+We use the notation and exact rank construction of the companion common-channel asymmetric-realization paper. At fixed $t$ let $A=R+iY$ and $\widehat A=\widehat R+i\widehat Y$ be admissible rank-three four-point cluster Grams, with positive real kernels $p,\widehat p$. Factor $R=XX^T$ and $\widehat R=\widehat X\widehat X^T$ using real full-column rank factors and write
+\[
+ A=X(I+iK)X^T,\qquad \widehat A=\widehat X(I+i\widehat K)\widehat X^T .
+\]
+The two real $3\times3$ skew matrices have spectra $0,\pm i\kappa$ and $0,\pm i\widehat\kappa$, with $0\le\kappa,\widehat\kappa<1$. Suppose $0<\kappa=\widehat\kappa$. Let $a=(K_{23},-K_{13},K_{12})^T/\kappa$ and $b=(\widehat K_{23},-\widehat K_{13},\widehat K_{12})^T/\kappa$. For nearby shapes $a^Tb>-1$. The rotation
+\[
+ Q=I+[b\times a]_\times+\frac{[b\times a]_\times^2}{1+a^Tb}
+\]
+sends $b$ to $a$, so $Q\widehat KQ^T=K$; $[v]_\times w=v\times w$. Define
+\[
+ S=\sqrt{1-\kappa^2}(I-aa^T)-aa^T,\qquad
+ C=XSQ\widehat X^T.
+\]
+Then $C\widehat p=C^Tp=0$ and, on the kernel complements,
+\[
+ C(\overline{\widehat A})^+C^T
+ =XS(I-iK)^{-1}SX^T=X(I+iK)X^T=A .
+\]
+Here $S^2=I+K^2$, and $S$ commutes with $K$. The real leading-core compression is
+\[
+ H_{\mathrm r}=\begin{pmatrix}R&-C^{\circ2}/2\\
+ -(C^{\circ2})^T/2&\widehat R\end{pmatrix}.
+\]
+If it is strictly positive on $\one_8^\perp$, the common-channel criterion gives exact systems with $8Lq$ lines in rank at most $3L(q-1)+8L$, and limiting clusters $A,\overline{\widehat A}$ in equal proportions. In particular it gives the parent sharp coefficient $8/3$ (fixed $L$, $q\to\infty$). We use the criterion for two different shapes, not a convex combination of existing line configurations.
+
+\begin{theorem}
+For every fixed $4<t<t_0$, there are infinitely many inequivalent pairs of fully asymmetric four-point cluster shapes jointly realized in equal asymptotic proportions. More precisely, arbitrarily small neighborhoods of each fully asymmetric shape sufficiently near the triangle--apex base contain such pairs.
+\end{theorem}
+\begin{proof}
+The preceding common-channel paper gives a two-dimensional analytic labeled local chart near the triangle--apex Gram, with fixed fourth kernel coordinate $6/t$ and free second and third coordinates. The base has rank-two nonzero normalized skew, and the real leading-core test is strict for its reflected zero-line choice: its compressed triangle--apex quotient has positive gap exactly below $t_0$. With the continuous Cholesky-based choices $X,\widehat X$ of real factors, $Q$ and $S$ above depend continuously on nearby pairs on the equal-skew locus. For $\widehat A=A$ at the base they are precisely that choice, so strict positivity holds for every pair of sufficiently nearby shapes satisfying the matching condition.
+
+The previous chart contains fully asymmetric points with four different positive kernel weights and all six off-diagonal imaginary parts nonzero. Such a point has trivial stabilizer under simultaneous permutations and complex conjugation: a permutation must preserve the normalized kernel and hence be the identity, and conjugation alone is not the identity. A sufficiently small chart disk around it is disjoint from all its nonidentity images under this finite group. In that disk take any small coordinate circle. The continuous real-valued function $\kappa^2$ on its antipodal points has difference $g(\theta)=\kappa^2(\theta)-\kappa^2(\theta+\pi)$ with $g(\theta+\pi)=-g(\theta)$. The intermediate value theorem gives a zero, yielding two distinct and inequivalent shapes with the same normalized skew magnitude. The matched cross above and the strict gap realize them jointly. Varying the circle radius gives infinitely many distinct pairs, and all weights and imaginary-edge conditions persist in the disk.
+\end{proof}
+
+\section{Exact three-parameter mixed family at $t=17/4$}
+To make the matching constructive, use the six rational half-angle perturbations $z_{ij}$ around the triangle--apex phases, and prescribe the fourth weight $b_0=24/17$. For each shape the seven local equations are $Rp=0$ and $(Yp)_{1,2,3}=0$. The remaining imaginary equation follows from $p^TYp=0$ and $p_4>0$. With $R_3,Y_3$ denoting the leading $3\times3$ submatrices and $v=((Y_3)_{23},-(Y_3)_{13},(Y_3)_{12})^T$, the skew invariant is the rational expression
+\[
+ \kappa^2=\frac{v^T R_3v}{\det R_3}.
+\]
+Indeed $R_3=LL^T$ with $L$ lower triangular, $K=L^{-1}Y_3L^{-T}$, and the axial-vector transformation is $v\mapsto L^Tv/\det L$. Its squared norm gives the displayed identity.
+
+For the first shape set $p_2=1001/1000,p_3=501/500$; for the second set $\widehat p_2=100117/100000$, with $\widehat p_3$ an unknown. The other unknowns are the two lists of six perturbations and the two first kernel weights: fifteen equations in fifteen unknowns, including the exact equality of the two skew invariants. The fixed rational data in \texttt{mixed.json} specify a center, approximate inverse $M$ and radius $r=10^{-9}$. The exact interval program verifies on the entire box
+\[
+ \|I-MDF\|_\infty<3.165\cdot10^{-6},\qquad
+ \|MF(\mathrm{center})\|_\infty<3.232\cdot10^{-14}.
+\]
+These inequalities make $x\mapsto x-MF(x)$ a strict self-map contraction of the box. The inverse is nonsingular since $MDF$ is uniformly within one of identity. Thus there is an exact root, its Jacobian is nonsingular, and the ordinary implicit function theorem, now allowing $(p_2,p_3,\widehat p_2)$ and $t$ to vary, proves a smooth three-dimensional mixed-pair family at fixed $t$ and its continuation for $t$ in an open interval about $17/4$. The three free coordinates are read off from the two shapes themselves, so the dimension is not a parameterization artifact.
+
+\begin{center}
+\begin{tabular}{c|cc}
+ & first shape & second shape\\\hline
+$p_1$ & $0.997030602\ldots$ & $0.997002361\ldots$\\
+$p_2$ & $1.001$ & $1.00117$\\
+$p_3$ & $1.002$ & $1.001858174\ldots$\\
+$p_4$ & $24/17$ & $24/17$
+\end{tabular}
+\end{center}
+The interval enclosures separate all weights within each shape, and the first shape's second weight from every second-shape weight. As $p_4=\widehat p_4$ is the largest in both, normalization by the maximum makes their kernel multisets different. Each of the twelve imaginary edge values is separated from zero. Both leading real matrices pass interval Cholesky, and $0<\kappa^2<1$ (its value is approximately $0.111761797$), verifying the stated rank and local admissibility. The matched $C$ uses the rotation above, with $a^Tb>0$. The seven squared Cholesky lower pivots of $H_{\mathrm r}$ on $e_j-e_8$ exceed $12.70,7.86,6.79,7.37,5.28,5.08,5.03$. All tests use outward integer-scaled rational intervals; there is no numerical optimizer dependency in the verifier.
+
+\paragraph{Finite exact systems.}
+With common Walsh macro order $L=4$, independently check the actual constant-core blocks for $h=16,32,64,128$ by realification and directed Cholesky, using the distinct real and imaginary matrices on the two sides (the second is conjugated). On macro contrasts the real square-root cross vanishes exactly, and the imaginary cross has the two possible Walsh signs. The total is 192 positive squared Cholesky pivots; the smallest is greater than $0.0012$. Nonconstant-core positivity and rank follow exactly from the normalized isometry. This certifies 480, 992, 2016 and 4064 lines at absolute inner product $4/21$, in ranks at most 200, 392, 776 and 1544, respectively.
+
+\paragraph{Scope and priority.}
+The earlier Hadamard construction, local chart and two isolated mixed angles are credited to the companion papers. The new results are continuous mixed-pair realization and the exact regular three-parameter family. Targeted priority is provisional; no external review or Lean. AI assistance. Unequal-skew pairs, arbitrary mixtures, the upper endpoint and unrestricted integer maxima remain open.
+\end{document}

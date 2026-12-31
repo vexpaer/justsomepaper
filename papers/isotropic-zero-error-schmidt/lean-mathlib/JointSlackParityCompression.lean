@@ -258,13 +258,13 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
 
 /-! ## Section 3 Shared Corner Compression Theorem (Eqs. (4) and (5)) -/
 
+set_option maxHeartbeats 800000 in
 /-- **Section 3 corner compression bounds (Eqs. (4)–(5))**:
 For any orthogonal projector `P` and corner-supported orthogonal projector `P₀` of equal trace
 with `P₀ P = S₀ P`, let `ℓ = ‖(I - S₀) P‖_F²`. Then:
 1. `|Tr(ZZZ (P - P₀))| ≤ 2 ℓ` (the parity compression bound for Eq. (4)).
 2. The four single-flip weight-3 traces `{ZZX, ZZY, ZXZ, ZYZ}` on `P - P₀` have Euclidean norm
    at most `(1 + √2) ℓ + 2 √ℓ` (exact Eq. (5)). -/
-set_option maxHeartbeats 800000 in
 theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
     (hPH : Pᴴ = P) (hP2 : P * P = P)
     (hP0H : P0ᴴ = P0) (hP0_2 : P0 * P0 = P0)
@@ -525,7 +525,12 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
         rw [norm_neg, norm_neg]
         have h1 := hD_cs q0_3 q1_3
         have h2 := hD_cs q0_3 q2_3
-        nlinarith only [h1, h2, hsumD, sq_nonneg ((D q0_3 q0_3).re - ((D q1_3 q1_3).re + (D q2_3 q2_3).re))]
+        have hident : ℓ ^ 2 - 4 * ((D q0_3 q0_3).re * (D q1_3 q1_3).re +
+            (D q0_3 q0_3).re * (D q2_3 q2_3).re) =
+            ((D q0_3 q0_3).re - ((D q1_3 q1_3).re + (D q2_3 q2_3).re)) ^ 2 := by
+          rw [← hsumD]; ring
+        have hsq_nn := sq_nonneg ((D q0_3 q0_3).re - ((D q1_3 q1_3).re + (D q2_3 q2_3).re))
+        linarith
       calc Real.sqrt (‖a1‖ ^ 2 + ‖a2‖ ^ 2) ≤ Real.sqrt ((ℓ / 2) ^ 2) := Real.sqrt_le_sqrt hsq
         _ = ℓ / 2 := Real.sqrt_sq (by linarith)
     -- 2) Crossing bound: √(‖b1‖² + ‖b2‖²) ≤ √ℓ

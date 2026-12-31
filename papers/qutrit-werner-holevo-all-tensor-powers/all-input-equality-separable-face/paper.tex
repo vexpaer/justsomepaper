@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{|#1\rangle}
+\title{All maximizing inputs and the optimal separable face\\
+for qutrit Werner--Holevo tensor powers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Using the preceding all-copy norm and Bell-pair rigidity theorems, we classify unrestricted maximizing triples, all mixed inputs attaining the maximum output operator norm of the qutrit Werner--Holevo channel, and all optimal product vectors for tensor powers of the antisymmetric projector. Even-copy optimizing inputs are necessarily pure Bell-pair products, while odd-copy optimizing inputs consist of such a product and an arbitrary rank-at-most-two state on one site. We characterize the entire relative-entropy minimizing separable set by an explicit face and a linear support equation; its independently twirled part is a finite matching polytope.
+\end{abstract}
+\section{All unrestricted triples and channel inputs}
+Put $H_n=(\C^3)^{\otimes n}$, $E_n=\epsilon^{\otimes n}$ (grouping the three slots), where $\epsilon$ is the unnormalized determinant. Write $n=2m$ or $2m+1$, $t_n=(2/\sqrt3)^m$ and $q_n=2^{-n}t_n^2$, as in \cite{norm}. A Bell product $B$ means a normalized product of maximally entangled qutrit pairs over a perfect matching of its sites. Phases of individual vectors are immaterial.
+\begin{theorem}
+For even $n\ge2$, a unit triple $(a,b,c)$ maximizes $|E_n|$ exactly if all three vectors are proportional to one Bell product. For odd $n\ge1$, the maximizing triples are exactly $(u\otimes B,v\otimes B,w\otimes B)$, with a common unpaired site and an orthonormal basis $(u,v,w)$ there.
+\end{theorem}
+\begin{proof}
+The form $E_n$ is symmetric for even $n$ and alternating for odd $n$. In the even case apply Carando--Rodr\'iguez, Theorem 1.1 \cite{cr}, to the nonzero continuous complex symmetric trilinear form $E_n$ on the Hilbert space $H_n$. All three maximizing unit arguments are collinear. Their unit representative maximizes the diagonal polynomial and is therefore a Bell product by \cite{rigidity}. The odd assertion is precisely the alternating equality theorem in \cite{rigidity}. Both converses follow from the previous equality cases.
+\end{proof}
+
+Let $\Phi(X)=(\Tr(X)I-X^{\mathsf T})/2$. Complex conjugates and transposes use the same fixed local computational bases. For a unit input $x$ and unit output tester $y$,
+\[
+ \langle y,\Phi^{\otimes n}(\ket{x}\langle x|)y\rangle
+ =2^{-n}\max_{\|z\|=1}|E_n(x,\bar y,z)|^2.
+\]
+Indeed the unnormalized Choi matrix is $P=P_-^{\otimes n}$ with $P_-=(I-F)/2$, and the isometry with entries $2^{-n/2}\epsilon^{\otimes n}$ gives the equality by contraction (equivalently use the Kraus matrices). In particular any pure input/tester pair attaining $q_n$ extends to a maximizing triple.
+\begin{theorem}[All maximizing density matrices]\label{channel}
+For even $n=2m\ge2$ the maximizing density matrices of $\Phi^{\otimes n}$ are exactly $\ket B\langle B|$. The output top eigenspace is spanned by $\bar B$. For odd $n=2m+1$, they are exactly
+\[
+ \rho=\sigma\otimes\ket B\langle B|,\qquad
+ \sigma\ge0,\quad \Tr\sigma=1,\quad \operatorname{rank}\sigma\le2,
+\]
+on one unpaired site and an arbitrary matching of the other sites. The top eigenspace is $(\ker\bar\sigma)\otimes\operatorname{span}\{\bar B\}$.
+\end{theorem}
+\begin{proof}
+Write any input as a positive-weight convex combination of pure states (e.g. its spectral decomposition), and choose a unit top eigenvector $y$ of its output. If the value is $q_n$, each component separately attains $q_n$ with the \emph{same} $y$, since no component exceeds $q_n$. In the even case the preceding triple theorem forces every input ray to equal $\bar y$, necessarily a Bell product. In the odd case $\bar y=v\otimes B$, where the unpaired site and pair matching are uniquely determined by the pure two-site Bell marginals and the pure single-site marginal of $\bar y$. Thus every component is $u_i\otimes B$ with $u_i\perp v$, and the mixture has the asserted form and rank bound. (For $n=1$ the matching is empty.) Conversely such a density has the same maximizing tester for all its pure components, using any unit $v$ in the kernel of $\sigma$. In either parity the top eigenspaces follow from the same equality characterization, or from the following exact output formula.
+
+For any two-site Bell projector $Q$, both marginals are $I/3$, giving
+\[
+ (\Phi\otimes\Phi)(Q)=\tfrac1{12}I_9+\tfrac14 Q^{\mathsf T}.
+\]
+Its top eigenvalue $1/3$ is simple and the other eight eigenvalues are $1/12$. In the odd case the remaining factor equals $(I-\sigma^{\mathsf T})/2$. Its top eigenvalue is $1/2$ precisely if $\sigma$ has a kernel, with the stated eigenspace.
+\end{proof}
+In particular all even optimizing outputs have the same spectrum: $3^{-m}4^{-j}$ with multiplicity $\binom mj8^j$, $0\le j\le m$. The odd spectra are these values multiplied by $(1-s_i)/2$ for the three eigenvalues $s_i$ of $\sigma$, including multiplicity. The geometric-overlap maximizing triples of the normalized three-party antisymmetric tensor are the same as above, since normalization is scalar.
+
+\section{The separable face and relative-entropy minimizers}
+The two grouped parties are now $H_n\otimes H_n$. Let $P_\pm=(I\pm F)/2$ for one qutrit pair, $P=P_-^{\otimes n}$, $r=3^n$, and $\tau=P/r$. Let $\mathcal{F}_n$ be the exposed face of the separable density matrices defined by $\Tr(P\omega)=q_n$.
+\begin{theorem}\label{face}
+For even $n$ the face $\mathcal{F}_n$ is exactly the convex hull of pure product projectors onto $B\otimes B$. For odd $n$ it is the convex hull of pure product projectors onto $(u\otimes B)\otimes(v\otimes B)$, where $u,v$ are orthogonal unit vectors on one common unpaired site. All relative-entropy minimizing separable approximants to $\tau$ are exactly
+\[
+ \left\{\omega\in\mathcal{F}_n : \omega P=\frac{q_n}{r}P\right\}.
+\]
+This condition does not impose independent twirling on $\omega$.
+\end{theorem}
+\begin{proof}
+The product contraction identity gives
+$\langle a\otimes b,P(a\otimes b)\rangle=2^{-n}\max_{\|c\|=1}|E_n(a,b,c)|^2$ (complex conjugating all vectors has no effect on the maximum). The first theorem identifies all maximizers. By linearity and finite pure-product decompositions of separable states, every component of a face element must be such a maximizer, and conversely.
+For the relative entropy use a spectral decomposition $\omega=\sum_i\lambda_i\ket{e_i}\langle e_i|$. Define $w_i=\langle e_i,Pe_i\rangle/r$, a probability distribution. If any $\lambda_i=0$ has $w_i>0$ then $D(\tau\|\omega)=+\infty$. Otherwise strict concavity of $\log_2$ gives
+\[
+ D(\tau\|\omega)=-\log_2r-\sum_i w_i\log_2\lambda_i
+ \ge-\log_2\Tr(P\omega)\ge-\log_2 q_n.
+\]
+The parent norm theorem and independent twirling \cite{norm,vw} show this value is attained: twirl a maximizing product, which becomes scalar on each sign block and equals $(q_n/r)P$ on the target support. Equality throughout requires $\Tr(P\omega)=q_n$ and all $\lambda_i$ with $w_i>0$ equal $q_n/r$. Since $w_i=0$ means $Pe_i=0$, this is equivalent to $\omega P=(q_n/r)P$. The same calculation gives sufficiency, including for singular approximants.
+\end{proof}
+
+\begin{theorem}[The twirled matching polytope]
+Independently twirled relative-entropy minimizing separable states are exactly the convex hull of the following finite collection (normalized sign-block projectors with the prescribed weights). Choose a perfect matching if $n$ is even, or a matching with one unpaired site if $n$ is odd. For every matched pair of sites independently choose signs $(--)$ with probability $1/3$ or $(++)$ with probability $2/3$. At the unpaired site, if present, choose either sign with probability $1/2$. The resulting law on sign strings is the block-weight distribution. Each of these laws is a vertex, with no repetitions. There are $(2m-1)!!$ vertices for $n=2m$ and $(2m+1)!!$ for $n=2m+1$ (including the empty matching).
+\end{theorem}
+\begin{proof}
+The independent $U\otimes U$ twirl at each site yields normalized scalar blocks $\bigotimes_i P_{s_i}/\Tr(P_{s_i})$: the two local symmetric/antisymmetric representations are irreducible inequivalent, and the product group acts independently. For an optimizer $B\otimes B$, the swap on either site of a matched pair has expectation $1/3$ by flat marginals, and the simultaneous swap of those two sites has expectation one. The joint probabilities of the commuting signs are therefore $1/3$ for $--$, $2/3$ for $++$, zero otherwise. For an unpaired orthogonal product, the swap expectation is $|\langle u,v\rangle|^2=0$. Tensor product structure gives independence between blocks. These laws do not depend on local unitary parameters. All such twirls obey Theorem~\ref{face}; conversely every independently twirled minimizer is in the face and can be twirled term by term in a maximizing product decomposition, proving the finite convex hull description.
+To show extremality, take two distinct matchings $M,N$. If their unpaired sites differ, the sign string with just the unpaired site of $N$ negative has positive weight in $N$ and zero in $M$. Otherwise some edge of $N$ is not an edge of $M$; the sign string negative just on the endpoints of that edge has positive weight in $N$ and zero in $M$. No law for $M$ can thus be a positive mixture involving a different matching, since all weights are nonnegative. The stated counts are the elementary numbers of labeled matchings.
+\end{proof}
+\paragraph{Scope and evidence.}
+These are equality consequences of the earlier all-copy theorem and Bell-pair rigidity, using the established complex norm-attainment theorem, not a new norm or entropy value. The exact supplement tests the two-copy channel identity and finite matching sign laws; the general results follow from the proofs above. No new Lean verification, external peer review, higher-dimensional or finite R\'enyi-index optimization, or claim about PPT approximants.
+\begin{thebibliography}{9}
+\bibitem{norm} X. Wang, \emph{Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm}, Zenodo 25125987 (2026), revised repository source.
+\bibitem{rigidity} X. Wang, \emph{Complete Bell-pair rigidity of even qutrit determinant optimizers and of odd alternating maximizers}, \href{https://github.com/vexpaer/justsomepaper/tree/797ec035d13c8529e6741ca1c0f13f8714a69266/papers/qutrit-werner-holevo-all-tensor-powers/complete-bell-pair-rigidity}{pinned supplement}, December 31, 2026.
+\bibitem{cr} D. Carando and J. T. Rodr\'iguez, Symmetric multilinear forms on Hilbert spaces: Where do they attain their norm? Linear Algebra Appl. 563 (2019), 178--192, Theorem 1.1, \href{https://doi.org/10.1016/j.laa.2018.10.023}{DOI} and \href{https://arxiv.org/abs/1810.09373}{arXiv:1810.09373}.
+\bibitem{vw} K. G. H. Vollbrecht and R. F. Werner, Entanglement measures under symmetry, Phys. Rev. A 64, 062307 (2001), \href{https://arxiv.org/abs/quant-ph/0010095}{arXiv:quant-ph/0010095}.
+\end{thebibliography}
+\end{document}

@@ -362,7 +362,9 @@ def withTree {α : Type*} : {n : ℕ} → BinTree ℤ n → (BinTree ℤ n → �
 lemma withTree_eq {α : Type*} : {n : ℕ} → (t : BinTree ℤ n) → (k : BinTree ℤ n → α) →
     withTree t k = k t
   | 0, .leaf v, k => withInt_eq v _
-  | _ + 1, .node l r, k => by simp only [withTree, withTree_eq]
+  | _ + 1, .node l r, k => by
+    simp only [withTree]
+    rw [withTree_eq l, withTree_eq r]
 
 /-- Strict single-evaluation integer square (avoids call-by-name duplication of `v` in `v * v`). -/
 def sqInt : ℤ → ℤ
@@ -378,7 +380,7 @@ lemma sqInt_eq (v : ℤ) : sqInt v = v * v := by
 
 lemma mapTree_sqInt : {n : ℕ} → (t : BinTree ℤ n) → mapTree sqInt t = mapTree (fun v => v * v) t
   | 0, .leaf v => by simp [mapTree, sqInt_eq]
-  | _ + 1, .node l r => by simp [mapTree, mapTree_sqInt]
+  | _ + 1, .node l r => by simp only [mapTree, mapTree_sqInt l, mapTree_sqInt r]
 
 /-- Pure-integer Fast Walsh-Hadamard Transform on `BinTree ℤ n` with strict `withTree` sharing. -/
 def fwhtTree : {n : ℕ} → BinTree ℤ n → BinTree ℤ n

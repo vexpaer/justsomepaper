@@ -154,3 +154,8 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 
 [Paper and exact audit](rank-five-single-site-nonattainment/). Quantitative nonattainment strengthens the all-product-symmetry reweighted cap by 17/5000 via near-equality contradictions for single-site splits (1,4) and (2,3), propagating through the existing symmetry rounding. Restricted gap F<f−1.98e−7 (previous 1.8e−7); endpoint mean spectral-pinching leakage >0.000612; 20,418 exact comparisons. Ma #15494 and prior geometry credited; unrestricted endpoint remains open, no new Lean or external review. Provisional O/91 unchanged (23/23/18/14/8/5).
 
+
+## December 31 — Joint slack and compressed parity
+
+[Paper and exact audit](rank-five-joint-slack-parity/). Joint-slack angular cancellation and compressed parity/single-flip estimates strengthen the all-product-symmetry cap to 11149/400=27.8725, with 88 joint-budget nodes and two complete three-site exact covers of 1,305,265 and 1,227,051 nodes. Restricted fidelity gap F<f−3.44e−7 (previous 1.98e−7); endpoint mean spectral-pinching leakage >0.001060. Ma #15494 original geometry credited; unrestricted endpoint still open, no new Lean, release or external review. Provisional O/91 unchanged (23/23/18/14/8/5).
+

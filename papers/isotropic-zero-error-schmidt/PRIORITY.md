@@ -219,3 +219,8 @@ Physics Commons' [public verification report](https://openrsi.foundation/openrsi
 
 [Scope and attribution](rank-five-single-site-nonattainment/PRIORITY.md). Ma’s original theorem and weighted geometry are essential prior inputs. New nonattainment proof uses integer parity and three-vertex cube-corner stability to improve the cap, with exact rational transfer; no claim of unrestricted solution.
 
+
+## December 31 — Joint slack and compressed parity
+
+[Scope and attribution](rank-five-joint-slack-parity/PRIORITY.md). Ma's independent symmetry theorem and original geometric estimates remain credited; joint slack, the cancelled quadratic term, compressed parity and exact stronger scalar covers are the new incremental work. No complete endpoint or global priority claim.
+

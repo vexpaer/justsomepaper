@@ -1499,34 +1499,46 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
       rw [hsum4]
       have hterm00 : ∀ x : Q2,
-          (∑ y : Q4, P (mkQ4 false false x.1 x.2) y *
+          ∑ y : Q4, (P (mkQ4 false false x.1 x.2) y *
             (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 false false x.1 x.2)).re = 0 := fun x => by
         rw [Finset.sum_eq_single (mkQ4 false false x.1 x.2)]
         · rw [Z0_sub_Z1_apply]; simp [isBlk01, isBlk10, mkQ4]
-        · intro y _ hy; rw [Z0_sub_Z1_apply]; split_ifs with h; exact absurd h hy; simp
+        · intro y _ hy
+          have h0 : (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 false false x.1 x.2) = 0 := by
+            rw [Z0_sub_Z1_apply]; simp [hy]
+          rw [h0, mul_zero]; rfl
         · intro hx; exact absurd (Finset.mem_univ _) hx
       have hterm01 : ∀ x : Q2,
-          (∑ y : Q4, P (mkQ4 false true x.1 x.2) y *
+          ∑ y : Q4, (P (mkQ4 false true x.1 x.2) y *
             (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 false true x.1 x.2)).re =
           2 * (P (mkQ4 false true x.1 x.2) (mkQ4 false true x.1 x.2)).re := fun x => by
         rw [Finset.sum_eq_single (mkQ4 false true x.1 x.2)]
-        · rw [Z0_sub_Z1_apply]; simp [isBlk01, isBlk10, mkQ4, Complex.mul_re]; ring
-        · intro y _ hy; rw [Z0_sub_Z1_apply]; split_ifs with h; exact absurd h hy; simp
+        · rw [Z0_sub_Z1_apply]; simp [isBlk01, mkQ4, Complex.mul_re]; ring
+        · intro y _ hy
+          have h0 : (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 false true x.1 x.2) = 0 := by
+            rw [Z0_sub_Z1_apply]; simp [hy]
+          rw [h0, mul_zero]; rfl
         · intro hx; exact absurd (Finset.mem_univ _) hx
       have hterm10 : ∀ x : Q2,
-          (∑ y : Q4, P (mkQ4 true false x.1 x.2) y *
+          ∑ y : Q4, (P (mkQ4 true false x.1 x.2) y *
             (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 true false x.1 x.2)).re =
           -(2 * (P (mkQ4 true false x.1 x.2) (mkQ4 true false x.1 x.2)).re) := fun x => by
         rw [Finset.sum_eq_single (mkQ4 true false x.1 x.2)]
         · rw [Z0_sub_Z1_apply]; simp [isBlk01, isBlk10, mkQ4, Complex.mul_re]; ring
-        · intro y _ hy; rw [Z0_sub_Z1_apply]; split_ifs with h; exact absurd h hy; simp
+        · intro y _ hy
+          have h0 : (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 true false x.1 x.2) = 0 := by
+            rw [Z0_sub_Z1_apply]; simp [hy]
+          rw [h0, mul_zero]; rfl
         · intro hx; exact absurd (Finset.mem_univ _) hx
       have hterm11 : ∀ x : Q2,
-          (∑ y : Q4, P (mkQ4 true true x.1 x.2) y *
+          ∑ y : Q4, (P (mkQ4 true true x.1 x.2) y *
             (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 true true x.1 x.2)).re = 0 := fun x => by
         rw [Finset.sum_eq_single (mkQ4 true true x.1 x.2)]
         · rw [Z0_sub_Z1_apply]; simp [isBlk01, isBlk10, mkQ4]
-        · intro y _ hy; rw [Z0_sub_Z1_apply]; split_ifs with h; exact absurd h hy; simp
+        · intro y _ hy
+          have h0 : (pauliSiteN 4 0 3 - pauliSiteN 4 1 3) y (mkQ4 true true x.1 x.2) = 0 := by
+            rw [Z0_sub_Z1_apply]; simp [hy]
+          rw [h0, mul_zero]; rfl
         · intro hx; exact absurd (Finset.mem_univ _) hx
       rw [Finset.sum_congr rfl fun x _ => hterm00 x,
           Finset.sum_congr rfl fun x _ => hterm01 x,

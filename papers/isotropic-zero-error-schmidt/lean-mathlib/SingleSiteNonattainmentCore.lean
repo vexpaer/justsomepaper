@@ -383,7 +383,8 @@ lemma A_sec3_3_eq_L3_normSq (L : M3) (hLH : Lᴴ = L) :
     have hcard : (Finset.univ.filter (fun k : Fin 3 => w k ≠ 0)).card = 3 :=
       (Finset.mem_filter.mp hw).2
     have hall : ∀ k : Fin 3, w k ≠ 0 := by
-      have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+      have heq := Finset.eq_of_subset_of_card_le
+        (Finset.filter_subset (fun k : Fin 3 => w k ≠ 0) Finset.univ)
         (by rw [hcard, Finset.card_fin])
       intro k
       have hk : k ∈ Finset.univ.filter (fun k : Fin 3 => w k ≠ 0) := by rw [heq]; exact Finset.mem_univ k
@@ -892,13 +893,20 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
   have hmul : 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re ≤
       8 * (b_rw - 1) * (2 * r * z ^ 2 + 2 * t ^ 2) :=
     mul_le_mul_of_nonneg_left hSF_ub hb1
-  have hstep : 8 * (b_rw + 1) * t ^ 2 ≤ eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re := by
-    linarith [hC]
-  linarith [hstep, hmul]
+  have hC' : 8 * (b_rw + 1) * t ^ 2 ≤ eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re := by
+    have heq : 8 * ((b_rw + 1) * (r - t ^ 2) + (b_rw - 1) * (R * spinFlip3 S).trace.re) -
+        2 * b_rw * r * s - (8 * r * (b_rw + 1) - 2 * b_rw * r * s - eps_ssn) =
+        eps_ssn + 8 * (b_rw - 1) * (R * spinFlip3 S).trace.re - 8 * (b_rw + 1) * t ^ 2 := by ring
+    linarith [hC, heq]
+  have hstep2 : 8 * (3 - b_rw) * t ^ 2 ≤ eps_ssn + 16 * r * (b_rw - 1) * z ^ 2 := by
+    have heq2 : 8 * (b_rw + 1) * t ^ 2 - 8 * (b_rw - 1) * (2 * r * z ^ 2 + 2 * t ^ 2) =
+        8 * (3 - b_rw) * t ^ 2 - 16 * r * (b_rw - 1) * z ^ 2 := by ring
+    linarith [hC', hmul, heq2]
+  linarith [hstep2]
 
 /-! ## Section 2: Unconditional Contradiction for the (1, 4) Rank Split -/
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 2000000 in
 /-- **Section 2 unconditional `(1, 4)` nonattainment theorem**:
 For any rank-1 orthogonal projector `R` on three qubits (in its aligned 1-qubit eigenbasis where
 the transverse 1-body traces vanish and the `Z_k` traces are nonnegative) and any rank-4 orthogonal
@@ -1261,8 +1269,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           rw [Complex.sq_norm, Complex.normSq_sub]
           have hre : (e0 x * star (ψ' x)).re = (star (e0 x) * ψ' x).re := by
             have h := Complex.conj_re (star (e0 x) * ψ' x)
-            simp [Complex.star_def]
-          rw [Complex.sq_norm, Complex.sq_norm, ← Complex.star_def, hre]; ring
+            simp
+          rw [Complex.sq_norm, Complex.sq_norm, ← Complex.star_def, hre]
         simp_rw [Pi.sub_apply, hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib,
           ← Finset.mul_sum]
         have he0_1 : ∑ x : Q3, ‖e0 x‖ ^ 2 = 1 := by
@@ -1275,7 +1283,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           · simp [e0, hψ'_0]
           · intro x _ hx; simp [e0, hx]
           · intro h; exact absurd (Finset.mem_univ q0_3) h
-        rw [he0_1, hψ'_norm, hin]; ring
+        have hψ'_sum : ∑ x : Q3, ‖ψ' x‖ ^ 2 = 1 := hψ'_norm
+        rw [he0_1, hψ'_sum, hin]; ring
       have hle1 : ‖ψ q0_3‖ ≤ 1 := by
         have hsq : ‖ψ q0_3‖ ^ 2 ≤ 1 := by
           rw [← hψ1]
@@ -1324,10 +1333,10 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
               have hxy := congr_fun (congr_fun hPH y) x
               rw [Matrix.conjTranspose_apply] at hxy
               rw [hxy]; ring
-            rw [h2]; congr 1
+            rw [h2, Finset.mul_sum]
             refine Finset.sum_congr rfl fun z _ => ?_
             have hP := congr_fun (congr_fun hP2 y) z
-            simpa [Matrix.mul_apply] using congr_arg (· * v z) hP
+            simpa [Matrix.mul_apply] using congr_arg (fun c => star (v y) * (c * v z)) hP
           have h1SH : (1 - S)ᴴ = 1 - S := by
             rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hSH]
           have h1S2 : (1 - S) * (1 - S) = 1 - S := by
@@ -1441,8 +1450,9 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         unfold pauliWeight3 at hw0
         rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff] at hw0
         funext k; by_contra hk; exact hw0 (Finset.mem_univ k) hk
-      have hneZ : w ≠ Z3 := fun h => by rw [h, hZ3_wt] at hw0; norm_num at hw0
-      rw [hw0]; simp [hneZ, hw_eq, pauli3_zero, hS4]; norm_num
+      have h0Z : (fun _ : Fin 3 => (0 : Fin 4)) ≠ Z3 := fun h => by
+        have := congr_fun h 0; simp [Z3] at this
+      rw [hw0]; simp [hw_eq, h0Z, pauli3_zero, hS4]; norm_num
     · by_cases hw1 : pauliWeight3 w = 1
       · have hneZ : w ≠ Z3 := fun h => by rw [h, hZ3_wt] at hw1; norm_num at hw1
         simp [hw1, hneZ]
@@ -1508,7 +1518,7 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
           have h3' := (Finset.mem_filter.mp h3).2
           omega
       rw [hsplit]
-      congr 1
+      refine congrArg₂ (· + ·) ?_ ?_
       · unfold A_sec3
         refine Finset.sum_congr rfl fun w hw => ?_
         have h2 := (Finset.mem_filter.mp hw).2
@@ -1534,7 +1544,8 @@ theorem sec2_rank_one_four_contradiction (R S : M3) (z : ℝ)
         · intro w hw
           have h3 := (Finset.mem_filter.mp hw).2
           have hall : ∀ k : Fin 3, w k ≠ 0 := by
-            have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _)
+            have heq := Finset.eq_of_subset_of_card_le
+              (Finset.filter_subset (fun j : Fin 3 => w j ≠ 0) Finset.univ)
               (by rw [h3, Finset.card_fin])
             intro k
             have hk : k ∈ Finset.univ.filter (fun j : Fin 3 => w j ≠ 0) := by

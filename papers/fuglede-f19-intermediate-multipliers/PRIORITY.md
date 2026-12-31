@@ -3,3 +3,5 @@ Closest public source: Qian Peng and Peiwei Wu, [Fuglede's conjecture in F_17^3 
 [High-moment exclusion priority](k5-high-moment-exclusion/PRIORITY.md): partial k=5 degree reduction with Peng–Wu framework explicitly credited.
 
 [Full-layer rigidity priority](full-layer-parabolic-rigidity/PRIORITY.md): new finite polynomial and two-normal obstructions, improved zero counts; standard Peng–Wu inputs credited.
+
+[Degree-nine full-normal rigidity](degree-nine-full-normal-rigidity/PRIORITY.md): exact affine grid obstruction, subsumes the d≥10 result without double-counting or a general k6 claim.

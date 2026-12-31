@@ -1,0 +1,1 @@
+Peng–Wu, hexagon:2612.01266v1, Appendix A credited for full-layer projection, line cap and moment interpolation. The new scoped obstruction is equality-level affine numerator elimination for p=19,k=6 at d≥9. The earlier d≥10 theorem is subsumed, not double-counted. No global k6 closure, Lean claim, or exhaustive priority certification.

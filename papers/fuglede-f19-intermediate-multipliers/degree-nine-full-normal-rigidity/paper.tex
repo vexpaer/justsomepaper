@@ -1,0 +1,49 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{One-full-normal rigidity at moment degree nine for 114-point spectral pairs in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For an intermediate spectral pair of size $114=6\cdot19$ in $\mathbb F_{19}^3$, a member of moment degree at least nine has at most one full normal. This lowers the degree-ten threshold in the preceding supplement. We reduce two full normals to a three-parameter affine numerator on a six-by-six grid and certify that no such grid has the required capped row sums. The check covers all 86 affine classes of six-subsets, hence every pair of level sets, and all 50,729,164 affine numerator choices. The remaining Fuglede problem at multiplier six is not solved.
+\end{abstract}
+\begin{theorem}
+Let $(X,Y)$ be an intermediate spectral pair in $\mathbb F_{19}^3$ of size $114$. If $d_X\ge9$ then $X$ has at most one full normal.
+\end{theorem}
+\begin{proof}
+We use the notation and line cap of Peng--Wu \cite{pw}: a full normal has exactly six occupied levels of 19 points, $d_X$ is the least degree of a polynomial with nonzero sum on $X$ modulo 19, and any affine line meets $X$ in at most six points in this intermediate regime.
+
+Suppose there are two distinct projective full normals. They are linearly independent, so the joint level sets $I,J\subset\mathbb F_{19}$ each have cardinality six and their cell numbers $m_{ij}$ satisfy $0\le m_{ij}\le6$ and all row and column sums 19. Since $d_X\ge9$,
+\[
+ \sum_{i\in I,j\in J}m_{ij}i^a j^b=0
+ \quad(a+b\le8)
+\]
+over the field. Write $G_I(z)=\prod_{i\in I}(z-i)$ and similarly $G_J$. The rectangle of monomials $0\le a,b\le5$ forms a basis of grid functions by the Vandermonde determinant; precisely three of its 36 tests have total degree greater than eight. Hence the space of matrices annihilating the other 33 tests has dimension three. Lagrange interpolation gives $\sum_{i\in I}i^a/G'_I(i)=0$ for $0\le a\le4$. Therefore the three independent arrays
+\[
+ \frac{1}{G'_I(i)G'_J(j)},\qquad
+ \frac{i}{G'_I(i)G'_J(j)},\qquad
+ \frac{j}{G'_I(i)G'_J(j)}
+\]
+annihilate all 33 tests (after multiplying by $i$ or $j$, one exponent is still at most four). They span the kernel. Thus there exist $a,b,c\in\mathbb F_{19}$ such that
+\[
+ m_{ij}=\left[\frac{ai+bj+c}{G'_I(i)G'_J(j)}\right]_{19},
+\]
+where brackets take the least nonnegative integer residue. The line cap makes this residue the actual cell count. This includes all higher moment degrees, for which additional constraints could hold.
+
+An independent exact enumeration checks that no such affine-numerator matrix can have even all row sums 19 with every entry at most six. The reduction to affine classes is exact: an invertible affine transformation of either level coordinate permutes cells, takes each reciprocal derivative weight to a constant multiple of the former weight, and preserves the space of affine numerators. For each of the $\binom{19}{6}=27132$ subsets, normalize any ordered pair of distinct elements to $(0,1)$ and take the smallest bitmask among those 30 images. Two subsets have the same representative precisely when they are affinely equivalent. There are 86 representatives. For each representative $J$ and all $(u,v)\in\mathbb F_{19}^2$, precompute the row
+\[
+ r_j=[(u j+v)/G'_J(j)]_{19}.
+\]
+A row is declared valid if its sum is 19 and every entry is at most six. For every ordered representative pair $(I,J)$ and all $19^3$ numerators $(a,b,c)$, a row at $i$ must have $u=b/G'_I(i)$ and $v=(ai+c)/G'_I(i)$. The attached C++ verifier visits all $86^2\cdot19^3=50729164$ choices, and finds zero with all six rows valid. No appeal to a numerical optimization or random search is made. This contradicts the required matrix and proves the theorem.
+\end{proof}
+
+\paragraph{Scope and reproduction.}
+Recompile and run \texttt{g++ -O3 -std=c++17 independent.cpp -o verify \&\& ./verify}. The enumerator visits all subsets, affine classes and numerator choices and returns a nonzero status if there is a counterexample. Row-bearing classes: 67 of 86; maximum valid rows in a class: five. The code does not need to assume any additional profile upper bounds, injective-pencil census or global pair exclusion. The earlier degree-ten result is subsumed, not counted as a separate contribution. This is new scoped progress from Gemini1 G1-02, independently reconstructed and checked by Dot; no Lean or external review. Priority provisional. The complete $k=6$ multiplier and general Fuglede problem remain open.
+\begin{thebibliography}{9}
+\bibitem{pw} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, Appendix A, hexagon:2612.01266v1, 2026.
+\bibitem{wang} X. Wang, Full-layer parabolic rigidity and sharper Fourier zero counts in $\mathbb F_{19}^3$, \href{https://github.com/vexpaer/justsomepaper/tree/b87bafca01470b835b7ee0d546d0c1d585a59313/papers/fuglede-f19-intermediate-multipliers/full-layer-parabolic-rigidity}{fixed supplement}, 2026.
+\end{thebibliography}
+\end{document}

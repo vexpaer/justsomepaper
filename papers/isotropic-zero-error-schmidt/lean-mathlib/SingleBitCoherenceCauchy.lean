@@ -25,14 +25,14 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
   have hdet_lhs : Matrix.det (Vᴴ * Matrix.diagonal z * V) =
       ∑ f : Fin 5 → Q4, (∏ i : Fin 5, z (f i)) * (∏ i : Fin 5, star (V (f i) i)) *
         Matrix.det (fun i j : Fin 5 => V (f i) j) := by
-    rw [Matrix.det_apply]
-    have hentry : ∀ i j : Fin 5, (Vᴴ * Matrix.diagonal z * V) i j =
+    rw [← Matrix.det_transpose, Matrix.det_apply]
+    have hentry : ∀ i j : Fin 5, (Vᴴ * Matrix.diagonal z * V)ᵀ j i =
         ∑ x : Q4, z x * star (V x i) * V x j := by
       intro i j
-      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.diagonal_apply]
+      simp only [Matrix.transpose_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.diagonal_apply]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
-      · simp; ring
+      · simp only [↓reduceIte]; ring
       · intro y _ hy; simp [hy]
       · intro h; exact absurd (Finset.mem_univ x) h
     simp_rw [hentry, Fintype.prod_sum]
@@ -48,7 +48,10 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     simp_rw [hpull]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun f _ => ?_
-    rw [← Finset.mul_sum, ← Matrix.det_apply]
+    rw [← Finset.mul_sum]
+    congr 1
+    rw [← Matrix.det_transpose (Matrix.of fun i j : Fin 5 => V (f i) j), Matrix.det_apply]
+    rfl
   have hterm : ∀ τ : Equiv.Perm (Fin 5),
       ∑ f : Fin 5 → Q4,
         (∏ i : Fin 5, z (f i)) *
@@ -72,7 +75,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         ext i j; simp [e]
       change Matrix.det (Matrix.of (fun i j : Fin 5 => V (f i) j)) =
         (Equiv.Perm.sign τ : ℤ) • Matrix.det (Matrix.of (fun i j : Fin 5 => V (e f i) j))
-      rw [hsub, Matrix.det_permute']
+      rw [hsub, Matrix.det_permute]
     rw [hz, hv, hdet_perm]
     simp only [zsmul_eq_mul]
     have hsign_sq : ((Equiv.Perm.sign τ : ℤ) : ℂ) * ((Equiv.Perm.sign τ : ℤ) : ℂ) = 1 := by
@@ -103,7 +106,11 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     have hconj : ∑ τ : Equiv.Perm (Fin 5),
         ((Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, star (V (f i) (τ i))) =
         star (Matrix.det (fun i j : Fin 5 => V (f i) j)) := by
-      rw [Matrix.det_apply (Matrix.of fun i j : Fin 5 => V (f i) j), star_sum]
+      have hdet_eq : Matrix.det (fun i j : Fin 5 => V (f i) j) =
+          ∑ τ : Equiv.Perm (Fin 5), (Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, V (f i) (τ i) := by
+        rw [← Matrix.det_transpose (Matrix.of fun i j : Fin 5 => V (f i) j), Matrix.det_apply]
+        rfl
+      rw [hdet_eq, star_sum]
       refine Finset.sum_congr rfl fun τ _ => ?_
       rw [star_zsmul, star_prod]
     have hfact : ∑ τ : Equiv.Perm (Fin 5),
@@ -217,13 +224,13 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
   refine ⟨?_, ?_, ?_⟩
   · rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 0,
         Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
-    · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod]; exact h1c.1
+    · rw [Equiv.Perm.sign_one, Units.val_one, one_zsmul, hone_prod]; exact h1c.1
     · intro σ _ hσ
       have hpos : 0 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
         refine Finset.card_pos.mpr ?_
         by_contra hempty
         rw [Finset.not_nonempty_iff_eq_empty] at hempty
-        apply hσ; ext i
+        apply hσ; refine Equiv.ext fun i => ?_
         by_contra hi
         have : i ∈ Finset.univ.filter (fun j : Fin 5 => σ j ≠ j) := by simp [hi]
         rw [hempty] at this; exact Finset.notMem_empty i this
@@ -231,7 +238,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     · intro h; exact absurd (Finset.mem_univ _) h
   · rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 1,
         Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
-    · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod, h1c.2.1]; rfl
+    · rw [Equiv.Perm.sign_one, Units.val_one, one_zsmul, hone_prod, h1c.2.1]; rfl
     · intro σ _ hσ
       have hge2 : 1 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
         have hpos : ∃ i : Fin 5, σ i ≠ i := by
@@ -255,7 +262,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
       rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 2]
       have hsub : insert (1 : Equiv.Perm (Fin 5)) swaps ⊆ Finset.univ := Finset.subset_univ _
       rw [← Finset.sum_subset hsub]
-      · rw [Finset.sum_insert h1_not_swaps, Equiv.Perm.sign_one, one_zsmul]
+      · rw [Finset.sum_insert h1_not_swaps, Equiv.Perm.sign_one, Units.val_one, one_zsmul]
       · intro σ _ hσ
         simp only [Finset.mem_insert, not_or] at hσ
         have hgt2 : 2 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
@@ -269,8 +276,10 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
             exact Finset.one_lt_card.mpr ⟨i, by simp [hi], σ i, by simp [h2], hi.symm⟩
           have heq2 : (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card = 2 := by omega
           rcases Finset.card_eq_two.mp heq2 with ⟨a, b, hab, hset⟩
-          have ha : σ a ≠ a := (Finset.mem_filter.mp (hset ▸ Finset.mem_insert_self a {b})).2
-          have hb : σ b ≠ b := (Finset.mem_filter.mp (hset ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self b))).2
+          have ha_mem : a ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) := by rw [hset]; simp
+          have hb_mem : b ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) := by rw [hset]; simp
+          have ha : σ a ≠ a := (Finset.mem_filter.mp ha_mem).2
+          have hb : σ b ≠ b := (Finset.mem_filter.mp hb_mem).2
           have hσa : σ a = b := by
             have hmem : σ a ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) := by
               simp [fun h => ha (σ.injective h)]
@@ -318,6 +327,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
         ((Equiv.Perm.sign (Equiv.swap p.1 p.2) : ℤ) •
           ∏ i : Fin 5, A ((Equiv.swap p.1 p.2) i) i).coeff 2 = -(M p.2 p.1 * M p.1 p.2) := by
       intro ⟨a, b⟩ hab
+      dsimp only at hab ⊢
       have hne : a ≠ b := ne_of_lt hab
       rw [Equiv.Perm.sign_swap hne, hcoeff_zsmul]
       simp only [Units.val_neg, Units.val_one, neg_one_zsmul]
@@ -325,9 +335,9 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
       have hprod : ∏ i : Fin 5, A ((Equiv.swap a b) i) i =
           (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) *
           ∏ i ∈ (Finset.univ.erase a).erase b, (1 + Polynomial.X * Polynomial.C (M i i)) := by
-        rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ a)]
+        rw [← Finset.mul_prod_erase Finset.univ (fun i : Fin 5 => A ((Equiv.swap a b) i) i) (Finset.mem_univ a)]
         have hb_mem : b ∈ Finset.univ.erase a := Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ b⟩
-        rw [← Finset.mul_prod_erase _ _ hb_mem, ← mul_assoc]
+        rw [← Finset.mul_prod_erase (Finset.univ.erase a) (fun i : Fin 5 => A ((Equiv.swap a b) i) i) hb_mem, ← mul_assoc]
         congr 1
         · congr 1
           · rw [hterm_entry (Equiv.swap a b) a]; simp [hne.symm]
@@ -340,7 +350,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
       have hX2 : (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) =
           Polynomial.X ^ 2 * Polynomial.C (M b a * M a b) := by
         rw [map_mul]; ring
-      rw [hX2, mul_assoc, Polynomial.coeff_X_pow_mul, Polynomial.coeff_C_mul]
+      rw [hX2, mul_assoc, Polynomial.coeff_X_pow_mul']
+      simp only [le_refl, ↓reduceIte, Nat.sub_self, Polynomial.coeff_C_mul]
       have hc0 : (∏ i ∈ (Finset.univ.erase a).erase b,
           (1 + Polynomial.X * Polynomial.C (M i i))).coeff 0 = 1 := by
         rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_prod]

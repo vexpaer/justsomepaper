@@ -1204,6 +1204,35 @@ private lemma residual_site23_bloch_le (P Q R : M4)
     nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ), hxa]
   dsimp only [mk]; nlinarith
 
+private lemma purity_step_arith {Pur C2 S2 S3 a b p δ d m2 m3 : ℝ}
+    (hsplit : 4 * Pur = 1 + S2 + S3 + C2)
+    (hpur_lb : a ^ 2 + b ^ 2 + p ^ 2 ≤ Pur)
+    (h2b : S2 ≤ (m2 + 2 * δ) ^ 2)
+    (h3b : S3 ≤ (m3 + 2 * δ) ^ 2)
+    (hmax_ab : (max 0 (d / 2 - δ)) ^ 2 ≤ (a - b) ^ 2)
+    (h4pur : 4 * (a ^ 2 + b ^ 2 + p ^ 2) - 1 = 1 - 4 * p + 6 * p ^ 2 + 2 * (a - b) ^ 2) :
+    1 - 4 * p + 6 * p ^ 2 + 2 * (max 0 (d / 2 - δ)) ^ 2 - (m2 + 2 * δ) ^ 2 - (m3 + 2 * δ) ^ 2 ≤ C2 := by
+  linarith
+
+private lemma chain5_le {x a b c d e f y1 y2 y3 y4 : ℝ}
+    (t1 : x ≤ y1 + f) (t2 : y1 ≤ y2 + e) (t3 : y2 ≤ y3 + d)
+    (t4 : y3 ≤ y4 + c) (t5 : y4 ≤ a + b) :
+    x ≤ a + b + c + d + e + f := by
+  linarith
+
+private lemma purity_final_arith {L R z s3u s0 s1 s2 s3 p δ q11 q22 q33 h : ℝ}
+    (hC2 : L ≤ R)
+    (htri : R ≤ z + 2 * s3u + s0 + s1 + s2 + s3)
+    (hb3u : s3u ≤ Real.sqrt 3 * p)
+    (hb0 : s0 ≤ Real.sqrt 3 * δ)
+    (hb1 : s1 ≤ Real.sqrt 3 * q11)
+    (hb2 : s2 ≤ Real.sqrt 3 * q22)
+    (hb3 : s3 ≤ Real.sqrt 3 * q33)
+    (hq : q11 + q22 + q33 = δ)
+    (h23h : 2 * Real.sqrt 3 * (p + δ) ≤ 2 * Real.sqrt 3 * h) :
+    L - 2 * Real.sqrt 3 * h ≤ z := by
+  linarith
+
 set_option maxHeartbeats 8000000 in
 /-- **Theorem 1 (Orthogonal two-body sectors and shared Pauli-axis operator bounds)**:
 For any four-qubit rank-five locally `Z`-aligned Hermitian orthogonal projector `P : M4`
@@ -2071,8 +2100,10 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       -- Split `ρZZ P = ρZZ R + ρZZ (Q - cornerP0) + ρZZ cornerP0`, note `(ρZZ cornerP0 * O).trace = 0`
       have hρ_split : ρZZ P = ρZZ R + (-(G0ᴴ * G0) - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3) + 1 := by
         ext x y
+        change ρZZ P x y = ρZZ R x y + (-(G0ᴴ * G0) x y - (G1ᴴ * G1) x y -
+            (G2ᴴ * G2) x y + (G3ᴴ * G3) x y) + (1 : M2) x y
         rw [hG0_blk, hG_blk false true, hG_blk true false, hG_blk true true]
-        simp only [ρZZ, Q, Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.one_apply]
+        simp only [ρZZ, Q, Matrix.sub_apply, Matrix.one_apply]
         by_cases hxy : x = y
         · subst hxy; simp; ring
         · have hne : mkQ4 false false x.1 x.2 ≠ mkQ4 false false y.1 y.2 := fun h =>
@@ -2088,9 +2119,17 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         rw [hG2_tr, Real.mul_self_sqrt hq22_nn] at h2
         rw [hG3_tr, Real.mul_self_sqrt hq33_nn] at h3
         simp only [add_mul, sub_mul, neg_mul, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_neg]
-        have htri := le_trans (norm_add_le _ _) (add_le_add_right
-          (le_trans (norm_sub_le _ _) (add_le_add_right
-            (le_trans (norm_sub_le _ _) (add_le_add_right (by rw [norm_neg]) _)) _)) _)
+        have htri : ‖-(G0ᴴ * G0 * O).trace - (G1ᴴ * G1 * O).trace -
+            (G2ᴴ * G2 * O).trace + (G3ᴴ * G3 * O).trace‖ ≤
+            ‖(G0ᴴ * G0 * O).trace‖ + ‖(G1ᴴ * G1 * O).trace‖ +
+            ‖(G2ᴴ * G2 * O).trace‖ + ‖(G3ᴴ * G3 * O).trace‖ := by
+          have t1 := norm_add_le (-(G0ᴴ * G0 * O).trace - (G1ᴴ * G1 * O).trace - (G2ᴴ * G2 * O).trace)
+            ((G3ᴴ * G3 * O).trace)
+          have t2 := norm_sub_le (-(G0ᴴ * G0 * O).trace - (G1ᴴ * G1 * O).trace)
+            ((G2ᴴ * G2 * O).trace)
+          have t3 := norm_sub_le (-(G0ᴴ * G0 * O).trace) ((G1ᴴ * G1 * O).trace)
+          rw [norm_neg] at t3
+          linarith
         linarith only [htri, h0, h1, h2, h3, hq_ext_sum]
       have hR_O : (ρZZ R * O).trace =
           -(∑ x : Q2, star (u1 x) * (O *ᵥ u1) x) - (∑ x : Q2, star (u2 x) * (O *ᵥ u2) x) +
@@ -2148,7 +2187,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         have hsq := le_trans (by simpa [sq] using mul_self_le_mul_self (norm_nonneg _) h1) h2
         have : (‖∑ x : Q2, star (u3 x) * (O *ᵥ u3) x‖) ^ 2 ≤ p ^ 2 := by
           dsimp only [p] at hsq ⊢
-          rw [sq]
+          rw [sq, sq]
           exact hsq
         nlinarith only [this, norm_nonneg (∑ x : Q2, star (u3 x) * (O *ᵥ u3) x), hp_nn]
       have htri_R : ‖(ρZZ R * O).trace‖ ≤ z + 2 * δ := by
@@ -2228,7 +2267,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           simp only [add_mul, mul_add, Finset.sum_add_distrib]
           linear_combination hsym u1 u2 + hsym u1 u3 + hsym u2 u3
         rw [hexp, hself u1, hself u2, hself u3, hcross u1 u2, hcross u1 u3, hcross u2 u3]
-        dsimp only [a, b, p]; ring
       have hR : ∑ x : Q2, ∑ y : Q2, ‖ρLast x y‖ ^ 2 =
           a ^ 2 + b ^ 2 + p ^ 2 +
           2 * ‖∑ x : Q2, star (u1 x) * u2 x‖ ^ 2 +
@@ -2259,6 +2297,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         (ρLast * pauli2 ⟨j.1 + 1, by omega⟩ 0).trace = (R * pauliSiteN 4 2 ⟨j.1 + 1, by omega⟩).trace := by
       intro j
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+      change ∑ x : Q2, ∑ y : Q2,
+          (v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
+           v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
+           v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2))) *
+          pauli2 ⟨j.1 + 1, by omega⟩ 0 y x =
+        ∑ a : Q4, ∑ b : Q4, (v a * star (v b)) * pauliSiteN 4 2 ⟨j.1 + 1, by omega⟩ b a
       symm; rw [← Equiv.sum_comp eQ4]; simp_rw [← Equiv.sum_comp eQ4]
       simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
       have hpf : ∀ b0 b1 c0 c1 : Bool, ∀ x y : Q2,
@@ -2273,12 +2317,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp_rw [hpf]
       have hv0 : ∀ x : Q2, v (mkQ4 false false x.1 x.2) = 0 := fun x =>
         hv_core _ (by simp [isCore, mkQ4])
-      have hR_app : ∀ a b : Q4, R a b = v a * star (v b) := fun _ _ => rfl
-      have hρ_app : ∀ x y : Q2, ρLast x y =
-          v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
-          v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
-          v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2)) := fun _ _ => rfl
-      simp_rw [hR_app, hρ_app]
       simp only [pauli1, zero_mul, mul_zero, one_mul, add_zero, zero_add, hv0, star_zero,
         add_mul, Finset.sum_add_distrib]
       ring
@@ -2286,6 +2324,12 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
         (ρLast * pauli2 0 ⟨k.1 + 1, by omega⟩).trace = (R * pauliSiteN 4 3 ⟨k.1 + 1, by omega⟩).trace := by
       intro k
       simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+      change ∑ x : Q2, ∑ y : Q2,
+          (v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
+           v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
+           v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2))) *
+          pauli2 0 ⟨k.1 + 1, by omega⟩ y x =
+        ∑ a : Q4, ∑ b : Q4, (v a * star (v b)) * pauliSiteN 4 3 ⟨k.1 + 1, by omega⟩ b a
       symm; rw [← Equiv.sum_comp eQ4]; simp_rw [← Equiv.sum_comp eQ4]
       simp only [Fintype.sum_prod_type, Fintype.sum_bool, eQ4, Equiv.coe_fn_mk]
       have hpf : ∀ b0 b1 c0 c1 : Bool, ∀ x y : Q2,
@@ -2300,12 +2344,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       simp_rw [hpf]
       have hv0 : ∀ x : Q2, v (mkQ4 false false x.1 x.2) = 0 := fun x =>
         hv_core _ (by simp [isCore, mkQ4])
-      have hR_app : ∀ a b : Q4, R a b = v a * star (v b) := fun _ _ => rfl
-      have hρ_app : ∀ x y : Q2, ρLast x y =
-          v (mkQ4 false true x.1 x.2) * star (v (mkQ4 false true y.1 y.2)) +
-          v (mkQ4 true false x.1 x.2) * star (v (mkQ4 true false y.1 y.2)) +
-          v (mkQ4 true true x.1 x.2) * star (v (mkQ4 true true y.1 y.2)) := fun _ _ => rfl
-      simp_rw [hR_app, hρ_app]
       simp only [pauli1, zero_mul, mul_zero, one_mul, add_zero, zero_add, hv0, star_zero,
         add_mul, Finset.sum_add_distrib]
       ring
@@ -2339,8 +2377,8 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       have hstep : 1 - 4 * p + 6 * p ^ 2 + 2 * (max 0 (d / 2 - δ)) ^ 2 -
           (m 2 + 2 * δ) ^ 2 - (m 3 + 2 * δ) ^ 2 ≤
           ∑ j : Fin 3, ∑ k : Fin 3,
-            ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 := by
-        linarith only [hsplit, hρLast_00, hpur_lb, h2b, h3b, hmax_ab, h4pur]
+            ‖(ρLast * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace‖ ^ 2 :=
+        purity_step_arith (by rw [hρLast_00] at hsplit; exact hsplit) hpur_lb h2b h3b hmax_ab h4pur
       have hend := z_star_purity_endpoint_min (h := h) (δ := δ) (p := p) (d := d) (m3 := m 2) (m4 := m 3)
         (by linarith [hδ_nn, hδ_le_h]) hh14 hδ_nn hδ_le_h hp_nn hp_le (by dsimp only [d, m]; linarith [hm_ge])
       exact le_trans hend hstep
@@ -2376,16 +2414,16 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
     have hρZZP_split : ρZZP =
         -ρLast + (2 : ℂ) • (G3uᴴ * G3u) - G0ᴴ * G0 - G1ᴴ * G1 - G2ᴴ * G2 + G3ᴴ * G3 + 1 := by
       ext x y
+      change ρZZP x y = -ρLast x y + 2 * (G3uᴴ * G3u) x y - (G0ᴴ * G0) x y -
+          (G1ᴴ * G1) x y - (G2ᴴ * G2) x y + (G3ᴴ * G3) x y + (1 : M2) x y
       rw [hG0_blk, hG_blk false true, hG_blk true false, hG_blk true true, hG3u_blk]
       have hv0 : v (mkQ4 false false x.1 x.2) = 0 := hv_core _ (by simp [isCore, mkQ4])
-      simp only [ρZZP, ρLast, Q, R, u1, u2, u3, Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply,
-        Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
+      simp only [ρZZP, ρLast, Q, R, u1, u2, u3, Matrix.sub_apply, Matrix.one_apply]
       by_cases hxy : x = y
       · subst hxy; simp [hv0]; ring
       · have hne : mkQ4 false false x.1 x.2 ≠ mkQ4 false false y.1 y.2 := fun h =>
           hxy (Prod.ext (by simpa [mkQ4] using congrFun h 2) (by simpa [mkQ4] using congrFun h 3))
-        simp only [hxy, hne, ↓reduceIte, hv0, zero_mul, zero_sub, sub_zero, add_zero, zero_add]
-        ring
+        simp only [hxy, hne, ↓reduceIte, hv0]; ring
     have h1_zero : ∀ j k : Fin 3, ((1 : M2) * pauli2 ⟨j.1 + 1, by omega⟩ ⟨k.1 + 1, by omega⟩).trace = 0 := by
       intro j k; rw [Matrix.one_mul]
       simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, Fintype.sum_bool, pauli2]
@@ -2476,7 +2514,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
             rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, norm_mul, Complex.norm_ofNat]; ring
         rw [h1, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show Real.sqrt 4 = 2 by norm_num]
       rw [h2smul] at t5
-      linarith only [t1, t2, t3, t4, t5]
+      exact chain5_le t1 t2 t3 t4 t5
     have hb3u := psd2_corr_norm_le G3u
     have hb0 := psd2_corr_norm_le G0
     have hb1 := psd2_corr_norm_le G1
@@ -2514,7 +2552,7 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
       Real.sqrt_le_sqrt (max_le (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) hC2_last)
     have h23h : 2 * Real.sqrt 3 * (p + δ) ≤ 2 * Real.sqrt 3 * h :=
       mul_le_mul_of_nonneg_left (by linarith only [hp_le]) (by positivity)
-    linarith only [hC2_rt, htri_all, hb3u, hb0, hb1, hb2, hb3, hq_ext_sum, h23h]
+    exact purity_final_arith hC2_rt htri_all hb3u hb0 hb1 hb2 hb3 hq_ext_sum h23h
   refine ⟨z, w, δ, p, a, b, E, s,
     Real.sqrt_nonneg _, Real.sqrt_nonneg _, ?_,
     hδ_nn, hδ_le_h, hp_nn, hp_le, ha_nn, hb_nn, habp, hE_nn, hE_imb, hs0, hs1,

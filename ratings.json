@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 3,
+    "O": 4,
     "E": 37,
     "A": 45,
     "P": 171,
@@ -27,6 +27,47 @@
     "Pending": 13
   },
   "projects": {
+    "papers/entanglement-witness-inertia-classification": {
+      "grade": "O",
+      "assessment": "provisional",
+      "total": 90,
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 24,
+        "importance": 18,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "Complete arbitrary-dimensional fully product-block-positive inertia criterion with matching decomposable realizations, rank-retaining local compression and bipartite support rigidity. Explicitly resolves the Shen–Chen–Zhao positive-eigenvalue question and Chen–Jiang (2,3,3) possibility; credits earlier maximal-negative constructions and special NPT local reduction. 147,251 exact supplementary checks. Internal proof and scope review; external peer review, Lean and exhaustive priority pending. No APPT–AS resolution.",
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "provisional pass, conditional on validity and priority"
+      },
+      "evidence": [
+        "https://arxiv.org/abs/0711.1936",
+        "https://arxiv.org/abs/2007.13041",
+        "https://doi.org/10.1088/1402-4896/ad94ae",
+        "https://doi.org/10.1142/S0217732325502347",
+        "https://arxiv.org/abs/1305.0257",
+        "https://arxiv.org/abs/1906.04517",
+        "papers/entanglement-witness-inertia-classification/paper.pdf",
+        "papers/entanglement-witness-inertia-classification/AUDIT.md",
+        "papers/entanglement-witness-inertia-classification/PRIORITY.md",
+        "papers/entanglement-witness-inertia-classification/RATING.md",
+        "papers/entanglement-witness-inertia-classification/verify.log"
+      ],
+      "assessment_date": "2026-12-31",
+      "assessment_scope": "Entire discrete inertia set for fully product-block-positive operators, including matching decomposable realizations; full local compression and bipartite upper-rank support rigidity. Not numerical spectrum or single-partial-transpose inertia classification.",
+      "review": {
+        "type": "internal_scope_proof_and_evidence_review",
+        "problem_significance": "Sustained entanglement-witness inertia program with explicit unresolved general-witness cases.",
+        "breakthrough_significance": "Necessary and sufficient arbitrary-dimensional law versus prior dimensional maxima and select subclasses.",
+        "independent_impact": "Inertia-preserving tensor-local compression and actual bipartite support rigidity; multipartite decomposable equivalence.",
+        "priority_status": "provisional"
+      }
+    },
     "papers/fuglede-f19-intermediate-multipliers": {
       "grade": "A",
       "assessment": "provisional",

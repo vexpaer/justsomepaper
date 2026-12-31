@@ -1,0 +1,4 @@
+bipartite exact formula assertions 23594
+all rectangle-budget assertions 87047
+known 2x4 and 3x3 consistency checks 87050
+PASS 147251 exact assertions, no numerical optimization

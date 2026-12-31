@@ -6,6 +6,8 @@ This register preserves the repository's recorded priority assessments and attri
 
 ## Original research and scoped advances
 
+- [Complete inertia classification of entanglement witnesses](papers/entanglement-witness-inertia-classification/PRIORITY.md): mathematics 🟡 provisional complete inertia law for arbitrary fully product-block-positive operators, decomposable realizability and local rank/support theorems. Sarbicki, Shen–Chen–Zhao, Chen–Jiang, Feng–Tao–Chen, Johnston and Johnston–Lovitz–Puzzuoli credited. No claim of full numerical spectra, APPT–AS equivalence, Lean or external recognition.
+
 - [Complex equiangular lines at every fixed Hermitian angle](papers/complex-fixed-angle-equiangular-lines/PRIORITY.md): mathematics 🟡 provisional complete leading-order fixed-angle classification and sharp bounded-length real/complex coefficients; exact eventual integer problem is stronger and remains open. Balla, Jiang–Tidor–Yao–Zhang–Zhao, Fraczyk–Hayes–Sudan–Zhao, Goucha–Gouveia, Jedwab–Wiebe and Balla–Kučerák–Shu credited. Weighted multiplicity and exact-modulus Fourier–Walsh construction, internal analytic audit plus exact arithmetic support; no Lean or external recognition claim.
 
 - [Two 2-paving matroids: bounded-loss common-base packing](papers/two-paving-common-base-peeling/PRIORITY.md): mathematics 🟡 provisional scoped theorem for separately τ-packable rank ≥7, τ≥5; a clean common-base peel and τ−3 disjoint common bases. Lin’s one-paving full colouring and previous matroid packing results credited. No full Woodall or Lean claim.

@@ -1,0 +1,13 @@
+# Scope and targeted priority review — 2026-12-31
+
+Provisional priority, not a certification of global first publication. The newly supported claims are the arbitrary-dimensional fully product-block-positive inertia law, its decomposable equivalence, local compression retaining both nonzero inertia counts, and bipartite saturation rigidity.
+
+- [Sarbicki (2007/2008)](https://arxiv.org/abs/0711.1936): algebraic-geometric constraints on witness signatures, including negative-space dimension bounds and stronger conditions under assumptions on the kernel. The new argument is on the projected Segre image and handles arbitrary nullity; it does not claim novelty of the ambient maximal-negative bound.
+- [Shen–Chen–Zhao (2020)](https://arxiv.org/abs/2007.13041): NPT inertia construction and qubit–qudit classification, explicit question following Lemma 13 whether every witness has at least three positive eigenvalues. The general criterion here includes that answer and substantially more.
+- [Feng–Chen–Xu–Shen](https://arxiv.org/abs/2204.09252) and [Liang–Yan–Si–Chen (2024)](https://doi.org/10.1088/1751-8121/ad3056): two-qutrit single-partial-transpose inertia results; the latter excludes (4,1,4) and (3,2,4) for that subclass. These exclusions are not new within that subclass.
+- [Chen–Jiang (2024/25)](https://doi.org/10.1088/1402-4896/ad94ae): decomposable witnesses for 2×n and 3×3, explicitly leaves possible nondecomposable inertia (2,3,3) in 2×4. Here that possibility is ruled out for all witnesses by r=3 implying rank ≤4.
+- [Feng–Tao–Chen (2025/26)](https://doi.org/10.1142/S0217732325502347): local reduction to 2×2 for the special NPT inertia (1,mn−4,3), m=2,3. This is credited as a close special-case precursor; the present local compression works for all witnesses and all inertias.
+- [Johnston (2013)](https://arxiv.org/abs/1305.0257) and [Johnston–Lovitz–Puzzuoli (2019)](https://arxiv.org/abs/1906.04517), Sec. 7: maximal-negative constructions in bipartite and fully product multipartite settings, respectively. Our decomposable realization derives from these prior theorems and spectral PSD adjustments.
+- [Song–Chen (2025)](https://arxiv.org/abs/2508.11308): extremal numerical spectral properties, not a full discrete inertia classification.
+
+Targeted searches for general block-positive inertia classifications, positive-eigenvalue bounds, projected Segre varieties and local compression found the above closest results, but no equivalent full law. A contradictory or earlier equivalent source should trigger reassessment. External peer review remains outstanding.

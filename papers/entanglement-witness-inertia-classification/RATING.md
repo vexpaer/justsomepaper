@@ -1,0 +1,20 @@
+# O.W.L. reassessment — provisional O/90
+
+Internal rubric v1.3. This is an assessment of the complete discrete inertia theorem, not an assessment of the APPT–AS parent problem, and not external recognition.
+
+| Dimension | Score | Evidence |
+|---|---:|---|
+| Difficulty | 21 | Arbitrary nullity, projective base loci, full local rank retention and equality support; solved by projected variety and differential slicing rather than by the ambient dimension bound. |
+| Originality | 24 | Necessary and sufficient all-dimensional/multipartite inertia law, same set for decomposable witnesses, and actual support rigidity, beyond the earlier separate low-dimensional and maximum-negative results. |
+| Importance | 18 | Discrete spectral classification for the dual of the fully separable cone across quantum information, entanglement detection and positive-map theory. |
+| Reach | 14 | Arbitrary local dimensions and number of factors; rank-constrained geometric compression applicable independently of numerical witness spectra. |
+| History and attention | 8 | Direct 2007/08, 2020, 2022/24, 2024/25 and 2025/26 research series; explicit open cases addressed. |
+| Method innovation | 5 | Reusable projected-Segre closure and local differential-slice method for sign-constrained tensor maps. |
+| Total | **90** | Provisional. |
+
+Independent scope gate:
+- Problem significance: the inertia program for entanglement witnesses is a sustained public research direction, with specific unresolved general-witness cases.
+- Breakthrough relative to closest results: a complete formula for the set of triples, not merely a maximal negative count or an additional finite-dimensional example. Prior maximal-negative constructions and the special NPT reduction are explicitly credited.
+- Independent theoretical impact: arbitrary-nullity compression preserves the entire positive/negative inertia, and extremal bipartite witnesses reduce in actual support; the same exact law holds for the multipartite fully separable cone.
+
+Evidence: [paper](paper.pdf), [proof audit](AUDIT.md), [targeted priority review](PRIORITY.md), [exact replay](verify.log). Internal evidence review; external peer review, Lean and exhaustive global priority remain pending. Reassess immediately if a proof gap or earlier equivalent result is found.

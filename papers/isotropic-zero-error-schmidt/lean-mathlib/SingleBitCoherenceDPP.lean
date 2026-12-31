@@ -189,7 +189,7 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
         ∑ f : Fin 5 → Q4, dppWeight V f := by
       rw [← Complex.ofReal_sum, show (1 / 120 : ℂ) = ((1 / 120 : ℝ) : ℂ) by norm_num,
         ← Complex.ofReal_mul, Complex.ofReal_re, Finset.mul_sum]
-      rfl
+      exact Finset.sum_congr rfl fun _ _ => rfl
     rw [hR] at hre; exact hre.symm
   · intro h
     let M : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V

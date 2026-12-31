@@ -16,11 +16,14 @@ noncomputable section
 
 namespace IsotropicZeroErrorSchmidt.SingleBitCoherence
 
+private def dppWeight (V : Matrix Q4 (Fin 5) ℂ) (f : Fin 5 → Q4) : ℝ :=
+  (1 / 120 : ℝ) * ‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2
+
 private lemma dpp_det_poly_eq (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (g : Q4 → ℝ) :
     Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C
         ((Vᴴ * Matrix.diagonal (fun x => (g x : ℂ)) * V) i j))) =
       ∑ f : Fin 5 → Q4,
-        Polynomial.C ((((1 / 120 : ℝ) * ‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)) *
+        Polynomial.C ((dppWeight V f : ℝ) : ℂ) *
         ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (g (f i) : ℂ)) := by
   apply Polynomial.funext
   intro t
@@ -35,22 +38,128 @@ private lemma dpp_det_poly_eq (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (
     rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
     ext i j
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
-      Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
-      Polynomial.coe_evalRingHom, Polynomial.eval_X, Polynomial.eval_C]
-    by_cases hij : i = j <;> simp [hij]
+      Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, Polynomial.coe_evalRingHom]
+    by_cases hij : i = j <;> simp [hij, mul_comm]
   rw [hL, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * (g x : ℂ)), Finset.mul_sum]
   refine Finset.sum_congr rfl fun f _ => ?_
-  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,
+  simp only [dppWeight, Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,
     Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X,
     Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
   ring
+
+private lemma dpp_matrix_traces (P : M4) (V : Matrix Q4 (Fin 5) ℂ)
+    (hPH : Pᴴ = P) (hPeq : V * Vᴴ = P) (h : Q4 → ℝ) :
+    (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V).trace = ∑ x : Q4, P x x * (h x : ℂ) ∧
+    (Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V).trace =
+      ∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ) ∧
+    ((Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V) *
+      (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).trace =
+      ∑ x : Q4, ∑ y : Q4, ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ) := by
+  have htr_diag : ∀ g : Q4 → ℂ,
+      (Vᴴ * Matrix.diagonal g * V).trace = ∑ x : Q4, P x x * g x := fun g => by
+    calc (Vᴴ * Matrix.diagonal g * V).trace
+        = (Vᴴ * (Matrix.diagonal g * V)).trace := by simp only [Matrix.mul_assoc]
+      _ = (Matrix.diagonal g * V * Vᴴ).trace := by rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
+      _ = (Matrix.diagonal g * P).trace := by rw [Matrix.mul_assoc, hPeq]
+      _ = ∑ x : Q4, P x x * g x := by
+            simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.diagonal_apply]
+            refine Finset.sum_congr rfl fun x _ => ?_
+            rw [Finset.sum_eq_single x]
+            · simp [mul_comm]
+            · intro y _ hy; simp [Ne.symm hy]
+            · intro hx; exact absurd (Finset.mem_univ x) hx
+  refine ⟨htr_diag (fun x => (h x : ℂ)), htr_diag (fun x => ((h x ^ 2 : ℝ) : ℂ)), ?_⟩
+  let D : M4 := Matrix.diagonal (fun x => (h x : ℂ))
+  have h1 : ((Vᴴ * D * V) * (Vᴴ * D * V)).trace = (D * P * D * P).trace := by
+    calc ((Vᴴ * D * V) * (Vᴴ * D * V)).trace
+        = (Vᴴ * (D * (V * Vᴴ) * D * V)).trace := by simp only [Matrix.mul_assoc]
+      _ = (D * P * D * V * Vᴴ).trace := by rw [hPeq, Matrix.trace_mul_comm]
+      _ = (D * P * D * P).trace := by rw [Matrix.mul_assoc, hPeq]
+  rw [h1]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, D, Matrix.diagonal_apply]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+  rw [Finset.sum_eq_single y]
+  · simp only [↓reduceIte]
+    rw [Finset.sum_eq_single x]
+    · simp only [↓reduceIte]
+      have hPyx : P y x = star (P x y) := by
+        have := congr_fun (congr_fun hPH y) x
+        simpa [Matrix.conjTranspose_apply] using this.symm
+      rw [hPyx]
+      have hnsq : P x y * star (P x y) = ((‖P x y‖ ^ 2 : ℝ) : ℂ) := by
+        rw [mul_comm, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+      calc (h x : ℂ) * P x y * (h y : ℂ) * star (P x y)
+          = (P x y * star (P x y)) * (h x : ℂ) * (h y : ℂ) := by ring
+        _ = _ := by rw [hnsq]
+    · intro w _ hwx; simp [Ne.symm hwx]
+    · intro hx; exact absurd (Finset.mem_univ x) hx
+  · intro z _ hzy; simp [hzy]
+  · intro hy; exact absurd (Finset.mem_univ y) hy
+
+private lemma dpp_variance_re_algebra (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (h : Q4 → ℝ) :
+    ((∑ x : Q4, P x x * (h x : ℂ)) ^ 2 +
+      ∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ) -
+      ∑ x : Q4, ∑ y : Q4, ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ)).re =
+    (∑ x : Q4, (P x x).re * h x) ^ 2 +
+      (1 / 2 : ℝ) * ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 := by
+  have hPxx_re : ∀ x : Q4, (P x x).im = 0 := fun x => by
+    have h' := congr_fun (congr_fun hPH x) x
+    simp only [Matrix.conjTranspose_apply, Complex.star_def] at h'
+    have him := congrArg Complex.im h'
+    simp only [Complex.conj_im] at him; linarith
+  have hPxx_eq : ∀ x : Q4, (P x x).re = ∑ y : Q4, ‖P x y‖ ^ 2 := fun x => by
+    have h' := congr_fun (congr_fun hP2 x) x
+    simp only [Matrix.mul_apply] at h'
+    have hre := congrArg Complex.re h'
+    rw [Complex.re_sum] at hre
+    rw [← hre]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    have hPyx : P y x = star (P x y) := by
+      have h'' := congr_fun (congr_fun hPH y) x
+      simpa [Matrix.conjTranspose_apply] using h''.symm
+    rw [hPyx, mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+  have hTr_re : ((∑ x : Q4, P x x * (h x : ℂ)) ^ 2).re = (∑ x : Q4, (P x x).re * h x) ^ 2 := by
+    have hreal : ∑ x : Q4, P x x * (h x : ℂ) = ((∑ x : Q4, (P x x).re * h x : ℝ) : ℂ) := by
+      rw [Complex.ofReal_sum]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      apply Complex.ext <;> simp [hPxx_re x]
+    rw [hreal, ← Complex.ofReal_pow, Complex.ofReal_re]
+  have hM2_re : (∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ)).re = ∑ x : Q4, (P x x).re * h x ^ 2 := by
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
+  have hMM_re : (∑ x : Q4, ∑ y : Q4, ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ)).re =
+      ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x * h y := by
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun y _ => by
+      rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, Complex.ofReal_re]
+  rw [Complex.sub_re, Complex.add_re, hTr_re, hM2_re, hMM_re]
+  have hsymm : ∀ x y : Q4, ‖P x y‖ ^ 2 = ‖P y x‖ ^ 2 := fun x y => by
+    have h' := congr_fun (congr_fun hPH y) x
+    simp only [Matrix.conjTranspose_apply, Complex.star_def] at h'
+    rw [← h', Complex.norm_conj]
+  have h1 : ∑ x : Q4, (P x x).re * h x ^ 2 = ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2 := by
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [hPxx_eq x, Finset.sum_mul]
+  have h2 : ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h y ^ 2 = ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hsymm y x]
+  have hexp : ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 =
+      (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2) +
+      (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h y ^ 2) -
+      2 * (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x * h y) := by
+    have hsub : ∀ x y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 =
+        ‖P x y‖ ^ 2 * h x ^ 2 + ‖P x y‖ ^ 2 * h y ^ 2 - 2 * (‖P x y‖ ^ 2 * h x * h y) := fun x y => by ring
+    simp_rw [hsub, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [hexp, h2, ← h1]; ring
 
 /-- **Determinantal Point Process (DPP) variance identity**:
 For every rank-5 orthogonal projector `P` on four qubits, there exist nonnegative weights
 `p : (Fin 5 → Q4) → ℝ` supported on injective 5-tuples with `∑ f, p f = 1` such that for
 every real diagonal observable `h : Q4 → ℝ`:
-`∑ f, p f * (∑ i, h (f i))² = (∑ x, (P x x).re * h x)² + (1/2) ∑_{x,y} ‖P x y‖² (h x - h y)²`. -/
-theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5) :
+`∑ f, p f * (∑ i, h (f i))² = (∑ x, (P x x).re * h x)² + (1/2) ∑_{x,y} ‖P x y‖² (h x - h y)²`. -/\ntheorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5) :
     ∃ p : (Fin 5 → Q4) → ℝ,
       (∀ f, 0 ≤ p f) ∧
       (∀ f, ¬ Function.Injective f → p f = 0) ∧
@@ -60,15 +169,14 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
           (∑ x : Q4, (P x x).re * h x) ^ 2 +
           (1 / 2 : ℝ) * ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2) := by
   obtain ⟨V, hVV, hPeq⟩ := rank5_projector_isometry P hPH hP2 hP5
-  let p : (Fin 5 → Q4) → ℝ := fun f => (1 / 120 : ℝ) * ‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2
-  refine ⟨p, ?_, ?_, ?_, ?_⟩
+  refine ⟨dppWeight V, ?_, ?_, ?_, ?_⟩
   · intro f; exact mul_nonneg (by norm_num) (sq_nonneg _)
   · intro f hni
     simp only [Function.Injective, not_forall] at hni
     rcases hni with ⟨i, j, hij, hne⟩
     have hzero : Matrix.det (fun a b : Fin 5 => V (f a) b) = 0 :=
       Matrix.det_zero_of_row_eq hne (by ext b; simp [hij])
-    simp [p, hzero]
+    simp [dppWeight, hzero]
   · have hcb := cauchy_binet_diag_det V (fun _ => 1)
     have h1 : Vᴴ * Matrix.diagonal (fun _ : Q4 => (1 : ℂ)) * V = 1 := by
       simpa [Matrix.diagonal_one] using hVV
@@ -76,174 +184,49 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
     have hre := congrArg Complex.re hcb
     simp only [Complex.one_re, Finset.prod_const_one, mul_one] at hre
     have hR : ((1 / 120 : ℂ) * ∑ f : Fin 5 → Q4,
-        ((‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)).re = ∑ f : Fin 5 → Q4, p f := by
+        ((‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)).re =
+        ∑ f : Fin 5 → Q4, dppWeight V f := by
       rw [← Complex.ofReal_sum, show (1 / 120 : ℂ) = ((1 / 120 : ℝ) : ℂ) by norm_num,
         ← Complex.ofReal_mul, Complex.ofReal_re, Finset.mul_sum]
+      rfl
     rw [hR] at hre; exact hre.symm
   · intro h
     let M : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V
+    let M2 : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V
     have hcoeff_sum : ∀ (f : (Fin 5 → Q4) → Polynomial ℂ) (n : ℕ),
         (∑ i : Fin 5 → Q4, f i).coeff n = ∑ i : Fin 5 → Q4, (f i).coeff n :=
       fun f n => map_sum (Polynomial.lcoeff ℂ n) f Finset.univ
-    have hpoly : Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))) =
-        ∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ)) :=
-      dpp_det_poly_eq V hVV h
-    have hL := det_one_add_X_smul_coeffs M
-    have hR2 : 2 * (∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-        ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ))).coeff 2 =
-        ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) *
+    have hc2 : M.trace ^ 2 - (M * M).trace =
+        ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
           ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
-      rw [hcoeff_sum, Finset.mul_sum]
+      rw [← (det_one_add_X_smul_coeffs M).2.2, dpp_det_poly_eq V hVV h, hcoeff_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun f _ => ?_
       rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm 2, mul_assoc,
         (prod_one_add_X_coeffs (fun i => (h (f i) : ℂ))).2.2]
-    have hc2 : M.trace ^ 2 - (M * M).trace =
-        ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) *
-          ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
-      rw [← hL.2.2, hpoly, hR2]
-    let M2 : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V
-    have hpoly2 : Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j))) =
-        ∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
-          ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C ((h (f i) ^ 2 : ℝ) : ℂ)) :=
-      dpp_det_poly_eq V hVV (fun x => h x ^ 2)
-    have hc1_sq : M2.trace = ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2 := by
-      have h1 := (det_one_add_X_smul_coeffs M2).2.1
-      rw [← h1, hpoly2, hcoeff_sum]
+    have hc1_sq : M2.trace = ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2 := by
+      rw [← (det_one_add_X_smul_coeffs M2).2.1, dpp_det_poly_eq V hVV (fun x => h x ^ 2), hcoeff_sum]
       refine Finset.sum_congr rfl fun f _ => ?_
       rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (fun i => ((h (f i) ^ 2 : ℝ) : ℂ))).2.1]
       simp [Complex.ofReal_pow]
-    have hsum_sq : ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
+    have hsum_sq : ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
         M.trace ^ 2 + M2.trace - (M * M).trace := by
-      have : ∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
-          (∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) *
+      have : ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
+          (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
             ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2)) +
-          (∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
+          (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun f _ => by ring
       rw [this, ← hc2, ← hc1_sq]; ring
-    have hM_tr : M.trace = ∑ x : Q4, P x x * (h x : ℂ) := by
-      calc M.trace = (Vᴴ * (Matrix.diagonal (fun x => (h x : ℂ)) * V)).trace := by
-              simp only [M, Matrix.mul_assoc]
-        _ = (Matrix.diagonal (fun x => (h x : ℂ)) * V * Vᴴ).trace := by
-              rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
-        _ = (Matrix.diagonal (fun x => (h x : ℂ)) * P).trace := by rw [Matrix.mul_assoc, hPeq]
-        _ = ∑ x : Q4, P x x * (h x : ℂ) := by
-              simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.diagonal_apply]
-              refine Finset.sum_congr rfl fun x _ => ?_
-              rw [Finset.sum_eq_single x]
-              · simp [mul_comm]
-              · intro y _ hy; simp [Ne.symm hy]
-              · intro hx; exact absurd (Finset.mem_univ x) hx
-    have hM2_tr : M2.trace = ∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ) := by
-      calc M2.trace = (Vᴴ * (Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V)).trace := by
-              simp only [M2, Matrix.mul_assoc]
-        _ = (Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V * Vᴴ).trace := by
-              rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
-        _ = (Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * P).trace := by rw [Matrix.mul_assoc, hPeq]
-        _ = ∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ) := by
-              simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.diagonal_apply]
-              refine Finset.sum_congr rfl fun x _ => ?_
-              rw [Finset.sum_eq_single x]
-              · simp [mul_comm]
-              · intro y _ hy; simp [Ne.symm hy]
-              · intro hx; exact absurd (Finset.mem_univ x) hx
-    have hMM_tr : (M * M).trace = ∑ x : Q4, ∑ y : Q4, ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ) := by
-      let D : M4 := Matrix.diagonal (fun x => (h x : ℂ))
-      have h1 : (M * M).trace = (D * P * D * P).trace := by
-        calc (M * M).trace
-            = (Vᴴ * (D * (V * Vᴴ) * D * V)).trace := by simp only [M, D, Matrix.mul_assoc]
-          _ = (D * P * D * V * Vᴴ).trace := by rw [hPeq, Matrix.trace_mul_comm]
-          _ = (D * P * D * P).trace := by rw [Matrix.mul_assoc, hPeq]
-      rw [h1]
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, D, Matrix.diagonal_apply]
-      refine Finset.sum_congr rfl fun x _ => ?_
-      have hinner : ∀ y : Q4,
-          (∑ z : Q4, (∑ w : Q4, (if x = w then (h x : ℂ) else 0) * P w z) *
-            if z = y then (h z : ℂ) else 0) * P y x =
-          ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ) := by
-        intro y
-        rw [Finset.sum_eq_single y]
-        · simp only [↓reduceIte]
-          rw [Finset.sum_eq_single x]
-          · simp only [↓reduceIte]
-            have hPyx : P y x = star (P x y) := by
-              have := congr_fun (congr_fun hPH y) x
-              simpa [Matrix.conjTranspose_apply] using this.symm
-            rw [hPyx]
-            have hnsq : P x y * star (P x y) = ((‖P x y‖ ^ 2 : ℝ) : ℂ) := by
-              rw [mul_comm, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
-            calc (h x : ℂ) * P x y * (h y : ℂ) * star (P x y)
-                = (P x y * star (P x y)) * (h x : ℂ) * (h y : ℂ) := by ring
-              _ = _ := by rw [hnsq]
-          · intro w _ hwx; simp [Ne.symm hwx]
-          · intro hx; exact absurd (Finset.mem_univ x) hx
-        · intro z _ hzy; simp [hzy]
-        · intro hy; exact absurd (Finset.mem_univ y) hy
-      exact Finset.sum_congr rfl fun y _ => hinner y
-    have hPxx_re : ∀ x : Q4, (P x x).im = 0 := fun x => by
-      have h := congr_fun (congr_fun hPH x) x
-      simp only [Matrix.conjTranspose_apply, Complex.star_def] at h
-      have him := congrArg Complex.im h
-      simp only [Complex.conj_im] at him; linarith
-    have hPxx_eq : ∀ x : Q4, (P x x).re = ∑ y : Q4, ‖P x y‖ ^ 2 := fun x => by
-      have h := congr_fun (congr_fun hP2 x) x
-      simp only [Matrix.mul_apply] at h
-      have hre := congrArg Complex.re h
-      rw [Complex.re_sum] at hre
-      rw [← hre]
-      refine Finset.sum_congr rfl fun y _ => ?_
-      have hPyx : P y x = star (P x y) := by
-        have h' := congr_fun (congr_fun hPH y) x
-        simpa [Matrix.conjTranspose_apply] using h'.symm
-      rw [hPyx, mul_comm, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+    obtain ⟨hM_tr, hM2_tr, hMM_tr⟩ := dpp_matrix_traces P V hPH hPeq h
     have hre_main := congrArg Complex.re hsum_sq
     rw [hM_tr, hM2_tr, hMM_tr] at hre_main
-    have hLHS_re : (∑ f : Fin 5 → Q4, ((p f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2).re =
-        ∑ f : Fin 5 → Q4, p f * (∑ i : Fin 5, h (f i)) ^ 2 := by
+    have hLHS_re : (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2).re =
+        ∑ f : Fin 5 → Q4, dppWeight V f * (∑ i : Fin 5, h (f i)) ^ 2 := by
       rw [Complex.re_sum]
       refine Finset.sum_congr rfl fun f _ => ?_
       rw [← Complex.ofReal_sum, ← Complex.ofReal_pow, ← Complex.ofReal_mul, Complex.ofReal_re]
-    have hTr_re : ((∑ x : Q4, P x x * (h x : ℂ)) ^ 2).re = (∑ x : Q4, (P x x).re * h x) ^ 2 := by
-      have hreal : ∑ x : Q4, P x x * (h x : ℂ) = ((∑ x : Q4, (P x x).re * h x : ℝ) : ℂ) := by
-        rw [Complex.ofReal_sum]
-        refine Finset.sum_congr rfl fun x _ => ?_
-        apply Complex.ext <;> simp [hPxx_re x]
-      rw [hreal, ← Complex.ofReal_pow, Complex.ofReal_re]
-    have hM2_re : (∑ x : Q4, P x x * ((h x ^ 2 : ℝ) : ℂ)).re = ∑ x : Q4, (P x x).re * h x ^ 2 := by
-      rw [Complex.re_sum]
-      refine Finset.sum_congr rfl fun x _ => ?_
-      rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
-    have hMM_re : (∑ x : Q4, ∑ y : Q4, ((‖P x y‖ ^ 2 : ℝ) : ℂ) * (h x : ℂ) * (h y : ℂ)).re =
-        ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x * h y := by
-      rw [Complex.re_sum]
-      refine Finset.sum_congr rfl fun x _ => ?_
-      rw [Complex.re_sum]
-      refine Finset.sum_congr rfl fun y _ => by
-        rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, Complex.ofReal_re]
-    rw [hLHS_re, Complex.sub_re, Complex.add_re, hTr_re, hM2_re, hMM_re] at hre_main
-    rw [hre_main]
-    have hvar : ∑ x : Q4, (P x x).re * h x ^ 2 - ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x * h y =
-        (1 / 2 : ℝ) * ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 := by
-      have hsymm : ∀ x y : Q4, ‖P x y‖ ^ 2 = ‖P y x‖ ^ 2 := fun x y => by
-        have h' := congr_fun (congr_fun hPH y) x
-        simp only [Matrix.conjTranspose_apply, Complex.star_def] at h'
-        rw [← h', Complex.norm_conj]
-      have h1 : ∑ x : Q4, (P x x).re * h x ^ 2 = ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2 := by
-        refine Finset.sum_congr rfl fun x _ => ?_
-        rw [hPxx_eq x, Finset.sum_mul]
-      have h2 : ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h y ^ 2 = ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2 := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by rw [hsymm y x]
-      have hexp : ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 =
-          (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x ^ 2) +
-          (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h y ^ 2) -
-          2 * (∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * h x * h y) := by
-        have hsub : ∀ x y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2 =
-            ‖P x y‖ ^ 2 * h x ^ 2 + ‖P x y‖ ^ 2 * h y ^ 2 - 2 * (‖P x y‖ ^ 2 * h x * h y) := fun x y => by ring
-        simp_rw [hsub, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
-      rw [hexp, h2, ← h1]; ring
-    linarith
+    rw [hLHS_re] at hre_main
+    rw [hre_main, dpp_variance_re_algebra P hPH hP2 h]
 
 /-! ## Section 3: Diagonal Expectation Bound (Eq. (2)) -/
 

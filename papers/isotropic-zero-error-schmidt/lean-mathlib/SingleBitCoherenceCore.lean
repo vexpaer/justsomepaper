@@ -424,7 +424,7 @@ theorem diag_rank5_psi_le_22 (I : Finset Q4) (hI : I.card = 5) :
           fin_cases a <;> simp_all
         · simp only [emb, Function.update_of_ne hjk]
           by_contra hne0
-          have hjmem : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) := by simp [hne0]
+          have hjmem : j ∈ Finset.univ.filter (fun i : Fin 4 => w i ≠ 0) := by simp [Ne.symm hne0]
           rw [hk_eq, Finset.mem_singleton] at hjmem
           exact hjk hjmem
       · rintro ⟨k, rfl⟩

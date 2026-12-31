@@ -671,7 +671,7 @@ lemma imb_error_sq_le {h δ E κ dr : ℝ}
     mul_nonneg (sq_nonneg κ) (by nlinarith only [hδ0, hδh])
   linarith only [h1, h2]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 /-- **Section 4 Test 1 (Paired imbalance-sensitive endpoint test)**:
 Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w² ≤ q²`,
 `r ≤ 1`, `r ≤ z + p + 2δ`, `d_lo ≤ d`, `0 ≤ E`, `E² + (d/2 - r)² ≤ δ²`,
@@ -696,8 +696,9 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
   set κ : ℝ := max 0 (max (d_lo / 2 - 1) (d_lo / 2 - J - 2 * h))
   set G : ℝ := max 0 (h ^ 2 - κ ^ 2)
   set e1 : ℝ := p + 2 * δ
-  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith
-  have hz_le_J : z ≤ J := by nlinarith
+  have he1_nn : 0 ≤ e1 := by simp only [e1]; linarith
+  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith only [hzw, hq0, hq_le']
+  have hz_le_J : z ≤ J := by nlinarith only [hzwJ, hz0, hJ0, sq_nonneg w]
   have hκ0 : 0 ≤ κ := le_max_left _ _
   have hκ_le : κ ≤ |d / 2 - r| := by
     refine max_le (abs_nonneg _) (max_le ?_ ?_)
@@ -778,27 +779,43 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
       (J + e1) ^ 2 + E ^ 2 / 4 + 9 / 4 * E ^ 2 * (1 + J / (J + 2 * e1)) ≤
         (J + (h + δ)) ^ 2 + E ^ 2 / 4 + 9 / 4 * E ^ 2 * (1 + J / (J + 2 * (h + δ))) := by
     by_cases hJ_zero : J = 0
-    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]; nlinarith
+    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]
+      nlinarith only [he1_nn, hph, hδ0, hp0]
     have hJ_pos : 0 < J := lt_of_le_of_ne hJ0 (Ne.symm hJ_zero)
     have hden1 : 0 < J + 2 * e1 := by linarith
     have hden2 : 0 < J + 2 * (h + δ) := by linarith
+    have hne1 : J + 2 * e1 ≠ 0 := ne_of_gt hden1
+    have hne2 : J + 2 * (h + δ) ≠ 0 := ne_of_gt hden2
     have hdiff :
         ((J + (h + δ)) ^ 2 + E ^ 2 / 4 + 9 / 4 * E ^ 2 * (1 + J / (J + 2 * (h + δ)))) -
           ((J + e1) ^ 2 + E ^ 2 / 4 + 9 / 4 * E ^ 2 * (1 + J / (J + 2 * e1))) =
         ((h + δ) - e1) *
           ((2 * J + (h + δ) + e1) -
-            9 / 2 * E ^ 2 * J / ((J + 2 * (h + δ)) * (J + 2 * e1))) := by field_simp; ring
+            9 / 2 * E ^ 2 * J / ((J + 2 * (h + δ)) * (J + 2 * e1))) := by
+      field_simp [hne1, hne2]; ring
     rw [← sub_nonneg, hdiff]
     refine mul_nonneg (by linarith) ?_
     rw [sub_nonneg, div_le_iff₀ (by positivity)]
     have h1 : 16 * E ^ 2 ≤ (J + 2 * (h + δ)) * (J + 2 * e1) := by
-      have : 2 * E ≤ e1 := by simp only [e1]; linarith
-      have : 2 * E ≤ h + δ := by linarith
-      nlinarith
-    nlinarith
+      have ha : 4 * E ≤ J + 2 * (h + δ) := by linarith
+      have hb : 4 * E ≤ J + 2 * e1 := by simp only [e1]; linarith
+      have hab : (4 * E) * (4 * E) ≤ (J + 2 * (h + δ)) * (J + 2 * e1) :=
+        mul_le_mul ha hb (by linarith) (by linarith)
+      have hsq16 : (4 * E) * (4 * E) = 16 * E ^ 2 := by ring
+      linarith only [hsq16, hab]
+    have hprod_nn : 0 ≤ (J + 2 * (h + δ)) * (J + 2 * e1) := by positivity
+    have h9_le : 9 / 2 * E ^ 2 ≤ 16 * E ^ 2 := by
+      have : 0 ≤ E ^ 2 := sq_nonneg E
+      linarith
+    calc 9 / 2 * E ^ 2 * J
+        ≤ 16 * E ^ 2 * J := mul_le_mul_of_nonneg_right h9_le hJ0
+      _ ≤ (J + 2 * (h + δ)) * (J + 2 * e1) * J := mul_le_mul_of_nonneg_right h1 hJ0
+      _ = J * ((J + 2 * (h + δ)) * (J + 2 * e1)) := by ring
+      _ ≤ (2 * J + (h + δ) + e1) * ((J + 2 * (h + δ)) * (J + 2 * e1)) :=
+          mul_le_mul_of_nonneg_right (by linarith) hprod_nn
   -- Step 3: Substitute E² ≤ (G / h²) δ² and use concavity in δ ∈ [0, h]
   have hE_G : E ^ 2 ≤ (G / h ^ 2) * δ ^ 2 := by rw [hG_eq]; exact hE_sq
-  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith
+  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith only [hph, hJ_lt, hJ0, hh_pos, hδ0]
   have hδ_ineq :
       (1 - h + δ) ^ 2 ≤
         (J + h + δ) ^ 2 + (5 / 2) * (G / h ^ 2) * δ ^ 2 +
@@ -880,7 +897,7 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
       nlinarith
   nlinarith
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 /-- **Section 4 Test 2 (Sharper shared-axis endpoint test)**:
 Under `0 < h`, `0 ≤ δ ≤ h`, `0 ≤ p ≤ h - δ`, `0 ≤ z, w, q`, `z² + w² ≤ q²`,
 `r ≤ 1`, `r ≤ z + p + 2δ`, `d_lo ≤ d`, `0 ≤ E`, `E² + (d/2 - r)² ≤ δ²`,
@@ -907,8 +924,9 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
   set κ : ℝ := max 0 (max (d_lo / 2 - 1) (d_lo / 2 - J - 2 * h))
   set G : ℝ := max 0 (h ^ 2 - κ ^ 2)
   set e1 : ℝ := p + 2 * δ
-  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith
-  have hz_le_J : z ≤ J := by nlinarith
+  have he1_nn : 0 ≤ e1 := by simp only [e1]; linarith
+  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith only [hzw, hq0, hq_le']
+  have hz_le_J : z ≤ J := by nlinarith only [hzwJ, hz0, hJ0, sq_nonneg w]
   have hκ0 : 0 ≤ κ := le_max_left _ _
   have hκ_le : κ ≤ |d / 2 - r| := by
     refine max_le (abs_nonneg _) (max_le ?_ ?_)
@@ -974,9 +992,12 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
       rw [← mul_le_mul_iff_right₀ hden2]
       have hL : Real.sqrt 2 * E * w * (4 * J * (3 * J + 4 * e1)) =
           4 * Real.sqrt 2 * J * E * (3 * J + 4 * e1) * w := by ring
+      have hne_den : 3 * J + 4 * e1 ≠ 0 := ne_of_gt hden_pos
+      have hne_J : J ≠ 0 := ne_of_gt hJ_pos
       have hR : (2 * E ^ 2 * (J / (3 * J + 4 * e1)) + (3 * J + 4 * e1) / (4 * J) * w ^ 2) *
             (4 * J * (3 * J + 4 * e1)) =
-          8 * J ^ 2 * E ^ 2 + (3 * J + 4 * e1) ^ 2 * w ^ 2 := by field_simp; ring
+          8 * J ^ 2 * E ^ 2 + (3 * J + 4 * e1) ^ 2 * w ^ 2 := by
+        field_simp [hne_den, hne_J]; ring
       linarith
     have hfin : (J + e1) ^ 2 + 2 * E ^ 2 + 2 * E ^ 2 * (J / (3 * J + 4 * e1)) =
         (J + e1) ^ 2 + 2 * E ^ 2 * (1 + J / (3 * J + 4 * e1)) := by ring
@@ -986,27 +1007,43 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
       (J + e1) ^ 2 + 2 * E ^ 2 * (1 + J / (3 * J + 4 * e1)) ≤
         (J + (h + δ)) ^ 2 + 2 * E ^ 2 * (1 + J / (3 * J + 4 * (h + δ))) := by
     by_cases hJ_zero : J = 0
-    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]; nlinarith
+    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]
+      nlinarith only [he1_nn, hph, hδ0, hp0]
     have hJ_pos : 0 < J := lt_of_le_of_ne hJ0 (Ne.symm hJ_zero)
     have hden1 : 0 < 3 * J + 4 * e1 := by linarith
     have hden2 : 0 < 3 * J + 4 * (h + δ) := by linarith
+    have hne1 : 3 * J + 4 * e1 ≠ 0 := ne_of_gt hden1
+    have hne2 : 3 * J + 4 * (h + δ) ≠ 0 := ne_of_gt hden2
     have hdiff :
         ((J + (h + δ)) ^ 2 + 2 * E ^ 2 * (1 + J / (3 * J + 4 * (h + δ)))) -
           ((J + e1) ^ 2 + 2 * E ^ 2 * (1 + J / (3 * J + 4 * e1))) =
         ((h + δ) - e1) *
           ((2 * J + (h + δ) + e1) -
-            8 * E ^ 2 * J / ((3 * J + 4 * (h + δ)) * (3 * J + 4 * e1))) := by field_simp; ring
+            8 * E ^ 2 * J / ((3 * J + 4 * (h + δ)) * (3 * J + 4 * e1))) := by
+      field_simp [hne1, hne2]; ring
     rw [← sub_nonneg, hdiff]
     refine mul_nonneg (by linarith) ?_
     rw [sub_nonneg, div_le_iff₀ (by positivity)]
     have h1 : 64 * E ^ 2 ≤ (3 * J + 4 * (h + δ)) * (3 * J + 4 * e1) := by
-      have : 2 * E ≤ e1 := by simp only [e1]; linarith
-      have : 2 * E ≤ h + δ := by linarith
-      nlinarith
-    nlinarith
+      have ha : 8 * E ≤ 3 * J + 4 * (h + δ) := by linarith
+      have hb : 8 * E ≤ 3 * J + 4 * e1 := by simp only [e1]; linarith
+      have hab : (8 * E) * (8 * E) ≤ (3 * J + 4 * (h + δ)) * (3 * J + 4 * e1) :=
+        mul_le_mul ha hb (by linarith) (by linarith)
+      have hsq64 : (8 * E) * (8 * E) = 64 * E ^ 2 := by ring
+      linarith only [hsq64, hab]
+    have hprod_nn : 0 ≤ (3 * J + 4 * (h + δ)) * (3 * J + 4 * e1) := by positivity
+    have h8_le : 8 * E ^ 2 ≤ 64 * E ^ 2 := by
+      have : 0 ≤ E ^ 2 := sq_nonneg E
+      linarith
+    calc 8 * E ^ 2 * J
+        ≤ 64 * E ^ 2 * J := mul_le_mul_of_nonneg_right h8_le hJ0
+      _ ≤ (3 * J + 4 * (h + δ)) * (3 * J + 4 * e1) * J := mul_le_mul_of_nonneg_right h1 hJ0
+      _ = J * ((3 * J + 4 * (h + δ)) * (3 * J + 4 * e1)) := by ring
+      _ ≤ (2 * J + (h + δ) + e1) * ((3 * J + 4 * (h + δ)) * (3 * J + 4 * e1)) :=
+          mul_le_mul_of_nonneg_right (by linarith) hprod_nn
   -- Step 3: Substitute E² ≤ (G / h²) δ² and use concavity in δ ∈ [0, h]
   have hE_G : E ^ 2 ≤ (G / h ^ 2) * δ ^ 2 := by rw [hG_eq]; exact hE_sq
-  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith
+  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith only [hph, hJ_lt, hJ0, hh_pos, hδ0]
   have hδ_ineq :
       (1 - h + δ) ^ 2 ≤
         (J + h + δ) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 +
@@ -1085,7 +1122,7 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
       nlinarith
   nlinarith
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 /-- **Section 4 Test 3 (Coupled `κ₀` endpoint test)**:
 Under the same hypotheses as `shared_axis_test2_sharper`, setting
 `κ₀ = max 0 (d_lo / 2 - J - 2h)` and `G = max 0 (h² - κ₀²)`, if
@@ -1108,8 +1145,9 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
   set κ0 : ℝ := max 0 (d_lo / 2 - J - 2 * h)
   set G : ℝ := max 0 (h ^ 2 - κ0 ^ 2)
   set e1 : ℝ := p + 2 * δ
-  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith
-  have hz_le_J : z ≤ J := by nlinarith
+  have he1_nn : 0 ≤ e1 := by simp only [e1]; linarith
+  have hzwJ : z ^ 2 + w ^ 2 ≤ J ^ 2 := by nlinarith only [hzw, hq0, hq_le']
+  have hz_le_J : z ≤ J := by nlinarith only [hzwJ, hz0, hJ0, sq_nonneg w]
   have hκ0_nn : 0 ≤ κ0 := le_max_left _ _
   have hκ0_le : κ0 ≤ |d / 2 - r| :=
     max_le (abs_nonneg _) (le_trans (by linarith) (le_abs_self _))
@@ -1218,9 +1256,12 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       rw [← mul_le_mul_iff_right₀ hden2]
       have hL : Real.sqrt 2 * ηδ * w * (4 * J * (3 * J + 4 * e1 + 8 * κ0)) =
           4 * Real.sqrt 2 * J * ηδ * (3 * J + 4 * e1 + 8 * κ0) * w := by ring
+      have hne_den : 3 * J + 4 * e1 + 8 * κ0 ≠ 0 := ne_of_gt hden_pos
+      have hne_J : J ≠ 0 := ne_of_gt hJ_pos
       have hR : (2 * ηδ ^ 2 * (J / (3 * J + 4 * e1 + 8 * κ0)) +
             (3 * J + 4 * e1 + 8 * κ0) / (4 * J) * w ^ 2) * (4 * J * (3 * J + 4 * e1 + 8 * κ0)) =
-          8 * J ^ 2 * ηδ ^ 2 + (3 * J + 4 * e1 + 8 * κ0) ^ 2 * w ^ 2 := by field_simp; ring
+          8 * J ^ 2 * ηδ ^ 2 + (3 * J + 4 * e1 + 8 * κ0) ^ 2 * w ^ 2 := by
+        field_simp [hne_den, hne_J]; ring
       linarith
     have hfin : (J + e1) ^ 2 + 2 * ηδ ^ 2 + 2 * ηδ ^ 2 * (J / (3 * J + 4 * e1 + 8 * κ0)) =
         (J + e1) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * e1 + 8 * κ0)) := by
@@ -1231,10 +1272,14 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       (J + e1) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * e1 + 8 * κ0)) ≤
         (J + (h + δ)) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * (h + δ) + 8 * κ0)) := by
     by_cases hJ_zero : J = 0
-    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]; nlinarith
+    · subst hJ_zero; simp only [zero_div, add_zero, mul_one, zero_add]
+      nlinarith only [he1_nn, hph, hδ0, hp0]
     have hJ_pos : 0 < J := lt_of_le_of_ne hJ0 (Ne.symm hJ_zero)
     have hden1 : 0 < 3 * J + 4 * e1 + 8 * κ0 := by linarith
     have hden2 : 0 < 3 * J + 4 * (h + δ) + 8 * κ0 := by linarith
+    have hne1 : 3 * J + 4 * e1 + 8 * κ0 ≠ 0 := ne_of_gt hden1
+    have hne2 : 3 * J + 4 * (h + δ) + 8 * κ0 ≠ 0 := ne_of_gt hden2
+    have hne_h : h ≠ 0 := ne_of_gt hh_pos
     have hdiff :
         ((J + (h + δ)) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * (h + δ) + 8 * κ0))) -
           ((J + e1) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 * (1 + J / (3 * J + 4 * e1 + 8 * κ0))) =
@@ -1242,7 +1287,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
           ((2 * J + (h + δ) + e1) -
             8 * ((G / h ^ 2) * δ ^ 2) * J /
               ((3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0))) := by
-      field_simp [ne_of_gt hden1, ne_of_gt hden2, ne_of_gt hh_pos]; ring
+      field_simp [hne1, hne2, hne_h]; ring
     rw [← sub_nonneg, hdiff]
     refine mul_nonneg (by linarith) ?_
     rw [sub_nonneg, div_le_iff₀ (by positivity)]
@@ -1275,7 +1320,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
             ((3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0)) :=
           mul_le_mul_of_nonneg_right (by linarith) hprod_nn
   -- Step 3: Concavity in δ ∈ [0, h]
-  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith
+  have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith only [hph, hJ_lt, hJ0, hh_pos, hδ0]
   have hδ_ineq :
       (1 - h + δ) ^ 2 ≤
         (J + h + δ) ^ 2 + 2 * (G / h ^ 2) * δ ^ 2 +

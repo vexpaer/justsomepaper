@@ -727,7 +727,9 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     have hdiv_sq : (w / Real.sqrt 2) ^ 2 = w ^ 2 / 2 := by rw [div_pow, hsq2]
     have h2e : 2 * (w / Real.sqrt 2) * (3 * E / 2) = 3 * Real.sqrt 2 / 2 * E * w := by
       have hs2_ne : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
-      field_simp [hs2_ne]; linear_combination -3 * w * E * hsq2
+      have hdiv : w / Real.sqrt 2 = Real.sqrt 2 * (w / 2) := by
+        rw [div_eq_iff hs2_ne]; linear_combination -(w / 2) * hsq2
+      rw [hdiv]; ring
     have he1z : 2 * e1 * z ≤ 2 * e1 * J - (e1 / J) * w ^ 2 := by
       have hmul := mul_le_mul_of_nonneg_left hz_sharp (show 0 ≤ e1 by linarith)
       have : (e1 / J) * w ^ 2 = e1 * w ^ 2 / J := by ring
@@ -745,13 +747,19 @@ theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     have hcomp :
         -(1 / 2 + e1 / J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w ≤
           9 / 4 * E ^ 2 * (J / (J + 2 * e1)) := by
-      have h1 : 1 / 2 + e1 / J = (J + 2 * e1) / (2 * J) := by field_simp; ring
+      have h1 : 1 / 2 + e1 / J = (J + 2 * e1) / (2 * J) := by field_simp
       rw [h1]
       have hcs : 0 ≤ (2 * (J + 2 * e1) * w - 3 * Real.sqrt 2 * J * E) ^ 2 := sq_nonneg _
       have hcs' :
           0 ≤ 4 * (J + 2 * e1) ^ 2 * w ^ 2 - 12 * Real.sqrt 2 * J * E * (J + 2 * e1) * w +
-                18 * J ^ 2 * E ^ 2 := by nlinarith [hcs, hsq2]
-      rw [show -(J + 2 * e1) / (2 * J) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w =
+                18 * J ^ 2 * E ^ 2 := by
+        have hid :
+            4 * (J + 2 * e1) ^ 2 * w ^ 2 - 12 * Real.sqrt 2 * J * E * (J + 2 * e1) * w +
+              18 * J ^ 2 * E ^ 2 =
+            (2 * (J + 2 * e1) * w - 3 * Real.sqrt 2 * J * E) ^ 2 +
+              (18 - 9 * (Real.sqrt 2) ^ 2) * J ^ 2 * E ^ 2 := by ring
+        rw [hid, hsq2]; linarith only [hcs]
+      rw [show -((J + 2 * e1) / (2 * J)) * w ^ 2 + 3 * Real.sqrt 2 / 2 * E * w =
           3 * Real.sqrt 2 / 2 * E * w - (J + 2 * e1) / (2 * J) * w ^ 2 by ring,
         sub_le_iff_le_add]
       have hden2 : 0 < 8 * J * (J + 2 * e1) := by positivity
@@ -947,13 +955,19 @@ theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
     have hcomp :
         -(3 / 4 + e1 / J) * w ^ 2 + Real.sqrt 2 * E * w ≤
           2 * E ^ 2 * (J / (3 * J + 4 * e1)) := by
-      have h1 : 3 / 4 + e1 / J = (3 * J + 4 * e1) / (4 * J) := by field_simp; ring
+      have h1 : 3 / 4 + e1 / J = (3 * J + 4 * e1) / (4 * J) := by field_simp
       rw [h1]
       have hcs : 0 ≤ ((3 * J + 4 * e1) * w - 2 * Real.sqrt 2 * J * E) ^ 2 := sq_nonneg _
       have hcs' :
           0 ≤ (3 * J + 4 * e1) ^ 2 * w ^ 2 - 4 * Real.sqrt 2 * J * E * (3 * J + 4 * e1) * w +
-                8 * J ^ 2 * E ^ 2 := by nlinarith [hcs, hsq2]
-      rw [show -(3 * J + 4 * e1) / (4 * J) * w ^ 2 + Real.sqrt 2 * E * w =
+                8 * J ^ 2 * E ^ 2 := by
+        have hid :
+            (3 * J + 4 * e1) ^ 2 * w ^ 2 - 4 * Real.sqrt 2 * J * E * (3 * J + 4 * e1) * w +
+              8 * J ^ 2 * E ^ 2 =
+            ((3 * J + 4 * e1) * w - 2 * Real.sqrt 2 * J * E) ^ 2 +
+              (8 - 4 * (Real.sqrt 2) ^ 2) * J ^ 2 * E ^ 2 := by ring
+        rw [hid, hsq2]; linarith only [hcs]
+      rw [show -((3 * J + 4 * e1) / (4 * J)) * w ^ 2 + Real.sqrt 2 * E * w =
           Real.sqrt 2 * E * w - (3 * J + 4 * e1) / (4 * J) * w ^ 2 by ring,
         sub_le_iff_le_add]
       have hden2 : 0 < 4 * J * (3 * J + 4 * e1) := by positivity
@@ -1197,7 +1211,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
             ((3 * J + 4 * e1 + 8 * κ0) * w - 2 * Real.sqrt 2 * J * ηδ) ^ 2 +
               (8 - 4 * (Real.sqrt 2) ^ 2) * J ^ 2 * ηδ ^ 2 := by ring
         rw [hid, hsq2]; linarith only [hcs]
-      rw [show -(3 * J + 4 * e1 + 8 * κ0) / (4 * J) * w ^ 2 + Real.sqrt 2 * ηδ * w =
+      rw [show -((3 * J + 4 * e1 + 8 * κ0) / (4 * J)) * w ^ 2 + Real.sqrt 2 * ηδ * w =
           Real.sqrt 2 * ηδ * w - (3 * J + 4 * e1 + 8 * κ0) / (4 * J) * w ^ 2 by ring,
         sub_le_iff_le_add]
       have hden2 : 0 < 4 * J * (3 * J + 4 * e1 + 8 * κ0) := by positivity
@@ -1228,7 +1242,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
           ((2 * J + (h + δ) + e1) -
             8 * ((G / h ^ 2) * δ ^ 2) * J /
               ((3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0))) := by
-      field_simp; ring
+      field_simp [ne_of_gt hden1, ne_of_gt hden2, ne_of_gt hh_pos]; ring
     rw [← sub_nonneg, hdiff]
     refine mul_nonneg (by linarith) ?_
     rw [sub_nonneg, div_le_iff₀ (by positivity)]
@@ -1237,11 +1251,29 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
       nlinarith
     have hδ_le_e1 : 2 * δ ≤ e1 := by simp only [e1]; linarith
     have hδ_le_hd : 2 * δ ≤ h + δ := by linarith
+    have hGδ : (G / h ^ 2) * δ ^ 2 ≤ δ ^ 2 := mul_le_of_le_one_left (sq_nonneg δ) hG_le1
     have h1 : 64 * ((G / h ^ 2) * δ ^ 2) ≤
         (3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0) := by
-      have : (G / h ^ 2) * δ ^ 2 ≤ δ ^ 2 := by nlinarith
-      nlinarith
-    nlinarith
+      have ha : 8 * δ ≤ 3 * J + 4 * (h + δ) + 8 * κ0 := by linarith
+      have hb : 8 * δ ≤ 3 * J + 4 * e1 + 8 * κ0 := by linarith
+      have hab : (8 * δ) * (8 * δ) ≤
+          (3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0) :=
+        mul_le_mul ha hb (by linarith) (by linarith)
+      have hsq64 : (8 * δ) * (8 * δ) = 64 * δ ^ 2 := by ring
+      linarith only [hsq64, hGδ, hab]
+    have hprod_nn : 0 ≤ (3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0) := by
+      positivity
+    have h8_le : 8 * ((G / h ^ 2) * δ ^ 2) ≤ 64 * ((G / h ^ 2) * δ ^ 2) := by
+      have : 0 ≤ (G / h ^ 2) * δ ^ 2 := by positivity
+      linarith
+    calc 8 * ((G / h ^ 2) * δ ^ 2) * J
+        ≤ 64 * ((G / h ^ 2) * δ ^ 2) * J := mul_le_mul_of_nonneg_right h8_le hJ0
+      _ ≤ (3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0) * J :=
+          mul_le_mul_of_nonneg_right h1 hJ0
+      _ = J * ((3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0)) := by ring
+      _ ≤ (2 * J + (h + δ) + e1) *
+            ((3 * J + 4 * (h + δ) + 8 * κ0) * (3 * J + 4 * e1 + 8 * κ0)) :=
+          mul_le_mul_of_nonneg_right (by linarith) hprod_nn
   -- Step 3: Concavity in δ ∈ [0, h]
   have h1p_sq : (1 - h + δ) ^ 2 ≤ (1 - p) ^ 2 := by nlinarith
   have hδ_ineq :

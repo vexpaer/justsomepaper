@@ -45,7 +45,10 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
       refine Finset.sum_congr rfl fun f _ => ?_
       rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, zsmul_eq_mul, zsmul_eq_mul]
       ring
-    simp_rw [hpull]
+    trans (∑ σ : Equiv.Perm (Fin 5), ∑ f : Fin 5 → Q4,
+        (∏ i : Fin 5, z (f i)) * (∏ i : Fin 5, star (V (f i) i)) *
+          ((Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, V (f i) (σ i)))
+    · refine Finset.sum_congr rfl fun σ _ => hpull σ
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [← Finset.mul_sum]
@@ -75,7 +78,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         ext i j; simp [e]
       change Matrix.det (Matrix.of (fun i j : Fin 5 => V (f i) j)) =
         (Equiv.Perm.sign τ : ℤ) • Matrix.det (Matrix.of (fun i j : Fin 5 => V (e f i) j))
-      rw [hsub, Matrix.det_permute]
+      rw [hsub, Matrix.det_permute, zsmul_eq_mul]
     rw [hz, hv, hdet_perm]
     simp only [zsmul_eq_mul]
     have hsign_sq : ((Equiv.Perm.sign τ : ℤ) : ℂ) * ((Equiv.Perm.sign τ : ℤ) : ℂ) = 1 := by
@@ -108,7 +111,8 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         star (Matrix.det (fun i j : Fin 5 => V (f i) j)) := by
       have hdet_eq : Matrix.det (fun i j : Fin 5 => V (f i) j) =
           ∑ τ : Equiv.Perm (Fin 5), (Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, V (f i) (τ i) := by
-        rw [← Matrix.det_transpose (Matrix.of fun i j : Fin 5 => V (f i) j), Matrix.det_apply]
+        change (Matrix.of fun i j : Fin 5 => V (f i) j).det = _
+        rw [← Matrix.det_transpose, Matrix.det_apply]
         rfl
       rw [hdet_eq, star_sum]
       refine Finset.sum_congr rfl fun τ _ => ?_
@@ -171,6 +175,38 @@ lemma prod_one_add_X_coeffs (a : Fin 5 → ℂ) :
     norm_num
     ring
 
+private lemma swap_prod_coeff2 (M : Matrix (Fin 5) (Fin 5) ℂ)
+    (A : Matrix (Fin 5) (Fin 5) (Polynomial ℂ))
+    (hA : ∀ i j : Fin 5, A i j = if i = j then 1 + Polynomial.X * Polynomial.C (M i i)
+          else Polynomial.X * Polynomial.C (M i j))
+    (a b : Fin 5) (hne : a ≠ b) :
+    (∏ i : Fin 5, A ((Equiv.swap a b) i) i).coeff 2 = M b a * M a b := by
+  have hprod : ∏ i : Fin 5, A ((Equiv.swap a b) i) i =
+      (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) *
+      ∏ i ∈ (Finset.univ.erase a).erase b, (1 + Polynomial.X * Polynomial.C (M i i)) := by
+    rw [← Finset.mul_prod_erase Finset.univ (fun i : Fin 5 => A ((Equiv.swap a b) i) i) (Finset.mem_univ a)]
+    have hb_mem : b ∈ Finset.univ.erase a := Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ b⟩
+    rw [← Finset.mul_prod_erase (Finset.univ.erase a) (fun i : Fin 5 => A ((Equiv.swap a b) i) i) hb_mem, ← mul_assoc]
+    congr 1
+    · congr 1
+      · rw [Equiv.swap_apply_left, hA b a]; simp only [hne.symm, ↓reduceIte]
+      · rw [Equiv.swap_apply_right, hA a b]; simp only [hne, ↓reduceIte]
+    · refine Finset.prod_congr rfl fun i hi => ?_
+      have hib : i ≠ b := Finset.ne_of_mem_erase hi
+      have hia : i ≠ a := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hi)
+      rw [Equiv.swap_apply_of_ne_of_ne hia hib, hA i i]; simp only [↓reduceIte]
+  rw [hprod]
+  have hX2 : (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) =
+      Polynomial.X ^ 2 * Polynomial.C (M b a * M a b) := by
+    rw [map_mul]; ring
+  rw [hX2, mul_assoc, Polynomial.coeff_X_pow_mul']
+  simp only [le_refl, ↓reduceIte, Nat.sub_self, Polynomial.coeff_C_mul]
+  have hc0 : (∏ i ∈ (Finset.univ.erase a).erase b,
+      (1 + Polynomial.X * Polynomial.C (M i i))).coeff 0 = 1 := by
+    rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_prod]
+    refine Finset.prod_eq_one fun i _ => by simp
+  rw [hc0, mul_one]
+
 /-- Polynomial coefficients of `det(1 + X • M)` for a `5 × 5` matrix `M` at degrees 0, 1, 2. -/
 lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     let Q : Polynomial ℂ := Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j)))
@@ -232,7 +268,9 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
         rw [Finset.not_nonempty_iff_eq_empty] at hempty
         apply hσ; refine Equiv.ext fun i => ?_
         by_contra hi
-        have : i ∈ Finset.univ.filter (fun j : Fin 5 => σ j ≠ j) := by simp [hi]
+        simp only [Equiv.Perm.coe_one, id_eq] at hi
+        have : i ∈ Finset.univ.filter (fun j : Fin 5 => σ j ≠ j) :=
+          Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
         rw [hempty] at this; exact Finset.notMem_empty i this
       rw [hcoeff_zsmul, hcoeff_zero_of_moved σ 0 hpos, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
@@ -281,15 +319,15 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
           have ha : σ a ≠ a := (Finset.mem_filter.mp ha_mem).2
           have hb : σ b ≠ b := (Finset.mem_filter.mp hb_mem).2
           have hσa : σ a = b := by
-            have hmem : σ a ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) := by
-              simp [fun h => ha (σ.injective h)]
+            have hmem : σ a ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) :=
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun h => ha (σ.injective h)⟩
             rw [hset, Finset.mem_insert, Finset.mem_singleton] at hmem
             rcases hmem with h | h
             · exact absurd h ha
             · exact h
           have hσb : σ b = a := by
-            have hmem : σ b ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) := by
-              simp [fun h => hb (σ.injective h)]
+            have hmem : σ b ∈ Finset.univ.filter (fun i : Fin 5 => σ i ≠ i) :=
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun h => hb (σ.injective h)⟩
             rw [hset, Finset.mem_insert, Finset.mem_singleton] at hmem
             rcases hmem with h | h
             · exact h
@@ -332,31 +370,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
       rw [Equiv.Perm.sign_swap hne, hcoeff_zsmul]
       simp only [Units.val_neg, Units.val_one, neg_one_zsmul]
       congr 1
-      have hprod : ∏ i : Fin 5, A ((Equiv.swap a b) i) i =
-          (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) *
-          ∏ i ∈ (Finset.univ.erase a).erase b, (1 + Polynomial.X * Polynomial.C (M i i)) := by
-        rw [← Finset.mul_prod_erase Finset.univ (fun i : Fin 5 => A ((Equiv.swap a b) i) i) (Finset.mem_univ a)]
-        have hb_mem : b ∈ Finset.univ.erase a := Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ b⟩
-        rw [← Finset.mul_prod_erase (Finset.univ.erase a) (fun i : Fin 5 => A ((Equiv.swap a b) i) i) hb_mem, ← mul_assoc]
-        congr 1
-        · congr 1
-          · rw [hterm_entry (Equiv.swap a b) a]; simp [hne.symm]
-          · rw [hterm_entry (Equiv.swap a b) b]; simp [hne]
-        · refine Finset.prod_congr rfl fun i hi => ?_
-          have hib : i ≠ b := Finset.ne_of_mem_erase hi
-          have hia : i ≠ a := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hi)
-          rw [hterm_entry (Equiv.swap a b) i, Equiv.swap_apply_of_ne_of_ne hia hib]; simp
-      rw [hprod]
-      have hX2 : (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) =
-          Polynomial.X ^ 2 * Polynomial.C (M b a * M a b) := by
-        rw [map_mul]; ring
-      rw [hX2, mul_assoc, Polynomial.coeff_X_pow_mul']
-      simp only [le_refl, ↓reduceIte, Nat.sub_self, Polynomial.coeff_C_mul]
-      have hc0 : (∏ i ∈ (Finset.univ.erase a).erase b,
-          (1 + Polynomial.X * Polynomial.C (M i i))).coeff 0 = 1 := by
-        rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_prod]
-        refine Finset.prod_eq_one fun i _ => by simp
-      rw [hc0, mul_one]
+      exact swap_prod_coeff2 M A (fun i j => by by_cases h : i = j <;> simp [A, h]) a b hne
     rw [hsum_coeff2, hone_prod, Finset.sum_image hswap_inj]
     have hswaps_sum : ∑ p ∈ Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 < p.2),
         ((Equiv.Perm.sign (Equiv.swap p.1 p.2) : ℤ) •

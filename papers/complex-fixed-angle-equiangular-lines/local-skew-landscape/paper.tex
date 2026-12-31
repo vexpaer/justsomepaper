@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The Local Skew Landscape and Exact Rank Cost of Unequal-Skew Complex Clusters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed $4<t<t_0=4.489308251\ldots$, the normalized skew magnitude of the triangle--apex cluster is a nondegenerate strict local maximum. All sufficiently close lower squared-skew levels are smooth circles of admissible four-point shapes, generically fully asymmetric. Thus the sharp-coefficient matched-pair locus is a regular three-dimensional family at every such angle, strengthening the earlier existence argument and single-angle regular certificate. We also characterize the exact minimum rank of the real common-channel core for unequal skews: four instead of three. Every sufficiently nearby pair, including an open four-parameter family of unequal-skew shapes, is jointly realizable in exact equiangular systems, with limiting ratio $2$ for unequal skews in this construction. We certify four such finite systems at $t=17/4$. This is not a global obstruction to optimal unequal-skew mixtures.
+\end{abstract}
+\section{A nondegenerate skew maximum}
+Use the earlier common-channel and continuously mixed cluster papers. Write $A=R+iY$, $A_{ii}=t$, $|1+A_{ij}|=1$, $Ap=0$ for a positive real kernel $p$, and $R=XX^T$ with $X$ real of column rank three. Write $A=X(I+iK)X^T$, with $K$ skew, eigenvalues $0,\pm i\kappa$, $0<\kappa<1$. In the triangle--apex base let
+\[
+ a=(t-12/t)/2,\quad y=\sqrt{a(2-a)},\quad b=6/t,\quad p=(1,1,1,b)^T.
+\]
+The triangle real entries are $-a$, and oriented imaginary entries $Y_{12}=Y_{23}=y$, $Y_{13}=-y$; all apex edges are $-2$. The previous chart fixes $p_4=b$, uses free $p_2,p_3$, and solves $Rp=0$ and the first three components of $Yp=0$ for $p_1$ and six phases. Its Jacobian determinant is $864y^3/t^3>0$. Thus it is an analytic neighborhood of the apex shape.
+\begin{theorem}
+For every fixed $4<t<t_0$, the function $\kappa^2$ on this chart has a nondegenerate strict local maximum at the triangle--apex point. For every sufficiently small $\epsilon>0$, the local level $\kappa^2=\kappa_0^2-\epsilon$ is a regular embedded circle on which all but finitely many shapes have four distinct kernel weights and all six edges nonreal. Pairs of different such shapes with the same level can be jointly realized at coefficient $8/3$. In particular the regular three-dimensional equal-skew mixed-pair locus exists throughout the angle interval.
+\end{theorem}
+\begin{proof}
+Permuting the triangle labels, together with conjugation for odd permutations, fixes the apex, preserves the chart and $\kappa^2$. The tangent representation is the standard plane $dp_1+dp_2+dp_3=0$. It has no invariant linear functional, and its invariant symmetric forms are scalar multiples of its Euclidean metric. Thus the gradient vanishes, and one nonzero tangent determines the Hessian sign.
+Take the path $p_2=1+u,p_3=1-u$. In phase order $(12,13,23,14,24,34)$ the first derivative is $(f,f,0,2g,-g,-g)$ with
+\[
+ f=\frac{3(t^2-4)}{2ty},\qquad
+ g=-\frac{(t+2)(2t^3-9t^2-18t+72)}{12ty}.
+\]
+Here $p'=(0,1,-1,0)^T$. Put $R_3,Y_3$ for the leading three-by-three blocks, and $v=((Y_3)_{23},-(Y_3)_{13},(Y_3)_{12})^T$. The normalized squared skew is $v^TR_3v/\det R_3$. For completeness the exact differentiation procedure is as follows. For every edge $e$, write $c_e=\cos\phi_e$, $s_e=\sin\phi_e$, $d_e=\phi'_e$. Then $R'_e=-s_ed_e$, $Y'_e=c_ed_e$, and the inhomogeneous second derivatives are $-c_ed_e^2,-s_ed_e^2$. The second-derivative unknowns $(\phi'',p_1'')$ solve the same seven-dimensional Jacobian system with right-hand side the negative of the inhomogeneous matrix products with $p$ plus $2(R'p',Y'p')$ (first three imaginary entries). Differentiating the displayed skew quotient, substituting that solution and simplifying gives
+\[
+ \left.\frac{d^2\kappa^2}{du^2}\right|_0
+ =\frac{2t P(t)}{27(t-2)^3(t+2)(t^2-12)},\quad
+ P(t)=4t^7-36t^6-39t^5+696t^4+288t^3-5328t^2-1296t+15552.
+\]
+The included symbolic verifier solves the Jacobian system, checks its residual exactly, and independently recomputes this derivative. The eight Bernstein coefficients of $P(4+x/2)$ on $0\le x\le1$ are
+\[
+ -128,\ -5064/7,\ -10252/7,\ -82932/35,\ -483813/140,\ -151683/32,\ -6237,\ -31833/4.
+\]
+All are negative, and the denominator is positive; hence the Hessian is negative definite. By the Morse lemma the sufficiently close lower levels are circles with nonvanishing gradient. Each triangle weight difference and each initially real apex imaginary entry has a nonzero linear term (from the two preceding tangent columns, with $g>0$). The other edges and apex/triangle weight differences are already nonzero. Restriction of any relevant analytic equality to a regular small circle is not identically zero: along a direction with nonzero linear coefficient it stays nonzero for small radius. Its isolated zeros on the compact analytic circle are finite. Removing these and permutation/conjugation coincidences gives the asserted shapes and genuine mixed pairs. The equal-skew equation between two regular chart points has nonzero differential, giving a smooth three-dimensional pair locus. Joint realization follows from the previous matched common-channel theorem and strictness of its real core near the apex.
+\end{proof}
+\section{Exact rank cost of unequal skews in the real common channel}
+Let $A=X(I+iK)X^T$ and $\widehat A=\widehat X(I+i\widehat K)\widehat X^T$ be two locally admissible rank-three clusters with positive real kernels, and $\kappa,\widehat\kappa\in(0,1)$ their normalized skews.
+\begin{theorem}
+The least rank of a positive semidefinite block with diagonal $A,\overline{\widehat A}$ and arbitrary real cross is three if $\kappa=\widehat\kappa$, and four otherwise. If the shapes are sufficiently near the apex at any $4<t<t_0$, the minimizing real cross also satisfies the strict real-core test and yields an exact equiangular system of $8Lq$ lines in rank at most $sL(q-1)+8L$, where $s=3$ or $4$ respectively. Fixed sufficiently large Walsh order $L$ and arbitrary sufficiently large Sylvester deleted-core orders $q$ are allowed.
+\end{theorem}
+\begin{proof}
+For a positive block the cross kills the local kernels, so restrict to the three-dimensional real supports and normalize. If rank is three, its Schur complement is zero: $I+iK=D(I-i\widehat K)^{-1}D^T$ for a real invertible $D$. The normalized imaginary spectrum (equivalently the spectrum of $(\Re M)^{-1}\Im M$) is invariant under real invertible congruence. Since $(I-i\widehat K)^{-1}=(I+i\widehat K)(I+\widehat K^2)^{-1}$, this forces equal skew magnitudes. Conversely, align oriented axial unit vectors $a,b$ by a proper rotation $Q$ with $Qb=a$. Take $P=aa^T$ and
+\[
+ \rho^2=1-\kappa\widehat\kappa-|\kappa-\widehat\kappa|,\qquad
+ C=X[\rho(I-P)-P]Q\widehat X^T.
+\]
+The axis block has rank one. In the two circular eigenmodes of the aligned skew plane the normalized block has positive diagonal $(1\pm\kappa,1\mp\widehat\kappa)$ and real cross $\rho$. Its determinants are the two products $(1\pm\kappa)(1\mp\widehat\kappa)$ minus their minimum $\rho^2$. Both are nonnegative, one zero; the other is $2|\kappa-\widehat\kappa|$. Thus the rank is exactly $3$ or $4$ as claimed. In particular no rank-three common real channel can hide unequal skews.
+Near the apex the cross is continuous, reduces to the prior reflected-axis common cross at equal base, and the real leading block
+\[
+ H_{\rm r}=\begin{pmatrix}R&-C^{\circ2}/2\\-(C^{\circ2})^T/2&\widehat R\end{pmatrix}
+\]
+has strict positive compression to $\one_8^\perp$, by the previously proved apex criterion. Use the normalized regular Walsh macro convolution $U$ of order $L$, set $B=U\otimes C$, and choose the deleted normalized Sylvester Hadamard core of order $q=h-1$. The cross is
+$J_q\otimes\sqrt{1-B^{\circ2}/h}+iH_0\otimes B/\sqrt h$ (entrywise square root). Same-side blocks are as in the common-channel proof, with phase $\exp(i\gamma Y)$ between distinct macro labels, $\gamma=-1/[q(L-1)]$, and the opposite skew on the conjugated side. All off-diagonal moduli are exactly one and all diagonals $1+t$. The nonconstant-core sector has precisely $L(q-1)$ copies, up to orthogonal changes of coordinates and multiplication by $i$ on one side, of the positive block just proved; its rank is $sL(q-1)$.
+On constant-core macro constants the linear phase cancels local skew, the growing common term is $qLJ_8$ and the bounded real part tends to $H_{\rm r}$. Positivity follows from its strict compression. On macro contrasts all even cross powers vanish exactly, while the $O(h^{-1/2})$ imaginary cross kills the local kernels. The small linear same-side correction kills those kernels too and is $O(1/L)$. The quadratic kernel compression $q\gamma^2 p^T Y^{\circ2}p/(2\|p\|^2)>0$ dominates the $O_L(q^{-2})$ Schur loss (and likewise on the other side); both skews are nonzero near the apex. Thus this sector is positive for fixed large $L$ and large $q$, of rank at most $8L$. As in the preceding proof the full Gram minus its all-one matrix has bounded norm for fixed $L$, so the residual local limits are the two prescribed shapes. This gives the asserted exact rank and angle.
+\end{proof}
+In particular, the two chart disks give an open four-parameter family of independently chosen pairs with unequal skew; the rank bound yields limiting $8/4=2$ on that open set. This is an exact cost of the specified real-channel construction, not a bound on every equiangular realization.
+
+\clearpage
+\section{Exact example at $t=17/4$}
+Choose $(p_2,p_3)=(1.001,1.002)$ and $(\widehat p_2,\widehat p_3)=(1.003,1.006)$, common $p_4=24/17$. The fourteen-variable two-chart rational interval certificate has contraction norm $<1.704\cdot10^{-8}$ and residual $<3.876\cdot10^{-14}$ on radius $10^{-9}$. Both local kernels are fully distinct, all twelve skew edges nonzero. Their squared skews lie in the respective disjoint intervals $[.111761796561,.111761797374]$, $[.111700623260,.111700624104]$. The seven strict real-core squared Cholesky pivots exceed $12.90,7.79,6.74,7.37,5.37,5.04,4.95$. For fixed $L=4$ and $h=16,32,64,128$ a directed finite-core check verifies 192 positive pivots (minimum $>.0012$). Thus 480, 992, 2016, 4064 lines at overlap $4/21$ occur in dimensions at most 256, 512, 1024, 2048 respectively. The two Cholesky factorizations of the leading real blocks and $0<\kappa^2,\widehat\kappa^2<1$ ensure admissibility. The finite-core test independently forms the complex constant sector in each Walsh sign and verifies positive realification with directed interval Cholesky, including the exact $\sin$ and $\cos$ Taylor remainders. A summary of the four finite systems is
+\[
+\begin{array}{c|r|r|c}
+h&\text{lines}&\text{rank upper bound}&\text{smallest contrast pivot (lower bound)}\\\hline
+16&480&256&0.01020\\
+32&992&512&0.00494\\
+64&2016&1024&0.00243\\
+128&4064&2048&0.00120
+\end{array}
+\]
+No numerical solver dependency is required to replay the certificate. The algebraic rank test checks the determinant and rank formula at 961 rational skew pairs, totaling 4,805 exact supporting assertions. The symbolic Hessian verifier uses exact algebra and the displayed Bernstein coefficients.
+\paragraph{Scope.} Earlier local charts, regular Walsh convolution, and equal-skew pair construction are credited. The new claims are the strict nondegenerate skew maximum with regular levels for every angle in the interval, and the exact unequal-skew rank cost and actual jointly realized open pairs. Balla (arXiv:2110.15842) and Jiang--Tidor--Yao--Zhang--Zhao provide fixed-angle background. Priority provisional, AI assistance, no Lean or external review. Unrestricted mixed-type optimality and integer extremal cardinalities remain open.
+\end{document}

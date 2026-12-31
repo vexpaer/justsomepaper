@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "The Local Skew Landscape and Exact Rank Cost of Unequal-Skew Complex Clusters"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+    affiliation: South China University of Technology
+date-released: 2026-12-31
+message: "Please cite the manuscript and fixed repository commit."

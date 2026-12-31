@@ -114,3 +114,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased continuously mixed asymmetric clusters (2026-12-31)
 [Priority](continuously-mixed-asymmetric-clusters/PRIORITY.md). Continuous matched distinct pairs at every angle in the prior strict interval and an exact regular three-parameter mixed family. Prior common-channel and isolated mixed angles credited; provisional priority.
+
+## Unreleased local skew landscape (2026-12-31)
+[Priority](local-skew-landscape/PRIORITY.md). New uniform strict local Hessian and exact unequal-skew real-channel rank cost; standard tools and earlier matched pairs credited, priority provisional.

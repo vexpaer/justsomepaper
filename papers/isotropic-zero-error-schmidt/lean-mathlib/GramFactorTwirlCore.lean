@@ -318,7 +318,7 @@ private lemma cliffC_conj_pauli1_00 : cliffC * pauli1 0 0 * cliffCᴴ = pauli1 0
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
       invSqrt2C_conj]
-     ring_nf; simp [invSqrt2C_sq]; ring)
+     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1 0 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -326,7 +326,7 @@ private lemma cliffC_conj_pauli1_01 : cliffC * pauli1 0 1 * cliffCᴴ = pauli1 1
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, sum_zmod2, cliffC, pauli1, pauli1Q,
       invSqrt2C_conj, h11]
-     ring_nf; first | done | (simp [invSqrt2C_sq]; ring))
+     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.I • pauli1 1 1 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -334,7 +334,7 @@ private lemma cliffC_conj_pauli1_10 : cliffC * pauli1 1 0 * cliffCᴴ = Complex.
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
       sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
-     ring_nf; first | done | (simp [invSqrt2C_sq]; ring))
+     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Complex.I) • pauli1 0 1 := by
   have h11 : (1 : ZMod 2) + 1 = 0 := by decide
@@ -342,7 +342,7 @@ private lemma cliffC_conj_pauli1_11 : cliffC * pauli1 1 1 * cliffCᴴ = (-Comple
   rcases zmod2_eq_zero_or_one a with rfl | rfl <;> rcases zmod2_eq_zero_or_one b with rfl | rfl <;>
     (simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul,
       sum_zmod2, cliffC, pauli1, pauli1Q, invSqrt2C_conj, h11]
-     ring_nf; first | done | (simp [invSqrt2C_sq]; ring))
+     first | done | ring | (ring_nf; simp [invSqrt2C_sq]; first | done | ring))
 
 private lemma pureState_vecOfMat_smul_unit (c : ℂ) (hc : c * star c = 1)
     (M : Matrix (ZMod 2) (ZMod 2) ℂ) :
@@ -486,6 +486,7 @@ private lemma singleQubitTwirl_step1_aux
   simp_rw [hdist]
   exact sum_comm_2x2 (fun r s u v => K p r * (bellProj1 u v r s * bellProj1 u v a b) * Kᴴ s q)
 
+set_option maxHeartbeats 600000 in
 private lemma singleQubitTwirl_entry (p q a b : ZMod 2 × ZMod 2) :
     ((1 / 12 : ℚ) : ℂ) * ∑ g : Fin 3 × ZMod 2 × ZMod 2,
       (unitary12 g p.1 a.1 * star (unitary12 g p.2 a.2)) *
@@ -1105,7 +1106,9 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
     split_ifs with h
     · rw [h]; push_cast; ring
     · simp
-  simp only [hite, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+  rw [Finset.sum_congr rfl (fun T _ => hite T)]
+  rw [Finset.sum_ite_eq]
+  exact if_pos (Finset.mem_univ _)
 
 /-- Master Gram-factor mixture theorem: any nonnegative mixture of normalized
 rank-5 real Gram factors `P_j = X_j X_jᵀ` whose weighted Walsh moments match

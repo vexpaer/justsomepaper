@@ -883,12 +883,16 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
     have hsq : (R * spinFlip3 S).trace.re ≤ (z * Real.sqrt r + t) ^ 2 := by
       have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hrt 2
       rwa [Real.sq_sqrt hSF_nn] at h
-    have h2zt : 2 * z * Real.sqrt r * t ≤ r * z ^ 2 + t ^ 2 := by
-      have h := sq_nonneg (z * Real.sqrt r - t)
-      have hr2 : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr
-      nlinarith
-    have hr2 : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr
-    nlinarith
+    have halg : ∀ (sf r0 z0 tv : ℝ), 0 ≤ r0 → sf ≤ (z0 * Real.sqrt r0 + tv) ^ 2 →
+        sf ≤ 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 := by
+      intro sf r0 z0 tv hr0 hle
+      have hr2 : Real.sqrt r0 ^ 2 = r0 := Real.sq_sqrt hr0
+      have h2 := sq_nonneg (z0 * Real.sqrt r0 - tv)
+      have heq : 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 - (z0 * Real.sqrt r0 + tv) ^ 2 =
+          (z0 * Real.sqrt r0 - tv) ^ 2 := by
+        rw [← hr2]; ring
+      linarith
+    exact halg (R * spinFlip3 S).trace.re r z t hr hsq
   rw [htrRS] at hC
   have hfinal : ∀ (b e r0 s0 z0 tv sf : ℝ), 0 ≤ b - 1 →
       sf ≤ 2 * r0 * z0 ^ 2 + 2 * tv ^ 2 →

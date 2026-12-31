@@ -56,9 +56,25 @@ private lemma sbc_hsNormSq_smul (ζ : ℂ) (X : M4) (hζ : ‖ζ‖ = 1) :
 private lemma sbc_p_bell_smul (ζ : ℂ) (X : M4) (hζ : ‖ζ‖ = 1) (k : ℕ) :
     p_bell k (ζ • X) = p_bell k X := by
   unfold p_bell A_sec
-  congr 1
+  apply congrArg (· / 16)
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [Matrix.mul_smul (pauli4 w) ζ X, Matrix.trace_smul, smul_eq_mul, norm_mul, hζ, one_mul]
+
+private lemma sbc_pauli4_parseval (L : M4) :
+    ∑ w : W4, ‖(pauli4 w * L).trace‖ ^ 2 = 16 * hsNormSq L := by
+  have hpart : (Finset.univ : Finset W4) =
+      (Finset.range 5).biUnion (fun j => Finset.univ.filter (fun w : W4 => pauliWeight w = j)) := by
+    ext w
+    simp only [Finset.mem_univ, Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter, true_and, true_iff]
+    exact ⟨pauliWeight w, by
+      unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp)), rfl⟩
+  rw [hpart, Finset.sum_biUnion]
+  · exact (pauli4_orthonormal_and_parseval L).2.2.1
+  · intro a _ b _ hab
+    dsimp only [Function.onFun]
+    rw [Finset.disjoint_left]; intro w ha hb
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
+    exact hab (ha.symm.trans hb)
 
 /-- **Pure-state Bell-statistic perturbation bound (Section 3)**:
 For any unit-Frobenius matrix `X` (`hsNormSq X = 1`), any rank-5 orthogonal projector `P` with
@@ -123,24 +139,9 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
   have hsum_p : ∀ L : M4, ∑ k : Fin 5, p_bell k L = hsNormSq L := by
     intro L
     unfold p_bell
-    rw [← Finset.sum_div]
-    have hparseval := (pauli4_orthonormal_and_parseval L).2.2
-    have h5 : ∑ k : Fin 5, A_sec k L = ∑ w : W4, ‖(pauli4 w * L).trace‖ ^ 2 := by
-      have : ∑ k : Fin 5, A_sec k L = ∑ k ∈ Finset.range 5, A_sec k L :=
-        Fin.sum_univ_eq_sum_range (fun k => A_sec k L) 5
-      rw [this]
-      unfold A_sec
-      rw [← Finset.sum_biUnion]
-      · refine Finset.sum_congr ?_ fun _ _ => rfl
-        ext w; simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact ⟨fun _ => trivial, fun _ => ⟨pauliWeight w, by
-          unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp)), rfl⟩⟩
-      · intro a _ b _ hab
-        dsimp only [Function.onFun]
-        rw [Finset.disjoint_left]; intro w ha hb
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
-        exact hab (ha.symm.trans hb)
-    rw [h5, hparseval]; ring
+    rw [← Finset.sum_div, Fin.sum_univ_eq_sum_range (fun k => A_sec k L) 5,
+      (pauli4_orthonormal_and_parseval L).2.2.1]
+    ring
   let ctilde : Fin 5 → ℝ := fun k => c k - (m + R / 2)
   have hct_le : ∀ k : Fin 5, |ctilde k| ≤ R / 2 := fun k => by
     rw [abs_le]; have := hc k; dsimp only [ctilde]; constructor <;> linarith
@@ -148,7 +149,14 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       ∑ k : Fin 5, ctilde k * (p_bell k u - p_bell k v) := by
     have h0 : ∑ k : Fin 5, (p_bell k u - p_bell k v) = 0 := by
       rw [Finset.sum_sub_distrib, hsum_p u, hsum_p v, hu_norm, hv_norm, sub_self]
-    simp_rw [hp_v, ctilde, sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, h0, mul_zero, sub_zero]
+    have h1 : ∑ k : Fin 5, c k * (p_bell k u - p_bell k X) =
+        ∑ k : Fin 5, c k * (p_bell k u - p_bell k v) :=
+      Finset.sum_congr rfl fun k _ => by rw [hp_v k]
+    rw [h1]
+    have h2 : ∑ k : Fin 5, ctilde k * (p_bell k u - p_bell k v) =
+        ∑ k : Fin 5, (c k * (p_bell k u - p_bell k v) - (m + R / 2) * (p_bell k u - p_bell k v)) :=
+      Finset.sum_congr rfl fun k _ => by dsimp only [ctilde]; ring
+    rw [h2, Finset.sum_sub_distrib, ← Finset.mul_sum, h0, mul_zero, sub_zero]
   rw [hshift]
   let α : W4 → ℂ := fun w => (pauli4 w * u).trace / 4
   let β : W4 → ℂ := fun w => (pauli4 w * v).trace / 4
@@ -167,10 +175,10 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       have : star (star (α w) * β w) = star (β w) * α w := by simp [mul_comm]
       rw [← this, Complex.sub_re, Complex.star_def, Complex.conj_re, sub_self]
     linarith
+  have hpw : ∀ w : W4, pauliWeight w < 5 := fun w => by
+    unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))
   have hpauli_sum : ∑ k : Fin 5, ctilde k * (p_bell k u - p_bell k v) =
-      ∑ w : W4, ctilde ⟨pauliWeight w, by
-        unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))⟩ *
-        (‖α w‖ ^ 2 - ‖β w‖ ^ 2) := by
+      ∑ w : W4, ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2) := by
     have h1 : ∀ k : Fin 5, ctilde k * (p_bell k u - p_bell k v) =
         ∑ w ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = k.1),
           ctilde k * (‖α w‖ ^ 2 - ‖β w‖ ^ 2) := by
@@ -179,33 +187,31 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       rw [← sub_div, ← Finset.sum_sub_distrib, Finset.sum_div, Finset.mul_sum]
       refine Finset.sum_congr rfl fun w _ => ?_
       dsimp only [α, β]
-      rw [norm_div, norm_div, div_pow, div_pow]
-      norm_num; ring
+      have h4 : ‖(4 : ℂ)‖ = 4 := by norm_num
+      rw [norm_div, norm_div, h4, div_pow, div_pow]
+      ring
     simp_rw [h1]
     have h2 : ∑ k : Fin 5, ∑ w ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = k.1),
         ctilde k * (‖α w‖ ^ 2 - ‖β w‖ ^ 2) =
         ∑ k : Fin 5, ∑ w ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = k.1),
-          ctilde ⟨pauliWeight w, by
-            unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))⟩ *
-            (‖α w‖ ^ 2 - ‖β w‖ ^ 2) := by
+          ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2) := by
       refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun w hw => ?_
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
       congr 2; exact Fin.ext hw.symm
     rw [h2, ← Finset.sum_biUnion]
     · refine Finset.sum_congr ?_ fun _ _ => rfl
       ext w; simp only [Finset.mem_biUnion, Finset.mem_univ, Finset.mem_filter, true_and, iff_true]
-      exact ⟨⟨pauliWeight w, by
-        unfold pauliWeight; exact Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))⟩, rfl⟩
+      exact ⟨⟨pauliWeight w, hpw w⟩, rfl⟩
     · intro a _ b _ hab
       dsimp only [Function.onFun]
       rw [Finset.disjoint_left]; intro w ha hb
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
       exact hab (Fin.ext (ha.symm.trans hb))
   rw [hpauli_sum]
-  have hsum_abs : |∑ w : W4, ctilde ⟨pauliWeight w, _⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)| ≤
+  have hsum_abs : |∑ w : W4, ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)| ≤
       (R / 2) * ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ := by
-    calc |∑ w : W4, ctilde ⟨pauliWeight w, _⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)|
-        ≤ ∑ w : W4, |ctilde ⟨pauliWeight w, _⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)| := Finset.abs_sum_le_sum_abs _ _
+    calc |∑ w : W4, ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)|
+        ≤ ∑ w : W4, |ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)| := Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ w : W4, (R / 2) * (‖α w - β w‖ * ‖α w + β w‖) := by
             refine Finset.sum_le_sum fun w _ => ?_
             rw [abs_mul, hdiff_w w]
@@ -219,29 +225,27 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       (∑ w : W4, ‖α w - β w‖ ^ 2) * (∑ w : W4, ‖α w + β w‖ ^ 2) :=
     Finset.sum_mul_sq_le_sq_mul_sq _ _ _
   have hnorm_sub : ∑ w : W4, ‖α w - β w‖ ^ 2 = hsNormSq (u - v) := by
-    have h1 := (pauli4_orthonormal_and_parseval (u - v)).2.2
+    have h4 : ‖(4 : ℂ)‖ = 4 := by norm_num
     have h2 : ∀ w : W4, ‖α w - β w‖ ^ 2 = ‖(pauli4 w * (u - v)).trace‖ ^ 2 / 16 := fun w => by
       dsimp only [α, β]
-      rw [Matrix.mul_sub, Matrix.trace_sub, ← sub_div, norm_div, div_pow]; norm_num
-    simp_rw [h2, ← Finset.sum_div, h1]; ring
+      rw [Matrix.mul_sub, Matrix.trace_sub, ← sub_div, norm_div, h4, div_pow]; ring
+    simp_rw [h2, ← Finset.sum_div, sbc_pauli4_parseval (u - v)]; ring
   have hnorm_add : ∑ w : W4, ‖α w + β w‖ ^ 2 = hsNormSq (u + v) := by
-    have h1 := (pauli4_orthonormal_and_parseval (u + v)).2.2
+    have h4 : ‖(4 : ℂ)‖ = 4 := by norm_num
     have h2 : ∀ w : W4, ‖α w + β w‖ ^ 2 = ‖(pauli4 w * (u + v)).trace‖ ^ 2 / 16 := fun w => by
       dsimp only [α, β]
-      rw [Matrix.mul_add, Matrix.trace_add, ← add_div, norm_div, div_pow]; norm_num
-    simp_rw [h2, ← Finset.sum_div, h1]; ring
+      rw [Matrix.mul_add, Matrix.trace_add, ← add_div, norm_div, h4, div_pow]; ring
+    simp_rw [h2, ← Finset.sum_div, sbc_pauli4_parseval (u + v)]; ring
   have hsub_val : hsNormSq (u - v) = 2 - 2 * (‖X.trace‖ / Real.sqrt 5) := by
-    have h1 : (hsNormSq (u - v) : ℂ) = hsInner (u - v) (u - v) := by
-      unfold hsInner hsNormSq; rw [Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun x _ => ?_; rw [Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun y _ => by rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+    have h1 : (hsNormSq (u - v) : ℂ) = hsInner (u - v) (u - v) := (sbc_hsInner_self (u - v)).symm
     have hexp : hsInner (u - v) (u - v) =
         hsInner u u + hsInner v v - hsInner u v - star (hsInner u v) := by
       unfold hsInner
       simp only [Matrix.sub_apply, star_sub, sub_mul, mul_sub, Finset.sum_sub_distrib,
         Finset.sum_add_distrib, star_sum, star_mul, star_star]
       ring
-    rw [hexp, hζ_inner] at h1
+    have huv : hsInner u v = ((‖X.trace‖ / Real.sqrt 5 : ℝ) : ℂ) := hζ_inner
+    rw [hexp, huv] at h1
     have hre := congrArg Complex.re h1
     have huu : (hsInner u u).re = 1 := by
       have : hsInner u u = (hsNormSq u : ℂ) := sbc_hsInner_self u
@@ -253,17 +257,15 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       huu, hvv] at hre
     linarith
   have hadd_val : hsNormSq (u + v) = 2 + 2 * (‖X.trace‖ / Real.sqrt 5) := by
-    have h1 : (hsNormSq (u + v) : ℂ) = hsInner (u + v) (u + v) := by
-      unfold hsInner hsNormSq; rw [Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun x _ => ?_; rw [Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun y _ => by rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+    have h1 : (hsNormSq (u + v) : ℂ) = hsInner (u + v) (u + v) := (sbc_hsInner_self (u + v)).symm
     have hexp : hsInner (u + v) (u + v) =
         hsInner u u + hsInner v v + hsInner u v + star (hsInner u v) := by
       unfold hsInner
       simp only [Matrix.add_apply, star_add, add_mul, mul_add, Finset.sum_add_distrib,
         star_sum, star_mul, star_star]
       ring
-    rw [hexp, hζ_inner] at h1
+    have huv : hsInner u v = ((‖X.trace‖ / Real.sqrt 5 : ℝ) : ℂ) := hζ_inner
+    rw [hexp, huv] at h1
     have hre := congrArg Complex.re h1
     have huu : (hsInner u u).re = 1 := by
       have : hsInner u u = (hsNormSq u : ℂ) := sbc_hsInner_self u
@@ -288,8 +290,10 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
       nlinarith
     have hsq : (∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖) ^ 2 ≤ (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hnn]; linarith
+    have hsum_nn : 0 ≤ ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ :=
+      Finset.sum_nonneg fun _ _ => by positivity
     nlinarith [Real.sqrt_nonneg (1 - ‖X.trace‖ ^ 2 / 5)]
-  calc |∑ w : W4, ctilde ⟨pauliWeight w, _⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)|
+  calc |∑ w : W4, ctilde ⟨pauliWeight w, hpw w⟩ * (‖α w‖ ^ 2 - ‖β w‖ ^ 2)|
       ≤ (R / 2) * ∑ w : W4, ‖α w - β w‖ * ‖α w + β w‖ := hsum_abs
     _ ≤ (R / 2) * (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) :=
         mul_le_mul_of_nonneg_left hsum_le (by linarith)

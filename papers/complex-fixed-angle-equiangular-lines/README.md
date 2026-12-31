@@ -86,3 +86,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: entire alternating complex diamond branch (2026-12-31)
 [New manuscript](alternating-complex-diamond-realization/). Single rotational Walsh channels replace scalar weighted planar moments by block orthogonality, giving every nonuniform complex alternating diamond with 4<t<1+√17 and recovering the old real endpoint. Exact global asymptotically optimal realization, 1,538 new exact checks; 7,309,768 cumulative across twenty-eight manuscripts. O/91 retained; no Lean/release. General complex clusters remain open.
+
+## Unreleased continuation: single-transposition nonuniform complex branch (2026-12-31)
+[New manuscript](single-transposition-complex-realization/). Third nonuniform complex four-point branch: single transposition, five nonreal edges, exact rational rotational criterion for 4<t<t*=4.409985574..., endpoint not claimed. 29,000 new exact independent checks; 7,338,768 cumulative across twenty-nine manuscripts. O/91 retained, no Lean/release.

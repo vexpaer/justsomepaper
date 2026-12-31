@@ -103,3 +103,6 @@ O/91 provisional retained (23/24/18/15/6/5), same parent. [Audit](regular-weight
 
 ## Reassessment after alternating complex diamond realization (2026-12-31)
 [Audit](alternating-complex-diamond-realization/AUDIT.md): new full continuous complex diamond branch and less restrictive weighted criterion; parent provisional O/91 (23/24/18/15/6/5) retained without extra points or new O admission. General complex realization and exact integer cardinality remain open; no Lean/release.
+
+## Reassessment after single-transposition complex realization (2026-12-31)
+[Audit](single-transposition-complex-realization/AUDIT.md): Third nonuniform complex four-point branch: single transposition, five nonreal edges, exact rational rotational criterion for 4<t<t*=4.409985574..., endpoint not claimed. 29,000 new exact independent checks; 7,338,768 cumulative across twenty-nine manuscripts. O/91 retained, no Lean/release. Same six scores 23/24/18/15/6/5; endpoint and general complex realization remain open.

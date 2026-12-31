@@ -1,0 +1,3 @@
+# Priority
+
+Original fixed-angle framework: [Balla, arXiv:2110.15842](https://arxiv.org/abs/2110.15842); [Jiang–Tidor–Yao–Zhang–Zhao, Equiangular lines with a fixed angle](https://arxiv.org/abs/1907.12466); Jedwab–Wiebe Hadamard constructions. The two preceding parent manuscripts prove triangle–apex and alternating diamond branches. Here the residual shape instead has five nonreal edges, and its rational rotational moment yields a distinct exact open interval. No identical local-to-global claim was found by the targeted search; priority remains provisional. Standard Walsh and Schur techniques credited.

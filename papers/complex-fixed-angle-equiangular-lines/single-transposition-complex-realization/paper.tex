@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A Third Continuous Nonuniform Complex Four-Point Realization Branch}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+We find a different nonuniform four-point cluster invariant under a single transposition. Five of its six pairwise residual inner products are nonreal, distinguishing it from the triangle--apex and alternating complex diamond families. An exact rational rotational Walsh construction realizes this branch throughout $4<t<t_*=4.409985574\ldots$. The upper limit refers to the specified strict constant-core certificate, not nonrealizability of the cluster. The construction gives $8Lq$ equiangular lines of rank at most $3L(q-1)+8L$, achieving the parent coefficient $8/3$ asymptotically. The boundary and arbitrary complex configurations remain open.
+\end{abstract}
+
+Let $1<s<s_*$, where $s_*$ will be isolated below. Define
+\[
+ t=\frac{2(s^3-s-2)}{s(s^2-2)},\quad
+ c=t(1-s^{-2}),\quad a=\frac{t}{2s},\quad y=\sqrt{a(2-a)}.
+\]
+Set $A=R+iY$, where
+\[
+ R=\begin{pmatrix}
+ t&0&-a&-a\\0&t&-a&-a\\-a&-a&t&-c\\-a&-a&-c&t
+ \end{pmatrix},\qquad
+ Y=y\begin{pmatrix}
+ 0&0&1&-1\\0&0&1&-1\\-1&-1&0&2/s\\1&1&-2/s&0
+ \end{pmatrix}.
+\]
+With $p=(1,1,s,s)^T$, $Ap=0$. Indeed $t=2as$, $(t-c)s=2a$ and the skew circulation balances exactly. Also $4y^2/s^2=c(2-c)$; hence $|1+A_{ij}|=1$ for every off-diagonal entry. Write $\ell=(1,-1,0,0)^T$, $z=(0,0,1,-1)^T$, $v=(s,s,-1,-1)^T$. The real spectrum on $p^\perp$ is $t,t+c,2t-c$ with these eigenvectors. Put
+\[
+ \alpha=(t+c)/2,\qquad \beta=\frac{2t-c}{2(s^2+1)},\qquad
+ X=[\sqrt\alpha z,\sqrt\beta v],\quad x_0=\sqrt{t/2}\,\ell .
+\]
+The plane $X$ carries the normalized skew $K=\kappa J$, $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, while $x_0$ is its zero-skew line. In particular
+\[
+ \kappa^2=\frac{(s-1)(s+1)(2s^2-s-2)}{(2s^2-1)(s^3-s-2)},\quad
+ 1-\kappa^2=\frac{2s^3(s^2-s-1)}{(2s^2-1)(s^3-s-2)} .
+\]
+For $1<s\le 1205363264/10^9$, $s^2<2$, $s^3-s-2<0$, $2s^2-s-2<0$, $s^2-s-1<0$. These give $0<a,c<2$, $y>0$, $0<\kappa^2<1$ and positive real eigenvalues. Thus $A$ is locally admissible and rank three. The kernel is strictly nonuniform.
+
+\section*{Exact rotational cross certificate}
+Use the single-channel weighted block criterion from the preceding alternating complex diamond manuscript. Its only weighted orthogonality condition holds: $x_0^T\operatorname{diag}(p)X=0$, by the twin cancellation. Take $A'=\bar A$, and one plane rotation commuting with $J$, with
+\[
+ \gamma=2/s^2,\qquad \tan\theta=\gamma/\sqrt{\alpha\beta},\qquad
+ C_0=\alpha zz^T+\beta vv^T+\gamma(zv^T-vz^T).
+\]
+The limiting squared cross matrix is the explicitly rational matrix
+\[
+ D_0= (t\ell\ell^T/2)^{\circ2}
+ +\frac{(1-\kappa^2)\alpha\beta}{\alpha\beta+\gamma^2}C_0^{\circ2}.\tag{1}
+\]
+By the criterion it suffices that $H=\left(\begin{smallmatrix}A&-D_0/2\\-D_0^T/2&\bar A\end{smallmatrix}\right)$ be strictly positive on $\one_8^\perp$. The two twin-difference directions decouple with positive eigenvalue $t$, as $D_0$ has constant twin blocks. Let $P=[(1,1,0,0)^T,e_3,e_4]$, and use two copies of $P$ to compress to the six remaining group coordinates, then restrict to the five-dimensional subspace of group coordinates with weights $(2,1,1,2,1,1)$ summing to zero. Explicitly, let $W$ have columns $e_j-w_j e_6$, $j=1,\ldots,5$, with $w=(2,1,1,2,1,1)$. We prove positivity by Sylvester's criterion on
+\[
+ W^T\operatorname{diag}(P,P)^TH\operatorname{diag}(P,P)W .
+\tag{2}
+\]
+All entries are rational functions of $s$ and $iy$. Each principal determinant is real and even in $y$; substitution of $y^2=a(2-a)$ makes it rational. To make the interval proof reproducible, the accompanying exact program clears the common denominator (chosen positive at $s=1$), counts roots of each numerator and denominator using exact rational polynomial arithmetic, and checks signs. The following table provides the precise certificate, with $b_*=1205363264/10^9$ and $a_*=1205363263/10^9$:
+\[
+\begin{array}{c|c|c|c}
+ \text{leading minor}&\#\text{numerator roots on }[1,b_*]&
+ \#\text{denominator roots}&\text{sign at }11/10\\\hline
+ 1,2,3,4&0&0&+\\
+ 5&1&0&+
+\end{array}
+\]
+The cleared common denominator has no roots and is positive. The fifth numerator has one simple sign-changing root in $(a_*,b_*)$. Define $s_*$ to be that root, equivalently the isolated root of the degree-19 factor printed by the verifier. Hence (2) is positive definite throughout $1<s<s_*$. For independent corroboration an exact rational quadratic-extension LDL calculation on the full seven-dimensional compression checks $29,000$ identities and sign conditions at $1,000$ rational parameters. The interval conclusion is from the symbolic certificate, not those finite samples.
+
+\begin{theorem}
+For every $4<t<t_*=t(s_*)$, the displayed nonuniform complex cluster is a local limit of asymptotically optimal equiangular families with common absolute inner product $1/(1+t)$.
+\end{theorem}
+The parameter map is strictly increasing because
+\[
+ t-4=\frac{-2(s-1)^2(s+2)}{s(s^2-2)},\quad
+ t'(s)=\frac{-4(s-1)(s^2-2s-2)}{s^2(s^2-2)^2}>0 .
+\]
+The isolating bounds imply $4.409985569<t_*<4.409985575$. By the verified strict criterion, for sufficiently large fixed regular macro order $L$ and arbitrarily large Sylvester-deleted orders $q$, use the two weighted blocks above and the skew repair of the preceding theorem. The nonconstant-core rank is $3L(q-1)$ and the constant-core rank at most $8L$, giving $8Lq$ lines in total and coefficient $8/3$. No endpoint claim is made: strict positivity fails at $s_*$ for (1), and a different rotation or construction might extend the branch.
+
+\paragraph{Priority and limitations.}
+The standard Walsh channels and the previous single-channel weighted criterion are used as established tools. The new branch has a single real edge $A_{12}=0$ and five nonreal edges, unlike either previous nonuniform complex branch. Its algebraic interval and exact global realization are the new results. Original fixed-angle context and earlier construction credit: Balla, arXiv:2110.15842; Jiang--Tidor--Yao--Zhang--Zhao; Jedwab--Wiebe. Scope-specific priority provisional. AI-assisted mathematical work; not Lean-formalized; no claim of unrestricted cardinality, all cluster realization or endpoint feasibility.
+\end{document}

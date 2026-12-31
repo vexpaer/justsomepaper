@@ -96,3 +96,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased alternating complex diamond realization (2026-12-31)
 [Priority](alternating-complex-diamond-realization/PRIORITY.md). Full continuous nonreal diamond branch via one rotated channel per weighted skew plane; prior real endpoint credited. Targeted priority provisional.
+
+## Unreleased single-transposition complex realization (2026-12-31)
+[Priority](single-transposition-complex-realization/PRIORITY.md). Distinct five-nonreal-edge branch and exact rational certificate; prior weighted channels and diamond construction credited.

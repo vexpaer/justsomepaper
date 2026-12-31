@@ -155,6 +155,57 @@ private lemma dpp_variance_re_algebra (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P
     simp_rw [hsub, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
   rw [hexp, h2, ← h1]; ring
 
+private lemma dpp_weight_sum_one (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) :
+    ∑ f : Fin 5 → Q4, dppWeight V f = 1 := by
+  have hcb := cauchy_binet_diag_det V (fun _ => 1)
+  have h1 : Vᴴ * Matrix.diagonal (fun _ : Q4 => (1 : ℂ)) * V = 1 := by
+    simpa [Matrix.diagonal_one] using hVV
+  rw [h1, Matrix.det_one] at hcb
+  have hre := congrArg Complex.re hcb
+  simp only [Complex.one_re, Finset.prod_const_one, mul_one] at hre
+  have hR : ((1 / 120 : ℂ) * ∑ f : Fin 5 → Q4,
+      ((‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)).re =
+      ∑ f : Fin 5 → Q4, dppWeight V f := by
+    rw [← Complex.ofReal_sum, show (1 / 120 : ℂ) = ((1 / 120 : ℝ) : ℂ) by norm_num,
+      ← Complex.ofReal_mul, Complex.ofReal_re, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => rfl
+  rw [hR] at hre
+  exact hre.symm
+
+private lemma dpp_complex_second_moment (V : Matrix Q4 (Fin 5) ℂ) (hVV : Vᴴ * V = 1) (h : Q4 → ℝ) :
+    ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
+      (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V).trace ^ 2 +
+      (Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V).trace -
+      ((Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V) *
+        (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).trace := by
+  have hcoeff_sum : ∀ (f : (Fin 5 → Q4) → Polynomial ℂ) (n : ℕ),
+      (∑ i : Fin 5 → Q4, f i).coeff n = ∑ i : Fin 5 → Q4, (f i).coeff n :=
+    fun f n => map_sum (Polynomial.lcoeff ℂ n) f Finset.univ
+  have hc2 : (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V).trace ^ 2 -
+      ((Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V) *
+        (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).trace =
+      ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
+        ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
+    rw [← (det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V)).2.2,
+      dpp_det_poly_eq V hVV h, hcoeff_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm 2, mul_assoc,
+      (prod_one_add_X_coeffs (fun i => (h (f i) : ℂ))).2.2]
+  have hc1_sq : (Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V).trace =
+      ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2 := by
+    rw [← (det_one_add_X_smul_coeffs (Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V)).2.1,
+      dpp_det_poly_eq V hVV (fun x => h x ^ 2), hcoeff_sum]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (fun i => ((h (f i) ^ 2 : ℝ) : ℂ))).2.1]
+    simp [Complex.ofReal_pow]
+  have hsplit : ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
+      (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
+        ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2)) +
+      (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun f _ => by ring
+  rw [hsplit, ← hc2, ← hc1_sq]; ring
+
 /-- **Determinantal Point Process (DPP) variance identity**:
 For every rank-5 orthogonal projector `P` on four qubits, there exist nonnegative weights
 `p : (Fin 5 → Q4) → ℝ` supported on injective 5-tuples with `∑ f, p f = 1` such that for
@@ -170,7 +221,7 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
           (∑ x : Q4, (P x x).re * h x) ^ 2 +
           (1 / 2 : ℝ) * ∑ x : Q4, ∑ y : Q4, ‖P x y‖ ^ 2 * (h x - h y) ^ 2) := by
   obtain ⟨V, hVV, hPeq⟩ := rank5_projector_isometry P hPH hP2 hP5
-  refine ⟨dppWeight V, ?_, ?_, ?_, ?_⟩
+  refine ⟨dppWeight V, ?_, ?_, dpp_weight_sum_one V hVV, ?_⟩
   · intro f; exact mul_nonneg (by norm_num) (sq_nonneg _)
   · intro f hni
     simp only [Function.Injective, not_forall] at hni
@@ -178,46 +229,8 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
     have hzero : Matrix.det (fun a b : Fin 5 => V (f a) b) = 0 :=
       Matrix.det_zero_of_row_eq hne (by ext b; simp [hij])
     simp [dppWeight, hzero]
-  · have hcb := cauchy_binet_diag_det V (fun _ => 1)
-    have h1 : Vᴴ * Matrix.diagonal (fun _ : Q4 => (1 : ℂ)) * V = 1 := by
-      simpa [Matrix.diagonal_one] using hVV
-    rw [h1, Matrix.det_one] at hcb
-    have hre := congrArg Complex.re hcb
-    simp only [Complex.one_re, Finset.prod_const_one, mul_one] at hre
-    have hR : ((1 / 120 : ℂ) * ∑ f : Fin 5 → Q4,
-        ((‖Matrix.det (fun i j : Fin 5 => V (f i) j)‖ ^ 2 : ℝ) : ℂ)).re =
-        ∑ f : Fin 5 → Q4, dppWeight V f := by
-      rw [← Complex.ofReal_sum, show (1 / 120 : ℂ) = ((1 / 120 : ℝ) : ℂ) by norm_num,
-        ← Complex.ofReal_mul, Complex.ofReal_re, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun _ _ => rfl
-    rw [hR] at hre; exact hre.symm
   · intro h
-    let M : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V
-    let M2 : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) * V
-    have hcoeff_sum : ∀ (f : (Fin 5 → Q4) → Polynomial ℂ) (n : ℕ),
-        (∑ i : Fin 5 → Q4, f i).coeff n = ∑ i : Fin 5 → Q4, (f i).coeff n :=
-      fun f n => map_sum (Polynomial.lcoeff ℂ n) f Finset.univ
-    have hc2 : M.trace ^ 2 - (M * M).trace =
-        ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
-          ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
-      rw [← (det_one_add_X_smul_coeffs M).2.2, dpp_det_poly_eq V hVV h, hcoeff_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun f _ => ?_
-      rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm 2, mul_assoc,
-        (prod_one_add_X_coeffs (fun i => (h (f i) : ℂ))).2.2]
-    have hc1_sq : M2.trace = ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2 := by
-      rw [← (det_one_add_X_smul_coeffs M2).2.1, dpp_det_poly_eq V hVV (fun x => h x ^ 2), hcoeff_sum]
-      refine Finset.sum_congr rfl fun f _ => ?_
-      rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (fun i => ((h (f i) ^ 2 : ℝ) : ℂ))).2.1]
-      simp [Complex.ofReal_pow]
-    have hsum_sq : ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
-        M.trace ^ 2 + M2.trace - (M * M).trace := by
-      have : ∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * (∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 =
-          (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) *
-            ((∑ i : Fin 5, (h (f i) : ℂ)) ^ 2 - ∑ i : Fin 5, (h (f i) : ℂ) ^ 2)) +
-          (∑ f : Fin 5 → Q4, ((dppWeight V f : ℝ) : ℂ) * ∑ i : Fin 5, (h (f i) : ℂ) ^ 2) := by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun f _ => by ring
-      rw [this, ← hc2, ← hc1_sq]; ring
+    have hsum_sq := dpp_complex_second_moment V hVV h
     obtain ⟨hM_tr, hM2_tr, hMM_tr⟩ := dpp_matrix_traces P V hPH hPeq h
     have hre_main := congrArg Complex.re hsum_sq
     rw [hM_tr, hM2_tr, hMM_tr] at hre_main

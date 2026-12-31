@@ -53,6 +53,13 @@ private lemma sbc_hsNormSq_smul (ζ : ℂ) (X : M4) (hζ : ‖ζ‖ = 1) :
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   rw [Matrix.smul_apply, smul_eq_mul, norm_mul, hζ, one_mul]
 
+private lemma sbc_p_bell_smul (ζ : ℂ) (X : M4) (hζ : ‖ζ‖ = 1) (k : ℕ) :
+    p_bell k (ζ • X) = p_bell k X := by
+  unfold p_bell A_sec
+  congr 1
+  refine Finset.sum_congr rfl fun w _ => ?_
+  rw [Matrix.mul_smul (pauli4 w) ζ X, Matrix.trace_smul, smul_eq_mul, norm_mul, hζ, one_mul]
+
 /-- **Pure-state Bell-statistic perturbation bound (Section 3)**:
 For any unit-Frobenius matrix `X` (`hsNormSq X = 1`), any rank-5 orthogonal projector `P` with
 `P * X = X`, and any real sector weights `c : Fin 5 → ℝ` with `m ≤ c k ≤ m + R` (`R ≥ 0`):
@@ -111,11 +118,8 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
   let v : M4 := ζ • X
   have hv_norm : hsNormSq v = 1 :=
     (sbc_hsNormSq_smul ζ X hζ_norm).trans hX1
-  have hp_v : ∀ k : ℕ, p_bell k v = p_bell k X := fun k => by
-    unfold p_bell A_sec v
-    congr 1
-    refine Finset.sum_congr rfl fun w _ => ?_
-    rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, norm_mul, hζ_norm, one_mul]
+  have hp_v : ∀ k : ℕ, p_bell k v = p_bell k X :=
+    sbc_p_bell_smul ζ X hζ_norm
   have hsum_p : ∀ L : M4, ∑ k : Fin 5, p_bell k L = hsNormSq L := by
     intro L
     unfold p_bell
@@ -296,44 +300,19 @@ For `0 ≤ F ≤ f ≤ 1`, `g_sbc(f) - g_sbc(F) ≤ 3520 * (f - F)`. -/
 theorem g_sbc_lipschitz_3520 (F f : ℝ) (hF0 : 0 ≤ F) (hFf : F ≤ f) (hf1 : f ≤ 1) :
     g_sbc f - g_sbc F ≤ 3520 * (f - F) := by
   unfold g_sbc
-  set a := 1 - F
-  set b := 1 - f
-  have ha0 : 0 ≤ a := by linarith
-  have hb0 : 0 ≤ b := by linarith
-  have ha1 : a ≤ 1 := by linarith
-  have hb1 : b ≤ 1 := by linarith
+  have hf0 : 0 ≤ f := le_trans hF0 hFf
+  have h1mf : 0 ≤ 1 - f := sub_nonneg.mpr hf1
+  have h1mF : 0 ≤ 1 - F := sub_nonneg.mpr (le_trans hFf hf1)
   have hdiff : 80 * (4 * f ^ 3 * (1 - f) - 4 * f * (1 - f) ^ 3 - 10 * (1 - f) ^ 4) -
       80 * (4 * F ^ 3 * (1 - F) - 4 * F * (1 - F) ^ 3 - 10 * (1 - F) ^ 4) =
-      (f - F) * (320 * ((f ^ 2 + f * F + F ^ 2) * (1 - f) - F ^ 3) +
-        320 * (f * (a ^ 2 + a * b + b ^ 2) - a ^ 3) +
-        800 * ((a + b) * (a ^ 2 + b ^ 2))) := by
-    dsimp only [a, b]; ring
-  rw [hdiff]
-  refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-  have hf0 : 0 ≤ f := by linarith
-  have h1mf : 0 ≤ 1 - f := by linarith
-  have h1 : (f ^ 2 + f * F + F ^ 2) * (1 - f) ≤ 3 := by
-    have hf2 : f ^ 2 ≤ 1 := by nlinarith
-    have hfF : f * F ≤ 1 := by nlinarith
-    have hF2 : F ^ 2 ≤ 1 := by nlinarith
-    calc (f ^ 2 + f * F + F ^ 2) * (1 - f)
-        ≤ 3 * 1 := mul_le_mul (by linarith) (by linarith) h1mf (by norm_num)
-      _ = 3 := mul_one 3
-  have h2 : f * (a ^ 2 + a * b + b ^ 2) ≤ 3 := by
-    have ha2 : a ^ 2 ≤ 1 := by nlinarith
-    have hab : a * b ≤ 1 := by nlinarith
-    have hb2 : b ^ 2 ≤ 1 := by nlinarith
-    calc f * (a ^ 2 + a * b + b ^ 2)
-        ≤ 1 * 3 := mul_le_mul hf1 (by linarith) (by positivity) (by norm_num)
-      _ = 3 := one_mul 3
-  have h3 : (a + b) * (a ^ 2 + b ^ 2) ≤ 4 := by
-    have ha2 : a ^ 2 ≤ 1 := by nlinarith
-    have hb2 : b ^ 2 ≤ 1 := by nlinarith
-    calc (a + b) * (a ^ 2 + b ^ 2)
-        ≤ 2 * 2 := mul_le_mul (by linarith) (by linarith) (by positivity) (by norm_num)
-      _ = 4 := by norm_num
-  have h4 : 0 ≤ F ^ 3 := by positivity
-  have h5 : 0 ≤ a ^ 3 := by positivity
+      (f - F) * (2880 - 80 * (10 * (f ^ 3 + f ^ 2 * F + f * F ^ 2 + F ^ 3) +
+        16 * (2 * f * (1 - f) + 2 * F * (1 - F) + f * (1 - F) + F * (1 - f)))) := by
+    ring
+  rw [hdiff, mul_comm 3520 (f - F)]
+  refine mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr hFf)
+  have hnonneg : 0 ≤ 10 * (f ^ 3 + f ^ 2 * F + f * F ^ 2 + F ^ 3) +
+      16 * (2 * f * (1 - f) + 2 * F * (1 - F) + f * (1 - F) + F * (1 - f)) := by
+    positivity
   linarith
 
 /-- **Section 3 finite-fidelity coherence thresholds and Corollary 2 (Restricted finite separation)**:

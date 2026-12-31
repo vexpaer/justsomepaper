@@ -297,7 +297,7 @@ theorem pure_state_bell_statistic_diff (X P : M4) (hX1 : hsNormSq X = 1)
     nlinarith only [hsq, hsum_nn, Real.sqrt_nonneg (1 - ‖X.trace‖ ^ 2 / 5)]
   have hfin : (R / 2) * (2 * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5)) =
       R * Real.sqrt (1 - ‖X.trace‖ ^ 2 / 5) := by ring
-  exact le_trans hsum_abs (hfin ▸ mul_le_mul_of_nonneg_left hsum_le (div_nonneg hR (by norm_num)))
+  exact hsum_abs.trans ((mul_le_mul_of_nonneg_left hsum_le (div_nonneg hR (by norm_num))).trans hfin.le)
 
 /-- **Lipschitz bound on `g_sbc(F)` (Section 3)**:
 For `0 ≤ F ≤ f ≤ 1`, `g_sbc(f) - g_sbc(F) ≤ 3520 * (f - F)`. -/

@@ -37,7 +37,7 @@ noncomputable def eps_jsp : ℝ := M_rw - N_jsp
 
 theorem jsp_params_exact :
     N_jsp = 11149 / 400 ∧ eps_jsp = 4359 / 103600 ∧ 0 < eps_jsp := by
-  unfold N_jsp eps_jsp M_rw K_rw p_rw b_rw c_rw
+  simp only [eps_jsp, N_jsp, M_rw, K_rw, p_rw, b_rw, c_rw]
   norm_num
 
 /-! ## Section 5: 64-Leaf Exact Integer Convex-Combination Certificate Tree -/
@@ -317,16 +317,20 @@ private lemma h_rw_amgm_pq (p q : Int) (hp : 0 < p) (hq : 0 < q) (x y u v : ℝ)
       (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v) := by
   have ha1 : 0 ≤ (1 - v) * (x - u) := mul_nonneg (sub_nonneg.mpr hv1) (sub_nonneg.mpr hux)
   have ha2 : 0 ≤ y - v := sub_nonneg.mpr hvy
-  have hsq : 0 ≤ ((p : ℝ) * Real.sqrt ((1 - v) * (x - u)) - (q : ℝ) * Real.sqrt (y - v)) ^ 2 :=
-    sq_nonneg _
-  have hr1 : Real.sqrt ((1 - v) * (x - u)) ^ 2 = (1 - v) * (x - u) := Real.sq_sqrt ha1
-  have hr2 : Real.sqrt (y - v) ^ 2 = y - v := Real.sq_sqrt ha2
+  set a := Real.sqrt ((1 - v) * (x - u))
+  set b := Real.sqrt (y - v)
+  have ha2' : a ^ 2 = (1 - v) * (x - u) := Real.sq_sqrt ha1
+  have hb2' : b ^ 2 = y - v := Real.sq_sqrt ha2
+  have hsq : 0 ≤ ((p : ℝ) * a - (q : ℝ) * b) ^ 2 := sq_nonneg _
   unfold h_rw
-  have hid : (p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +
-      (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v) -
-      (p : ℝ) * (q : ℝ) * (Real.sqrt ((1 - v) * (x - u)) + Real.sqrt (y - v)) ^ 2 =
-      ((p : ℝ) * Real.sqrt ((1 - v) * (x - u)) - (q : ℝ) * Real.sqrt (y - v)) ^ 2 := by
-    rw [← hr1, ← hr2]; ring
+  change (p : ℝ) * (q : ℝ) * (a + b) ^ 2 ≤
+      (p : ℝ) * ((p : ℝ) + (q : ℝ)) * ((1 - v) * (x - u)) +
+      (q : ℝ) * ((p : ℝ) + (q : ℝ)) * (y - v)
+  rw [← ha2', ← hb2']
+  have hid : (p : ℝ) * ((p : ℝ) + (q : ℝ)) * a ^ 2 +
+      (q : ℝ) * ((p : ℝ) + (q : ℝ)) * b ^ 2 -
+      (p : ℝ) * (q : ℝ) * (a + b) ^ 2 =
+      ((p : ℝ) * a - (q : ℝ) * b) ^ 2 := by ring
   linarith
 
 set_option maxHeartbeats 400000 in

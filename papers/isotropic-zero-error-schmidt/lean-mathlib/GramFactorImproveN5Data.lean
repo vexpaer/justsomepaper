@@ -243,16 +243,22 @@ def M5 : Fin 6 → BinTree ℤ 5
   | ⟨4, _⟩ => M5_4
   | ⟨5, _⟩ => M5_5
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_0 : gramMomentsTree X5_0 = M5_0 := rfl
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_1 : gramMomentsTree X5_1 = M5_1 := rfl
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_2 : gramMomentsTree X5_2 = M5_2 := rfl
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_3 : gramMomentsTree X5_3 = M5_3 := rfl
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_4 : gramMomentsTree X5_4 = M5_4 := rfl
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 lemma gramMomentsTree_X5_5 : gramMomentsTree X5_5 = M5_5 := rfl
 
@@ -268,7 +274,7 @@ lemma gramMomentsTree_X5 : ∀ k : Fin 6, gramMomentsTree (X5 k) = M5 k := by
 lemma hD5_pos : ∀ k : Fin 6, 0 < evalTree (M5 k) 0 := by
   intro k; fin_cases k <;> decide
 
-def w5_base : Fin 6 → ℝ
+noncomputable def w5_base : Fin 6 → ℝ
   | ⟨0, _⟩ => (184937934236445 : ℝ) / (10000000000000000 : ℝ)
   | ⟨1, _⟩ => (5952399447401751 : ℝ) / (10000000000000000 : ℝ)
   | ⟨2, _⟩ => (785750493499 : ℝ) / (10000000000000000 : ℝ)

@@ -30,7 +30,6 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
         ∑ x : Q4, z x * star (V x i) * V x j := by
       intro i j
       simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.diagonal_apply]
-      rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [Finset.sum_eq_single x]
       · simp; ring
@@ -44,7 +43,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
       intro σ
       rw [Finset.smul_sum]
       refine Finset.sum_congr rfl fun f _ => ?_
-      simp only [Finset.prod_mul_distrib, zsmul_eq_mul]
+      rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, zsmul_eq_mul, zsmul_eq_mul]
       ring
     simp_rw [hpull]
     rw [Finset.sum_comm]
@@ -58,7 +57,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
       Matrix.det (Vᴴ * Matrix.diagonal z * V) := by
     intro τ
     rw [hdet_lhs]
-    let e : (Fin 5 → Q4) ≃ (Fin 5 → Q4) := Equiv.arrowCongr τ.symm (Equiv.refl Q4)
+    let e : (Fin 5 → Q4) ≃ (Fin 5 → Q4) := Equiv.arrowCongr τ (Equiv.refl Q4)
     refine Fintype.sum_equiv e _ _ fun f => ?_
     have hz : ∏ i : Fin 5, z (f i) = ∏ i : Fin 5, z (e f i) := by
       refine Fintype.prod_equiv τ _ _ fun i => ?_
@@ -68,10 +67,12 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
       simp [e]
     have hdet_perm : Matrix.det (fun i j : Fin 5 => V (f i) j) =
         (Equiv.Perm.sign τ : ℤ) • Matrix.det (fun i j : Fin 5 => V (e f i) j) := by
-      have hsub : (fun i j : Fin 5 => V (f i) j) =
-          (fun i j : Fin 5 => V (e f i) j).submatrix τ id := by
+      have hsub : Matrix.of (fun i j : Fin 5 => V (f i) j) =
+          (Matrix.of (fun i j : Fin 5 => V (e f i) j)).submatrix τ id := by
         ext i j; simp [e]
-      rw [hsub, Matrix.det_permute', zsmul_eq_mul]
+      change Matrix.det (Matrix.of (fun i j : Fin 5 => V (f i) j)) =
+        (Equiv.Perm.sign τ : ℤ) • Matrix.det (Matrix.of (fun i j : Fin 5 => V (e f i) j))
+      rw [hsub, Matrix.det_permute']
     rw [hz, hv, hdet_perm]
     simp only [zsmul_eq_mul]
     have hsign_sq : ((Equiv.Perm.sign τ : ℤ) : ℂ) * ((Equiv.Perm.sign τ : ℤ) : ℂ) = 1 := by
@@ -102,7 +103,7 @@ theorem cauchy_binet_diag_det (V : Matrix Q4 (Fin 5) ℂ) (z : Q4 → ℂ) :
     have hconj : ∑ τ : Equiv.Perm (Fin 5),
         ((Equiv.Perm.sign τ : ℤ) • ∏ i : Fin 5, star (V (f i) (τ i))) =
         star (Matrix.det (fun i j : Fin 5 => V (f i) j)) := by
-      rw [Matrix.det_apply, star_sum]
+      rw [Matrix.det_apply (Matrix.of fun i j : Fin 5 => V (f i) j), star_sum]
       refine Finset.sum_congr rfl fun τ _ => ?_
       rw [star_zsmul, star_prod]
     have hfact : ∑ τ : Equiv.Perm (Fin 5),
@@ -152,9 +153,15 @@ lemma prod_one_add_X_coeffs (a : Fin 5 → ℂ) :
     ring
   rw [hP_expand]
   refine ⟨?_, ?_, ?_⟩
-  · simp [Polynomial.coeff_X_pow_mul']
-  · simp [Fin.sum_univ_five, Polynomial.coeff_X_pow_mul']
-  · simp [Fin.sum_univ_five, Polynomial.coeff_X_pow_mul']
+  · simp only [Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_C_mul,
+      Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_X_pow_mul']
+    norm_num
+  · simp only [Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_C_mul,
+      Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_X_pow_mul', Fin.sum_univ_five]
+    norm_num
+  · simp only [Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_C_mul,
+      Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_X_pow_mul', Fin.sum_univ_five]
+    norm_num
     ring
 
 /-- Polynomial coefficients of `det(1 + X • M)` for a `5 × 5` matrix `M` at degrees 0, 1, 2. -/
@@ -164,7 +171,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     Q.coeff 1 = M.trace ∧
     2 * Q.coeff 2 = M.trace ^ 2 - (M * M).trace := by
   intro Q
-  have hcoeff_sum : ∀ {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) (k : ℕ),
+  have hcoeff_sum : ∀ (s : Finset (Equiv.Perm (Fin 5))) (f : Equiv.Perm (Fin 5) → Polynomial ℂ) (k : ℕ),
       (∑ x ∈ s, f x).coeff k = ∑ x ∈ s, (f x).coeff k := fun s f k =>
     map_sum (Polynomial.lcoeff ℂ k) f s
   have hcoeff_zsmul : ∀ (z : ℤ) (p : Polynomial ℂ) (k : ℕ),
@@ -172,8 +179,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     map_zsmul (Polynomial.lcoeff ℂ k) z p
   let A : Matrix (Fin 5) (Fin 5) (Polynomial ℂ) :=
     1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))
-  have hQ_eq : Q = ∑ σ : Equiv.Perm (Fin 5), (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i := by
-    simpa [Q, A] using Matrix.det_apply A
+  have hQ_eq : Q = ∑ σ : Equiv.Perm (Fin 5), (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i :=
+    Matrix.det_apply A
   have hterm_entry : ∀ (σ : Equiv.Perm (Fin 5)) (i : Fin 5),
       A (σ i) i = if σ i = i then 1 + Polynomial.X * Polynomial.C (M i i)
                   else Polynomial.X * Polynomial.C (M (σ i) i) := by
@@ -208,7 +215,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     rw [hterm_entry 1 i]; simp
   have h1c := prod_one_add_X_coeffs (fun i => M i i)
   refine ⟨?_, ?_, ?_⟩
-  · rw [hQ_eq, hcoeff_sum, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
+  · rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 0,
+        Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
     · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod]; exact h1c.1
     · intro σ _ hσ
       have hpos : 0 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
@@ -221,7 +229,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
         rw [hempty] at this; exact Finset.notMem_empty i this
       rw [hcoeff_zsmul, hcoeff_zero_of_moved σ 0 hpos, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
-  · rw [hQ_eq, hcoeff_sum, Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
+  · rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 1,
+        Finset.sum_eq_single (1 : Equiv.Perm (Fin 5))]
     · rw [Equiv.Perm.sign_one, one_zsmul, hone_prod, h1c.2.1]; rfl
     · intro σ _ hσ
       have hge2 : 1 < (Finset.univ.filter (fun i : Fin 5 => σ i ≠ i)).card := by
@@ -243,7 +252,7 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     have hsum_coeff2 : Q.coeff 2 =
         (∏ i : Fin 5, A ((1 : Equiv.Perm (Fin 5)) i) i).coeff 2 +
         ∑ σ ∈ swaps, ((Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i).coeff 2 := by
-      rw [hQ_eq, hcoeff_sum]
+      rw [hQ_eq, hcoeff_sum Finset.univ (fun σ => (Equiv.Perm.sign σ : ℤ) • ∏ i : Fin 5, A (σ i) i) 2]
       have hsub : insert (1 : Equiv.Perm (Fin 5)) swaps ⊆ Finset.univ := Finset.subset_univ _
       rw [← Finset.sum_subset hsub]
       · rw [Finset.sum_insert h1_not_swaps, Equiv.Perm.sign_one, one_zsmul]
@@ -310,7 +319,8 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
           ∏ i : Fin 5, A ((Equiv.swap p.1 p.2) i) i).coeff 2 = -(M p.2 p.1 * M p.1 p.2) := by
       intro ⟨a, b⟩ hab
       have hne : a ≠ b := ne_of_lt hab
-      rw [Equiv.Perm.sign_swap hne, hcoeff_zsmul, neg_one_zsmul]
+      rw [Equiv.Perm.sign_swap hne, hcoeff_zsmul]
+      simp only [Units.val_neg, Units.val_one, neg_one_zsmul]
       congr 1
       have hprod : ∏ i : Fin 5, A ((Equiv.swap a b) i) i =
           (Polynomial.X * Polynomial.C (M b a)) * (Polynomial.X * Polynomial.C (M a b)) *

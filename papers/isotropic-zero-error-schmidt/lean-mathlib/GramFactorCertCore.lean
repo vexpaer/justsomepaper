@@ -345,18 +345,53 @@ lemma evalTree_swapTree {α : Type*} :
         Fin.cons_zero, Fin.cons_succ, ha, h11, one_ne_zero]
       exact evalTree_swapTree bs l _
 
-/-- Pure-integer Fast Walsh-Hadamard Transform on `BinTree ℤ n`. -/
+/-- Strict kernel-level continuation forcing an `ℤ` value to constructor normal form once. -/
+def withInt {α : Type*} (z : ℤ) (k : ℤ → α) : α :=
+  match z with
+  | .ofNat n => k (.ofNat n)
+  | .negSucc n => k (.negSucc n)
+
+lemma withInt_eq {α : Type*} (z : ℤ) (k : ℤ → α) : withInt z k = k z := by
+  cases z <;> rfl
+
+/-- Strict kernel-level continuation forcing all leaves of a `BinTree ℤ n` to normal form once. -/
+def withTree {α : Type*} : {n : ℕ} → BinTree ℤ n → (BinTree ℤ n → α) → α
+  | 0, .leaf v, k => withInt v fun v' => k (.leaf v')
+  | _ + 1, .node l r, k => withTree l fun l' => withTree r fun r' => k (.node l' r')
+
+lemma withTree_eq {α : Type*} : {n : ℕ} → (t : BinTree ℤ n) → (k : BinTree ℤ n → α) →
+    withTree t k = k t
+  | 0, .leaf v, k => withInt_eq v _
+  | _ + 1, .node l r, k => by simp only [withTree, withTree_eq]
+
+/-- Strict single-evaluation integer square (avoids call-by-name duplication of `v` in `v * v`). -/
+def sqInt : ℤ → ℤ
+  | .ofNat k => .ofNat (k * k)
+  | .negSucc k => .ofNat ((k + 1) * (k + 1))
+
+lemma sqInt_eq (v : ℤ) : sqInt v = v * v := by
+  cases v with
+  | ofNat k => rfl
+  | negSucc k =>
+    change ((k + 1) * (k + 1) : ℤ) = (-(k + 1 : ℤ)) * (-(k + 1 : ℤ))
+    ring
+
+lemma mapTree_sqInt : {n : ℕ} → (t : BinTree ℤ n) → mapTree sqInt t = mapTree (fun v => v * v) t
+  | 0, .leaf v => by simp [mapTree, sqInt_eq]
+  | _ + 1, .node l r => by simp [mapTree, mapTree_sqInt]
+
+/-- Pure-integer Fast Walsh-Hadamard Transform on `BinTree ℤ n` with strict `withTree` sharing. -/
 def fwhtTree : {n : ℕ} → BinTree ℤ n → BinTree ℤ n
   | 0, .leaf v => .leaf v
   | _ + 1, .node l r =>
-      let fl := fwhtTree l
-      let fr := fwhtTree r
-      .node (zipTree (· + ·) fl fr) (zipTree (· - ·) fl fr)
+      withTree (fwhtTree l) fun fl =>
+      withTree (fwhtTree r) fun fr =>
+        .node (zipTree (· + ·) fl fr) (zipTree (· - ·) fl fr)
 
 lemma fwhtTree_zeroTree : (n : ℕ) → fwhtTree (zeroTree n) = zeroTree n
   | 0 => rfl
   | n + 1 => by
-    simp only [zeroTree, fwhtTree, fwhtTree_zeroTree n]
+    simp only [zeroTree, fwhtTree, withTree_eq, fwhtTree_zeroTree n]
     have hadd : ∀ m, zipTree (· + ·) (zeroTree m) (zeroTree m) = zeroTree m := by
       intro m; induction m with
       | zero => rfl
@@ -371,7 +406,7 @@ lemma fwhtTree_zipAdd : {n : ℕ} → (a b : BinTree ℤ n) →
     fwhtTree (zipTree (· + ·) a b) = zipTree (· + ·) (fwhtTree a) (fwhtTree b)
   | 0, .leaf _, .leaf _ => rfl
   | _ + 1, .node l1 r1, .node l2 r2 => by
-    simp only [zipTree, fwhtTree, fwhtTree_zipAdd]
+    simp only [zipTree, fwhtTree, withTree_eq, fwhtTree_zipAdd]
     have h1 : ∀ {m} (x1 y1 x2 y2 : BinTree ℤ m),
         zipTree (· + ·) (zipTree (· + ·) x1 x2) (zipTree (· + ·) y1 y2) =
         zipTree (· + ·) (zipTree (· + ·) x1 y1) (zipTree (· + ·) x2 y2) := by
@@ -390,7 +425,7 @@ lemma evalTree_fwhtTree_zero : {n : ℕ} → (t : BinTree ℤ n) →
     evalTree (fwhtTree t) 0 = sumTree t
   | 0, .leaf _ => rfl
   | n + 1, .node l r => by
-    simp only [fwhtTree, evalTree, Pi.zero_apply, ↓reduceIte, evalTree_zipTree, sumTree]
+    simp only [fwhtTree, withTree_eq, evalTree, Pi.zero_apply, ↓reduceIte, evalTree_zipTree, sumTree]
     have h0 : (fun _ : Fin n => (0 : ZMod 2)) = 0 := rfl
     rw [h0, evalTree_fwhtTree_zero l, evalTree_fwhtTree_zero r]
 
@@ -412,7 +447,7 @@ lemma evalTree_fwhtTree : {n : ℕ} → (t : BinTree ℤ n) → (z : G2 n) →
     have hz_eq : z = Fin.cons (z 0) (fun i => z i.succ) := by
       ext i; refine Fin.cases ?_ ?_ i <;> simp
     rw [sum_G2_succ]
-    simp only [fwhtTree, evalTree, Fin.cons_zero, Fin.cons_succ, ↓reduceIte, one_ne_zero]
+    simp only [fwhtTree, withTree_eq, evalTree, Fin.cons_zero, Fin.cons_succ, ↓reduceIte, one_ne_zero]
     rcases zmod2_eq_zero_or_one (z 0) with hz0 | hz0
     · simp only [hz0, ↓reduceIte, evalTree_zipTree, Int.cast_add]
       rw [evalTree_fwhtTree l _, evalTree_fwhtTree r _]
@@ -450,7 +485,7 @@ lemma sumTree_sq_fwhtTree : {n : ℕ} → (t : BinTree ℤ n) →
       (2 : ℤ) ^ n * sumTree (mapTree (fun v => v * v) t)
   | 0, .leaf v => by simp [fwhtTree, mapTree, sumTree]
   | n + 1, .node l r => by
-    simp only [fwhtTree, mapTree, sumTree]
+    simp only [fwhtTree, withTree_eq, mapTree, sumTree]
     rw [sumTree_sq_add_sub, sumTree_sq_fwhtTree l, sumTree_sq_fwhtTree r, pow_succ']
     ring
 
@@ -515,7 +550,7 @@ lemma evalTree_fwht_orCollapse : {n : ℕ} → (bs : Bits n) → (t : BinTree �
     simp only [evalTree, Fin.cons_zero, Fin.cons_succ, ↓reduceIte, one_ne_zero]
     cases b
     · -- b = false
-      simp only [orCollapse, fwhtTree, evalTree, evalBits, Bool.false_eq_true, ↓reduceIte]
+      simp only [orCollapse, fwhtTree, withTree_eq, evalTree, evalBits, Bool.false_eq_true, ↓reduceIte]
       have h0 : ∀ z : G2 n, (U ∩ pauliSupp (Fin.cons 0 (evalBits bs)) (Fin.cons 0 z)).card =
           (U' ∩ pauliSupp (evalBits bs) z).card := fun z => by
         rw [card_inter_pauliSupp_cons]; simp [U']
@@ -536,7 +571,7 @@ lemma evalTree_fwht_orCollapse : {n : ℕ} → (bs : Bits n) → (t : BinTree �
         rw [hind', evalTree_fwht_orCollapse bs l U', evalTree_fwht_orCollapse bs r U']
         simp
     · -- b = true
-      simp only [orCollapse, fwhtTree, fwhtTree_zeroTree, evalTree, evalBits, ↓reduceIte]
+      simp only [orCollapse, fwhtTree, withTree_eq, fwhtTree_zeroTree, evalTree, evalBits, ↓reduceIte]
       have h0 : ∀ z : G2 n, (U ∩ pauliSupp (Fin.cons 1 (evalBits bs)) (Fin.cons 0 z)).card =
           (if (0 : Fin (n + 1)) ∈ U then 1 else 0) + (U' ∩ pauliSupp (evalBits bs) z).card := fun z => by
         rw [card_inter_pauliSupp_cons]; simp [U']
@@ -596,10 +631,7 @@ private lemma evalTree_fwht_sumOverBits {n : ℕ} (z : G2 n) :
 
 /-- Single `bs`-summand of `gramWeightTree X`. -/
 def gramWeightTerm {n : ℕ} (X : BinTree Vec5 n) (bs : Bits n) : BinTree ℤ n :=
-  let diag := zipTree Vec5.dot (swapTree bs X) X
-  let f := fwhtTree diag
-  let fsq := mapTree (fun v => v * v) f
-  orCollapse bs fsq
+  orCollapse bs (mapTree sqInt (fwhtTree (zipTree Vec5.dot (swapTree bs X) X)))
 
 /-- Unnormalized Pauli-support weight tree of a rank-5 integer Gram factor `X`. -/
 def gramWeightTree {n : ℕ} (X : BinTree Vec5 n) : BinTree ℤ n :=
@@ -608,14 +640,14 @@ def gramWeightTree {n : ℕ} (X : BinTree Vec5 n) : BinTree ℤ n :=
 /-- Exact unnormalized Walsh-moment tree of `X`:
 leaf `0` is `2^n * ‖X Xᵀ‖_F^2`, and leaf `indVec U` is `2^n * ‖X Xᵀ‖_F^2 * R_U(X Xᵀ)`. -/
 def gramMomentsTree {n : ℕ} (X : BinTree Vec5 n) : BinTree ℤ n :=
-  fwhtTree (gramWeightTree X)
+  withTree (gramWeightTree X) fwhtTree
 
 /-- Exact denominator identity for `gramMomentsTree X` at `0`. -/
 theorem gramMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) :
     ((evalTree (gramMomentsTree X) 0 : ℤ) : ℝ) =
       (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n, (evalVec5 X * (evalVec5 X)ᵀ) a b ^ 2 := by
   unfold gramMomentsTree
-  rw [evalTree_fwhtTree_zero, gramWeightTree, sumTree_sumOverBits]
+  rw [withTree_eq, evalTree_fwhtTree_zero, gramWeightTree, sumTree_sumOverBits]
   have hterm : ∀ x : G2 n,
       (sumTree (orCollapse (bitsOfG2 x)
         (mapTree (fun v => v * v) (fwhtTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) X) X)))) : ℝ) =
@@ -633,7 +665,7 @@ theorem gramMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) :
         ∑ j : Fin 5, ((evalTree X (a + x)).get j : ℝ) * ((evalTree X a).get j : ℝ) := by
       simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
     rw [hP, sq]
-  simp_rw [gramWeightTerm, hterm, ← Finset.mul_sum]
+  simp_rw [gramWeightTerm, mapTree_sqInt, hterm, ← Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -657,10 +689,10 @@ theorem gramMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (U : Finset (Fin
         ((-1 : ℝ) ^ (U ∩ pauliSupp x z).card) *
         (∑ a : G2 n, pauliSign a z * (evalVec5 X * (evalVec5 X)ᵀ) (a + x) a) ^ 2 := by
     unfold gramMomentsTree gramWeightTree
-    rw [evalTree_fwht_sumOverBits]
+    rw [withTree_eq, evalTree_fwht_sumOverBits]
     refine Finset.sum_congr rfl fun x _ => ?_
     dsimp only [gramWeightTerm]
-    rw [evalTree_fwht_orCollapse, evalBits_bitsOfG2]
+    rw [mapTree_sqInt, evalTree_fwht_orCollapse, evalBits_bitsOfG2]
     refine Finset.sum_congr rfl fun z _ => ?_
     congr 1
     rw [evalTree_mapTree]

@@ -133,6 +133,7 @@ private lemma rank5_proj_A_sec_zero_and_sum_ssn (P : M4)
   rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_range_succ, Finset.sum_range_one] at hpar
   rw [Fin.sum_univ_five]
+  change A_sec 0 P = 25 ∧ A_sec 0 P + A_sec 1 P + A_sec 2 P + A_sec 3 P + A_sec 4 P = 80
   exact ⟨hA0, by linarith⟩
 
 /-- **Section 4 positive-weight projector bound**:
@@ -155,30 +156,46 @@ theorem b_wt_wssn_le (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace 
     1 + (1612 / 10 ^ 6 * (1 + 87 / 20) / 5) * σ
   linarith
 
+/-- Tighter 11-digit rational lower bracket `f_lo_ssn = 0.74767439061 < 5^{1/4}/2`. -/\ndef f_lo_ssn : ℝ := 74767439061 / 10 ^ 11
+
+private lemma f_lo_ssn_lt_f_end : f_lo_ssn < f_end := by
+  have h4 : (2 * f_lo_ssn) ^ 4 < (2 * f_end) ^ 4 := by
+    have hf4 : (2 * f_end) ^ 4 = 5 := by
+      unfold f_end
+      rw [show (2 : ℝ) * ((5 : ℝ) ^ ((1 : ℝ) / 4) / 2) = (5 : ℝ) ^ ((1 : ℝ) / 4) by ring]
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+      norm_num
+    rw [hf4]; unfold f_lo_ssn; norm_num
+  have hf_nn : 0 ≤ 2 * f_end := by
+    have := f_end_bounds.1; unfold f_lo_pst at this; linarith
+  by_contra hge; push Not at hge
+  have : (2 * f_end) ^ 4 ≤ (2 * f_lo_ssn) ^ 4 := pow_le_pow_left₀ hf_nn (by linarith) 4
+  linarith
+
 /-- **Section 4 exact rational threshold table**:
 1. Strict monotonicity of `H_{w_ssn}` on `[0, 1]` via strictly decreasing Bernstein coefficients.
-2. Exact 5-entry leakage table for `5 w_min / (λ (1 + c_rw)) * H_{w_ssn}(f_lo - ε)` at
+2. Exact 5-entry leakage table for `5 w_min / (λ (1 + c_rw)) * H_{w_ssn}(f_lo_ssn - ε)` at
    `ε ∈ {0, 10⁻⁷, 1.5·10⁻⁷, 1.8·10⁻⁷, 1.98·10⁻⁷}` exceeding
    `0.000612, 0.000304, 0.000150, 0.0000579, 0.0000025`. -/
 theorem sec4_nonattainment_rational_table :
     StrictMonoOn (H_wt w_ssn_vec) (Set.Icc 0 1) ∧
     (612 : ℝ) / 10 ^ 6 < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-      H_wt w_ssn_vec f_lo_pst ∧
+      H_wt w_ssn_vec f_lo_ssn ∧
     (304 : ℝ) / 10 ^ 6 < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-      H_wt w_ssn_vec (f_lo_pst - 1 / 10 ^ 7) ∧
+      H_wt w_ssn_vec (f_lo_ssn - 1 / 10 ^ 7) ∧
     (150 : ℝ) / 10 ^ 6 < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-      H_wt w_ssn_vec (f_lo_pst - 15 / 10 ^ 8) ∧
+      H_wt w_ssn_vec (f_lo_ssn - 15 / 10 ^ 8) ∧
     (579 : ℝ) / 10 ^ 7 < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-      H_wt w_ssn_vec (f_lo_pst - 18 / 10 ^ 8) ∧
+      H_wt w_ssn_vec (f_lo_ssn - 18 / 10 ^ 8) ∧
     (25 : ℝ) / 10 ^ 7 < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-      H_wt w_ssn_vec (f_lo_pst - 198 / 10 ^ 9) := by
+      H_wt w_ssn_vec (f_lo_ssn - 198 / 10 ^ 9) := by
   have hmono : StrictMonoOn (H_wt w_ssn_vec) (Set.Icc 0 1) := by
     apply H_wt_strictMono_of_bernstein_desc w_ssn_vec <;>
       · unfold w_ssn_vec
         simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val]
         norm_num
   refine ⟨hmono, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    · unfold H_wt p_iso w_ssn_vec f_lo_pst lam_rw c_rw
+    · unfold H_wt p_iso w_ssn_vec f_lo_ssn lam_rw c_rw
       rw [Fin.sum_univ_five]
       simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Nat.choose,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val]
@@ -235,18 +252,18 @@ theorem cor1_nonattainment_symmetry_gap {ι : Type*} [Fintype ι]
     unfold lam_rw c_rw; ring
   rw [hrew] at hσ_lb
   have htab := sec4_nonattainment_rational_table
-  have hfl : f_lo_pst < f_end := f_end_bounds.1
+  have hfl : f_lo_ssn < f_end := f_lo_ssn_lt_f_end
   have hpref_pos : (0 : ℝ) <
       5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw)) := by
     unfold lam_rw c_rw; norm_num
   have hstep : ∀ (ε lim : ℝ), 0 ≤ ε → ε ≤ 1 / 2 →
       lim < (5 * (12848594407517 / 12950000000000 : ℝ) / (lam_rw * (1 + c_rw))) *
-        H_wt w_ssn_vec (f_lo_pst - ε) →
+        H_wt w_ssn_vec (f_lo_ssn - ε) →
       f_end - ε ≤ F → lim < ∑ i : ι, μ i * σ i := by
     intro ε lim hε0 hε1 hlim hFge
-    have hlt : f_lo_pst - ε < F := by linarith
-    have hH_lt : H_wt w_ssn_vec (f_lo_pst - ε) < H_wt w_ssn_vec F :=
-      htab.1 ⟨by unfold f_lo_pst; linarith, by unfold f_lo_pst; linarith⟩ ⟨hF0, hF1⟩ hlt
+    have hlt : f_lo_ssn - ε < F := by linarith
+    have hH_lt : H_wt w_ssn_vec (f_lo_ssn - ε) < H_wt w_ssn_vec F :=
+      htab.1 ⟨by unfold f_lo_ssn; linarith, by unfold f_lo_ssn; linarith⟩ ⟨hF0, hF1⟩ hlt
     have hmul := mul_lt_mul_of_pos_left hH_lt hpref_pos
     linarith
   have h1 : f_end ≤ F → (612 : ℝ) / 10 ^ 6 < ∑ i : ι, μ i * σ i := fun hF =>

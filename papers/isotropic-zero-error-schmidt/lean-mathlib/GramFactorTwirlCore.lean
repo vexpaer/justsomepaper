@@ -814,7 +814,7 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
   have hrank : HasSchmidtRankLe k PC := by
     refine ⟨fun a j => (X a j : ℂ), fun j b => (X b j : ℂ), ?_⟩
     ext a b
-    simp [PC, P, Matrix.mul_apply, Complex.ofReal_sum, Complex.ofReal_mul]
+    simp [PC, P, Matrix.mul_apply, Matrix.transpose_apply, Complex.ofReal_sum, Complex.ofReal_mul]
   have hpure : IsSchmidtNumberLe k (pureState (vecOfMat PC)) :=
     isSchmidtNumberLe_pure hrank
   let G := Fin n → (Fin 3 × ZMod 2 × ZMod 2)
@@ -870,7 +870,6 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
       rw [Fintype.prod_sum]
       refine Finset.sum_congr rfl fun g _ => ?_
       simp only [U, star_prod, ← Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun i _ => by simp [star_mul]
     simp_rw [← hprod_g]
     have hinner : ∀ g : G,
         ∑ y : G2 n × G2 n,
@@ -885,14 +884,12 @@ private lemma productTwirl_pureState_gram {n k : ℕ} (X : Matrix (G2 n) (Fin k)
       simp_rw [Finset.sum_mul]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-      simp only [star_mul]
-      calc c * U g p.1 x.1 * star (U g p.2 x.2) * (PC x.1 x.2 * star (PC y.1 y.2)) *
-            (star c * star (U g q.1 y.1) * star (star (U g q.2 y.2)))
-          = (PC x.1 x.2 * star (PC y.1 y.2)) *
-            ((c * star c) *
-              ((U g p.1 x.1 * star (U g p.2 x.2)) *
-                (star (U g q.1 y.1) * star (star (U g q.2 y.2))))) := by ring
-        _ = _ := by rw [hc_sq]
+      rw [show c * U g p.1 x.1 * star (U g p.2 x.2) * (PC x.1 x.2 * star (PC y.1 y.2)) *
+            star (c * U g q.1 y.1 * star (U g q.2 y.2)) =
+          (PC x.1 x.2 * star (PC y.1 y.2)) * ((c * star c) *
+            ((U g p.1 x.1 * star (U g p.2 x.2)) * star (U g q.1 y.1 * star (U g q.2 y.2)))) by
+        simp only [star_mul]; ring]
+      rw [hc_sq]
     simp_rw [hinner]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun x _ => ?_
@@ -1095,7 +1092,7 @@ theorem gramFactor_mixture_isSchmidtNumberLe_five {n m : ℕ}
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl fun T _ => by rw [smul_smul]; rfl
+    refine Finset.sum_congr rfl fun T _ => by rw [smul_smul]
   rw [hstate]
   refine isSchmidtNumberLe_finset_sum Finset.univ
     (fun j => w j * (∑ a : G2 n, ∑ b : G2 n, (X j * (X j)ᵀ) a b ^ 2)⁻¹)
@@ -1131,9 +1128,10 @@ private lemma sum_prod_r_parity {n : ℕ} (r : ℝ) :
         | empty => simp
         | @insert a t ha ih =>
           rw [Finset.sum_insert ha, Finset.prod_insert ha, ← ih]
+          have h11 : (1 : ZMod 2) + 1 = 0 := by decide
           rcases zmod2_eq_zero_or_one (z a) with hza | hza <;>
             rcases zmod2_eq_zero_or_one (∑ i ∈ t, z i) with hu | hu <;>
-            simp [hza, hu]
+            simp [hza, hu, h11]
       exact this Finset.univ
     simp_rw [hsign, ← Finset.prod_mul_distrib]
     have hsite : ∀ (z : G2 n) (i : Fin n),
@@ -1159,6 +1157,15 @@ private lemma sum_prod_r_parity {n : ℕ} (r : ℝ) :
     rcases zmod2_eq_zero_or_one (bitParity z) with hz | hz <;> simp [hz]
   constructor <;> linarith
 
+private lemma parity_tangent_poly (E : ℝ)
+    (hE_lo : (3 : ℝ) / 2 < E) (hE_hi : E < (8 : ℝ) / 5)
+    (a b : ℕ) (hab : a + b ≤ 5) :
+    0 ≤ 144 * ((5 * E - 7) - (a : ℝ) * (2 * E - 3)) * ((5 * E - 7) - (b : ℝ) * (2 * E - 3)) -
+      (a : ℝ) * (b : ℝ) * (24 * (2 - E) * (E - 1)) := by
+  have ha5 : a ≤ 5 := by omega
+  have hb5 : b ≤ 5 := by omega
+  interval_cases a <;> interval_cases b <;> (try omega) <;> norm_num <;> nlinarith
+
 /-- Unconditional factor-width `> 5` obstruction for binary coherence kernels
 via the exact AM-GM tangent line on the `(2, 3)` parity boundary. -/
 theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
@@ -1173,6 +1180,9 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
   rcases hfw with ⟨m, w, v, hw, hsupp, hK⟩
   let E : ℝ := ((1 + r) ^ n + (1 - r) ^ n) / 2 - 1
   let O : ℝ := ((1 + r) ^ n - (1 - r) ^ n) / 2
+  have hE_lo' : (3 : ℝ) / 2 < E := hE_lo
+  have hE_hi' : E < (8 : ℝ) / 5 := hE_hi
+  have hdisc' : 24 * (2 - E) * (E - 1) < O ^ 2 := hdisc
   have hO_nonneg : 0 ≤ O := by
     have h1 : (1 - r) ^ n ≤ (1 + r) ^ n :=
       pow_le_pow_left₀ (by linarith) (by linarith) n
@@ -1200,7 +1210,7 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
   have hTr : ∑ j : Fin m, w j * N_j j = 1 := by
     have h1 : (∑ x : G2 n, coherenceKernel (fun _ : Fin n => 2) (fun _ => r) x x).re = 1 := by
       simp only [coherenceKernel, prodDim, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
-        ↓reduceIte, mul_one, Complex.re_sum]
+        ↓reduceIte, one_pow, mul_one, Complex.re_sum]
       have hcard : (Fintype.card (G2 n) : ℝ) = (2 : ℝ) ^ n := by
         rw [Fintype.card_pi]; simp [ZMod.card]
       have h2n : ((2 : ℝ) ^ n) ≠ 0 := pow_ne_zero n (by norm_num)
@@ -1251,19 +1261,18 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
             have h2 : ((((∏ _i : Fin n, 2 : ℕ) : ℝ) : ℂ)⁻¹) = ((((2 : ℝ) ^ n)⁻¹ : ℝ) : ℂ) := by
               simp
             rw [h2, ← Complex.ofReal_mul, Complex.ofReal_re]
-          dsimp only [eShift, Equiv.subLeft_apply]
+          simp only [eShift, Equiv.subLeft_apply]
           by_cases hc : bitParity x = bitParity y
-          · rw [if_pos hc, if_pos (hpar.mp hc), hprod]
-          · rw [if_neg hc, if_neg (mt hpar.mpr hc), Complex.zero_re])]
-        simp_rw [← ite_mul_zero_right, ← Finset.mul_sum]
+          · simp only [hc, hpar.mp hc, ↓reduceIte, hprod]
+          · simp only [hc, mt hpar.mpr hc, ↓reduceIte, Complex.zero_re])]
+        have hpull : ∀ z : G2 n,
+            (if bitParity z = 0 then ((2 : ℝ) ^ n)⁻¹ * ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) =
+            ((2 : ℝ) ^ n)⁻¹ * (if bitParity z = 0 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) :=
+          fun z => by split_ifs <;> ring
+        simp_rw [hpull, ← Finset.mul_sum]
         have := (sum_prod_r_parity (n := n) r).1
         dsimp only [E]
-        rw [show ((1 + r) ^ n + (1 - r) ^ n) / 2 = 1 + (((1 + r) ^ n + (1 - r) ^ n) / 2 - 1) by ring] at this
-        have hsum_eq : ∑ z : G2 n, (if bitParity z = 0 then (1 : ℝ) else 0) *
-            ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) =
-            ∑ z : G2 n, if bitParity z = 0 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0 :=
-          Finset.sum_congr rfl fun z _ => by split_ifs <;> ring
-        rw [hsum_eq, this]
+        rw [this]; ring
       simp_rw [hinner, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       have hcard : (Fintype.card (G2 n) : ℝ) = (2 : ℝ) ^ n := by
         rw [Fintype.card_pi]; simp [ZMod.card]
@@ -1280,42 +1289,47 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
           ∑ x : G2 n, ∑ y : G2 n,
             (if bitParity x = bitParity y then pureState (v j) x y else 0) =
           a_j j * star (a_j j) + b_j j * star (b_j j) := by
-        simp only [a_j, b_j, pureState, star_sum, Finset.sum_mul, Finset.mul_sum]
+        simp only [a_j, b_j, pureState, star_sum]
+        simp_rw [Finset.sum_mul, Finset.mul_sum]
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun y _ => ?_
         rcases zmod2_eq_zero_or_one (bitParity x) with hx | hx <;>
           rcases zmod2_eq_zero_or_one (bitParity y) with hy | hy <;> simp [hx, hy]
-      rw [hsplit, Complex.add_re, Complex.star_def, Complex.star_def,
+      rw [hsplit, Complex.add_re, Complex.star_def,
         Complex.mul_conj, Complex.mul_conj, Complex.ofReal_re, Complex.ofReal_re,
         Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
     simp_rw [← hrhs]
-    simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Complex.re_sum]
     have hmove :
-        ∑ x : G2 n, ∑ y : G2 n,
-          (if bitParity x = bitParity y then ∑ j : Fin m, (w j : ℂ) * pureState (v j) x y else 0).re =
+        (∑ x : G2 n, ∑ y : G2 n,
+          if bitParity x = bitParity y then
+            (∑ j : Fin m, (w j : ℂ) • pureState (v j)) x y
+          else 0).re =
         ∑ j : Fin m, w j *
           (∑ x : G2 n, ∑ y : G2 n,
             if bitParity x = bitParity y then pureState (v j) x y else 0).re := by
-      simp_rw [Finset.sum_ite_eq']
+      simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Complex.re_sum]
       have hite : ∀ x y : G2 n,
           (if bitParity x = bitParity y then ∑ j : Fin m, (w j : ℂ) * pureState (v j) x y else 0).re =
           ∑ j : Fin m, w j * (if bitParity x = bitParity y then pureState (v j) x y else 0).re := by
         intro x y
         by_cases hc : bitParity x = bitParity y
-        · simp only [if_pos hc, Complex.re_sum]
+        · simp only [hc, ↓reduceIte, Complex.re_sum]
           refine Finset.sum_congr rfl fun j _ => by
             rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
         · simp [hc]
       simp_rw [hite]
-      rw [Finset.sum_comm]
       trans ∑ j : Fin m, ∑ x : G2 n, ∑ y : G2 n,
           w j * (if bitParity x = bitParity y then pureState (v j) x y else 0).re
       · rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+        trans ∑ x : G2 n, ∑ j : Fin m, ∑ y : G2 n,
+            w j * (if bitParity x = bitParity y then pureState (v j) x y else 0).re
+        · rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+        exact Finset.sum_comm
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp only [Complex.re_sum, Finset.mul_sum]
+      simp only [Finset.mul_sum]
     exact hmove.symm
   -- 3. Opposite-parity quadratic form: O ≤ ∑ w_j (2 ‖a_j‖ ‖b_j‖)
   have hOpp : O ≤ ∑ j : Fin m, w j * (2 * ‖a_j j‖ * ‖b_j j‖) := by
@@ -1353,17 +1367,18 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
             have h2 : ((((∏ _i : Fin n, 2 : ℕ) : ℝ) : ℂ)⁻¹) = ((((2 : ℝ) ^ n)⁻¹ : ℝ) : ℂ) := by
               simp
             rw [h2, ← Complex.ofReal_mul, Complex.ofReal_re]
-          dsimp only [eShift, Equiv.subLeft_apply]
+          simp only [eShift, Equiv.subLeft_apply]
           by_cases hc : bitParity x ≠ bitParity y
-          · rw [if_pos hc, if_pos (hpar.mp hc), hprod]
-          · rw [if_neg hc, if_neg (mt hpar.mpr hc), Complex.zero_re])]
-        simp_rw [← ite_mul_zero_right, ← Finset.mul_sum]
+          · simp only [hc, hpar.mp hc, ↓reduceIte, hprod]
+          · simp only [hc, mt hpar.mpr hc, ↓reduceIte, Complex.zero_re])]
+        have hpull : ∀ z : G2 n,
+            (if bitParity z = 1 then ((2 : ℝ) ^ n)⁻¹ * ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) =
+            ((2 : ℝ) ^ n)⁻¹ * (if bitParity z = 1 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0) :=
+          fun z => by split_ifs <;> ring
+        simp_rw [hpull, ← Finset.mul_sum]
         have := (sum_prod_r_parity (n := n) r).2
-        have hsum_eq : ∑ z : G2 n, (if bitParity z = 1 then (1 : ℝ) else 0) *
-            ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) =
-            ∑ z : G2 n, if bitParity z = 1 then ∏ i : Fin n, (if z i = 0 then (1 : ℝ) else r) else 0 :=
-          Finset.sum_congr rfl fun z _ => by split_ifs <;> ring
-        rw [hsum_eq, this]
+        dsimp only [O]
+        rw [this]
       simp_rw [hinner, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       have hcard : (Fintype.card (G2 n) : ℝ) = (2 : ℝ) ^ n := by
         rw [Fintype.card_pi]; simp [ZMod.card]
@@ -1380,7 +1395,8 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
           ∑ x : G2 n, ∑ y : G2 n,
             (if bitParity x ≠ bitParity y then pureState (v j) x y else 0) =
           a_j j * star (b_j j) + b_j j * star (a_j j) := by
-        simp only [a_j, b_j, pureState, star_sum, Finset.sum_mul, Finset.mul_sum]
+        simp only [a_j, b_j, pureState, star_sum]
+        simp_rw [Finset.sum_mul, Finset.mul_sum]
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [← Finset.sum_add_distrib]
@@ -1410,7 +1426,7 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
           ∑ j : Fin m, w j * (if bitParity x ≠ bitParity y then pureState (v j) x y else 0).re := by
         intro x y
         by_cases hc : bitParity x ≠ bitParity y
-        · simp only [if_pos hc, Complex.re_sum]
+        · simp only [hc, ↓reduceIte, Complex.re_sum]
           refine Finset.sum_congr rfl fun j _ => by
             rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
         · simp [hc]
@@ -1424,7 +1440,7 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
           refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
         exact Finset.sum_comm
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp only [Complex.re_sum, Finset.mul_sum]
+      simp only [Finset.mul_sum]
     rw [hmove]
     exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hrhs_le j) (hw j)
   -- 4. Per-component AM-GM tangent inequality for support size ≤ 5
@@ -1454,7 +1470,7 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
         unfold a_j
         rw [← Finset.sum_subset (Finset.subset_univ s_e)]
         · refine Finset.sum_congr rfl fun x hx => ?_
-          rw [if_pos (Finset.mem_filter.mp hx).2]
+          simp only [(Finset.mem_filter.mp hx).2, ↓reduceIte]
         · intro x _ hx
           by_cases hp : bitParity x = 0
           · have hns : x ∉ s := fun h => hx (Finset.mem_filter.mpr ⟨h, hp⟩)
@@ -1473,7 +1489,7 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
         unfold b_j
         rw [← Finset.sum_subset (Finset.subset_univ s_o)]
         · refine Finset.sum_congr rfl fun x hx => ?_
-          rw [if_pos (Finset.mem_filter.mp hx).2]
+          simp only [(Finset.mem_filter.mp hx).2, ↓reduceIte]
         · intro x _ hx
           by_cases hp : bitParity x = 1
           · have hns : x ∉ s := fun h => hx (Finset.mem_filter.mpr ⟨h, hp⟩)
@@ -1498,23 +1514,16 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
       nlinarith
     have hprod_ge : (ke : ℝ) * (ko : ℝ) ≤ (R - μ * (ke : ℝ)) * (R - μ * (ko : ℝ)) := by
       have hS_ne : S ≠ 0 := ne_of_gt hS_pos
-      have hcheck : ∀ a b : ℕ, a + b ≤ 5 →
-          (a : ℝ) * (b : ℝ) ≤ (R - μ * (a : ℝ)) * (R - μ * (b : ℝ)) := by
-        intro a b hab
-        have hstep_ab :
-            (R - μ * (a : ℝ)) * (R - μ * (b : ℝ)) - (a : ℝ) * (b : ℝ) =
-            (144 * ((5 * E - 7) - (a : ℝ) * (2 * E - 3)) * ((5 * E - 7) - (b : ℝ) * (2 * E - 3)) -
-              (a : ℝ) * (b : ℝ) * (24 * (2 - E) * (E - 1))) / S ^ 2 := by
-          dsimp only [R, μ]
-          rw [← hS_sq]
-          field_simp [hS_ne]
-          ring
-        rw [sub_nonneg.symm, hstep_ab]
-        refine div_nonneg ?_ (sq_nonneg S)
-        have ha5 : a ≤ 5 := by omega
-        have hb5 : b ≤ 5 := by omega
-        interval_cases a <;> interval_cases b <;> norm_num at hab ⊢ <;> nlinarith
-      exact hcheck ke ko hke_ko
+      have hstep_ab :
+          (R - μ * (ke : ℝ)) * (R - μ * (ko : ℝ)) - (ke : ℝ) * (ko : ℝ) =
+          (144 * ((5 * E - 7) - (ke : ℝ) * (2 * E - 3)) * ((5 * E - 7) - (ko : ℝ) * (2 * E - 3)) -
+            (ke : ℝ) * (ko : ℝ) * (24 * (2 - E) * (E - 1))) / S ^ 2 := by
+        dsimp only [R, μ]
+        rw [← hS_sq]
+        field_simp [hS_ne]
+        ring
+      rw [sub_nonneg.symm, hstep_ab]
+      exact div_nonneg (parity_tangent_poly E hE_lo' hE_hi' ke ko hke_ko) (sq_nonneg S)
     have hce : 0 ≤ R - μ * (ke : ℝ) := hR_ge ke (by omega)
     have hco : 0 ≤ R - μ * (ko : ℝ) := hR_ge ko (by omega)
     have hcross : 2 * ‖a_j j‖ * ‖b_j j‖ ≤ (R - μ * (ke : ℝ)) * E_j + (R - μ * (ko : ℝ)) * O_j := by
@@ -1528,14 +1537,16 @@ theorem coherenceKernel_fw_gt_five_of_parity {n : ℕ} (r : ℝ)
         have h3 : 4 * ((ke : ℝ) * E_j) * ((ko : ℝ) * O_j) ≤
             4 * ((R - μ * (ke : ℝ)) * E_j) * ((R - μ * (ko : ℝ)) * O_j) := by
           have hEO_nn : 0 ≤ E_j * O_j := mul_nonneg hE_nonneg hO_nonneg
-          nlinarith [hprod_ge]
+          nlinarith only [hprod_ge, hEO_nn]
         have h4 : 0 ≤ ((R - μ * (ke : ℝ)) * E_j - (R - μ * (ko : ℝ)) * O_j) ^ 2 := sq_nonneg _
-        nlinarith
+        nlinarith only [h2, h3, h4]
+      have hlhs_nn : 0 ≤ 2 * ‖a_j j‖ * ‖b_j j‖ :=
+        mul_nonneg (mul_nonneg (by norm_num) (norm_nonneg _)) (norm_nonneg _)
       have hrhs_nn : 0 ≤ (R - μ * (ke : ℝ)) * E_j + (R - μ * (ko : ℝ)) * O_j :=
         add_nonneg (mul_nonneg hce hE_nonneg) (mul_nonneg hco hO_nonneg)
-      nlinarith [norm_nonneg (a_j j), norm_nonneg (b_j j)]
-    have hR_pos : 0 < R := div_pos (by linarith) hS_pos
-    nlinarith [ha_cs, hb_cs, hμ_pos, hEO_le, hR_pos]
+      exact (sq_le_sq₀ hlhs_nn hrhs_nn).mp hsq
+    have hR_pos : 0 < R := div_pos (by linarith [hE_lo']) hS_pos
+    nlinarith only [hcross, ha_cs, hb_cs, hμ_pos, hEO_le, hR_pos]
   -- 5. Combine weighted sum to reach `O ≤ S`, contradicting `S^2 < O^2`
   have hsum_le : O + μ * (1 + E) ≤ R := by
     calc O + μ * (1 + E)
@@ -1587,8 +1598,10 @@ theorem coherenceKernel_dephasing_mono_fw {n k : ℕ} (r₁ r₂ : Fin n → ℝ
         ((t : ℝ) : ℂ) • coherenceKernel (fun _ : Fin n => 2) r +
         (((1 - t : ℝ) : ℂ)) • K_pinch := by
       ext x y
+      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
       rw [hK_pinch_eq]
-      simp only [coherenceKernel, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      dsimp only
+      simp only [coherenceKernel]
       rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀),
         ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀)]
       have hrest :
@@ -1598,21 +1611,22 @@ theorem coherenceKernel_dephasing_mono_fw {n k : ℕ} (r₁ r₂ : Fin n → ℝ
         rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
       rw [hrest, Function.update_self]
       by_cases hxy : x i₀ = y i₀
-      · simp only [if_pos hxy]; push_cast; ring
-      · simp only [if_neg hxy]; push_cast; ring
+      · simp only [hxy, ↓reduceIte]; push_cast; ring
+      · simp only [hxy, ↓reduceIte]; push_cast; ring
     have hfw_smul : ∀ {c : ℝ} {M : Matrix (G2 n) (G2 n) ℂ},
         0 ≤ c → HasFactorWidthLe k M → HasFactorWidthLe k ((c : ℂ) • M) := by
-      intro c M hc ⟨m', w', v', hw', hs', rfl⟩
-      exact ⟨m', fun j => c * w' j, v', fun j => mul_nonneg hc (hw' j), hs', by
-        rw [Finset.smul_sum]; refine Finset.sum_congr rfl fun j _ => by
-          rw [smul_smul]; push_cast; rfl⟩
+      intro c M hc ⟨m', w', v', hw', hs', hM⟩
+      refine ⟨m', fun j => c * w' j, v', fun j => mul_nonneg hc (hw' j), hs', ?_⟩
+      rw [hM, Finset.smul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [smul_smul]; push_cast; rfl
     have hfw_add : ∀ {M₁ M₂ : Matrix (G2 n) (G2 n) ℂ},
         HasFactorWidthLe k M₁ → HasFactorWidthLe k M₂ → HasFactorWidthLe k (M₁ + M₂) := by
-      intro M₁ M₂ ⟨m₁, w₁, v₁, hw₁, hs₁, rfl⟩ ⟨m₂, w₂, v₂, hw₂, hs₂, rfl⟩
+      intro M₁ M₂ ⟨m₁, w₁, v₁, hw₁, hs₁, hM₁⟩ ⟨m₂, w₂, v₂, hw₂, hs₂, hM₂⟩
       refine ⟨m₁ + m₂, Fin.addCases w₁ w₂, Fin.addCases v₁ v₂, ?_, ?_, ?_⟩
       · intro j; refine Fin.addCases (fun a => by simpa using hw₁ a) (fun b => by simpa using hw₂ b) j
       · intro j; refine Fin.addCases (fun a => by simpa using hs₁ a) (fun b => by simpa using hs₂ b) j
-      · rw [Fin.sum_univ_add]; simp
+      · rw [hM₁, hM₂, Fin.sum_univ_add]; simp
     have hfw_v0 : HasFactorWidthLe k (∑ j : Fin m, ((w j : ℝ) : ℂ) • pureState (v0 j)) := by
       refine ⟨m, w, v0, hw, fun j => ?_, rfl⟩
       rcases hsupp j with ⟨s, hs, hv⟩
@@ -1652,7 +1666,7 @@ theorem coherenceKernel_dephasing_mono_fw {n k : ℕ} (r₁ r₂ : Fin n → ℝ
       have ht0 : 0 ≤ t := div_nonneg (h1 i₀) (le_of_lt hr2_pos)
       have ht1 : t ≤ 1 := (div_le_one hr2_pos).mpr (hle i₀)
       have hmul : t * (if i₀ ∈ T then r₁ i₀ else r₂ i₀) = r₁ i₀ := by
-        simp only [if_neg hi₀, t]; field_simp [hr2_zero]
+        simp only [hi₀, ↓reduceIte, t]; field_simp [hr2_zero]
       rw [← hmul]
       exact hsingle _ i₀ t ht0 ht1 ih
 

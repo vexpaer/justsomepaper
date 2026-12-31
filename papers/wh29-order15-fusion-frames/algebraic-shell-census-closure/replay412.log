@@ -1,0 +1,13 @@
+PASS X=15985 (M=  115, aniso=[5, 23]      , split=[139]) req=1.71623 < L_lift=1.71636 [CATALOG > X/m]
+PASS X=25897 (M= 1363, aniso=[29, 47]     , split=[19] ) req=1.72738 < L_lift=1.74318 [INF-FAMILY > sqrt(3)]
+PASS X=11431 (M= 1633, aniso=[23, 71]     , split=[7]  ) req=1.73144 < L_lift=1.74246 [INF-FAMILY > sqrt(3)]
+PASS X=30583 (M= 4369, aniso=[17, 257]    , split=[7]  ) req=1.72473 < L_lift=1.74664 [INF-FAMILY > sqrt(3)]
+PASS X=29315 (M= 2255, aniso=[5, 11, 41]  , split=[13] ) req=1.72279 < L_lift=1.74970 [INF-FAMILY > sqrt(3)]
+PASS X= 8555 (M= 8555, aniso=[5, 29, 59]  , split=[]   ) req=1.70554 < L_lift=1.74945 [INF-FAMILY > sqrt(3)]
+PASS X=18815 (M=18815, aniso=[5, 53, 71]  , split=[]   ) req=1.73186 < L_lift=1.74937 [INF-FAMILY > sqrt(3)]
+PASS X=25085 (M=25085, aniso=[5, 29, 173] , split=[]   ) req=1.70599 < L_lift=1.74851 [INF-FAMILY > sqrt(3)]
+PASS X=31595 (M=31595, aniso=[5, 71, 89]  , split=[]   ) req=1.73161 < L_lift=1.74798 [INF-FAMILY > sqrt(3)]
+PASS X=33785 (M=33785, aniso=[5, 29, 233] , split=[]   ) req=1.70579 < L_lift=1.74795 [INF-FAMILY > sqrt(3)]
+
+ALL 10/10 FINAL RESIDUALS UNCONDITIONALLY CERTIFIED (9 STRICTLY BEYOND sqrt(3)).
+Bos-Waldron catalog coverage (m <= 20,000): 4,809 -> 4,819 / 4,819 (100.00%, 0 residuals left).

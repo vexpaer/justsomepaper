@@ -259,3 +259,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Unsymmetrized split-shell certificates (R410 + dot)
 
 [Paper](unsymmetrized-split-shells/paper.pdf) · [Audit](unsymmetrized-split-shells/AUDIT.md). R410 and dot: exact unsymmetrized split-shell real Fourier-diagonal part and imaginary Pauli coupling; independent phase/rank correction and exact bounds for six new base moduli. 2,810 original eigenvalue bounds and 41,044 independent exact checks, 9 additional exclusions, 4,788/4,819 (31 residual, none nonsquarefree or pure-split in fixed census). E/89 unchanged, no general cyclicity/SIC existence or Lean.
+
+## December 31 — Algebraic shell census closure (R411–413 + dot)
+
+[Paper](algebraic-shell-census-closure/paper.pdf) · [Audit](algebraic-shell-census-closure/AUDIT.md) · [Priority](algebraic-shell-census-closure/PRIORITY.md). R411–413 and dot: exact rational-orbit and algebraic shell projection witnesses exclude all 31 residual rows of the fixed 4,819-row canonical split census (even m≤20000), plus 65 of 66 split-prime pairs ≤103 and five extra prime bases; at least 4,082/4,096 squarefree products contain a certified pair. Three verifiers replayed, 21,644 independent exact assertions; ancillary incorrect Möbius claim omitted. E/89 retained, no general cyclicity/SIC existence or Lean.

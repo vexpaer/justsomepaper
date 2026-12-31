@@ -1,0 +1,27 @@
+ORBIT-PROOF PASS p2520: L=2520, orbits=21, terms=41, unique_freqs=63
+ORBIT-PROOF PASS p2772: L=2772, orbits=13, terms=25, unique_freqs=39
+
+PASS X= 5191 (M= 5191, aniso=[29, 179]     , split=[]  ) [p2520] req=1.70532 < L_lift=1.71997
+PASS X= 6583 (M= 6583, aniso=[29, 227]     , split=[]  ) [p2520] req=1.70632 < L_lift=1.72007
+PASS X= 6667 (M= 6667, aniso=[59, 113]     , split=[]  ) [p2520] req=1.68614 < L_lift=1.71978
+PASS X=10237 (M=10237, aniso=[29, 353]     , split=[]  ) [p2520] req=1.70559 < L_lift=1.72056
+PASS X=11629 (M=11629, aniso=[29, 401]     , split=[]  ) [p2520] req=1.70613 < L_lift=1.72052
+PASS X=14993 (M=14993, aniso=[11, 29, 47]  , split=[]  ) [p2520] req=1.70607 < L_lift=1.72084
+PASS X=15397 (M=15397, aniso=[89, 173]     , split=[]  ) [p2520] req=1.67942 < L_lift=1.72035
+PASS X=17015 (M=17015, aniso=[5, 41, 83]   , split=[]  ) [p2772] req=1.69404 < L_lift=1.69567
+PASS X=18391 (M=18391, aniso=[53, 347]     , split=[]  ) [p2520] req=1.70951 < L_lift=1.72042
+PASS X=18871 (M=18871, aniso=[113, 167]    , split=[]  ) [p2520] req=1.68671 < L_lift=1.72049
+PASS X=20329 (M=20329, aniso=[29, 701]     , split=[]  ) [p2520] req=1.70573 < L_lift=1.72071
+PASS X=21181 (M=21181, aniso=[59, 359]     , split=[]  ) [p2520] req=1.68558 < L_lift=1.72058
+PASS X=21721 (M= 3103, aniso=[29, 107]     , split=[7] ) [p2520] req=1.70601 < L_lift=1.71976
+PASS X=24319 (M=24319, aniso=[83, 293]     , split=[]  ) [p2520] req=1.69375 < L_lift=1.72058
+PASS X=25777 (M=25777, aniso=[149, 173]    , split=[]  ) [p2520] req=1.71275 < L_lift=1.72059
+PASS X=26767 (M= 2059, aniso=[29, 71]      , split=[13]) [p2520] req=1.70599 < L_lift=1.71900
+PASS X=27553 (M=27553, aniso=[59, 467]     , split=[]  ) [p2520] req=1.68581 < L_lift=1.72051
+PASS X=27727 (M= 3961, aniso=[17, 233]     , split=[7] ) [p2520] req=1.67615 < L_lift=1.71933
+PASS X=30421 (M=30421, aniso=[29, 1049]    , split=[]  ) [p2520] req=1.70578 < L_lift=1.72051
+PASS X=31813 (M=31813, aniso=[29, 1097]    , split=[]  ) [p2520] req=1.70597 < L_lift=1.72063
+PASS X=34081 (M=34081, aniso=[173, 197]    , split=[]  ) [p2520] req=1.71295 < L_lift=1.72070
+
+ALL 21/31 RESIDUALS OF afd0c2f2 UNCONDITIONALLY CLEARED BY TWO UNIVERSAL POLYNOMIALS.
+Bos-Waldron coverage: 4,788 -> 4,809 / 4,819 (99.79%, only 10 residuals left).

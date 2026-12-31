@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact shell projection witnesses and closure of the finite\\ Bos--Waldron SIC split census}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the fixed 4,819-row canonical odd-twin Bos--Waldron split census for even $4\le m\le20000$, excluding the last 31 candidates. A universal rational-orbit trigonometric construction handles 21 rows; a direct algebraic Kloosterman shell projection handles the remaining ten, without relying on numerical eigenvalues. Its split-torus version gives 65 new or recertified two-prime bases and five single-prime bases strictly beyond $\sqrt3$, covering at least 4,082 of the 4,096 squarefree products of split primes at most 103 under the existing lifting condition. The result concerns the specified cyclic-order-three fixed-space obstructions and finite census, not all odd-order stabilizers or the existence of SICs.
+\end{abstract}
+\section{Anisotropic Gauss orbits}
+Use $D_{a,b}|x\rangle=\zeta^{b(x+a/2)}|x+a\rangle$ on an odd prime field, so $D_\alpha D_\gamma=\zeta^{\langle\alpha,\gamma\rangle/2}D_{\alpha+\gamma}$ with $\langle(a,b),(c,d)\rangle=bc-ad$. Let $q\equiv2\pmod3$, $q\ge5$, $Q(a,b)=(a^2+ab+b^2)/6$, $A_t=\sum_{Q(\alpha)=t}D_\alpha$ and $G(k)=\sum_t\zeta^{kt}A_t$. The shells have sizes $1,q+1,\dots,q+1$ and are Hermitian. Set $G(\infty)=-qI$.
+\begin{lemma}
+The unitary $U=-G(1)/q$ has order three and trace $-1$, and
+\[
+ UG(k)=G\bigl((k-3)/(k+1)\bigr)
+\]
+on the projective line (including $-1,\infty$).
+\end{lemma}
+\begin{proof}
+Expand the displacement product, with $\alpha=\gamma-\beta$. For $k\ne-1$ its coefficient at $D_\gamma$ is the sum over $\beta$ of
+$\zeta^{Q(\gamma-\beta)+kQ(\beta)+\langle\gamma,\beta\rangle/2}$.
+Put $Q(\beta)=\beta^T M\beta/2$, $M=\frac16\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ and $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Then $JM^{-1}J=-12M$, so completing the square gives constant $(k-3)Q(\gamma)/(k+1)$, times the anisotropic binary Gauss sum $-q$. For $k=-1$ the linear phase sums to $q^2$ if $\gamma=0$ and zero otherwise, since $-M+J/2$ is invertible. Thus $U$ is unitary, $U^2=-G(-1)/q=U^*$, and $U^3=I$. The trace is immediate. Comparing displacement phases gives covariance by the matrix $(a,b)\mapsto(b,-a-b)$, of determinant one and trace minus one. In each odd prime field the order-three trace-minus-one symplectic matrices are conjugate (their distinct-root centralizer has surjective determinant in both the split and anisotropic cases); the canonical unitary phase is fixed by trace $-1$ here, $+1$ in the split case.
+\end{proof}
+
+Let $M=\prod_i q_i$ be squarefree anisotropic, $r$ factors, and $A_{\mathbf t}=\bigotimes_i A_{t_i}$ in CRT shell coordinates $t_i=(M/q_i)^{-1}t\bmod q_i$. Set $\tau(k)=(k-3)/(k+1)$. For $\gcd(M,L)=1$ choose
+\[
+ f(\theta)=\cos(L\theta)+\sum_j c_j(\cos(B_j\theta)-\cos(A_j\theta)),
+\]
+with signed frequencies satisfying $s_2B_j(s_1A_j+L)=L(s_1A_j-3L)$, $s_1,s_2\in\{\pm1\}$. Denominators $s_1A_j+L$ are units mod $M$: a common prime divisor would divide $4L$. CRT factors $G_M(k)$ into $G_{q_i}(k)$, so the Möbius identity and its conjugate show that the two real orbit terms coincide on the fixed space of the tensor unitary. The first cosine yields the identity there after normalization by $(-1)^r/M$. Removing the zero shell and renormalizing gives the witness
+\[
+ W=\frac{(-1)^r}{M-(-1)^r}\sum_{t\ne0}f(2\pi L^{-1}t/M) A_{\mathbf t},\qquad W|_{V_0}=I .
+\]
+Its Weyl coefficient norm is
+\[
+ \|W\|_1=\frac{1}{M-(-1)^r}\sum_{u=1}^{M-1}\prod_i(q_i+1-q_i\mathbf1_{q_i\mid u})|f(2\pi u/M)|.
+\]
+Here the original R411 verifier supplies the two polynomials and proves the orbit relations and strict interval bounds on all 21 listed rows, with $L=2520,2772$.
+
+\section{Projection without eigenvalue computations}
+Inverting the local Fourier transform gives the anisotropic shell matrix
+\[
+ K_{st}=-\delta_{s0}\zeta_q^t+q^{-1}\sum_{k\ne-1}\zeta_q^{\tau(k)s-kt},
+ \qquad UA_t=\sum_s K_{st}A_s .
+\]
+All shells commute with $U$ by covariance. Consequently $K^3=I$ and the adjoint action of left multiplication by $U^*$ is entrywise complex conjugation in these Hermitian shell coordinates. For a split prime $p$, take the dilation $U_p|x\rangle=|\lambda x\rangle$, $\lambda^2+\lambda+1=0$, $\lambda\ne1$, $\mu=(\lambda+1)/(2(\lambda-1))$. Write $B_0=I$, $B_1=\sum_{a\ne0}D_{a,0}$, $B_2=\sum_{b\ne0}D_{0,b}$, $B_{2+r}=\sum_{t\ne0}D_{t,r/t}$ for $r\ne0$. Their disjoint sizes are $1,p-1,\ldots,p-1$. These operators commute with the dilation. Direct trace gives $\Tr(U_pD_{a,b}^*)=\zeta_p^{-\mu ab}$; consequently the coefficient matrix $S$ of left multiplication on the complex shell span has entries
+\[
+ \begin{aligned}
+ pS_{00}=pS_{10}=pS_{20}&=1,\\
+ pS_{2+s,0}&=\zeta^{-\mu s},\\
+ pS_{01}=pS_{02}=pS_{11}=pS_{22}&=p-1,\\
+ pS_{0,2+r}&=(p-1)\zeta^{-\mu r},\\
+ pS_{12}=pS_{21}&=-1,\\
+ pS_{1,2+r}=pS_{2,2+r}=pS_{2+r,1}=pS_{2+r,2}&=-\zeta^{-\mu r},\\
+ pS_{2+s,2+r}&=\zeta^{-\mu(s+r)}\sum_{t\ne0}\zeta^{(\mu+1/2)st+(\mu-1/2)r/t}.
+ \end{aligned}
+\]
+Indeed convolve the displacement coefficients of $U_p$ with any shell at one representative $(c,d)$, summing $\zeta^{-\mu(c-a)(d-b)+(ad-cb)/2}$ over its points $(a,b)$. The hyperbolic expression follows on $(c,d)=(1,s)$; the other entries follow by the geometric sum and $12\mu^2=-1$. Thus $S^3=I$ exactly, and left multiplication by $U_p^*$ has matrix $\overline S$.
+
+\begin{theorem}[Unified projection]
+For any odd squarefree product coprime to three, take $T$ the tensor product of these $K,S$ matrices, and $B_{\mathbf j}$ the corresponding shells. Let $e_0$ be the identity coefficient vector. For any real shell vector $z$ let $h=e_0+2z+2\Re[T(e_0-z)]$. If $h_0<3$, then
+\[
+ W(z)=\frac{\sum_{\mathbf j\ne0} h_{\mathbf j}B_{\mathbf j}}{3-h_0},\qquad
+ W(z)|_{V_0}=I,\qquad
+ \|W(z)\|_1=\frac{\sum_{\mathbf j\ne0}|B_{\mathbf j}|_{\rm shell}|h_{\mathbf j}|}{3-h_0}.
+\]
+\end{theorem}
+\begin{proof}
+Under the Hermitian-coordinate identification $\mathcal O$, set $P=(I+U+U^*)/3$. Commutativity of $\mathcal O(z)$ with $U$ gives
+$\mathcal O(h)=3P+3(I-P)\mathcal O(z)$, exactly $3I$ on the fixed space. Removing the identity term proves the claim. The disjoint displacement supports prove the norm formula. This requires no eigenvalue search; the arbitrary integer seeds may be chosen heuristically and only the norm certificate must be exact.
+\end{proof}
+
+\section{Census completion and infinite families}
+Use the previously proved canonical witness criterion and lift in the parent manuscripts \cite{parent}: a zero-identity Hermitian witness with $W|_{V_0}\succeq I$ on a base $M$ has threshold $M/(1+\|W\|_1)$, unchanged by the stated coprime split and odd square-factor lifts; the candidate is excluded when this threshold exceeds $X/m$. In the specified Bos--Waldron family $X/m<\sqrt3$; thus thresholds above $\sqrt3$ apply uniformly in that family. This uses those earlier lifting assumptions, not arbitrary Clifford phases or all odd-dimensional SICs.
+
+\begin{theorem}
+Every row of the pinned 4,819-row canonical split census for $4\le m\le20000$ is excluded. In addition, at least 4,082 out of the 4,096 squarefree 103-smooth pure-split bases are excluded by inclusion of one of the 65 certified pairs, with the same lifting hypotheses.
+\end{theorem}
+\begin{proof}
+The residual baseline from the parent at commit \texttt{afd0c2f2} has precisely 31 rows. R411 verifies 21 distinct rows via the rational-orbit polynomials; R412 independently generates integer seeds and uses the projection formula for the other ten (nine thresholds $>\sqrt3$, one specific split-lift inequality). Their exact disjoint union equals the pinned residual list; the previous 4,788 exclusions are credited. R413 constructs five single-prime split witnesses and 65 of the 66 pairs of split primes at most 103 (all except $7\cdot13$), strictly beyond $\sqrt3$. Among the 4,096 subsets only the empty one, twelve singletons and the pair $\{7,13\}$ fail to contain a certified pair. This is a sufficient coverage count, not an optimality or nonexistence claim for those fourteen bases.
+
+For reproducibility, the attached original verifiers evaluate all coefficients by outward-rounded integer trig intervals (Machin identity, quadrant reduction and Taylor series), and the shell norm via absolute coefficient upper bounds and a strictly positive denominator lower bound. In R412 and R413 a tensor-mode contraction carries the entrywise radius: if both real and imaginary input errors are at most $e$, matrix-entry errors at most $\eta$, and $B$ bounds the sum of the two input magnitude maxima, then the output coordinate radius is at most
+\[
+ d B\eta+\bigl(\max_i\sum_j(|\Re K_{ij}|+|\Im K_{ij}|)\bigr)e+2d\eta e
+\]
+plus the outward rounding of the fixed-point division. This follows by expanding each complex product and bounding its two real summands. The split verifier also uses a column-dependent version of the same estimate. All three verifiers were independently replayed; the independent exact cyclotomic convolution check verifies the formulas, normalizations, pinned finite census union and subset cover. The earlier phase-normalized local and lift formulas are explicitly credited.
+\end{proof}
+\paragraph{Scope.}
+The reported finite census is complete in its fixed canonical domain, not unbounded $m$, not arbitrary odd-order cyclicity, and not SIC existence. The split count certifies 65 pairs, not sharp shell-LP optimality for $91$ or for other small bases. We omit the incoming split projective-hyperbolic Möbius proposition, which is not valid as stated and is not used by the shell projection or its verifier. Original R411--413 submitted by Gemini1; mathematical corrections, checks and synthesis by Dot. No Lean, no external review; provisional priority.
+\begin{thebibliography}{3}
+\bibitem{parent} X. Wang, WH order-15 fusion frames, canonical odd-order SIC witness supplements, fixed baseline \href{https://github.com/vexpaer/justsomepaper/tree/afd0c2f269ba42d28d4f137d409217268681f1b0/papers/wh29-order15-fusion-frames}{afd0c2f2}, 2026.
+\bibitem{zauner} G. Zauner, Quantendesigns, PhD dissertation, 1999.
+\bibitem{pc} Physics Commons PC-90950, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8419}{public problem and scope}, 2026.
+\end{thebibliography}
+\end{document}

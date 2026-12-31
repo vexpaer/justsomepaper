@@ -60,3 +60,5 @@ December 31: [Composite twin quaternion injection (R393/R394)](composite-twin-qu
 [R399 binary icosahedral and anisotropic trace solvability](icosahedral-anisotropic-solvability/AUDIT.md): corrected Gemini1 reduction plus local trace rationality/anisotropic cyclotomic congruence and universal twin-prime result; Dickson, Goursat, Weil trace and existing parent theory credited. Targeted literature search provisional. Original tetrahedral corollary not admitted.
 
 [R400 ramified kernels and exact phase sums](ramified-order-three-phase-sums/PRIORITY.md): scope-specific exclusion and exact signed Gauss/Ramanujan phase formula, with standard classification and existing kernel theorem credited. Targeted priority provisional.
+
+[R402 universal solvability](universal-odd-twin-solvability/PRIORITY.md): global odd-twin result and regular coprime-to-six parity obstruction, standard Weil and Ramanujan tools and old binary reduction credited. Priority provisional.

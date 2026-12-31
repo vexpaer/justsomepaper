@@ -154,3 +154,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 ## December 31 reassessment: R400 exact Weyl phase sum
 [Audit](ramified-order-three-phase-sums/AUDIT.md): All qualifying near-balanced ramified active factors exclude order-three kernels; exact unramified phase sum strengthens finite coverage to 3,676/4,819. No general cyclicity or Lean. E/89 (22/24/13/18/7/5) retained; no O gate or Lean.
+
+## December 31 reassessment: universal odd-twin solvability
+
+[Audit](universal-odd-twin-solvability/AUDIT.md): global odd-twin solvability and stronger regular order-three parity exclusion with 18,723 original and 146,201 independent checks. Provisional E/89 retained (22/24/13/18/7/5); general cyclicity and SIC existence not established, no Lean.

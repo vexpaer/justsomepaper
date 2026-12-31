@@ -1,0 +1,12 @@
+ROUND 402 PURE-INTEGER VERIFICATION: ALL PASS
+Total assertions passed: 18723
+T5-eligible primes checked (e=1..5): 1123
+Total odd twin dimensions checked (4 <= m <= 20,000): 9999 / 9999 (100% solvable)
+Dimensions with T5(d) > m + 1: 3312
+Total candidate supports T | T5(d) (T > m + 1) eliminated: 6525
+Tightest relative margin case: m=94, T=2945, W3(T)=35035, margin=241702/276830
+Spotlight m=182: T5=11041 [(61, 1), (181, 1)], T*m=2009462 > (m-1)+W3(T)=98102, margin=1911360
+Spotlight m=542: T5=97921 [(181, 1), (541, 1)], T*m=53073182 > (m-1)+W3(T)=877502, margin=52195680
+Spotlight m=1046: T5=364705 [(5, 1), (11, 1), (19, 1), (349, 1)], T*m=381481430 > (m-1)+W3(T)=5231270, margin=376250160
+Spotlight m=1200: T5=1439999 [(11, 1), (109, 1), (1201, 1)], T*m=1727998800 > (m-1)+W3(T)=15215424, margin=1712783376
+Spotlight m=1804: T5=1084805 [(5, 1), (19, 2), (601, 1)], T*m=1956988220 > (m-1)+W3(T)=21799306, margin=1935188914

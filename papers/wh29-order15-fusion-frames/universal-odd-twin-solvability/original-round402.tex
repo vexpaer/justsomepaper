@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unconditional Solvability of Faithful Symplectic WH-SIC Clifford Stabilizers in Every Odd Twin Dimension \texorpdfstring{$d = m^2 - 1$}{d = m^2 - 1}}
+\author{Ximing Wang\thanks{South China University of Technology. Status: \textbf{Unformalized} (pure-integer computational verification only; no Lean~4 formalization or CI badge claimed).}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the merged baseline \texttt{icosahedral-anisotropic-\allowbreak solvability} (\texttt{97fed0e2}), any non-solvable faithful symplectic Weyl--Heisenberg SIC-POVM (WH-SIC) Clifford stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ in an odd twin dimension $d = m^2 - 1$ ($m \ge 4$ even) was unconditionally reduced to a pure-local binary icosahedral subgroup $S \cong \mathrm{SL}_2(\mathbb{F}_5)$ acting faithfully on a coprime divisor $T \mid T_5(d)$ ($T > m+1$) and trivially on $d/T$, leaving $390$ unresolved even $m \in [4, 20{,}000]$ starting at $m = 182$ ($T_5 = 61 \cdot 181$) and leaving arbitrary split-prime supports open for general $m$.
+
+We prove unconditionally, with \emph{zero} exceptions and \emph{no} upper bound on $m$, that for every even integer $m \ge 4$, the faithful symplectic WH-SIC Clifford stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/(m^2-1)\mathbb{Z})$ is \textbf{solvable} (Theorem~\ref{thm:global_solvability}). The proof applies the normalized cyclotomic field trace $\Lambda_T := \varphi(T)^{-1}\operatorname{Tr}_{\mathbb{Q}(\zeta_T)/\mathbb{Q}}$ to the exact order-$3$ Weil trace equation $\eta_T T m - m = \sum_{x \ne 0} s_x \zeta_T^{Q_T(x)} \in \mathbb{Z}$ for an order-$3$ element $g \in S$. By Ramanujan-sum multiplicativity, the $\ell_1$-norm of the projected trace factors completely over all prime powers $p^e \parallel T$---both anisotropic ($p \equiv 2 \pmod 3$) and split ($p \equiv 1 \pmod 3$)---into exact closed-form weights $W_3(p, e)$. Because every prime $p \mid T_5(d)$ satisfies $p = 5$ or $p \equiv \pm 1 \pmod 5$, every split prime satisfies $p \equiv 1, 19 \pmod{30}$ and hence $p \ge 19$, yielding the universal prime-power inequality $W_3(p, e)/p^e < \frac{2}{3}\sqrt{p^e}$ for \emph{all} $p \mid T_5(d)$ and \emph{all} $e \ge 1$. Multiplying over $p^e \parallel T$ and using $\sqrt{T} \le \sqrt{m^2 - 1} < m$ forces $T m < (m - 1) + \frac{2}{3} T m$, hence $T < 3$, contradicting $T \ge 5$.
+
+As a complementary sanity check, the pure-integer script \texttt{verify\_round402.py} ($18{,}723$ assertions, AST-audited with zero floating-point literals and zero true-division operators) exhaustively verifies the exact Weil quadratic stratum counts on small prime powers, the composite CRT tensor-product identity, the prime-power inequality for all $1{,}123$ $T_5$-eligible primes up to $20{,}000$ ($1 \le e \le 5$), and all $6{,}525$ candidate supports across all $9{,}999$ odd twin dimensions $4 \le m \le 20{,}000$ ($9{,}999/9{,}999 = 100\%$). We do not claim global SIC-POVM existence or general odd-order stabilizer cyclicity.
+\end{abstract}
+
+\section{Introduction and Setup}
+Let $d = m^2 - 1 = (m-1)(m+1)$ with $m \ge 4$ even be an odd twin dimension, and suppose $|\psi\rangle \in \mathbb{C}^d$ is a Weyl--Heisenberg SIC-POVM (WH-SIC) fiducial vector with faithful symplectic Clifford stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$~\cite{Zauner1999,Appleby2005,ScottGrassl2010,ABDF2017,AFK2019,BosWaldron2023}. The canonical classification of Clifford symmetries and the structure of $H$ in odd twin dimensions have been developed through a sequence of repo baselines, culminating in the merged baseline \texttt{icosahedral-anisotropic-\allowbreak solvability} (\texttt{97fed0e2}).
+
+\begin{proposition}[{Reduction to Pure-Local $\mathrm{SL}_2(\mathbb{F}_5)$~\cite{Baseline97fed0e2}}]\label{prop:setup}
+Let $d = m^2 - 1$ ($m \ge 4$ even), and suppose $H \le \mathrm{SL}_2(\mathbb{Z}/d\mathbb{Z})$ is the faithful symplectic stabilizer of a WH-SIC fiducial $|\psi\rangle \in \mathbb{C}^d$. Define
+\[
+  T_5(d) := \Biggl(\prod_{\substack{p^e \parallel d \\ p \equiv \pm 1 \pmod 5}} p^e\Biggr)
+  \cdot \begin{cases} 5 & \text{if } 5 \parallel d, \\ 1 & \text{otherwise.} \end{cases}
+\]
+If $H$ is non-solvable, then $H$ contains a subgroup $S \cong \mathrm{SL}_2(\mathbb{F}_5)$ acting faithfully on every prime-power factor of a coprime divisor $T \mid T_5(d)$ (with $T > m + 1$, in particular $T \ge 5$) and trivially on $d/T$. Moreover, under the exact linear Weil representation $h \mapsto U_{h,T} \otimes I_{d/T}$ on $\mathbb{C}^d \cong \mathbb{C}^T \otimes \mathbb{C}^{d/T}$:
+\begin{enumerate}
+  \item Because $S$ is perfect ($[S, S] = S$), its eigenphase character on $|\psi\rangle$ is trivial, so $(U_{h,T} \otimes I_{d/T})|\psi\rangle = |\psi\rangle$ for all $h \in S$.
+  \item The central involution $-I_T \in S$ lifts to $\varepsilon_T P_T \otimes I_{d/T}$ ($\varepsilon_T = (-1)^{(T-1)/2}$, $P_T D_x P_T = D_{-x} = D_x^\dagger$), forcing the reduced state $\rho_T := \operatorname{Tr}_{d/T}(|\psi\rangle\langle\psi|)$ to satisfy $P_T \rho_T P_T = \rho_T$ and hence
+  \begin{equation}\label{eq:real_signs}
+    \operatorname{Tr}(\rho_T D_x) = \frac{s_x}{m}, \qquad s_x \in \{+1, -1\}, \qquad \forall\, x \in (\mathbb{Z}/T\mathbb{Z})^2 \setminus \{0\}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\section{Order-3 Weil Trace and Normalized Cyclotomic Projection}
+Let $g \in S \cong \mathrm{SL}_2(\mathbb{F}_5)$ be an element of order $3$. Since every prime $p \mid T$ satisfies $p = 5$ or $p \equiv \pm 1 \pmod 5$, we have $\gcd(6, T) = 1$. For each $p^e \parallel T$, $g$ acts faithfully mod $p^e$, so $g \not\equiv I \pmod p$ (as $\ker(\mathrm{SL}_2(\mathbb{Z}/p^e\mathbb{Z}) \to \mathrm{SL}_2(\mathbb{F}_p))$ is a $p$-group with $p \ne 3$). From $g^3 - I = (g - I)(g^2 + g + I) = 0$ and the invertibility of $g - I$ modulo $p$ (hence modulo $p^e$), it follows that $g^2 + g + I \equiv 0 \pmod T$, $\operatorname{tr}(g) \equiv -1 \pmod T$, and $\det(I - g) \equiv 3 \in (\mathbb{Z}/T\mathbb{Z})^\times$.
+
+In particular, $I - g$ is invertible modulo $T$, with $(I - g)^{-1} \equiv 3^{-1}(2I + g) \pmod T$. By standard properties of the exact odd-dimension Weil representation~\cite{Appleby2005,Baseline97fed0e2}, $\eta_T := \operatorname{Tr}(U_{g,T}) = \left(\frac{-3}{T}\right) \in \{+1, -1\}$ (the Jacobi symbol), and for every $x \in (\mathbb{Z}/T\mathbb{Z})^2$,
+\[
+  \operatorname{Tr}(D_x^\dagger U_{g,T}) = \eta_T\, \zeta_T^{Q_T(x)},
+\]
+where $\zeta_T := e^{2\pi i / T}$ and $Q_T(x) \equiv \pm 6^{-1}\omega(x, gx) \pmod T$ is a non-degenerate binary quadratic form over $\mathbb{Z}/T\mathbb{Z}$ with symplectic form $\omega((u_1,u_2),(v_1,v_2)) = u_1 v_2 - u_2 v_1$. Writing $g = \begin{pmatrix} a & b \\ c & d' \end{pmatrix}$ with $a + d' \equiv -1$ and $ad' - bc \equiv 1 \pmod T$, we have $\omega((u,v), g(u,v)) = c u^2 + (d' - a)uv - b v^2$, whose discriminant is
+\[
+  \Delta \equiv (d' - a)^2 + 4bc = (a + d')^2 - 4(ad' - bc) \equiv (-1)^2 - 4 = -3 \pmod T.
+\]
+
+Expanding $1 = \langle \psi | (U_{g,T} \otimes I_{d/T}) | \psi \rangle = \operatorname{Tr}(\rho_T U_{g,T})$ in the Weyl--Heisenberg basis $U_{g,T} = T^{-1}\sum_{x \in (\mathbb{Z}/T\mathbb{Z})^2} \operatorname{Tr}(D_x^\dagger U_{g,T}) D_x$ and multiplying by $\eta_T T m$ yields the exact rational cyclotomic equation
+\begin{equation}\label{eq:order3_cycl}
+  \eta_T T m - m = \sum_{x \in (\mathbb{Z}/T\mathbb{Z})^2 \setminus \{0\}} s_x\, \zeta_T^{Q_T(x)} \in \mathbb{Z}.
+\end{equation}
+
+\begin{lemma}[Normalized Cyclotomic Field Trace Bound]\label{lem:trace_bound}
+Let $T = \prod_{i=1}^k p_i^{e_i}$ ($p_i \ge 5$ distinct odd primes, $e_i \ge 1$) and let $\Lambda_T := \varphi(T)^{-1}\operatorname{Tr}_{\mathbb{Q}(\zeta_T)/\mathbb{Q}} : \mathbb{Q}(\zeta_T) \to \mathbb{Q}$ be the normalized field trace. Then~\eqref{eq:order3_cycl} implies
+\begin{equation}\label{eq:master_bound}
+  T m \le (m - 1) + \prod_{i=1}^k W_3(p_i, e_i),
+  \qquad W_3(p, e) := \sum_{x \in (\mathbb{Z}/p^e\mathbb{Z})^2} \bigl|\Lambda_{p^e}\bigl(\zeta_{p^e}^{Q_{p^e}(x)}\bigr)\bigr|,
+\end{equation}
+where $Q_{p^e}$ is the reduction of $Q_T$ modulo $p^e$.
+\end{lemma}
+
+\begin{proof}
+For any $a \in \mathbb{Z}/T\mathbb{Z}$, the Galois conjugates of $\zeta_T^a$ yield the Ramanujan-sum evaluation
+\[
+  \Lambda_T(\zeta_T^a) = \frac{\mu\bigl(T/\gcd(a, T)\bigr)}{\varphi\bigl(T/\gcd(a, T)\bigr)}
+  = \prod_{i=1}^k \Lambda_{p_i^{e_i}}\bigl(\zeta_{p_i^{e_i}}^{a_i}\bigr),
+  \qquad \Lambda_{p^e}(\zeta_{p^e}^{a_i}) =
+  \begin{cases}
+    1 & \text{if } v_p(a_i) \ge e, \\
+    -\frac{1}{p-1} & \text{if } v_p(a_i) = e - 1, \\
+    0 & \text{if } v_p(a_i) \le e - 2,
+  \end{cases}
+\]
+where $a_i \equiv a \pmod{p_i^{e_i}}$. Because $\eta_T T m - m \in \mathbb{Q}$ and every $s_x \in \{+1, -1\} \subset \mathbb{Q}$, applying the $\mathbb{Q}$-linear functional $\Lambda_T$ to~\eqref{eq:order3_cycl} leaves the left-hand side unchanged and gives
+\[
+  \eta_T T m - m = \sum_{x \in (\mathbb{Z}/T\mathbb{Z})^2 \setminus \{0\}} s_x\, \Lambda_T\bigl(\zeta_T^{Q_T(x)}\bigr).
+\]
+Since $T \ge 5$, $|\eta_T T m - m| \ge T m - m$. Taking absolute values, using $|s_x| = 1$, adding and subtracting the $x = 0$ term ($\Lambda_T(\zeta_T^0) = 1$), and factoring over the Chinese Remainder Theorem isomorphism $(\mathbb{Z}/T\mathbb{Z})^2 \cong \prod_{i=1}^k (\mathbb{Z}/p_i^{e_i}\mathbb{Z})^2$ gives
+\[
+  T m - m \le \Biggl(\sum_{x \in (\mathbb{Z}/T\mathbb{Z})^2} \bigl|\Lambda_T\bigl(\zeta_T^{Q_T(x)}\bigr)\bigr|\Biggr) - 1
+  = \Biggl(\prod_{i=1}^k W_3(p_i, e_i)\Biggr) - 1. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Exact Evaluation of $W_3(p, e)$ for Anisotropic and Split Prime Powers]\label{prop:W3_eval}
+Let $p \ge 5$ be a prime and $e \ge 1$. For any binary quadratic form $Q_{p^e}$ over $\mathbb{Z}/p^e\mathbb{Z}$ of discriminant $\Delta \equiv -3 \pmod{p^e}$:
+\begin{enumerate}
+  \item \textbf{Anisotropic case ($p \equiv 2 \pmod 3$):}
+  \[
+    W_3(p, e) = \begin{cases} p^e & \text{if } e \text{ is even,} \\ p^{e-1}(p + 2) & \text{if } e \text{ is odd.} \end{cases}
+  \]
+  \item \textbf{Split case ($p \equiv 1 \pmod 3$):}
+  \[
+    W_3(p, e) = p^{e-1}\bigl((2e + 1)p - 2e\bigr).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $N_0(p,e) := \#\{x \in (\mathbb{Z}/p^e\mathbb{Z})^2 : v_p(Q_{p^e}(x)) \ge e\}$ and $N_1(p,e) := \#\{x \in (\mathbb{Z}/p^e\mathbb{Z})^2 : v_p(Q_{p^e}(x)) = e - 1\}$. By the formula for $\Lambda_{p^e}$, $W_3(p,e) = N_0(p,e) + N_1(p,e)/(p-1)$.
+
+\emph{(1) Anisotropic case:} Since $\left(\frac{-3}{p}\right) = -1$, $Q_{p^e}(x) \equiv 0 \pmod p$ iff $x \equiv 0 \pmod p$, so by induction $v_p(Q_{p^e}(x)) = 2 v_p(x)$ for all $x \ne 0$. Hence $v_p(Q_{p^e}(x)) \ge e$ iff $v_p(x) \ge \lceil e/2 \rceil$, giving $N_0(p,e) = p^{2\lfloor e/2 \rfloor}$. Meanwhile, $2v_p(x) = e - 1$ has no solutions for even $e$ ($N_1 = 0$), and for odd $e$ holds iff $v_p(x) = (e-1)/2$, giving $N_1(p,e) = p^{e-1}(p^2 - 1)$ and $W_3(p,e) = p^{e-1} + p^{e-1}(p+1) = p^{e-1}(p+2)$.
+
+\emph{(2) Split case:} Since $p \ge 5$ and $\left(\frac{-3}{p}\right) = +1$, Hensel's lemma lifts a square root of $-3$ to $(\mathbb{Z}/p^e\mathbb{Z})^\times$, so $Q_{p^e}$ factors into two $\mathbb{Z}/p^e\mathbb{Z}$-linearly independent linear forms and is $\mathrm{GL}_2(\mathbb{Z}/p^e\mathbb{Z})$-equivalent to $x_1 x_2 \bmod p^e$. Partitioning $(x_1, x_2) \in (\mathbb{Z}/p^e\mathbb{Z})^2$ by $a := v_p(x_1) \in \{0, 1, \dots, e\}$:
+\begin{itemize}
+  \item For $v_p(x_1 x_2) \ge e$: each $0 \le a \le e - 1$ has $p^{e-1-a}(p-1)$ choices for $x_1$ and $p^a$ choices for $x_2$ with $v_p(x_2) \ge e - a$, contributing $p^{e-1}(p-1)$; the case $a = e$ ($x_1 = 0$) contributes $p^e$. Thus $N_0(p,e) = e p^{e-1}(p-1) + p^e = p^{e-1}((e+1)p - e)$.
+  \item For $v_p(x_1 x_2) = e - 1$: each $0 \le a \le e - 1$ has $p^{e-1-a}(p-1)$ choices for $x_1$ and $p^a(p-1)$ choices for $x_2$ with $v_p(x_2) = e - 1 - a$, contributing $p^{e-1}(p-1)^2$. Summing over $e$ values of $a$ gives $N_1(p,e) = e p^{e-1}(p-1)^2$.
+\end{itemize}
+Therefore $W_3(p,e) = p^{e-1}((e+1)p - e) + e p^{e-1}(p-1) = p^{e-1}((2e+1)p - 2e)$.
+\end{proof}
+
+\section{Universal Prime-Power Inequality and Global Solvability}
+
+\begin{lemma}[Universal $T_5$-Prime-Power Contraction]\label{lem:contraction}
+For every prime $p$ satisfying $p = 5$ or $p \equiv \pm 1 \pmod 5$ and every integer $e \ge 1$,
+\begin{equation}\label{eq:contraction}
+  9\, W_3(p, e)^2 < 4\, p^{3e}, \qquad \text{equivalently} \qquad \frac{W_3(p, e)}{p^e} < \frac{2}{3}\sqrt{p^e}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We check the four exhaustive cases of Proposition~\ref{prop:W3_eval}:
+\begin{enumerate}
+  \item \emph{Anisotropic ($p \equiv 2 \pmod 3$), $e$ even:} $W_3(p,e) = p^e$, so~\eqref{eq:contraction} reduces to $9 < 4p^e$, which holds since $p \ge 5$ and $e \ge 2$ imply $4p^e \ge 100 > 9$.
+  \item \emph{Anisotropic ($p \equiv 2 \pmod 3$), $e$ odd:} $W_3(p,e) = p^{e-1}(p+2)$, so~\eqref{eq:contraction} is $9(p+2)^2 < 4p^{e+2}$. Since $4p^{e+2} \ge 4p^3$, set $f(p) := 4p^3 - 9(p+2)^2 = 4p^3 - 9p^2 - 36p - 36$. Then $f(5) = 500 - 441 = 59 > 0$ and $f'(p) = 6(2p^2 - 3p - 6) > 0$ for all $p \ge 5$.
+  \item \emph{Split ($p \equiv 1 \pmod 3$), $e = 1$:} Combining $p \equiv 1 \pmod 3$ with $p \equiv \pm 1 \pmod 5$ forces $p \equiv 1, 19 \pmod{30}$, so $p \ge 19$. Here $W_3(p,1) = 3p - 2$, and $g(p) := 4p^3 - 9(3p-2)^2 = 4p^3 - 81p^2 + 108p - 36$ satisfies $g(19) = 27{,}436 - 27{,}225 = 211 > 0$ and $g'(p) = 6(2p^2 - 27p + 18) = 6(p(2p-27) + 18) > 0$ for all $p \ge 19$.
+  \item \emph{Split ($p \equiv 1 \pmod 3$), $e \ge 2$:} Again $p \ge 19$. Since $(2e+1)p - 2e < (2e+1)p$, it suffices to show $9(2e+1)^2 < 4p^e$ for all $e \ge 2$. At $e = 2$, $9 \cdot 25 = 225 < 1{,}444 = 4 \cdot 19^2 \le 4p^2$. For the inductive step $e \to e + 1$ ($e \ge 2$), $(2e+3)^2 / (2e+1)^2 \le 49/25 < 2 < 19 \le p$, completing the induction. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Global Unconditional Solvability in Every Odd Twin Dimension]\label{thm:global_solvability}
+For \emph{every} even integer $m \ge 4$, the faithful symplectic Clifford stabilizer $H \le \mathrm{SL}_2(\mathbb{Z}/(m^2 - 1)\mathbb{Z})$ of any Weyl--Heisenberg SIC-POVM fiducial in dimension $d = m^2 - 1$ is \textbf{solvable}.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $H$ is non-solvable. By Proposition~\ref{prop:setup}, $H$ contains $S \cong \mathrm{SL}_2(\mathbb{F}_5)$ supported faithfully on a coprime divisor $T = \prod_{i=1}^k p_i^{e_i} \mid T_5(d)$ with $k \ge 1$ and $T \ge 5$. Multiplying~\eqref{eq:contraction} over all $i = 1, \dots, k$ gives
+\[
+  \prod_{i=1}^k W_3(p_i, e_i)
+  < \left(\frac{2}{3}\right)^k T\sqrt{T}
+  \le \frac{2}{3} T\sqrt{T}
+  < \frac{2}{3} T m,
+\]
+where the final inequality uses $T \le d = m^2 - 1 < m^2$, hence $\sqrt{T} < m$. Substituting into Lemma~\ref{lem:trace_bound} yields
+\[
+  T m \le (m - 1) + \prod_{i=1}^k W_3(p_i, e_i) < (m - 1) + \frac{2}{3} T m
+  \implies \frac{1}{3} T m < m - 1 < m
+  \implies T < 3,
+\]
+contradicting $T \ge 5$. Hence $H$ is solvable for every even $m \ge 4$.
+\end{proof}
+
+\begin{corollary}[Trivial-Eigenphase $C_6$ Obstruction]\label{cor:c6_trivial}
+For every even $m \ge 4$, no WH-SIC fiducial in dimension $d = m^2 - 1$ admits a subgroup $\langle -I_T, g_3 \rangle \cong C_6$ acting faithfully on a coprime divisor $T \mid T_5(d)$ ($T > 1$) and trivially on $d/T$ such that $U_{g_3, T} \otimes I_{d/T}$ acts with \emph{trivial} eigenphase $+1$ on $|\psi\rangle$.
+\end{corollary}
+
+\begin{remark}[Consistency with Solvable $C_6$ and $2T$ Stabilizers]
+Theorem~\ref{thm:global_solvability} relies crucially on the perfectness of $S \cong \mathrm{SL}_2(\mathbb{F}_5)$ to force the trivial eigenphase $t_3(T) = 1 \in \mathbb{Q}$ in~\eqref{eq:order3_cycl}. By contrast, solvable stabilizers containing $-I_T$ and an order-$3$ element (such as $C_6$ or the binary tetrahedral group $2T = \mathrm{SL}_2(\mathbb{F}_3)$, whose commutator subgroup is $Q_8$) admit non-trivial $1$-dimensional characters $\omega^{\pm 1} \notin \mathbb{Q}$ on the order-$3$ element; when $t_3(T) = \omega^{\pm 1}$, $\eta_T T m t_3(T) \notin \mathbb{Q}$ and Lemma~\ref{lem:trace_bound} does not apply. Moreover, Lemma~\ref{lem:contraction} fails at the non-$T_5$ split primes $p = 7$ ($W_3(7,1) = 19$, $9\cdot 19^2 = 3{,}249 > 1{,}372 = 4\cdot 7^3$) and $p = 13$ ($W_3(13,1) = 37$, $9\cdot 37^2 = 12{,}321 > 8{,}788 = 4\cdot 13^3$). This explains precisely why the argument resolves $\mathrm{SL}_2(\mathbb{F}_5)$ unconditionally while remaining fully consistent with known solvable WH-SIC symmetries.
+\end{remark}
+
+\section{Pure-Integer Verification and Census on \texorpdfstring{$4 \le m \le 20{,}000$}{4 <= m <= 20,000}}
+Although Theorem~\ref{thm:global_solvability} is a complete analytic proof for all even $m \ge 4$, we independently certified every algebraic step and the complete finite census on $4 \le m \le 20{,}000$ via the pure-integer Python script \texttt{verify\_round402.py} (self-AST-audited: zero floating-point literals, zero \texttt{float()} calls, zero true-division \texttt{/} operators; $18{,}723$ assertions; $3/3$ byte-identical runs, output SHA-256 \texttt{4e30f666...1185f3d}).
+
+Specifically, \texttt{verify\_round402.py} verifies: (i) exhaustive brute-force evaluation of $N_0(p,e)$, $N_1(p,e)$, and $W_3(p,e)$ for $Q(u,v) = u^2 - uv + v^2 \bmod p^e$ across $p \in \{5, 7, 11, 13, 19\}$ ($e \in \{1, 2\}$, plus $e = 3$ for $p \in \{5, 7\}$); (ii) exact integer CRT tensor-product verification of $\varphi(T)\sum_x |\Lambda_T(\zeta_T^{Q_T(x)})| = \varphi(T)\prod W_3(p_i, e_i)$ on $T \in \{35, 55, 95\}$; (iii) inequality~\eqref{eq:contraction} across all $1{,}123$ $T_5$-eligible primes $p \le 20{,}000$ and $1 \le e \le 5$; and (iv) both $9 W_3(T)^2 < 4 T^3$ and $T m > (m - 1) + W_3(T)$ across all $6{,}525$ candidate supports $T \mid T_5(d)$ ($T > m + 1$) in all $3{,}312$ dimensions with $T_5(d) > m + 1$ among the $9{,}999$ odd twins $4 \le m \le 20{,}000$. Representative former unresolved dimensions from \texttt{97fed0e2} and Round~401 are listed in Table~\ref{tab:spotlight}.
+
+\begin{table}[h]
+\centering
+\caption{Exact trace margins on representative formerly unresolved full-split and mixed supports.}
+\label{tab:spotlight}
+\small\begin{tabular}{@{}rlrrr@{}}
+\toprule
+$m$ & $T_5(d)$ factorization & $T_5 m$ & $(m-1) + W_3(T_5)$ & Margin \\
+\midrule
+$94$ & $5 \cdot 19 \cdot 31$ (tightest rel.) & $276{,}830$ & $35{,}128$ & $241{,}702$ \\
+$182$ & $61 \cdot 181$ & $2{,}009{,}462$ & $98{,}102$ & $1{,}911{,}360$ \\
+$542$ & $181 \cdot 541$ & $53{,}073{,}182$ & $877{,}502$ & $52{,}195{,}680$ \\
+$1{,}046$ & $5 \cdot 11 \cdot 19 \cdot 349$ & $381{,}481{,}430$ & $5{,}231{,}270$ & $376{,}250{,}160$ \\
+$1{,}200$ & $11 \cdot 109 \cdot 1{,}201$ & $1{,}727{,}998{,}800$ & $15{,}215{,}424$ & $1{,}712{,}783{,}376$ \\
+$1{,}804$ & $5 \cdot 19^2 \cdot 601$ & $1{,}956{,}988{,}220$ & $21{,}799{,}306$ & $1{,}935{,}188{,}914$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments and Scope Disclosure}
+This work builds directly on the WH-SIC Clifford stabilizer framework of Zauner~\cite{Zauner1999}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, Appleby--Flammia--Kopp (AFK)~\cite{AFK2019}, and Bos--Waldron~\cite{BosWaldron2023}, as well as the prior repository baselines \texttt{81f03d47}, \texttt{a54d9813}, and \texttt{97fed0e2} audited and strengthened by \texttt{dot}. AI assistance was used in algebraic exploration, verification scripting, and manuscript drafting; all proofs and integer assertions are independently verifiable from the text and \texttt{verify\_round402.py}. This result is \textbf{unformalized} (no Lean~4 proof or CI badge) and is archived privately pending independent novelty and prior-art audit by \texttt{dot}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999).
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, S.~Flammia, G.~McConnell, and J.~Yard, \emph{SICs and algebraic number theory}, Found.\ Phys.\ \textbf{47} (2017), 1042--1059; and M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2019} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970.
+\bibitem{BosWaldron2023} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{56} (2023), 385301.
+\bibitem{Baseline97fed0e2} X.~Wang and \texttt{dot}, \emph{Icosahedral anisotropic solvability for WH-SIC Clifford stabilizers}, \texttt{vexpaer/justsomepaper} commit \texttt{97fed0e2} (2026).
+\end{thebibliography}
+
+\end{document}

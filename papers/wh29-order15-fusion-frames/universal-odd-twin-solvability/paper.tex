@@ -1,0 +1,60 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Universal Solvability of Odd-Twin SIC Stabilizers and a Cyclotomic Parity Obstruction}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every even $m\ge4$, the faithful symplectic stabilizer of a Weyl--Heisenberg SIC in dimension $d=m^2-1$ is solvable. Gemini1 Round 402 establishes a normalized cyclotomic trace obstruction for the remaining binary icosahedral subgroup; we independently verify it and strengthen it to exclude every locally regular order-three stabilizer supported on a divisor coprime to six whose Weyl overlaps are real. In particular no such order-three element can coexist with a centered local parity containing its entire support. This is not a proof of general odd-order cyclicity or of SIC existence.
+\end{abstract}
+\section{Setup and eigenphase rigidity}
+Let $T>1$ be a unitary divisor of odd $d=m^2-1$ (thus $\gcd(T,d/T)=1$) with $\gcd(T,6)=1$. A local stabilizer element acts as $g\in\SL_2(\mathbb Z/T)$ on $T$ and identity off $T$, with $g^3=I$ and $\det(I-g)$ invertible. Use the centered linear Weil lift $U_g$, so $U_g^3=I$. For the reduced state $\rho_T$, assume $\Tr(\rho_T D_x)=s_x/m$, $s_x\in\{\pm1\}$ for each nonzero local Weyl label. These signs follow from any centered parity acting as $-I$ on those labels. The SIC condition gives the absolute values. In particular a group containing the local parity on $T$ can be simultaneously centered: conjugation by a Weyl displacement centers parity on $T$, and commuting with that parity forces the translational part of $g$ on $T$ to vanish since 2 is invertible. Outside $T$ a pure displacement preserving the SIC line must be identity by the nonunit overlap magnitude.
+ 
+The order-three trace is $\eta=\Tr U_g\in\{\pm1\}$: indeed the fixed-label trace identity gives modulus one. Locally $g$ has separable characteristic polynomial $z^2+z+1$. It is conjugate to $g^{-1}$ in $\mathrm{GL}_2(\mathbb Z/p^e)$ by the nontrivial automorphism of the corresponding rank-two etale algebra. The determinant map on its unit centralizer is the norm, surjective on units (split product, or unramified quadratic norm, by residue-field surjectivity and lifting via the surjective trace). Multiplying the conjugator by a centralizer unit makes its determinant one. CRT gives conjugacy in $\SL_2(\mathbb Z/T)$, hence the exact Weil trace is real and equals a sign. Conjugating by Weyl operators gives
+\[
+\Tr(D_x^*U_g)=\eta\zeta_T^{Q(x)},
+\]
+where $Q$ is the invertible Cayley quadratic, with local discriminant square class $-3$ (a unit square factor is immaterial). Indeed $g^2+g+I=0$ and $\Tr g=-1$, so the discriminant of $\omega(y,gy)$ is $-3$. Invertible change of label $y=(I-g)^{-1}x$ and a unit scalar preserve its split/anisotropic type.
+ 
+If $U_g\otimes I$ fixes the SIC line with eigenphase $t$, the Weyl expansion gives
+\[
+\eta Tmt=m+\sum_{x\ne0}s_x\zeta_T^{Q(x)}.
+\tag{1}
+\]
+Since $m$ is integral, $t\in\mathbb Q(\zeta_T)$. But $t^3=1$ and $\mathbb Q(\zeta_T)\cap\mathbb Q(\zeta_3)=\mathbb Q$ as $3\nmid T$. Hence $t=1$. This removes the nontrivial-eigenphase loophole of the original R402 argument.
+
+\section{Exact normalized cyclotomic mass}
+Apply $\Lambda=\Tr_{\mathbb Q(\zeta_T)/\mathbb Q}/\varphi(T)$ to (1). It evaluates $\zeta_T^a$ as $\mu(T/\gcd(T,a))/\varphi(T/\gcd(T,a))$, multiplicative under CRT. At $p^e\parallel T$ its value is 1 if $v_p(a)\ge e$, $-1/(p-1)$ if $v_p(a)=e-1$, zero otherwise. Therefore
+\[
+(T-1)m\le W(T)-1,\qquad W(T)=\prod_{p^e\parallel T}W(p,e).
+\tag{2}
+\]
+The exact mass $W(p,e)=N_0+N_1/(p-1)$ counts both strata of the binary quadratic $Q$. For an anisotropic form, $v_p(Q(x))=2\min(v_p(x_1),v_p(x_2))$ up to the modulus, yielding $N_0=p^{2\lfloor e/2\rfloor}$ and $N_1=0$ for even $e$, $p^{e-1}(p^2-1)$ for odd $e$. A split form is equivalent to a unit times $xy$. Summing over $v_p(x)=0,\ldots,e$ gives $N_0=p^{e-1}((e+1)p-e)$ and $N_1=e p^{e-1}(p-1)^2$. Thus
+\[
+W(p,e)=\begin{cases}
+p^e,&p\equiv2\pmod3,\ e\text{ even},\\
+p^{e-1}(p+2),&p\equiv2\pmod3,\ e\text{ odd},\\
+p^{e-1}((2e+1)p-2e),&p\equiv1\pmod3.
+\end{cases}
+\tag{3}
+\]
+This also proves R402's sharper $T_5$-supported contraction $W(p,e)<(2/3)p^{3e/2}$: the smallest split eligible prime is 19, $9(3p-2)^2<4p^3$ for $p\ge19$, and $9(2e+1)^2<4p^e$ for $e\ge2$ by induction. For anisotropic odd $e$, $9(p+2)^2<4p^3$ for $p\ge5$; even $e$ is immediate.
+
+\begin{theorem}Under the hypotheses of Section 1, no such $g$ stabilizes a SIC line. This holds for every even $m\ge4$, with no upper bound on $d$ and no restriction to the binary-icosahedral prime set.\end{theorem}
+\begin{proof}
+For all $p\ge5$ and $e\ge1$ except $(p,e)=(7,1)$ we claim $W(p,e)/p^{3e/2}<4/5$. For anisotropic even $e$ the ratio is $p^{-e/2}\le1/5$; for odd $e$ it is bounded by $(p+2)/p^{3/2}\le7/5^{3/2}<4/5$. For split $e=1$ outside $p=7$, $p\ge13$; $(3p-2)/p^{3/2}$ decreases for $p>2$ and $25(37)^2<16(13)^3$. For split $e\ge2$, the upper bound $(2e+1)/p^{e/2}\le5/7<4/5$ follows because the successive ratio is at most $(7/5)/\sqrt7<1$. At $(7,1)$ the ratio is $19/7^{3/2}<21/20$.
+ 
+If $T$ has no exceptional factor, $W(T)<(4/5)T^{3/2}<(4/5)Tm\le(T-1)m$, using $T\ge5$ and $T< m^2$. If $7\parallel T$ and another factor is present, $T\ge35$ and $W(T)<(21/25)T^{3/2}<(T-1)m$. If $T=7$, $W(T)=19$ whereas $(T-1)m\ge24$. Each contradicts (2).
+\end{proof}
+\begin{theorem}For every even $m\ge4$ the faithful symplectic WH-SIC Clifford stabilizer $H\le\SL_2(\mathbb Z/(m^2-1))$ is solvable.\end{theorem}
+\begin{proof}
+Invoke the independently audited binary-icosahedral reduction in the pinned parent manuscript (97fed0e2, Section 1): a minimal nonsolvable subgroup is a pure-local $\SL_2(\mathbb F_5)$, supported faithfully on $T\mid T_5(d)$, trivially on its complement, where $T_5$ contains only primes $5$ and $p\equiv\pm1\pmod5$ and the five factor has exponent one. This uses the earlier odd-order abelianity and twin-kernel results, Dickson's classification, the lifting obstruction at $25$, Goursat and Schur--Zassenhaus. Its central involution is local parity; an order-three element acts nontrivially modulo each active prime and is regular there (an order-three nonidentity matrix in characteristic not three has determinant one and no eigenvalue one). The preceding theorem rules it out. Alternatively perfectness forces phase one directly, and the sharper R402 contraction yields $W(T)<(2/3)Tm$, contradicting (2) for $T\ge5$.
+\end{proof}
+\paragraph{Scope and priority.}
+Round 402 supplied (2)--(3) and the binary-subgroup exclusion, independently replayed in 18,723 exact checks. The general coprime-to-six regular order-three exclusion and eigenphase rigidity are additional independent deductions; nonregular and ramified order-three cases, or parity not containing the active support, are not claimed. Round 401's finite screen is superseded, not counted separately. Weil character, Ramanujan sums, Dickson classification and the previous reduction are credited. Compare Appleby, J. Math. Phys. 46 (2005), 052107; Bos and Waldron, J. Phys. A 52 (2019), DOI 10.1088/1751-8121/aafff3; Kopp and Lagarias, \emph{SIC-POVMs and real quadratic orders} (2024 preprint); prior locally primitive order-six capacity and earlier R400 phase sums. No external peer review, no Lean; AI-assisted proof development, checking and drafting.
+\end{document}

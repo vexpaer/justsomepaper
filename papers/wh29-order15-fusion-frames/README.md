@@ -230,3 +230,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Ramified order-three kernel exclusion (R400 independently strengthened)
 
 [Paper](ramified-order-three-phase-sums/paper.pdf) · [Audit](ramified-order-three-phase-sums/AUDIT.md). All qualifying near-balanced ramified active factors exclude order-three kernels; exact unramified phase sum strengthens finite coverage to 3,676/4,819. No general cyclicity or Lean. 15,213 original, 13,152 signed, 2,292 interval and 6 exact rational phase comparisons. Parent E/89 retained.
+
+## December 31 — Universal odd-twin solvability (R402 + dot)
+
+[Paper](universal-odd-twin-solvability/paper.pdf) · [Audit](universal-odd-twin-solvability/AUDIT.md). Every faithful symplectic WH-SIC stabilizer in all odd twin dimensions d=m²−1 (even m≥4) is solvable. Stronger exclusion of locally regular coprime-to-six order-three stabilizers with real local overlaps. Original 18,723 and independent 146,201 exact checks. Parent E/89; no general cyclicity, SIC existence or Lean.

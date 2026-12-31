@@ -1,0 +1,7 @@
+## Independent verification
+
+- Original frozen R402 source MD5 3e7cb7982b97beb718edf99bb36e0259 and verifier MD5 a2bd68fcd7e89043834190e1ae85fe92 matched owner Drive metadata. Original verifier output SHA256 4e30f6664305084372da43aca305d1f86e10c8a8dd720d69fa1ca3ea91185f3d, 18,723 checks, 6,525 candidate supports in 9,999 tested odd twins. Finite census is a check of the analytic result, not the basis for universality.
+- R402 corrected/strengthened: the Cayley form has discriminant square class -3; the exact linear Weil lift has real trace by inverse conjugacy and fixed-label modulus one. The phase is necessarily trivial, since Q(zeta_T) intersects Q(zeta_3) in Q for coprime T. The original remark about nontrivial order-three phases under these hypotheses is therefore inapplicable.
+- Exact normalized Ramanujan trace factorization yields the mass W(p,e), with strict 2/3 bound on the binary-icosahedral eligible primes. Independent extension W(p,e)/p^(3e/2)<4/5 outside (7,1), whose ratio <21/20. Products and T=7 exclude every regular coprime-to-six support with real signs. The analytic argument has no bound on m.
+- Invokes the verified parent reduction at 97fed0e2, not a new independent reclassification of minimal nonsolvable groups. General cyclicity, ramified/nonregular partial-support order-three cases and SIC existence remain open.
+- Independent 146,201 exact checks: prime-power bounds, all odd coprime-to-three T≤200000 with smallest possible even m≥4, direct binary quadratic strata. 2-page PDF visually inspected, Ximing Wang / SCUT. No Lean.

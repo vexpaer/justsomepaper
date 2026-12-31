@@ -1,0 +1,3 @@
+# Priority and scope
+
+Targeted literature search Dec31: Appleby 2005 (JMP 46, 052107), Bos/Waldron canonical order-three classification DOI 10.1088/1751-8121/aafff3, Kopp–Lagarias real quadratic orders preprint, numerical cyclic stabilizer observations, earlier public project odd-order abelianity, two-sided twin kernels, binary-icosahedral reduction (97fed0e2), R400 and earlier locally primitive order-six bounds. Generic Weil character, Ramanujan sum and group classification not claimed new. No equivalent universal odd-twin solvability or full coprime regular order-three exclusion with parity signs identified in this targeted search. Priority provisional; no external peer review. R401 superseded rather than separate counted advance.

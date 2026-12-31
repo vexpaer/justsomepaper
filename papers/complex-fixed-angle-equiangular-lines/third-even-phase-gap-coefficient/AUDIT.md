@@ -1,0 +1,7 @@
+# Internal audit
+
+- Dependency: eventual exact Brualdi–Li nonlinear sign theorem at fixed main c33a7acd; preceding fourth-order exact surrogate expansion with uniform O(n^-3) quartic remainder. The result concerns actual global nonlinear minima.
+- Exact discrete geometric reference at midpoint nodes gives profile error O(n^-2). Metric inverse expanded through the second correction; analytic inverse moments from Q(r)=tanh(sqrt(r))/sqrt(r), signed-smooth cancellation retains the order n^-2 signed-dot term.
+- Cubic uses next-order multiplier and inverse edge metric, boundary terms of alternating triangular sums, and mean subtraction. Quartic retains the normalized incidence square; second metric projection uses exact signed incidence leading terms and signed-smooth inverse. All Riemann, alternating sums and midpoint approximations have uniform O(n^-1) scaled errors or better.
+- Exact elementary exponential-polynomial integrals by rational-function symbolic recurrence, eight coefficient identities pass, and independent SciPy integration agrees. Finite fourth-order surrogate at n=40..1280 corroborates predicted 10.9138764486 with O(n^-1) errors; no reliance on numerical minimization.
+- Three-page PDF visually inspected, Ximing Wang / SCUT. Same provisional O/91 (23/24/18/15/6/5); no additional rating increase, O project, Lean, release, external peer review or finite closed-value claim.

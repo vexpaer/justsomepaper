@@ -77,3 +77,6 @@ The [new manuscript](linear-edit-phase-stability/) proves every sufficiently lar
 
 ## Unreleased continuation: eventual exact nonlinear Brualdi–Li classification (2026-12-31)
 [New manuscript](exact-nonlinear-brualdi-li-classification/). Actual nonlinear global minimizers have exactly Brualdi–Li signs for every sufficiently large even n, and exactly n! labeled minimizing circulations; closed-form edge magnitudes and minimum values remain open. Weighted-edit and alternating-resolvent comparison Ψ(S)−Ψ(S*)=8(q−q*)+O(B/n⁴). 74,480 new exact checks; 7,298,645 cumulative across twenty-five manuscripts. Provisional O/91 (reach +1); no new O project or Lean/release.
+
+## Unreleased continuation: third exact even-phase coefficient (2026-12-31)
+[New manuscript](third-even-phase-gap-coefficient/). Third exact even phase-gap coefficient τ⁴/2+259τ³/6+272τ²/3−107τ/2−121/6 (τ=tanh 1), about 10.9138764486, with O(n⁻³) error for n³Δₙ. Full nonlinear optimizer via actual sign theorem, all quartic/normalization/metric projection terms retained. Eight exact symbolic integral checks; 7,298,653 cumulative across twenty-six manuscripts. O/91 unchanged, no Lean/release.

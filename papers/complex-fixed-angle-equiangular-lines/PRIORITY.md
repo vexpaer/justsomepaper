@@ -87,3 +87,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased eventual exact nonlinear sign classification (2026-12-31)
 [Priority](exact-nonlinear-brualdi-li-classification/PRIORITY.md). Unlike classical Perron and earlier resolvent surrogate results, the new theorem identifies every global optimizer of the actual nonlinear phase cost at sufficiently large even orders. Targeted priority provisional; closed-form values and small orders remain open.
+
+## Unreleased third exact phase-gap coefficient (2026-12-31)
+[Priority](third-even-phase-gap-coefficient/PRIORITY.md), follows exact sign theorem and prior quartic expansion. Targeted priority provisional; not a finite closed-value claim.

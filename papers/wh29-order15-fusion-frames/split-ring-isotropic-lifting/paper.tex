@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Split-ring isotropic lifts of Weyl positivity witnesses\\for odd-twin SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We lift a zero-identity-coefficient positivity witness on a canonical order-three fixed space at modulus $M$ to any coprime split cofactor $A$ (including arbitrary powers of split primes). The exact coefficient norm is $A(1+\|W_M\|_1)-1$. Together with directly checked split-prime Fourier eigenvalue formulas, this extends the finite certificates of the preceding mixed-split reduction to infinite families. Independently checked integer intervals certify 35 prime bases and four mixed products; a previously certified composite base gives one further family. The cumulative fixed census has 4,732 of 4,819 exclusions, leaving 87. This is a partial result, not general cyclicity or SIC existence. No Lean formalization is asserted.
+\end{abstract}
+\section{Setup}
+Use the canonical order-three displacement-trace normalization of the preceding cubic and quintic Weyl-phase kernel results, and the anisotropic product-torus certificate at \texttt{8c2c16db}. In a qualifying split $XY=m^2-1$, $m$ even, the remaining $r=0$ state $\rho_X$ is supported on $V_0(X)=\ker(U_X-I)$, has trace one, and satisfies $|\operatorname{Tr}(\rho_XD_u^\dagger)|\le1/m$ for $u\ne0$. The qualifying regime is $X^2<3m^2$. A Hermitian $W_M$ with Weyl coefficient at zero equal to zero and compression $\Pi_0 W_M\Pi_0\succeq\Pi_0$ excludes the split if $\|W_M\|_1<m$, where the norm is the sum of absolute Weyl coefficients. Invertible local additive-character multipliers from Chinese remaindering are absorbed into orbit labels. This is the same tensor factorization as the preceding anisotropic certificate, not an identification of unscaled quadratic forms.
+\section{An exact split-ring lift}
+\begin{theorem}
+Let $M\ge5$ be odd, $3\nmid M$. Let $A$ be any product of primes congruent to $1$ modulo $3$, with arbitrary positive exponents and $\gcd(A,M)=1$. A witness $W_M$ lifts to a witness $H$ on $V_0(AM)$ with
+\[
+\|H\|_1=(A-1)+A\|W_M\|_1.
+\]
+In particular $3(1+\|W_M\|_1)^2\le M^2$ suffices to eliminate every qualifying split at $X=AM$.
+\end{theorem}
+\begin{proof}
+The case $A=1$ is immediate. Otherwise $-3$ has a unit square root $s$ modulo $A$ by Hensel lifting and CRT. The canonical symplectic order-three matrix has complementary eigendirections with eigenvalues $(-1\pm s)/2$: the determinant of their basis is a unit, and a rescaling makes it symplectic. Both eigenvalues minus one are units (their product is $3$). In the corresponding Weyl basis the implementing operator is a scalar multiple of a dilation $|x\rangle\mapsto|ax\rangle$ on $\mathbb Z/A\mathbb Z$, with $a^3=1$ and $a-1$ a unit. The dilation trace is one. The canonical trace is also one since every prime factor is split, so the scalar is one. Thus both $|0\rangle$ and $|+\rangle=A^{-1/2}\sum_x|x\rangle$ are fixed.
+Put $P=|0\rangle\langle0|$, $Q=|+\rangle\langle+|$ and $K=AP+AQ-2I$. The sums of nonzero Weyl operators on the two chosen coordinate axes are $AP-I$ and $AQ-I$; the axes have disjoint nonzero support. (For composite rings we use only these two axes, not the entire isotropic zero set.) Hence $K$ has no identity coefficient and $\|K\|_1=2(A-1)$. On the orthogonal complement of $E=\operatorname{span}(|0\rangle,|+\rangle)$ it is $-2I$; on $E$, $I+K/2=(A/2)(P+Q)$ is positive and $U_A=I$. Define
+\[
+H=-\tfrac12 K\otimes I_M+(I_A+K/2)\otimes W_M.
+\]
+On $E^\perp$ it is $I$; on the fixed-space contribution $E\otimes V_0(M)$, its compression is $I+(I+K/2)\otimes(W_M-I)\succeq I$. This uses only the compressed positivity of $W_M$, not global positivity. The disjoint Weyl supports give exact norm $(A-1)+A\|W_M\|_1$ and zero identity coefficient. The inequality in the theorem then gives $\|H\|_1<X/\sqrt3<m$. This argument includes arbitrary split prime powers, provided the cofactor remains coprime to the base.
+\end{proof}
+\section{Split-prime eigenvalues}
+For a split prime $p$, choose a symplectic eigenbasis so that $Q(x,y)=xy/(2s)$, $s^2=-3$; let $K=A_{\rm iso}$ and $S_q$ sum the two hyperbolas with $Q=\pm q$. The two axes have size $2(p-1)$; each hyperbola pair also has size $2(p-1)$.
+On the nonzero multiplicative characters $\chi_j$ ($j=1,\dots,p-2$), choose a generator $g$ oriented so $g^{(p-1)/3}=(1-s)/(1+s)$. The phase label is $j\bmod3$ up to simultaneous inversion; symmetric hyperbola eigenvalues are even in $j$. On these character lines $K=-2$. Directly, with position coordinate $t\ne0$, a displacement from a hyperbola contributes a phase $\zeta_p^{-sq(2t/y+1)}$ and relative character at $z=1+y/t\ne0,1$. The substitution $z=(k-s)/(k+s)$ runs through $\mathbb F_p^\times\setminus\{1\}$ for $k\ne\pm s$. Combining $q,-q$ and inverse character gives
+\[
+\lambda_j(q)=2\sum_{k\ne\pm s}\cos(2\pi j\log_g z/(p-1))\cos(2\pi kq/p).
+\]
+On $\operatorname{span}(|0\rangle,(p-1)^{-1/2}\sum_{x\ne0}|x\rangle)$, the unitary Fourier swap has real matrix
+$F=p^{-1/2}\begin{pmatrix}1&\sqrt{p-1}\\\sqrt{p-1}&-1\end{pmatrix}$.
+Here $K=(p-2)I+\sqrt p F$. The hyperbola sum has zero $(0,0)$ entry, off-diagonal $2\sqrt{p-1}\cos(2\pi sq/p)$, and other diagonal $-4\cos(2\pi sq/p)$ (sum the nonzero-character additive phases over $z\ne0,1$). Thus $S_q=2\cos(2\pi sq/p)(\sqrt pF-I)$. Both Fourier-swap eigenvectors have phase zero. Their eigenvalues of $K$ are $p-2\pm\sqrt p$, and of $S_q$ are $2(\pm\sqrt p-1)\cos(2\pi sq/p)$. This direct calculation avoids any ambiguous Weil-character twist. For an anisotropic prime use the already audited twisted Cayley formula, with $p$ character labels $1,\dots,p$ and trivial character absent.
+\section{Certificates and census}
+The included integer coefficient vectors from R406 and R407 were independently checked with differently oriented torus generators, direct character substitution and Machin/Taylor interval width at scale $10^{23}$. Joint phase-zero labels are combined by CRT. The four R406 products $595,1537,2071,2261$ have 2,156 joint bounds; 35 R407 prime witnesses have 2,265 bounds. The earlier $445=5\cdot89$ certificate is replayed as a composite base. The independent finite census uses the pinned 152-residual and 147-residual snapshots, not merely the original hard-coded excluded list. In particular six nonsquarefree moduli are newly excluded: $4901,9359,9947,14651,27797,32585$. The base $445$ with cofactor 67 eliminates $X=29815$ for $m=17354$ (indeed the universal threshold holds). Exact norm tests at every census row, including cases with $A=1$, leave 87 out of 4,819. The split $595$ is excluded at its census value but its direct witness does not meet the universal threshold.
+\paragraph{Reproduction.} Run \texttt{python verify\_independent.py}; all source coefficients and snapshots are included. The manuscript does not claim general odd-order cyclicity, a general Zauner theorem, or proof of SIC existence. AI-assisted derivation, verification scripting and manuscript preparation; independent mathematical review remains external. Unformalized.
+\paragraph{References.} Zauner (1999); Appleby (2005); Bos and Waldron, canonical Clifford stabilizer classification (2023); \href{https://github.com/vexpaer/justsomepaper/tree/8c2c16db4a02e0f14561224af523a3f492bb28b1/papers/wh29-order15-fusion-frames/anisotropic-product-torus-positivity}{preceding independently audited anisotropic product-torus result}; \href{https://github.com/vexpaer/justsomepaper/tree/da353b9957497962b9de68bb523e739376949cd3/papers/wh29-order15-fusion-frames/quintic-weyl-phase-kernels}{quintic Weyl-phase baseline}.
+\end{document}

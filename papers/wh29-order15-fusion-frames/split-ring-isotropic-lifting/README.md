@@ -1,0 +1,5 @@
+# Split-ring isotropic lifts of Weyl positivity witnesses
+**E/89 parent project; mathematical partial result, not Lean verified.** R406–407 (Gemini1) independently audited and strengthened by dot. The split-cofactor argument now applies to arbitrary prime powers (coprime to the base); 35 certified prime bases and four product certificates replayed independently, plus earlier base 445. From the previously verified 4,672/4,819 coverage to **4,732/4,819**, 87 remaining, for even m=4..20,000. Six nonsquarefree lifted moduli, plus 29815 via composite 445. General odd-order stabilizer cyclicity and SIC existence are not solved.
+- [Paper](paper.pdf), [source](paper.tex)
+- Run `python verify_independent.py` in this directory. Original R406/R407 coefficient verifiers are preserved. `interval.py` uses independent exact rational Machin/Taylor bounds at scale 10^23; `certificate-summary.json` and `new_residual.json` record the census. The original input snapshots come from the pinned anisotropic product-torus result.
+- No Lean verification or external expert review.

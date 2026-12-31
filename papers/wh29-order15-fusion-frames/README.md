@@ -246,3 +246,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 31 — Anisotropic product-torus positivity (R405 + dot)
 
 [Paper](anisotropic-product-torus-positivity/paper.pdf) · [Audit](anisotropic-product-torus-positivity/AUDIT.md). Corrected twisted torus normalization, exact positivity duals for X=55,145,445,745,895,1537; five actual new exclusions over prior census, 4,672/4,819 (147 residual). Original 765 joint bounds and 800 assertions replayed, 1,278 independent joint bounds and exact Cayley checks. E/89 unchanged; no general odd cyclicity or Lean.
+
+## December 31 — Split-ring isotropic lifts (R406–407 + dot)
+
+[Paper](split-ring-isotropic-lifting/paper.pdf) · [Audit](split-ring-isotropic-lifting/AUDIT.md). Direct split character diagonalization and zero-identity-coefficient witness lift to arbitrary coprime split cofactors, including prime powers. Exact norm A(1+||W||₁)−1; 35 prime bases, four new product certificates and prior composite base 445 independently checked. 4,570 independent eigenvalue bounds and 317 exact split-ring algebra checks, 60 additional exclusions, 4,732/4,819 (87 residual). E/89 unchanged; general cyclicity and SIC existence remain unresolved; no Lean.

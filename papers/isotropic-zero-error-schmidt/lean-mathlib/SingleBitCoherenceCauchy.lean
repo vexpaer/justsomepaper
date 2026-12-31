@@ -449,6 +449,49 @@ lemma det_one_add_X_smul_coeffs (M : Matrix (Fin 5) (Fin 5) ℂ) :
     have htr1 : M.trace = ∑ i : Fin 5, M i i := rfl
     rw [htr2, ← htr1]; ring
 
+private lemma poly_sum_coeff {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) (n : ℕ) :
+    (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha _ih => simp [Finset.sum_cons]
+
+/-- If `det(1 + t • M) = ∑ f ∈ s, w f * ∏ i, (1 + t * a f i)` for all `t : ℂ`,
+then `M.trace = ∑ f ∈ s, w f * ∑ i, a f i` and
+`M.trace ^ 2 - (M * M).trace = ∑ f ∈ s, w f * ((∑ i, a f i) ^ 2 - ∑ i, a f i ^ 2)`. -/
+lemma det_one_add_eval_coeffs {ι : Type*} (s : Finset ι)
+    (M : Matrix (Fin 5) (Fin 5) ℂ) (w : ι → ℂ) (a : ι → Fin 5 → ℂ)
+    (heval : ∀ t : ℂ, Matrix.det (1 + t • M) =
+      ∑ f ∈ s, w f * ∏ i : Fin 5, (1 + t * a f i)) :
+    M.trace = ∑ f ∈ s, w f * ∑ i : Fin 5, a f i ∧
+    M.trace ^ 2 - (M * M).trace =
+      ∑ f ∈ s, w f * ((∑ i : Fin 5, a f i) ^ 2 - ∑ i : Fin 5, a f i ^ 2) := by
+  have hpoly : detOneAddX M =
+      ∑ f ∈ s, Polynomial.C (w f) * ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (a f i)) := by
+    unfold detOneAddX
+    apply Polynomial.funext
+    intro t
+    rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
+    have hL : (Polynomial.evalRingHom t).mapMatrix
+          (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))) =
+        1 + t • M := by
+      ext i j
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+        Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, Polynomial.coe_evalRingHom]
+      by_cases hij : i = j <;> simp [hij]
+    rw [hL, heval t]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X]
+  have hdet := det_one_add_X_smul_coeffs M
+  constructor
+  · rw [← hdet.2.1, hpoly, poly_sum_coeff]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, (prod_one_add_X_coeffs (a f)).2.1]
+  · rw [← hdet.2.2, hpoly, poly_sum_coeff, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun f _ => ?_
+    rw [Polynomial.coeff_C_mul, ← mul_assoc, mul_comm (2 : ℂ), mul_assoc,
+      (prod_one_add_X_coeffs (a f)).2.2]
+
 /-- Extract a `16 × 5` isometry `V` with `Vᴴ * V = 1` and `V * Vᴴ = P` for any rank-5 projector `P`. -/
 lemma rank5_projector_isometry (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5) :
     ∃ V : Matrix Q4 (Fin 5) ℂ, Vᴴ * V = 1 ∧ V * Vᴴ = P := by

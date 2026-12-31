@@ -352,7 +352,7 @@ theorem sec3_rank3_spinFlip_trace_le (S : M3) (z : ℝ)
           _ = (∑ z : Q3, ∑ p : Q3, v k p * Y3 p z * u z) * w k x := by
               rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun z _ => (Finset.sum_mul _ _ _).symm
       rw [hterm]
-      congr 1
+      refine congrArg (· * w k x) ?_
       dsimp only [d, u, B]
       rw [← Finset.sum_neg_distrib]
       have h1 : ∑ z : Q3, ∑ p : Q3, v k p * Y3 p z * ∑ j : Fin 3, c j * v j z =
@@ -1082,10 +1082,10 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
       dsimp only [e1, g_lo]; unfold eps_ssn C2_ssn K_rw p_rw b_rw c_rw; norm_num
     have hdiv : ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re ≤ e1 / (2 * g_lo) := by
       rw [le_div_iff₀ (by linarith)]
-      have hcomm : (∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) * (2 * g_lo) =
-          2 * (g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) := by ring
-      rw [hcomm]
-      linarith [hgb]
+      calc (∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) * (2 * g_lo)
+          = 2 * (g_lo * ∑ x ∈ Finset.univ.filter (fun x => ¬isCorner3 x), (S x x).re) := by ring
+        _ ≤ 2 * (e1 / 2) := mul_le_mul_of_nonneg_left hgb (by norm_num)
+        _ = e1 := by ring
     linarith
   -- Eq. (3) leakage bound for (r, s) = (2, 3):
   have hEq3 := (sec1_leakage_bound_eq3 R S 2 3 z hRH hR2 (by simpa using hR_tr) (by norm_num)

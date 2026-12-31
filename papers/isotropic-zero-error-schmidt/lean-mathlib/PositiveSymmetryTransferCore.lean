@@ -33,7 +33,8 @@ namespace IsotropicZeroErrorSchmidt.PositiveSymmetryTransfer
 
 /-! ## Section 0: Definitions -/
 
-/-- Projector Bell weight probability `q_k(P) = A_k(P) / 80`. -/\ndef q_bell (k : ℕ) (P : M4) : ℝ := A_sec k P / 80
+/-- Projector Bell weight probability `q_k(P) = A_k(P) / 80`. -/
+def q_bell (k : ℕ) (P : M4) : ℝ := A_sec k P / 80
 
 /-- Weighted pure-seed Bell sum `a_w(X) = ∑_{k=0}^4 p_k(X) / w_k`. -/
 def a_wt (w : Fin 5 → ℝ) (X : M4) : ℝ := ∑ k : Fin 5, p_bell k.val X / w k
@@ -222,7 +223,8 @@ theorem eq1_positive_bell_transfer (X P : M4) (hPX : P * X = X)
 
 private lemma pauli1_hermitian (a : Fin 4) : (pauli1 a)ᴴ = pauli1 a := by
   ext i j
-  fin_cases a <;> cases i <;> cases j <;> simp [pauli1, Matrix.conjTranspose_apply]
+  simp only [Matrix.conjTranspose_apply]
+  fin_cases a <;> cases i <;> cases j <;> simp [pauli1]
 
 private lemma pauli4_hermitian (w : W4) : (pauli4 w)ᴴ = pauli4 w := by
   ext x y
@@ -303,7 +305,7 @@ theorem eq3_ensemble_transfer_lower_bound {ι : Type*} [Fintype ι]
       _ = 1 / w_min := by rw [hsum1]
   have ha_nn : ∀ i : ι, 0 ≤ a_wt w (X i) := fun i =>
     Finset.sum_nonneg fun k _ => div_nonneg
-      (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) (by norm_num))
+      (by unfold p_bell A_sec; exact div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) (by norm_num))
       (le_of_lt (hw_pos k))
   have hpoint : ∀ i : ι, ‖(X i).trace‖ ^ 2 / 5 ≤ a_wt w (X i) + (ℓ / w_min) * D i := by
     intro i
@@ -373,7 +375,8 @@ theorem H_wt_strictMono_of_bernstein_desc (w : Fin 5 → ℝ)
     rw [hEq]
     have hF : HasDerivAt (fun x : ℝ => x) 1 F := hasDerivAt_id F
     have h1F : HasDerivAt (fun x : ℝ => 1 - x) (-1) F := by
-      simpa using (hasDerivAt_const F (1 : ℝ)).sub hF
+      have h := (hasDerivAt_const F (1 : ℝ)).sub hF
+      simpa [Pi.sub_def] using h
     have ht0 : HasDerivAt (fun x : ℝ => d0 * x ^ 4) (d0 * (4 * F ^ 3 * 1)) F :=
       (hF.pow 4).const_mul d0
     have ht1 : HasDerivAt (fun x : ℝ => 4 * d1 * x ^ 3 * (1 - x))
@@ -426,7 +429,7 @@ lemma rank5_proj_A_sec_zero_and_sum (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) 
       unfold pauli4
       by_cases hxy : x = y
       · subst hxy
-        simp [pauli1, Matrix.one_apply]
+        simp [pauli1]
       · simp only [Matrix.one_apply, hxy, ↓reduceIte]
         have hex : ∃ k : Fin 4, x k ≠ y k := by
           by_contra hall; push Not at hall; exact hxy (funext hall)
@@ -518,9 +521,7 @@ theorem cor1_four_active_support_and_coherence {ι : Type*} [Fintype ι]
           (hsNormSq (Matrix.diagonal (fun x : Q4 => ∏ k : Fin 4, u i k (x k)) * P i -
             P i * Matrix.diagonal (fun x : Q4 => ∏ k : Fin 4, u i k (x k))) / (δ i) ^ 2)) := by
   have hw_ge : ∀ k : Fin 5, (56709 / 80000 : ℝ) ≤ w4_vec k := by
-    intro k; fin_cases k <;> unfold w4_vec <;>
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val] <;>
-      norm_num
+    intro k; fin_cases k <;> unfold w4_vec <;> norm_num
   have hE_lb : (56709 / 80000 : ℝ) * H_wt w4_vec F / (7 / 250) ≤ ∑ i : ι, μ i * E_ham 1 (P i) :=
     eq3_ensemble_transfer_lower_bound μ X P F w4_vec (56709 / 80000) (7 / 250)
       (fun i => E_ham 1 (P i)) hμ_nn hX1 hsupp hmean_tr hmean_p

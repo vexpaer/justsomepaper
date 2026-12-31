@@ -160,9 +160,8 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
     ext x y
     simp only [Matrix.conjTranspose_apply, R, pinch, Matrix.of_apply]
     by_cases hxy : v y = v x
-    · have hyx : v x = v y := hxy.symm
-      dsimp only [v] at hxy hyx
-      simp only [hxy, hyx, ↓reduceIte]
+    · dsimp only [v] at hxy
+      simp only [hxy, eq_comm, ↓reduceIte]
       have h := congr_fun (congr_fun hPH x) y
       simpa [Matrix.conjTranspose_apply] using h.symm
     · have hyx : v x ≠ v y := Ne.symm hxy
@@ -647,7 +646,7 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
   rw [hcomm_entry, norm_mul, mul_pow]
   by_cases hxy : v x = v y
   · dsimp only [v] at hxy
-    simp [R, pinch, hxy]
+    simp [R, pinch, hxy]; positivity
   · dsimp only [v] at hxy
     simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_zero]
     rw [mul_comm]

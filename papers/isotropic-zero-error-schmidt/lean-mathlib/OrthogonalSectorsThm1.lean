@@ -70,7 +70,7 @@ private lemma pauli1_herm_entry (a : Fin 4) (i j : Bool) :
 
 private lemma pauli2_herm (a b : Fin 4) : (pauli2 a b)ᴴ = pauli2 a b := by
   ext x y
-  simp only [Matrix.conjTranspose_apply, pauli2, star_mul', mul_comm, pauli1_herm_entry]
+  simp only [Matrix.conjTranspose_apply, pauli2, star_mul', pauli1_herm_entry]
 
 private lemma pauli2_parseval (M : M2) :
     ∑ a : Fin 4, ∑ b : Fin 4, ‖(M * pauli2 a b).trace‖ ^ 2 =
@@ -87,7 +87,7 @@ private lemma pauli2_parseval (M : M2) :
     simp_rw [htr, star_sum, star_mul']
     have hexp : ∑ a : Fin 4, ∑ b : Fin 4,
         (∑ x : Q2, ∑ y : Q2, M x y * (pauli1 a y.1 x.1 * pauli1 b y.2 x.2)) *
-        (∑ x' : Q2, ∑ y' : Q2, (star (pauli1 b y'.2 x'.2) * star (pauli1 a y'.1 x'.1)) * star (M x' y')) =
+        (∑ x' : Q2, ∑ y' : Q2, star (M x' y') * (star (pauli1 a y'.1 x'.1) * star (pauli1 b y'.2 x'.2))) =
         ∑ x : Q2, ∑ y : Q2, ∑ x' : Q2, ∑ y' : Q2,
           (M x y * star (M x' y')) *
           ((∑ a : Fin 4, pauli1 a y.1 x.1 * star (pauli1 a y'.1 x'.1)) *
@@ -96,7 +96,7 @@ private lemma pauli2_parseval (M : M2) :
       rw [Finset.sum_comm]
       trans ∑ b : Fin 4, ∑ x : Q2, ∑ y : Q2, ∑ x' : Q2, ∑ y' : Q2, ∑ a : Fin 4,
           (M x y * (pauli1 a y.1 x.1 * pauli1 b y.2 x.2)) *
-          ((star (pauli1 b y'.2 x'.2) * star (pauli1 a y'.1 x'.1)) * star (M x' y'))
+          (star (M x' y') * (star (pauli1 a y'.1 x'.1) * star (pauli1 b y'.2 x'.2)))
       · refine Finset.sum_congr rfl fun b _ => ?_
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun x _ => ?_
@@ -173,8 +173,9 @@ private lemma psd2_corr_norm_le {ι : Type*} [Fintype ι] (G : Matrix ι Q2 ℂ)
           _ = ∑ z : ι, ‖G z x‖ * ‖G z y‖ :=
               Finset.sum_congr rfl fun z _ => by rw [norm_mul, norm_star]
       have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun z : ι => ‖G z x‖) (fun z : ι => ‖G z y‖)
-      have hsq := mul_self_le_mul_self (norm_nonneg _) h1
-      simpa [sq] using le_trans hsq h2
+      have hsq : ‖X x y‖ ^ 2 ≤ (∑ z : ι, ‖G z x‖ * ‖G z y‖) ^ 2 := by
+        nlinarith [norm_nonneg (X x y)]
+      exact le_trans hsq h2
     calc ∑ x : Q2, ∑ y : Q2, ‖X x y‖ ^ 2
         ≤ ∑ x : Q2, ∑ y : Q2, (X x x).re * (X y y).re :=
           Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => hpt x y
@@ -234,39 +235,39 @@ private lemma swap_ineq_rank1 (u w : Q2 → ℂ) :
   have ht11 : (M * pauli2 1 1).trace =
       u (false, false) * star (w (true, true)) + u (false, true) * star (w (true, false)) +
       u (true, false) * star (w (false, true)) + u (true, true) * star (w (false, false)) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht12 : (M * pauli2 1 2).trace = Complex.I *
       (u (false, false) * star (w (true, true)) - u (false, true) * star (w (true, false)) +
        u (true, false) * star (w (false, true)) - u (true, true) * star (w (false, false))) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht13 : (M * pauli2 1 3).trace =
       u (false, false) * star (w (true, false)) - u (false, true) * star (w (true, true)) +
       u (true, false) * star (w (false, false)) - u (true, true) * star (w (false, true)) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht21 : (M * pauli2 2 1).trace = Complex.I *
       (u (false, false) * star (w (true, true)) + u (false, true) * star (w (true, false)) -
        u (true, false) * star (w (false, true)) - u (true, true) * star (w (false, false))) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht22 : (M * pauli2 2 2).trace =
       -u (false, false) * star (w (true, true)) + u (false, true) * star (w (true, false)) +
       u (true, false) * star (w (false, true)) - u (true, true) * star (w (false, false)) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht23 : (M * pauli2 2 3).trace = Complex.I *
       (u (false, false) * star (w (true, false)) - u (false, true) * star (w (true, true)) -
        u (true, false) * star (w (false, false)) + u (true, true) * star (w (false, true))) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht31 : (M * pauli2 3 1).trace =
       u (false, false) * star (w (false, true)) + u (false, true) * star (w (false, false)) -
       u (true, false) * star (w (true, true)) - u (true, true) * star (w (true, false)) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht32 : (M * pauli2 3 2).trace = Complex.I *
       (u (false, false) * star (w (false, true)) - u (false, true) * star (w (false, false)) -
        u (true, false) * star (w (true, true)) + u (true, true) * star (w (true, false))) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   have ht33 : (M * pauli2 3 3).trace =
       u (false, false) * star (w (false, false)) - u (false, true) * star (w (false, true)) -
       u (true, false) * star (w (true, false)) + u (true, true) * star (w (true, true)) := by
-    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_bool]; ring
+    simp [M, pauli2, pauli1, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type]; ring
   simp only [Fin.sum_univ_three, h01, h12, h23, Fintype.sum_prod_type, Fintype.sum_bool,
     ht11, ht12, ht13, ht21, ht22, ht23, ht31, ht32, ht33, norm_mul, Complex.norm_I, one_mul]
   have hC : (((‖u (false, false) * star (w (true, true)) + u (false, true) * star (w (true, false)) +
@@ -286,7 +287,7 @@ private lemma swap_ineq_rank1 (u w : Q2 → ℂ) :
       ‖u (false, false) * star (w (false, true)) - u (false, true) * star (w (false, false)) -
         u (true, false) * star (w (true, true)) + u (true, true) * star (w (true, false))‖ ^ 2 +
       ‖u (false, false) * star (w (false, false)) - u (false, true) * star (w (false, true)) -
-        u (true, false) * star (w (true, false)) + u (true, true) * star (w (true, true))‖ ^ 2)) -
+        u (true, false) * star (w (true, false)) + u (true, true) * star (w (true, true))‖ ^ 2) -
       (2 * ((‖u (true, true)‖ ^ 2 + ‖u (true, false)‖ ^ 2) +
             (‖u (false, true)‖ ^ 2 + ‖u (false, false)‖ ^ 2)) *
            ((‖w (true, true)‖ ^ 2 + ‖w (true, false)‖ ^ 2) +
@@ -329,13 +330,13 @@ private lemma herm_invol_traceless_bloch (A : Matrix Bool Bool ℂ)
     linarith
   have hn0 : ((A * pauli1 1).trace).re / 2 = (A false true).re := by
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    simp [Fintype.sum_bool, pauli1, h10_eq]; ring
+    simp [pauli1, h10_eq]
   have hn1 : ((A * pauli1 2).trace).re / 2 = -(A false true).im := by
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    simp [Fintype.sum_bool, pauli1, h10_eq]; ring
+    simp [pauli1, h10_eq]
   have hn2 : ((A * pauli1 3).trace).re / 2 = (A false false).re := by
     simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    simp [Fintype.sum_bool, pauli1, h11_eq]; ring
+    simp [pauli1, h11_eq]
   constructor
   · rw [Fin.sum_univ_three]
     change (((A * pauli1 1).trace).re / 2) ^ 2 + (((A * pauli1 2).trace).re / 2) ^ 2 +
@@ -1137,7 +1138,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
   let GA : M4 := (1 - Q) * cornerP0
   let GX : M4 := Q * (1 - cornerP0)
   have h1mQ2 : (1 - Q) * (1 - Q) = 1 - Q := by
-    rw [sub_mul, mul_sub, one_mul, mul_one, hQ2]; abel
+    rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hQ2]; abel
   have h1mQH : (1 - Q)ᴴ = 1 - Q := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hQH]
   have hP0_tr0 : ∀ j : Fin 3, (cornerP0 * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace = 0 := by
     intro j; fin_cases j
@@ -1211,7 +1212,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
       have h1 : ((1 - cornerP0) * Q * (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace =
           ((1 - cornerP0) * Q * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by
         have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-          rw [sub_mul, mul_sub, one_mul, mul_one, hc0.2.1]; abel
+          rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hc0.2.1]; abel
         have hcomm1 : (1 - cornerP0) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ =
             pauliSiteN 4 k ⟨j.1 + 1, by omega⟩ * (1 - cornerP0) := by
           rw [sub_mul, mul_sub, one_mul, mul_one, hcomm]
@@ -1230,7 +1231,9 @@ private lemma residual_site23_bloch_le (P Q R : M4)
                 rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ cornerP0]; simp [Matrix.mul_assoc]
           _ = (cornerP0 * (1 - Q) * pauliSiteN 4 k ⟨j.1 + 1, by omega⟩).trace := by rw [hc0.2.1]
       rw [h1, h2, ← Matrix.trace_sub, ← sub_mul]
-      congr 1; rw [sub_mul, one_mul, mul_sub, mul_one]; abel
+      have hmat : Q - cornerP0 = (1 - cornerP0) * Q - cornerP0 * (1 - Q) := by
+        rw [sub_mul, one_mul, mul_sub, mul_one]; abel
+      rw [hmat]
     have hR_eq : R = (P - cornerP0) - (Q - cornerP0) := by rw [hQ_def]; abel
     rw [hR_eq, sub_mul, sub_mul, Matrix.trace_sub, Matrix.trace_sub, hP0_tr0 j, sub_zero, hC,
       Complex.sub_re, Complex.sub_re]
@@ -1240,7 +1243,7 @@ private lemma residual_site23_bloch_le (P Q R : M4)
       rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
         hc0.1, hQH, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ2, ← Matrix.mul_assoc]
     have h1c : (1 - cornerP0) * (1 - cornerP0) = 1 - cornerP0 := by
-      rw [sub_mul, mul_sub, one_mul, mul_one, hc0.2.1]; abel
+      rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hc0.2.1]; abel
     rw [hGXX, Matrix.trace_mul_comm _ (1 - cornerP0), ← Matrix.mul_assoc, h1c, sub_mul, one_mul,
       Matrix.trace_sub, hQtr, Matrix.trace_mul_comm cornerP0 Q, hQP0_tr, Complex.sub_re]
     dsimp only [δ]; norm_num
@@ -1485,7 +1488,6 @@ theorem thm1_orthogonal_sectors_bounds (P : M4)
           Finset.sum_congr rfl fun x _ => hterm_zero true false (by decide) x,
           Finset.sum_congr rfl fun x _ => hterm_zero true true (by decide) x,
           Finset.sum_const_zero, add_zero, add_zero, add_zero]
-      rfl
     dsimp only [δ]; rw [← hQP0_tr, htr]; ring
   have hq_sum : q00 + q11 + q22 + q33 = 4 := by
     have h4 : (Q.trace).re = 4 := by rw [hQtr]; rfl

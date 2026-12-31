@@ -682,7 +682,7 @@ and `G = max 0 (h² - κ²)`, if
 theorem shared_axis_test1_paired {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
-    (hr1 : r ≤ 1) (hrZ : r ≤ z + p + 2 * δ) (hd_lo : d_lo ≤ d)
+    (_hr1 : r ≤ 1) (hrZ : r ≤ z + p + 2 * δ) (hd_lo : d_lo ≤ d)
     (hE0 : 0 ≤ E) (hE_imb : E ^ 2 + (d / 2 - r) ^ 2 ≤ δ ^ 2)
     (hpair : (1 - p) ^ 2 ≤ (z + (p + 2 * δ)) ^ 2 + (w / Real.sqrt 2 + 3 * E / 2) ^ 2 + E ^ 2 / 4)
     (hJ0 : 0 ≤ J) (hJ_lt : J < 1 - 2 * h)
@@ -911,7 +911,7 @@ and `G = max 0 (h² - κ²)`, if
 theorem shared_axis_test2_sharper {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
-    (hr1 : r ≤ 1) (hrZ : r ≤ z + p + 2 * δ) (hd_lo : d_lo ≤ d)
+    (_hr1 : r ≤ 1) (hrZ : r ≤ z + p + 2 * δ) (hd_lo : d_lo ≤ d)
     (hE0 : 0 ≤ E) (hE_imb : E ^ 2 + (d / 2 - r) ^ 2 ≤ δ ^ 2)
     (hsharp : (1 - p) ^ 2 ≤ (z + (p + 2 * δ)) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2)
     (hJ0 : 0 ≤ J) (hJ_lt : J < 1 - 2 * h)
@@ -1135,7 +1135,7 @@ theorem shared_axis_test3_coupled_kappa0 {h δ p z w q r d d_lo E J : ℝ}
     (hh_pos : 0 < h) (hδ0 : 0 ≤ δ) (hδh : δ ≤ h) (hp0 : 0 ≤ p) (hph : p ≤ h - δ)
     (hz0 : 0 ≤ z) (hw0 : 0 ≤ w) (hq0 : 0 ≤ q) (hzw : z ^ 2 + w ^ 2 ≤ q ^ 2)
     (hrZ : r ≤ z + p + 2 * δ) (hd_lo : d_lo ≤ d)
-    (hE0 : 0 ≤ E) (hE_imb : E ^ 2 + (d / 2 - r) ^ 2 ≤ δ ^ 2)
+    (_hE0 : 0 ≤ E) (hE_imb : E ^ 2 + (d / 2 - r) ^ 2 ≤ δ ^ 2)
     (hsharp : (1 - p) ^ 2 ≤ (z + (p + 2 * δ)) ^ 2 + (w / 2 + Real.sqrt 2 * E) ^ 2)
     (hJ0 : 0 ≤ J) (hJ_lt : J < 1 - 2 * h)
     (htest :

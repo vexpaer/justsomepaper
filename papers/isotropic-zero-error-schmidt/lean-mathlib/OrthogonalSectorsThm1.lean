@@ -1122,6 +1122,17 @@ private lemma pauli2_corr_neg (A : M2) :
   congrArg Real.sqrt (Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by
     rw [neg_mul, Matrix.trace_neg, norm_neg])
 
+private lemma residual_bloch_arith {mk δ x1 x2 x3 a1 a2 a3 : ℝ}
+    (hmk : 0 ≤ mk) (hδ : 0 ≤ δ)
+    (hXb : x1 ^ 2 + x2 ^ 2 + x3 ^ 2 ≤ δ ^ 2)
+    (hAb : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 ≤ δ ^ 2) :
+    (0 - (x1 - a1)) ^ 2 + (0 - (x2 - a2)) ^ 2 + (mk - (x3 - a3)) ^ 2 ≤ (mk + 2 * δ) ^ 2 := by
+  have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
+    nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3)]
+  have h3_le : -(x3 - a3) ≤ 2 * δ := by
+    nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), hxa, hδ]
+  nlinarith
+
 set_option maxHeartbeats 800000 in
 private lemma residual_site23_bloch_le (P Q R : M4)
     (hQH : Qᴴ = Q) (hQ2 : Q * Q = Q) (hQtr : Q.trace = 4)
@@ -1274,17 +1285,13 @@ private lemma residual_site23_bloch_le (P Q R : M4)
       (((P * pauliSiteN 4 k 2).trace).re - _) ^ 2 +
       (((P * pauliSiteN 4 k 3).trace).re - _) ^ 2 ≤ (mk + 2 * δ) ^ 2
   rw [(halign k).1, (halign k).2, Complex.zero_re]
-  set x1 := ((GXᴴ * GX * pauliSiteN 4 k 1).trace).re
-  set x2 := ((GXᴴ * GX * pauliSiteN 4 k 2).trace).re
-  set x3 := ((GXᴴ * GX * pauliSiteN 4 k 3).trace).re
-  set a1 := ((GAᴴ * GA * pauliSiteN 4 k 1).trace).re
-  set a2 := ((GAᴴ * GA * pauliSiteN 4 k 2).trace).re
-  set a3 := ((GAᴴ * GA * pauliSiteN 4 k 3).trace).re
-  have hxa : (x1 - a1) ^ 2 + (x2 - a2) ^ 2 + (x3 - a3) ^ 2 ≤ (2 * δ) ^ 2 := by
-    nlinarith [sq_nonneg (x1 + a1), sq_nonneg (x2 + a2), sq_nonneg (x3 + a3), hXb, hAb]
-  have h3_le : -(x3 - a3) ≤ 2 * δ := by
-    nlinarith [sq_nonneg (x1 - a1), sq_nonneg (x2 - a2), sq_nonneg (x3 - a3 + 2 * δ), hxa]
-  dsimp only [mk]; nlinarith
+  have hδ_nn : 0 ≤ δ := by
+    rw [← hX_tr, Matrix.trace]
+    simp only [Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
+    refine Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y _ => ?_
+    rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re]
+    exact Complex.normSq_nonneg _
+  exact residual_bloch_arith hmk_nn hδ_nn hXb hAb
 
 private lemma purity_max_ab_le {a b d δ E : ℝ}
     (hδ_nn : 0 ≤ δ) (hE_imb : E ^ 2 + (d / 2 - |a - b|) ^ 2 ≤ δ ^ 2) :

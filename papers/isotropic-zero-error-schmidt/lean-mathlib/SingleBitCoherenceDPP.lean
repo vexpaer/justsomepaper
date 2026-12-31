@@ -53,28 +53,26 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
     rw [hR] at hre; exact hre.symm
   · intro h
     let M : Matrix (Fin 5) (Fin 5) ℂ := Vᴴ * Matrix.diagonal (fun x => (h x : ℂ)) * V
-    have hcoeff_sum : ∀ {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) (n : ℕ),
-        (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
-      intro ι s f n
-      induction s using Finset.cons_induction with
-      | empty => simp
-      | cons a s ha ih => simp [ih]
+    have hcoeff_sum : ∀ (f : (Fin 5 → Q4) → Polynomial ℂ) (n : ℕ),
+        (∑ i : Fin 5 → Q4, f i).coeff n = ∑ i : Fin 5 → Q4, (f i).coeff n :=
+      fun f n => map_sum (Polynomial.lcoeff ℂ n) f Finset.univ
     have hpoly_eval : ∀ t : ℂ,
         (Matrix.det (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j)))).eval t =
         (∑ f : Fin 5 → Q4, Polynomial.C ((p f : ℝ) : ℂ) *
           ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C (h (f i) : ℂ))).eval t := by
       intro t
       rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
-      have hL : (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))).map (Polynomial.evalRingHom t) =
+      have hL : (Polynomial.evalRingHom t).mapMatrix
+            (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M i j))) =
           Vᴴ * Matrix.diagonal (fun x => (1 : ℂ) + t * (h x : ℂ)) * V := by
         have hdiag : Matrix.diagonal (fun x => (1 : ℂ) + t * (h x : ℂ)) =
             (1 : M4) + t • Matrix.diagonal (fun x => (h x : ℂ)) := by
           ext x y; by_cases hxy : x = y <;> simp [hxy]
-        rw [hdiag, Matrix.mul_add, Matrix.add_mul, mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
+        rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
         ext i j
-        simp only [Matrix.map_apply, Matrix.add_apply, Matrix.one_apply, Matrix.of_apply,
-          Matrix.smul_apply, smul_eq_mul, map_add, map_mul, Polynomial.evalRingHom_apply,
-          Polynomial.eval_X, Polynomial.eval_C, M]
+        simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+          Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
+          Polynomial.evalRingHom_apply, Polynomial.eval_X, Polynomial.eval_C, M]
         by_cases hij : i = j <;> simp [hij]
       rw [hL, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * (h x : ℂ))]
       rw [Finset.mul_sum]
@@ -108,16 +106,17 @@ theorem dpp_variance_identity (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 :
           ∏ i : Fin 5, (1 + Polynomial.X * Polynomial.C ((h (f i) ^ 2 : ℝ) : ℂ))).eval t := by
       intro t
       rw [← Polynomial.coe_evalRingHom, RingHom.map_det, map_sum]
-      have hL2 : (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j))).map (Polynomial.evalRingHom t) =
+      have hL2 : (Polynomial.evalRingHom t).mapMatrix
+            (1 + Matrix.of (fun i j => Polynomial.X * Polynomial.C (M2 i j))) =
           Vᴴ * Matrix.diagonal (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ)) * V := by
         have hdiag : Matrix.diagonal (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ)) =
             (1 : M4) + t • Matrix.diagonal (fun x => ((h x ^ 2 : ℝ) : ℂ)) := by
           ext x y; by_cases hxy : x = y <;> simp [hxy]
-        rw [hdiag, Matrix.mul_add, Matrix.add_mul, mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
+        rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hVV, Matrix.mul_smul, Matrix.smul_mul]
         ext i j
-        simp only [Matrix.map_apply, Matrix.add_apply, Matrix.one_apply, Matrix.of_apply,
-          Matrix.smul_apply, smul_eq_mul, map_add, map_mul, Polynomial.evalRingHom_apply,
-          Polynomial.eval_X, Polynomial.eval_C, M2]
+        simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+          Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
+          Polynomial.evalRingHom_apply, Polynomial.eval_X, Polynomial.eval_C, M2]
         by_cases hij : i = j <;> simp [hij]
       rw [hL2, cauchy_binet_diag_det V (fun x => (1 : ℂ) + t * ((h x ^ 2 : ℝ) : ℂ))]
       rw [Finset.mul_sum]
@@ -352,7 +351,7 @@ theorem diag_expectation_bound_eq2 (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (
             have hsum_I : ∀ w : W4, ∑ i : Fin 5, (diagSign w (f i) : ℝ) = ∑ x ∈ I, (diagSign w x : ℝ) := by
               intro w
               simp only [I]
-              exact (Finset.sum_image (fun a _ b _ hab => hinj hab)).symm
+              exact (Finset.sum_image (f := fun x => (diagSign w x : ℝ)) (fun a _ b _ hab => hinj hab)).symm
             simp_rw [hsum_I]
             exact diag_rank5_psi_le_22 I hI
           · rw [hp_ni f hinj, zero_mul, zero_mul]
@@ -377,12 +376,10 @@ theorem diag_expectation_bound_eq2 (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (
     rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib]
     unfold A_sec_flip
     apply congrArg (_ + ·)
-    rw [← Finset.mul_sum]
-    apply congrArg ((1 / 2 : ℝ) * ·)
+    simp_rw [Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun y _ => by rw [Finset.mul_sum]
   have hcomb : ∑ f : Fin 5 → Q4, p f *
       ((∑ w ∈ Finset.univ.filter (fun w : W4 => pauliWeight w = 1 ∧ flipCount w = 0),
         (∑ i : Fin 5, (diagSign w (f i) : ℝ)) ^ 2) -

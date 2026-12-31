@@ -72,3 +72,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## Unreleased continuation (2026-12-31)
 [Uniform rigidity of even-phase minimizers](uniform-phase-minimizers/) introduces a feasible single-edge sphere reflection and directed multiplier propagation to strengthen the prior asymptotic rate and prove uniform structural rigidity for the nonlinear circulation minimizers. Drury, Kirkland, classical tournament properties, and preceding divergence metric credited. Targeted literature checks found no equivalent nonlinear result; priority provisional.
+
+## Unreleased almost-regular sign continuation (2026-12-31)
+[Almost-regular phase minimizers](almost-regular-phase-minimizers/) proves exact integer sign imbalance for the nonlinear objective by a joint feasible directed-path reflection and uniform multiplier asymptotics. Classical tournament Perron extremality and almost-regularity (Kirkland, Drury) and preceding divergence metric credited; the nonlinear cubic-corrected cost differs from the Perron problem. Targeted literature searches found no equivalent nonlinear theorem; priority provisional.

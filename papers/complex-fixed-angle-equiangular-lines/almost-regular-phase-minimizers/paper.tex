@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Almost-Regular Sign Tournaments and a Cubic Correction for Even-Cluster Phase Minima}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that every global minimizing skew circulation in the even-cluster phase-gap problem has an almost-regular sign tournament for all sufficiently large even orders. This strengthens the previous bounded score-imbalance theorem to the exact integer condition $d_i=\pm1$. The main argument is a joint feasible reflection of a directed path, exploiting the multiplier asymptotics and the spectral norm bound for skew sign matrices. We also give a uniform second-order approximation of the original nonlinear optimization by an explicitly computed cubic-corrected quadratic cost on almost-regular tournaments. The exact minimizing tournament and finite-order phase maximum remain open.
+\end{abstract}
+
+\section{Setup and the quantitative profile}
+We use the normalization of the previous two supplements \emph{Sharp large-even-cluster phase gap} and \emph{Uniform entrywise rigidity of even-cluster phase minimizers}. For $n$ even, put $N=n(n-1)/2$, orient the complete graph canonically, and let $D,A$ be the signed and unsigned incidence matrices. On the circulation sphere $Dx=0,\ \|x\|^2=N$ the objective is $h(f)=f^TMf$, with
+\[
+ f=x^{\circ2}-\one_N,\quad M=2I-A^TA/n,\qquad
+ \Delta_n=\frac{(2/(n-1))^2}{8n}\min h(f).
+\]
+From the previous proved result, for every global minimizer with sufficiently large even $n$,
+$x=s\circ(1+e)$, $s\in\{\pm1\}^N$, $\|e\|_\infty=O(n^{-1})$, $\|e\|=O(1)$, and the sign tournament $S$ has imbalance $d=S\one=D_s\one_N$ with $\|d\|_\infty=O(1)$, where $D_s=D\diag(s)$. Its directed diameter is at most three. All big-O constants are absolute and uniform over these minimizers.
+Set $P_n=I-J_n/n$, $P_E=I-J_N/N$, $C=D_sP_E$, and
+\[
+ G=CM^{-1}C^T=\frac n2 P_n-\frac{dd^T}{2N}
+       +\frac{KP_nK^T}{2(n+2)},\qquad K=\diag(d)+S,
+\]
+where inverses are on the appropriate mean-zero spaces. Define
+\[
+ y=-M^{-1}C^TG^{-1}d,\qquad \alpha=(I+SS^T/n^2)^{-1}d.
+\tag{1}
+\]
+Here $y$ is the mean-zero minimum quadratic-cost correction, $D_s y=-d$, $h(y)=d^TG^{-1}d$.
+\begin{theorem}\label{thm:balance}
+For all sufficiently large even $n$, every global minimizer satisfies
+\[
+ d_i\in\{-1,1\}\quad\text{for every }i,\qquad
+ \|e-y\|_\infty=O(n^{-2}).
+\tag{2}
+\]
+Thus the sign tournament is almost regular, with exactly half of each imbalance sign.
+Let $\mathcal S_n$ be the set of almost-regular skew sign matrices of order $n$. With the associated $y$ of (1), define
+\[
+ \Phi(S)=4d^TG^{-1}d+4\langle My,y^{\circ2}\rangle .
+\]
+Then the original global minimum equals
+\[
+ \min_{Dx=0,\ \|x\|^2=N}h(x^{\circ2}-\one_N)
+     =\min_{S\in\mathcal S_n}\Phi(S)+O(n^{-2}).
+\tag{3}
+\]
+The theorem is about the nonlinear phase objective; it does not assert equality with the Brualdi--Li tournament at finite $n$.
+\end{theorem}
+
+\section{Entrywise multiplier comparison}
+Write $g=Mf$. The preceding result gives $\|g\|_\infty=O(n^{-1})$. Stationarity gives $4x\circ g=\lambda x+D^T\mu$, where $\lambda=4h(f)/N=O(n^{-2})$ and $\mu\perp\one_n$. Multiplying entrywise by $s$ and projecting on $\one_N^\perp$, using $e_\infty,g_\infty=O(n^{-1})$, yields
+\[
+ g=\tfrac14 C^T\mu+O_\infty(n^{-2}).
+\]
+Because $f=2e+e^{\circ2}\perp\one_N$, and $M^{-1}=\tfrac12I+A^TP_n A/[2(n+2)]$ on the mean-zero space is uniformly bounded in the maximum-row-sum norm,
+\[
+ P_E e=\tfrac18 M^{-1}C^T\mu+O_\infty(n^{-2}).
+\tag{4}
+\]
+Here $O_\infty$ denotes a vector bounded in maximum norm. The mean $\overline e=-\|e\|^2/(2N)=O(n^{-2})$ by the sphere constraint. Applying $D_s$ to (4) gives $G\mu=-8d+O_\infty(n^{-1})$ since $D_s e=-d$, $D_s P_E e=-(1+\overline e)d$.
+
+We need the maximum-norm, not just spectral, bound on this inverse. Put $G_0=2G/n+J_n/n$. Since $d$ is uniformly bounded, a direct expansion of $K=\diag(d)+S$ and $K\one_n=2d$ gives
+\[
+ G_0= I+SS^T/n^2+F,\qquad \max_{ij}|F_{ij}|=O(n^{-2}).
+\tag{5}
+\]
+Indeed $KK^T-SS^T$ has bounded entries, subtraction of $KP_nK^T$ from $KK^T$ has entries $4d_i d_j/n$, and $1/[n(n+2)]-1/n^2=O(n^{-3})$, while entries of $SS^T$ are $O(n)$. Both $G_0$ and $I+SS^T/n^2$ have bounded spectral inverse norms. For $G_0$, this also follows from $CC^T=nP_n-dd^T/N$ and $M^{-1}\succeq I/2$ on the mean-zero space. Every row of either matrix minus $I$ has Euclidean norm $O(n^{-1/2})$. If $z$ solves $Bz=b$ for either matrix, $\|z\|_\infty\le\|b\|_\infty+O(n^{-1/2})\|z\|\le O(1)\|b\|_\infty$. Thus both inverse maximum-row-sum norms are uniformly bounded. Applying the inverse comparison to (5) and bounded $d$ gives $G_0^{-1}d=\alpha+O_\infty(n^{-1})$. Consequently
+\[
+ \mu=-8G^{-1}d+O_\infty(n^{-2})
+       =-16\alpha/n+O_\infty(n^{-2}).
+\tag{6}
+\]
+Using (4), the bounded maximum-norm operator $C^T$, and the mean bound proves the second statement of (2).
+
+The prior lower divergence bound and matching upper construction yield
+$4d^TG^{-1}d\le8\tanh(1)+O(n^{-1})$, so (5) implies $d^T\alpha/n\le\tanh(1)+O(n^{-1})$. Since $(I+SS^T/n^2)\succeq I$, $\|\alpha\|^2\le d^T\alpha$.
+A real skew-symmetric matrix has its largest singular value with even multiplicity, so $\|S\|^2\le\|S\|_F^2/2=n(n-1)/2$. Hence
+\[
+ |\alpha_i-d_i|
+ = |(SS^T\alpha)_i|/n^2
+ \le\sqrt{n-1}\,\|S\|\,\|\alpha\|/n^2
+ \le\sqrt{\tanh(1)/2}+o(1)<0.7
+\tag{7}
+\]
+uniformly for sufficiently large $n$.
+
+\section{A simultaneous directed-path reflection}
+Suppose some imbalance $d_i$ has absolute value at least three. All imbalances are odd and sum to zero, so choose vertices $u,v$ with $d_u\ge1$, $d_v\le-1$, $d_u-d_v\ge4$. By the prior directed-diameter bound, there is a simple directed path from $u$ to $v$ of length $\ell\le3$. Let $E_L$ embed its $\ell$ canonical edge coordinates and $x_L=E_L^Tx$. For the circulation projection $P=I-D^TD/n$, set
+\[
+ K_L=E_L^TPE_L=I-D_L^TD_L/n,\quad
+ z=-2PE_L K_L^{-1}x_L,\quad D_L=DE_L.
+\]
+For large $n$, $K_L$ is positive definite and $K_L^{-1}=I+O(n^{-1})$ since $\ell\le3$. This is exactly reflection in the orthogonal complement of the span of the projected path coordinate vectors: $Dz=0$, $\|x+z\|^2=N$, and $E_L^Tz=-2x_L$. All path coordinates flip exactly. On other coordinates $z_i=2(D^T\eta)_i/n$ with $\eta=D_L K_L^{-1}x_L$. Since the path is directed in the sign tournament, $D_L s_L=u_u-u_v$ for vertex unit vectors $u_u,u_v$, and $x_L=s_L+O_\infty(n^{-1})$. Thus $\eta=u_u-u_v+O_\infty(n^{-1})$, supported on at most four vertices, $\eta\perp\one_n$, and $\|\eta\|^2=2+O(n^{-1})$. It follows, using $DD^T=nP_n$, that
+\[
+ \sum_{i\notin L}z_i^2=\frac4{n^2}(n\|\eta\|^2-\|D_L^T\eta\|^2)
+                      =8/n+O(n^{-2}).
+\tag{8}
+\]
+Let $\delta f=(x+z)^{\circ2}-x^{\circ2}$. On path edges it is zero; elsewhere it is $2x_i z_i+z_i^2$. There $z_i=O(n^{-1})$, $x_i^2=1+O(n^{-1})$, whence (8) gives $\|\delta f\|^2=32/n+O(n^{-2})$ and $h(\delta f)\le64/n+O(n^{-2})$ since $M\preceq 2I$. We can compute the cross term using stationarity and $Dz=0$:
+\[
+ \begin{split}
+ 2g^T\delta f
+ &=4\sum_{i\notin L}g_i x_i z_i+O(n^{-2})\\
+ &=\lambda x^Tz+8\sum_{i\in L}g_i x_i^2+O(n^{-2})\\
+ &=2(\mu_u-\mu_v)+O(n^{-2}).
+ \end{split}
+\]
+Indeed $x^T z=-2x_L^T K_L^{-1}x_L=O(1)$, $\lambda=O(n^{-2})$; on the path $4g_i x_i^2=\lambda x_i^2+x_i(D^T\mu)_i$, and replacing $x_i$ by $s_i$ introduces only $O(n^{-2})$ since $\|D^T\mu\|_\infty=O(n^{-1})$. The signed path sum telescopes. The quadratic term from the off-path $z_i^2$ has size $O(n^{-2})$ by (8) and the uniform $g$ bound. Combining (6)--(8),
+\[
+ 0\le h(f+\delta f)-h(f)
+ \le \frac{64-32(\alpha_u-\alpha_v)}n+O(n^{-2}).
+\]
+But (7) gives $\alpha_u-\alpha_v>d_u-d_v-1.4\ge2.6$. The right-hand side is negative for large $n$, contradiction. Hence every imbalance equals $\pm1$.
+
+\section{Uniform cubic-corrected optimization}
+For a minimizer, write $e=y+w$. By (2), $\|w\|_\infty=O(n^{-2})$, $\|w\|=O(n^{-1})$, and $D_s w=0$. With $\bar w=-\|e\|^2/(2N)$ we have $Cw=-\bar w d$. The exact identity
+$\langle My,w\rangle=-(G^{-1}d)^T Cw=\bar w\,d^TG^{-1}d$
+implies $h(e)=h(y)+O(n^{-2})$. Also
+$\|e^{\circ2}-y^{\circ2}\|=O(n^{-2})$ since both vectors are entrywise $O(n^{-1})$ and $\|w\|=O(n^{-1})$. Thus $\langle Me,e^{\circ2}\rangle=\langle My,y^{\circ2}\rangle+O(n^{-2})$, and $h(e^{\circ2})=O(n^{-2})$. The exact expansion
+\[
+ h(f)=4h(e)+4\langle Me,e^{\circ2}\rangle+h(e^{\circ2})
+\]
+proves the lower comparison with $\Phi(S)$.
+
+Conversely take any almost-regular tournament $S$, so $d_i=\pm1$. Formula (5) and the same bounded inverse argument apply uniformly. Hence $\|y\|_\infty=O(n^{-1})$ by (1), $\|y\|=O(1)$ by its quadratic cost, and $1+y>0$ at large $n$. Set $a=\sqrt{N/(N+\|y\|^2)}$ and $x=s\circ a(1+y)$. This is exactly feasible and has the prescribed signs, since $D_s(1+y)=0$. Its magnitude deviation $e'=a(1+y)-1$ differs from $y$ by $O_\infty(n^{-2})$, has the same divergence $-d$, and satisfies the same sphere constraint. The identical expansion gives $h((x)^{\circ2}-1)=\Phi(S)+O(n^{-2})$ uniformly. Minimizing over these tournaments proves (3). In particular the error for the corresponding normalized $n^3\Delta_n$ is also $O(n^{-2})$ when evaluated by the cubic-corrected minimum (not a claim that the earlier leading constant alone has that error).
+
+\paragraph{Scope and priority.}
+Almost regularity of Perron extremizers of ordinary tournaments is classical (Kirkland, Linear Algebra Appl. 1997; Drury, Linear Algebra Appl. 436 (2012), 3392--3399). The present theorem concerns the different nonlinear quartic circulation objective and uses the projected path reflection, not an implication from the Perron maximization theorem. Classical incidence identities and previous uniform rigidity/phase-gap results are credited. Exact finite even-size maxima, the minimizing sign class and unrestricted cardinalities remain open. Targeted literature searches found no equivalent nonlinear result; priority provisional. Exact rational identity tests accompany the analytic proof. AI-assisted research and drafting; no Lean or external peer review.
+\end{document}

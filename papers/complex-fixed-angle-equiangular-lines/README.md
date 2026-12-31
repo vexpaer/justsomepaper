@@ -62,3 +62,6 @@ The [new continuation](even-phase-gap/) proves n³Δ_n=4 tanh(1)+O(n⁻¹/²) an
 
 ## Unreleased continuation after v1.18.0: uniform rigidity of even-phase minimizers
 The [new manuscript](uniform-phase-minimizers/) improves the asymptotic to n³Δₙ=4 tanh(1)+O(n⁻¹), proving every minimizing circulation has entrywise relative magnitude error O(n⁻¹), bounded sign-tournament score imbalance and directed diameter at most three. An exact feasible edge reflection propagates multiplier bounds. 137,926 new exact checks, 6,936,382 cumulative across twenty manuscripts. Exact finite even maxima and unrestricted integer cardinalities remain open.
+
+## Unreleased continuation: almost-regular signs and cubic phase optimization (2026-12-31)
+The [new manuscript](almost-regular-phase-minimizers/) proves exact sign imbalance ±1 at every vertex for all global minimizing circulations of sufficiently large even order, and uniform entrywise O(n⁻²) agreement with the explicit quadratic divergence correction. A joint feasible directed-path reflection yields the integer balance theorem. The cubic-corrected discrete minimum over almost-regular sign tournaments approximates the nonlinear minimum to O(n⁻²). 48,923 new exact checks, 6,985,305 cumulative across twenty-one manuscripts. Exact finite optimizing sign class and unrestricted cardinalities remain open.

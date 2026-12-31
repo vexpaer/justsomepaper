@@ -79,3 +79,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Sharp even-phase g
 
 ## Reassessment after unreleased uniform-rigidity continuation (2026-12-31)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Entrywise rigidity](uniform-phase-minimizers/AUDIT.md) proves a sharper O(n⁻¹) rate and uniform structural theorem for every even-optimizer. No additional O admission, score increase, Lean, release or external review. The exact finite maximum and general unrestricted integer cardinality remain open.
+
+## Reassessment after almost-regular sign continuation (2026-12-31)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Exact sign balance and cubic cost](almost-regular-phase-minimizers/AUDIT.md) strengthens the structural theorem to exact integer imbalance ±1 at sufficiently large even orders and obtains a uniform cubic-corrected discrete minimum with O(n⁻²) error. No additional O admission, score increase, Lean, release or external review. Finite exact optimizers remain open.

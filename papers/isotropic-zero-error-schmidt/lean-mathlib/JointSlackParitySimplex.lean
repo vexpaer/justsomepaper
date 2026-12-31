@@ -387,11 +387,11 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
     uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad : Int)
     (hchk : checkR1Leaf xl xh yl yh vl vh uz2 ud uq0 ukap urz utrad ut udrt u8drt uq ue uL lrad = true)
     (x y v z δ q0 κ t : ℝ)
-    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1)
+    (_hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1)
     (hxl : (xl : ℝ) ≤ (S_simp : ℝ) * x) (hxh : (S_simp : ℝ) * x ≤ (xh : ℝ))
     (hyl : (yl : ℝ) ≤ (S_simp : ℝ) * y) (hyh : (S_simp : ℝ) * y ≤ (yh : ℝ))
     (hvl : (vl : ℝ) ≤ (S_simp : ℝ) * v) (hvh : (S_simp : ℝ) * v ≤ (vh : ℝ))
-    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
+    (hz : 0 ≤ z) (_hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (_hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
     (hz2_le : C1_ssn * z ^ 2 = eps_jsp * x)
     (hδ_le : K_rw * δ = eps_jsp * (1 - x) * y)
     (hq0_le : (p_rw + c_rw) * q0 ^ 2 = eps_jsp * (1 - x) * (1 - y) * v)
@@ -542,7 +542,7 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
         (uL : ℝ) * 10 ^ 6 := by
       have : ((8 * (ut + udrt + ue) * (ut + udrt + ue) + ue * ue : Int) : ℝ) ≤
           ((uL * D_simp : Int) : ℝ) := by exact_mod_cast hL_c
-      push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD] at this; convert this using 1; ring
     have hpe : ρ + e ≤ ((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6 := by
       dsimp only [ρ]; linarith
     have hpe2 : (ρ + e) ^ 2 ≤ (((ut : ℝ) + (udrt : ℝ) + (ue : ℝ)) / 10 ^ 6) ^ 2 :=
@@ -557,7 +557,7 @@ private lemma checkR1Leaf_sound (xl xh yl yh vl vh
     have hc : (lrad : ℝ) ^ 2 ≤ 10 ^ 6 * (10 ^ 6 - 2 * (uL : ℝ)) := by
       have : ((lrad * lrad : Int) : ℝ) ≤ ((D_simp * (D_simp - 2 * uL) : Int) : ℝ) := by
         exact_mod_cast hlrad_c
-      push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD] at this; convert this using 1; ring
     apply Real.le_sqrt_of_sq_le
     nlinarith only [hL_ub, hc]
   have hfin : 259 * ((uq : ℝ) + 10 ^ 6 - (lrad : ℝ)) < 89 * 10 ^ 6 := by
@@ -651,11 +651,11 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
     uz2 ud uq0 ukap urz utrad ut ue1rt us0 us0rt uE lrad : Int)
     (hchk : checkR2Leaf xl xh yl yh vl vh uz2 ud uq0 ukap urz utrad ut ue1rt us0 us0rt uE lrad = true)
     (x y v z δ q0 κ t : ℝ)
-    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1)
+    (_hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1)
     (hxl : (xl : ℝ) ≤ (S_simp : ℝ) * x) (hxh : (S_simp : ℝ) * x ≤ (xh : ℝ))
     (hyl : (yl : ℝ) ≤ (S_simp : ℝ) * y) (hyh : (S_simp : ℝ) * y ≤ (yh : ℝ))
     (hvl : (vl : ℝ) ≤ (S_simp : ℝ) * v) (hvh : (S_simp : ℝ) * v ≤ (vh : ℝ))
-    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
+    (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hq0 : 0 ≤ q0) (_hκ : 0 ≤ κ) (ht0 : 0 ≤ t)
     (hz2_le : C2_ssn * z ^ 2 = eps_jsp * x)
     (hδ_le : K_rw * δ = eps_jsp * (1 - x) * y)
     (hq0_le : (p_rw + c_rw) * q0 ^ 2 = eps_jsp * (1 - x) * (1 - y) * v)
@@ -796,7 +796,7 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
         (us0 : ℝ) * 4 * (10 ^ 6 - (ue1rt : ℝ)) * 10 ^ 9 := by
       have : (((6 * uz2 + ud) * D_simp * D_simp : Int) : ℝ) ≤
           ((us0 * 4 * (D_simp - ue1rt) * D2_simp : Int) : ℝ) := by exact_mod_cast hs0_c
-      push_cast at this; rw [hD, hD2] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD, hD2] at this; convert this using 1; ring
     dsimp only [s0]
     rw [div_le_iff₀ (by positivity)]
     have h4g : 4 * (1 - (ue1rt : ℝ) / 10 ^ 6) ≤ 2 * g := by linarith
@@ -808,7 +808,7 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
   have hs0rt_ub : Real.sqrt s0 ≤ (us0rt : ℝ) / 10 ^ 6 := by
     have hc : (us0 : ℝ) * 10 ^ 6 ≤ (us0rt : ℝ) ^ 2 := by
       have : ((us0 * D_simp : Int) : ℝ) ≤ ((us0rt * us0rt : Int) : ℝ) := by exact_mod_cast hs0rt_c
-      push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD] at this; convert this using 1; ring
     rw [Real.sqrt_le_left (by positivity)]; nlinarith only [hs0_ub, hc]
   have hL2rt_lt : (ut : ℝ) + (us0rt : ℝ) < 10 ^ 6 := by
     have : ((ut + us0rt : Int) : ℝ) < (D_simp : ℝ) := by exact_mod_cast hL2_c
@@ -826,7 +826,7 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
       have : ((259 * (uq0 * D_simp + 2 * ((ut + us0rt) * (ut + us0rt))) +
           178 * us0 * D_simp : Int) : ℝ) ≤ ((259 * uE * D_simp : Int) : ℝ) := by
         exact_mod_cast hE_c
-      push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD] at this; convert this using 1; ring
     dsimp only [E]; rw [ha]; nlinarith only [hq0_ub, hL2_ub, hs0_ub, hc]
   have hlo_pos_c : 259 * (uE : ℝ) < 89 * 10 ^ 6 := by
     have : ((259 * uE : Int) : ℝ) < ((89 * D_simp : Int) : ℝ) := by exact_mod_cast hlo_c
@@ -849,7 +849,7 @@ private lemma checkR2Leaf_sound (xl xh yl yh vl vh
       have : ((lrad * lrad * 518 * 518 : Int) : ℝ) ≤
           (((89 * D_simp - 259 * uE) * (518 * D_simp - (89 * D_simp - 259 * uE)) : Int) : ℝ) := by
         exact_mod_cast hlrad_c
-      push_cast at this; rw [hD] at this; convert this using 1 <;> ring
+      push_cast at this; rw [hD] at this; convert this using 1; ring
     apply Real.le_sqrt_of_sq_le
     have hsq : ((lrad : ℝ) / 10 ^ 6) ^ 2 ≤ lo_r * (1 - lo_r) := by
       dsimp only [lo_r]; nlinarith only [hc]

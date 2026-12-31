@@ -159,16 +159,7 @@ lemma sum_Q3_explicit {α : Type*} [AddCommMonoid α] (f : Q3 → α) :
       q011_jsp ∉ ({q100_jsp, q101_jsp, q110_jsp, q111_jsp} : Finset Q3) ∧
       q100_jsp ∉ ({q101_jsp, q110_jsp, q111_jsp} : Finset Q3) ∧
       q101_jsp ∉ ({q110_jsp, q111_jsp} : Finset Q3) ∧
-      q110_jsp ∉ ({q111_jsp} : Finset Q3) := by
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
-      refine ⟨?_, ?_⟩ <;> try exact ⟨?_, ?_⟩ <;> try exact ⟨?_, ?_⟩ <;> try exact ⟨?_, ?_⟩ <;>
-      try exact ⟨?_, ?_⟩ <;> try exact ⟨?_, ?_⟩ <;>
-      · intro h
-        first
-        | (have := congr_fun h 0; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-        | (have := congr_fun h 1; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-        | (have := congr_fun h 2; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
+      q110_jsp ∉ ({q111_jsp} : Finset Q3) := by decide
   rw [Finset.sum_insert hd.1, Finset.sum_insert hd.2.1, Finset.sum_insert hd.2.2.1,
     Finset.sum_insert hd.2.2.2.1, Finset.sum_insert hd.2.2.2.2.1,
     Finset.sum_insert hd.2.2.2.2.2.1, Finset.sum_insert hd.2.2.2.2.2.2,
@@ -180,7 +171,7 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
     L3_vec M uZZX_jsp ^ 2 + L3_vec M uZZY_jsp ^ 2 = 4 * ‖c_bit2_def M‖ ^ 2 ∧
     L3_vec M uZXZ_jsp ^ 2 + L3_vec M uZYZ_jsp ^ 2 = 4 * ‖c_bit1_def M‖ ^ 2 := by
   have hconj : ∀ x y : Q3, M y x = star (M x y) := fun x y => by
-    have h := congr_fun (congr_fun hMH x) y
+    have h := congr_fun (congr_fun hMH y) x
     simpa [Matrix.conjTranspose_apply] using h.symm
   have hre_pair : ∀ x y : Q3, (M y x + M x y).re = 2 * (M x y).re := fun x y => by
     rw [hconj x y, Complex.add_re, Complex.star_def, Complex.conj_re]; ring
@@ -198,12 +189,12 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
       Function.update_of_ne (by decide : (0 : Fin 3) ≠ 1),
       Function.update_of_ne (by decide : (2 : Fin 3) ≠ 1)]
     norm_num
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, c_bit2_def]
+    simp only [Complex.add_re, Complex.sub_re, c_bit2_def, q1_3, q2_3]
     have h0 := hre_pair q0_3 q1_3
     have h1 := hre_pair q2_3 q011_jsp
     have h2 := hre_pair q100_jsp q101_jsp
     have h3 := hre_pair q110_jsp q111_jsp
-    simp only [Complex.add_re] at h0 h1 h2 h3
+    simp only [Complex.add_re, q1_3, q2_3] at h0 h1 h2 h3
     linarith
   have hZZY : L3_vec M uZZY_jsp = -2 * (c_bit2_def M).im := by
     unfold L3_vec
@@ -216,13 +207,13 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
       Function.update_of_ne (by decide : (0 : Fin 3) ≠ 1),
       Function.update_of_ne (by decide : (2 : Fin 3) ≠ 1)]
     norm_num
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.mul_re,
-      Complex.I_re, Complex.I_im, c_bit2_def, Complex.add_im, Complex.sub_im]
+    simp only [c_bit2_def, q1_3, q2_3, Complex.add_im, Complex.sub_im]
     have h0 := him_pair q0_3 q1_3
     have h1 := him_pair q2_3 q011_jsp
     have h2 := him_pair q100_jsp q101_jsp
     have h3 := him_pair q110_jsp q111_jsp
-    simp only [Complex.add_re, Complex.neg_re, Complex.mul_re, Complex.I_re, Complex.I_im] at h0 h1 h2 h3
+    simp only [Complex.add_re, Complex.neg_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      q1_3, q2_3] at h0 h1 h2 h3
     linarith
   have hZXZ : L3_vec M uZXZ_jsp = 2 * (c_bit1_def M).re := by
     unfold L3_vec
@@ -235,12 +226,12 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
       Function.update_of_ne (by decide : (0 : Fin 3) ≠ 1),
       Function.update_of_ne (by decide : (2 : Fin 3) ≠ 1)]
     norm_num
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, c_bit1_def]
+    simp only [Complex.add_re, Complex.sub_re, c_bit1_def, q1_3, q2_3]
     have h0 := hre_pair q0_3 q2_3
     have h1 := hre_pair q1_3 q011_jsp
     have h2 := hre_pair q100_jsp q110_jsp
     have h3 := hre_pair q101_jsp q111_jsp
-    simp only [Complex.add_re] at h0 h1 h2 h3
+    simp only [Complex.add_re, q1_3, q2_3] at h0 h1 h2 h3
     linarith
   have hZYZ : L3_vec M uZYZ_jsp = -2 * (c_bit1_def M).im := by
     unfold L3_vec
@@ -253,13 +244,13 @@ lemma single_flip_traces_eq_complex (M : M3) (hMH : Mᴴ = M) :
       Function.update_of_ne (by decide : (0 : Fin 3) ≠ 1),
       Function.update_of_ne (by decide : (2 : Fin 3) ≠ 1)]
     norm_num
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.mul_re,
-      Complex.I_re, Complex.I_im, c_bit1_def, Complex.add_im, Complex.sub_im]
+    simp only [c_bit1_def, q1_3, q2_3, Complex.add_im, Complex.sub_im]
     have h0 := him_pair q0_3 q2_3
     have h1 := him_pair q1_3 q011_jsp
     have h2 := him_pair q100_jsp q110_jsp
     have h3 := him_pair q101_jsp q111_jsp
-    simp only [Complex.add_re, Complex.neg_re, Complex.mul_re, Complex.I_re, Complex.I_im] at h0 h1 h2 h3
+    simp only [Complex.add_re, Complex.neg_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      q1_3, q2_3] at h0 h1 h2 h3
     linarith
   constructor
   · rw [hZZX, hZZY, Complex.sq_norm, Complex.normSq_apply]; ring
@@ -273,6 +264,7 @@ with `P₀ P = S₀ P`, let `ℓ = ‖(I - S₀) P‖_F²`. Then:
 1. `|Tr(ZZZ (P - P₀))| ≤ 2 ℓ` (the parity compression bound for Eq. (4)).
 2. The four single-flip weight-3 traces `{ZZX, ZZY, ZXZ, ZYZ}` on `P - P₀` have Euclidean norm
    at most `(1 + √2) ℓ + 2 √ℓ` (exact Eq. (5)). -/
+set_option maxHeartbeats 800000 in
 theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
     (hPH : Pᴴ = P) (hP2 : P * P = P)
     (hP0H : P0ᴴ = P0) (hP0_2 : P0 * P0 = P0)
@@ -315,7 +307,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
   have hD_diag_nn : ∀ x : Q3, 0 ≤ (D x x).re := fun x => by
     rw [hD_diag x]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hD_cs : ∀ x y : Q3, ‖D x y‖ ^ 2 ≤ (D x x).re * (D y y).re := fun x y => by
-    rw [hD_eq, Matrix.mul_apply, hD_diag x, hD_diag y]
+    rw [hD_diag x, hD_diag y, hD_eq, Matrix.mul_apply]
     have h1 : ‖∑ z : Q3, Aᴴ x z * A z y‖ ≤ ∑ z : Q3, ‖A z x‖ * ‖A z y‖ := by
       calc ‖∑ z : Q3, Aᴴ x z * A z y‖
           ≤ ∑ z : Q3, ‖Aᴴ x z * A z y‖ := norm_sum_le _ _
@@ -335,7 +327,10 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
     · have h := congr_fun (congr_fun hP0_S0_r x) y
       rw [← h, Matrix.mul_apply]
       refine Finset.sum_eq_zero fun z _ => ?_
-      simp [S0_corner, hy]
+      simp only [S0_corner, Matrix.of_apply]
+      split_ifs with hzy
+      · exact absurd (hzy.1 ▸ hzy.2) hy
+      · simp
   have hD_entry_in : ∀ x y : Q3, isCorner3 x → isCorner3 y → D x y = P0 x y - P x y := by
     intro x y hx hy
     dsimp only [D]
@@ -354,7 +349,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
     dsimp only [D]
     rw [Matrix.sub_apply, hP0_zero_out x x (Or.inl hx), zero_sub]
     simp only [Matrix.mul_apply, S0_corner, Matrix.of_apply, hx, and_false, ↓reduceIte,
-      mul_zero, Finset.sum_const_zero, neg_zero]
+      zero_mul, Finset.sum_const_zero, neg_zero]
   have hD_trace : ∑ x ∈ Finset.univ.filter isCorner3, (D x x).re = ℓ := by
     have htr_D : (D.trace).re = ℓ := by
       dsimp only [D, ℓ]
@@ -465,15 +460,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     -- Decompose c_bit2(P - P0) and c_bit1(P - P0) into internal + crossing + outside:
     have hnot_out : ¬isCorner3 q011_jsp ∧ ¬isCorner3 q100_jsp ∧ ¬isCorner3 q101_jsp ∧
-        ¬isCorner3 q110_jsp ∧ ¬isCorner3 q111_jsp := by
-      refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-      · simp only [isCorner3, not_or]
-        refine ⟨?_, ?_, ?_⟩ <;>
-        · intro h
-          first
-          | (have := congr_fun h 0; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-          | (have := congr_fun h 1; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
-          | (have := congr_fun h 2; simp [q0_3, q1_3, q2_3, q011_jsp, q100_jsp, q101_jsp, q110_jsp, q111_jsp] at this)
+        ¬isCorner3 q110_jsp ∧ ¬isCorner3 q111_jsp := by decide
     let a1 : ℂ := -D q0_3 q1_3
     let a2 : ℂ := -D q0_3 q2_3
     let b1 : ℂ := -P q2_3 q011_jsp
@@ -504,7 +491,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
       rw [Real.sqrt_le_left (by positivity)]
       have hcs : (‖x1‖ * ‖y1‖ + ‖x2‖ * ‖y2‖) ^ 2 ≤
           (‖x1‖ ^ 2 + ‖x2‖ ^ 2) * (‖y1‖ ^ 2 + ‖y2‖ ^ 2) := by
-        nlinarith [sq_nonneg (‖x1‖ * ‖y2‖ - ‖x2‖ * ‖y1‖)]
+        nlinarith only [sq_nonneg (‖x1‖ * ‖y2‖ - ‖x2‖ * ‖y1‖)]
       have hrt : ‖x1‖ * ‖y1‖ + ‖x2‖ * ‖y2‖ ≤
           Real.sqrt (‖x1‖ ^ 2 + ‖x2‖ ^ 2) * Real.sqrt (‖y1‖ ^ 2 + ‖y2‖ ^ 2) := by
         rw [← Real.sqrt_mul (by positivity)]
@@ -517,7 +504,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
           ‖x1‖ ^ 2 + ‖x2‖ ^ 2 + ‖y1‖ ^ 2 + ‖y2‖ ^ 2 +
             2 * (Real.sqrt (‖x1‖ ^ 2 + ‖x2‖ ^ 2) * Real.sqrt (‖y1‖ ^ 2 + ‖y2‖ ^ 2)) := by
         rw [add_sq, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]; ring
-      nlinarith
+      nlinarith only [h1, h2, hrt, hsq]
     have htri_all : Real.sqrt (‖c_bit2_def (P - P0)‖ ^ 2 + ‖c_bit1_def (P - P0)‖ ^ 2) ≤
         Real.sqrt (‖a1‖ ^ 2 + ‖a2‖ ^ 2) + Real.sqrt (‖b1‖ ^ 2 + ‖b2‖ ^ 2) +
           Real.sqrt (‖c1‖ ^ 2 + ‖c2‖ ^ 2) := by
@@ -538,7 +525,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
         rw [norm_neg, norm_neg]
         have h1 := hD_cs q0_3 q1_3
         have h2 := hD_cs q0_3 q2_3
-        nlinarith [sq_nonneg ((D q0_3 q0_3).re - ((D q1_3 q1_3).re + (D q2_3 q2_3).re))]
+        nlinarith only [h1, h2, hsumD, sq_nonneg ((D q0_3 q0_3).re - ((D q1_3 q1_3).re + (D q2_3 q2_3).re))]
       calc Real.sqrt (‖a1‖ ^ 2 + ‖a2‖ ^ 2) ≤ Real.sqrt ((ℓ / 2) ^ 2) := Real.sqrt_le_sqrt hsq
         _ = ℓ / 2 := Real.sqrt_sq (by linarith)
     -- 2) Crossing bound: √(‖b1‖² + ‖b2‖²) ≤ √ℓ
@@ -598,7 +585,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
       have hamgm : ∀ x y : Q3, ‖P x y‖ ≤ ((P x x).re + (P y y).re) / 2 := fun x y => by
         have h1 := proj_entry_norm_sq_le P hPH hP2 x y
         have h2 : ‖P x y‖ ^ 2 ≤ (((P x x).re + (P y y).re) / 2) ^ 2 := by
-          nlinarith [sq_nonneg ((P x x).re - (P y y).re)]
+          nlinarith only [h1, sq_nonneg ((P x x).re - (P y y).re)]
         have hnn : 0 ≤ ((P x x).re + (P y y).re) / 2 := by linarith [hP_diag_nn x, hP_diag_nn y]
         calc ‖P x y‖ = Real.sqrt (‖P x y‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
           _ ≤ Real.sqrt ((((P x x).re + (P y y).re) / 2) ^ 2) := Real.sqrt_le_sqrt h2
@@ -625,7 +612,7 @@ theorem sec3_corner_compression_eq4_eq5 (P P0 : M3)
         have h1 : ‖c1‖ ^ 2 ≤ (ℓ / 2) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hc1_le 2
         have h2 : ‖c2‖ ^ 2 ≤ (ℓ / 2) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hc2_le 2
         have hrt2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-        nlinarith [hrt2]
+        nlinarith only [h1, h2, hrt2]
       calc Real.sqrt (‖c1‖ ^ 2 + ‖c2‖ ^ 2)
           ≤ Real.sqrt ((Real.sqrt 2 * ℓ / 2) ^ 2) := Real.sqrt_le_sqrt hsq
         _ = Real.sqrt 2 * ℓ / 2 := Real.sqrt_sq (by positivity)

@@ -494,6 +494,13 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
   let uZXZ : W3Pure := ![2, 0, 2]
   let uZYZ : W3Pure := ![2, 1, 2]
   -- Evaluate L3_vec at each of the 5 words:
+  have hsum3 : ∀ f : Q3 → ℂ, ∑ x ∈ ({q0_3, q1_3, q2_3} : Finset Q3), f x =
+      f q0_3 + f q1_3 + f q2_3 := fun f => by
+    have hn1 : q0_3 ∉ ({q1_3, q2_3} : Finset Q3) := by
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]; exact ⟨h01, h02⟩
+    have hn2 : q1_3 ∉ ({q2_3} : Finset Q3) := by
+      simp only [Finset.mem_singleton]; exact h12
+    rw [Finset.sum_insert hn1, Finset.sum_insert hn2, Finset.sum_singleton, ← add_assoc]
   have hp_ZZZ : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       pauli3 (pureToW3 uZZZ) x y =
@@ -501,8 +508,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      simp [pauli3, pureToW3, uZZZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm]
+      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, ↓reduceIte]
+        simp [pauli3, pureToW3, uZZZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZZX : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       pauli3 (pureToW3 uZZX) x y =
@@ -510,8 +517,9 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      simp [pauli3, pureToW3, uZZX, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm]
+      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
+          and_false, false_and, or_self, true_or, or_true, ↓reduceIte]
+        simp [pauli3, pureToW3, uZZX, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZZY : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       pauli3 (pureToW3 uZZY) x y =
@@ -519,8 +527,9 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      simp [pauli3, pureToW3, uZZY, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm]
+      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
+          and_false, false_and, ↓reduceIte]
+        simp [pauli3, pureToW3, uZZY, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZXZ : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       pauli3 (pureToW3 uZXZ) x y =
@@ -528,8 +537,9 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      simp [pauli3, pureToW3, uZXZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm]
+      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
+          and_false, false_and, or_self, true_or, or_true, ↓reduceIte]
+        simp [pauli3, pureToW3, uZXZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hp_ZYZ : ∀ x y : Q3, x ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       y ∈ ({q0_3, q1_3, q2_3} : Finset Q3) →
       pauli3 (pureToW3 uZYZ) x y =
@@ -537,18 +547,16 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
     intro x y hx hy
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-      simp [pauli3, pureToW3, uZYZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm]
+      · simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, true_and, and_true,
+          and_false, false_and, ↓reduceIte]
+        simp [pauli3, pureToW3, uZYZ, q0_3, q1_3, q2_3, Fin.prod_univ_three, pauli1]
   have hZZZ : L3_vec R0 uZZZ - a * L3_vec S0_corner uZZZ = a - 2 * l0 := by
     unfold L3_vec R0
     rw [Matrix.mul_sub, Matrix.trace_sub, htr_S0, htr_outer]
     rw [hp_ZZZ q0_3 q0_3 (by simp) (by simp), hp_ZZZ q1_3 q1_3 (by simp) (by simp),
       hp_ZZZ q2_3 q2_3 (by simp) (by simp)]
     simp only [↓reduceIte, h01.symm, h02.symm]
-    rw [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-      Finset.sum_singleton]
-    simp only [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-      Finset.sum_singleton]
+    simp_rw [hsum3]
     rw [hp_ZZZ q0_3 q0_3 (by simp) (by simp), hp_ZZZ q0_3 q1_3 (by simp) (by simp),
       hp_ZZZ q0_3 q2_3 (by simp) (by simp), hp_ZZZ q1_3 q0_3 (by simp) (by simp),
       hp_ZZZ q1_3 q1_3 (by simp) (by simp), hp_ZZZ q1_3 q2_3 (by simp) (by simp),
@@ -569,8 +577,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
       rw [hp_ZZX q0_3 q0_3 (by simp) (by simp), hp_ZZX q1_3 q1_3 (by simp) (by simp),
         hp_ZZX q2_3 q2_3 (by simp) (by simp)]
       simp only [h01, h01.symm, h02.symm, h12.symm, and_false, false_and, or_self, ↓reduceIte]
-      simp only [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-        Finset.sum_singleton]
+      simp_rw [hsum3]
       rw [hp_ZZX q0_3 q0_3 (by simp) (by simp), hp_ZZX q0_3 q1_3 (by simp) (by simp),
         hp_ZZX q0_3 q2_3 (by simp) (by simp), hp_ZZX q1_3 q0_3 (by simp) (by simp),
         hp_ZZX q1_3 q1_3 (by simp) (by simp), hp_ZZX q1_3 q2_3 (by simp) (by simp),
@@ -590,8 +597,7 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
       rw [hp_ZZY q0_3 q0_3 (by simp) (by simp), hp_ZZY q1_3 q1_3 (by simp) (by simp),
         hp_ZZY q2_3 q2_3 (by simp) (by simp)]
       simp only [h01, h01.symm, h02.symm, h12.symm, and_false, false_and, ↓reduceIte]
-      simp only [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-        Finset.sum_singleton]
+      simp_rw [hsum3]
       rw [hp_ZZY q0_3 q0_3 (by simp) (by simp), hp_ZZY q0_3 q1_3 (by simp) (by simp),
         hp_ZZY q0_3 q2_3 (by simp) (by simp), hp_ZZY q1_3 q0_3 (by simp) (by simp),
         hp_ZZY q1_3 q1_3 (by simp) (by simp), hp_ZZY q1_3 q2_3 (by simp) (by simp),
@@ -628,9 +634,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
       rw [Matrix.mul_sub, Matrix.trace_sub, htr_S0, htr_outer]
       rw [hp_ZXZ q0_3 q0_3 (by simp) (by simp), hp_ZXZ q1_3 q1_3 (by simp) (by simp),
         hp_ZXZ q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, and_false, false_and, or_self, ↓reduceIte]
-      simp only [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-        Finset.sum_singleton]
+      simp only [h02, h12, h01.symm, h02.symm, and_false, false_and, or_self, ↓reduceIte]
+      simp_rw [hsum3]
       rw [hp_ZXZ q0_3 q0_3 (by simp) (by simp), hp_ZXZ q0_3 q1_3 (by simp) (by simp),
         hp_ZXZ q0_3 q2_3 (by simp) (by simp), hp_ZXZ q1_3 q0_3 (by simp) (by simp),
         hp_ZXZ q1_3 q1_3 (by simp) (by simp), hp_ZXZ q1_3 q2_3 (by simp) (by simp),
@@ -649,9 +654,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
       rw [Matrix.mul_sub, Matrix.trace_sub, htr_S0, htr_outer]
       rw [hp_ZYZ q0_3 q0_3 (by simp) (by simp), hp_ZYZ q1_3 q1_3 (by simp) (by simp),
         hp_ZYZ q2_3 q2_3 (by simp) (by simp)]
-      simp only [h01, h02, h12, h01.symm, h02.symm, h12.symm, and_false, false_and, ↓reduceIte]
-      simp only [Finset.sum_insert (by simp [h01, h02]), Finset.sum_insert (by simp [h12]),
-        Finset.sum_singleton]
+      simp only [h02, h12, h01.symm, h02.symm, and_false, false_and, ↓reduceIte]
+      simp_rw [hsum3]
       rw [hp_ZYZ q0_3 q0_3 (by simp) (by simp), hp_ZYZ q0_3 q1_3 (by simp) (by simp),
         hp_ZYZ q0_3 q2_3 (by simp) (by simp), hp_ZYZ q1_3 q0_3 (by simp) (by simp),
         hp_ZYZ q1_3 q1_3 (by simp) (by simp), hp_ZYZ q1_3 q2_3 (by simp) (by simp),
@@ -690,8 +694,8 @@ theorem sec3_cube_corner_complement_lower_bound (v : Q3 → ℂ) (a : ℝ)
       have hd4 : uZXZ ∉ ({uZYZ} : Finset W3Pure) := by decide
       dsimp only [S5]
       rw [Finset.sum_insert hd1, Finset.sum_insert hd2, Finset.sum_insert hd3,
-        Finset.sum_insert hd4, Finset.sum_singleton]
-      linarith [hZZZ, hZZX_Y, hZXZ_Y]
+        Finset.sum_insert hd4, Finset.sum_singleton, hZZZ]
+      linarith [hZZX_Y, hZXZ_Y]
     linarith
   have halg : (a - 2 * l0) ^ 2 + 4 * l0 * (l1 + l2) = a ^ 2 + 4 * (1 - a) * l0 := by
     have h12' : l1 + l2 = 1 - l0 := by linarith
@@ -754,11 +758,17 @@ theorem sec3_rank_two_three_contradiction (R S : M3) (z : ℝ)
           funext j; by_cases hjk : j = k
           · subst hjk; simp [oneBodyWord]
           · simp [oneBodyWord, hjk, hother j hjk]
-        fin_cases hval : w k
-        · exact absurd hval hwk
-        · left; exact hfun.trans (by rw [hval])
-        · right; left; exact hfun.trans (by rw [hval])
-        · right; right; exact hfun.trans (by rw [hval])
+        have hcases : w k = 1 ∨ w k = 2 ∨ w k = 3 := by
+          generalize hx : w k = x at hwk ⊢
+          fin_cases x
+          · exact absurd rfl hwk
+          · left; rfl
+          · right; left; rfl
+          · right; right; rfl
+        rcases hcases with h | h | h
+        · left; exact hfun.trans (by rw [h])
+        · right; left; exact hfun.trans (by rw [h])
+        · right; right; exact hfun.trans (by rw [h])
       · rintro ⟨k, rfl | rfl | rfl⟩ <;>
         · unfold pauliWeight3 oneBodyWord
           have hf : Finset.univ.filter (fun j : Fin 3 => Function.update (fun _ : Fin 3 => (0 : Fin 4)) k _ j ≠ 0) = {k} := by

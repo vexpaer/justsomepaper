@@ -485,8 +485,7 @@ lemma spinFlip3_pauli3_trace (w : W3) (L : M3) :
         (-1 : ℂ) ^ (pauliWeight3 w) := by
       unfold pauliWeight3
       rw [Finset.prod_ite, Finset.prod_const_one, one_mul, Finset.prod_const]
-      congr 1
-      ext k; simp
+      rfl
     exact hprod
   unfold spinFlip3
   calc (pauli3 w * (Y3 * Lᵀ * Y3)).trace
@@ -574,13 +573,15 @@ lemma weight2_energy_eq_rank4 (S : M3) (hSH : Sᴴ = S) (hS2 : S * S = S) (hS4 :
         rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff] at hwt
         funext k; by_contra hk; exact hwt (Finset.mem_univ k) hk
       subst hw0
-      simp [pauli3_zero, hS4, htr_w]; ring_nf; simp
+      simp [pauli3_zero, hS4]
     · simp [htr_w]
     · simp only [htr_w, OfNat.ofNat_ne_zero, ↓reduceIte, sub_zero]
       have h2 : (pauli3 w * S).trace + (-1 : ℂ) ^ 2 * (pauli3 w * S).trace =
           2 * (pauli3 w * S).trace := by ring
       rw [h2, norm_mul, Complex.norm_ofNat]; ring
-    · simp [htr_w]
+    · simp only [htr_w, OfNat.ofNat_ne_zero, ↓reduceIte, sub_zero]
+      have h0 : (pauli3 w * S).trace + (-1 : ℂ) ^ 3 * (pauli3 w * S).trace = 0 := by ring
+      rw [h0]; simp
   simp_rw [hterm] at hpar
   have hsum2 : ∑ w : W3, (if pauliWeight3 w = 2 then 4 * ‖(pauli3 w * S).trace‖ ^ 2 else 0) =
       4 * A_sec3 2 S := by
@@ -591,8 +592,8 @@ lemma weight2_energy_eq_rank4 (S : M3) (hSH : Sᴴ = S) (hS2 : S * S = S) (hS4 :
       Matrix.conjTranspose_one]
     have hexp : (S + spinFlip3 S - 1) * (S + spinFlip3 S - 1) =
         1 + S * spinFlip3 S + spinFlip3 S * S - S - spinFlip3 S := by
-      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add,
-        Matrix.mul_add, Matrix.one_mul, Matrix.mul_one, hS2, hSF2]
+      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add,
+        Matrix.one_mul, Matrix.mul_one, hS2, hSF2]
       abel
     rw [hexp, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_add,
       hSFtr, hS4, Matrix.trace_mul_comm (spinFlip3 S) S]
@@ -689,13 +690,15 @@ lemma rank1_spinFlip_zero (R : M3) (hRH : Rᴴ = R) (hR2 : R * R = R) (hR1 : R.t
     have hquad : ∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q) = 0 := by
       have hneg : ∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q) =
           -(∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q)) := by
-        rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
-        refine Finset.sum_congr rfl fun p _ => ?_
-        rw [← Finset.sum_neg_distrib]
-        refine Finset.sum_congr rfl fun q _ => ?_
-        have hsk := congr_fun (congr_fun Y3_skew p) q
-        simp only [Matrix.transpose_apply, Matrix.neg_apply] at hsk
-        rw [hsk]; ring
+        calc ∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q)
+            = ∑ q : Q3, ∑ p : Q3, star (ψ p) * Y3 p q * star (ψ q) := Finset.sum_comm
+          _ = ∑ q : Q3, ∑ p : Q3, -(star (ψ q) * Y3 q p * star (ψ p)) := by
+              refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun p _ => ?_
+              have hsk := congr_fun (congr_fun Y3_skew q) p
+              simp only [Matrix.transpose_apply, Matrix.neg_apply] at hsk
+              rw [hsk]; ring
+          _ = -(∑ q : Q3, ∑ p : Q3, star (ψ q) * Y3 q p * star (ψ p)) := by
+              simp only [Finset.sum_neg_distrib]
       have h2 : (2 : ℂ) * (∑ p : Q3, ∑ q : Q3, star (ψ p) * Y3 p q * star (ψ q)) = 0 := by
         linear_combination hneg
       exact (mul_eq_zero.mp h2).resolve_left (by norm_num)
@@ -703,18 +706,18 @@ lemma rank1_spinFlip_zero (R : M3) (hRH : Rᴴ = R) (hR2 : R * R = R) (hR1 : R.t
       ext x y
       simp only [spinFlip3, hRout, outer3, Matrix.mul_apply, Matrix.of_apply,
         Matrix.transpose_apply, Matrix.zero_apply]
-      have hfac : ∑ p : Q3, (∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) *
-          (ψ p * star (ψ q))) * Y3 p y =
-          ψ x * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) *
-          (∑ p : Q3, ψ p * Y3 p y) := by
-        simp only [Finset.sum_mul, Finset.mul_sum]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun r _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun q _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun p _ => by ring
-      simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, hquad] using hfac
+      have hmid : ∀ p : Q3,
+          (∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) * (ψ p * star (ψ q))) =
+            ψ x * ψ p * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) := fun p => by
+        calc ∑ q : Q3, (∑ r : Q3, ψ x * star (ψ r) * Y3 r q) * (ψ p * star (ψ q))
+            = ∑ q : Q3, ∑ r : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := by
+              refine Finset.sum_congr rfl fun q _ => ?_
+              rw [Finset.sum_mul]
+              exact Finset.sum_congr rfl fun r _ => by ring
+          _ = ∑ r : Q3, ∑ q : Q3, ψ x * ψ p * (star (ψ r) * Y3 r q * star (ψ q)) := Finset.sum_comm
+          _ = ψ x * ψ p * (∑ r : Q3, ∑ q : Q3, star (ψ r) * Y3 r q * star (ψ q)) := by
+              simp only [← Finset.mul_sum]
+      simp only [hmid, hquad, mul_zero, zero_mul, Finset.sum_const_zero]
     rw [hprod0, Matrix.trace_zero]
   have hodd := odd_energy_eq_proj R hRH hR2
   rw [hR1, htr0] at hodd
@@ -791,7 +794,7 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
   have ht2 : t ^ 2 = hsNormSq3 ((1 - S) * R) := Real.sq_sqrt (hsNormSq3_nonneg _)
   have h1S_H : (1 - S)ᴴ = 1 - S := by rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hSH]
   have h1S_2 : (1 - S) * (1 - S) = 1 - S := by
-    rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS2]; abel
+    simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hS2]; abel
   have htrRS : (R * S).trace.re = r - t ^ 2 := by
     rw [ht2, hsNormSq3_eq_trace_re, Matrix.conjTranspose_mul, hRH, h1S_H]
     have hmul : R * (1 - S) * ((1 - S) * R) = R * ((1 - S) * (1 - S)) * R := by
@@ -816,7 +819,10 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
           (spinFlip3 S).mulVec (S.mulVec (fun k => R k y)) := by
         funext x
         simp only [Matrix.mulVec, dotProduct, Matrix.mul_apply]
-      simpa [vecNormSq, heq] using hop (fun k => R k y)
+      have h := hop (fun k => R k y)
+      unfold vecNormSq at h
+      rw [← heq] at h
+      exact h
     have hRhs : hsNormSq3 R = r := by
       rw [hsNormSq3_eq_trace_re, hRH, hR2, hRr, Complex.ofReal_re]
     calc hsNormSq3 (spinFlip3 S * (S * R))
@@ -833,7 +839,7 @@ theorem sec1_leakage_bound_eq3 (R S : M3) (r s z : ℝ)
       have h1SF_H : (1 - spinFlip3 S)ᴴ = 1 - spinFlip3 S := by
         rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hSFH]
       have h1SF_2 : (1 - spinFlip3 S) * (1 - spinFlip3 S) = 1 - spinFlip3 S := by
-        rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hSF2]
+        simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hSF2]
         abel
       have h1 : (spinFlip3 S * ((1 - S) * R))ᴴ * (spinFlip3 S * ((1 - S) * R)) =
           ((1 - S) * R)ᴴ * spinFlip3 S * ((1 - S) * R) := by

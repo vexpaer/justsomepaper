@@ -137,12 +137,13 @@ then:
 1. `Ψ_rw(P) ≤ M_rw + 16 (1 + c_rw) σ`, and
 2. for any spectral gap `δ_U > 0` separating distinct eigenvalues of `U`,
    `σ ≤ ‖[U, P]‖_F² / δ_U²`. -/
-theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
+theorem thm_reweighted_pinching_extension_cap (M_cap : ℝ)
+    (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
     (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5)
     (hSym : ∀ Q : M4, Qᴴ = Q → Q * Q = Q → Q.trace = 5 →
-      prodDiagMat u * Q = Q * prodDiagMat u → Psi_rw Q ≤ M_rw) :
+      prodDiagMat u * Q = Q * prodDiagMat u → Psi_rw Q ≤ M_cap) :
     let R := pinch (prodDiag u) P
-    Psi_rw P ≤ M_rw + 16 * (1 + c_rw) * hsNormSq (P - R) ∧
+    Psi_rw P ≤ M_cap + 16 * (1 + c_rw) * hsNormSq (P - R) ∧
     ∀ δ_U : ℝ, 0 < δ_U →
       (∀ x y : Q4, prodDiag u x ≠ prodDiag u y → δ_U ≤ ‖prodDiag u x - prodDiag u y‖) →
       hsNormSq (P - R) ≤ hsNormSq (prodDiagMat u * P - P * prodDiagMat u) / δ_U ^ 2 := by
@@ -608,15 +609,15 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
       rw [h1, hQR, hRQ]; push_cast; ring
     have hR : ∑ I ∈ S, wt I * hsNormSq (Qmat I - R) = 5 - hsNormSq R := by exact_mod_cast hC
     linarith
-  have hSym_avg : ∑ I ∈ S, wt I * Psi_rw (Qmat I) ≤ M_rw := by
+  have hSym_avg : ∑ I ∈ S, wt I * Psi_rw (Qmat I) ≤ M_cap := by
     calc ∑ I ∈ S, wt I * Psi_rw (Qmat I)
-        ≤ ∑ I ∈ S, wt I * M_rw := by
+        ≤ ∑ I ∈ S, wt I * M_cap := by
           refine Finset.sum_le_sum fun I hI => ?_
           have ⟨hQH, hQ2, hQ5, hQcomm⟩ := hQ_props I hI
           exact mul_le_mul_of_nonneg_left (hSym (Qmat I) hQH hQ2 hQ5 hQcomm) (hS_nn I hI)
-      _ = (∑ I ∈ S, wt I) * M_rw := (Finset.sum_mul _ _ _).symm
-      _ = M_rw := by rw [hS_sum, one_mul]
-  have hPsi_R_le : Psi_rw R ≤ M_rw + 16 * c_rw * hsNormSq (P - R) := by
+      _ = (∑ I ∈ S, wt I) * M_cap := (Finset.sum_mul _ _ _).symm
+      _ = M_cap := by rw [hS_sum, one_mul]
+  have hPsi_R_le : Psi_rw R ≤ M_cap + 16 * c_rw * hsNormSq (P - R) := by
     have hlb : -16 * c_rw * hsNormSq (P - R) ≤ ∑ I ∈ S, wt I * Psi_rw (Qmat I - R) := by
       rw [← hhs_var, Finset.mul_sum]
       refine Finset.sum_le_sum fun I hI => ?_
@@ -624,7 +625,7 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
       calc -16 * c_rw * (wt I * hsNormSq (Qmat I - R)) = wt I * (-16 * c_rw * hsNormSq (Qmat I - R)) := by ring
         _ ≤ wt I * Psi_rw (Qmat I - R) := mul_le_mul_of_nonneg_left h1 (hS_nn I hI)
     linarith
-  have hmain : Psi_rw P ≤ M_rw + 16 * (1 + c_rw) * hsNormSq (P - R) := by
+  have hmain : Psi_rw P ≤ M_cap + 16 * (1 + c_rw) * hsNormSq (P - R) := by
     have hPR_ub := (Psi_rw_quad_bounds (P - R)).2
     linarith
   refine ⟨hmain, ?_⟩
@@ -651,6 +652,17 @@ theorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀
     simp only [R, pinch, Matrix.sub_apply, Matrix.of_apply, hxy, ↓reduceIte, sub_zero]
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (le_of_lt hδ) (hgap x y hxy) 2) (sq_nonneg _)
+
+/-- **Section 4 reweighted pinching extension** at `M_rw`. -/\ntheorem thm_reweighted_pinching_extension (u : Fin 4 → Bool → ℂ) (hu : ∀ k b, ‖u k b‖ = 1)
+    (P : M4) (hPH : Pᴴ = P) (hP2 : P * P = P) (hP5 : P.trace = 5)
+    (hSym : ∀ Q : M4, Qᴴ = Q → Q * Q = Q → Q.trace = 5 →
+      prodDiagMat u * Q = Q * prodDiagMat u → Psi_rw Q ≤ M_rw) :
+    let R := pinch (prodDiag u) P
+    Psi_rw P ≤ M_rw + 16 * (1 + c_rw) * hsNormSq (P - R) ∧
+    ∀ δ_U : ℝ, 0 < δ_U →
+      (∀ x y : Q4, prodDiag u x ≠ prodDiag u y → δ_U ≤ ‖prodDiag u x - prodDiag u y‖) →
+      hsNormSq (P - R) ≤ hsNormSq (prodDiagMat u * P - P * prodDiagMat u) / δ_U ^ 2 :=
+  thm_reweighted_pinching_extension_cap M_rw u hu P hPH hP2 hP5 hSym
 
 /-! ## Part 4.2: Positive Bell-Weight Bound, Rational Table & Corollary 1 -/
 

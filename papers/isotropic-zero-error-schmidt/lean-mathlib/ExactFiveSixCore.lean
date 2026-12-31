@@ -167,8 +167,8 @@ theorem exists_sqrt_of_checkGramAdj {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (d
     simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using hSym
   let U : Matrix (Fin 5) (Fin 5) ℝ := (hHerm.eigenvectorUnitary : Matrix (Fin 5) (Fin 5) ℝ)
   have hU_left : Uᵀ * U = 1 := by
-    simpa [U, Matrix.conjTranspose_eq_transpose_of_trivial] using
-      Matrix.mem_unitaryGroup_iff'.mp hHerm.eigenvectorUnitary.2
+    have hU : Uᴴ * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hHerm.eigenvectorUnitary.2
+    rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at hU
   have hspec : evalMat5 A = U * Matrix.diagonal hHerm.eigenvalues * Uᵀ := by
     simpa [U, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial,
       Function.comp_def] using hHerm.spectral_theorem
@@ -177,17 +177,16 @@ theorem exists_sqrt_of_checkGramAdj {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (d
     let v : Fin 5 → ℝ := fun i => U i k
     have hdiag : dotProduct v (evalMat5 A *ᵥ v) = hHerm.eigenvalues k := by
       have h1 : (Uᵀ * evalMat5 A * U) k k = hHerm.eigenvalues k := by
-        rw [hspec]
+        conv_lhs => rw [hspec]
         have hassoc : Uᵀ * (U * Matrix.diagonal hHerm.eigenvalues * Uᵀ) * U =
             (Uᵀ * U) * Matrix.diagonal hHerm.eigenvalues * (Uᵀ * U) := by
           simp only [Matrix.mul_assoc]
         rw [hassoc, hU_left, Matrix.one_mul, Matrix.mul_one, Matrix.diagonal_apply_eq]
       rw [← h1]
       simp only [Matrix.mul_apply, Matrix.transpose_apply, dotProduct, Matrix.mulVec, v]
+      simp_rw [Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => by ring
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
     have hAGA : evalMat5 A * ((evalVec5 X)ᵀ * evalVec5 X) * evalMat5 A = (d : ℝ) • evalMat5 A := by
       have h1 : (evalMat5 A)ᵀ * ((evalVec5 X)ᵀ * evalVec5 X * evalMat5 A) =
           (evalMat5 A)ᵀ * ((d : ℝ) • (1 : Matrix (Fin 5) (Fin 5) ℝ)) := by rw [hGA]
@@ -197,7 +196,8 @@ theorem exists_sqrt_of_checkGramAdj {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (d
         ∑ a : G2 n, ((evalVec5 X).mulVec ((evalMat5 A).mulVec v) a) ^ 2 := by
       have hlhs : (d : ℝ) * dotProduct v (evalMat5 A *ᵥ v) =
           dotProduct v (((d : ℝ) • evalMat5 A).mulVec v) := by
-        simp [dotProduct, Matrix.smul_mulVec, Finset.mul_sum]
+        simp only [dotProduct, Matrix.smul_mulVec, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun i _ => by ring
       rw [hlhs, ← hAGA]
       have hmv : (evalMat5 A * ((evalVec5 X)ᵀ * evalVec5 X) * evalMat5 A).mulVec v =
           (evalMat5 A)ᵀ.mulVec ((evalVec5 X)ᵀ.mulVec ((evalVec5 X).mulVec ((evalMat5 A).mulVec v))) := by
@@ -216,7 +216,8 @@ theorem exists_sqrt_of_checkGramAdj {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) (d
   have hsq : Matrix.diagonal (fun k => Real.sqrt (hHerm.eigenvalues k) * Real.sqrt (hHerm.eigenvalues k)) =
       Matrix.diagonal hHerm.eigenvalues := by
     congr 1; ext k; exact Real.mul_self_sqrt (heig_nn k)
-  rw [hsq, ← Matrix.mul_assoc, hspec]
+  rw [hsq, ← Matrix.mul_assoc]
+  exact hspec.symm
 
 /-- Single `bs`-summand of `projWeightTree`, using pre-multiplied `Y = mapTree (Vec5.matMul A) X`. -/
 def projWeightTerm {n : ℕ} (Y X : BinTree Vec5 n) (bs : Bits n) : BinTree ℤ n :=
@@ -288,7 +289,7 @@ theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
           ((evalTree X a).get i : ℝ) := by
       simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
     rw [hP, sq]
-  simp_rw [hterm, ← Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun x _ => hterm x), ← Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -329,15 +330,16 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     congr 1
     rw [evalTree_mapTree]
     push_cast
-    rw [evalTree_fwhtTree, sq]
-    have hdiag : ∀ a : G2 n,
-        ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) Y) X) a : ℤ) : ℝ) =
-        (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := fun a => by
+    rw [evalTree_fwhtTree]
+    congr 1
+    refine Finset.sum_congr rfl fun a _ => ?_
+    have hdiag : ((evalTree (zipTree Vec5.dot (swapTree (bitsOfG2 x) Y) X) a : ℤ) : ℝ) =
+        (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a := by
       rw [evalTree_zipTree, evalTree_swapTree, evalBits_bitsOfG2]
       dsimp only [Y]
       rw [evalTree_mapTree, Vec5.dot_matMul_eq A hSym]
       simp [evalVec5, Matrix.mul_apply, Matrix.transpose_apply]
-    simp_rw [hdiag]
+    rw [hdiag]
   unfold gramWalshMoment
   rw [hnum, projMomentsTree_D_eq X A hSym]
   have hD' : (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n,
@@ -388,7 +390,7 @@ private lemma checkRowErr_sound' {n : ℕ} (M_V Q_err eMax : ℕ) (vRow : BinTre
     have hL := checkRowErr_sound' M_V Q_err eMax vRow hMV hQ bs (isDiag && !b) cl dl hDenL hchk.1
     have hR := checkRowErr_sound' M_V Q_err eMax vRow hMV hQ bs (isDiag && b) cr dr hDenR hchk.2
     have hConsEq : ∀ (x y : ZMod 2) (u v : G2 m),
-        (Fin.cons x u = Fin.cons y v) ↔ (x = y ∧ u = v) := fun x y u v => by
+        ((Fin.cons x u : G2 (m + 1)) = Fin.cons y v) ↔ (x = y ∧ u = v) := fun x y u v => by
       constructor
       · intro h
         refine ⟨by simpa using congr_fun h 0, ?_⟩
@@ -781,8 +783,10 @@ theorem exactProjector_surface_isSchmidtNumberLe_five {n m : ℕ} (hn : 0 < n)
             invFun := suppOfG2
             left_inv := suppOfG2_indVec
             right_inv := indVec_suppOfG2 }
-        rw [Fintype.sum_equiv eInd _ (fun u : G2 n => ((evalTree (M p.1) u : ℤ) : ℝ)) (fun _ => rfl),
-          ← sumTree_eq (M p.1)]
+        have hsum_ind : ∑ i : Finset (Fin n), ((evalTree (M p.1) (indVec i) : ℤ) : ℝ) =
+            ∑ u : G2 n, ((evalTree (M p.1) u : ℤ) : ℝ) :=
+          Fintype.sum_equiv eInd _ _ (fun _ => rfl)
+        rw [hsum_ind, ← sumTree_eq (M p.1)]
         have h5 : (sumTree (M p.1) : ℝ) = 5 * ((evalTree (M p.1) 0 : ℤ) : ℝ) := by
           exact_mod_cast hBellSum p.1
         rw [h5, mul_div_cancel_right₀ _ hM_ne]
@@ -805,12 +809,12 @@ theorem exactProjector_surface_isSchmidtNumberLe_five {n m : ℕ} (hn : 0 < n)
             wPair p * gramWalshMoment (XPair p * (XPair p)ᵀ) Finset.univ) +
           ∑ V ∈ Finset.univ.erase Finset.univ,
             ∑ p : Fin m × Equiv.Perm (Fin n),
-              wPair p * gramWalshMoment (XPair p * (XPair p)ᵀ) V := by
-        rw [Finset.add_sum_erase _ _ (Finset.mem_univ _)]
+              wPair p * gramWalshMoment (XPair p * (XPair p)ᵀ) V :=
+        (Finset.add_sum_erase _ _ (Finset.mem_univ _)).symm
       have hsplit_rhs : ∑ V : Finset (Fin n), ∏ i ∈ V, (2 * F i - 1) =
           (∏ i ∈ (Finset.univ : Finset (Fin n)), (2 * F i - 1)) +
-          ∑ V ∈ Finset.univ.erase Finset.univ, ∏ i ∈ V, (2 * F i - 1) := by
-        rw [Finset.add_sum_erase _ _ (Finset.mem_univ _)]
+          ∑ V ∈ Finset.univ.erase Finset.univ, ∏ i ∈ V, (2 * F i - 1) :=
+        (Finset.add_sum_erase _ _ (Finset.mem_univ _)).symm
       have herase_eq :
           ∑ V ∈ Finset.univ.erase Finset.univ,
             ∑ p : Fin m × Equiv.Perm (Fin n),
@@ -848,7 +852,7 @@ private lemma single_qubit_pauli_depol (F : ℝ) (a1 b1 a2 b2 : ZMod 2) :
     rcases zmod2_cases b1 with rfl | rfl <;>
     rcases zmod2_cases a2 with rfl | rfl <;>
     rcases zmod2_cases b2 with rfl | rfl <;>
-    (simp [pauli2, isoStateZ]; ring)
+    (simp [pauli2, isoStateZ] <;> ring)
 
 /-- Local depolarization on site `0` reduces `F' 0` down to `F 0` (`1/4 ≤ F 0 ≤ F' 0`)
 without increasing `IsSchmidtNumberLe k`. -/
@@ -921,8 +925,8 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
                 simpa using congr_fun h i0)]
               refine Finset.sum_congr rfl fun r _ => ?_
               have hcond : ∀ i : Fin n, i ≠ i0 → pB i = Function.update pB i0 r i :=
-                fun i hi => by simp [hi]
-              simp [B, hcond]
+                fun i hi => (Function.update_of_ne hi r pB).symm
+              simp only [B, hcond, ↓reduceIte, Function.update_self]
             · intro yA _ hyA; simp [Ne.symm hyA]
             · intro h; exact absurd (Finset.mem_univ pA) h
           simp_rw [hinner]
@@ -948,8 +952,8 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
           have hcond : ∀ i : Fin n, i ≠ i0 → qB i = Function.update qB i0 s i :=
-            fun i hi => by simp [hi]
-          simp [B, hcond]
+            fun i hi => (Function.update_of_ne hi s qB).symm
+          simp only [B, hcond, ↓reduceIte, Function.update_self]
         · intro xA _ hxA; simp [Ne.symm hxA]
         · intro h; exact absurd (Finset.mem_univ qA) h
       simp_rw [hcollapse]
@@ -1013,7 +1017,12 @@ theorem prodIsoState_depolarize_site0 {n k : ℕ} (hn : 0 < n)
         Finset.prod_congr rfl fun i hi => by simp [F', Finset.ne_of_mem_erase hi]
       rw [hrest1, hrest2]
       have hF0_lin : t * F0' + (1 - t) * (1 / 4 : ℝ) = F i0 := by
-        dsimp only [t]; field_simp [ne_of_gt hden_pos]; ring
+        apply mul_right_cancel₀ (ne_of_gt hden_pos)
+        dsimp only [t]
+        rw [add_mul, mul_assoc, mul_comm F0', ← mul_assoc, div_mul_cancel₀ _ (ne_of_gt hden_pos),
+          sub_mul, one_mul, mul_assoc, mul_comm (1 / 4 : ℝ), ← mul_assoc,
+          div_mul_cancel₀ _ (ne_of_gt hden_pos)]
+        ring
       have hsite0 : isoStateZ 2 (F i0) (pA i0, pB i0) (qA i0, qB i0) =
           ((t : ℝ) : ℂ) * isoStateZ 2 (F' i0) (pA i0, pB i0) (qA i0, qB i0) +
           (((1 - t : ℝ) : ℂ)) * isoStateZ 2 (Function.update F' i0 (1 / 4) i0) (pA i0, pB i0) (qA i0, qB i0) := by
@@ -1097,7 +1106,7 @@ theorem exactEndpoint_box_criterion {n : ℕ} (hn : 0 < n)
           (fun _ => max (1 : ℝ) (2 * x)) (fun _ _ => by linarith) (fun _ _ => le_max_right _ _))
           (by simpa using hlb)
       by_contra hgt
-      push_neg at hgt
+      push Not at hgt
       have hlt : (2 * f) ^ n < (2 * x) ^ n :=
         pow_lt_pow_left₀ (by linarith) (by linarith) (by omega)
       linarith
@@ -1156,6 +1165,7 @@ theorem exactEndpoint_box_criterion {n : ℕ} (hn : 0 < n)
         rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i0)]
       linarith
     have hF0'_le : F0' ≤ f + ε := by
+      have hfd_pos : 0 < 2 * (f - δ) := by linarith
       have h1 : 5 / (2 * P_rest) ≤ 5 / (2 * (2 * (f - δ)) ^ (n - 1)) := by
         apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
         linarith

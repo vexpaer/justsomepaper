@@ -66,11 +66,11 @@ lemma f5_exact_bracket : r5_lo < 2 * f5_exact - 1 ∧ 2 * f5_exact - 1 < r5_hi :
   have hpos : 0 ≤ 2 * f5_exact := by
     unfold f5_exact; positivity
   constructor
-  · by_contra hle; push_neg at hle
+  · by_contra hle; push Not at hle
     have h1 : (1 + (2 * f5_exact - 1)) ^ 5 ≤ (1 + r5_lo) ^ 5 :=
       pow_le_pow_left₀ (by linarith) (by linarith) 5
     linarith [hr5_bracket.1, hpow]
-  · by_contra hle; push_neg at hle
+  · by_contra hle; push Not at hle
     have h1 : (1 + r5_hi) ^ 5 ≤ (1 + (2 * f5_exact - 1)) ^ 5 :=
       pow_le_pow_left₀ (by simp [r5_hi]; norm_num) (by linarith) 5
     linarith [hr5_bracket.2, hpow]

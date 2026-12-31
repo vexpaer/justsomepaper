@@ -54,11 +54,11 @@ lemma f6_exact_bracket : r6_lo < 2 * f6_exact - 1 ∧ 2 * f6_exact - 1 < r6_hi :
   have hpos : 0 ≤ 2 * f6_exact := by
     unfold f6_exact; positivity
   constructor
-  · by_contra hle; push_neg at hle
+  · by_contra hle; push Not at hle
     have h1 : (1 + (2 * f6_exact - 1)) ^ 6 ≤ (1 + r6_lo) ^ 6 :=
       pow_le_pow_left₀ (by linarith) (by linarith) 6
     linarith [hr6_bracket.1, hpow]
-  · by_contra hle; push_neg at hle
+  · by_contra hle; push Not at hle
     have h1 : (1 + r6_hi) ^ 6 ≤ (1 + (2 * f6_exact - 1)) ^ 6 :=
       pow_le_pow_left₀ (by simp [r6_hi]; norm_num) (by linarith) 6
     linarith [hr6_bracket.2, hpow]

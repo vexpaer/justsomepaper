@@ -4,6 +4,7 @@ import OrderTwelveMatching
 import OrderNineColorCert
 import MainMatchingData
 import ReferenceModel
+import PerturbationAndCoercivity
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -61,3 +62,17 @@ import ReferenceModel
 #print axioms NormalOrbitMonoids.Reference.normal_response_values
 #print axioms NormalOrbitMonoids.Reference.tangential_response_zero
 #print axioms NormalOrbitMonoids.Reference.main_K_offdiag_kappa
+
+#print axioms NormalOrbitMonoids.Perturbation.reducedQuadForm_ge_stationary
+#print axioms NormalOrbitMonoids.Perturbation.reducedQuadForm_eq_stationary
+#print axioms NormalOrbitMonoids.Perturbation.stationary_fourth_order_eq_kappa_heron
+#print axioms NormalOrbitMonoids.Perturbation.stationary_fourth_order_zero_on_zero_sum
+#print axioms NormalOrbitMonoids.Perturbation.noncomm_fourth_order_sub_S0_eq_commutator
+#print axioms NormalOrbitMonoids.Perturbation.abs_sub_one_le_abs_sq_sub_one
+#print axioms NormalOrbitMonoids.Perturbation.one_sub_sq_le_one_sub_sq_of_mem_Icc
+#print axioms NormalOrbitMonoids.Perturbation.schur_graph_residual
+#print axioms NormalOrbitMonoids.Perturbation.schur_graph_pullback
+#print axioms NormalOrbitMonoids.Perturbation.nearest_deformed_ref_bound
+#print axioms NormalOrbitMonoids.Perturbation.young_coercivity_from_global_bound
+#print axioms NormalOrbitMonoids.Perturbation.zero_defect_from_nonpos_Gt
+#print axioms NormalOrbitMonoids.Perturbation.nonmember_norm_gap_lower_bound

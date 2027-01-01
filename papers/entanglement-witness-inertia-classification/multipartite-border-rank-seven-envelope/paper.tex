@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The complete unrestricted inertia envelope at multipartite border rank seven}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete unrestricted inertia envelope at multipartite border rank seven}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We classify the sharp unrestricted tradeoff between positive and negative eigenvalue counts of Hermitian witnesses nonnegative on every complex tensor of border rank at most seven. For $r=7(d+1)+s$, $d\ge6$, $0\le s\le6$, the maximum negative count is $2^d-7(d+1)$, and it is zero for $r<49$. Every intermediate count is attained. In formats with at least $d$ active factors the ambient-truncated maximum is sharp, and attainment of the unrestricted maximum requires at least $d$ active factors. A new mixed tangent/evaluation deletion bound, a finite incidence reduction and exact rank certificates establish the first seven rows, after which an entropy induction proves all rows.
+\end{abstract}
+
+\section{Projection setting}
+For a finite tensor format let $X_k$ be the closure of tensors of complex border rank at most $k$ and let $D_k(I)$ denote the affine dimension of its projection to a coordinate family $I$. The prior Borel projection criterion \cite{hierarchy} says that a non-PSD witness with $q>0$ negative and $r$ positive eigenvalues exists precisely when some coordinate order ideal of $m=r+q$ positions satisfies $D_k(I)\le r$. All inertia counts must sum to the ambient dimension $N$. An ideal is represented as a downward family of subsets of $v$ non-base category vertices; no face uses two vertices from the same physical factor. Its polynomial chart is
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}.
+\]
+The generic Jacobian row rank is $D_k(I)$; regarding the family as a binary cube family preserves these polynomials. We use the exact minima $R_6=43$ and $R_7=50$ from \cite{six,seven}: every projection of rank at most $42$ at level six, or $49$ at level seven, is dominant.
+
+\begin{theorem}\label{main}
+For $r<49$ no non-PSD level-seven witness exists. For $r=7(d+1)+s$ with $d\ge6$, $0\le s\le6$, the unrestricted maximum negative count is
+\[
+ Q_7(r)=2^d-7(d+1).
+\]
+Every integer $0\le q\le Q_7(r)$ is possible. In a fixed format of dimension $N$ with at least $d$ active factors, the maximum is $\min(Q_7(r),N-r)$ for $r\le N$. Attainment of $Q_7(r)>0$ requires at least $d$ active factors.
+\end{theorem}
+
+\section{Mixed deletion gain}
+For a chosen vertex, let $A$ be its deletion and $B\subseteq A$ its link, of size $t$. As in \cite{envelope}, ordinary simple evaluations from the $k$ latent variables of the deleted vertex give
+\[
+ D_k(I)\ge D_k(A)+\min(k,t).
+\]
+When $t$ is large another specialization is useful.
+
+\begin{lemma}\label{mixed}
+If $B$ uses $v_B$ vertices and $t\ge k+v_B$, then
+\[
+ D_k(I)\ge D_{k-1}(A)+k+v_B.
+\]
+In particular, if $D_k(A)=|A|$ and $p=|A|-D_{k-1}(A)$, then
+\[
+ D_k(I)\ge |A|+k+\max(0,v_B-p).
+\]
+\end{lemma}
+\begin{proof}
+Specialize the deleted coordinate to zero at the first $k-1$ product points and to one at the final point. Use ordinary derivatives in this coordinate. The first $k-1$ groups of tangent columns for the remaining variables are supported only on $A$, giving rank $D_{k-1}(A)$. The $k$ deleted-coordinate columns are supported on $B$ and are its $k$ simple evaluation vectors. At the final point the remaining tangent columns project on $B$ to its one-point tangent evaluation span, including the weight direction; this span has dimension $v_B+1$ since $B$ includes the empty face and its singleton vertices. Modulo the $k$ evaluation vectors its generic dimension is $v_B$, as $t\ge k+v_B$. Indeed distinct monomials are linearly independent functions, so the first $k-1$ generic evaluations can be chosen independently modulo the last point's full tangent span; the last point's evaluation lies in that span. The open rank requirements intersect in the irreducible parameter space. Thus after passing to the quotient by the earlier columns supported only on $A$ and only on $B$, the final tangent columns have at least $v_B$ independent projections on the $B$ quotient. This proves the first inequality. Combine it with the ordinary deletion inequality ($t\ge k$) for the second.
+\end{proof}
+
+For any downward family of $m$ faces the total incidence is at most $m\log_2(m)/2$ by the entropy argument of \cite{envelope}. We also use the following entirely finite sharper bound. Set $L(1)=0$ and for $2\le m\le71$ define
+\[
+ L(m)=\max_{1\le b\le\lfloor m/2\rfloor}
+ [L(m-b)+L(b)+b].
+\]
+Splitting along any occupied vertex proves by induction that the total incidence is at most $L(m)$. In particular if a distinguished minimum-incidence vertex has degree $t$, then $vt\le L(m-t)+L(t)+t$. This finite recurrence avoids relying on a sharp external Boolean extremal theorem.
+
+\section{First-band dimensions}
+We establish two bounds for $0\le s\le6$:
+\begin{enumerate}
+\item Every ideal of size $65+s$ has $D_7\ge50+s$.
+\item Every ideal of size $64+s$ in fewer than six active factors has $D_7\ge50+s$.
+\end{enumerate}
+For $s=0$ both follow from \cite{seven}. For larger $s$ proceed simultaneously by induction. Let $m$ be the relevant size and $t$ a minimum vertex incidence; the original has $v\ge7$ by cardinality (in the second case $64$ positions on six vertices would force six distinct factors). If $t\le s$, use the corresponding smaller-$s$ bound for $A$ followed by the ordinary deletion gain $t$. Otherwise $t\ge s+1$. If $|A|\ge49$, the ordinary gain gives rank at least $49+s+1$. If $|A|<49$, it is dominant at level seven. Since $D_7(I)\ge m-t+\min(7,t)$, only $t\ge23$ in the first case and $t\ge22$ in the second need further work.
+
+The finite recurrence $L$ rules out $v\ge9$ in these high-degree ranges. For $v=8$, its only possible pairs $(m,t)$ remaining are
+\[
+\begin{array}{c|l}
+\text{first assertion}&(68,23),(69,23),(70,23),\\
+ &(70,24),(71,23),(71,24)\\
+\text{second assertion}&(66,22),(67,22),(68,22),(68,23),\\
+ & (69,22),(69,23),(70,22),(70,23),(70,24)
+\end{array}
+\]
+The supplied integer script checks every $t$ from the cutoff to $\lfloor m/2\rfloor$, using $8t$ and $9t$ respectively. In each $v=8$ case, the link uses at least six of the remaining seven vertices. Indeed if two were absent, partition $A$ into four slices by their membership. The neither slice contains $B$, so the other three together have size at most $m-2t$. The both slice has size at most either single slice by downward closure; hence the sum of the two incidences in $A$ is at most $4(m-2t)/3<2t$. This contradicts the minimum incidence because both vertices are absent from $B$. Also if $m<3t$, no link vertex can be missing: any missing one has at least $t$ occurrences in $A$, all outside $B\subseteq A$, so $m\ge3t$.
+
+Here $|A|$ is between $42$ and $48$, so $D_6(A)\ge42$. Use Lemma~\ref{mixed} with $p\le|A|-42$. The resulting bound meets the required value $m-15$ or $m-14$, respectively, in all cases except possibly $(71,23)$ for the first assertion and $(70,22),(70,23)$ for the second, each with $v_B=6$. In these exceptions let $j$ be the missing link vertex. Its deletion/link inside $A$ are ideals $A_0,A_1$ on six vertices with $A_1\subseteq A_0$, $B\subseteq A_0$ and $|A_1|\ge t$. Since $A$ uses all seven vertices, $A_0$ uses all six. With $|A|=48$ the possible cardinalities are $(24,24),(25,23),(26,22)$, and with $|A|=47$ just $(24,23)$. An exact certificate in the next section gives $D_6(A)\ge43$ for every such pair. Replacing the bound $42$ by $43$ in Lemma~\ref{mixed} gives the desired rank in each remaining case.
+
+For $v=7$ in the first assertion, extend the family as a binary seven-cube ideal to size $71$ (whether or not the extra faces correspond to physical categories). All seven minimum incidences remain at least $23$. The chart is unchanged on existing faces. The full rank-$56$ certificate below gives original rank at least $56-(71-m)=m-15$.
+
+For $v=7$ in the second assertion, choose two incompatible category vertices (in the same physical factor, so no face contains both). Delete both to a base $A$ on five vertices with separate links $B,C\subseteq A$; $|B|,|C|\ge22$. Thus $66\le m\le70$ and $22\le|A|\le26$. The two-link exact certificate below, with every other incidence at least $22$, gives $D_7\ge m-14$. This completes the induction for the first-band dimensions.
+
+\section{Finite exact certificates}
+All computations are finite rank lower certificates, not probabilistic inferences from rank deficiency. For the seven-vertex size-$71$ families choose a minimum-incidence vertex. Its six-vertex link has size $23$ through $31$ by entropy; enumerate the link representatives under all $720$ coordinate permutations (6,088 orbits from 3,062,577 labeled links). For each link, enumerate downward containing bases of size $71-|B|$. At a partial base, the maximum number of remaining incident faces, bounded by the number of remaining slots, gives a rigorous upper bound on each final incidence; prune if it cannot reach $|B|$. Choose an undecided face in a topological order of inclusion. On rejection exclude its entire upset; this cannot lose a downward extension. Numerically increasing faces and degree-then-numeric order are both valid topological orders.
+
+For each link cache its modular row span and project all possible base rows onto its quotient. Maintain an echelon basis of the present projected base rows along the recursive branch; insertion and backtracking are ordinary exact modular elimination. As soon as the link span plus the current base span has dimension $56$, the branch is certified: all descendant bases contain those independent rows, so no terminal enumeration is necessary. Otherwise continue, rejecting only impossible cardinality or incidence branches. The two independent runs have primes $1000003$ and $1000033$ and different topological face orders, respectively. Their logs give 1,041,194 and 301,222 nodes, 168,932 and 53,738 rank-certified branches, and no uncertified terminal leaf in either run. This is an exhaustive branch proof, not a random sample of ideals. The branch pruning never assumes that a low modular rank is a true algebraic defect.
+
+For the mixed-split exceptional pairs, enumerate six-vertex base ideals $A_0$ of sizes $24,25,26$ (or just $24$ at total size $47$), with all six vertices. Keep a representative under all permutations and enumerate every downward subideal $A_1$ of size $48-|A_0|$ or $47-|A_0|$. Deleting maximal faces enumerates all such subideals without omission; minimize under the base stabilizer. For the incompatible-pair certificate enumerate five-vertex bases of sizes $22$ to $26$, then every pair of downward links of sizes at least $22$ with total size $66$ to $70$. Apply the other-incidence restriction and minimize the pair under link swap and the base stabilizer. All row tests use the exact Jacobian at nonzero integer product points over a prime field, including weight and logarithmic-derivative columns. Passing ranks lift a nonzero minor to characteristic zero. The exceptional pairs and two-link certificates use two independent primes. Their retained core counts per prime are 2,636 at size 47, 114,240 at size 48, and 4,126 for the incompatible-pair family (4, 45, 277, 1,038, 2,762 at sizes 66 through 70). All rank tests pass. No upper dimension claim relies on a failed test.
+
+\section{Infinite envelope from the first band}
+For $d\ge7$ prove simultaneously:
+\begin{enumerate}
+\item at size $2^d+s+1$ every ideal has rank at least $7(d+1)+s+1$;
+\item at size $2^d+s$ in fewer than $d$ active factors the same lower bound holds.
+\end{enumerate}
+Here $0\le s\le6$; these are the first-band results for $d=6$. In either assertion the number of category vertices is at least $d+1$ by cardinality and, in the second, the fact that the entire $d$-cube requires $d$ distinct physical factors. Take a minimum-incidence vertex. For $2^d\le m\le2^d+7$ entropy gives
+\[
+ |A|\ge m\left(1-\frac{\log_2m}{2(d+1)}\right)
+ \ge 2^{d-1}\left(1+\frac{7}{8(d+1)}\right)
+ \ge 2^{d-1}+7.
+\]
+Here $(135/128)^8<2$ proves $\log_2m\le d+1/8$, and the remaining extra term at $d=7$ is exactly seven and increases thereafter. By the previous band's first assertion at $s=6$, the base has rank at least $7(d+1)$. If $t\ge s+1$, add $\min(7,t)\ge s+1$. Otherwise apply the corresponding bound at smaller $s$ to the base and add $t$. This gives the double induction.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $r<49$ and $q>0$, projecting a putative image of dimension at most $r$ onto $r+1$ coordinates contradicts the dominance of every projection of rank at most $49$. The first dimension assertion above excludes an ideal of rank at most $r$ and size $\ge2^d+s+1$, by taking a subideal of that size. For attainment, a $d$-cube has chart dimension at most $7(d+1)$; adjoin $s$ faces containing an additional category, with a downward link of size $s$ increasing dimension by at most $s$. The resulting ideal of $2^d+s$ positions, and its subideals, realize the unrestricted maximum and all smaller counts by the projection criterion. In a format with $d$ active factors use their binary choices; if $N>2^d$, there is an additional category compatible with at least $d-1$ binary vertices, enough for every link of size at most six. If $N=2^d$ take subideals of the cube. This proves the ambient-truncated formula. The second dimension assertion forbids the unrestricted maximum with fewer than $d$ active factors.
+\end{proof}
+
+The first negative-count plateaux are $15$ for $49\le r\le55$, $72$ for $56\le r\le62$, and $193$ for $63\le r\le69$. This extends the fixed-positive-count inertia program beyond maximal entangled-subspace dimension results \cite{lj}. We do not claim the exact envelope for all smaller-factor formats, other border-rank levels, numerical spectra, external review, or Lean verification.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, \href{https://github.com/vexpaer/justsomepaper/tree/44cfc8406dfeb95fff20f8f8b831a6a97953f3e8/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}, 2027.
+\bibitem{six} X. Wang, \emph{The exact minimum rank at border rank six}, \href{https://github.com/vexpaer/justsomepaper/tree/6190936810e032848dec1e5197fc21b02e3abf91/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-minimum}{pinned source}, 2027.
+\bibitem{seven} X. Wang, \emph{Exact minimum ranks and first inertia rows at multipartite border ranks seven, eight and nine}, \href{https://github.com/vexpaer/justsomepaper/tree/a368a88b202be62f26df81875444fcbe143fb0b5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-seven-nine-minima}{pinned source}, 2027.
+\bibitem{envelope} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank six}, \href{https://github.com/vexpaer/justsomepaper/tree/473aabb7d91de491e63315f66eb4d73317472eb5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-envelope}{pinned source}, 2027.
+\bibitem{lj} B. Lovitz and N. Johnston, \emph{Entangled subspaces and generic local state discrimination with pre-shared entanglement}, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}, 2020.
+\end{thebibliography}
+\end{document}

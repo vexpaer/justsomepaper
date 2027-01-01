@@ -1,0 +1,29 @@
+core71 prime=1000003
+link orbits 6088 from 3062577 labeled links
+nodes=1041194 leaves=0 certified_branches=168932 rankcalls=686136 fail=0
+exception size=47 prime=1000003
+nodes=3760 leaves=3307 canonical_core=2636 rank_ge_43=2636 fail=0
+exception size=48 prime=1000003
+nodes=247652 leaves=158890 canonical_core=114240 rank_ge_43=114240 fail=0
+conflict prime=1000003
+size=66 cores=4
+size=67 cores=45
+size=68 cores=277
+size=69 cores=1038
+size=70 cores=2762
+nodes=42517 leaves=42154 canonical_core=4126 rank_ge_target=4126 fail=0
+core71 prime=1000033
+link orbits 6088 from 3062577 labeled links
+nodes=301222 leaves=0 certified_branches=53738 rankcalls=316150 fail=0
+exception size=47 prime=1000033
+nodes=3760 leaves=3307 canonical_core=2636 rank_ge_43=2636 fail=0
+exception size=48 prime=1000033
+nodes=247652 leaves=158890 canonical_core=114240 rank_ge_43=114240 fail=0
+conflict prime=1000033
+size=66 cores=4
+size=67 cores=45
+size=68 cores=277
+size=69 cores=1038
+size=70 cores=2762
+nodes=42517 leaves=42154 canonical_core=4126 rank_ge_target=4126 fail=0
+PASS finite incidence table, three exceptional cases, exact entropy cutoffs and 7000 plateau identities

@@ -1,0 +1,3 @@
+# O.W.L. v1.3 reassessment — provisional O/92 parent
+
+Six axes retained: 21 / 25 / 18 / 15 / 8 / 5 = 92. The exact unrestricted border-rank-seven envelope, all seven plateaux seed and sharp factor requirement are a substantial new extension beyond the minimum-only theorem. The mixed tangent/evaluation deletion bound and rank-inherited exact branch pruning generalize the previous approach without numerical extrapolation. The closest ambient-only entangled-subspace work and the parent projection framework are credited. Existing parent already has full legacy originality, reach and methodology scores; no independently supported reason for above-legacy scoring or another O project. Internal evidence/proof reviewed; Lean and external review absent, priority provisional.

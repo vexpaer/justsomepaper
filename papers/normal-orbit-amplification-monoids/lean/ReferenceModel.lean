@@ -65,15 +65,13 @@ private lemma hconj_s5 : starRingEnd ℂ s5 = s5 := hstar_s5
 
 local macro "rad_ring" : tactic =>
   `(tactic| {
-    all_goals (
-      try ring_nf
-      try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-        Complex.I_sq, hI_3, hI_4]
-      try ring_nf
-      try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-        Complex.I_sq, hI_3, hI_4]
-      ring
-    )
+    all_goals try ring_nf
+    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+      Complex.I_sq, hI_3, hI_4]
+    all_goals try ring_nf
+    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+      Complex.I_sq, hI_3, hI_4]
+    all_goals ring
   })
 
 local macro "mat_rad_ring" : tactic =>

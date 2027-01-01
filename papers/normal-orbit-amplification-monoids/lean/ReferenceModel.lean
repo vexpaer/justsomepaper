@@ -60,19 +60,23 @@ private lemma hstar_s5 : star s5 = s5 := by unfold s5; simp
 private lemma hstar_I : star Complex.I = -Complex.I := by simp
 
 local macro "rad_ring" : tactic =>
-  `(tactic| ring_nf;
+  `(tactic| {
+    ring_nf
     simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-      Complex.I_sq, hI_3, hI_4];
-    ring_nf;
+      Complex.I_sq, hI_3, hI_4]
+    ring_nf
     simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-      Complex.I_sq, hI_3, hI_4];
-    ring)
+      Complex.I_sq, hI_3, hI_4]
+    ring
+  })
 
 local macro "mat_rad_ring" : tactic =>
-  `(tactic| simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+  `(tactic| {
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_one,
-      star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I];
-    rad_ring)
+      star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I]
+    rad_ring
+  })
 
 /-- Reference diagonal normal matrix `A₀ = diag(1, (4 + 5i√3)/13, (-1 + 2i√3)/13)`. -/
 noncomputable def A0Ref : Matrix (Fin 3) (Fin 3) ℂ :=

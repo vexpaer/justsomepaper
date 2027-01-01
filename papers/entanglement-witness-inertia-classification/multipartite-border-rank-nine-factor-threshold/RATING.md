@@ -1,0 +1,3 @@
+# O.W.L. provisional O / 92 — parent continuation
+
+Difficulty 21, originality 25, importance 18, reach 15, history/attention 8, method innovation 5 (92). Reassessment under policy v1.3 retains the previous parent grade: two missing first-band factor-count cases are now closed, completing the necessary-and-sufficient threshold in all bands for attainment of the full rank-nine envelope. This is one refinement of the existing coupled inertia project, not a separate O entry. Rank-three kernel factorization and finite generic rank certificates substantiate the new closure; no external review, Lean, numerical spectrum, or all smaller-format thresholds claimed.

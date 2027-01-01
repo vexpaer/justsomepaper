@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact physical-factor threshold for the multipartite border-rank-nine inertia envelope}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For witnesses nonnegative on complex tensors of border rank at most nine, the unrestricted negative-inertia envelope is $Q_9(r)=2^d-9(d+1)$ for $r=9(d+1)+s$, $d\ge6$, $0\le s\le8$. We complete its physical-factor characterization: if the ambient dimension permits the full envelope, it is attained if and only if there are at least $d$ nontrivial physical factors. The two remaining first-band rows $r=70,71$ are settled by a factorization argument for a three-dimensional interpolation kernel, combined with finite exact Jacobian certificates. This does not give the smaller-format envelope at later bands or assert necessity for a strictly ambient-truncated maximum.
+\end{abstract}
+\section{Statement and prior reductions}
+Let $N$ be the ambient tensor dimension, and let $r,q$ be the positive and negative inertia of a Hermitian operator nonnegative on the cone of border rank at most nine. Denote by $D_k(I)$ the generic projected cone dimension onto a downward coordinate ideal $I$, as in the established Borel projection criterion of \cite{hier}. In the abstract category representation, faces contain at most one non-base category of a physical factor (color). Its dimension is the generic Jacobian rank of
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{i\in F}x_{ji},\qquad F\in I.
+\]
+Equivalently, $D_k(I)$ is the rank of evaluation and all first derivatives on the polynomial span of the squarefree monomials indexed by $I$, at $k$ generic points.
+\begin{theorem}\label{main}
+For $r<63$, there are no negative eigenvalues. For $r=9(d+1)+s$, $d\ge6$, $0\le s\le8$, suppose $N\ge r+Q_9(r)$. Then a witness with exactly $r$ positives and $Q_9(r)=2^d-9(d+1)$ negatives exists if and only if at least $d$ physical tensor factors are nontrivial. In particular, at $63\le r\le71$ a negative eigenvalue is possible precisely when there are at least six factors and $N\ge r+1$.
+\end{theorem}
+The unrestricted result and sufficiency come from \cite{env}; \cite{gap} proves necessity in every band $d\ge7$, and \cite{env} proves first-band necessity through $r=69$. It remains to show $D_9(I)=|I|$ for every compatible ideal with at most five colors of sizes 71 and 72. This excludes the final two one-negative rows by the Borel criterion. We use the ordinary and two-sided tangent/evaluation inequalities and incidence bounds in \cite{env}.
+\section{Exact finite reduction}
+Choose a minimum-incidence vertex $z$ of $I$, with deletion $A$, link $B$, and let $(m,t,v,b,a)=(|I|,|B|,|V(I)|,|V(B)|,|A|)$. Apply the recursive proof in \cite{env}, including the bounds $D_k(A)+\min(k,t)$ and
+\[
+\min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l).
+\]
+The additional generic rank bounds certified by the accompanying finite enumerators are: on seven occupied categories, $D_5\ge40$ at size 44 and minimum incidence at least 7; with at most five colors, $D_6\ge46$ at size 48 and minimum incidence at least 5, and $D_6\ge44$ at size 45 and minimum incidence at least 7. The last two bounds extend to smaller sizes with those incidence assumptions by extending to the maximal forbidden-pair domains and restricting rows. The general recursion only reduces the number of vertices; it uses the exact incidence/entropy and two-block/graph inequalities of \cite{env}. The new code implements those inequalities, and returns exactly nine remaining tuples:
+\begin{center}
+\begin{tabular}{rrrrr|rrrrr}
+$m$&$t$&$v$&$b$&$a$&$m$&$t$&$v$&$b$&$a$\\\midrule
+71&14&9&4&57&71&20&8&5&51\\
+72&14&9&4&58&72&14&10&4&58\\
+72&15&9&4&57&72&15&9&5&57\\
+72&20&8&5&52&72&21&8&6&51\\
+72&22&9&7&50&&&&&
+\end{tabular}
+\end{center}
+The rank bounds are rigorous over characteristic zero: a nonzero exact minor modulo a prime of the integral Jacobian specialization is a nonzero polynomial minor. Every support is covered by the exact enumeration. The additional cases are now treated in two groups.
+\section{A factorization obstruction for the five small links}
+The five tuples with $t=14,15$ all satisfy $D_7(A)\ge a-3$ and $D_2(B)\ge t-7$ by the recursion. Let $x$ be the $b$ base variables occupied by $B$, and $y$ the other variables of $A$. The color of $z$ does not occur in $B$.
+\begin{lemma}\label{factor}
+For these five tuples take seven generic points of $A$'s variables. In the at most three-dimensional kernel $K$ of all seven value and first derivative conditions on the span of $A$, two further generic samples of the value and only the $y$ derivatives have trivial joint kernel.
+\end{lemma}
+\begin{proof}
+If $\dim K\le2$, generic value evaluations alone suffice, because a basis of the kernel consists of linearly independent polynomial functions. If $\dim K=3$, it suffices for the value and $y$ derivatives to have rank at least two at one generic point. Suppose otherwise. With a basis $F_1,F_2,F_3$ of $K$, every $2\times2$ minor of the value-and-$y$-derivative matrix vanishes identically. The quotients $F_i/F_j$ for a nonzero denominator are therefore independent of every $y$ variable. In characteristic zero these rational functions lie in $\mathbb C(x)$. Taking a greatest common divisor $H$ of the three polynomials gives $F_i=HG_i$ with the $G_i$ independent of $y$: any irreducible factor involving $y$ must have the same multiplicity in all numerator/denominator ratios and hence is removed by $H$. The three $G_i$ are independent.
+
+Every polynomial here is of degree at most one in the complete group of variables of each physical color. Total degree in a group adds under multiplication, so if any $G_i$ uses a color, $H$ uses no variable of that color. Let $g=(g_1,\dots,g_c)$ be the nonzero occupation counts of the variables used by the $G_i$ in the colors they use, and $h$ the corresponding counts of $H$ in the remaining colors. Their full monomial domains have sizes $G=\prod_j(g_j+1)$ and $H_0=\prod_j(h_j+1)$. The domain of $H$ can be padded by dummy categories to use all unused variables when applying a lower rank bound. We may similarly pad $v-1$ to nine for $b=4$. This only enlarges the available full domain. Finite generic rank conditions below hold simultaneously for all supports (including all monomial subfamilies), all choices of colors, and all subsets of the seven points: finitely many nonzero-minor open sets have nonempty intersection.
+
+Partition the seven points into $u$ where $H$ is nonzero, $j$ where it is zero but has a nonzero first derivative, and $d$ where it has a double zero. Product differentiation gives full first jets zero for each $G_i$ at the $u$ points, and values zero at the $j$ points. At the $d$ points $H$ has full jets zero; it additionally has zero values at the $j$ points. If $R_e(g)$ denotes any generic full-jet rank lower bound at $e$ points on the full domain with occupation counts $g$, then generic extra value conditions independently reduce the residual kernel until it is zero. Therefore
+\[
+ R_u(g)+j\le G-3,\qquad R_d(h)+j<H_0,\qquad u+j+d=7.
+\]
+Additionally, if $S_G$ is the union of the three supports of $G_i$ and $S_H$ the support of $H$, independence of generic values on any monomial subspace gives
+\[
+ |S_G|\ge u+j+3,\qquad |S_H|\ge j+d+1.
+\]
+Colors are disjoint, so every product monomial corresponds to a unique pair of terms. Since all $HG_i$ are supported in $A$,
+\begin{equation}\label{prod}
+ (u+j+3)(j+d+1)\le|S_G|\,|S_H|\le a.
+\end{equation}
+
+For $b=4$, a 14- or 15-face link on four vertices requires four distinct colors (one forbidden pair would cap the domain at 12). For $b=5$, a 15-face link has at most four colors (excluding the color of $z$), and the only possible group sizes are $(3,1,1),(2,2,1),(2,1,1,1)$. For the former case allow nine deletion variables and four distinct base colors; for the latter allow eight deletion variables. Enumerate $g$ as a subcount of each link coloring and $h$ as a partition of the remaining categories into at most $5-c$ colors. The independent integer-rank certificate \texttt{jet-factor-r9.py} evaluates full value/derivative ranks at seven points for all 33 domain types modulo each of two primes. It tests all 60 pairs and all $(u,j,d)$, 10,440 checks per prime. No tuples satisfy the inequalities in the four-base-variable case. In the five-base-variable case, the only possibilities even before \eqref{prod} are
+\[
+\begin{array}{ccccc}
+g&h&(u,j,d)&G&H_0\\\midrule
+(2,1,1)&(3,1)&(0,7,0)&12&8\\
+(2,1,1)&(2,2)&(0,7,0)&12&9\\
+(2,2)&(2,1,1)&(0,6,1)&9&12.
+\end{array}
+\]
+The products in \eqref{prod} are 80, 80 and 72 respectively, each greater than $a=57$. Thus the supposed rank-one value/partial-jet restriction is impossible. One generic sample reduces the three-dimensional kernel by at least two, and the next generic value condition kills the at most one-dimensional remainder.
+\end{proof}
+To lift the lemma to $I$, its dual polynomial is $F(x,y)+zG(x)$ with supports $A,B$. At the first seven points specialize $z=0$. The value and non-$z$ derivatives are the full $A$ conditions; $\partial_z$ is a value condition for $B$. At the last two points set $z=1$. Subtracting $z\partial_z$ from the value column makes it an $A$-only value condition, and $y$ derivatives are also $A$-only. By Lemma~\ref{factor} these columns span every row of $A$. Modulo those rows the remaining columns for $B$ are its seven generic values and two full first jets ($\partial_z$ gives the value, the $x$ derivatives give its jets). Their rank is $\min(t,D_2(B)+7)=t$. All rank conditions are generic simultaneously in the remaining variables. Thus the full rank $a+t$ is achieved at this specialization and hence generically.
+\section{The four larger-link tuples}
+Here the smaller finite cases admit direct or elementary certificates. All incidences are numbers of faces containing a vertex, including singleton faces.
+\paragraph{$t=20,b=5,v=8,m=71,72$.}
+The link has four colors with group sizes $(2,1,1,1)$; at most three groups on five vertices give at most 18 faces. There are two additional deletion vertices $x,y$ absent from $B$. Each has incidence at least 20 and their common incidence is at least $40-(a-20)\ge8$. Thus they cannot share a color. Neither shares the old double color, since its incidence would then be at most $2^4=16$, even allowing the other extra vertex. They cannot both share different singleton colors, since common incidence would be at most $3\cdot2=6$. Consequently one shares the fifth color of $z$ and the other an old singleton color. Relabel the link vertices so the double color is $0,1$, and the singleton sharing with $y$ is $2$. Split $A$ by $x,y$ into four ideals $A_0,A_x,A_y,A_{xy}$ on the five base vertices. The domains for $A_0,A_x$ exclude pair $01$ (24 faces); those for $A_y,A_{xy}$ also exclude vertex 2 (12 faces). Require $B\subseteq A_0$, $A_x,A_y\subseteq A_0$, $A_{xy}\subseteq A_x\cap A_y$, and all incidences at least 20. Since $|A_{xy}|\ge8$, the finite enumeration is small: 99 arrays at $m=71$, 1391 at $m=72$. The two modular verifiers return full rank for all arrays. The size range for the common slice is complete since $3|A_{xy}|\le a-|A_0|\le32$.
+\paragraph{$t=21,b=6,v=8,m=72$.}
+The graph of $B$ must have a triple, since at most four colors permit at most 13 edges on six vertices, hence 20 faces without triples. If there is no bipartite graph component, $D_2(B)\ge14$. Otherwise at most four nonbipartite vertices would bound the size by $1+6+11+1=19$; hence exactly one vertex $w$ is an isolated bipartite component with the other five carrying 20 faces $B'$. This requires four colors of sizes $(2,1,1,1)$. Because $B$ uses at most four colors, $w$ shares a color with $B'$. The one remaining vertex $x$ absent from the link has incidence at least 21 in $A$; write $A=A_0\sqcup xA_1$, with $|A_0|\le30$ and $A_1\subseteq A_0$. If $w$ shares the double color, its incidence in each slice is at most 8; adding its single link occurrence still contradicts minimum 21. If it shares a singleton color, the two slice incidences sum to at least 20, so $A_0$ must contain at least ten faces through $w$ in addition to $B'$ of size 20. Equality forces $A_0=B'\sqcup wW$, $A_1=L\sqcup wW$, $|W|=10$, $|L|=11$, $W\subseteq L\subseteq B'$, with $W$ avoiding the singleton sharing $w$'s color. Enumerating these downward slices with the degree bounds gives one eligible array, full rank over both primes (ignoring $x$'s color enlarges the candidate set). In the nonbipartite case $D_7(A)\ge50$ by the recursion, so the split $l=2$ gives full 72.
+\paragraph{$t=22,b=7,v=9,m=72$.}
+Here $D_7(A)\ge50$. Without a triple the link needs 14 edges; if a bipartite component is isolated, the remaining six vertices in at most four colors allow at most 13 edges. If a bipartite component has size at least two, there are at most five nonbipartite vertices and at most 11 edges in total (if fewer nonbipartite vertices the upper bound only decreases, except the all-bipartite case with at most 12). A triple and at least two bipartite components would require five nonbipartite vertices and two isolated vertices, since at most four nonbipartite vertices permit at most 20 faces. But deleting the unique vertex $x$ absent from $B$ in $A$ gives $|A_0|\le28$ containing $B$ of size 22. An isolate $w$ of $B$ can occur in at most $1+6=7$ faces in $A_0$ and thus at most seven in $A_1\subseteq A_0$. Adding its single link incidence cannot reach 22. In all cases the level-two graph formula gives $D_2(B)\ge15$; splitting at $l=2$ yields full 72. This completes the nine tuples and Theorem~\ref{main}.
+\section{Scope and verification}
+The scripts and exact logs give a reproducible finite supplement to the pinned prior results; the proof of the physical-factor threshold for higher bands is the earlier analytic entropy argument. The verification is exact integer arithmetic, not floating-point spectra, and is not Lean formalized. The new factor-kernel argument uses ordinary polynomial factorization, rank of evaluation and first-jet conditions, and the compatibility structure. It claims no general theorem on all Segre secants or all smaller-factor envelopes. AI tools assisted research and verification; author responsibility remains with the author.
+\begin{thebibliography}{9}
+\bibitem{hier} X. Wang, \emph{Entanglement-witness inertia classification}, multipartite border-rank hierarchy, preceding project.
+\bibitem{env} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank nine}, preceding project, January 1, 2027.
+\bibitem{gap} X. Wang, \emph{Quantitative factor-count gaps for multipartite witness inertia at border ranks five through nine}, preceding project, January 1, 2027.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, \emph{Induction for secant varieties of Segre varieties}, Trans. Amer. Math. Soc. 361 (2009), 767--792.
+\bibitem{lj} B. Lovitz and N. Johnston, \emph{Entangled subspaces and generic local state discrimination with pre-shared entanglement}, Quantum 6 (2022), 760.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+link orbits 600 from 182450 labeled links
+done 100 nodes 2092062 leaves 0 certified 357215 rankcalls 1047681 fail 0
+done 200 nodes 2120902 leaves 0 certified 359720 rankcalls 1063723 fail 0
+done 300 nodes 2130794 leaves 0 certified 359724 rankcalls 1070301 fail 0
+done 400 nodes 2635952 leaves 0 certified 436535 rankcalls 1324359 fail 0
+done 500 nodes 10341612 leaves 0 certified 1864736 rankcalls 5178505 fail 0
+done 600 nodes 20940456 leaves 0 certified 3720137 rankcalls 10479180 fail 0
+nodes=20940456 leaves=0 certified_branches=3720137 rankcalls=10479180 fail=0

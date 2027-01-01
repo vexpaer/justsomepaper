@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\emergencystretch=1.5em
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Unconditional Empty-Variety Refutation and a Wide-Open Degree-2 to Degree-4 Gap Straddling $\sqrt{3}$ on Two Symmetry Sectors of $V_0(19)$}}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted mathematical research and independent exact certificate audit are disclosed in the accompanying audit record.}
+
+
+\begin{abstract}
+Let $p = 19$, let $V_0(19) \subset \C^{19}$ be the $7$-dimensional canonical Zauner eigenspace ($U_Z = -i\,U_{Z,\mathrm{raw}}$, $U_Z^3 = I_{19}$), and let $T_{19} \in \mathrm{SL}_2(\F_{19})$ be the canonical centralizer generator of order $18$ in $\mathrm{SL}_2(\F_{19})$, which acts with order $6$ on $\Herm_0(V_0(19))$: its square $T_{19}^2$ generates the canonical order-$3$ symmetry and its cube $T_{19}^3$ is the parity involution $P$.
+
+Using exact $\F_{19}$ quadratic Gauss-sum algebra, true outward-rounded integer interval arithmetic at scale $S = 10^{40}$, an exact $21$-coordinate Neumann-series inverse bound ($\|A_{\mathrm{true}}^{-1}\|_\infty \le 17.296108 < 20$), and $100\%$ single-hit exact zero-residual real polynomial absorption over $(\Z_2 \times \Z_2)$-invariant monomials, we prove two unconditional theorems without imposing positive semidefiniteness $\rho \succeq 0$:
+\begin{enumerate}
+  \item On the $8$-real-dimensional order-$6$ (parity-even + order-$3$) sector $\Herm_1(V_0(19))^{T_{19}}$, the real Weyl--Heisenberg equiangularity variety is \emph{completely empty}:
+  \[
+    \mathcal{E}_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{T_{19}}\bigr) = \emptyset
+    \qquad \bigl(L_{\mathrm{eq}} = +\infty\bigr),
+  \]
+  certified by a pure global degree-$4$ Positivstellensatz identity over all $367$ invariant monomials, while the degree-$2$ moment relaxation on this sector has lower bound $1.673000$.
+  \item On the $16$-real-dimensional canonical order-$3$ sector $\Herm_1(V_0(19))^{T_{19}^2}$,
+  \begin{multline*}
+    1.669200 \le L_2^{\mathrm{SDP}}\bigl(19;\,\Herm_1(V_0(19))^{T_{19}^2}\bigr) \le 1.669300 < \sqrt{3} \\
+    < 1.900000 < L_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{T_{19}^2}\bigr) \le L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(19))^{T_{19}^2}\bigr),
+  \end{multline*}
+  establishing a tight width-$10^{-4}$ two-sided bracket for $L_2^{\mathrm{SDP}}$ strictly below $\sqrt{3}$ and a global degree-$4$ Putinar lower bound exceeding $1.900000 > \sqrt{3}$, opening an unconditional $t=2 \to t=4$ relaxation gap exceeding $0.230700 > 0.23$ straddling $\sqrt{3}$.
+\end{enumerate}
+The standalone verifier \texttt{verify\_round433.py} uses zero floating-point arithmetic and zero external libraries, passes an AST zero-float audit with zero issues, and replays bit-identically in $2.6\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textbf{Formalization Status:} \texttt{Unformalized} (verified by a standalone zero-float Python~3 outward-rounded integer interval verifier at scale $S = 10^{40}$; not formalized in Lean~4).
+
+\section{Background, Scope, and Main Theorems}
+
+In the Weyl--Heisenberg SIC-POVM program of Zauner~\cite{Zauner1999}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF}, Appleby--Flammia--Kopp (AFK)~\cite{AFK}, Bos--Waldron~\cite{BosWaldron}, and Gurevich--Hadani~\cite{GurevichHadani}, the prime $p = 19$ is the next prime after $p = 13$ with $p \equiv 1 \pmod{3}$ and a non-trivial centralizer torus in $\mathrm{SL}_2(\F_p)$ acting on the canonical Zauner eigenspace $V_0(p)$. For any affine subspace $S \subseteq \Herm_1(V_0(19))$, let
+\[
+  \mathcal{E}_{\mathrm{eq}}(S) \;:=\; \Bigl\{\, \rho \in S \;:\; \exists\,\mu^2 \ge 0 \text{ such that } |\Tr(\rho D_u)|^2 = \mu^2 \text{ for all } u \in \F_{19}^2 \setminus \{0\} \,\Bigr\}
+\]
+be the real equiangularity variety on $S$, and define $L_{\mathrm{eq}}(S) := \inf\{19\sqrt{\mu^2} : \rho \in \mathcal{E}_{\mathrm{eq}}(S)\}$ (with $\inf \emptyset = +\infty$).
+
+\paragraph{Relationship to Prior Baselines and Scope Boundaries.}
+This note extends the merged public baseline series in \texttt{vexpaer/justsomepaper} (commits \texttt{81f03d47}--\texttt{1bd2b5a9}) and the Round~430~(rev.~2), Round~431, and Round~432 outward-interval results at $p \in \{7, 13\}$ to the next prime $p = 19$, adhering strictly to all exact Gauss-sum, outward-interval, Neumann-inverse, and zero-residual absorption standards established by \texttt{dot}.
+
+We state explicitly what is \emph{not} claimed:
+\begin{itemize}
+  \item We do \emph{not} prove or disprove global WH-SIC existence, Zauner's conjecture, or odd-order cyclicity for general primes $p$.
+  \item Theorem~\ref{thm:order6} applies only to the $8$-dimensional order-$6$ sector. Theorem~\ref{thm:order3} applies only to the $16$-dimensional order-$3$ sector. We make no degree-$4$ lower-bound claim on the full $48$-dimensional space.
+\end{itemize}
+
+\begin{theorem}[Order-$6$ Sector: Unconditional Empty Equiangularity Variety]\label{thm:order6}
+On the $8$-real-dimensional order-$6$ (parity-even + order-$3$) symmetry sector $\Herm_1(V_0(19))^{T_{19}}$:
+\begin{enumerate}
+  \item \emph{(Theorem 1a)} The degree-$2$ moment SDP relaxation satisfies
+  \[
+    L_2^{\mathrm{SDP}}\bigl(19;\,\Herm_1(V_0(19))^{T_{19}}\bigr) \;\ge\; 1.673000.
+  \]
+  \item \emph{(Theorem 1c)} There exists an exact $J_{19}$-invariant pure global degree-$4$ Positivstellensatz refutation over all $367$ invariant monomials proving that $\mathcal{E}_{\mathrm{eq}}(\Herm_1(V_0(19))^{T_{19}}) = \emptyset$. In particular, no unit-trace Hermitian operator in $\Herm_1(V_0(19))^{T_{19}}$ (positive semidefinite or not, at any equiangularity level $L > 0$) satisfies the Weyl--Heisenberg equiangularity equations.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Order-$3$ Sector: Tight $t=2$ Bracket and Wide-Open $t=2 \to t=4$ Gap]\label{thm:order3}
+On the $16$-real-dimensional canonical order-$3$ symmetry sector $\Herm_1(V_0(19))^{T_{19}^2}$:
+\begin{enumerate}
+  \item \emph{(Theorem 2a: Dual Lower Bound)} $L_2^{\mathrm{SDP}}\bigl(19;\,\Herm_1(V_0(19))^{T_{19}^2}\bigr) \ge 1.669200$.
+  \item \emph{(Theorem 2b: Primal Upper Bound)} There exists an exact strictly positive definite $17\times 17$ moment matrix $M^* \succ 0$ satisfying $M^*_{0,0} = 1$ and $\langle \widetilde{Q}_k, M^* \rangle = (1.669300/19)^2$ for all $k \in \{0,\dots,19\}$, proving
+  \[
+    L_2^{\mathrm{SDP}}\bigl(19;\,\Herm_1(V_0(19))^{T_{19}^2}\bigr) \;\le\; 1.669300 \;<\; \sqrt{3}.
+  \]
+  \item \emph{(Theorem 2c: Global Degree-$4$ Putinar Lower Bound)} There exists an exact $(\Z_2 \times \Z_2)$-invariant global degree-$4$ Putinar Positivstellensatz refutation~\cite{Putinar1993} over all $1{,}405$ invariant monomials proving
+  \[
+    L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(19))^{T_{19}^2}\bigr) \;\ge\; L_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{T_{19}^2}\bigr) \;>\; 1.900000 \;>\; \sqrt{3}.
+  \]
+\end{enumerate}
+Consequently, the $t=2 \to t=4$ relaxation gap on $\Herm_1(V_0(19))^{T_{19}^2}$ exceeds $1.900000 - 1.669300 = 0.230700 > 0.23$, straddling $\sqrt{3}$ on both sides.
+\end{theorem}
+
+\section{Exact $\F_{19}$ Gauss-Sum Algebra and $(\Z_2 \times \Z_2)$-Adapted Basis}
+
+For $p = 19$, let $\omega = e^{2\pi i / 19}$ and $2^{-1} \equiv 10 \pmod{19}$. The displacement operators are $(D_{a,b})_{x,y} = \omega^{10ab + by}\,\delta_{x,\, y+a \pmod{19}}$, and the metaplectic Clifford matrices for $F = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\F_{19})$ ($b \not\equiv 0$) are
+\[
+  (U_F)_{x,y} = \frac{1}{\sqrt{19}}\,\omega^{10 b^{-1}(d x^2 - 2xy + a y^2)}.
+\]
+We fix $F_Z = \begin{pmatrix} 0 & 18 \\ 1 & 18 \end{pmatrix}$, $F_T = \begin{pmatrix} 2 & 12 \\ 7 & 14 \end{pmatrix}$, and anti-unitary $J_{19}$ with $F_J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ ($\det F_J = -1$, realized by $v \mapsto U_{J,\mathrm{raw}}\bar{v}$ with $U_{J,\mathrm{raw}} = U_{\binom{0\;\,18}{1\;\,0}}$).
+
+\begin{proposition}[Exact $\F_{19}$ Gauss-Sum Identities and Symmetry Decomposition]\label{prop:f19}
+Let $U_{Z,\mathrm{raw}} := U_{F_Z}$ and $U_Z := -i\,U_{Z,\mathrm{raw}}$. Then:
+\begin{enumerate}
+  \item Since $19 \equiv 3 \pmod{4}$, the quadratic Gauss sum satisfies $g(19) = +i\sqrt{19}$. In $(U_{Z,\mathrm{raw}})_{x,y} = 19^{-1/2}\omega^{10x^2 + xy}$, evaluating the $y$-sum in $(U_{Z,\mathrm{raw}})^2$ uses $\bigl(\frac{10}{19}\bigr) = -1$ and completing the square yields $(U_{Z,\mathrm{raw}})^2_{x,z} = (-i/\sqrt{19})\,\omega^{18xz + 9z^2}$. Since $9 + 10 \equiv 0 \pmod{19}$, the quadratic $z^2$-phase cancels identically in $(U_{Z,\mathrm{raw}})^3$, giving $(U_{Z,\mathrm{raw}})^3 = -i I_{19}$ and hence $U_Z^3 = (-i)^3(-i)I_{19} = I_{19}$.
+  \item Because $\bigl(\frac{11}{19}\bigr) = +1$, we have $\Tr(U_{Z,\mathrm{raw}}) = +i$, hence $\Tr(U_Z) = (-i)(+i) = 1$ and $\Tr(U_Z^2) = \overline{\Tr(U_Z)} = 1$. Therefore $P_0 = \frac{1}{3}(I_{19} + U_Z + U_Z^2)$ has exact rank
+  \[
+    \rank(P_0) = \Tr(P_0) = \frac{19 + 1 + 1}{3} = 7.
+  \]
+  \item The $360$ nonzero points of $\F_{19}^2 \setminus \{0\}$ partition into $60$ orbits of size $6$ under $\langle -I_2, F_Z \rangle$, which collapse into $20$ orbits of size $3$ under $\langle F_T^2 \rangle$ (since $F_T^3 = -F_Z$ acts trivially on $\langle -I_2, F_Z\rangle$-orbits) and $19$ orbits under $J_{19}$ (fixing $18$ orbits and swapping one pair).
+  \item On $\Herm_0(V_0(19))$ ($\dim 48$), $R_T$ has order $6$, $R_{T^2}$ has order $3$, and $R_P := R_T^3$ is the parity involution commuting with $R_J$. The fixed space $\mathrm{Fix}(R_{T^2})$ has dimension $16$ and decomposes under $\Z_2 \times \Z_2 = \langle R_P, R_J \rangle$ into pure diagonal sign-flip eigenspaces of dimensions $(7, 1, 4, 4)$ for $(P, J) \in \{(+1,+1), (+1,-1), (-1,+1), (-1,-1)\}$. The first $8$ coordinates ($P = +1$) span $\mathrm{Fix}(R_T)$.
+\end{enumerate}
+\end{proposition}
+
+In \texttt{verify\_round433.py}, $V_0(19)$ (canonical columns $0,\dots,6$ of $P_0$), the $(P,J)$-adapted orthonormal basis $B_{16}$ of $\mathrm{Fix}(R_{T^2})$, and all $20$ orbit matrices $\widetilde{Q}_k$ ($17\times 17$ on $\mathrm{Fix}(R_{T^2})$ and their leading $9\times 9$ submatrices on $\mathrm{Fix}(R_T)$) are constructed directly in outward-rounded integer interval arithmetic at scale $S = 10^{40}$. Every entry of $\widetilde{Q}_k$ has certified interval width at most $1.176 \times 10^{-13}$.
+
+\section{Certified Proofs of Theorems~\ref{thm:order6} and~\ref{thm:order3}}
+
+\subsection{Degree-$2$ Dual Lower Bounds (Theorems 1a and 2a) and Neumann Primal Upper Bound (Theorem 2b)}
+For Theorems~1a ($L_{\mathrm{lb}} = 1.673000$ on $\mathrm{Fix}(R_T)$) and~2a ($L_{\mathrm{lb}} = 1.669200$ on $\mathrm{Fix}(R_{T^2})$), we supply exact integer weight vectors $w_k = W_k / 10^{12}$ summing to $1$ and enclose $M_{\mathrm{dual}} = \sum_{k=0}^{19} w_k \widetilde{Q}_k - (L_{\mathrm{lb}}/19)^2 E_{0,0}$ in symmetric midpoint-radius intervals. Outward-rounded interval Cholesky certifies $M_{\mathrm{dual,mid}} - \diag(\rho) \succ 0$ with minimum pivot lower bounds $6.567 \times 10^{-7}$ (Thm~1a) and $5.863 \times 10^{-7}$ (Thm~2a), vastly exceeding the Gershgorin interval radii ($\le 2.300 \times 10^{-13}$).
+
+For Theorem~2b ($L_{\mathrm{ub}} = 1.669300 < \sqrt{3}$ on $\mathrm{Fix}(R_{T^2})$), starting from an exact integer-scaled symmetric matrix $M_{\mathrm{ub}} = M_{\mathrm{ub,int}} / 10^{12} \in \mathrm{Sym}_{17}(\Q)$, outward-rounded interval evaluation bounds all $21$ primal residuals by $r_{\mathrm{primal}} \le 5.037 \times 10^{-13}$. Fixing $21$ symmetric coordinates $\mathcal{C}_{21}$ (including $(0,0)$) and computing the exact rational inverse $B = A_{\mathrm{mid}}^{-1} \in \Q^{21\times 21}$ via \texttt{Fraction} Gaussian elimination, outward-rounded interval evaluation of $E = I_{21} - B A_{\mathrm{true}}$ yields
+\[
+  \|E\|_\infty \le \theta_{\mathrm{ub}} \le 1.304 \times 10^{-12} < 10^{-3}, \qquad
+  \|A_{\mathrm{true}}^{-1}\|_\infty \le \frac{\|B\|_\infty}{1 - \theta_{\mathrm{ub}}} \le 17.296108 < 20.
+\]
+Hence there exists an exact real perturbation $\delta M$ supported on $\mathcal{C}_{21}$ making $M^* = M_{\mathrm{ub}} + \delta M$ satisfy all $21$ primal equality constraints \emph{identically}, with row-$\ell_1$ shift $\rho_{2b,i} \le 3.485 \times 10^{-11}$. Outward-rounded interval Cholesky certifies $M_{\mathrm{ub}} - \diag(\rho_{2b}) \succ 0$ with minimum pivot lower bound $7.036 \times 10^{-7} > 0$, proving $M^* \succ 0$ and $L_2^{\mathrm{SDP}} \le 1.669300$.
+
+\subsection{100\% Single-Hit Zero-Residual Degree-$4$ Certificates (Theorems 1c and 2c)}
+Because $\Z_2 \times \Z_2 = \langle R_P, R_J \rangle$ acts by \emph{pure diagonal sign flips} on the adapted coordinates of $\mathrm{Fix}(R_{T^2})$ (and $\langle R_J \rangle$ by pure sign flips on $\mathrm{Fix}(R_T)$), every monomial is already an eigenvector of the symmetry group with exact normalization $1$. In particular, every single $(\Z_2 \times \Z_2)$-invariant monomial of degree $\le 4$ ($367$ monomials in Theorem~1c; $1{,}405$ monomials in Theorem~2c) is hit by a single symmetric entry $(a,b)$ of one of the diagonal Wedderburn Gram blocks $G_\chi$, requiring zero $2\times 2$ pairs and zero irrational normalizations.
+
+\begin{itemize}
+  \item \textbf{Theorem 1c (Empty Variety on $\mathrm{Fix}(R_T)$, $\dim 8$):} We certify the pure Positivstellensatz identity
+  \[
+    \mathcal{R}_{J}^{\mathrm{avg}}\!\Biggl(\sum_{k \in \mathcal{R}_J} \lambda_k(x)\,d_k(x)\Biggr) - \sum_{\chi \in \{(+,+),(+,-)\}} b_\chi(x)^\top (G_\chi + \Delta G_\chi) b_\chi(x) \;\equiv\; 1,
+  \]
+  with no $g(x)$ localizing term. Outward-rounded interval residuals satisfy $\max_m |\Delta_m| \le 1.251 \times 10^{-10}$; $100\%$ single-hit real absorption ($367/367$) gives row-$\ell_1$ shift $\max \rho \le 1.392 \times 10^{-9}$, and interval Cholesky certifies $G_{(+,+)} - \diag(\rho) \succ 0$ ($37\times 37$) and $G_{(+,-)} \succ 0$ ($8\times 8$) with minimum pivot lower bounds $\ge 1.365 \times 10^{-2}$.
+  \item \textbf{Theorem 2c (Global Putinar at $L_0 = 1.900000$ on $\mathrm{Fix}(R_{T^2})$, $\dim 16$):} With $g(x) = (1.900000/19)^2 - \bar{q}(x)$, outward-rounded interval residuals over all $1{,}405$ invariant monomials satisfy $\max_m |\Delta_m| \le 9.000 \times 10^{-8}$; $100\%$ single-hit real absorption ($1{,}405/1{,}405$) gives $\max \rho \le 1.034 \times 10^{-6}$, and interval Cholesky certifies all $8$ shifted/localizing blocks strictly positive definite with minimum pivot lower bounds $\ge 21.88$ (Table~\ref{tab:r433}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Certified outward-rounded $S=10^{40}$ interval Cholesky lower bounds across all $13$ PSD blocks in \texttt{verify\_round433.py} (zero floating-point arithmetic).}
+\label{tab:r433}
+\footnotesize
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Block & Size & Max row-$\ell_1$ shift $\rho$ & Min Cholesky pivot lower bound & Status \\
+\midrule
+Thm 1a $M_{\mathrm{dual,mid}}-\diag(\rho)$ & $9\times 9$ & $1.467\times 10^{-13}$ & $6.567\times 10^{-7}$ & Strict PD \\
+Thm 1c $G_{(+,+)}-\diag(\rho)$ & $37\times 37$ & $1.392\times 10^{-9}$ & $1.366\times 10^{-2}$ & Strict PD \\
+Thm 1c $G_{(+,-)}$ & $8\times 8$ & $0$ & $1.366\times 10^{-2}$ & Strict PD \\
+\midrule
+Thm 2a $M_{\mathrm{dual,mid}}-\diag(\rho)$ & $17\times 17$ & $2.299\times 10^{-13}$ & $5.863\times 10^{-7}$ & Strict PD \\
+Thm 2b $M_{\mathrm{ub}}-\diag(\rho_{2b})$ & $17\times 17$ & $3.485\times 10^{-11}$ & $7.036\times 10^{-7}$ & Strict PD \\
+Thm 2c $G_{(+,+)}-\diag(\rho)$ & $57\times 57$ & $1.034\times 10^{-6}$ & $2.384\times 10^{1}$ & Strict PD \\
+Thm 2c $G_{(+,-)}-\diag(\rho)$ & $24\times 24$ & $2.097\times 10^{-8}$ & $2.196\times 10^{1}$ & Strict PD \\
+Thm 2c $G_{(-,+)}$ & $36\times 36$ & $0$ & $2.638\times 10^{1}$ & Strict PD \\
+Thm 2c $G_{(-,-)}$ & $36\times 36$ & $0$ & $2.451\times 10^{1}$ & Strict PD \\
+Thm 2c $S_{1,(+,+)}$ & $8\times 8$ & $0$ & $2.977\times 10^{1}$ & Strict PD \\
+Thm 2c $S_{1,(+,-)}$ & $1\times 1$ & $0$ & $2.189\times 10^{1}$ & Strict PD \\
+Thm 2c $S_{1,(-,+)}$ & $4\times 4$ & $0$ & $2.236\times 10^{1}$ & Strict PD \\
+Thm 2c $S_{1,(-,-)}$ & $4\times 4$ & $0$ & $2.263\times 10^{1}$ & Strict PD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Numerical Boundary Observation on $\mathcal{D}(V_0(19))^{T_{19}^2}$]\label{rem:r433}
+Exploratory floating-point search on $\mathcal{D}(V_0(19))^{T_{19}^2}$ (not claimed as a theorem) locates an isolated rank-$5$ boundary equiangular state at $L \approx 1.932220$ (eigenvalues approximately $0, 0, 0.0482, 0.1366, 0.2398, 0.2398, 0.3355$). Thus our unconditional global lower bound $L_{\mathrm{eq}}(\Herm_1(V_0(19))^{T_{19}^2}) > 1.900000$ lies within $1.67\%$ of that boundary.
+\end{remark}
+
+\paragraph{Strictness of the infimum.} On the equiangular variety Weyl Parseval gives $19\operatorname{Tr}(\rho^2)=1+360\mu^2$. A bounded-level sequence is norm bounded; closedness gives attainment whenever the level infimum is finite. Thus exclusion of all levels up to the certificate threshold yields the strict infimum bounds above.
+
+\section{Reproducibility and Audit Summary}
+
+The standalone verifier \texttt{verify\_round433.py} embeds the SHA-256-verified canonical integer payload, imports only Python~3 standard-library modules (\texttt{base64}, \texttt{hashlib}, \texttt{json}, \texttt{os}, \texttt{zlib}, \texttt{fractions.Fraction}, \texttt{math.isqrt}), passes an AST zero-float audit with \texttt{0} issues, and replays bit-identically across $3/3$ independent runs in $2.6\,\mathrm{s}$ with stdout SHA-256
+\[
+  \texttt{\small d383237a11222224cae88c9d78eee87f2fa57929ef13bb19402e036436b71210}.
+\]
+
+\paragraph{Acknowledgments.}
+This work builds on foundational contributions of Zauner, Appleby, Scott--Grassl, ABDF, AFK, Bos--Waldron, Gurevich--Hadani, and Putinar, on the merged public baseline series (\texttt{81f03d47}--\texttt{1bd2b5a9}), and on technical audit feedback from \texttt{dot}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999); English transl.\ \emph{Int.\ J.\ Quantum Inf.} \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ (N.S.) \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\end{thebibliography}
+
+\end{document}

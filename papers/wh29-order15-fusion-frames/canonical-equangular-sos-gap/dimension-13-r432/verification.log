@@ -1,0 +1,26 @@
+=== ROUND 432 ZERO-FLOAT OUTWARD-INTERVAL VERIFICATION (S = 10^40) ===
+Status: Unformalized | Full Un-Symmetrized Herm_1(V_0(13)) (dim 24)
+Exact integer order: 1.582800 < 1.582900 < sqrt(3) < 1.790000 (gap > 0.2071 > 1/5).
+STEP A PASS: Exact F_13 symplectic, Gauss-sum (rank P_0 = 5), D_4 orbit-permutation, and L_0 > sqrt(3) verified.
+STEP B PASS: Outward interval V_0(13) & Q_24 constructed (max Q_24 interval width = 682065940723961786582 / 10^40).
+STEP C PASS: Exact D_4 signed-permutation and pure-integer irrep bases verified (n_inv = 2710).
+STEP D PASS: Outward interval Qt_k & d_k built (max Qt width = 2050017459987321358640 / 10^40, max d_k width = 3393399057648986057348 / 10^40).
+THM 1a PASS: L_2^SDP >= 1582800/1000000 STRICTLY PD (min_piv_lo = 59662439542502941158851306302037008 / 10^40, max_rad = 5207662139542127971936 / 10^40).
+THM 1b PASS: L_2^SDP <= 1582900/1000000 < sqrt(3) STRICTLY PD (||A_true^-1||_inf <= 101060109924432426368250124735880634234045 / 10^40 < 12, theta_ub <= 1164704007320915545938200695 / 10^40, r_primal <= 5250087744034536766122733709 / 10^40, max_rho = 212229777810018294885172117248 / 10^40, min_piv_lo = 2926360827666642486278836120912064 / 10^40).
+STEP E PASS: Exact interval polynomial residual computed over 2,710 monomials (max |Delta_m| <= 327504377769085965649588407803072 / 10^40).
+STEP F PASS: Exact zero-residual absorption covered 2,710/2,710 monomials (max row-l1 shift <= 1198930044101211377379926837578242 / 10^40).
+STEP G: Exact Interval Cholesky strict positive definiteness proofs:
+  G_A1 (55x55) - diag(rho): STRICT PD (min_piv_lo = 107935287057297605260299384150052865677 / 10^40, max_rho = 1198930044101211377379926837578242 / 10^40)
+  G_A2 (30x30) - diag(rho): STRICT PD (min_piv_lo = 101493982147055426884532290615910924398 / 10^40, max_rho = 147467118240587772819435506873 / 10^40)
+  G_B1 (42x42) - diag(rho): STRICT PD (min_piv_lo = 101262887426977575044000896978234623045 / 10^40, max_rho = 448402140803265592168795023332101 / 10^40)
+  G_B2 (42x42) - diag(rho): STRICT PD (min_piv_lo = 110812031808735407588334955365104409380 / 10^40, max_rho = 61849863210215015121211175166291 / 10^40)
+  G_E  (78x78) - diag(rho): STRICT PD (min_piv_lo = 120644801831666360142833828398364425550 / 10^40, max_rho = 0 / 10^40)
+  S1_A1 ( 6x 6)            : STRICT PD (min_piv_lo = 3318640909882662284103218554762299281 / 10^40)
+  S1_A2 ( 1x 1)            : STRICT PD (min_piv_lo = 3713885130000000000000000000000000000 / 10^40)
+  S1_B1 ( 3x 3)            : STRICT PD (min_piv_lo = 6863671380080554457407837344532102417 / 10^40)
+  S1_B2 ( 3x 3)            : STRICT PD (min_piv_lo = 282956822890088479906670721509265689693 / 10^40)
+  S1_E  ( 6x 6)            : STRICT PD (min_piv_lo = 9535555725604081902852356445959220719 / 10^40)
+
+ALL CHECKS PASSED: Unconditional Tight t=2 Bracket + Sharpened Global Putinar Gap on Full Herm_1(V_0(13))!
+Conclusion: 1.582800 <= L_2^SDP(13; full Herm_1(V_0(13))) <= 1.582900 < sqrt(3) < 1.790000 < L_eq(Herm_1(V_0(13))) <= L_eq(D(V_0(13))).
+Unconditional t=2 -> t=4 relaxation gap on full Herm_1(V_0(13)): > 0.207100 > 1/5 (straddling sqrt(3)).

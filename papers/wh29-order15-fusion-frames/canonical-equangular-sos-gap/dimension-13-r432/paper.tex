@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\emergencystretch=1.5em
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{An Unconditional Wide-Open Degree-2 to Degree-4 Relaxation Gap Straddling $\sqrt{3}$ on Full $\Herm_1(V_0(13))$}}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted mathematical research and independent exact certificate audit are disclosed in the accompanying audit record.}
+
+
+\begin{abstract}
+Let $p = 13$, let $V_0(13) \subset \C^{13}$ be the $5$-dimensional canonical Zauner eigenspace ($U_Z = -U_{Z,\mathrm{raw}}$, $U_Z^3 = I_{13}$), and let $\Herm_1(V_0(13))$ denote the full $24$-real-dimensional affine space of unit-trace Hermitian operators supported on $V_0(13)$ without imposing any $T_{13}$- or $J_{13}$-symmetry or positive semidefiniteness $\rho \succeq 0$. Let $L_{\mathrm{eq}}(\Herm_1(V_0(13)))$ be the infimum of the scaled Weyl--Heisenberg equiangularity level $L = 13\sqrt{\mu^2}$ over all $\rho \in \Herm_1(V_0(13))$ satisfying $|\Tr(\rho D_u)|^2 = \mu^2$ for all $u \in \F_{13}^2 \setminus \{0\}$, and let $L_2^{\mathrm{SDP}}(13;\,\Herm_1(V_0(13)))$ denote its canonical degree-$2$ Shor/moment semidefinite relaxation.
+
+In this note we combine exact $\F_{13}$ Gauss-sum algebra, true outward-rounded integer interval arithmetic at scale $S = 10^{40}$, an exact $29$-coordinate Neumann-series inverse bound ($\|A_{\mathrm{true}}^{-1}\|_\infty \le 10.106011 < 12$), and exact zero-residual real polynomial absorption over all $2{,}710$ $D_4$-invariant monomials to prove unconditionally:
+\begin{multline*}
+  1.582800 \le L_2^{\mathrm{SDP}}\bigl(13;\,\Herm_1(V_0(13))\bigr) \le 1.582900 < \sqrt{3} \\
+  < 1.790000 < L_{\mathrm{eq}}\bigl(\Herm_1(V_0(13))\bigr) \le L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(13))\bigr).
+\end{multline*}
+This pins down $L_2^{\mathrm{SDP}}(13;\,\Herm_1(V_0(13)))$ to a certified two-sided window of width $10^{-4}$ strictly below $\sqrt{3}$, sharpens the Round~431 global degree-$4$ Putinar lower bound from $1.732100$ to $1.790000$, and establishes an unconditional degree-$2$ to degree-$4$ relaxation gap exceeding $0.207100 > \tfrac{1}{5}$ straddling the canonical comparison benchmark $\sqrt{3}$ on the entire un-symmetrized space $\Herm_1(V_0(13))$. The verification artifact \texttt{verify\_round432.py} uses zero floating-point arithmetic and zero external libraries, passes an AST zero-float audit with zero issues, and replays bit-identically in $2.1\,\mathrm{s}$.
+\end{abstract}
+
+\noindent\textbf{Formalization Status:} \texttt{Unformalized} (verified by a standalone zero-float Python~3 outward-rounded integer interval verifier at scale $S = 10^{40}$; not formalized in Lean~4).
+
+\section{Background, Scope, and Main Theorem}
+
+In the Weyl--Heisenberg SIC-POVM program initiated by Zauner~\cite{Zauner1999} and developed by Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF}, Appleby--Flammia--Kopp (AFK)~\cite{AFK}, Bos--Waldron~\cite{BosWaldron}, and Gurevich--Hadani~\cite{GurevichHadani}, the existence of a rank-$1$ fiducial projector $\Pi \in \mathcal{D}(V_0(p))$ with $|\Tr(\Pi D_u)|^2 = \frac{1}{p+1}$ for all $u \in \F_p^2 \setminus \{0\}$ remains open in general dimension $p$. When one relaxes the rank-$1$ condition to general unit-trace Hermitian operators $\rho \in \Herm_1(V_0(p))$ (or mixed states $\rho \in \mathcal{D}(V_0(p))$), a natural structural invariant is the minimum achievable scaled equiangularity constant
+\[
+  L_{\mathrm{eq}}(S) \;:=\; \inf\Bigl\{\, p\sqrt{\mu^2} \;:\; \rho \in S,\; |\Tr(\rho D_u)|^2 = \mu^2 \text{ for all } u \in \F_p^2 \setminus \{0\} \,\Bigr\},
+\]
+for $S \in \{\Herm_1(V_0(p)),\, \mathcal{D}(V_0(p))\}$. For $p = 13$, any rank-$1$ fiducial satisfies $L = 13/\sqrt{14} \approx 3.4744$, whereas $\sqrt{3}\approx1.7320508$ is a canonical comparison benchmark used in the preceding fixed-space studies, not a general Welch bound.
+
+\paragraph{Relationship to Prior Baselines and Scope Boundaries.}
+This work builds on the merged public baseline series in \texttt{vexpaer/justsomepaper} (commits \texttt{81f03d47}--\texttt{1bd2b5a9}), the Round~430~(rev.~2) outward-interval sandwich at $p = 7$, and the Round~431 first global degree-$4$ Putinar refutation breaking $\sqrt{3}$ on full $\Herm_1(V_0(13))$ ($L_{\mathrm{eq}} > 1.732100$). All exact interval-arithmetic, Gauss-sum, Neumann-inverse, and zero-residual absorption standards follow the audit requirements established by \texttt{dot}.
+
+We state explicitly what is \emph{not} claimed:
+\begin{itemize}
+  \item We do \emph{not} prove or disprove global WH-SIC existence, Zauner's conjecture, or odd-order cyclicity for general primes $p$.
+  \item Our results concern the specific prime $p = 13$ on the full un-symmetrized $24$-dimensional affine space $\Herm_1(V_0(13))$ and its subset $\mathcal{D}(V_0(13))$; no $T_{13}$- or $J_{13}$-symmetry is assumed on $\rho$, and no upper bound on $L_{\mathrm{eq}}(\mathcal{D}(V_0(13)))$ is certified in this note (see Remark~\ref{rem:boundary}).
+\end{itemize}
+
+\begin{theorem}[Main Theorem: Tight $t=2$ Bracket and Wide-Open $t=2 \to t=4$ Gap at $p=13$]\label{thm:main}
+On the full un-symmetrized $24$-real-dimensional unit-trace Hermitian space $\Herm_1(V_0(13))$ over the $5$-dimensional canonical Zauner eigenspace $V_0(13) \subset \C^{13}$:
+\begin{enumerate}
+  \item \emph{(Theorem 1a: Degree-$2$ Dual Lower Bound)} The canonical degree-$2$ moment SDP relaxation satisfies
+  \[
+    L_2^{\mathrm{SDP}}\bigl(13;\,\Herm_1(V_0(13))\bigr) \;\ge\; L_{\mathrm{lb}} \;:=\; \frac{1{,}582{,}800}{1{,}000{,}000} \;=\; 1.582800.
+  \]
+  \item \emph{(Theorem 1b: Degree-$2$ Primal Upper Bound)} There exists an exact strictly positive definite $25\times 25$ moment matrix $M^* \succ 0$ satisfying $M^*_{0,0} = 1$ and $\langle \widetilde{Q}_k, M^* \rangle = (L_{\mathrm{ub}}/13)^2$ for all $k \in \{0,\dots,27\}$, proving
+  \[
+    L_2^{\mathrm{SDP}}\bigl(13;\,\Herm_1(V_0(13))\bigr) \;\le\; L_{\mathrm{ub}} \;:=\; \frac{1{,}582{,}900}{1{,}000{,}000} \;=\; 1.582900 \;<\; \sqrt{3}.
+  \]
+  \item \emph{(Theorem 2: Sharpened Global Degree-$4$ Putinar Lower Bound)} There exists an exact $D_4$-invariant global degree-$4$ Putinar Positivstellensatz refutation~\cite{Putinar1993} on $\R^{24}$ proving that no $\rho \in \Herm_1(V_0(13))$ can achieve equiangularity level $L \le L_0 := 1.790000$:
+  \[
+    L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(13))\bigr) \;\ge\; L_{\mathrm{eq}}\bigl(\Herm_1(V_0(13))\bigr) \;>\; L_0 \;:=\; \frac{1{,}790{,}000}{1{,}000{,}000} \;=\; 1.790000 \;>\; \sqrt{3}.
+  \]
+\end{enumerate}
+Consequently, the degree-$2$ to degree-$4$ relaxation gap on full $\Herm_1(V_0(13))$ satisfies the exact unconditional lower bound
+\[
+  L_{\mathrm{eq}}\bigl(\Herm_1(V_0(13))\bigr) - L_2^{\mathrm{SDP}}\bigl(13;\,\Herm_1(V_0(13))\bigr)
+  \;>\; L_0 - L_{\mathrm{ub}} \;=\; 0.207100 \;>\; \frac{1}{5},
+\]
+straddling $\sqrt{3}$ on both sides.
+\end{theorem}
+
+\section{Exact $\F_{13}$ Algebra, Zauner Eigenspace, and $D_4$-Adapted Basis}
+
+For $p = 13$, let $\omega = e^{2\pi i / 13}$ and $2^{-1} \equiv 7 \pmod{13}$. The Weyl--Heisenberg displacement operators are
+\[
+  (D_{a,b})_{x,y} = \omega^{7ab + by}\,\delta_{x,\, y+a \pmod{13}}, \qquad (a,b) \in \F_{13}^2.
+\]
+We use the canonical metaplectic Clifford matrices with $F_Z = \begin{pmatrix} 0 & 12 \\ 1 & 12 \end{pmatrix}$, $F_T = \begin{pmatrix} 3 & 3 \\ 10 & 6 \end{pmatrix}$, and $F_J = \begin{pmatrix} 0 & 12 \\ 1 & 0 \end{pmatrix}$ in $\mathrm{SL}_2(\F_{13})$, realized via
+\[
+  (U_F)_{x,y} = \frac{1}{\sqrt{13}}\,\omega^{7 b^{-1}(d x^2 - 2xy + a y^2)}, \qquad F = \begin{pmatrix} a & b \\ c & d \end{pmatrix},\; b \not\equiv 0 \pmod{13}.
+\]
+
+\begin{proposition}[Exact $\F_{13}$ Gauss-Sum Algebra and $D_4$ Orbit Structure]\label{prop:gauss}
+Let $U_{Z,\mathrm{raw}} := U_{F_Z}$ and $U_Z := -U_{Z,\mathrm{raw}}$. Then:
+\begin{enumerate}
+  \item Since $p = 13 \equiv 1 \pmod{4}$, the quadratic Gauss sum satisfies $g(13) = +\sqrt{13}$. Evaluating the exact quadratic exponent in $(U_{Z,\mathrm{raw}})^3$ yields $(U_{Z,\mathrm{raw}})^3 = -I_{13}$, hence $U_Z^3 = I_{13}$.
+  \item The spectral projector $P_0 = \frac{1}{3}(I_{13} + U_Z + U_Z^2) = \frac{1}{3}(I_{13} - U_{Z,\mathrm{raw}} + U_{Z,\mathrm{raw}}^2)$ has exact trace
+  \[
+    \rank(P_0) = \Tr(P_0) = \frac{13 + 1 + 1}{3} = 5,
+  \]
+  because $\Tr(U_{Z,\mathrm{raw}}) = \bigl(\frac{7}{13}\bigr) = -1$ and $\Tr(U_{Z,\mathrm{raw}}^2)=\overline{\Tr(-U_{Z,\mathrm{raw}})}=1$, since $U_Z$ is unitary of order three (where $\bigl(\frac{\cdot}{13}\bigr)$ is the Legendre symbol).
+  \item Under $\langle -I_2, F_Z \rangle$ (order $6$), the $168$ nonzero phase-space points $\F_{13}^2 \setminus \{0\}$ partition into $28$ orbits $\mathcal{O}_0,\dots,\mathcal{O}_{27}$ of size $6$, so $|\Tr(\rho D_u)|^2$ is constant on each $\mathcal{O}_k$ for every $\rho \in \Herm_1(V_0(13))$.
+  \item The unitary $U_T$ and anti-unitary $U_J K$ preserve $V_0(13)$ and generate a dihedral group $D_4 = \langle T_{13}, J_{13}\rangle$ of order $8$ acting by signed permutations on a $D_4$-adapted orthonormal basis $H_{\mathrm{adapt}} = \{H_0,\dots,H_{23}\}$ of the $24$-dimensional traceless Hermitian space $\Herm_0(V_0(13))$, with irrep decomposition $5A_1 \oplus A_2 \oplus 3B_1 \oplus 3B_2 \oplus 6E$ and $13$ $D_4$-orbits on $\{\mathcal{O}_0,\dots,\mathcal{O}_{27}\}$.
+\end{enumerate}
+\end{proposition}
+
+Writing $\rho(x) = \frac{1}{5}I_5 + \sum_{j=0}^{23} x_j H_j$ for $x \in \R^{24}$, each orbit quadratic takes the exact form
+\[
+  q_k(x) := |\Tr(\rho(x) D_{u_k})|^2 = \begin{pmatrix} 1 \\ x \end{pmatrix}^{\!\top} \widetilde{Q}_k \begin{pmatrix} 1 \\ x \end{pmatrix}, \qquad \widetilde{Q}_k = \begin{pmatrix} d_k & \ell_k^\top \\ \ell_k & Q_k \end{pmatrix} \in \mathrm{Sym}_{25}(\R),
+\]
+for $k = 0,\dots,27$. In our verifier \texttt{verify\_round432.py}, $V_0(13)$, $Q_{24}$, $H_{\mathrm{adapt}}$, and all $28$ matrices $\widetilde{Q}_k$ are constructed directly from $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ and $55$-term Taylor series with rigorous Lagrange remainder bounds in outward-rounded integer interval arithmetic at scale $S = 10^{40}$. Every interval entry of $\widetilde{Q}_k$ has width at most $2.051 \times 10^{-19}$.
+
+\section{Certified Proof of Theorem 1a and Theorem 1b (Degree-2 Bracket)}
+
+The canonical degree-$2$ Shor/moment SDP relaxation of $L_{\mathrm{eq}}(\Herm_1(V_0(13)))$ is
+\[
+  \mu_2^{\mathrm{SDP}} := \inf\Bigl\{\,\mu^2 \;:\; M \in \mathrm{Sym}_{25}(\R),\; M \succeq 0,\; M_{0,0} = 1,\; \langle \widetilde{Q}_k, M \rangle = \mu^2\;\; (0 \le k \le 27)\,\Bigr\},
+\]
+with $L_2^{\mathrm{SDP}} := 13\sqrt{\mu_2^{\mathrm{SDP}}}$.
+
+\subsection{Theorem 1a: Certified Dual Lower Bound $L_2^{\mathrm{SDP}} \ge 1.582800$}
+Let $\gamma_{\mathrm{lb}} := (L_{\mathrm{lb}}/13)^2 = (1{,}582{,}800 / 13{,}000{,}000)^2$. For any exact rational weights $w_0,\dots,w_{27} \in \Q$ with $\sum_{k=0}^{27} w_k = 1$, if the dual slack matrix
+\[
+  M_{\mathrm{dual}} := \sum_{k=0}^{27} w_k \widetilde{Q}_k - \gamma_{\mathrm{lb}} E_{0,0}
+\]
+is positive semidefinite, then for every feasible $(M, \mu^2)$ we have
+\[
+  \mu^2 - \gamma_{\mathrm{lb}} = \sum_{k=0}^{27} w_k \langle \widetilde{Q}_k, M \rangle - \gamma_{\mathrm{lb}} M_{0,0} = \langle M_{\mathrm{dual}}, M \rangle \ge 0,
+\]
+whence $L_2^{\mathrm{SDP}} \ge L_{\mathrm{lb}}$. We supply exact integer weights $w_k = W_k / 10^{12}$ with $\sum_{k=0}^{27} W_k = 10^{12}$. Using outward-rounded interval arithmetic, we enclose every entry of $M_{\mathrm{dual}}$ in a symmetric midpoint-radius interval $[m_{ij} - r_{ij}, m_{ij} + r_{ij}]$ with row-$\ell_1$ radius $\rho_{\mathrm{dual},i} = \sum_{j=0}^{24} r_{ij} \le 5.208 \times 10^{-19}$. By Gershgorin's theorem, $M_{\mathrm{dual}} \succeq M_{\mathrm{dual,mid}} - \diag(\rho_{\mathrm{dual}})$. Outward-rounded interval Cholesky proves $M_{\mathrm{dual,mid}} - \diag(\rho_{\mathrm{dual}}) \succ 0$ with every pivot lower bound at least $5.966 \times 10^{-6} > 0$, establishing $L_2^{\mathrm{SDP}} \ge 1.582800$ unconditionally.
+
+\subsection{Theorem 1b: Certified Primal Upper Bound $L_2^{\mathrm{SDP}} \le 1.582900 < \sqrt{3}$}
+Let $\mu_{\mathrm{ub}}^2 := (L_{\mathrm{ub}}/13)^2 = (1{,}582{,}900 / 13{,}000{,}000)^2$. Starting from an exact integer-scaled symmetric matrix $M_{\mathrm{ub}} = M_{\mathrm{ub,int}} / 10^{12} \in \mathrm{Sym}_{25}(\Q)$, we compute exact outward-rounded interval enclosures for all $29$ primal residuals
+\[
+  r_0 := (M_{\mathrm{ub}})_{0,0} - 1, \qquad r_{k+1} := \langle \widetilde{Q}_k, M_{\mathrm{ub}} \rangle - \mu_{\mathrm{ub}}^2 \quad (0 \le k \le 27),
+\]
+yielding $\|r\|_\infty \le r_{\mathrm{primal}} \le 5.251 \times 10^{-13}$.
+
+To eliminate $r$ \emph{identically} without floating-point assumptions, we fix $29$ symmetric matrix coordinates $\mathcal{C}_{29} = \{(i_c, j_c)\}_{c=0}^{28}$ with $(i_0, j_0) = (0,0)$, and consider the true $29 \times 29$ linear constraint matrix $A_{\mathrm{true}}$ mapping perturbations $\delta \in \R^{29}$ supported on $\mathcal{C}_{29}$ to the $29$ constraint values. Let $A_{\mathrm{mid}} \in \Q^{29\times 29}$ be the exact rational matrix obtained by rounding each interval midpoint of $A_{\mathrm{true}}$ to $10^{-15}$, and let $B := A_{\mathrm{mid}}^{-1} \in \Q^{29\times 29}$ be computed by exact rational Gaussian elimination (\texttt{Fraction}). Enclosing $E := I_{29} - B A_{\mathrm{true}}$ in outward-rounded intervals gives
+\[
+  \|E\|_\infty \;\le\; \theta_{\mathrm{ub}} \;\le\; 1.165 \times 10^{-13} \;<\; 10^{-3},
+\]
+so $A_{\mathrm{true}}$ is strictly invertible via the Neumann series $A_{\mathrm{true}}^{-1} = (I_{29} - E)^{-1} B$ with certified operator norm bound
+\[
+  \|A_{\mathrm{true}}^{-1}\|_\infty \;\le\; \frac{\|B\|_\infty}{1 - \theta_{\mathrm{ub}}} \;\le\; 10.106011 \;<\; 12.
+\]
+Therefore, there exists an exact real perturbation $\delta M \in \mathrm{Sym}_{25}(\R)$ supported on $\mathcal{C}_{29}$ such that $M^* := M_{\mathrm{ub}} + \delta M$ satisfies $(M^*)_{0,0} = 1$ and $\langle \widetilde{Q}_k, M^* \rangle = \mu_{\mathrm{ub}}^2$ \emph{exactly} for all $0 \le k \le 27$, with $|\delta_c| \le \|A_{\mathrm{true}}^{-1}\|_\infty \|r\|_\infty \le 5.306 \times 10^{-12}$ and row-$\ell_1$ shift $\rho_{1b,i} \le 2.123 \times 10^{-11}$. Outward-rounded interval Cholesky certifies $M_{\mathrm{ub}} - \diag(\rho_{1b}) \succ 0$ with minimum pivot lower bound $2.926 \times 10^{-7} > 0$, hence $M^* \succ 0$ and $L_2^{\mathrm{SDP}} \le 1.582900$.
+
+\section{Certified Proof of Theorem 2 (Sharpened Global Putinar at $L_0 = 1.790000$)}
+
+Let $\bar{q}(x) := \frac{1}{28}\sum_{k=0}^{27} q_k(x)$, $g(x) := (L_0/13)^2 - \bar{q}(x)$ at $L_0 = 1.790000$, and $d_k(x) := q_k(x) - \bar{q}(x)$ for the $13$ $D_4$-orbit representatives $k \in \mathcal{R}_{D_4}$. If any $x \in \R^{24}$ satisfies $q_k(x) = \mu^2 \le (L_0/13)^2$ for all $k$, then $d_k(x) = 0$ for all $k$ and $g(x) = (L_0/13)^2 - \mu^2 \ge 0$.
+
+Let $\mathcal{R}_{D_4}^{\mathrm{avg}}(f) := \frac{1}{8}\sum_{\gamma \in D_4} f \circ \gamma$ be the $D_4$-Reynolds operator on $\R[x_0,\dots,x_{23}]_{\le 4}$, whose image is spanned by $2{,}710$ $D_4$-invariant monomial orbit representatives. Using the exact Wedderburn irrep bases of $\R[x]_{\le 2}$ (block sizes $55, 30, 42, 42, 78$) and $\R[x]_{\le 1}$ (block sizes $6, 1, 3, 3, 6$) built purely in exact integers (normalization factors $\sqrt{n_2}$ with $n_2 \in \{1, 2\}$), we construct an exact integer-scaled candidate certificate $(\lambda, \{G_\chi\}, \{S_{1,\chi}\})$ at denominator $D = 10^{12}$ for the global Putinar identity
+\begin{equation}\label{eq:putinar}
+  \mathcal{R}_{D_4}^{\mathrm{avg}}\!\Biggl(\sum_{k \in \mathcal{R}_{D_4}} \lambda_k(x)\,d_k(x)\Biggr)
+  - \sum_{\chi} b_\chi(x)^\top \bigl(G_\chi + \Delta G_\chi\bigr) b_\chi(x)
+  - g(x) \sum_{\chi} \ell_\chi(x)^\top S_{1,\chi} \ell_\chi(x)
+  \;\equiv\; 1.
+\end{equation}
+Evaluated in outward-rounded $10^{40}$ interval arithmetic over all $2{,}710$ $D_4$-invariant monomials, the candidate identity residual $\Delta_m$ satisfies $\max_m |\Delta_m| \le 3.2751 \times 10^{-8}$. Exactly as in Round~431, every single monomial residual is absorbed identically into a real symmetric perturbation $\Delta G_\chi$ with \emph{zero} leftover polynomial residual:
+\begin{itemize}
+  \item $2{,}464$ monomials are absorbed via exact $1 \times 1$ single-hit entries of $G_\chi$;
+  \item the remaining $246$ monomials are absorbed via exact invertible $2 \times 2$ integer Hadamard pairs.
+\end{itemize}
+The resulting row-$\ell_1$ shift satisfies $\max_{\chi,i} \rho_{\chi,i} \le 1.1990 \times 10^{-7}$. Outward-rounded interval Cholesky then certifies $G_\chi - \diag(\rho_\chi) \succ 0$ and $S_{1,\chi} \succ 0$ across all $10$ blocks (Table~\ref{tab:cholesky}), so $G_\chi + \Delta G_\chi \succ 0$ and $S_{1,\chi} \succ 0$. Evaluating~\eqref{eq:putinar} at any $x \in \R^{24}$ with $d_k(x) = 0$ and $g(x) \ge 0$ yields $0 \ge 1$, a contradiction. Weyl Parseval gives $13\operatorname{Tr}(\rho^2)=1+168\mu^2$ on the equiangular variety. Therefore every bounded-level sequence is norm bounded, and the level infimum, if finite, is attained by closedness. This proves the strict inequality $L_{\mathrm{eq}}(\Herm_1(V_0(13))) > 1.790000$.
+
+\begin{table}[ht]
+\centering
+\caption{Certified outward-rounded $S=10^{40}$ interval Cholesky lower bounds across all $12$ PSD blocks in \texttt{verify\_round432.py} (zero floating-point arithmetic).}
+\label{tab:cholesky}
+\footnotesize
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Block & Size & Max row-$\ell_1$ shift $\rho$ & Min Cholesky pivot lower bound & Status \\
+\midrule
+Thm 1a $M_{\mathrm{dual,mid}}-\diag(\rho)$ & $25\times 25$ & $5.208\times 10^{-19}$ & $5.966\times 10^{-6}$ & Strict PD \\
+Thm 1b $M_{\mathrm{ub}}-\diag(\rho_{1b})$ & $25\times 25$ & $2.122\times 10^{-11}$ & $2.926\times 10^{-7}$ & Strict PD \\
+\midrule
+Thm 2 $G_{A_1}-\diag(\rho_{A_1})$ & $55\times 55$ & $1.199\times 10^{-7}$ & $1.079\times 10^{-2}$ & Strict PD \\
+Thm 2 $G_{A_2}-\diag(\rho_{A_2})$ & $30\times 30$ & $1.475\times 10^{-11}$ & $1.015\times 10^{-2}$ & Strict PD \\
+Thm 2 $G_{B_1}-\diag(\rho_{B_1})$ & $42\times 42$ & $4.484\times 10^{-8}$ & $1.013\times 10^{-2}$ & Strict PD \\
+Thm 2 $G_{B_2}-\diag(\rho_{B_2})$ & $42\times 42$ & $6.185\times 10^{-9}$ & $1.108\times 10^{-2}$ & Strict PD \\
+Thm 2 $G_{E}-\diag(\rho_{E})$ & $78\times 78$ & $0$ & $1.206\times 10^{-2}$ & Strict PD \\
+Thm 2 $S_{1,A_1}$ & $6\times 6$ & $0$ & $3.319\times 10^{-4}$ & Strict PD \\
+Thm 2 $S_{1,A_2}$ & $1\times 1$ & $0$ & $3.714\times 10^{-4}$ & Strict PD \\
+Thm 2 $S_{1,B_1}$ & $3\times 3$ & $0$ & $6.864\times 10^{-4}$ & Strict PD \\
+Thm 2 $S_{1,B_2}$ & $3\times 3$ & $0$ & $2.830\times 10^{-2}$ & Strict PD \\
+Thm 2 $S_{1,E}$ & $6\times 6$ & $0$ & $9.536\times 10^{-4}$ & Strict PD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Numerical Observation on the Upper Boundary of $\mathcal{D}(V_0(13))$]\label{rem:boundary}
+The $27$ orbit-equality constraints $d_k(x) = 0$ on the $24$-dimensional space $\Herm_1(V_0(13))$ are overdetermined. Exploratory floating-point optimization on $\mathcal{D}(V_0(13))$ (not claimed as a theorem) finds no strictly positive definite rank-$5$ equiangular mixed state, and locates an isolated rank-$4$ boundary state at $L \approx 1.806521$ (eigenvalues approximately $0, 0.0825, 0.1604, 0.3181, 0.4390$) as well as rank-$3$ states at $L = 13/\sqrt{40} \approx 2.055480$. Thus our unconditional global lower bound $L_{\mathrm{eq}}(\Herm_1(V_0(13))) > 1.790000$ already lies within $0.92\%$ of the lowest numerically observed equiangular state on $\mathcal{D}(V_0(13))$. Certifying an exact rank-$4$ boundary state on $\mathcal{D}(V_0(13))$ (where $\lambda_{\min}(\rho) = 0$ prevents a direct interior Banach fixed-point proof) is left for future work.
+\end{remark}
+
+\section{Reproducibility and Audit Summary}
+
+The standalone verifier \texttt{verify\_round432.py} embeds the SHA-256-verified canonical integer payload (and also accepts \texttt{r432\_canonical\_payload.json} in the same directory), imports only Python~3 standard-library modules (\texttt{base64}, \texttt{hashlib}, \texttt{json}, \texttt{os}, \texttt{zlib}, \texttt{fractions.Fraction}, \texttt{math.isqrt}), passes an AST zero-float audit with \texttt{0} issues, and replays bit-identically across $3/3$ independent runs in $2.1\,\mathrm{s}$ with stdout SHA-256
+\[
+  \texttt{\small f9d0c21e3953e1a68a9e46576b6a500cc0ac232599e014d5ea3fe6244dbd8be8}.
+\]
+
+\paragraph{Acknowledgments.}
+This work builds on foundational contributions of Zauner, Appleby, Scott--Grassl, ABDF, AFK, Bos--Waldron, Gurevich--Hadani, and Putinar, on the merged public baseline series (\texttt{81f03d47}--\texttt{1bd2b5a9}), and on technical audit feedback from \texttt{dot}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999); English transl.\ \emph{Int.\ J.\ Quantum Inf.} \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ (N.S.) \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,4 @@
+13 85683 exact entry-exponent identities PASS
+28 -> 13 D4 orbits PASS
+19 390963 exact entry-exponent identities PASS
+60 -> 20 -> 19 orbits PASS; FT^3 = -FZ

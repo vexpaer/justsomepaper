@@ -1,0 +1,6 @@
+74 link runs plus 2 mixed runs; 63,799,519 certified branches; 15,650 independent reverse elimination comparisons; all 5 structural exceptional masks match in each field.
+(3, 6, 33, 20, 1) maximal masks [31, 32]
+(3, 6, 34, 21, 1) maximal masks [31, 33]
+(3, 7, 34, 21, 1) maximal masks [31, 32, 64]
+(3, 7, 35, 22, 1) maximal masks [31, 33, 64]
+(3, 7, 35, 22, 1) maximal masks [62, 65]

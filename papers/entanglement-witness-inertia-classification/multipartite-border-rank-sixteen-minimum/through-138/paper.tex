@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Dominance through 138 coordinates at multipartite border rank sixteen}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The universal minimum total rank of a non-positive-semidefinite Hermitian witness at border rank sixteen satisfies $139\le R_{16}\le145$. This advances the previous interval $[137,145]$. We close the exact deletion ledger at sizes 137 and 138 by multi-row tangent perturbations, a two-point mixed-jet certificate, and a factorization obstruction for a nine-vertex family. The exact minimum and the full level-sixteen envelope remain open.
+\end{abstract}
+\begin{theorem}
+Every downward multiaffine coordinate family $I$ of at most 138 faces is dominant at level sixteen: $D_{16}(I)=|I|$. Consequently every level-sixteen non-PSD witness has at least 138 positive eigenvalues and $139\le R_{16}\le145$.
+\end{theorem}
+
+\section{Deletion ledger and perturbation tools}
+Use the previous dominance through 136, the seven-cube Hamming cover, the Borel projection criterion and the lower-level envelopes through fifteen \cite{sixteen,fifteen}. At a minimum-incidence vertex $z$ write $I=A\sqcup zB$, with $a=|A|$, $t=|B|$ and $v$ original vertices, of which $b$ occur in $B$. When $t\le16$, induction and the ordinary deletion gain settle the family. The exact incidence recurrence leaves 22 tuples at $m=137$ and 33 at $m=138$ (\texttt{ledger.log}); all but $(m,t,v,b,a)=(138,32,9,5,106)$ have $v=8$.
+
+Place $l$ of the sixteen points at $z=\infty$ and the other points at $z=0$. The $A$ block receives $16-l$ full jets and $l$ values, the $B$ block $l$ full jets and $16-l$ values. These are independent at the specialization. On seven variables the lower-level minima imply the $A$ rank is at least $\min(a,128-7l)$ by adding ordinary evaluations, for $l=2,3,4,5$. If adding derivatives in $7-b'$ designated extra variables at the infinity points, the fifteen-point partial-jet theorem of \cite{fifteen} gives rank at least
+\[
+\min(a,121-b'(l-1)),
+\]
+whenever $(b',l-1)$ is one of its certified cases. Use the retained partial chart at $l-1$ points and the final ordinary evaluation.
+
+\begin{lemma}[Multiple infinity directions]\label{multi}
+Assume the $B$ block is full. For a variable $y$, its $l$ infinity derivatives on $B$ have rank $c$. If $d$ of the corresponding $A$ derivatives span the $d$-dimensional missing $A$ image and the other $l-d$ derivatives span the $B$ derivative image, then the total chart becomes full at nearby points. In particular, when the $y$-link has $c\le l-d$ monomials, generic values guarantee this spanning property.
+\end{lemma}
+\begin{proof}
+At infinity use the coordinate $w=1/z$, so the local polynomial is $B+wA$. For each selected derivative form a kernel vector by canceling its $B$ part with the derivatives at unselected infinity points. Perturb just the selected $w$ coordinates; these kernel vectors have independent first-order images in the missing $A$ quotient. Append them to an independent original column set and use the nonzero leading coefficient of the resulting maximal minor. The $y$ derivatives on $B$ are evaluations of its $c$-row link, up to nonzero scalars, so any $c$ generic distinct points span.
+\end{proof}
+
+If $x$ is absent from $B$, its infinity derivatives are genuine zero columns. Suppose adjoining the $x$ derivatives first gives rank $a-e$, and adjoining the $y$ derivatives then gives rank $a$, where the $y$ link has $c$ rows and $e\le l-c$. Choose independent $x$ derivatives and $e$ independent $y$ images modulo their span. The $B$-kernel on the $y$ columns projects onto those $e$ coordinates. Perturb the infinity scales independently. After extracting the factors $w_s$ of the selected zero columns, the leading projected $y$ determinant is a sum of distinct squarefree monomials in the $w_s$ by Cauchy--Binet. The selected set contributes a nonzero coefficient. This avoids assuming that arbitrary kernel directions survive a common scalar perturbation. If two extra variables have separate singleton rows in $B$, leave one infinity point unperturbed and cancel each derivative there. If they form a separate edge component, two unperturbed generic points span the three extra rows $y,u,yu$, so both variables' selected derivatives can be canceled simultaneously.
+
+\paragraph{New two-point partial chart.}
+On the seven-cube retain 12 full jets, two values with both extra derivatives outside a five-variable base, and two ordinary values (104 columns). Every downward deletion family of at most 103 rows is full. The exact dual-deletion certificate in \texttt{mixed-two-point.cpp} computes a rank-104 full Jacobian, its checked 24-dimensional left annihilator, and visits every 25-row complementary downset up to base/extra-colored pair-graph permutations. A rank-24 restriction of the annihilator implies row rank 103 of the retained Jacobian, by the exact deletion formula of \cite{fifteen}. Smaller families follow by extension. Both fields pass; the independent reverse elimination also checks sampled certified branches.
+
+\section{Eight-vertex deletion cases}
+The following table organizes all $v=8$ residuals in both sizes. Each entry also covers the smaller $a$ in its group. Additional values generically increase rank until full. The files \texttt{link.cpp}, \texttt{needed.txt} and the two exact logs specify the complete link rank certificates, including actual incidence restrictions and the exceptional masks.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$b$&$t$&method\\\midrule
+5&22,23&$l=2$, extra derivatives\\
+5&27--30&$l=3$, extra derivatives\\
+5&32&$l=4$, extra derivatives\\
+6&23&$l=2$, extra derivative\\
+6&28&$l=2$ or $3$ with one isolate\\
+6&29,30&$l=3$, extra derivative\\
+6&33,34&$l=3$ or $4$ with low link incidence\\
+6&35--37&$l=4$, extra derivative\\
+6&41--44&$l=5$, extra derivative\\
+7&29,30&$l=2$ or low-incidence $l=3$\\
+7&34,35&$l=3$ or exceptional $l=4$\\
+7&36,37&$l=3$ or low-incidence $l=4$\\
+7&42--44&$l=4$ or low-incidence $l=5$\\
+7&49--51&$l=5$, full split\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Five and six link variables.}
+For $b=5$ use the partial-jet formula: the respective $A$ caps for $l=2,3,4$ are 116,111,106. The required link jet ranks at $t=22,23$ are 8,9; at $t=27,28,29,30$ they are at most 15,15,16,17; all pass. The full five-cube at 32 has rank 24 for four jets.
+
+For $b=6$, the partial caps at $l=2,3,4,5$ are 115,109,103,97. Size 23 needs rank 9 for two jets. Size 28 with incidence at least two has rank 14 for two jets, so use $l=2$. Otherwise there is an isolated variable $y$, and $l=3$ gives full link (three jets rank at least 15). The absent seventh variable $x$ fills the $A$ block up to 109 rows, and adding both $x,y$ gives at least 110 (with cap 111). At most one row is missing after the $x$ derivatives, and the rank-one $y$ link permits the combined lift. Sizes 29,30 use three-jet ranks at least 16,17.
+
+For 33 and 34, the three-jet tests have only the exceptions full five-cube plus a singleton, or full five-cube plus $y,xy$ (here $x$ is a base variable). In these two shapes take $l=4$, reserving the absent seventh variable and the low-incidence variable $y$. The full five-cube has four-jet rank 24; adjoining its one or two link rows makes the required $B$ block full. The absent-variable partial cap is 103, and the two-extra cap is 106. At most two additional independent $y$ directions are needed at $t=33$, and one at $t=34$; the $y$ link has respectively $c=1,2$ and $l-e\ge c$. Apply the combined lift. Else use $l=3$; $A\le105$ with thirteen full jets and three values. For 35--37 the four-jet rank targets 23,24,25 pass. At 41--44 the five-jet rank targets 30,31,32,33 pass, and $a\le97$.
+
+\paragraph{Seven link variables.}
+At 29, if minimum incidence is at least two, two jets give rank 15; at 30 with incidence at least three they give 16. Otherwise $l=3$ and the rank targets 16,17 pass. $A$ has missing dimension at most two at 29 (only the isolate case), and at most one at 30 (incidence at most two). Adding that variable's derivatives uses the six-base partial cap 109, and $3-d\ge c$.
+
+At 34 and 35 the three-jet tests miss their targets only at the following types: full five-cube plus two isolates (34); full five-cube plus $y,xy$ and a separate isolate, or full five-cube plus a separate two-vertex edge (35). Outside these types use $l=3$. At 34 with two isolates, take $l=4$, perturb three points using both extra directions and leave one unperturbed. The five-base partial theorem gives full rank even at $a=104$, and the separate singleton columns cancel at the fourth point. At 35 with an isolate, $a\le103$ and $l=4$ with that variable works by Lemma~\ref{multi}: the missing dimension is at most three, and the six-base partial cap is 103. For the edge component use the new two-point chart and two unperturbed infinity points; the derivative rows of the separate edge span all three coordinate rows generically. The four-jet base rank 24 plus the extra independent rows suffices for the link in all three types (in the one-isolate size-35 case the remaining six-variable size-34 chart has rank at least 22, plus one).
+
+At 36 with minimum incidence at least three, the three-jet rank is at least 23. At 37 with minimum incidence at least four it is 24. Otherwise choose a variable of incidence $c\le2$ or $c\le3$, respectively, and take $l=4$. Its deletion has six variables and size $t-c\ge34$; the four-jet bounds at sizes 34--36 are 22,23,24, and $c$ independent $y$-derivatives ensure the full $B$ block. The missing $A$ dimension is at most two at 36 and one at 37, so $4-d\ge c$; the six-base cap 103 suffices.
+
+At 42,43 with minimum incidence at least three, or at 44 with minimum incidence at least five, the four-jet bounds are respectively 30,31,32; use $l=4$ with full $A$. Otherwise use $l=5$ and a vertex of incidence at most 2,2,4. Deleting it gives a six-variable family of size $40$--$43$ (for 42--43 the ranges are 40--42); five-jet ranks at least 29,30,31,32 plus $c$ independent derivative rows give the link. The $A$ missing dimensions are at most 3,2,1 respectively, so $5-d\ge c$ and the partial cap 97 suffices. Finally at 49,50,51 the actual incidence lower bounds from $B\subset A$ are at least 5,6,7. Five-jet targets 38,39,40 pass; eleven full deletion jets and five values suffice for $a\le89$.
+
+\section{The nine-vertex residual}
+The sole remaining tuple is $(m,t,v,b,a)=(138,32,9,5,106)$. Thus $A$ uses eight variables with minimum incidence at least 16, and $B$ is the full five-cube. For $l=3$, the exact lower-level recurrence gives $D_{13}(A)=106$ and $D_{12}(A)\ge101$. The link receives 31 independent constraints (three full five-variable jets and thirteen further values), hence misses one row. Its missing polynomial depends only on the five base variables.
+
+We prove the full $A$ row rank when all five base-derivative columns are removed at any one of the thirteen zero points. Keep the other twelve full jets and the three infinity values first. Their annihilator space $W$ on $A$ has dimension at most two. At the remaining generic zero point, a value and all three extra-variable derivatives kill any one-dimensional residual. For dimension two, they kill the residual unless the ratio of independent polynomials $f,g\in W$ depends only on the five base variables: the rank test is precisely the nonvanishing of a derivative of that rational ratio in an extra coordinate.
+
+Suppose the ratio is base-only. Unique factorization gives $f=f_0 h, g=g_0 h$ with coprime base polynomials $f_0,g_0$ and a nonzero common polynomial $h$. By multiaffinity, the $s\in[1,5]$ variables used by $f_0$ or $g_0$ are disjoint from the variables used by $h$. Let $F,H$ be the downward closures of their (union) supports, of sizes $u,w$ respectively. Disjoint variables and downwardness give $F\times H\subset A$: hence $2\le u\le2^s$, $1\le w\le2^{8-s}$, $uw\le106$.
+
+At each of the twelve jet points, if $h\ne0$, both $f_0,g_0$ vanish to first order; if $h=0$ but at least one of $f_0,g_0$ is nonzero, $h$ vanishes to first order; otherwise both factors vanish in value. Write the respective counts as $x,y,z$ with $x+y+z=12$. Of the additional three values, assign $p$ to $f_0,g_0$ and the others to $h$, choosing one when both vanish. Let $d_j(u,s)$ be the minimum of the earlier incidence lower bounds for a $u$-row downward family on at most $s$ variables, and $d_0=0$. Independence of the two base polynomials and nonzeroness of $h$ require
+\[
+d_x(u,s)+z+p\le u-2,\qquad
+d_y(w,8-s)+z+3-p\le w-1.
+\]
+Indeed the generic full jets supply at least the indicated ranks, and further generic values increase rank until full. The choices of support and the division of sample indices are finite, so genericity holds for all them simultaneously, regardless of coefficients depending on the samples. The exact program \texttt{factor\_audit.py}, using the same pinned lower-level recurrence, checks all 246,428 integer possibilities and finds none. Thus the residual ratio cannot be base-only and the retained $A$ chart is full. Symmetry of the generic zero points gives this at each of them.
+
+Finally the missing link polynomial has some nonzero base derivative at a zero point: otherwise it has full jets at all sixteen points, impossible on the five-cube. Surjectivity of the $A$ relation kernel onto the removed five derivative coefficients follows from the retained $A$ rank. Choose a relation with nonzero pairing, and perturb $z$ at just that zero point. Its first-order image fills the missing link row, exactly as in the single-row zero lift of \cite{sixteen}. This closes the last tuple.
+
+\section*{Scope and audit}
+The two new sizes are covered by induction, 55 residual tuples, exact link ranks, the colored mixed two-point certificate, and the separated-factor obstruction. All modular nonzero minors are characteristic-zero certificates. The upper bound 145 is unchanged. This is an unrestricted minimum lower bound, not an exact minimum, a full sixteen-level envelope, Lean formalization, or independent peer review. AI assistance was used for algebraic exploration, code and drafting; the proof scope and reproducible exact certificates are stated explicitly.
+\begin{thebibliography}{9}
+\bibitem{sixteen} X. Wang, Dominance through 136 coordinates at multipartite border rank sixteen, \href{https://github.com/vexpaer/justsomepaper/tree/4da7ef16de2f349b3965b446260e677b0238e871/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum}{pinned source}.
+\bibitem{fifteen} X. Wang, Complete unrestricted inertia envelope at multipartite border rank fifteen, \href{https://github.com/vexpaer/justsomepaper/tree/6423bd4aeecbedc14cccaf3ecaf4dc29129631cb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-fifteen-envelope}{pinned source}.
+\end{thebibliography}
+\end{document}

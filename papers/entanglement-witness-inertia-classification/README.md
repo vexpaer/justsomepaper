@@ -116,3 +116,8 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## January 2: rank-sixteen minimum lower bound
 
 [Paper](multipartite-border-rank-sixteen-minimum/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/AUDIT.md). January 2, 2027: Rank sixteen: all coordinate projections of size at most 136 are dominant, strengthening the unrestricted minimum non-PSD witness rank from 130≤R16≤145 to 137≤R16≤145. At least 136 positive eigenvalues required for any negative eigenvalue. Exact smaller-size deletion induction, opposite-side infinity lifts including an isolated-variable kernel perturbation, and a 102-column mixed zero-lift certificate close all 22 residuals through size136. Two-prime 10,755,583 rank-certified branches and 2,404 sparse independent direct rank checks, structural exceptions analytically handled. No exact R16, full sixteen-level envelope, arbitrary-level theorem, Lean or external review. Parent O/92 provisional retained.
+
+
+## Rank sixteen: dominance through 138 (January 2, 2027)
+
+[Supplement PDF](multipartite-border-rank-sixteen-minimum/through-138/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/through-138/AUDIT.md). January 2, 2027: Rank sixteen dominance through 138 (all 55 residual tuples in sizes137–138), improving minimum interval to 139≤R16≤145 and requiring at least 138 positive eigenvalues. Multi-row infinity lifting, two-point 104-column mixed jet certificate, and separated-factor obstruction at the sole nine-vertex tuple (246,428 exact cases); 74 link runs and two mixed runs, 63,799,519 certified branches and 15,650 independent reverse elimination comparisons. Exact minimum, full rank-sixteen envelope, Lean and external review remain open. Six-axis O/92 provisional retained.

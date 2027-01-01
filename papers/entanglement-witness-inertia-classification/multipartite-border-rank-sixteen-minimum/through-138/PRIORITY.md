@@ -1,0 +1,3 @@
+# Priority and scope
+
+New mathematical result: universal level-sixteen dominance through 138 rows; [prior through-136 proof](https://github.com/vexpaer/justsomepaper/tree/4da7ef16de2f349b3965b446260e677b0238e871/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum). Pinned level-fifteen partial jets and the earlier Borel reduction are dependencies, not new claims. Targeted public searches on multipartite Hermitian witness inertia, rank-sixteen Segre tangent dominance, multiaffine coordinate families, and border-rank minimum 139 found no matching result. Novelty is provisional, not exhaustive global priority. No general rank-sixteen envelope, exact minimum, Lean verification, external review, release or submission claim.

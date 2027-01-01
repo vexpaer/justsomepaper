@@ -1,0 +1,79 @@
+K=2 n=5 m=22 target=8 md=1
+n=5 m=22 target=8 md=1 prime=1000033 graphs=34 feasible=2 nodes=2 cert=2 leaves=0 fails=0 rankops=31 direct_checks=1
+K=2 n=5 m=23 target=9 md=1
+n=5 m=23 target=9 md=1 prime=1000033 graphs=34 feasible=2 nodes=2 cert=2 leaves=0 fails=0 rankops=31 direct_checks=1
+K=2 n=6 m=23 target=9 md=1
+n=6 m=23 target=9 md=1 prime=1000033 graphs=156 feasible=27 nodes=27 cert=27 leaves=0 fails=0 rankops=492 direct_checks=1
+K=2 n=6 m=28 target=14 md=2
+n=6 m=28 target=14 md=2 prime=1000033 graphs=156 feasible=12 nodes=116 cert=52 leaves=0 fails=0 rankops=283 direct_checks=1
+K=2 n=7 m=29 target=15 md=2
+n=7 m=29 target=15 md=2 prime=1000033 graphs=1044 feasible=226 nodes=232 cert=228 leaves=0 fails=0 rankops=5021 direct_checks=1
+K=2 n=7 m=30 target=16 md=3
+n=7 m=30 target=16 md=3 prime=1000033 graphs=1044 feasible=172 nodes=2112 cert=970 leaves=0 fails=0 rankops=4862 direct_checks=1
+K=3 n=5 m=27 target=15 md=1
+n=5 m=27 target=15 md=1 prime=1000033 graphs=34 feasible=1 nodes=1 cert=1 leaves=0 fails=0 rankops=16 direct_checks=1
+K=3 n=5 m=28 target=15 md=1
+n=5 m=28 target=15 md=1 prime=1000033 graphs=34 feasible=1 nodes=1 cert=1 leaves=0 fails=0 rankops=16 direct_checks=1
+K=3 n=5 m=29 target=16 md=1
+n=5 m=29 target=16 md=1 prime=1000033 graphs=34 feasible=1 nodes=3 cert=1 leaves=0 fails=0 rankops=17 direct_checks=1
+K=3 n=5 m=30 target=17 md=1
+n=5 m=30 target=17 md=1 prime=1000033 graphs=34 feasible=1 nodes=5 cert=1 leaves=0 fails=0 rankops=18 direct_checks=1
+K=4 n=5 m=32 target=24 md=1
+n=5 m=32 target=24 md=1 prime=1000033 graphs=34 feasible=1 nodes=17 cert=1 leaves=0 fails=0 rankops=24 direct_checks=1
+K=3 n=6 m=28 target=15 md=1
+n=6 m=28 target=15 md=1 prime=1000033 graphs=156 feasible=13 nodes=13 cert=13 leaves=0 fails=0 rankops=248 direct_checks=1
+K=3 n=6 m=29 target=16 md=1
+n=6 m=29 target=16 md=1 prime=1000033 graphs=156 feasible=10 nodes=10 cert=10 leaves=0 fails=0 rankops=194 direct_checks=1
+K=3 n=6 m=30 target=17 md=1
+n=6 m=30 target=17 md=1 prime=1000033 graphs=156 feasible=10 nodes=12 cert=10 leaves=0 fails=0 rankops=195 direct_checks=1
+K=3 n=6 m=33 target=20 md=1
+FAIL 8589934591 0 rank=19
+n=6 m=33 target=20 md=1 prime=1000033 graphs=156 feasible=7 nodes=269 cert=92 leaves=1 fails=1 rankops=268 direct_checks=1
+K=3 n=6 m=34 target=21 md=1
+FAIL 17179869183 0 rank=20
+n=6 m=34 target=21 md=1 prime=1000033 graphs=156 feasible=6 nodes=942 cert=332 leaves=1 fails=1 rankops=588 direct_checks=1
+K=3 n=7 m=29 target=16 md=1
+n=7 m=29 target=16 md=1 prime=1000033 graphs=1044 feasible=239 nodes=239 cert=239 leaves=0 fails=0 rankops=5279 direct_checks=1
+K=3 n=7 m=30 target=17 md=1
+n=7 m=30 target=17 md=1 prime=1000033 graphs=1044 feasible=217 nodes=217 cert=217 leaves=0 fails=0 rankops=4827 direct_checks=1
+K=3 n=7 m=34 target=21 md=1
+FAIL 8589934591 1 rank=20
+n=7 m=34 target=21 md=1 prime=1000033 graphs=1044 feasible=131 nodes=521 cert=253 leaves=1 fails=1 rankops=3199 direct_checks=1
+K=3 n=7 m=35 target=22 md=1
+FAIL 17179869183 1 rank=21
+FAIL 6148914691236517207 3 rank=21
+n=7 m=35 target=22 md=1 prime=1000033 graphs=1044 feasible=112 nodes=2378 cert=933 leaves=2 fails=2 rankops=3727 direct_checks=1
+K=3 n=7 m=36 target=23 md=3
+n=7 m=36 target=23 md=3 prime=1000033 graphs=1044 feasible=85 nodes=5523 cert=2320 leaves=0 fails=0 rankops=4730 direct_checks=1
+K=3 n=7 m=37 target=24 md=4
+n=7 m=37 target=24 md=4 prime=1000033 graphs=1044 feasible=63 nodes=37699 cert=15702 leaves=0 fails=0 rankops=20333 direct_checks=4
+K=4 n=6 m=34 target=22 md=1
+n=6 m=34 target=22 md=1 prime=1000033 graphs=156 feasible=6 nodes=44 cert=12 leaves=0 fails=0 rankops=139 direct_checks=1
+K=4 n=6 m=35 target=23 md=1
+n=6 m=35 target=23 md=1 prime=1000033 graphs=156 feasible=5 nodes=87 cert=27 leaves=0 fails=0 rankops=143 direct_checks=1
+K=4 n=6 m=36 target=24 md=1
+n=6 m=36 target=24 md=1 prime=1000033 graphs=156 feasible=5 nodes=225 cert=74 leaves=0 fails=0 rankops=212 direct_checks=1
+K=4 n=6 m=37 target=25 md=1
+n=6 m=37 target=25 md=1 prime=1000033 graphs=156 feasible=3 nodes=449 cert=151 leaves=0 fails=0 rankops=286 direct_checks=1
+K=4 n=7 m=42 target=30 md=3
+n=7 m=42 target=30 md=3 prime=1000033 graphs=1044 feasible=42 nodes=76394 cert=30277 leaves=0 fails=0 rankops=39212 direct_checks=8
+K=4 n=7 m=43 target=31 md=3
+n=7 m=43 target=31 md=3 prime=1000033 graphs=1044 feasible=37 nodes=311049 cert=122011 leaves=0 fails=0 rankops=156423 direct_checks=30
+K=4 n=7 m=44 target=32 md=5
+n=7 m=44 target=32 md=5 prime=1000033 graphs=1044 feasible=28 nodes=1189012 cert=452805 leaves=0 fails=0 rankops=595197 direct_checks=111
+K=5 n=6 m=40 target=29 md=1
+n=6 m=40 target=29 md=1 prime=1000033 graphs=156 feasible=3 nodes=6467 cert=1511 leaves=0 fails=0 rankops=3295 direct_checks=1
+K=5 n=6 m=41 target=30 md=1
+n=6 m=41 target=30 md=1 prime=1000033 graphs=156 feasible=2 nodes=7252 cert=1626 leaves=0 fails=0 rankops=3668 direct_checks=1
+K=5 n=6 m=42 target=31 md=1
+n=6 m=42 target=31 md=1 prime=1000033 graphs=156 feasible=2 nodes=9826 cert=1876 leaves=0 fails=0 rankops=4955 direct_checks=1
+K=5 n=6 m=43 target=32 md=1
+n=6 m=43 target=32 md=1 prime=1000033 graphs=156 feasible=2 nodes=9430 cert=1846 leaves=0 fails=0 rankops=4757 direct_checks=1
+K=5 n=6 m=44 target=33 md=1
+n=6 m=44 target=33 md=1 prime=1000033 graphs=156 feasible=2 nodes=11274 cert=1859 leaves=0 fails=0 rankops=5679 direct_checks=1
+K=5 n=7 m=49 target=38 md=5
+n=7 m=49 target=38 md=5 prime=1000033 graphs=1044 feasible=15 nodes=15184947 cert=4851589 leaves=0 fails=0 rankops=7592857 direct_checks=1186
+K=5 n=7 m=50 target=39 md=6
+n=7 m=50 target=39 md=6 prime=1000033 graphs=1044 feasible=15 nodes=30529403 cert=9377268 leaves=0 fails=0 rankops=15265085 direct_checks=2292
+K=5 n=7 m=51 target=40 md=7
+n=7 m=51 target=40 md=7 prime=1000033 graphs=1044 feasible=13 nodes=58145159 cert=16916461 leaves=0 fails=0 rankops=29072914 direct_checks=4134

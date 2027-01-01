@@ -35,7 +35,7 @@ private lemma two_copy_kernel_bell_sum_int (x0 x1 y0 y1 : Fin 3) :
       oneCopyKernel x0 i y0 j * oneCopyKernel x1 i y1 j =
       (if x0 = y0 ∧ x1 = y1 then (1 : ℤ) else 0) +
       (if y0 = y1 ∧ x0 = x1 then (1 : ℤ) else 0) := by
-  decide
+  decide +revert
 
 private lemma two_copy_kernel_bell_sum (x0 x1 y0 y1 : Fin 3) :
     ∑ i : Fin 3, ∑ j : Fin 3,
@@ -114,13 +114,19 @@ theorem whChannel_two_bellPair :
       if a 0 = a 1 then star ((Real.sqrt 3)⁻¹ : ℂ) else 0 := by
     by_cases h : a 0 = a 1 <;> simp [h]
   simp only [hprod, hstar_ite]
-  by_cases hac : a 0 = c 0 ∧ a 1 = c 1 <;>
-    by_cases hc : c 0 = c 1 <;>
-    by_cases ha : a 0 = a 1 <;>
-    simp only [hac, hc, ha, and_true, and_false, true_and, false_and,
-      ite_true, ite_false, mul_zero, zero_mul, add_zero, zero_add,
-      mul_one, one_mul, mul_assoc, hsq] <;>
-    norm_num
+  by_cases hac : a 0 = c 0 ∧ a 1 = c 1
+  · rw [if_pos hac, if_pos hac]
+    by_cases hc : c 0 = c 1
+    · by_cases ha : a 0 = a 1
+      · rw [if_pos ⟨hc, ha⟩, if_pos hc, if_pos ha, hsq]; norm_num
+      · rw [if_neg (fun h => ha h.2), if_pos hc, if_neg ha]; ring
+    · rw [if_neg (fun h => hc h.1), if_neg hc]; ring
+  · rw [if_neg hac, if_neg hac]
+    by_cases hc : c 0 = c 1
+    · by_cases ha : a 0 = a 1
+      · rw [if_pos ⟨hc, ha⟩, if_pos hc, if_pos ha, hsq]; norm_num
+      · rw [if_neg (fun h => ha h.2), if_pos hc, if_neg ha]; ring
+    · rw [if_neg (fun h => hc h.1), if_neg hc]; ring
 
 /-- `bellPair` is an eigenvector of `whChannel 2 (pureInput bellPair)` with exact
     top eigenvalue `1/3` (matching `whOperatorMax 2 = 1/3`). -/

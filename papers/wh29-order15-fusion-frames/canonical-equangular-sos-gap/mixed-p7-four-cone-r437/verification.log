@@ -1,0 +1,28 @@
+==============================================================================
+ROUND 437 ZERO-FLOAT ZERO-TRUEDIV INTERVAL VERIFIER (SCALE S = 10^40)
+Targets: (1) Equation-count dichotomy; (2) Exact Mixed Equiangular State in D++(V_0(7));
+         (3) 4-Cone DPS-PPT Feasibility on FULL D(V_0(7)) & D(V_0(13))
+Payload SHA-256: ffcc7c7a6f075e6a61866e33f67bb2e5b20b96730903047196ac4f552ffe7ea5
+==============================================================================
+[Theorem 1] Equation-count excess n(p)-(m(p)-1) = (-p^2+8p+11)/18 verified: p=7 (+1), p=13 (-3), p=19 (-11), p=31 (-39); >0 iff p=7.
+[Theorem 3 | p=7 FULL dim 8, r=3, 8 orbits, L_ub=1347570/1000000]
+  Gauss sum err <= 8.150000e-38, ||U_Z^3-I|| <= 9.840000e-38, ||V0^H V0-I|| <= 3.755500e-36
+  Neumann (9x9): ||A^-1||_inf <= 6.989875, theta_ub <= 1.767546e-12, ||Delta||_F <= 1.659893e-13
+  M0-shift (9x9) piv^2 >= 4.755690e-7
+  4 DPS-PPT cones: rho(6x6) >= 2.257778e-1, rho-rho^2 >= 1.615168e-1, rho(x)rho(18x18) >= 5.116756e-2, rho(x)rho^T >= 5.104117e-2
+[Theorem 3 | p=13 FULL dim 24, r=5, 28 orbits, L_ub=1582900/1000000]
+  Gauss sum err <= 2.064000e-37, ||U_Z^3-I|| <= 1.460000e-37, ||V0^H V0-I|| <= 8.170790e-35
+  Neumann (29x29): ||A^-1||_inf <= 13.877559, theta_ub <= 6.170120e-12, ||Delta||_F <= 1.017190e-12
+  M0-shift (25x25) piv^2 >= 2.993144e-7
+  4 DPS-PPT cones: rho(10x10) >= 1.475495e-1, rho-rho^2 >= 1.176507e-1, rho(x)rho(50x50) >= 2.137935e-2, rho(x)rho^T >= 2.162710e-2
+[Theorem 2 | p=7 GENUINE MIXED EQUIANGULAR QUANTUM STATE rho* in D_{++}(V_0(7))]
+  8x8 Newton-Kantorovich: beta <= 629.6251, L_DF <= 10.731541, eta <= 5.998176e-15, h <= 4.052877e-11 << 0.5
+  Root radius ||x* - x0||_inf <= 1.199635e-14, ||rho* - rho0||_F <= 3.393081e-14
+  Strict PD certified: rho(x*) - 0.1462 I_3 > 0 (6x6 Cholesky piv^2 >= 1.788273e-4)
+  Rounded display endpoints of the enclosure L(rho*): [1.3477939078, 1.3477939078]; rigorous interval lies in (1.347793, 1.347795) < sqrt(3)
+==============================================================================
+ALL ROUND 437 THEOREMS CERTIFIED IN ZERO-FLOAT ZERO-TRUEDIV S=10^40 INTERVALS!
+  1.347560 <= L_2^SDP(7) <= L_2^{SDP,DPS-PPT}(7) <= 1.347570 < 1.347700
+           <= L_eq(7; Herm_1(V_0(7))) <= L_eq(7; D(V_0(7))) <= 1.347795 < sqrt(3)
+  1.582800 <= L_2^SDP(13) <= L_2^{SDP,DPS-PPT}(13) <= 1.582900 < sqrt(3) < 1.790000 < L_eq(13; D(V_0(13)))
+==============================================================================

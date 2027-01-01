@@ -22,3 +22,6 @@ Run each verifier in its own directory with Python 3; all arithmetic in verifica
 
 
 - [R436: dimension-31-r436](dimension-31-r436/README.md): R436: full p=31, 120 real affine dimensions, both specified moment infima in [1.676450,1.676550], four-cone certificate with strict PSD; no equality of infima or general pure SIC result.
+
+
+- [R437: mixed-p7-four-cone-r437](mixed-p7-four-cone-r437/README.md): R437: sharper genuine p=7 full-rank mixed witness, L in (1.347793,1.347795), lambda_min > .1462; earlier R430 existence credited. Four specified cones certified for p=7,13.

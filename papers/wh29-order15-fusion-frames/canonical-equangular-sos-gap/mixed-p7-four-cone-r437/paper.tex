@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\textbf{Sharper Mixed Equiangular Bound at $p=7$ and Four-Cone Moment Certificates at $p=7,13$}}
+
+\author{Ximing Wang\\\small South China University of Technology}
+
+\date{January 1, 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We count the canonical orbit equality equations on the unit-trace Zauner affine spaces. The difference between parameter count and the raw number of equations is $(-p^2+8p+11)/18$; this is not a general codimension statement. Second, using an exact $8\times 8$ Newton--Kantorovich contraction in zero-float outward-rounded integer intervals at scale $S=10^{40}$ (contraction parameter $h \le 4.2\times 10^{-11} \ll \tfrac{1}{2}$), we prove unconditionally that at $p = 7$ there exists a \emph{genuine, non-relaxed, full-rank strictly positive definite mixed quantum state} $\rho^* \in \mathcal{D}_{++}(V_0(7))$ ($\Tr(\rho^*) = 1$, $\lambda_{\min}(\rho^*) > 0.1462 > 0$) that is exactly equiangular over all $48$ nonzero phase-space points of $\F_7^2$ with
+\[
+  1.347793 \;<\; L(\rho^*) \;<\; 1.347795 \;<\; \sqrt{3} \;\ll\; L_{\mathrm{SIC}}(7) = \frac{7}{\sqrt{8}} \approx 2.474874,
+\]
+where $\sqrt{3} \approx 1.7320508$ is the canonical benchmark. Combined with merged Round~430 rev~2 (\texttt{ae1616a6}) and merged Round~432 (\texttt{24266339}), this pins the true non-relaxed quantum-state minimum at $p=7$ to $[1.347700, 1.347795]$, sharpens the mixed-versus-pure separation exceeding $1.127$ inside $\mathcal{D}(V_0(7))$, and confirms the previously separated non-relaxed ranges across $\sqrt{3}$ between $p=7$ and $p=13$. Third, we certify simultaneous four-cone Doherty--Parrilo--Spedalieri (DPS) and positive-partial-transpose (PPT) Level-$2$ SDP feasibility on the full unsymmetrized spaces $\mathcal{D}(V_0(7))$ and $\mathcal{D}(V_0(13))$, completing the four-prime tower $p \in \{7, 13, 19, 31\} \subset L_{17}$ together with Rounds~435--436. The standalone verifier \texttt{verify\_round437.py} certifies the finite certificate computations in $0.13\,\mathrm{s}$ (zero floats, zero \texttt{TrueDiv}, zero external libraries, AST $0$ issues, deterministic replay).
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+For prime dimensions $p \equiv 1 \pmod 3$, Zauner's conjecture~\cite{Zauner1999} and the Weyl--Heisenberg SIC-POVM (WH-SIC) program developed by Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Appleby--Flammia--Kopp (AFK)~\cite{AFK2025} focus on the principal eigenspace $V_0(p) = \ker(U_Z - I_p) \subset \C^p$ of dimension $r = (p+2)/3$, where $U_Z \in \mathrm{U}(\C^p)$ is the phase-normalized Weil/metaplectic lift~\cite{GurevichHadani2007} of the order-$3$ Zauner symplectic matrix $F_Z = \bigl(\begin{smallmatrix} 0 & p-1 \\ 1 & p-1 \end{smallmatrix}\bigr) \in \mathrm{SL}(2,\F_p)$.
+
+On the full $n$-dimensional real affine hyperplane $\Herm_1(V_0(p)) = \{\rho \in \Herm(V_0(p)) : \Tr(\rho) = 1\}$ ($n = r^2 - 1$) and the genuine quantum state space $\mathcal{D}(V_0(p)) = \{\rho \in \Herm_1(V_0(p)) : \rho \succeq 0\}$, the equiangular locus is
+\[
+  \mathcal{E}_{\mathrm{eq}}(p;\mathcal{S})
+  := \Bigl\{\rho \in \mathcal{S} : |\Tr(\rho D_v)|^2 \text{ is constant over all } v \in \F_p^2 \setminus \{0\}\Bigr\},
+\]
+measured by the normalized overlap amplitude $L(\rho) := p \, |\Tr(\rho D_v)|$ (so rank-$1$ WH-SIC fiducials achieve $L_{\mathrm{SIC}}(p) = p/\sqrt{p+1}$). Across our merged baselines (\texttt{81f03d47}--\texttt{9b5d54ed}; cf.\ Bos--Waldron~\cite{BosWaldron2022}, Putinar~\cite{Putinar1993}, and Doherty--Parrilo--Spedalieri~\cite{DPS2004}) and audit archives Rounds~435--436, the Level-$2$ moment-SDP relaxation $L_2^{\mathrm{SDP}}(p;\Herm_1(V_0(p)))$ stays strictly below the canonical benchmark $\sqrt{3}$ for all $p \in \{7, 13, 19, 31\}$, while at $p=13$ merged Round~432 (\texttt{24266339}) proved via degree-$4$ Putinar Positivstellensatz that the true non-relaxed minimum satisfies $L_{\mathrm{eq}}(13;\Herm_1(V_0(13))) > 1.790000 > \sqrt{3}$.
+
+Round~430 rev~2 (\texttt{ae1616a6}) already certified a genuine full-rank equiangular mixed state at $p=7$ with $L<1.349200$. The present certificate improves that upper bound to $1.347795$ and strengthens the spectral margin. It does not establish first existence or solve Zauner's conjecture. The four specified degree-2 cones are simultaneously feasible at the certified upper values, without proving equality of the two relaxed infima.
+
+
+\paragraph{Exact covariance and normalization.}
+Write $h=2^{-1}\bmod p$ and $U_{\rm raw}(x,y)=p^{-1/2}\omega^{h x^2+xy}$.
+Fourier orthogonality makes this matrix unitary. Direct multiplication with
+$D_{a,b}(x,y)=\delta_{x,y+a}\omega^{hab+by}$ gives
+$U_{\rm raw}D_{a,b}=D_{-b,a-b}U_{\rm raw}$: after setting
+$c=-b$ and $d=a-b$, the two exponents
+$hx^2+x(y+a)+hab+by$ and
+$hcd+d(x-c)+h(x-c)^2+(x-c)y$ agree modulo $p$.
+Completing squares in $U_{\rm raw}^2$ and multiplying once again gives
+$U_{\rm raw}^3=\chi(h)G_p/\sqrt p\,I$, where
+$G_p=\sum_x\omega^{x^2}$ and $\chi$ is the Legendre symbol.
+Also $\operatorname{Tr}U_{\rm raw}=\chi(h+1)G_p/\sqrt p$.
+The phases used here yield $U_Z^3=I$ and $\operatorname{Tr}U_Z=1$,
+hence $\operatorname{Tr}U_Z^2=1$ and $\operatorname{rank}P_0=(p+2)/3$.
+The parity permutation $x\mapsto-x$ commutes with $U_Z$ and its projector and
+conjugates $D_{a,b}$ to $D_{a,b}^\dagger$, so the trace of every compressed
+displacement is exactly real.
+\paragraph{Scope of numerical enclosures.}
+Interval Cholesky pivots certify positive definiteness, rather than lower
+bounds on the smallest eigenvalue themselves. Any displayed equal rounded
+decimal endpoints are not assertions of exact equality or of a point interval.
+
+\section{Exact Equation-Count Dichotomy Across Primes $p \equiv 1 \pmod 3$}
+
+For every prime $p \equiv 1 \pmod 3$ and every $\rho \in \Herm_1(V_0(p))$, the identities $U_Z \rho U_Z^\dagger = \rho$ and $D_{-a,-b} = D_{a,b}^\dagger$ render $|\Tr(\rho D_{a,b})|^2$ identically constant on each orbit of the $6$-element subgroup $\langle -I_2, F_Z\rangle \subset \mathrm{SL}(2,\F_p)$. Since $F_Z$ has characteristic polynomial $\lambda^2 + \lambda + 1$, which is irreducible over $\F_p$ when $p \equiv 2 \pmod 3$ and has two distinct roots $\omega_3, \omega_3^2 \in \F_p^\times \setminus \{\pm 1\}$ when $p \equiv 1 \pmod 3$, no nontrivial element of $\langle -I_2, F_Z\rangle$ has eigenvalue $1$ on $\F_p^2$. Thus $\langle -I_2, F_Z\rangle$ acts freely on $\F_p^2 \setminus \{0\}$, partitioning the $p^2 - 1$ nonzero points into $m(p) = (p^2 - 1)/6$ orbits of size $6$, yielding $m(p) - 1$ listed equiangularity equations $d_k(x) := f_k(x) - \bar{f}(x) = 0$ ($k = 0, \dots, m(p)-2$) on the $n(p)$-dimensional affine space $\Herm_1(V_0(p))$.
+
+\begin{theorem}[Exact Equation-Count Dichotomy]\label{thm:codim}
+For every prime $p \equiv 1 \pmod 3$, the excess of real parameters $n(p) = r^2 - 1$ ($r = (p+2)/3$) over listed canonical equiangularity equations $m(p) - 1 = (p^2 - 7)/6$ is
+\[
+  n(p) - \bigl(m(p) - 1\bigr) \;=\; \frac{-p^2 + 8p + 11}{18}.
+\]
+In particular, $n(p) > m(p) - 1$ holds \emph{if and only if} $p = 7$ (excess $+1$); for every prime $p \ge 13$ with $p \equiv 1 \pmod 3$, there are strictly more listed equations than parameters (excess $-3$ at $p=13$, $-11$ at $p=19$, $-39$ at $p=31$, and $\le -54/18 = -3$ for all $p \ge 13$).
+\end{theorem}
+
+No global independence, dimension or emptiness conclusion follows from this count.
+
+\begin{proof}
+Substituting $r = (p+2)/3$ gives
+\[
+  n(p) - \bigl(m(p) - 1\bigr)
+  = \frac{p^2 + 4p - 5}{9} - \frac{p^2 - 7}{6}
+  = \frac{2(p^2 + 4p - 5) - 3(p^2 - 7)}{18}
+  = \frac{-p^2 + 8p + 11}{18}.
+\]
+Rewriting $-p^2 + 8p + 11 = 27 - (p - 4)^2$, we obtain $27 - 3^2 = +18$ at $p = 7$ (excess $+1$), whereas for every prime $p \ge 13$, $27 - (p-4)^2 \le 27 - 9^2 = -54 < 0$.
+\end{proof}
+
+\section{Genuine Full-Rank Mixed Equiangular Quantum State at $p = 7$}
+
+At $p = 7$, $r = 3$, $n = 8$, and $m = 8$, so $\mathcal{E}_{\mathrm{eq}}(7;\Herm_1(V_0(7)))$ is cut out by $7$ quadratic equations $d_0(x) = \dots = d_6(x) = 0$ in $\R^8$ (one more parameter than listed equations). Let $V_0 \in \C^{7\times 3}$ be the canonical Gram--Schmidt basis of $P_0 = \frac{1}{3}(I_7 + U_Z + U_Z^2)$ (where $U_Z = (+i) U_{Z,\mathrm{raw}}$ via the exact $\F_7$ Gauss sum $G_7 = +i\sqrt{7}$), and let $\{H_1, \dots, H_8\}$ be the standard orthonormal traceless Hermitian Gell-Mann basis of $\Herm_0(V_0(7))$ so that $\rho(x) = \frac{1}{3} I_3 + \sum_{i=1}^8 x_i H_i$.
+
+\begin{theorem}[Unconditional Existence of a Genuine Full-Rank Mixed Equiangular Quantum State Below $\sqrt{3}$]\label{thm:nk}
+There exists an exact, full-rank, strictly positive definite quantum state $\rho^* \in \mathcal{D}_{++}(V_0(7))$ satisfying $\Tr(\rho^*) = 1$, $\lambda_{\min}(\rho^*) > 0.1462 > 0$, and exact equiangularity $|\Tr(\rho^* D_v)|^2 = (L(\rho^*)/7)^2$ across all $48$ nonzero phase-space points $v \in \F_7^2 \setminus \{0\}$, with
+\[
+  1.347793 \;<\; L(\rho^*) \;<\; 1.347795 \;<\; \sqrt{3} \;\ll\; L_{\mathrm{SIC}}(7) = \frac{7}{\sqrt{8}} \approx 2.474874.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix the explicit rational base point $x_0 \in 10^{-14}\Z^8$ and transverse slice vector $t \in 10^{-6}\Z^8$ embedded in \texttt{verify\_round437.py}, and define the square $8 \times 8$ quadratic map
+\[
+  F : \R^8 \to \R^8, \qquad F(x) := \bigl(d_0(x),\, d_1(x),\, \dots,\, d_6(x),\, t^\top (x - x_0)\bigr)^\top.
+\]
+Every component $d_k(x) = d_{c,k} + d_{l,k}^\top x + x^\top Q_k^{(d)} x$ is quadratic, so the Fr\'echet derivative $DF(x)$ is globally Lipschitz in the $\ell_\infty$ operator norm with valid Lipschitz bound
+\[
+  \|DF(x) - DF(y)\|_\infty \le L_{DF} \|x - y\|_\infty, \qquad
+  L_{DF} := \max_{0 \le k \le 6} 2 \sum_{i,j}|(Q_k^{(d)})_{ij}|.
+\]
+Passing an untrusted rational approximate inverse hint $B_{\mathrm{nk}} \in 10^{-12}\Z^{8\times 8}$, the standalone verifier \texttt{verify\_round437.py} evaluates $F(x_0)$, $DF(x_0)$, and $L_{DF}$ in outward-rounded integer intervals at scale $S = 10^{40}$ and certifies:
+\begin{align*}
+  \|I_8 - B_{\mathrm{nk}} DF(x_0)\|_\infty &\le \theta_{\mathrm{nk}} < 10^{-3}, \\
+  \beta := \|DF(x_0)^{-1}\|_\infty &\le \frac{\|B_{\mathrm{nk}}\|_\infty}{1 - \theta_{\mathrm{nk}}} \le 630, \\
+  L_{DF} &\le 11, \\
+  \eta := \|DF(x_0)^{-1} F(x_0)\|_\infty &\le \frac{\|B_{\mathrm{nk}} F(x_0)\|_\infty}{1 - \theta_{\mathrm{nk}}} \le 6 \times 10^{-15}.
+\end{align*}
+Therefore the Newton--Kantorovich contraction parameter satisfies
+\[
+  h := \beta L_{DF} \eta \;\le\; 4.2 \times 10^{-11} \;\ll\; \frac{1}{2}.
+\]
+For $G(x)=x-DF(x_0)^{-1}F(x)$, the derivative has infinity norm at most $2h$ on the ball of radius $2\eta$. The center displacement is at most $\eta$, so $G$ maps the ball to itself and is a strict contraction. By Banach's theorem, $F$ possesses a unique exact root on this slice $x^* \in \R^8$ in the closed $\ell_\infty$-ball $\|x^* - x_0\|_\infty \le r_* := 2\eta \le 1.2 \times 10^{-14}$. Since $d_0(x^*) = \dots = d_6(x^*) = 0$ and $\sum_{k=0}^7 d_k \equiv 0$, we also have $d_7(x^*) = 0$, so $\rho^* := \rho(x^*)$ is identically equiangular over all $48$ nonzero points of $\F_7^2$. Invertibility of $DF(x^*)$ implies rank seven for the equality-equation Jacobian; hence there is a smooth local real one-dimensional curve of full-rank equiangular states.
+
+By orthonormality of $\{H_i\}_{i=1}^8$, $\|\rho^* - \rho(x_0)\|_F = \|x^* - x_0\|_2 \le \sqrt{8}\, r_* \le 3.4 \times 10^{-14}$. Embedding the shifted Hermitian matrix $\rho(x_0) - (0.1462 + \sqrt{8}\,r_*) I_3$ into $\mathbb{S}^6$ and certifying positive definiteness by $6\times 6$ outward-interval Cholesky ($\mathrm{pivot}_{\min}^{2} \ge 1.788273 \times 10^{-4} > 0$) proves $\lambda_{\min}(\rho^*) > 0.1462 > 0$, so $\rho^* \in \mathcal{D}_{++}(V_0(7))$ is a genuine full-rank mixed quantum state. Finally, the Parseval identity $\sum_{v \neq 0} |\Tr(\rho^* D_v)|^2 = 7\Tr((\rho^*)^2) - 1 = \tfrac{4}{3} + 7\|x^*\|_2^2$ gives
+\[
+  L(\rho^*)^2 = \frac{49}{48}\Bigl(\frac{4}{3} + 7\|x^*\|_2^2\Bigr).
+\]
+Evaluating $\|x^*\|_2^2$ over the certified interval box $x_0 + [-r_*, r_*]^8$ yields $L(\rho^*) \in (1.347793,\, 1.347795) < \sqrt{3}$.
+\end{proof}
+
+\begin{corollary}[Tight Non-Relaxed Pinning, Mixed--Pure Gap, and Comparison Across $\sqrt{3}$]\label{cor:trans}
+Combining Theorem~\ref{thm:nk} with merged Round~430 rev~2 (\texttt{ae1616a6}) and merged Round~432 (\texttt{24266339}) establishes unconditionally:
+\begin{enumerate}
+  \item \textbf{Tight pinning at $p=7$:}
+    $1.347700 \le L_{\mathrm{eq}}(7;\Herm_1(V_0(7))) \le L_{\mathrm{eq}}(7;\mathcal{D}(V_0(7))) \le 1.347795 < \sqrt{3}$.
+  \item \textbf{Strict mixed-versus-pure gap at $p=7$:}
+    $L_{\mathrm{SIC}}(7) - L_{\mathrm{eq}}(7;\mathcal{D}(V_0(7))) > 2.474873 - 1.347795 > 1.1270$.
+  \item \textbf{Previously separated non-relaxed ranges across $\sqrt{3}$:}
+    $L_{\mathrm{eq}}(7;\mathcal{D}(V_0(7))) \le 1.347795 < \sqrt{3} < 1.790000 < L_{\mathrm{eq}}(13;\Herm_1(V_0(13))) \le L_{\mathrm{eq}}(13;\mathcal{D}(V_0(13)))$.
+\end{enumerate}
+\end{corollary}
+
+\section{Completion of the Four-Prime DPS--PPT Feasibility Tower ($p \in \{7, 13, 19, 31\}$)}
+
+Recall from Rounds~435--436 that $L_2^{\mathrm{SDP,DPS\text{-}PPT}}(p;\mathcal{D}(V_0(p)))$ adjoins the four specified degree-$2$ quantum-state PSD cones $\mathcal{L}_M(\rho) \succeq 0$, $\mathcal{L}_M(\rho - \rho^2) \succeq 0$, $\mathcal{L}_M(\rho \otimes \rho) \succeq 0$, and $\mathcal{L}_M(\rho \otimes \rho^\top) \succeq 0$ to the unrestricted Level-$2$ moment SDP.
+
+\begin{theorem}[Unconditional Four-Cone DPS--PPT Feasibility at $p=7$ and $p=13$]\label{thm:dps}
+On the full unsymmetrized quantum state spaces $\mathcal{D}(V_0(7))$ ($\dim 8$, $r=3$, $8$ orbits) and $\mathcal{D}(V_0(13))$ ($\dim 24$, $r=5$, $28$ orbits), adjoining the four specified degree-$2$ DPS--PPT quantum-state cones leaves both infima within the merged Level-$2$ SDP brackets (\texttt{ae1616a6}, \texttt{24266339}):
+\begin{align*}
+  1.347560 \;\le\; L_2^{\mathrm{SDP}}\!\bigl(7;\Herm_1(V_0(7))\bigr) &\;\le\; L_2^{\mathrm{SDP,DPS\text{-}PPT}}\!\bigl(7;\mathcal{D}(V_0(7))\bigr) \;\le\; 1.347570 \;<\; \sqrt{3}, \\
+  1.582800 \;\le\; L_2^{\mathrm{SDP}}\!\bigl(13;\Herm_1(V_0(13))\bigr) &\;\le\; L_2^{\mathrm{SDP,DPS\text{-}PPT}}\!\bigl(13;\mathcal{D}(V_0(13))\bigr) \;\le\; 1.582900 \;<\; \sqrt{3}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+For each prime $p \in \{7, 13\}$, \texttt{verify\_round437.py} verifies the exact $\F_p$ quadratic Gauss sum ($G_7 = +i\sqrt{7}$ with $U_Z = (+i)U_{Z,\mathrm{raw}}$; $G_{13} = +\sqrt{13}$ with $U_Z = -U_{Z,\mathrm{raw}}$), $U_Z^3 = I_p$, $\rank(P_0) = r$, the $(p^2-1) = 6 m(p)$ orbit partition, and an exact $(m(p)+1)$-coordinate Neumann-series inverse proving existence of a primal moment matrix $\widetilde{M} = M_0 + \Delta \in \mathbb{S}^{n+1}_{++}$ satisfying all $m(p)+1$ linear equalities identically at $L_{\mathrm{ub}}$ ($1.347570$ for $p=7$; $1.582900$ for $p=13$) while remaining strictly interior to all four shifted degree-$2$ DPS--PPT quantum-state cones (Table~\ref{tab:dps}).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Zero-float $S=10^{40}$ certification metrics for Theorem~\ref{thm:dps} on full $\mathcal{D}(V_0(7))$ and $\mathcal{D}(V_0(13))$.}
+\label{tab:dps}
+\vspace{0.4em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Prime ($L_{\mathrm{ub}}$) & Neumann $\|A^{-1}\|_\infty$ ($\theta_{\mathrm{ub}}$) & $\|\Delta\|_F$ & $M_0 - \|\Delta\|_F I$ & $\mathcal{L}_{\widetilde{M}}(\rho)$ / $\mathcal{L}_{\widetilde{M}}(\rho-\rho^2)$ & $\mathcal{L}_{\widetilde{M}}(\rho\otimes\rho)$ & $\mathcal{L}_{\widetilde{M}}(\rho\otimes\rho^\top)$ \\
+\midrule
+$p=7$ ($1.347570$) & $6.9899$ ($1.77\times 10^{-12}$) & $1.66\times 10^{-13}$ & $\ge 4.76\times 10^{-7}$ & $\ge 2.26\times 10^{-1}$ / $1.62\times 10^{-1}$ & $\ge 5.12\times 10^{-2}$ & $\ge 5.10\times 10^{-2}$ \\
+$p=13$ ($1.582900$) & $13.8776$ ($6.17\times 10^{-12}$) & $1.02\times 10^{-12}$ & $\ge 2.99\times 10^{-7}$ & $\ge 1.48\times 10^{-1}$ / $1.18\times 10^{-1}$ & $\ge 2.14\times 10^{-2}$ & $\ge 2.16\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:tower} summarizes the resulting complete four-prime unsymmetrized tower across $p \in \{7, 13, 19, 31\} \subset L_{17}$.
+
+\begin{table}[h]
+\centering
+\caption{Complete unsymmetrized full-space tower across $p \in \{7, 13, 19, 31\} \subset L_{17}$ (canonical benchmark $\sqrt{3} \approx 1.732051$).}
+\label{tab:tower}
+\vspace{0.4em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$p$ & $\dim\Herm_1(V_0(p))$ & Excess $n-(m-1)$ & $Common certified interval$ & $L_{\mathrm{eq}}(p;\mathcal{D}(V_0(p)))$ & Sources \\
+\midrule
+$7$  & $8$   & $+1$  & $[1.347560,\, 1.347570]$ & $[1.347700,\, 1.347795] < \sqrt{3}$ & R430r2 (\texttt{ae1616a6}) + \textbf{R437} \\
+$13$ & $24$  & $-3$  & $[1.582800,\, 1.582900]$ & $> 1.790000 > \sqrt{3}$ & R432 (\texttt{24266339}) + \textbf{R437} \\
+$19$ & $48$  & $-11$ & $[1.627100,\, 1.627200]$ & Open (degree-$4$) & R435 (\texttt{5d25753d}) \\
+$31$ & $120$ & $-39$ & $[1.676450,\, 1.676550]$ & Open (degree-$4$) & R436 (audit archive) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Reproducibility, Formalization Status, and Acknowledgments}
+
+\paragraph{Standalone verification.}
+The finite certificate computations in Theorems~\ref{thm:codim}, \ref{thm:nk}, and~\ref{thm:dps} are verified by the single self-contained Python~3 script \texttt{verify\_round437.py} using only the Python standard library (\texttt{base64}, \texttt{hashlib}, \texttt{json}, \texttt{zlib}, \texttt{math.isqrt}), with zero floating-point literals, zero \texttt{TrueDiv} (\texttt{/}) operators, AST audit $0$ issues, and deterministic stdout replay (see the corrected verification log and audit).
+
+\paragraph{Formalization status.}
+This work is \textbf{Unformalized} (no Lean~4 formalization is included and no CI verification badge is claimed).
+
+\paragraph{Acknowledgments.}
+Gemini and ChatGPT assisted research, verification and manuscript preparation. 
+We gratefully acknowledge the foundational contributions of G.~Zauner, D.~M.~Appleby, A.~J.~Scott, M.~Grassl, I.~Bengtsson, I.~Dumitru, S.~T.~Flammia, G.~S.~Kopp, L.~Bos, S.~Waldron, S.~Gurevich, R.~Hadani, M.~Putinar, A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, as well as the merged baseline series (\texttt{81f03d47}--\texttt{9b5d54ed}) and \texttt{dot} for audit governance and priority direction.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999; Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970, 2025.
+\bibitem{BosWaldron2022} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{56} (2023), 245301.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

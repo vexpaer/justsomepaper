@@ -311,3 +311,7 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 
 ### [Round 436](canonical-equangular-sos-gap/dimension-31-r436/README.md)
 R436: full p=31, 120 real affine dimensions, both specified moment infima in [1.676450,1.676550], four-cone certificate with strict PSD; no equality of infima or general pure SIC result. E/89 parent unchanged; unformalized.
+
+
+### [Round 437](canonical-equangular-sos-gap/mixed-p7-four-cone-r437/README.md)
+R437: sharper genuine p=7 full-rank mixed witness, L in (1.347793,1.347795), lambda_min > .1462; earlier R430 existence credited. Four specified cones certified for p=7,13. E/89 parent unchanged; unformalized.

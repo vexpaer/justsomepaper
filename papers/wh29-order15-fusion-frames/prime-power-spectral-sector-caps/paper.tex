@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Prime-power Clifford spectrum caps and complementary Schmidt-sector obstructions},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Prime-power Clifford spectrum caps and complementary Schmidt-sector obstructions}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove uniform normalized eigenspace bounds for phase-free odd-modulus Clifford operators, including non-semisimple prime-power actions. The critical cases missing from a generic trace bound are handled by the joint character spaces of commuting Weyl displacements, including the exceptional residue characteristic three. An order-$p^k$ action has maximal spectral fraction at most $7/31$ when $p\ge11$, or $p\ge5$ and $k\ge2$, or $p=3$ and $k\ge3$. The result is uniform in the modulus exponent, with no numerical eigenvalue rounding. Together with Sylow decomposition and cyclic spectral convolution it extends a local support obstruction for WH-SIC states beyond squarefree dimensions. We also establish phase-matched Schmidt-sector capacity and empty-sector obstructions for global entangled stabilizers without a local single-eigenspace assumption. These are restricted stabilizer results, not a proof of SIC existence or the full cyclicity conjecture.
+\end{abstract}
+\section{Definitions and main bounds}
+Let $n=p^e$ for an odd prime $p$, $V_n=(\Z/n)^2$, and choose centered Weyl displacements on $\C^n$, with
+\[
+ D_uD_v=\zeta_n^{\omega(u,v)/2}D_{u+v},\qquad
+ \omega(u,v)=u_1v_2-u_2v_1 .
+\]
+The inverse of two is taken in the residue ring. A pure symplectic Clifford lift $U(F)$ for $F\in\mathrm{SL}_2(\Z/n)$ satisfies exact covariance $U(F)D_vU(F)^*=D_{Fv}$. Its scalar phase has no effect on the largest eigenspace fraction $t(F)=\max_\lambda\dim V_\lambda(U(F))/n$. All assertions below concern these lifts, not arbitrary displacement-affine parts. The existence and uniqueness up to phase of such lifts are standard finite-ring Weil theory.
+
+\begin{theorem}\label{main}
+Suppose $F$ has exact order $p^k>1$. For every odd $p$ and every eligible exponent $e$,
+\[
+ t(F)\le U(p,k):=p^{-k}\left(1+\frac{p-1}{p}\sum_{j=1}^k p^{j/2}\right).
+\]
+In addition $t(F)\le2/p$ at $k=1$, $t(F)\le1/p$ at $(p,k)=(5,2)$, and $t(F)\le2/9$ at $(p,k)=(3,3)$. Consequently $t(F)\le7/31$ if $p\ge11$, or $p\ge5,k\ge2$, or $p=3,k\ge3$. At $k=1$, if $F=I+p^{e-1}B$ with $e\ge2$ and the binary quadratic form $\omega(w,Bw)$ is anisotropic modulo $p$, then $t(F)=(p+1)/p^2$.
+\end{theorem}
+
+\begin{lemma}[Trace bound]\label{trace}
+For any modulus and a phase-free action, $|\mathrm{Tr}\,U(F)|^2=|\ker(F-I)|$.
+\end{lemma}
+The adjoint action permutes the orthogonal displacement basis, so its trace counts the fixed labels; its trace also equals $|\mathrm{Tr}\,U(F)|^2$. If the order is $p^k$, normalize the scalar phase so the lift has $p^k$-th root spectrum. Character inversion bounds each multiplicity by the sum of absolute traces divided by $p^k$. For $h$ of valuation $r<k$, $F^h$ has order $p^{k-r}$. The congruence subgroup at positive level $s$ has exponent dividing $p^{e-s}$ by binomial lifting for odd $p$. Thus $F^h-I$ has some entry not divisible by $p^{e-k+r+1}$ (if this exponent is positive); its Smith kernel has size at most $p^{2e-k+r}$. Summing over the $(p-1)p^{k-r-1}$ integers of each valuation gives the asserted $U(p,k)$. The order of a $p$-element is at most $p^e$ by reduction modulo $p$ and this congruence bound. The function $U$ decreases in $p\ge3$ and in $k$: termwise monotonicity in $p$ follows from the exponents at least $1/2$ in $p^{-a}(1-1/p)$, and $U(p,k+1)=U(p,k)/p+(1-1/p)p^{-(k+1)/2}\le U(p,k)$. Direct rational radical brackets show $U(7,2), U(5,3), U(3,4)<7/31$. It remains to handle the stated small orders.
+
+\section{Weyl character blocks}
+For $0\le m\le e/2$ use the commuting subgroup $D_{p^{e-m}v}$. Its joint characters are indexed by $w\in(\Z/p^m)^2$, with eigenvalues $\zeta_{p^m}^{\omega(w,v)}$. All character spaces have common dimension $d_0=p^{e-2m}$ because $D_u$ acts transitively on them. The displacements $D_{p^m v}$ preserve each block and act irreducibly: modulo the central subgroup their Pauli commutator is the nondegenerate form on $(\Z/p^{e-2m})^2$, and the block has exactly that irreducible dimension. Equivalently this follows by diagonalizing one primitive clock and cycling its eigenvalues with the conjugate shift. The Clifford lift maps the block indexed $w$ to the one indexed $Fw$ (with an immaterial choice of sign of all character labels). For an orbit of blocks of length $L$, a prescribed eigenvalue has multiplicity at most $d_0$, because a vector in the first block determines the other $L-1$ components by the eigenrelation.
+
+\begin{lemma}[Deep congruence bound]\label{deep}
+If $F=I+p^{e-k}B$ has order $p^k$ and $e\ge2k$, then
+\[
+ t(F)\le p^{-k}\max(p^{\lfloor k/2\rfloor},2p^{\lfloor(k-1)/2\rfloor}).
+\]
+\end{lemma}
+Take $m=k$, so $F$ fixes every label and commutes with $D_{p^k v}$. It is scalar on the zero block. Translate the zero block by $D_w$; exact covariance and the Weyl multiplication law show that its scalar phase, relative to that of the zero block, is
+\[
+ \zeta_{p^k}^{\pm\omega(w,Bw)/2}.
+\]
+Indeed $D_{(F-I)w}$ is central on the zero block and acts there as one; the only relative factor is the Weyl product phase. The quadratic form is primitive modulo $p$ because $B\not\equiv0\pmod p$ and $\mathrm{tr}(B)=0\pmod p$. It has a unit square coefficient after an invertible linear change of variables: a nonzero quadratic form over an odd field has a nonzero value. Fix the other coordinate and complete the square. A congruence $x^2=a$ mod $p^k$ has at most $\max(p^{\lfloor k/2\rfloor},2p^{\lfloor(k-1)/2\rfloor})$ roots, by removing the even valuation of $a$ and using the two unit roots (or the zero congruence). Hence the fraction of the $p^{2k}$ labels for any given phase is bounded as claimed. At $k=1$ the anisotropic primitive binary form has one zero and $p+1$ vectors at each nonzero value (norm in the quadratic extension), giving the exact anisotropic fraction.
+
+For later use at $m=\lfloor e/2\rfloor$, a top-level action $G=I+p^{e-1}B$ is scalar on each character block; its phase relative to the zero block is $\zeta_p^{\pm\omega(w,Bw)/2}$, by the same translation argument (it commutes with the block displacements). Write $Q_B(w)=\omega(w,Bw)/2\pmod p$. A nonzero trace-zero $B$ at the residue field gives a nonzero quadratic form. If rank one, its zero locus is exactly $\ker B$, a line; nonzero levels have at most $2p$ points. If rank two, its zero locus has at most $2p-1$ points and all nonzero levels at most $p+1$. These elementary counts include both split and nonsplit forms.
+\section{Small orders in shallow moduli}
+First classify the congruence depth. If $F\equiv I\pmod p$ and has order $p^k$, successive binomial powers increase the first nonzero level by exactly one, so $F=I+p^{e-k}B$. If it does not reduce to the identity, its reduction is a nontrivial unipotent; write $A=F-I$. For $p\ge5$, $A^2\equiv0\pmod p$ gives $F^p-I\equiv pA\pmod {p^2}$, so $k=e$. For $p=3$, Cayley--Hamilton gives
+\[
+ F^3-I=(\operatorname{tr} F+1)((\operatorname{tr} F-1)F-I).
+\]
+The second factor reduces to the nonzero nilpotent $F-I$ modulo 3. Thus, for order 27, the first nonzero level of $F^3-I$ is $e-2$, and the leading top coefficient of $F^9-I$ is a nonzero rank-one nilpotent matrix. This classification is by depth only; no assumption that each lift is conjugate to an exact shear is used.
+
+\paragraph{Order $p$.} If $e\ge2$ use Lemma~\ref{deep}. If $e=1$, nontrivial unipotent reduction is a shear, after a symplectic change of basis; its lift is a diagonal quadratic chirp, so a phase has at most two preimages. This proves the order-$p$ bound.
+
+\paragraph{Order 25 at $p=5$.} At positive depth and $e\ge4$ Lemma~\ref{deep} gives $1/5$. At depth zero $e=2$ and $F^5=I+5B$ with rank-one nilpotent $B$ modulo 5. Use $m=1$, each block dimension one. On labels off the fixed line of $F$ the orbit length is five. Nonzero levels of $Q_B$ have at most ten labels (two orbits), while the zero level is the fixed line of five labels. Thus $t\le5/25$. At positive depth the remaining case is $e=3$, $F=I+5B$, $F^5=I+25B\pmod{125}$. With $m=1$, all labels are fixed and each block has dimension five. Inside a block the action on the residual Pauli system $D_{5v}$ is a character multiplication, given by the scalar of $D_{25Bv}$; the lift is therefore scalar times a displacement in the residual system. If $Bw\ne0\pmod5$ the displacement is nontrivial and has simple spectrum. Nonzero levels of $Q_B$ contribute at most ten eigenvectors per phase. For rank one the zero level has five scalar blocks, giving at most 25. For rank two the zero level includes at most eight nonzero labels (simple spectrum) and the zero label (at most five), giving at most 13. Thus $t\le25/125$.
+
+\paragraph{Order 27 at $p=3$, depth zero.} For $e\ge4$ let $m=\lfloor e/2\rfloor\ge2$. The action on character labels has order three since $F^3\equiv I\pmod {3^{e-2}}$. The matrix $F-I$ has a unit entry and determinant $2-\operatorname{tr}F$ of valuation one (the trace is $-1\pmod9$ for $e\ge4$). Its kernel on labels therefore has size three. The top phase from $F^9$ is the rank-one form $Q_B$ whose zero locus modulo 3 is the fixed line of the reduction. The nonzero top level contains at most $6\cdot 3^{2(m-1)}$ labels, all of orbit length three. Its normalized cap is $2/9$. The zero top level contains $3\cdot3^{2(m-1)}$ labels, with only three fixed; the normalized cap is
+\[
+ \frac{1}{9}+\frac{2}{3^{2m}}\le \frac{2}{9}.
+\]
+For $e=3$, take $m=1$, each block dimension three. Nonzero level again has at most two length-three orbits, contributing at most six eigenvectors. The zero level comprises three fixed blocks. Within each, the residual three-dimensional Pauli system has nontrivial unipotent symplectic part (the reduction of $F$), possibly with a displacement phase. Any such residual operator is conjugate up to phase to a quadratic chirp times a displacement: the covariance determines it up to phase, as the residual Pauli system is irreducible. If the displacement shift is nonzero the monomial matrix is a single three-cycle and has simple spectrum; otherwise the operator is diagonal quadratic plus linear phase, with at most two equal entries. Each block contributes at most two. This gives $6/27$.
+
+\paragraph{Order 27 at positive depth.} For $e\ge6$ use Lemma~\ref{deep}. The remaining $e=4,5$ both have $m=2$, and $F=I+3^{e-3}B$. The top phase of $F^9$ depends only on $Q_B(w\bmod3)$. For $e=4$, each label block is one-dimensional, and a label with $Bw\ne0\pmod3$ has orbit length three. For $e=5$, all label blocks are fixed and are three-dimensional; the phase on residual displacements $D_{9v}$ is the scalar of $D_{81Bv}$, so for $Bw\ne0\pmod3$ the residual lift is scalar times a nontrivial Pauli displacement with simple spectrum. In both cases a residue class of labels with $Bw\ne0\pmod3$ contributes at most three eigenvectors at $e=4$, or nine at $e=5$. Nonzero top levels contain at most six such residue classes by the quadratic count. 
+
+For a residue class $w_0$ with $Bw_0=0\pmod3$, all nine labels $w=w_0+3u$ are fixed, and at $e=5$ the action on the residual Pauli block is scalar. Translating a fixed block by $D_{3u}$ changes its scalar by a quadratic phase in $u\bmod3$ times a linear character: the Weyl product phase from $3u$ and $3^{e-2}Bu$ is $\zeta_3^{\pm Q_B(u)}$, and the scalar of the central displacement $D_{3^{e-2}Bu}$ on the starting block gives a linear term (the exponent is divisible by three because $Bw_0=0\pmod3$). A nonzero quadratic plus linear form in two variables mod 3 takes any value at most six times, by completing a square in a unit direction. Thus each such residue class contributes at most six eigenvectors for $e=4$, or 18 for $e=5$. If rank one, the zero top level has exactly three kernel residue classes, giving caps 18 and 54. If rank two it has one kernel class and at most four other residue classes, giving caps $6+4\cdot3=18$ and $18+4\cdot9=54$. These are $2/9$ of the dimensions. This completes Theorem~\ref{main}.
+
+\section{Composite modulus and SIC purity}
+For an odd order prime-to-$p$ component of order $\ell>1$ in $\mathrm{SL}_2(\Z/p^e)$, its reduction has the same order (congruence kernel is a $p$-group) and either eigenvalue is primitive of order $\ell$. Thus $F^h-I$ is invertible for $0<h<\ell$. Writing $a_j$ for spectral multiplicities, trace Parseval gives
+\[
+ \sum_j a_j^2=(n^2+\ell-1)/\ell .
+\]
+Here $n\equiv\pm1\pmod\ell$, so the integer minimum for this second moment with sum $n$ equals the displayed value. Consequently the counts differ by at most one and $t=\lceil n/\ell\rceil/n$. For $\ell\ge5$, this is at most $7/31$ except $(p,e,\ell)=(11,1,5)$: for $e\ge2$ the weaker triangle bound suffices; at $e=1,\ell=5$ use the split bound $p\ge31$ or nonsplit $p\ge19$, and at $\ell\ge7$ use $p\ge13$. Commuting prime-to-$p$ and $p$-primary parts can be simultaneously diagonalized (coprime orders preclude a nontrivial scalar commutator), and the combined spectral fraction cannot exceed either part's maximum. For CRT tensor factors, normalized spectral counts convolve on the phase group, and convolution with a probability measure cannot raise the largest entry. Thus any one factor with the stated cap yields the same cap in an arbitrary odd composite modulus. The exceptional eleven-dimensional order-five case is not covered by this spectral claim.
+
+Let $d=MN$, $M,N$ odd and coprime, $\psi$ a WH-SIC fiducial and $\rho_M$ its marginal. Orthogonality of Weyl operators and the SIC overlap equality give exactly $P=\operatorname{Tr}\rho_M^2=(M+N)/(MN+1)$. If $\rho_M$ is supported in an eigenspace of fraction $t\le7/31$ then $1/(Mt)\le P$. Hence
+\[
+ \frac{M^2-1}{d+1}\ge\frac{1-t}{t}\ge\frac{24}{7},
+ \qquad M>\sqrt{24/7}\sqrt{d+1}.
+\]
+For an anisotropic order-five primary action at $p=5,e\ge2$, the cap $6/25$ gives $M>\sqrt{19/6}\sqrt{d+1}$. These implications specifically require local spectral support, as in the preceding squarefree work.
+
+\section{Global complementary phases}
+Suppose instead that $(U_M\otimes U_N)\psi=\lambda\psi$. Normalize phases to a common cyclic indexing group, and label local dimensions $a_j=\dim V_j(U_M)$, $b_j=\dim V_j(U_N)$. If $U_N$ has normalized order $L_N$, then $U_M^{L_N}\otimes I$ acts on $\psi$ by a scalar, so its $M$-marginal is supported in one eigenspace of $U_M^{L_N}$. The preceding bounds can therefore be applied to that power whenever it satisfies a cap.
+
+Without this collapse, write $\psi=\sum_j\psi_j$ in $V_j(U_M)\otimes V_{\lambda-j}(U_N)$, and $p_j=\|\psi_j\|^2$. The marginal is block diagonal. Put $r_j=\min(a_j,b_{\lambda-j})$ and $R=\sum_j r_j$. Each block has Schmidt rank at most $r_j$, so
+\[
+ P\ge\sum_{j:r_j>0}\frac{p_j^2}{r_j}\ge\frac{1}{R},\qquad
+ R\ge\left\lceil\frac{MN+1}{M+N}\right\rceil.
+\]
+Here $p_j=0$ if $r_j=0$. This is a necessary capacity constraint on fully entangled states, not an assumption of local eigensupport.
+
+For any subset $S$, let $t_S=\sum_{j\in S}a_j/M$. Cauchy--Schwarz in Hilbert--Schmidt norm against the centered spectral projector gives
+\[
+ |p_S-t_S|\le\sqrt{\frac{M^2-1}{d+1}t_S(1-t_S)}.
+\]
+Indeed $M\|\rho_M-I/M\|_2^2=(M^2-1)/(d+1)$. The corresponding bound on $N$ yields a two-sided discrepancy bound for the matched spectral fractions by the triangle inequality. For the empty complementary sectors $S$ with $b_{\lambda-j}=0$, this implies $(M^2-1)/(d+1)\ge t_S/(1-t_S)$ if $t_S<1$; $t_S=1$ is impossible.
+
+In particular, if $U_N$ is an order-$p$ quadratic shear (up to inactive factors), its spectrum misses $(p-1)/2$ of the $p$ phases. Suppose $U_M$ has an active prime-to-$p$ semisimple order-$p$ product of dimension $A$ (other factors inactive). All nonidentity powers are free of fixed Weyl labels on the active product. Since each active prime power is $\pm1$ mod $p$, $A\equiv\pm1\pmod p$ and Parseval gives balanced multiplicities as above. Use $A$, not the total $M$, in the normalized multiplicity. Since $A\ge2p-1>p+1$ for odd $p$, every set of $(p-1)/2$ phases has weight at least $(p-1)(A-1)/(2pA)$, strictly greater than $(p-1)/(2(p+1))$. Thus the necessary bound is strictly
+\[
+ \frac{M^2-1}{d+1}>\frac{p-1}{p+3}.
+\]
+No stronger empty-sector threshold or general odd-order cyclicity follows from this argument alone.
+
+\section{Verification and credits}
+The proof is analytic for all eligible exponents. The included exact script checks primitive binary quadratic levels, affine residual quadratic counts, companion orbit caps at small and larger prime powers, radical bounds, semisimple counts and the strict sector comparison. These finite tests support the proof rather than replace it. This manuscript revises the original R419 research handoff; the original finite-matrix midpoint rounding is not treated as an interval certificate, and ambiguous scope of small-order conjugacy or implicit inactive factors is removed. Zhu and the dimension-tower literature~\cite{Zhu,DT} supply related Clifford-symmetry and CRT structure. No Lean formalization or external review is claimed.
+\begin{thebibliography}{9}
+\bibitem{CMS} G. Cliff, D. McNeilly, F. Szechtman, Weil representations of symplectic groups over rings, J. London Math. Soc. 62 (2000), 423--436, \url{https://doi.org/10.1112/S0024610700001381}.
+\bibitem{GH} S. Gurevich, R. Hadani, Bounds on certain higher-dimensional exponential sums via the self-reducibility of the Weil representation, \url{https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf}.
+\bibitem{Zhu} H. Zhu, SIC-POVMs and Clifford groups in prime dimensions, \url{https://arxiv.org/abs/1003.3591}.
+\bibitem{DT} M. Appleby et al., Dimension towers of SICs: II. Some constructions, \url{https://doi.org/10.1088/1751-8121/ac6402}.
+\bibitem{W} X. Wang, mixed-order spectral Parseval witnesses and global first-order dual barriers, companion manuscripts, JustSomePaper (2026--2027).
+\end{thebibliography}
+\end{document}

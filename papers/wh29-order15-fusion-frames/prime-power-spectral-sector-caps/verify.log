@@ -1,0 +1,19 @@
+primitive binary forms 3 1 PASS
+primitive binary forms 3 2 PASS
+primitive binary forms 3 3 PASS
+primitive binary forms 5 1 PASS
+primitive binary forms 5 2 PASS
+primitive binary forms 7 1 PASS
+primitive binary forms 11 1 PASS
+residual quadratic/affine forms 3 PASS
+residual quadratic/affine forms 5 PASS
+residual quadratic/affine forms 7 PASS
+residual quadratic/affine forms 11 PASS
+level-zero companion orbit cap 5 2 PASS
+level-zero companion orbit cap 3 3 PASS
+level-zero companion orbit cap 3 4 PASS
+level-zero companion orbit cap 3 5 PASS
+level-zero companion orbit cap 3 6 PASS
+level-zero companion orbit cap 3 7 PASS
+level-zero companion orbit cap 3 8 PASS
+PASS 59914 exact checks

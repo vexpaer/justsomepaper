@@ -194,3 +194,7 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## Global first-order dual barriers (R418)
 
 [PDF](global-first-order-dual-barriers/paper.pdf) · [audit](global-first-order-dual-barriers/AUDIT.md). All 16 nontrivial residual labels in the fixed 17-prime Boolean lattice have strict global first-order witness upper barriers below sqrt(3), without symmetry or Hermiticity restrictions; M=1 admits no witness. Together with the prior primal census, 131,055 + 17 = 131,072 labels classified. Correct torus character twist, independent byte-identical replay and 964 numerical matrix diagnostics; no general SIC cyclicity, existence, or Lean claim. E/89 retained.
+
+## R419 prime-power spectral caps and complementary Schmidt sectors
+
+[PDF](prime-power-spectral-sector-caps/paper.pdf) · [audit](prime-power-spectral-sector-caps/AUDIT.md). Uniform phase-free Clifford spectral fraction ≤7/31 at all eligible prime-power exponents for p-primary orders p≥11, p≥5 k≥2, p=3 k≥3; all critical shallow cases proved via Weyl character blocks. CRT mixed modulus local support and global matched Schmidt capacity/empty-sector bounds, strict (p−1)/(p+3). 59,914 exact supporting checks; no general SIC conjecture solution, Lean or external validation. E/89 retained.

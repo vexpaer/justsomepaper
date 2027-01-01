@@ -37,6 +37,28 @@ open Matrix BigOperators IsotropicZeroErrorSchmidt.KrausChannel
   IsotropicZeroErrorSchmidt.GramFactorCertCore
   IsotropicZeroErrorSchmidt.ExactFiveSixCore
 
+private lemma int_natAbs_cast_real (z : ℤ) : ((z.natAbs : ℕ) : ℝ) = |(z : ℝ)| := by
+  rcases Int.natAbs_eq z with h | h
+  · conv_rhs => rw [h]
+    simp
+  · conv_rhs => rw [h]
+    push_cast
+    rw [abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
+
+private lemma prod_le_prod_of_nonneg {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.prod_insert ha]
+    exact mul_le_mul (h1 a (Finset.mem_insert_self a s))
+      (ih (fun i hi => h0 i (Finset.mem_insert_of_mem hi))
+          (fun i hi => h1 i (Finset.mem_insert_of_mem hi)))
+      (Finset.prod_nonneg fun i hi => h0 i (Finset.mem_insert_of_mem hi))
+      (le_trans (h0 a (Finset.mem_insert_self a s)) (h1 a (Finset.mem_insert_self a s)))
+
 private lemma zmod2_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by decide +revert
 
 private lemma sum_zmod2' {M : Type*} [AddCommMonoid M] (f : ZMod 2 → M) :
@@ -345,7 +367,7 @@ private lemma bitsCount_bitsOfG2 : {k : ℕ} → (u : G2 k) →
         (if u 0 ≠ 0 then 1 else 0) + (suppOfG2 (fun i : Fin k => u i.succ)).card := by
       have himg : suppOfG2 u =
           (if u 0 ≠ 0 then {(0 : Fin (k + 1))} else ∅) ∪
-          (suppOfG2 (fun i : Fin k => u i.succ)).map Fin.succEmb.toEmbedding := by
+          (suppOfG2 (fun i : Fin k => u i.succ)).map (Fin.succEmb k) := by
         ext i
         refine Fin.cases ?_ ?_ i
         · by_cases h0 : u 0 ≠ 0 <;> simp [suppOfG2, h0]
@@ -403,11 +425,13 @@ private lemma checkHetRepAux_sound {n m : ℕ} (Q W_den bDen fl_num rMax : ℕ)
       rw [← hu] at this
       rw [← this, hnotAll]
     simp only [checkHetRepAux, hall, Bool.false_eq_true, ↓reduceIte] at hchk
-    have hwteq : bitsCount (mkIdx (bitsOfG2 u)) = wt := by
-      have := hwt_eq .nil; simp only [bitsCount, add_zero] at this; rwa [hu]
-    have hwt' : wt < n := by rwa [← hwteq]
+    have hwteq : bitsCount (mkIdx .nil) = wt := by
+      simpa [bitsCount] using hwt_eq .nil
+    have hwt' : wt < n := by rwa [hu, hwteq] at hwt
     simp only [hwt', ↓reduceDIte, decide_eq_true_eq] at hchk
-    simpa [evalTree, hu, hwteq] using hchk
+    have hfin : (⟨bitsCount (mkIdx (bitsOfG2 u)), hwt⟩ : Fin n) = ⟨wt, hwt'⟩ :=
+      Fin.ext (by rwa [hu])
+    simpa only [evalTree, hu, hfin] using hchk
   | k + 1, mkIdx, wt, isAllOnes, .node l r, hwt_eq, hall_eq, hchk, u, hnotAll, hwt => by
     simp only [checkHetRepAux, Bool.and_eq_true] at hchk
     rcases zmod2_cases (u 0) with h0 | h0
@@ -693,7 +717,7 @@ theorem proj_point_hasProjMix {n m : ℕ}
           have hc : (((evalTree bNum u * ((Q : ℤ) * (W_den : ℤ)) -
               (bDen : ℤ) * ((fl_num : ℤ) * rsQ ⟨U.card, hUcard⟩ + evalExtra sM extra u)).natAbs : ℕ) : ℝ) ≤
               ((rMax * bDen * W_den : ℕ) : ℝ) := by exact_mod_cast hchk_u
-          rw [Int.cast_natAbs] at hc
+          rw [int_natAbs_cast_real] at hc
           push_cast at hc ⊢
           exact hc
         have hden_pos : (0 : ℝ) < (bDen : ℝ) * (Q : ℝ) * (W_den : ℝ) := by positivity
@@ -703,7 +727,7 @@ theorem proj_point_hasProjMix {n m : ℕ}
             (((evalTree bNum u : ℤ) : ℝ) * ((Q : ℝ) * (W_den : ℝ)) -
               (bDen : ℝ) * ((fl_num : ℝ) * (rsQ ⟨U.card, hUcard⟩ : ℝ) + (evalExtra sM extra u : ℝ))) /
               ((bDen : ℝ) * (Q : ℝ) * (W_den : ℝ)) := by
-          dsimp only [fl]; field_simp [ne_of_gt hb_pos, ne_of_gt hQ_pos, ne_of_gt hW_pos]; ring
+          dsimp only [fl]; field_simp [ne_of_gt hb_pos, ne_of_gt hQ_pos, ne_of_gt hW_pos]
         rw [heq, abs_div, abs_of_pos hden_pos, div_le_div_iff₀ hden_pos hQ_pos]
         nlinarith
       have h2 : |fl * ((rsQ ⟨U.card, hUcard⟩ : ℝ) / (Q : ℝ)) - baseMom U| ≤
@@ -744,7 +768,7 @@ theorem proj_point_hasProjMix {n m : ℕ}
               rw [hfac, abs_mul, abs_div, abs_of_pos hW_pos]
               have happrox := scaledM_approx Q hQ_pos_nat (M k) (hD_pos k) (permG2 σ u)
               rw [← hsM k, abs_sub_comm] at happrox
-              have hvabs : |(v : ℝ)| = (v.natAbs : ℝ) := by exact_mod_cast (Int.cast_natAbs v).symm
+              have hvabs : |(v : ℝ)| = (v.natAbs : ℝ) := (int_natAbs_cast_real v).symm
               rw [hvabs]
               calc (v.natAbs : ℝ) / (W_den : ℝ) * _
                   ≤ (v.natAbs : ℝ) / (W_den : ℝ) * (1 / (Q : ℝ)) :=
@@ -827,7 +851,7 @@ theorem proj_point_hasProjMix {n m : ℕ}
       exact div_le_div_of_nonneg_right (by exact_mod_cast horbMin p.1) (le_of_lt hfac_pos)
     have hextra_ge : -((negSum : ℝ) / (W_den : ℝ)) ≤
         (extra.map (fun e => if (e.1, e.2.1) = p then (e.2.2 : ℝ) else 0)).sum / (W_den : ℝ) := by
-      rw [neg_div]
+      rw [← neg_div]
       apply div_le_div_of_nonneg_right _ (le_of_lt hW_pos)
       rw [← hNeg]
       exact list_neg_bound extra p
@@ -879,8 +903,11 @@ theorem proj_point_hasProjMix {n m : ℕ}
     simp_rw [hwalsh_k p.1, ← Finset.sum_div]
     let eInd : Finset (Fin n) ≃ G2 n :=
       { toFun := indVec, invFun := suppOfG2, left_inv := suppOfG2_indVec, right_inv := indVec_suppOfG2 }
-    rw [Fintype.sum_equiv eInd _ (fun u => ((evalTree (M p.1) u : ℤ) : ℝ)) (fun _ => rfl),
-      ← sumTree_eq (M p.1)]
+    have hsum_e : ∑ V : Finset (Fin n), ((evalTree (M p.1) (indVec V) : ℤ) : ℝ) =
+        ∑ u : G2 n, ((evalTree (M p.1) u : ℤ) : ℝ) :=
+      Fintype.sum_equiv eInd (fun V => ((evalTree (M p.1) (indVec V) : ℤ) : ℝ))
+        (fun u => ((evalTree (M p.1) u : ℤ) : ℝ)) (fun _ => rfl)
+    rw [hsum_e, ← sumTree_eq (M p.1)]
     have h5 : (sumTree (M p.1) : ℝ) = 5 * ((evalTree (M p.1) 0 : ℤ) : ℝ) := by
       exact_mod_cast hBellSum p.1
     rw [h5, mul_div_cancel_right₀ _ hM_ne]
@@ -918,23 +945,30 @@ theorem proj_point_hasProjMix {n m : ℕ}
       ((extra.map (fun e => if (e.1, e.2.1) = p then (e.2.2 : ℝ) else 0)).sum / (W_den : ℝ)) *
         gramWalshMoment (XPair p * (XPair p)ᵀ) U) =
       extraMom U := by
-    dsimp only [extraMom]
-    induction extra with
-    | nil => simp
-    | cons hd tl ih =>
-      rcases hd with ⟨k, σ, v⟩
-      simp only [List.map_cons, List.sum_cons, add_div, add_mul, Finset.sum_add_distrib, ih]
-      congr 1
-      have hsingle : ∀ p : Fin m × Equiv.Perm (Fin n),
-          ((if (k, σ) = p then (v : ℝ) else 0) / (W_den : ℝ)) *
-            gramWalshMoment (XPair p * (XPair p)ᵀ) U =
-          if (k, σ) = p then ((v : ℝ) / (W_den : ℝ)) *
-            gramWalshMoment (XPair (k, σ) * (XPair (k, σ))ᵀ) U else 0 := fun p => by
-        split_ifs with h
-        · rw [h]
-        · simp
-      rw [Finset.sum_congr rfl (fun p _ => hsingle p), Finset.sum_ite_eq]
-      simp [XPair]
+    have hgen : ∀ L : List (Fin m × Equiv.Perm (Fin n) × ℤ),
+        (∑ p : Fin m × Equiv.Perm (Fin n),
+          ((L.map (fun e => if (e.1, e.2.1) = p then (e.2.2 : ℝ) else 0)).sum / (W_den : ℝ)) *
+            gramWalshMoment (XPair p * (XPair p)ᵀ) U) =
+        (L.map (fun e => ((e.2.2 : ℝ) / (W_den : ℝ)) *
+          gramWalshMoment (permFactor e.2.1 (Y e.1) * (permFactor e.2.1 (Y e.1))ᵀ) U)).sum := by
+      intro L
+      induction L with
+      | nil => simp
+      | cons hd tl ih =>
+        rcases hd with ⟨k, σ, v⟩
+        simp only [List.map_cons, List.sum_cons, add_div, add_mul, Finset.sum_add_distrib, ih]
+        congr 1
+        have hsingle : ∀ p : Fin m × Equiv.Perm (Fin n),
+            ((if (k, σ) = p then (v : ℝ) else 0) / (W_den : ℝ)) *
+              gramWalshMoment (XPair p * (XPair p)ᵀ) U =
+            if (k, σ) = p then ((v : ℝ) / (W_den : ℝ)) *
+              gramWalshMoment (XPair (k, σ) * (XPair (k, σ))ᵀ) U else 0 := fun p => by
+          split_ifs with h
+          · rw [h]
+          · simp
+        rw [Finset.sum_congr rfl (fun p _ => hsingle p), Finset.sum_ite_eq]
+        simp [XPair]
+    exact hgen extra
   have hpart3 : (∑ p : Fin m × Equiv.Perm (Fin n),
       (∑ j : G2 n, if j ≠ allOnes n ∧ (evalTree pivK j, evalTree pivP j) = p then δ j else 0) *
         gramWalshMoment (XPair p * (XPair p)ᵀ) U) =
@@ -987,7 +1021,7 @@ lemma B2_nonneg (j : Fin 3) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : 0 ≤ B2
   fin_cases j <;> simp only [B2] <;> nlinarith
 
 /-- Univariate degree-2 Bernstein coefficients for `x^u * (1 + x)^h` on `x(t) = a + (b - a) * t`. -/
-def uniCoeff (lo hi : ℝ) (u h : Bool) (j : Fin 3) : ℝ :=
+noncomputable def uniCoeff (lo hi : ℝ) (u h : Bool) (j : Fin 3) : ℝ :=
   let a := 2 * lo - 1
   let b := 2 * hi - 1
   match u, h, j with
@@ -1023,7 +1057,10 @@ lemma uniCoeffInt_eq (loN hiN den : ℤ) (hden : (den : ℝ) ≠ 0) (u h : Bool)
     (uniCoeffInt loN hiN den u h j : ℝ) =
       2 * (den : ℝ) ^ 2 * uniCoeff ((loN : ℝ) / (den : ℝ)) ((hiN : ℝ) / (den : ℝ)) u h j := by
   cases u <;> cases h <;> fin_cases j <;>
-    (simp only [uniCoeffInt, uniCoeff]; push_cast; field_simp [hden]; ring)
+    simp only [uniCoeffInt, uniCoeff] <;>
+    push_cast <;>
+    field_simp [hden] <;>
+    ring
 
 lemma uniCoeff_01_pos {lo hi : ℝ} (hlo : (1 / 4 : ℝ) < lo) (hlt : lo < hi) (j : Fin 3) :
     0 < uniCoeff lo hi false true j := by
@@ -1038,7 +1075,7 @@ lemma bernstein_uni_id (lo hi t : ℝ) (u h : Bool) :
 
 /-- Tensor-Bernstein rational Walsh target vector for label `js : Fin d → Fin 3`
 (site `0` is the distinguished copy; sites `1..d` correspond to `js 0 .. js (d-1)`). -/
-def bTarget {d : ℕ} (lo hi : ℝ) (js : Fin d → Fin 3) (u : G2 (d + 1)) : ℝ :=
+noncomputable def bTarget {d : ℕ} (lo hi : ℝ) (js : Fin d → Fin 3) (u : G2 (d + 1)) : ℝ :=
   let D := ∏ i : Fin d, uniCoeff lo hi false true (js i)
   let a := ∏ i : Fin d, uniCoeff lo hi (decide (u i.succ ≠ 0)) true (js i)
   let b := ∏ i : Fin d, uniCoeff lo hi (decide (u i.succ ≠ 0)) false (js i)
@@ -1118,8 +1155,7 @@ lemma bTarget_eq_bTargetTree {d : ℕ} (loN hiN den : ℤ) (hden : 0 < den)
   · simp only [hu0, ↓reduceIte]
     rw [hprod_scale (fun i => decide (u i.succ ≠ 0)) true]
     rw [mul_div_mul_left _ _ hc_ne]
-  · simp only [hu0, ↓reduceIte]
-    push_cast
+  · simp only [hu0, ↓reduceIte, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
     rw [hprod_scale (fun i => decide (u i.succ ≠ 0)) false,
       hprod_scale (fun i => decide (u i.succ ≠ 0)) true]
     have hnum : 5 * ((2 * (den : ℝ) ^ 2) ^ d *
@@ -1231,7 +1267,7 @@ theorem bernstein_full_box_surface_isSchmidtNumberLe_five {d : ℕ}
           ∏ i : Fin d, (B2 (js i) (t i) * uniCoeff lo hi (decide (u i.succ ≠ 0)) h (js i)) :=
         fun js => (Finset.prod_mul_distrib).symm
       simp_rw [hmerge]
-      rw [← Fintype.prod_sum]
+      rw [← Fintype.prod_sum (fun i j => B2 j (t i) * uniCoeff lo hi (decide (u i.succ ≠ 0)) h j)]
       refine Finset.prod_congr rfl fun i _ => ?_
       rw [bernstein_uni_id lo hi (t i) (decide (u i.succ ≠ 0)) h]
       dsimp only
@@ -1242,7 +1278,7 @@ theorem bernstein_full_box_surface_isSchmidtNumberLe_five {d : ℕ}
     have htail_prod : (∏ i : Fin d, (if u i.succ ≠ 0 then 2 * F i.succ - 1 else 1)) =
         ∏ i ∈ (suppOfG2 u).erase 0, (2 * F i - 1) := by
       have hsub : (suppOfG2 u).erase 0 =
-          (Finset.univ.filter fun i : Fin d => u i.succ ≠ 0).map Fin.succEmb.toEmbedding := by
+          (Finset.univ.filter fun i : Fin d => u i.succ ≠ 0).map (Fin.succEmb d) := by
         ext i
         refine Fin.cases ?_ ?_ i
         · simp
@@ -1322,12 +1358,12 @@ theorem fullHetBox_theorem {d : ℕ}
       have hc : (2 * lo) ^ d = ∏ _i : Fin d, (2 * lo) := by
         simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       rw [hc]
-      exact Finset.prod_le_prod (fun _ _ => by linarith) (fun i _ => by linarith [(hBox i).1])
+      exact prod_le_prod_of_nonneg Finset.univ _ _ (fun _ _ => by linarith) (fun i _ => by linarith [(hBox i).1])
     have hRest_hi : ∏ i : Fin d, (2 * F i.succ) ≤ (2 * hi) ^ d := by
       have hc : (2 * hi) ^ d = ∏ _i : Fin d, (2 * hi) := by
         simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       rw [hc]
-      exact Finset.prod_le_prod (fun i _ => by linarith [(hBox i).1]) (fun i _ => by linarith [(hBox i).2])
+      exact prod_le_prod_of_nonneg Finset.univ _ _ (fun i _ => by linarith [(hBox i).1]) (fun i _ => by linarith [(hBox i).2])
     have hRest_pos : 0 < ∏ i : Fin d, (2 * F i.succ) :=
       Finset.prod_pos fun i _ => by linarith [(hBox i).1]
     have hlo_d_pos : 0 < (2 * lo) ^ d := pow_pos (by linarith) d
@@ -1363,7 +1399,7 @@ theorem fullHetBox_theorem {d : ℕ}
         have hlb' : ∏ i : Fin (d + 1), max (1 : ℝ) (2 * F i) ≤ 5 := by simpa using hlb
         have hprod_le : ∏ i : Fin (d + 1), (2 * F i) ≤ 5 := by
           have hle : ∏ i : Fin (d + 1), (2 * F i) ≤ ∏ i : Fin (d + 1), max (1 : ℝ) (2 * F i) :=
-            Finset.prod_le_prod (fun i _ => by linarith [(hF01 i).1])
+            prod_le_prod_of_nonneg Finset.univ _ _ (fun i _ => by linarith [(hF01 i).1])
               (fun i _ => le_max_right 1 (2 * F i))
           linarith
         rw [Fin.prod_univ_succ] at hprod_le
@@ -1378,7 +1414,7 @@ theorem fullHetBox_theorem {d : ℕ}
           rw [Fin.prod_univ_succ]
           have hrest : ∏ i : Fin d, (2 * F' i.succ) = ∏ i : Fin d, (2 * F i.succ) :=
             Finset.prod_congr rfl fun i _ => by
-              simp [F', Function.update_of_ne (Fin.succ_ne_zero i)]
+              simp [F']
           rw [hrest]
           simp only [F', Function.update_self, F0']
           field_simp [ne_of_gt hRest_pos]
@@ -1397,7 +1433,7 @@ theorem fullHetBox_theorem {d : ℕ}
       (fun _ => le_rfl) F hF01).1 4 h4
     have hlb' : ∏ i : Fin (d + 1), max (1 : ℝ) (2 * F i) ≤ 4 := by simpa using hlb
     have hle : ∏ i : Fin (d + 1), (2 * F i) ≤ ∏ i : Fin (d + 1), max (1 : ℝ) (2 * F i) :=
-      Finset.prod_le_prod (fun i _ => by linarith [(hF01 i).1])
+      prod_le_prod_of_nonneg Finset.univ _ _ (fun i _ => by linarith [(hF01 i).1])
         (fun i _ => le_max_right 1 (2 * F i))
     linarith
   have hBoxFull : ∀ F : Fin (d + 1) → ℝ,
@@ -1411,7 +1447,7 @@ theorem fullHetBox_theorem {d : ℕ}
         simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       have hge : (2 * lo) ^ (d + 1) ≤ ∏ i : Fin (d + 1), (2 * F i) := by
         rw [hconst]
-        exact Finset.prod_le_prod (fun _ _ => by linarith) (fun i _ => by linarith [(hF i).1])
+        exact prod_le_prod_of_nonneg Finset.univ _ _ (fun _ _ => by linarith) (fun i _ => by linarith [(hF i).1])
       linarith
     have hM := hMain F (fun i => hF i.succ) (by linarith [(hF 0).1]) (by linarith [(hF 0).2])
     constructor
@@ -1432,6 +1468,17 @@ theorem fullHetBox_theorem {d : ℕ}
         pow_le_pow_left₀ (by linarith) (by linarith) (d + 1)
       linarith
     have hq_hi : q_n < hi - rad := by
+      have hhi_rad_nn : 0 ≤ hi - rad := by
+        by_contra hneg; push Not at hneg
+        have h1 : 2 * (2 * lo) ≤ 2 * (lo + rad) := by linarith
+        have h2 : (2 * (2 * lo)) ^ (d + 1) ≤ (2 * (lo + rad)) ^ (d + 1) :=
+          pow_le_pow_left₀ (by linarith) h1 (d + 1)
+        have h3 : (2 : ℝ) ^ (d + 1) ≥ 2 := by
+          have : (2 : ℝ) ^ 1 ≤ (2 : ℝ) ^ (d + 1) :=
+            pow_le_pow_right₀ (by norm_num) (Nat.succ_pos d)
+          simpa using this
+        have h4 : (2 * (2 * lo)) ^ (d + 1) = (2 : ℝ) ^ (d + 1) * (2 * lo) ^ (d + 1) := mul_pow _ _ _
+        nlinarith
       by_contra hge; push Not at hge
       have h1 : (2 * (hi - rad)) ^ (d + 1) ≤ (2 * q_n) ^ (d + 1) :=
         pow_le_pow_left₀ (by linarith) (by linarith) (d + 1)

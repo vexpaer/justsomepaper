@@ -39,9 +39,11 @@ open Matrix BigOperators IsotropicZeroErrorSchmidt.KrausChannel
 
 private lemma int_natAbs_cast_real (z : ℤ) : ((z.natAbs : ℕ) : ℝ) = |(z : ℝ)| := by
   rcases Int.natAbs_eq z with h | h
-  · have hR : (z : ℝ) = (z.natAbs : ℝ) := by exact_mod_cast h
+  · have hR : (z : ℝ) = (z.natAbs : ℝ) := by
+      simpa using congrArg (fun k : ℤ => (k : ℝ)) h
     rw [hR, abs_of_nonneg (Nat.cast_nonneg _)]
-  · have hR : (z : ℝ) = -(z.natAbs : ℝ) := by exact_mod_cast h
+  · have hR : (z : ℝ) = -(z.natAbs : ℝ) := by
+      simpa using congrArg (fun k : ℤ => (k : ℝ)) h
     rw [hR, abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
 
 private lemma prod_le_prod_of_nonneg {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
@@ -430,7 +432,6 @@ private lemma checkHetRepAux_sound {n m : ℕ} (Q W_den bDen fl_num rMax : ℕ)
     simp only [hwt', ↓reduceDIte, decide_eq_true_eq] at hchk
     have hfin : (⟨bitsCount (mkIdx (bitsOfG2 u)), hwt⟩ : Fin n) = ⟨wt, hwt'⟩ :=
       Fin.ext (by dsimp only; rw [hu]; exact hwteq)
-    dsimp only
     rw [hfin]
     simpa only [evalTree, hu] using hchk
   | k + 1, mkIdx, wt, isAllOnes, .node l r, hwt_eq, hall_eq, hchk, u, hnotAll, hwt => by
@@ -1058,8 +1059,8 @@ lemma uniCoeffInt_eq (loN hiN den : ℤ) (hden : (den : ℝ) ≠ 0) (u h : Bool)
     (uniCoeffInt loN hiN den u h j : ℝ) =
       2 * (den : ℝ) ^ 2 * uniCoeff ((loN : ℝ) / (den : ℝ)) ((hiN : ℝ) / (den : ℝ)) u h j := by
   cases u <;> cases h <;> fin_cases j <;>
-    (simp only [uniCoeffInt, uniCoeff]; push_cast; field_simp [hden]) <;>
-    ring
+    (simp only [uniCoeffInt, uniCoeff]; push_cast; field_simp [hden])
+  ring
 
 lemma uniCoeff_01_pos {lo hi : ℝ} (hlo : (1 / 4 : ℝ) < lo) (hlt : lo < hi) (j : Fin 3) :
     0 < uniCoeff lo hi false true j := by

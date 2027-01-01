@@ -115,13 +115,13 @@ theorem whChannel_two_bellPair :
     by_cases h : a 0 = a 1 <;> simp [h]
   simp only [hprod, hstar_ite]
   by_cases hac : a 0 = c 0 ∧ a 1 = c 1
-  · rw [if_pos hac, if_pos hac]
+  · rw [if_pos hac]
     by_cases hc : c 0 = c 1
     · by_cases ha : a 0 = a 1
       · rw [if_pos ⟨hc, ha⟩, if_pos hc, if_pos ha, hsq]; norm_num
       · rw [if_neg (fun h => ha h.2), if_pos hc, if_neg ha]; ring
     · rw [if_neg (fun h => hc h.1), if_neg hc]; ring
-  · rw [if_neg hac, if_neg hac]
+  · rw [if_neg hac]
     by_cases hc : c 0 = c 1
     · by_cases ha : a 0 = a 1
       · rw [if_pos ⟨hc, ha⟩, if_pos hc, if_pos ha, hsq]; norm_num

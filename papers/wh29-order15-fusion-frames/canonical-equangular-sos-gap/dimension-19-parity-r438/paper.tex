@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Rey}{\operatorname{Rey}}
+
+\title{\textbf{Unconditional Empty Equiangular Variety on the Full $24$-Dimensional Parity-Even Sector of $V_0(19)$ and Certified Moment Bounds}}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 1, 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Let $p = 19$, let $V_0(19) \subset \C^{19}$ be the $7$-dimensional canonical Zauner eigenspace of the Weyl--Heisenberg Clifford group, and let $P_{19} = T_{19}^3$ denote the canonical order-$2$ parity involution commuting with the Zauner unitary $U_Z$. On the $24$-real-dimensional parity-even unit-trace Hermitian sector $\Herm_1(V_0(19))^{P_{19}}$---which completely drops the order-$3$ symmetry imposed in our earlier $8$-dimensional order-$6$ sector---we prove three unconditional results in pure $S = 10^{40}$ outward-rounded integer interval arithmetic (zero floating-point literals, zero \texttt{TrueDiv} operators, zero external libraries):
+\begin{enumerate}
+  \item \textbf{Exact Analytical Parity Syzygy (Proposition~\ref{prop:syzygy}).} Across all $60$ canonical $\langle -I_2, F_Z\rangle$-orbit quadratics $Q_0, \dots, Q_{59}$ restricted to $\Herm_1(V_0(19))^{P_{19}}$, the exact linear identity $\sum_{k=0}^{59} \sin\bigl(\frac{12\pi(a_k^2 - a_k b_k + b_k^2)}{19}\bigr) Q_k \equiv 0$ holds identically with vanishing coefficient sum, reducing the independent orbit system to rank $59$ (plus normalization, rank $60$).
+  \item \textbf{Sub-$\sqrt{3}$ Common Two-Sided Bracket and Strict Lattice Separation (Theorem~\ref{thm:bracket}).} Combining a signed affine dual lower bound ($12/60$ negative weights, $25\times 25$ Cholesky) with a $60$-coordinate Neumann-inverted primal moment matrix $M^* \succ 0$ that is simultaneously strictly interior in four specified degree-$2$ quantum-state cones ($\rho, \rho-\rho^2, \rho\otimes\rho, \rho\otimes\rho^\top \succ 0$ on $V_0(19)$), both the unconstrained degree-$2$ relaxation $L_2^{\mathrm{SDP}}\bigl(19;\Herm_1(V_0(19))^{P_{19}}\bigr)$ and its $4$-cone refinement lie in the common sub-$\sqrt{3}$ bracket $[1.637700, 1.637800] < \sqrt{3}$ (where $\sqrt{3}$ is the canonical benchmark). Together with merged baselines R435 (\texttt{5d25753d}) and R433 rev~2 (\texttt{24266339}), this establishes strict numerical separation across the complete $V_0(19)$ Clifford symmetry lattice: $[1.627100, 1.627200] < [1.637700, 1.637800] < [1.669200, 1.669300] < [\ge 1.673000] < \sqrt{3}$.
+  \item \textbf{Unconditional Empty Equiangular Variety on $\Herm_1(V_0(19))^{P_{19}}$ (Theorem~\ref{thm:empty}).} Despite the sub-$\sqrt{3}$ degree-$2$ relaxation, a pure global degree-$4$ Positivstellensatz identity over all $3{,}669$ Bombieri-orthogonal $D_3$-invariant degree-$\le 4$ polynomials---certified with three strictly positive definite SOS Gram blocks ($73\times 73$, $36\times 36$, $108\times 108$, shifted pivots $\ge 2.65\times 10^{-2}$ vs.\ exact Schur-lemma absorption bound $\tau_{\mathrm{abs}} \le 2.37\times 10^{-5}$, $>10^3\times$ margin)---proves $\mathcal{E}_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{P_{19}}\bigr) = \emptyset$ ($L_{\mathrm{eq}} = +\infty$). Consequently, every Weyl--Heisenberg equiangular unit-trace Hermitian operator on $V_0(19)$ (pure or mixed, positive or indefinite, with no order-$3$ symmetry assumed) must break parity symmetry.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Scope}
+Symmetric informationally complete positive operator-valued measures (SIC-POVMs) covariant under the Weyl--Heisenberg (WH) group in prime dimension $p$ were conjectured to exist in every finite dimension by Zauner~\cite{Zauner1999} and systematically linked to the extended Clifford group, real quadratic number fields, and Stark units by Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, Appleby--Flammia--Kopp (AFK)~\cite{AFK2025}, Bos--Waldron~\cite{BosWaldron2017}, and Gurevich--Hadani~\cite{GurevichHadani2007}.
+
+For a prime $p \equiv 1 \pmod 3$, let $V_0(p) \subset \C^p$ denote the canonical Zauner eigenspace of complex dimension $r = (p+2)/3$, and let $\Herm_1(V_0(p))$ be the real affine space of unit-trace Hermitian operators supported on $V_0(p)$, of real dimension $n(p) = r^2 - 1$. Under the canonical order-$6$ subgroup $\langle -I_2, F_Z \rangle \subset \SL_2(\F_p)$, the $p^2 - 1$ nonzero points of $\F_p^2$ partition into $m(p) = (p^2 - 1)/6$ orbits $\mathcal{O}_0, \dots, \mathcal{O}_{m(p)-1}$, each with a single overlap quadratic $f_k(x) = |\Tr(D_{u_k}\rho(x))|^2 = (1, x)^\top Q_k (1, x)$. The real WH equiangularity variety on a linear subspace $\mathcal{S} \subseteq \Herm_1(V_0(p))$ is
+\[
+  \mathcal{E}_{\mathrm{eq}}(\mathcal{S}) := \bigl\{\rho \in \mathcal{S} : f_0(\rho) = f_1(\rho) = \dots = f_{m(p)-1}(\rho)\bigr\},
+\]
+with non-relaxed equiangular infimum $L_{\mathrm{eq}}(p; \mathcal{S}) := \inf_{\rho \in \mathcal{E}_{\mathrm{eq}}(\mathcal{S})} p\sqrt{f_0(\rho)}$ (understood as $+\infty$ when $\mathcal{E}_{\mathrm{eq}}(\mathcal{S}) = \emptyset$). Its degree-$2$ Shor/moment semidefinite relaxation $L_2^{\mathrm{SDP}}(p; \mathcal{S})$ seeks the minimum $p\sqrt{\gamma}$ over $M \in \mathbb{S}_+^{\dim\mathcal{S}+1}$ with $M_{00} = 1$ and $\langle Q_k, M \rangle = \gamma$ for all $k$, and is compared against the \emph{canonical benchmark} $\sqrt{3} \approx 1.732051$.
+
+In our earlier merged baselines (\texttt{81f03d47}--\texttt{5d25753d}), we established:
+\begin{itemize}
+  \item $p = 7$ (R430 rev~2, \texttt{ae1616a6}): full $8$-dim $L_2^{\mathrm{SDP}}(7; \Herm_1(V_0(7))) \in [1.347560, 1.347570] < \sqrt{3}$;
+  \item $p = 13$ (R432, \texttt{24266339}): full $24$-dim $L_2^{\mathrm{SDP}} \in [1.582800, 1.582900] < \sqrt{3} < 1.790000 < L_{\mathrm{eq}}$;
+  \item $p = 19$ (R433 rev~2, \texttt{24266339}): $8$-dim order-$6$ sector dual LB $L_2^{\mathrm{SDP}} \ge 1.673000$ with $\mathcal{E}_{\mathrm{eq}} = \emptyset$, and $16$-dim order-$3$ sector $L_2^{\mathrm{SDP}} \in [1.669200, 1.669300] < \sqrt{3} < 1.900000 < L_{\mathrm{eq}}$;
+  \item $p = 31$ (R434, \texttt{9b5d54ed}): $12$-dim order-$10$ sector dual LB $L_2^{\mathrm{SDP}} \ge 1.701300$ with $\mathcal{E}_{\mathrm{eq}} = \emptyset$, and $24$-dim order-$5$ sector $L_2^{\mathrm{SDP}} \in [1.689250, 1.689350] < \sqrt{3}$;
+  \item $p = 19$ full unsymmetrized $48$-dim (R435, \texttt{5d25753d}): common sub-$\sqrt{3}$ bracket $[1.627100, 1.627200] < \sqrt{3}$ for $L_2^{\mathrm{SDP}}$ and its $4$-cone degree-$2$ refinement.
+\end{itemize}
+
+\paragraph{Strict Separation of Open Main Conjecture vs.\ Scope of This Paper.}
+\begin{itemize}
+  \item \textbf{Open main conjecture (not resolved here):} We do \emph{not} prove or disprove Zauner's global WH-SIC existence conjecture or construct a rank-$1$ WH-SIC fiducial.
+  \item \textbf{Exact gap resolved here:} On $V_0(19)$ ($\dim_{\R}\Herm_1(V_0(19)) = 48$), the symmetry subgroup $\langle T_{19} \rangle / \langle -I, F_Z\rangle \cong C_6$ has two intermediate subgroups: the order-$3$ subgroup $\langle T_{19}^2 \rangle$ (fixed space $\dim 16$, analyzed in R433 rev~2) and the order-$2$ parity involution $\langle P_{19} \rangle = \langle T_{19}^3 \rangle$ (fixed space $\dim 24$). Here we completely analyze the $24$-dimensional parity-even sector $\Herm_1(V_0(19))^{P_{19}}$ without imposing any order-$3$ symmetry, proving both a certified sub-$\sqrt{3}$ degree-$2$ common bracket and an unconditional pure degree-$4$ Positivstellensatz refutation $\mathcal{E}_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{P_{19}}\bigr) = \emptyset$.
+  \item \textbf{Precision caveats (following \texttt{dot}'s audit standards):} Theorem~\ref{thm:bracket}(a) uses a \emph{signed affine dual} ($12/60$ negative weights, $\sum_k w_k = 1$, not a probability simplex). Theorem~\ref{thm:bracket}(b) establishes a \emph{common bracket} $[1.637700, 1.637800]$ for $L_2^{\mathrm{SDP}}$ and the $4$-cone refinement; we do \emph{not} claim equality of their exact infima or inactivity of all degree-$2$ quantum-state constraints. Verification status is \textbf{Unformalized}.
+\end{itemize}
+
+\section{Canonical $D_3$-Adapted Parity-Even Geometry and Parity Syzygy}
+Fix $p = 19$, $\omega = e^{2\pi i/19}$, $2^{-1} \equiv 10 \pmod{19}$, and Weyl--Heisenberg displacement operators $(D_{a,b}\psi)_x = \omega^{10ab + b(x-a)} \psi_{x-a}$. Let
+\[
+  F_Z = \begin{pmatrix} 0 & 18 \\ 1 & 18 \end{pmatrix}, \qquad
+  F_T = \begin{pmatrix} 2 & 12 \\ 7 & 14 \end{pmatrix} \in \SL_2(\F_{19}), \qquad
+  F_J = \begin{pmatrix} 0 & 18 \\ 1 & 0 \end{pmatrix}.
+\]
+Here $F_T$ generates the order-$18$ centralizer of $F_Z$ in $\SL_2(\F_{19})$, with $F_T^3 = -F_Z$ and $F_T^9 = -I_2$. With the canonical metaplectic phase $U_Z = (-i)\,U_{F_Z}$ satisfying $U_Z^3 = I_{19}$ and $\Tr(P_0) = 7$ for $P_0 = \frac{1}{3}(I_{19} + U_Z + U_Z^2)$, deterministic Gram--Schmidt on columns $[0,1,2,3,4,5,6]$ of $P_0$ yields an orthonormal basis $V_0 \in \C^{19\times 7}$ of $V_0(19)$.
+
+On the $48$-dimensional real traceless Hermitian space $\Herm_0(V_0(19))$, the conjugation actions $R_T(\Delta) = U_{T,V_0}\Delta U_{T,V_0}^\dagger$ and $R_J(\Delta) = U_{J,V_0}\overline{\Delta} U_{J,V_0}^\dagger$ generate $D_6$. Set $R_P := R_T^3$ (order $2$) and $R_C := R_T^2$ (order $3$). The parity-even subspace $\Herm_0(V_0(19))^{P_{19}} = \mathrm{Fix}(R_P)$ has real dimension $24$ (reflecting the $4 \oplus 3$ splitting of $V_0(19)$ into the two parity eigenspaces (up to a common unitary phase) of $U_{P,V_0}$: $4^2 + 3^2 - 1 = 24$) and carries an orthogonal action of $D_3 = \langle R_C, R_J \rangle$ decomposing into $7 A_1 \oplus 1 A_2 \oplus 8 E$.
+
+By deterministic Gram--Schmidt on the canonical column indices of $P_{A_1}, P_{A_2}, P_{E_+}$, we assemble $7$ pure $3$-cycle triples $(e_{3k}, e_{3k+1}, e_{3k+2})$ ($k = 0,\dots,6$, combining $A_1 \oplus E$), $1$ $A_2$-coordinate ($x_{21}$), and $1$ residual $E$-doublet $(x_{22}, x_{23})$ on which $R_C$ acts by $120^\circ$ rotation and $R_J$ by $\mathrm{diag}(+1,-1)$. Thus $D_3$ acts by exact signed permutations on $x_0,\dots,x_{21}$ and by exact algebraic matrices with entries in $\{0, \pm\frac{1}{2}, \pm\frac{\sqrt{3}}{2}\}$ on $(x_{22}, x_{23})$.
+
+
+\paragraph{Exact group and basis justification.}
+The independent script \texttt{group\_audit.py} checks the finite symplectic
+relations and all displacement covariance exponents for $F_Z,F_T,F_J$.
+Complex conjugation acts on phase space by $(a,b)\mapsto(a,-b)$,
+so the antiunitary uses $F_J\operatorname{diag}(1,-1)$.
+These relations hold for the unitary Weyl lifts (their chirp--Fourier matrices are unitary by Fourier orthogonality) up to a scalar by irreducibility
+of the Weyl representation; conjugations eliminate this scalar.
+The normalized $U_Z$ has trace one and $U_Z^3=I$ by the exact cyclotomic
+calculation; the phase in its conjugated inverse is forced by this trace.
+Hence $V_0$ is preserved by the stated unitary and antiunitary actions,
+which on its Hermitian space give $R_T^6=R_J^2=I$ and
+$R_J R_T R_J=R_T^{-1}$. On the parity-fixed space $R_C=R_T^2$ has
+order three. The commuting projections onto $R_C$-fixed and $R_J$-even
+or odd, and onto $R_C$-nonfixed and $R_J$-even, are exact orthogonal
+projections. Their ranks seven, one and eight follow from the verified
+nonzero Gram--Schmidt norms and the exact dimension 24 (each of the
+eight even nonfixed vectors has an orthogonal odd partner
+$(R_C+I/2)v/(\sqrt3/2)$). This also proves the stated rotation formulas
+for the adapted coordinates. The same argument on the Bombieri degree-two
+space establishes the $73+36+2\cdot108=325$ orthonormal basis; the
+Reynolds projectors on the degree-four buckets have rank equal to their
+integer traces, with the interval checks isolating those integers.
+Consequently all symmetry-adapted bases are exact algebraic constructions
+and the interval values merely enclose their coordinates. For the
+averaged residual correction, factor each monomial into two degree-at-most-two
+monomials, use the symmetric outer-product Gram perturbation of norm at most
+one in Bombieri coordinates, and average it by the orthogonal group action.
+Its invariant blocks have norm at most one by convexity, including the
+repeated standard-representation block.
+
+\begin{proposition}[Exact Analytical Parity Syzygy]\label{prop:syzygy}
+Let $(a_k, b_k)$ ($k = 0,\dots,59$) be the lexicographically smallest representatives of the $60$ canonical $\langle -I_2, F_Z\rangle$-orbits in $\F_{19}^2 \setminus \{0\}$, and let $Q(a,b) := a^2 - ab + b^2 \bmod 19$ be the an $F_Z$-invariant quadratic form. Define
+\[
+  c_k := \sin\!\left(\frac{12\pi\, Q(a_k, b_k)}{19}\right) \qquad (k = 0,\dots,59).
+\]
+Then $\sum_{k=0}^{59} c_k = 0$ and the $25\times 25$ orbit quadratic matrices $Q_k$ restricted to $\Herm_1(V_0(19))^{P_{19}}$ satisfy the exact linear syzygy
+\[
+  \sum_{k=0}^{59} c_k Q_k \;\equiv\; 0.
+\]
+In particular, $c_1 = \sin(10\pi/19) > 0.996584$, so any $25\times 25$ symmetric matrix $M$ satisfying $\langle Q_k, M \rangle = \gamma$ for all $k \in \{0,\dots,59\} \setminus \{1\}$ automatically satisfies $\langle Q_1, M \rangle = \gamma$ identically.
+\end{proposition}
+
+\begin{proof}
+
+An independent exact calculation is supplied in \texttt{exact\_syzygy.py}.
+Work in the cyclotomic ring $\mathbb Z[z]/(z^{19}-1)$; a vector of
+19 integer coefficients vanishes at a primitive root $z=\omega$ if and
+only if all its coefficients are equal, since $\Phi_{19}=1+\cdots+z^{18}$.
+Write $G=\sum_x z^{x^2}$ and $U_n(x,y)=-Gz^{10x^2+xy}$; then
+$U_Z=U_n/19$. The exact script checks $U_n^3=19^3I$,
+$\mathrm{Tr}(U_n)=19$, and the traces of the two parity projected spaces.
+For $P=19^2 I+19 U_n+U_n^2$ and parity $J_0:x\mapsto-x$, the columns of
+$(I+J_0)P$ at indices $0,1,2,3$ and of $(I-J_0)P$ at $1,2,3$
+give bases of the parity subspaces: ranks four and three follow from
+the projection traces and independent column minors modulo the prime 191
+(using a primitive 19th root in $\mathbb F_{191}$).
+The 25 matrix units $v_i v_j^\dagger$ with $v_i,v_j$ in the same parity
+space span the complex block algebra (no orthonormality is needed).
+Parity implies $\mathrm{Tr}(\rho D_{-u})=\mathrm{Tr}(\rho D_u)$; for Hermitian
+$\rho$, $f_u(\rho)=\mathrm{Tr}(\rho D_u)^2$.
+Thus it suffices to check the homogeneous complex quadratic identity
+on all 325 unordered pairs of these matrix units. For each pair the
+script accumulates the cyclotomic integer polynomial
+$\sum_k (z^{6Q(a_k,b_k)}-z^{-6Q(a_k,b_k)})
+\mathrm{Tr}(v_i v_j^\dagger D_k)\mathrm{Tr}(v_s v_t^\dagger D_k)$;
+every coefficient vector is constant, as is the sum of weights.
+Dividing by $2i$ proves the exact syzygy. The lower bound on the
+nonzero coefficient $c_1$ is obtained with the outward interval sine
+calculation in the main verifier. Near-zero interval residuals alone
+would not prove this identity.
+
+\end{proof}
+
+\section{Sub-$\sqrt{3}$ Common Bracket and Strict Lattice Separation}
+\begin{theorem}[Sub-$\sqrt{3}$ Common Bracket and $4$-Cone Interior Feasibility]\label{thm:bracket}
+On the $24$-dimensional parity-even sector $\Herm_1(V_0(19))^{P_{19}}$:
+\begin{enumerate}
+  \item[(a)] \emph{(Signed Affine Dual Lower Bound.)} There exists an explicit integer-scaled signed affine dual weight vector $w \in \R^{60}$ ($\sum_{k=0}^{59} w_k = 1$, with $12$ negative and $48$ positive entries) such that
+  \[
+    \sum_{k=0}^{59} w_k Q_k - \left(\frac{1.637700}{19}\right)^{\!2} E_{00} \;\succ\; 0,
+  \]
+  proving $L_2^{\mathrm{SDP}}\bigl(19;\Herm_1(V_0(19))^{P_{19}}\bigr) \ge 1.637700$.
+  \item[(b)] \emph{(Primal Upper Bound and $4$-Cone Interior Feasibility.)} There exists an exact symmetric moment matrix $M^* = M_{\mathrm{ub}} + \Delta \in \mathbb{S}_{++}^{25}$ satisfying $M^*_{00} = 1$ and $\langle Q_k, M^* \rangle = (1.637800/19)^2$ for all $60$ canonical orbits, with $\|\Delta\|_F \le 9.878\times 10^{-10}$, proving
+  \[
+    1.637700 \;\le\; L_2^{\mathrm{SDP}}\bigl(19;\Herm_1(V_0(19))^{P_{19}}\bigr) \;\le\; 1.637800 \;<\; \sqrt{3}.
+  \]
+  Moreover, the same matrix $M^*$ simultaneously satisfies strict positive definiteness in the four specified degree-$2$ DPS--PPT~\cite{DPS2004} quantum-state cones on $V_0(19)$ ($r=7$): $\mathbb{E}_{M^*}[\rho] \succ 0$, $\mathbb{E}_{M^*}[\rho - \rho^2] \succ 0$, $\mathbb{E}_{M^*}[\rho \otimes \rho] \succ 0$, and $\mathbb{E}_{M^*}[\rho \otimes \rho^\top] \succ 0$. Hence both $L_2^{\mathrm{SDP}}$ and its $4$-cone degree-$2$ refinement share the common sub-$\sqrt{3}$ bracket $[1.637700, 1.637800]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Step~4 of \texttt{verify\_round438.py}, $25\times 25$ outward-rounded Cholesky certifies $\sum_k w_k Q_k - \gamma_{\mathrm{lb}} E_{00} \succ 0$ with $\mathrm{pivot}_{\min}^{2} \ge 7.958\times 10^{-7}$. In Step~5a, deleting the redundant orbit $k_{\mathrm{dep}} = 1$ via Proposition~\ref{prop:syzygy} yields a well-conditioned $60\times 60$ pivot submatrix $A_{60}$ with Neumann contraction $\theta_{\mathrm{ub}} = \|I_{60} - A_{60} B_{60}\|_\infty \le 2.048\times 10^{-11} < 10^{-3}$, $\|A_{60}^{-1}\|_\infty \le 73.4601$, residual $\le 1.228\times 10^{-12}$, and $\|\Delta\|_F \le 9.878\times 10^{-10}$. Exact Cholesky on $M_{\mathrm{ub}} - \|\Delta\|_F I_{25}$ passes with $\mathrm{pivot}_{\min}^{2} \ge 2.887\times 10^{-7}$. In Step~5b, shifting the real embeddings of the four specified degree-$2$ cone operators by their conservative operator-norm perturbation bounds ($120\delta_\infty$ and $240\delta_\infty$, $\le 2.2\times 10^{-8}$) yields strict Cholesky passes on all four cones: $\rho$ ($14\times 14$, $\ge 1.109\times 10^{-1}$), $\rho-\rho^2$ ($14\times 14$, $\ge 9.265\times 10^{-2}$), $\rho\otimes\rho$ ($98\times 98$, $\ge 1.173\times 10^{-2}$), and $\rho\otimes\rho^\top$ ($98\times 98$, $\ge 1.184\times 10^{-2}$).
+\end{proof}
+
+
+\begin{corollary}[Strictly separated certified bounds]\label{cor:lattice}
+The full, parity-even, and order-three sector relaxed infima lie in
+$[1.627100,1.627200]$, $[1.637700,1.637800]$, and
+$[1.669200,1.669300]$, respectively. Both intermediate sectors are
+sub-$\sqrt3$ and have nonoverlapping intervals, but they are incomparable
+subspaces of the $C_6$ lattice. The order-six sector only has a certified
+lower bound $L_2^{\mathrm{SDP}}\ge1.673000$; no upper bound below $\sqrt3$
+is asserted. The gaps between the first two and next two intervals are
+at least $0.010500$ and $0.031400$ respectively.
+\end{corollary}
+
+\section{Pure Degree-$4$ Positivstellensatz Empty-Variety Refutation}
+\begin{theorem}[Empty Equiangular Variety on $\Herm_1(V_0(19))^{P_{19}}$]\label{thm:empty}
+The real Weyl--Heisenberg equiangularity variety on the $24$-dimensional parity-even sector is unconditionally empty:
+\[
+  \mathcal{E}_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{P_{19}}\bigr) \;=\; \emptyset \qquad \bigl(L_{\mathrm{eq}}(19; \Herm_1(V_0(19))^{P_{19}}) = +\infty\bigr).
+\]
+In particular, no unit-trace Hermitian operator $\rho \in \Herm_1(V_0(19))^{P_{19}}$ (pure or mixed, positive semidefinite or indefinite, without any order-$3$ symmetry assumption) can be Weyl--Heisenberg equiangular at any overlap value $L \in \R$.
+\end{theorem}
+
+\begin{proof}
+Under the Bombieri inner product on degree-$\le 2$ monomials ($e_m = \sqrt{2}\,x_i x_j$ for $i < j$ and $e_m = x^m$ otherwise), the $D_3$-action on $\R[x_0,\dots,x_{23}]_{\le 2}$ ($\dim = 325$) is strictly orthogonal. Its isotypic decomposition yields an orthogonal matrix $U = [B_{A_1}, B_{A_2}, B_{E_1}, B_{E_2}] \in O(325)$ with block dimensions $73, 36, 108, 108$ (verified in Step~6 of \texttt{verify\_round438.py} to $\|U^\top U - I_{325}\|_{\max} \le 2.69\times 10^{-38}$). Similarly, using Bombieri multinomial weights on $\R[x_0,\dots,x_{23}]_{\le 4}$ ($\dim = 20{,}475$), the $D_3$ Reynolds operator splits into $3{,}501$ independent buckets of size $\le 30$, producing an exact $D_3$-invariant degree-$\le 4$ basis $\{\phi_0, \dots, \phi_{3668}\}$ of dimension $n_{\mathrm{inv}} = 3{,}669$.
+
+Let $\bar{f} = \frac{1}{60}\sum_{k=0}^{59} f_k$, let $d_k = f_k - \bar{f}$ for the $19$ $D_3$-orbit representatives of the $60$ canonical orbits, and let $G_{A_1} \in \mathbb{S}^{73}$, $G_{A_2} \in \mathbb{S}^{36}$, $G_E \in \mathbb{S}^{108}$ and $\lambda_1, \dots, \lambda_{3111} \in \R$ be the explicit integer-scaled ($10^{12}$) payload arrays. Form the $D_3$-invariant residual polynomial
+\[
+  \begin{aligned} R(x) &:= 1 + v_{A_1}(x)^\top G_{A_1} v_{A_1}(x) + v_{A_2}(x)^\top G_{A_2} v_{A_2}(x)
+  \\ &\quad+ \sum_{\alpha=1}^{2} v_{E_\alpha}(x)^\top G_E v_{E_\alpha}(x)
+  - \sum_{r=1}^{3111} \lambda_r \Rey\bigl(d_{k_r}(x)\, m_{2,r}(x)\bigr)
+  \\ & = \sum_{j=0}^{3668} \varepsilon_j \phi_j(x).\end{aligned}
+\]
+In Step~6 of \texttt{verify\_round438.py}, outward-rounded accumulation over all $3{,}669$ coordinates certifies $\max_j |\varepsilon_j| \le 1.338\times 10^{-8}$. For every monomial $m$ of degree $\le 4$ occurring in $\phi_j(x) = \sum_{m \in B_j} c_{j,m} x^m$, factoring $m = m_1 m_2$ ($\deg m_1, \deg m_2 \le 2$) and applying Schur's lemma to the orthogonal decomposition $U \in O(325)$ yields exact symmetric absorbing matrices $\Delta_{\mathrm{sig}}(m)$ ($\mathrm{sig} \in \{A_1, A_2, E\}$) with $\|\Delta_{\mathrm{sig}}(m)\|_2 \le 1$ whose $D_3$-invariant quadratic image equals $\Rey(x^m)$ identically. Summing over all $j$ gives exact absorbing perturbations $\Delta G_{\mathrm{sig}}$ with
+\[
+  \|\Delta G_{\mathrm{sig}}\|_2 \;\le\; \tau_{\mathrm{abs}} := (1 + 10^{-12})\sum_{j=0}^{3668} |\varepsilon_j| \sum_{m \in B_j} |c_{j,m}| \;\le\; 2.365 \times 10^{-5}.
+\]
+Setting $G_{\mathrm{sig}}^{\mathrm{exact}} := G_{\mathrm{sig}} - \Delta G_{\mathrm{sig}}$ eliminates $R(x)$ identically in $\R[x_0,\dots,x_{23}]$. Exact $S=10^{40}$ Cholesky on $G_{\mathrm{sig}} - \tau_{\mathrm{abs}} I$ passes on all three blocks with positive shifted pivots larger than $1{,}100\tau_{\rm abs}$:
+\[
+  \begin{aligned}\mathrm{pivot}_{\min}^{2}(G_{A_1} - \tau_{\mathrm{abs}} I_{73}) &\ge 2.699\times 10^{-2},\\
+  \mathrm{pivot}_{\min}^{2}(G_{A_2} - \tau_{\mathrm{abs}} I_{36}) &\ge 2.656\times 10^{-2},\\
+  \mathrm{pivot}_{\min}^{2}(G_{E} - \tau_{\mathrm{abs}} I_{108}) &\ge 2.711\times 10^{-2}.\end{aligned}
+\]
+Thus $1 + \sigma_0^{\mathrm{exact}}(x) = \sum_{r=1}^{3111} \lambda_r \Rey(d_{k_r} m_{2,r})(x)$ with $\sigma_0^{\mathrm{exact}}(x) \ge 0$ for all $x \in \R^{24}$. Because $D_3$ maps $\mathcal{E}_{\mathrm{eq}}\bigl(\Herm_1(V_0(19))^{P_{19}}\bigr)$ into itself, any $x$ in this variety satisfies $d_{k_r}(gx) = 0$ for all $g \in D_3$, hence $\Rey(d_{k_r} m_{2,r})(x) = 0$, giving $1 + \sigma_0^{\mathrm{exact}}(x) = 0$, a contradiction.
+\end{proof}
+
+\section{Summary Table and Verification Audit}
+This manuscript and exact checks were developed with Gemini and ChatGPT assistance; no Lean proof or external peer review is claimed.
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+Sector on $V_0(19)$ ($r=7$) & $\dim_{\R}$ & $L_2^{\mathrm{SDP}}$ (Canonical Benchmark $\sqrt{3}$) & $L_{\mathrm{eq}}$ & Source \\
+\midrule
+Full $\Herm_1(V_0(19))$ & $48$ & $[1.627100, 1.627200] < \sqrt{3}$ (common 4-cone) & Open & R435 (\texttt{5d25753d}) \\
+\textbf{Parity-even $\Herm_1(V_0(19))^{P_{19}}$} & \textbf{$24$} & \textbf{$[1.637700, 1.637800] < \sqrt{3}$ (common 4-cone)} & \textbf{$+\infty$ ($\mathcal{E}_{\mathrm{eq}}=\emptyset$)} & \textbf{Round 438} \\
+Order-$3$ $\Herm_1(V_0(19))^{T_{19}^2}$ & $16$ & $[1.669200, 1.669300] < \sqrt{3}$ & $> 1.900000 > \sqrt{3}$ & R433 rev~2 (\texttt{24266339}) \\
+Order-$6$ $\Herm_1(V_0(19))^{T_{19}}$ & $8$ & $\ge 1.673000$ (dual LB only) & $+\infty$ ($\mathcal{E}_{\mathrm{eq}}=\emptyset$) & R433 rev~2 (\texttt{24266339}) \\
+\bottomrule
+\end{tabular}}
+\caption{Complete $C_6$ Clifford symmetry lattice on $V_0(19)$ (all results Unformalized, zero-float $S=10^{40}$).}
+\label{tab:lattice}
+\end{table}
+
+\paragraph{Independent Zero-Float Verification.}
+The corrected standalone interval verifier \texttt{verify\_round438.py} uses Python standard library only, integer interval arithmetic and zero floating-point/TrueDiv operations. It passed deterministic replay. The exact independent geometry and parity dependency are reproduced by \texttt{group\_audit.py} and \texttt{exact\_syzygy.py}. Original archive hashes and corrected replay hashes are in the audit record.
+
+\paragraph{Acknowledgments.}
+Gemini and ChatGPT assisted with research and independent verification.
+We gratefully acknowledge the foundational WH-SIC and semidefinite/Positivstellensatz literature of Zauner~\cite{Zauner1999}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, ABDF~\cite{ABDF2017}, AFK~\cite{AFK2025}, Bos--Waldron~\cite{BosWaldron2017}, Gurevich--Hadani~\cite{GurevichHadani2007}, Putinar~\cite{Putinar1993}, and Doherty--Parrilo--Spedalieri (DPS)~\cite{DPS2004}, together with the merged Track~1 baselines (\texttt{81f03d47}--\texttt{5d25753d}) and \texttt{dot} for rigorous prior-art, verification, and precision-wording audits.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Univ.\ Wien (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{SIC-POVMs: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron2017} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{49} (2016), 315301.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

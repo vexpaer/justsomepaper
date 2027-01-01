@@ -315,3 +315,7 @@ R436: full p=31, 120 real affine dimensions, both specified moment infima in [1.
 
 ### [Round 437](canonical-equangular-sos-gap/mixed-p7-four-cone-r437/README.md)
 R437: sharper genuine p=7 full-rank mixed witness, L in (1.347793,1.347795), lambda_min > .1462; earlier R430 existence credited. Four specified cones certified for p=7,13. E/89 parent unchanged; unformalized.
+
+
+### [Round 438](canonical-equangular-sos-gap/dimension-19-parity-r438/README.md)
+R438: full parity-commuting p=19 (24-dimensional) trace-one sector, common relaxed interval [1.637700,1.637800] and degree-four SOS refutation of equiangularity at every L; exact parity syzygy repaired by 325 cyclotomic equalities. Full unsymmetrized problem open. E/89 parent unchanged; unformalized.

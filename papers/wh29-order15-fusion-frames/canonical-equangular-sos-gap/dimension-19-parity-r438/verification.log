@@ -1,0 +1,18 @@
+========================================================================
+Round 438 Zero-Float Outward-Interval Verifier (S = 10^40)
+p = 19, r = 7, dim = 24, payload SHA-256 = f20411a366deb008...
+========================================================================
+[Step 1] V_0(19) (19x7) certified: ||U_Z^3-I||<=9.506000e-37, ||V0^H V0-I||<=7.383291e-32
+[Step 2] 24-dim D_3-adapted parity-even basis certified: ||B^T B-I||<=2.368470e-22, ||R_P B-B||<=1.393199e-22, ||D_3-alg||<=7.608140e-22
+[Step 3] Parity syzygy interval consistency (exact identity checked separately): sum c_k in [0], max_width<=2.080485e-21, |c[k_dep=1]|>=0.996584
+[Step 4] Theorem 1a Signed Affine Dual LB (L=1637700/1000000, 12/60 neg weights): 25x25 Cholesky PASS, min_piv^2 >= 7.958315e-7
+[Step 5a] Theorem 1b Primal UB (L=1637800/1000000 < sqrt(3)): ||A_60^-1||_inf<=73.4601, theta<=2.047527e-11, ||Delta||_F<=9.877349e-10, min_piv^2>=2.887172e-7
+[Step 5b] 4 Specified Degree-2 Cones STRICTLY INTERIOR (min_piv^2):
+          rho(14x14)>=1.109454e-1, rho-rho^2(14x14)>=9.265352e-2, rho x rho(98x98)>=1.173936e-2, rho x rho^T(98x98)>=1.184130e-2
+[Step 6] Theorem 2 Pure Degree-4 Positivstellensatz (Empty Variety on 24-dim Herm_1(V_0(19))^{P_19}):
+         ||U^T U - I_325||_inf <= 2.690000e-38, n_inv = 3669
+         max|res_inv| <= 1.337725e-8, tau_abs <= 2.364836e-5
+         Shifted SOS Cholesky min_piv^2: G_A1(73x73)>=2.699516e-2, G_A2(36x36)>=2.656717e-2, G_E(108x108)>=2.711347e-2
+========================================================================
+ROUND 438 INTERVAL CERTIFICATES PASS (see exact_syzygy.py and group_audit.py for exact geometry).
+========================================================================

@@ -25,3 +25,6 @@ Run each verifier in its own directory with Python 3; all arithmetic in verifica
 
 
 - [R437: mixed-p7-four-cone-r437](mixed-p7-four-cone-r437/README.md): R437: sharper genuine p=7 full-rank mixed witness, L in (1.347793,1.347795), lambda_min > .1462; earlier R430 existence credited. Four specified cones certified for p=7,13.
+
+
+- [R438: dimension-19-parity-r438](dimension-19-parity-r438/README.md): R438: full parity-commuting p=19 (24-dimensional) trace-one sector, common relaxed interval [1.637700,1.637800] and degree-four SOS refutation of equiangularity at every L; exact parity syzygy repaired by 325 cyclotomic equalities. Full unsymmetrized problem open.

@@ -1,0 +1,37 @@
+import MonoidStructure
+import CyclicQuotient
+import OrderTwelveMatching
+import OrderNineColorCert
+
+#print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
+#print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
+#print axioms NormalOrbitMonoids.frobenius_two_coprime
+#print axioms NormalOrbitMonoids.addSubmonoid_eventually_all_gcd_multiples
+#print axioms NormalOrbitMonoids.uhf_stage_in_monoid_iff_gcd_dvd
+
+#print axioms NormalOrbitMonoids.scalar_heron_eq_mul_quotient
+#print axioms NormalOrbitMonoids.trace_heron_sub_S0_quotientRaw
+#print axioms NormalOrbitMonoids.trace_heron_sub_S0_quotientSym
+
+#print axioms NormalOrbitMonoids.OrderTwelve.lam12_pos
+#print axioms NormalOrbitMonoids.OrderTwelve.kappa12_pos
+#print axioms NormalOrbitMonoids.OrderTwelve.q12_exact
+#print axioms NormalOrbitMonoids.OrderTwelve.K12Reduced_offdiag_kappa
+#print axioms NormalOrbitMonoids.OrderTwelve.x12_injective
+#print axioms NormalOrbitMonoids.OrderTwelve.y12_injective
+#print axioms NormalOrbitMonoids.OrderTwelve.z12_injective
+#print axioms NormalOrbitMonoids.OrderTwelve.w12_injective
+#print axioms NormalOrbitMonoids.OrderTwelve.order12_allowed_iff
+#print axioms NormalOrbitMonoids.OrderTwelve.order12_matching_iff_even
+#print axioms NormalOrbitMonoids.OrderTwelve.order12_tangential_nonzero
+#print axioms NormalOrbitMonoids.OrderTwelve.order12_extended_incidence_full_row_rank
+
+#print axioms NormalOrbitMonoids.OrderNine.c9_eq_neg_theta2_div_lam
+#print axioms NormalOrbitMonoids.OrderNine.order9_zero_sum_iff
+#print axioms NormalOrbitMonoids.OrderNine.order9_Fe_table
+#print axioms NormalOrbitMonoids.OrderNine.order9_thresholds_midpoints
+#print axioms NormalOrbitMonoids.OrderNine.order9_dual_potential_marginal
+#print axioms NormalOrbitMonoids.OrderNine.order9_strict_dual_gap
+#print axioms NormalOrbitMonoids.OrderNine.order9_matching_iff_even
+#print axioms NormalOrbitMonoids.OrderNine.order9_tangential_nonzero
+#print axioms NormalOrbitMonoids.OrderNine.order9_extended_incidence_full_row_rank

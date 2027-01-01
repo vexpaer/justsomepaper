@@ -12,3 +12,7 @@ The prior local stability theorem did not establish a uniform entrance threshold
 * Explicit local constants are retained; **no numerical value of the new global entrance threshold** is claimed. No new copy norm, higher local dimension, external review, Lean theorem or release.
 
 Run `python3 verify.py` using SymPy 1.14.0 for 5,910 exact checks. The analytic compactness and stationarity proof, not the finite checks, establishes uniformity.
+
+## Effective entrance threshold (same day)
+
+[Appendix PDF](effective-threshold.pdf) · [Source](effective-threshold.tex) · [Audit](EFFECTIVE-AUDIT.md). Effective-threshold appendix: a fixed-dimensional degree-four polynomial obstruction, direct Jordan-preserver classification and the explicit Jeronimo–Perrucci–Tsigaridas algebraic minimum bound give squared deficit threshold Δ*=2^(−2^43002) and diagonal deficit e₀=Δ*/4. This astronomically small bound is rigorous, not practical or sharp. 6,598 exact auxiliary checks. No new norm, Lean or O count; O/93 retained.

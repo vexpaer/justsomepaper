@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={An explicit uniform entrance threshold for qutrit Werner--Holevo stability}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\title{An explicit uniform entrance threshold for\ qutrit Werner--Holevo optimizer stability}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding global stability supplement proved copy-independent neighborhood entry with an existential threshold. We make it effective using a compact fixed-dimensional polynomial obstruction and the explicit algebraic separation bound of Jeronimo--Perrucci--Tsigaridas. One permissible squared diagonal-deficit threshold is $2^{-2^{43002}}$. It is deliberately conservative and astronomically small, not a practical numerical estimate. The obstruction uses only quadratic data of a compressed $729$-by-$9$ map, degree-four Haar moments and six pair-marginal constraints; no growing Hilbert space, numerical fit or assumption about the number of copies is used. A direct Jordan-preserver proof removes the need to compactify the remainder trilinear form. This result improves effectivity, not the all-copy norm value or local stability coefficient.
+\end{abstract}
+
+\section{A fixed-dimensional polynomial obstruction}
+For even $N$, write $T_N$ for the normalized grouped determinant form of norm one, with norms and equality cases as in the preceding papers. We use the explicit two-site dichotomy (3), calibrated cubic and stationary factorization lemmas of the companion global stability note \cite{global}. 
+Let $W:M_3(\C)\to \C^9\otimes\C^{81}$ be any linear map, and set
+$w=\sum_{ia}|ia\rangle W(E_{ia})\in(\C^3)^{\otimes4}\otimes\C^{81}$.
+Constrain $\|W\|_F^2=9$, and for each of the six pairs $ab$ of the four qutrits constrain the unnormalized marginal $R_{ab}=\Tr_{\overline{ab}}|w\rangle\langle w|$ by $2R_{ab}\preceq9I_9$. Equivalently introduce complex $9$-by-$9$ slack variables $S_{ab}$ satisfying
+\[
+ S_{ab}S_{ab}^*=9I_9-2R_{ab}.
+\tag{1}
+\]
+The real algebraic constraint set in $(W,S)$ is compact: $\|W\|_F^2=9$ fixes the first matrix's norm, and taking traces fixes each $\|S_{ab}\|_F^2=63$. The constraints have integer coefficients and degree at most two. There are $n=2(729\cdot9+6\cdot81)=14094$ real variables and $m=1+6\cdot81=487$ real equations, using independent real entries of Hermitian matrices.
+
+For $U\in SU(3)$, write $z=W(U/\sqrt3)$, $X=\|z\|^2$, $R=\Tr_{\rm rest}|z\rangle\langle z|$ on the selected physical pair $cd$, and $R_c=\Tr_d R$. Define the nonnegative polynomial
+\[
+ g(W)=216\left(\|W^*W-I_9\|_F^2+
+ \EE_U\bigl[X^2-\Tr R^2+\|3R_c-XI_3\|_F^2\bigr]\right).
+\tag{2}
+\]
+The first integrand is nonnegative since $R\succeq0$ and has trace $X$. All terms have real degree at most four. In the Haar integral each quartic monomial in $z,\bar z$ has exactly two of each type. The balanced degree-four moment of $SU(3)$ equals that of $U(3)$, with Weingarten coefficients $1/8,-1/24$ \cite{cs}. Substitution of $U/\sqrt3$ gives factor $1/9$, so multiplication by $216$ clears all denominators. The resulting real polynomial has integer coefficients.
+
+\begin{lemma}\label{positive}
+$g(W)>0$ throughout the constraint set.
+\end{lemma}
+\begin{proof}
+If $g(W)=0$, $W$ is an isometry and for every $U\in SU(3)$ the normalized vector $W(U/\sqrt3)$ has a pure $cd$ marginal with a flat $c$ marginal, hence is a product across the pair/rest split with a Bell factor on the pair. This follows from nonnegativity and continuity of the Haar integrand. The quadratic flattening minors then vanish on all matrices by homogeneity and Zariski density of $SU(3)$ in $SL_3(\C)$. The product-subspace lemma of \cite{global} implies that one of the pair/rest factors is fixed. If the pair is fixed it is Bell, contradicting its imposed eigenvalue bound in the normalized state $w/3$.
+
+Otherwise $W(M)=A(M)\otimes b$ with fixed unit $b$ and a surjective Hilbert--Schmidt isometry $A:M_3(\C)\to M_3(\C)$. For every determinant-one unitary $U$, $A(U/\sqrt3)$ is Bell, hence $A(U)$ is unitary. By scalar phases this holds for all unitaries, not only determinant-one. Here a direct matrix argument suffices. Set $J(M)=A(I)^*A(M)$, a unital complex-linear Hilbert--Schmidt isometry preserving unitaries. Differentiating the unitarity of $J(e^{itH})$ at zero for Hermitian $H$ gives $J(H)^*=J(H)$ and $J(H^2)=J(H)^2$. Thus $J$ preserves adjoints and the Jordan product $X\circ Y=(XY+YX)/2$. Trace is preserved by the unital Hilbert--Schmidt isometry. Consequently the three diagonal matrix units are mapped to orthogonal rank-one projections; conjugate by a unitary to make them fixed. The identities with these projections force each $J(E_{ij})$, $i\ne j$, to lie in $\operatorname{span}(E_{ij},E_{ji})$. Its square is zero and its Hilbert--Schmidt norm is one, so it is one of the two matrix units times a unit scalar. Adjoints determine the reverse pair. The identity $E_{ij}\circ E_{jk}=E_{ik}/2$ for distinct indices forces consistent orientation (otherwise the product vanishes) and multiplicative phases. A diagonal unitary removes those phases. Hence $A(M)=PMQ$ or $PM^{\mathsf T}Q$ for unitaries $P,Q$. In $w/3$ these are two crossed Bell pairs, again contradicting (1). This proof uses only unitary preservation, not a limiting cubic form.
+\end{proof}
+
+\section{An explicit separation bound}
+For clarity we use extravagant bounds on coefficient height. The equations (1) and normalization have integer coefficients of absolute value below $2^{100}$. In a quadratic partial trace each matrix entry involves at most $729$ complex products, each expanding into at most four real monomials. For (2), ignore the $1/\sqrt3$ factors while counting: $X$ has at most $729\cdot9^2\cdot4<2^{18}$ real-monomial terms; an entry of $R$ at most $81\cdot9^2\cdot4<2^{15}$ and of $R_c$ at most $243\cdot9^2\cdot4<2^{17}$. Therefore $3R_c-XI$ has fewer than $2^{19}$ terms in each entry, and its squared norm at most $9\cdot 2^{38}<2^{42}$ terms. Similar counts give fewer than $2^{37}$ terms in $\Tr R^2$, fewer than $2^{36}$ in $X^2$ and fewer than $2^{31}$ before scaling in $\|W^*W-I\|_F^2$ (use $729\cdot4+1$ per Gram entry). Haar factors have absolute value at most one, normalization only decreases them, and scaling by $216$ still leaves coefficient height below $2^{100}$. This is a bound on all coefficients including sums caused by repeated indices, not just individual summands.
+
+Apply Theorem 1 of Jeronimo--Perrucci--Tsigaridas \cite{jpt} to the compact connected component containing a minimizer. For integer data of degree at most even $d$ and height $H$, their nonzero minimum lower bound is
+\[
+ \bigl(2^{4-n/2}\widetilde H d^n\bigr)^{-n2^nd^n},
+ \qquad \widetilde H=\max\{H,2n+2m\}.
+\]
+If the constraint set is empty the desired exclusion is automatic. Otherwise Lemma~\ref{positive} gives a strictly positive minimum and all its hypotheses hold with $n=14094$, $m=487$, $d=4$, $H=2^{100}$. The bound is $2^{-A 2^{3n}}$ with $A=n(104+3n/2)<2^{29}$, so in particular
+\[
+             g(W)\ge 2^{-2^{43000}}
+\tag{3}
+\]
+for every admissible matrix. Using a weaker bound with $2^{4+n/2}$ in the base also gives (3). No numerical solution of this high-dimensional polynomial optimization is asserted.
+
+\section{An effective all-copy threshold}
+\begin{theorem}
+Let $\Delta_*=2^{-2^{43002}}$. At any positive even copy length, no unit vector with squared diagonal deficit $\Delta=1-|T_N(x^3)|^2\le\Delta_*$ can have all pair marginals of largest eigenvalue at most $1/2$. In particular (4) of \cite{global} holds with the explicit global entrance threshold $e_0=\Delta_*/4$ for the absolute (unsquared) diagonal deficit.
+\end{theorem}
+\begin{proof}
+If an all-small vector existed, take the least even length with that property at squared deficit $\le\Delta_*$ and maximize the diagonal value in the closed all-small class, as in \cite{global}. The two-site dichotomy makes the constraints strict at that maximum, hence the maximizing vector is stationary with flat one-site marginals and exact calibration with its actual $r=|T_N(x^3)|$. Set $\Delta=1-r^2$, $v=\|H\|_F^2/8\le160\Delta$ by the composition dichotomy. Separate two sites. In the notation of that proof, $W=\sqrt3 L$, $W^*W=I+3H$, $p=r(1+2Y)+q$, $X=1+Y$. The integrated norm inequalities imply some normalized child has value at least $r$, so by minimality that child has a large pair on two of the remaining sites.
+
+Quantitatively $|Y|\le3\|H\|_F\le108\sqrt\Delta$ and $\|q\|_2^2\le\Delta(1+4v)\le2\Delta$. The fixed Sym$^3\C^3$ coefficient space gives $\|q\|_\infty\le10\|q\|_2<15\sqrt\Delta$ for $\Delta>0$. Thus $|p|\ge1-232\sqrt\Delta$ and $X^{3/2}\le1+216\sqrt\Delta$ at the stated threshold. Every normalized child has squared deficit at most $896\sqrt\Delta<10^{-7}$. The zero-deficit case follows by the same non-strict inequalities. By connectedness of $SU(3)$ and the quantitative dichotomy, the chosen large pair is large for every $U$, with Bell expectation at least $1-\gamma$, where $\gamma=10^9\sqrt\Delta$. Compress the remaining environment after those four sites to the span of the pair/rest coefficients of the nine columns of $W$, of dimension at most $81$, as before. This $W$ satisfies (1) with some slacks: the original four-site pair marginals obey the all-small bound and $\|W\|_F^2=9$.
+
+At every $U$ the above fidelity bound implies $X^2-\Tr R^2\le2\gamma X^2$. The one-site trace-distance bound to $I/3$ from Bell overlap is at most $2\sqrt\gamma$ for the normalized child, so $\|3R_c-X I\|_F^2\le36\gamma X^2$. Here $X\le2$ and the isometry error is $\|W^*W-I\|_F^2=9\|H\|_F^2\le11520\Delta$. Consequently
+\[
+ g(W)\le216(11520\Delta+152\cdot10^9\sqrt\Delta)
+ <2^{46}\sqrt\Delta
+ \le 2^{46-2^{43001}}<2^{-2^{43000}}
+\]
+for positive $\Delta\le\Delta_*$. This contradicts (3); at $\Delta=0$ we have $g=0$, contradicting Lemma~\ref{positive}. This gives a quantitative version of the all-small obstruction.
+
+For the last assertion take the open superlevel $1-|T_N|<e_0$; squared deficit is at most $2e_0\le\Delta_*$. The previous stationary factorization requires only $\Delta\le10^{-12}$; this and the previous local radius barrier $15/512$ hold at $e_0$. The same exact factorization induction and superlevel-component argument therefore prove the linear diagonal-infidelity estimate with this explicit $e_0$. Consequences for near triples, mixed inputs and separable overlap can be made explicit by substituting this radius into the inequalities of \cite{global}. The numerical threshold is extremely weak; it is an exact positive bound rather than an estimate of sharp behavior.
+\end{proof}
+
+\paragraph{Evidence and scope.}
+This appendix gives an effective threshold by reduction to a bounded algebraic minimum, not a performed quantifier-elimination computation. The nonzero-minimum theorem and degree-four Haar integrals are established prior results. The new contribution is the finite polynomial obstruction and quantitative connection to near-optimal tensor powers. The accompanying exact script verifies the counts, the Haar denominators and the strict inequalities used to bound the threshold. No new copy norm, Lean or external peer review. AI assistance was used in proof development and verification.
+\begin{thebibliography}{9}
+\bibitem{global} X. Wang, Copy-uniform global stability of qutrit determinant and Werner--Holevo optimizer rigidity, preceding supplement, January 1, 2027, pinned commit \href{https://github.com/vexpaer/justsomepaper/commit/f2baad03f332dbd15f572f6df9bcfc066067d9e5}{f2baad03}.
+\bibitem{cs} B. Collins and P. \v{S}niad\'y, Integration with respect to the Haar measure on unitary, orthogonal and symplectic groups, Comm. Math. Phys. 264 (2006), 773--795, \href{https://arxiv.org/abs/math-ph/0402073}{arXiv:math-ph/0402073}.
+\bibitem{jpt} G. Jeronimo, D. Perrucci and E. Tsigaridas, On the minimum of a polynomial function on a basic closed semialgebraic set and applications, SIAM J. Optim. 23 (2013), 241--255, \href{https://arxiv.org/abs/1112.0544}{arXiv:1112.0544}.
+\end{thebibliography}
+\end{document}

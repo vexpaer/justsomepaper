@@ -1,0 +1,5 @@
+Jordan orientations 9
+Weingarten inverse 4
+height and rational constants 24
+integer Haar coefficient 6561
+TOTAL 6598

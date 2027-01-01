@@ -67,3 +67,8 @@ Uniform local quantitative optimizer stability: exact diagonal and maximum-outpu
 ## January 1 global neighborhood entry reassessment
 
 O/93 provisional (23 difficulty, 24 originality, 18 importance, 15 reach, 8 history, 5 method), up from O/92. Copy-independent global neighborhood entry is now proved by approximate calibration, exact adjoint-mean channel composition, minimal-length fixed-dimensional compactness and exact stationary factorization. Diagonal infidelity is bounded linearly near the optimum with a uniform (existential) threshold; unrestricted even/odd triples, arbitrary mixed inputs and separable-overlap/twirled relative-entropy robustness follow. Reach +1 for extending the local-only result to global near-optimal inputs uniformly for all lengths; other axes unchanged to avoid double counting. 5,910 exact auxiliary checks; no new norm, higher dimension, Lean, externally reviewed theorem or new O admission. [Audit](copy-uniform-global-stability/AUDIT.md).
+
+
+### January 1 effective-radius review
+
+Effective-threshold appendix: a fixed-dimensional degree-four polynomial obstruction, direct Jordan-preserver classification and the explicit Jeronimo–Perrucci–Tsigaridas algebraic minimum bound give squared deficit threshold Δ*=2^(−2^43002) and diagonal deficit e₀=Δ*/4. This astronomically small bound is rigorous, not practical or sharp. 6,598 exact auxiliary checks. No new norm, Lean or O count; O/93 retained. Previous existential-threshold proof stays available. Six axes 23/24/18/15/8/5 unchanged: the new bound establishes effectivity but does not change the O-gate scope or add independent importance or historical attention.

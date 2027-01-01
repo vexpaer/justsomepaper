@@ -216,7 +216,7 @@ theorem sub_pinch_eq_offdiag_comm_sum {n α : Type*} [Fintype n] [DecidableEq n]
       _ = (∑ a : α, P a) * V * (∑ b : α, P b) := by rw [hP_sum]
       _ = ∑ a : α, (P a * V) * (∑ b : α, P b) := by rw [Matrix.sum_mul, Matrix.sum_mul]
       _ = ∑ a : α, ∑ b : α, P a * V * P b :=
-            Finset.sum_congr rfl fun a _ => Matrix.mul_sum (P a * V) Finset.univ P
+            Finset.sum_congr rfl fun a _ => by rw [Matrix.mul_sum]
   have hsplit :
       (∑ a : α, ∑ b : α, P a * V * P b) =
         pinch P V + ∑ a : α, ∑ b : α, if a = b then (0 : Matrix n n ℂ) else P a * V * P b := by

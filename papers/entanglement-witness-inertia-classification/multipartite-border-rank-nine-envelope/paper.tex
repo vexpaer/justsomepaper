@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The complete unrestricted inertia envelope at multipartite border rank nine}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\title{The complete unrestricted inertia envelope at multipartite border rank nine}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the unrestricted maximum negative inertia of Hermitian witnesses nonnegative on complex tensors of border rank at most nine: at $r=9(d+1)+s$ positives, $d\ge6$, $0\le s\le8$, it is $2^d-9(d+1)$. Below 63 positives it is zero. Every smaller count is attainable, and the ambient-truncated maximum is sharp in formats with at least $d$ nontrivial factors. The proof closes the whole initial band by recursively sharpened incidence and tangent/evaluation bounds, using exact finite core certificates; entropy induction then covers all higher bands. We additionally exclude fewer than six physical factors at $r=63$ through 69. We do not settle the smaller-factor attainment requirement at all higher budgets.
+\end{abstract}
+\section{Main result}
+Let $X_k$ denote the complex affine cone of tensors of border rank at most $k$. As in \cite{hierarchy}, write $D_k(I)$ for the dimension of its projection onto a coordinate order ideal $I$. The Borel projection criterion says that $r$ positive and $q>0$ negative eigenvalues are possible exactly when some coordinate order ideal of size $r+q$ has dimension $D_k(I)\le r$ (and $r+q\le N$). The abstract downward face family on the $v$ occupied non-base categories has the moment Jacobian of
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{i\in F}x_{ji}.
+\]
+Physical factor grouping forbids faces containing two categories from a single factor; the polynomial chart itself is unaffected by that grouping.
+\begin{theorem}
+For level nine, the unrestricted maximum $Q_9(r)$ of the negative count is zero for $r<63$. For $r=9(d+1)+s$, $d\ge6$, $0\le s\le8$, it is
+\[
+ Q_9(r)=2^d-9(d+1).
+\]
+Every intermediate nonnegative count occurs. In a format of dimension $N$ with at least $d$ nontrivial factors, the sharp maximum is $\min(Q_9(r),N-r)$ for $r\le N$. For $63\le r\le69$ at least six physical factors are necessary to have any negative eigenvalue.
+\end{theorem}
+The low-rank impossibility and earlier first six rows are \cite{minima,firstsix}. We extend the finite band and prove the remaining infinite envelope.
+\section{The initial finite band}
+The necessary inequalities are
+\[
+ |I|=65+s\implies D_9(I)\ge64+s\quad(0\le s\le8);
+\]
+and, for the additional physical-factor assertion only,
+\[
+ |I|=64+s,\ \#\text{physical factors}<6\implies D_9(I)\ge64+s
+ \quad(0\le s\le6).
+\]
+As in \cite{firstsix}, choose a minimum-incidence vertex and its deletion $A$, link $B$ of size $t$, $|A|=a=m-t$, $b$ occupied link vertices. If $t\le s$, use the smaller-$s$ bound and add $t$. If $a\ge63$ or $a+9\ge64+s$, ordinary deletion suffices. Otherwise $t\ge11$ in the first assertion and $t\ge10$ in the second. There are at least seven occupied vertices. The earlier seven-vertex certificates at sizes 73 and 72 (respectively unrestricted and one incompatible pair) have rank at least 72: extend the family and restrict, giving the desired bound in both assertions. These certificates were fully proved in \cite{firstsix}, including the cardinality and minimum-incidence conditions.
+
+For the remaining $v\ge8$ cases we use the exact finite recursive rank bound below. The ordinary deletion and two-sided degeneration inequalities of \cite{eight,aop} are
+\[
+ D_k(I)\ge D_k(A)+\min(k,t),\qquad
+ D_k(I)\ge\min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l).
+\]
+On every subfamily use the previous unrestricted ranks $H_k(m)$ from the inverse envelopes, or conservative truncated lower bounds from the first rows at $k=3,4$. For $k=9$ the minimum lower bound is $\min(m,63)$. Greedy independent affine-incidence bases add $v+1$ and then the lower bound for the reduced size at level $k-1$. If minimum incidence $\delta$ satisfies $2(\delta-1)>v$ and there is a triple (forced by $\delta>v$ or $m>1+v+\binom v2$), the second greedy basis is also of size $v+1$ because a bipartite component would require at least $2(\delta-1)$ vertices. Both greedy bounds and the affine Boolean dimension bound at level one apply as in \cite{firstsix}.
+
+For level two we also use the exact graph dimension $1+2v-c+\tau$, where $c$ counts bipartite components including isolated vertices and $\tau$ is the triple flag \cite{low}. If $x$ vertices are in nonbipartite components, the largest number of bipartite edges in the remaining $v-x$ vertices across $c>0$ components is at most $\lfloor (v-x-c+1)^2/4\rfloor$ (maximizing the sum of squared component sizes). There are at most $\binom x2$ extra pair faces if $\tau=0$, and at most $2^x-1-x$ extra nonempty nonsingleton faces if $\tau=1$. If $\delta\ge2$, the bipartite components use at least $2c(\delta-1)$ vertices. Enumerating $(x,c,\tau)$ with these necessary conditions gives a rigorous lower bound on $D_2$; it need not be attained.
+
+For minimum incidence $t$, the exact entropy and missing-link restrictions are
+\[
+ vt\le L(a)+L(t)+t,\ \ L(m)=\max_{1\le u\le m/2}(L(m-u)+L(u)+u),\quad L(1)=0,
+\]
+\[
+ 2^b\ge t,\qquad 2t(2^h-1)\le2^h(m-2t)\quad (h=v-1-b>0).
+\]
+Each vertex in $A$ has incidence at least $\lceil t/2\rceil$ since $B\subseteq A$. At each state $(k,m,v,\delta)$ take the minimum over feasible $t,b$ of the largest lower bound from ordinary deletion and every two-sided split, and combine this with the preceding direct and greedy bounds. The recursion strictly decreases the vertex count. In the physical-factor restriction we may also use the earlier first-row no-negative results for fewer than six factors, giving $D_k(I)\ge\min(m,7k+1)$ for $k=7,8,9$.
+
+The only additional rank inputs, all independently certified in the appendix code, are:
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+level&vertices&size&rank&minimum incidence or factor restriction\\
+\midrule
+5&7&42&38&7\\
+5&7&44&39&7\\
+6&7&50&47&10\\
+7&7&56&55&8\\
+7&7&58&56&7\\
+8&7&62&62&6\\
+7&7&58&56&at most five factors\\
+8&7&62&62&at most five factors\\
+\bottomrule
+\end{tabular}
+\end{center}
+They extend to smaller families by adding faces in the full cube, or the appropriate forbidden-pair domain, then restricting the minor (rank decreases by at most the number of removed rows). The seven-vertex level-six size-50 result also applies as rank at least 47 for sizes 51 and 52 if incidence is at least $m-40$: remove at most two maximal faces to recover size 50 and minimum incidence 10. Additionally, the prior level-seven size-55 and level-eight size-72 inputs from \cite{eight} are used exactly as in \cite{firstsix}.
+
+The executable \texttt{verify.py} exhausts all allowed $m,t,v,b$ using only these inputs and earlier proofs. It finds zero residual cases for all nine unrestricted initial rows, and for the seven smaller-mode rows stated above. This includes the cases already independently closed in \cite{firstsix}; no later-mode assumption is used. The stronger recursive bounds eliminate the earlier exceptional tuples without duplicating their specific arguments.
+\section{Exact certificates}
+For each of the first six input rows of the table, the chosen minimum vertex cuts a seven-cube into two six-cubes. Enumerate link ideals of feasible sizes modulo all six-coordinate permutations; enumerate containing bases by adding or excluding faces in topological order. Excluding a face excludes its upset; cardinality and maximum possible incidence prune impossible branches. Incremental exact modular rank of the present rows certifies all descendants when the target rank is reached. The rank proof uses a nonzero characteristic-zero polynomial minor for each certified branch, evaluated at nonzero integral variables in a prime field. No upper rank is inferred from modular deficiency. The two restricted inputs enumerate all ideals of the target size in the 72-position domain for two disjoint incompatible pairs and the 64-position domain for a triple of mutually incompatible categories, modulo domain-preserving permutations. Every seven-vertex family using at most five factors fits one of these two domains. Restricting after extension is valid inside either domain.
+
+The supplied sources and original successful logs in \texttt{certificates.zip} are reproducible by \texttt{reproduce.sh}, which asserts zero uncertified terminal and runs the finite reduction. The exact point choices and the two independent prime fields are recorded there. Branch counts may vary with point and search order. All computations are exact lower-rank certificates.
+\section{All higher unrestricted rows}
+For $d\ge7$ and $0\le s\le8$ consider an arbitrary downward family of size $m=2^d+s+1$. It has at least $d+1$ occupied vertices. At a minimum-incidence vertex the deletion size satisfies the entropy bound
+\[
+ |A|\ge m\left(1-\frac{\log_2 m}{2(d+1)}\right)\ge 2^{d-1}+9.
+\]
+For $d=7$, the increasing function on $129\le m\le137$ has value greater than $72$ already at 129, using $\log_2(129)<7+1/(128\ln2)$; integrality gives 73. For $d\ge8$, its value at $2^d$ is $2^{d-1}+2^{d-1}/(d+1)\ge2^{d-1}+9$ and the function is increasing on this interval. The previous band's last unrestricted rank bound, applied to a subideal of $A$, gives $D_9(A)\ge9(d+1)$. If $t\ge s+1$, ordinary deletion adds at least $s+1$. If $t\le s$, use the smaller-$s$ assertion on $A$ and add $t$. Induction proves $D_9(I)\ge9(d+1)+s+1$ for every such $I$.
+
+Therefore no larger negative count is possible by subideal restriction and the projection criterion. For attainment, a binary $d$-cube has $2^d$ positions with rank at most $9(d+1)$ by its parameter count. Adjoin $s$ positions along another category (when there is ambient room, with a downward link on at least $d-1$ compatible binary vertices); this adds at most $s$ rank. Restricting to smaller ideals gives all intermediate counts and the stated ambient truncation. This proves the theorem.
+
+\paragraph{Scope.} The complete infinite unrestricted envelope is new here, distinct from ambient-only entangled-subspace dimensions \cite{lj}. The proof does not claim all smaller-factor attainment obstructions (in particular at $r=70,71$ or later bands), full spectra, Lean formalization, or external peer review.
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{source}.
+\bibitem{minima} X. Wang, Exact minimum ranks and first inertia rows at multipartite border ranks seven, eight and nine, \href{https://github.com/vexpaer/justsomepaper/tree/a368a88b202be62f26df81875444fcbe143fb0b5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-seven-nine-minima}{source}.
+\bibitem{firstsix} X. Wang, First six inertia rows at multipartite border rank nine, \href{https://github.com/vexpaer/justsomepaper/tree/0e4e6c6ab75f53e14320b11f3f5ea228201812ce/papers/entanglement-witness-inertia-classification/multipartite-border-rank-nine-first-six-rows}{source}.
+\bibitem{eight} X. Wang, Complete unrestricted inertia envelope at border rank eight, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification/multipartite-border-rank-eight-envelope}{source}.
+\bibitem{low} X. Wang, Border-rank two through seven inertia and first envelopes, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification}{pinned project}.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, Induction for secant varieties of Segre varieties, \href{https://arxiv.org/abs/math/0607191}{arXiv:math/0607191}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}.
+\end{thebibliography}
+\end{document}

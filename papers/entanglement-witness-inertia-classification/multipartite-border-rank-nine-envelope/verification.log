@@ -1,0 +1,3 @@
+type 0 all finite cases closed
+type 1 all finite cases closed
+CacheInfo(hits=997800, misses=15925, maxsize=None, currsize=15925)

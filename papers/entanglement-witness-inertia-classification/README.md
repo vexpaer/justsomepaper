@@ -76,3 +76,7 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## January 1: first six border-rank-nine inertia rows
 
 [Supplement PDF](multipartite-border-rank-nine-first-six-rows/paper.pdf) · [Audit](multipartite-border-rank-nine-first-six-rows/AUDIT.md). Exact Q9(r)=1 at r=63–68, attainable iff at least six active factors and N≥r+1; zero below r63. Five newly closed rows, recursive incidence bounds, nine exceptional tuples, 31,191,821 two-field certified branches, 134,658 direct rank certificates and fourteen incidence exclusions; fresh independent core replay also passed. No claim for r≥69, full level-nine envelope, numerical spectra, external review or Lean. Provisional O/92 retained after six-axis review.
+
+## January 1: complete unrestricted border-rank-nine inertia envelope
+
+[Supplement PDF](multipartite-border-rank-nine-envelope/paper.pdf) · [Audit](multipartite-border-rank-nine-envelope/AUDIT.md). Exact Q9(r)=2^d−9(d+1), r=9(d+1)+s, d≥6, 0≤s≤8; zero below r63. All intermediate counts and sharp ambient truncation for ≥d active factors. Recursive strengthened incidence and exact finite rank inputs close all nine initial unrestricted rows, then entropy induction covers every later band. Six nontrivial factors necessary through r69, but not claimed at all later budgets. 179,122,691 new certified branches and 12,250 direct ranks in two fields; no Lean or external review. Provisional O/92 retained.

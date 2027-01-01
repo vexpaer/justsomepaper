@@ -53,3 +53,7 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 ## January 1: elementary effective threshold
 
 [Supplement](elementary-global-threshold/paper.pdf) · [Audit](elementary-global-threshold/AUDIT.md). Elementary effective threshold: the squared diagonal-deficit entrance bound improves from Δ*=2^(−2^43002) to Δ*=10^−90 (absolute entrance e₀=10^−90/4), uniformly for every even copy count. A degree-four Haar frame and quantitative product-subspace / 3×3 unitary-preserver estimates replace the semialgebraic separation step. 6,561 exact covariance entries and rational constant checks; the estimate is conservative, not sharp. No new norm, Lean, external review or O admission; O/93 retained.
+
+## January 2 — scoped rigidity and equality-face Lean additions
+
+Four libraries (`QutritRigidityGap`, `QutritMatchingPolytope`, `QutritRigidityEndToEnd`, `QutritEqualityFace`) and corresponding audits were independently checked on the exact development source [823b5fea](https://github.com/vexpaer/justsomepaper/commit/823b5fea50eb557db6b82739bdd3fa904d3c584a), [CI run 53169848186](https://github.com/vexpaer/justsomepaper/actions/runs/53169848186): 53 libraries, 670 unique audited theorem declarations, standard axioms. The scoped files are integrated without overwriting independent mathematics. Main-branch CI is pending; this does not formalize all later mathematical supplements. No change to provisional O/93.

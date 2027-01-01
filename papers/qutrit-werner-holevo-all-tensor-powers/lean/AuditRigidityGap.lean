@@ -1,0 +1,14 @@
+import QutritRigidityGap
+
+#print axioms QutritWernerHolevo.Rigidity.uniform_gap_from_cubic
+#print axioms QutritWernerHolevo.Rigidity.uniform_gap_sq
+#print axioms QutritWernerHolevo.Rigidity.choi_purity_eq_one_iff
+#print axioms QutritWernerHolevo.Rigidity.exists_pow_mul_lt_ninth
+#print axioms QutritWernerHolevo.Rigidity.purity_dichotomy_of_contraction
+#print axioms QutritWernerHolevo.Rigidity.bellPair_vecSq
+#print axioms QutritWernerHolevo.Rigidity.determinantTri_bellPair
+#print axioms QutritWernerHolevo.Rigidity.bellPair_attains_tSq_two
+#print axioms QutritWernerHolevo.Rigidity.bellPair_eq_tSq_two
+#print axioms QutritWernerHolevo.Rigidity.segre_two_factor_det_zero
+#print axioms QutritWernerHolevo.Rigidity.segre_two_factor_dichotomy
+#print axioms QutritWernerHolevo.Rigidity.rescale_preserver_unitary

@@ -1,0 +1,10 @@
+import QutritEqualityFace
+
+#print axioms QutritWernerHolevo.EqualityFace.whChannel_two_bellPair
+#print axioms QutritWernerHolevo.EqualityFace.whChannel_two_bellPair_top_eigenvector
+#print axioms QutritWernerHolevo.EqualityFace.whChannel_two_bellPair_orth_eigenvector
+#print axioms QutritWernerHolevo.EqualityFace.even_spectrum_trace_eq_one
+#print axioms QutritWernerHolevo.EqualityFace.even_spectrum_purity
+#print axioms QutritWernerHolevo.EqualityFace.whChannel_one_trace_one
+#print axioms QutritWernerHolevo.EqualityFace.whChannel_one_top_eigenspace_iff
+#print axioms QutritWernerHolevo.EqualityFace.face_minimizer_of_mul_P_n

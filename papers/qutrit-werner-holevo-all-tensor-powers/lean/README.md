@@ -35,3 +35,7 @@
 cd papers/qutrit-werner-holevo-all-tensor-powers/lean
 python3 audit_all.py
 ```
+
+## January 2 — scoped rigidity and equality-face Lean additions
+
+Four libraries (`QutritRigidityGap`, `QutritMatchingPolytope`, `QutritRigidityEndToEnd`, `QutritEqualityFace`) and corresponding audits were independently checked on the exact development source [823b5fea](https://github.com/vexpaer/justsomepaper/commit/823b5fea50eb557db6b82739bdd3fa904d3c584a), [CI run 53169848186](https://github.com/vexpaer/justsomepaper/actions/runs/53169848186): 53 libraries, 670 unique audited theorem declarations, standard axioms. The scoped files are integrated without overwriting independent mathematics. Main-branch CI is pending; this does not formalize all later mathematical supplements. No change to provisional O/93.

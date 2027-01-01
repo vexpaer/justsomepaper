@@ -1,0 +1,8 @@
+import QutritRigidityEndToEnd
+
+#print axioms QutritWernerHolevo.RigidityEndToEnd.odd_norming_siteVariance_gap
+#print axioms QutritWernerHolevo.RigidityEndToEnd.bellProduct_vecSq
+#print axioms QutritWernerHolevo.RigidityEndToEnd.bellProduct_attains_tSq
+#print axioms QutritWernerHolevo.RigidityEndToEnd.basisOne_vecSq
+#print axioms QutritWernerHolevo.RigidityEndToEnd.determinantTri_basisOne
+#print axioms QutritWernerHolevo.RigidityEndToEnd.odd_bellProduct_attains_tSq

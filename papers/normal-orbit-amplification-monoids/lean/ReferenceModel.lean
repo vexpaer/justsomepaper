@@ -62,20 +62,20 @@ private lemma hstar_I : star Complex.I = -Complex.I := by simp
 local macro "rad_ring" : tactic =>
   `(tactic| {
     ring_nf
-    simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
       Complex.I_sq, hI_3, hI_4]
-    ring_nf
-    simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+    all_goals try ring_nf
+    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
       Complex.I_sq, hI_3, hI_4]
-    ring
+    all_goals ring
   })
 
 local macro "mat_rad_ring" : tactic =>
   `(tactic| {
-    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    try simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_one,
       star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
+    all_goals rad_ring
   })
 
 /-- Reference diagonal normal matrix `A₀ = diag(1, (4 + 5i√3)/13, (-1 + 2i√3)/13)`. -/
@@ -245,17 +245,28 @@ theorem first_response_P3_zero :
   simp only [P3Ref]
   mat_rad_ring
 
+private lemma RP1R_entry :
+    RRef * P1Ref * RRef = Matrix.of
+      ![![(1 : ℂ) / 16, s2 * s5 / 16, s5 / 16],
+        ![s2 * s5 / 16, 5 / 8, 5 * s2 / 16],
+        ![s5 / 16, 5 * s2 / 16, 5 / 16]] := by
+  rw [RRef_entry]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [P1Ref] <;>
+    mat_rad_ring
+
 /-- Exact normal linear `Φ`-responses `d = (153, 225, 153) / 182` (Section 3 of the main paper). -/
 theorem normal_response_values :
     Matrix.trace (rhoRef * (D0Refᴴ * P1Ref + P1Refᴴ * D0Ref)) = 153 / 182 ∧
     Matrix.trace (rhoRef * (D0Refᴴ * P2Ref + P2Refᴴ * D0Ref)) = 225 / 182 ∧
     Matrix.trace (rhoRef * (D0Refᴴ * (RRef * P1Ref * RRef) +
       (RRef * P1Ref * RRef)ᴴ * D0Ref)) = 153 / 182 := by
-  rw [rhoRef_entry, D0Ref_entry, RRef_entry]
+  rw [RP1R_entry, rhoRef_entry, D0Ref_entry]
   refine ⟨?_, ?_, ?_⟩
   · simp only [P1Ref]; mat_rad_ring
   · simp only [P2Ref]; mat_rad_ring
-  · simp only [P1Ref]; mat_rad_ring
+  · mat_rad_ring
 
 /-- Exact vanishing of the tangential linear `Φ`-responses along `η₁, η₂, η₃`
 (Section 3 of the main paper). -/
@@ -264,11 +275,11 @@ theorem tangential_response_zero :
     Matrix.trace (rhoRef * (D0Refᴴ * (eta2Ref • P2Ref) + (eta2Ref • P2Ref)ᴴ * D0Ref)) = 0 ∧
     Matrix.trace (rhoRef * (D0Refᴴ * (eta1Ref • (RRef * P1Ref * RRef)) +
       (eta1Ref • (RRef * P1Ref * RRef))ᴴ * D0Ref)) = 0 := by
-  rw [rhoRef_entry, D0Ref_entry, RRef_entry]
+  rw [RP1R_entry, rhoRef_entry, D0Ref_entry]
   refine ⟨?_, ?_, ?_⟩
   · simp only [eta1Ref, zeta, P1Ref]; mat_rad_ring
   · simp only [eta2Ref, zeta, P2Ref]; mat_rad_ring
-  · simp only [eta1Ref, zeta, P1Ref]; mat_rad_ring
+  · simp only [eta1Ref, zeta]; mat_rad_ring
 
 /-- Exact main-paper `3 × 3` reduced Gram matrix `K`, weights `b`, and off-diagonal constant `κ`. -/
 def bMain : Fin 3 → ℚ

@@ -1,0 +1,36 @@
+=== k = 6 (|X| = |Y| = 114) in F_19^3: COMPLETE END-TO-END VERIFIER (v3) ===
+[STEP 1 PASS] d <= 7 eliminated via Eq. (4.1) (max R(7)=111.63 < 113); d >= 15 eliminated & a_min = 6.
+[STEP 2 PASS] d >= 8 => f <= 1 unconditionally (check_k6_d8_two_full_normals.cpp: max_balanced_slopes=0; Peng-Wu blocking set).
+[STEP 3 PASS] Exact h = 6 planar caps in AG(2, 19): {8: 12, 9: 12, 10: 12, 11: 13, 12: 13, 13: 14, 14: 18}.
+Finished degree j=2 (2 cosets) in 1.3751e-05s
+Finished degree j=3 (3 cosets) in 0.000109935s
+Finished degree j=4 (2 cosets) in 0.00055448s
+Finished degree j=5 (1 cosets) in 0.00475574s
+Finished degree j=6 (6 cosets) in 0.455889s
+Finished degree j=7 (1 cosets) in 1.76482s
+[STEP 4 PASS] Live univariate & pencil bounds verified: Vo(14..11)=(255,283,387,477), z_cap12(9)=324/19, z_univ(9)=30 (ZERO integrality).
+[STEP 5 PASS] Entire d = 8 row & Global Full-Normal Orthogonality Rigidity (d in {8,9} & d_X=10 vs d_Y in {9,10}) ELIMINATED (ZERO z-integrality).
+  (14, 14): max_gap =   -8 < 0  [ELIMINATED]
+  (14, 13): max_gap =  -29 < 0  [ELIMINATED]
+  (14, 12): max_gap =  -51 < 0  [ELIMINATED]
+  (14, 11): max_gap =  -73 < 0  [ELIMINATED]
+  (14, 10): max_gap =  -97 < 0  [ELIMINATED]
+  (14,  9): max_gap = -122 < 0  [ELIMINATED]
+  (13, 13): max_gap =  -12 < 0  [ELIMINATED]
+  (13, 12): max_gap =  -35 < 0  [ELIMINATED]
+  (13, 11): max_gap =  -57 < 0  [ELIMINATED]
+  (13, 10): max_gap =  -83 < 0  [ELIMINATED]
+  (13,  9): max_gap = -108 < 0  [ELIMINATED]
+  (12, 12): max_gap =   -1 < 0  [ELIMINATED]
+  (12, 11): max_gap =  -23 < 0  [ELIMINATED]
+  (12, 10): max_gap =  -58 < 0  [ELIMINATED]
+  (12,  9): max_gap =  -84 < 0  [ELIMINATED]
+  (11, 11): max_gap =   -1 < 0  [ELIMINATED]
+  (11, 10): max_gap =  -20 < 0  [ELIMINATED]
+  (11,  9): max_gap =  -46 < 0  [ELIMINATED]
+  (10,  9): max_gap =   -3 < 0  [ELIMINATED]
+[STEP 6 PASS] ALL 19 non-{(10,10),(9,9)} pairs in [9..14]^2 ELIMINATED (max gap = -1 < 0).
+[STEP 7 PASS] (10, 10) COMPLETELY ELIMINATED ((1,1) max gap=-2; (0,0) lY<=7 max gap=-2; lY in 8..10 C++ 0/7 survivors).
+INDEPENDENT TWO-HIGH SYNERGY + EXACT KNAPSACK PASS 25
+[STEP 8 PASS] (9, 9) COMPLETELY ELIMINATED WITH ZERO INTEGRALITY ((1,1) max gap=-3; (0,0) 55/55 pairs 0 survivors).
+[ALL PASS] 153 / 153 UNORDERED DEGREE PAIRS (2 <= d_X, d_Y <= 18) FOR k = 6 IN F_19^3 COMPLETELY ELIMINATED!

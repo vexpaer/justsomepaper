@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Exclusion of Spectral Sets of Cardinality 114 in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Peng--Wu polar incidence method and exact finite computations exclude every spectral pair of size $6\cdot19$ in prime three-space over $\mathbb F_{19}$. The final degree-nine cases require rational slice energy, a two-profile interaction bound and capped line-arrangement overlap. No full finite-field Fuglede claim is made.
+\end{abstract}
+\begin{theorem}
+There is no spectral pair $(X,Y)$ of size 114 in $\mathbb F_{19}^3\times(\mathbb F_{19}^3)^*$.
+\end{theorem}
+\section{Reduction and finite certificates}
+Take $p=19,k=6,N=114,H=k(p-k)/2=39,W=355/13$. For a projective normal $u$, let $z_X(u)=\sum_t(n_t-6)^2/38$, where $n_t$ is the corresponding affine slice size. Write $B_X=\{u:z_X(u)>0\}$, $Z_X=B_X^c$, and use dual notation for $Y$. The Peng--Wu chord/pencil identities \cite{PW} give
+\[
+ \sum_{u\in K_v}z_X(u)=H+c_X(v)/2,\qquad
+ \sum_{u\in B_X}z_X(u)=WH.
+\]
+The ordered chord count $c_X(v)$ vanishes for $v\in B_Y$. Both balanced sets are blocking sets; every affine line meets either set in at most six points. Let $U_X=\sum_{v\in B_Y}z_Y(v)\sum_{u\in K_v}z_X(u)^2/H$. The second chord moment yields
+\[
+ \sum_v c_X(v)^2=4pU_X+
+ \frac{40470^2-381\cdot1482^2-2p\cdot1482\cdot12882}{p^2},
+\]
+and Cauchy--Schwarz bounds $|Z_Y|$ from below by $12882^2$ divided by this expression, rounded up. The minimal moment degree is at least eight. Binary Vandermonde on an injective pencil of length $L$ bounds the local slice degree by $L-2$, as well as the global bound $18-d$. Exact high-degree profile computations force $L\ge6$ unless the pencil contains a full normal, and $d\le14$. A full normal has $z=39$, with each nonempty slice of size 19.
+ 
+The exact two-full-normal grid check at degree at least eight, paired with blocking, forces at most one full normal on either side. Moreover, if a full normal is not coupled to a full normal of the opposite side, its opposite pencil has length at least six, leaving at most 14 balanced directions. The exact planar cap for 14 directions and line cap six is 18, contradicting a 19-point slice. This rules out all uncoupled full normals. The parabolic-rigidity and degree-eight reductions are the prior pinned results in the companion note. The source programs cover every additional planar direction cap, slice profile and exceptional-degree pencil required by the finite ledger.
+\section{Rational energies and corrected final sweep}
+When the slice degree is at most eight, $z$ is integral. At degree nine no such claim is used: the minimum nonzero energy is $5/19$. Independent dynamic programming over residue counts and mass, allowing zero and 19 to share the same residue cap, returns the universal non-full bound $651/19$ and the 12-direction planar size-cap profile bound $324/19$. The former is used in the early degree-pair exclusions. For the last degree-nine cases the non-full cap is 18 by the coupled-full-normal observation, and the exact degree-nine scan gives $z\le30$. All shorter pencils have smaller effective degrees, so their non-full energies are integers.
+ 
+In the two-sided incidence estimate, full pencils carry weight one per full normal; short factor pencils and opposite-side cap exceptions are charged with their weighted counts. Pair counts below the ordinary length threshold incur certified energy savings. Moment multiplicity at a coupled full point is at least $d-k+1$ by reduction in the full coordinate modulo its degree-$k$ support polynomial. This leaves at most $k-1$ off-point factors. The attached exact verifier excludes 19 of the 21 pairs in $[9,14]^2$ using these bounds; the remaining $(10,10)$ case follows from the exact deficit savings and finite tuple scan in the proof note.
+ 
+For $(9,9)$, let $V$ be the ordinary capped 11-entry energy envelope, with cap $C=324/19$ and lower bound $\ell=5/19$. Write $F(s,n)$ for the exact maximum of a squared sum of $n$ entries within these limits and sum $s$. There can be at most two entries above $C$. For one high entry $x$ set
+\[
+ e(x)=x^2+F(39-x,10)-V.
+\]
+Two high entries have a further interaction
+\[
+ g(x,y)=x^2+y^2+F(39-x-y,9)-V-e(x)-e(y).
+\]
+The corrected bound charges $e(x)+\max_y(0,g(x,y))/2$ to each high entry, so a pair is always covered. The exact dynamic program on the $1/19$ grid maximizes total such charges at fixed upper mass, rather than assuming convexity of these piecewise energies. Every shorter pencil saving is independently checked against the zero-, one- and two-high-entry configurations with integer energies. The 25 feasible tests pass exactly.
+ 
+The final nine-factor line-arrangement computation uses the ordered chord overlap budget $38(S-204)$, where $S$ is the sum of exceptional pole energies. A pair exceeding the bad-pair cap must meet in $Z_Y$. Coverage deficits count multiplicities only on that balanced support. A fourfold-point peak is used only if such a point exists; otherwise the guaranteed bad pair gives the twofold peak. At most three fourfold points can occur on nine lines. The verifier enumerates every residual overlap and peak case with exact rational arithmetic and excludes $(8,9)$ and $(9,9)$ factor-count possibilities, closing the $(9,9)$ degree pair.
+ 
+The attached proof note with independent corrective appendix provides the explicit inequalities, and the exact verifier (compiled C++17 enumerators and rational arithmetic) reports 153/153 unordered degree pairs eliminated. The DP and two-profile correction are necessary audit safeguards; a looser intermediate bound was insufficient.
+\section*{Scope and provenance}
+Only the stated size is excluded, with no complement implication for size 247. This is not the full conjecture in $\mathbb F_{19}^3$. AI assistance was used in derivation, enumeration, independent audit and drafting. No Lean formalization or external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{PW} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, \href{https://hexagonmath.org/pdf/2612.01266v1}{Hexagon 2612.01266v1}.
+\end{thebibliography}
+\end{document}

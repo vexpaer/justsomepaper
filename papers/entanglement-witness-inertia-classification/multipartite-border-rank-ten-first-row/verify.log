@@ -1,0 +1,52 @@
+81 47 Counter({7: 29, 9: 10, 8: 7, 10: 1})
+(81, 15, 8, 4, 66, 62, 10) factor fails []
+(81, 15, 9, 4, 66, 62, 10) factor fails []
+(81, 15, 10, 4, 66, 63, 10) factor fails []
+(81, 16, 8, 4, 65, 61, 10) factor fails []
+(81, 16, 8, 5, 65, 61, 11) factor fails []
+(81, 16, 9, 4, 65, 61, 10) factor fails []
+(81, 16, 9, 5, 65, 61, 11) factor fails []
+(81, 17, 9, 5, 64, 61, 11) factor fails []
+excluded single term 9 6 64 17 8 6 8 0 0 58 1
+(81, 17, 9, 6, 64, 61, 12) factor fails []
+(81, 18, 9, 5, 63, 60, 12) factor fails []
+excluded single term 9 6 63 18 8 6 8 0 0 58 1
+(81, 18, 9, 6, 63, 60, 12) factor fails []
+excluded single term 9 7 63 18 8 6 8 0 0 58 1
+excluded single term 9 7 63 18 8 7 8 0 0 58 1
+(81, 18, 9, 7, 63, 60, 13) factor fails []
+(81, 21, 8, 5, 60, 56, 17) factor fails []
+(81, 21, 9, 5, 60, 55, 17) factor fails []
+excluded single term 9 6 59 22 7 6 7 0 0 51 1
+(81, 22, 9, 6, 59, 55, 18) factor fails []
+prime 1000003 checks 3231 exceptions 5 PASS
+n=6 m=27 target=20 md=1 prime=1000003 graphs=156 feasible=15 nodes=1245 cert=302 leaves=61 fails=61 rankops=900
+n=7 m=28 target=21 md=2 prime=1000003 graphs=1044 feasible=267 nodes=841 cert=437 leaves=0 fails=0 rankops=6128
+n=7 m=29 target=22 md=3 prime=1000003 graphs=1044 feasible=187 nodes=2473 cert=1116 leaves=1 fails=1 rankops=5349
+prime 1000003 direct incremental/add/rollback comparisons 78786 PASS
+(81, 15, 8, 4, 66, 62, 10) factor fails []
+(81, 15, 9, 4, 66, 62, 10) factor fails []
+(81, 15, 10, 4, 66, 63, 10) factor fails []
+(81, 16, 8, 4, 65, 61, 10) factor fails []
+(81, 16, 8, 5, 65, 61, 11) factor fails []
+(81, 16, 9, 4, 65, 61, 10) factor fails []
+(81, 16, 9, 5, 65, 61, 11) factor fails []
+(81, 17, 9, 5, 64, 61, 11) factor fails []
+excluded single term 9 6 64 17 8 6 8 0 0 58 1
+(81, 17, 9, 6, 64, 61, 12) factor fails []
+(81, 18, 9, 5, 63, 60, 12) factor fails []
+excluded single term 9 6 63 18 8 6 8 0 0 58 1
+(81, 18, 9, 6, 63, 60, 12) factor fails []
+excluded single term 9 7 63 18 8 6 8 0 0 58 1
+excluded single term 9 7 63 18 8 7 8 0 0 58 1
+(81, 18, 9, 7, 63, 60, 13) factor fails []
+(81, 21, 8, 5, 60, 56, 17) factor fails []
+(81, 21, 9, 5, 60, 55, 17) factor fails []
+excluded single term 9 6 59 22 7 6 7 0 0 51 1
+(81, 22, 9, 6, 59, 55, 18) factor fails []
+prime 1000033 checks 3231 exceptions 5 PASS
+n=6 m=27 target=20 md=1 prime=1000033 graphs=156 feasible=15 nodes=1245 cert=302 leaves=61 fails=61 rankops=900
+n=7 m=28 target=21 md=2 prime=1000033 graphs=1044 feasible=267 nodes=841 cert=437 leaves=0 fails=0 rankops=6128
+n=7 m=29 target=22 md=3 prime=1000033 graphs=1044 feasible=187 nodes=2473 cert=1116 leaves=1 fails=1 rankops=5349
+prime 1000033 direct incremental/add/rollback comparisons 78786 PASS
+Exact rank-ten first row: all 18 high-vertex residuals covered. PASS

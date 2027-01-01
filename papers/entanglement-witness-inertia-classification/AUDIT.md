@@ -26,3 +26,7 @@ Limitations: no claim of complete numerical spectra, classification of indecompo
 ## January 1: complete unrestricted border-rank-nine inertia envelope
 
 [Supplement PDF](multipartite-border-rank-nine-envelope/paper.pdf) · [Audit](multipartite-border-rank-nine-envelope/AUDIT.md). Exact Q9(r)=2^d−9(d+1), r=9(d+1)+s, d≥6, 0≤s≤8; zero below r63. All intermediate counts and sharp ambient truncation for ≥d active factors. Recursive strengthened incidence and exact finite rank inputs close all nine initial unrestricted rows, then entropy induction covers every later band. Six nontrivial factors necessary through r69, but not claimed at all later budgets. 179,122,691 new certified branches and 12,250 direct ranks in two fields; no Lean or external review. Provisional O/92 retained.
+
+## January 2: complete border-rank-ten first inertia row
+
+[Supplement PDF](multipartite-border-rank-ten-first-row/paper.pdf) · [Audit](multipartite-border-rank-ten-first-row/AUDIT.md). January 2, 2027: Complete first positive-count row at border rank ten. For r=80, N≥80, maximum negative multiplicity is 0 with at most five nontrivial factors, 16 with six and 48 with at least seven; every smaller count attainable. All size81 ideals with ≥8 occupied categories are dominant by exact 18-tuple closure (6,462 factor checks, 3,710 rank-certified link branches, 124 explicit support exceptions excluded analytically, 157,572 direct incremental/rollback rank checks). Higher rows, numerical spectra, Lean and external review remain open. Provisional O/92 retained after evidence review.

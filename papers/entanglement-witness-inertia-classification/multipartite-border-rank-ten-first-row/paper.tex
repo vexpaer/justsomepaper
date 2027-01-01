@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete first positive-inertia row at multipartite border rank ten}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}\emergencystretch=2em
+\maketitle
+\begin{abstract}
+Let a Hermitian operator be nonnegative on all complex tensors of border rank at most ten. Its previously established minimum positive inertia is 80. We determine the entire row at this value in every finite tensor format: the maximum strictly negative multiplicity is 48 with at least seven nontrivial factors, 16 with six (provided the ambient dimension admits 80 positives), and zero with at most five. Every intermediate multiplicity is attained. The key is that every downward category ideal of size 81 on at least eight occupied categories has a full ten-sample Jacobian. We prove this by a partial-jet factor obstruction, a finite exact link rank certificate and two incidence contradictions.
+\end{abstract}
+
+\section{Statement}
+Let $H=\bigotimes_i\mathbb C^{m_i}$ have dimension $N=\prod_i m_i$, with $p$ factors of dimension at least two. Write $(q,z,r)$ for negative, zero and positive inertia. We use the extremal-projection theorem for locally invariant complex cones \cite{borel}: such an inertia occurs at border rank $k$ if and only if $r+q\le N$ and some coordinate order ideal $I$ of cardinality $r+q$ has projected cone dimension $D_k(I)\le r$. Its generic affine moment Jacobian is that of
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{i\in F}x_{ji},\qquad F\in I.
+\]
+Here the occupied non-base local categories are vertices; a face uses at most one category from each physical factor. Forgetting colors leaves a downward Boolean family and does not change this Jacobian.
+
+\begin{theorem}\label{thm}
+If $N\ge80$, the possible negative multiplicities of a border-rank-ten witness with precisely 80 positive eigenvalues are all integers $0\le q\le Q$, where
+\[
+ Q=\begin{cases}
+ 0,&p\le 5,\\
+ 16,&p=6,\\
+ 48,&p\ge 7.
+ \end{cases}
+\]
+The number of zeros is $N-80-q$. If $N<80$ there is no such inertia. For $r<80$ no negative eigenvalue is possible.
+\end{theorem}
+
+The previous exact minimum-rank theorem \cite{min10} gives full dominance for every ideal of size at most 80; in particular $r<80$ excludes a negative eigenvalue. We will prove the following new assertion without any compatibility restrictions on colors.
+
+\begin{lemma}\label{81}
+Every downward Boolean family $I$ of cardinality 81 with at least eight occupied vertices satisfies $D_{10}(I)=81$.
+\end{lemma}
+
+\section{Reduction to eighteen tuples}
+Let $t$ be the minimum vertex incidence in $I$. If $t\le10$, deletion $A$ has size $81-t\le80$ and full ten-jet rank, and the ordinary deletion bound $D_{10}(I)\ge D_{10}(A)+\min(10,t)$ proves the lemma. Thus assume $t\ge11$. Choose a minimum-incidence vertex $z$, write $A$ for its deletion and $B$ for its link. Put $(m,t,v,b,a)=(81,|B|,|V(I)|,|V(B)|,|A|)$, so $a=m-t$, and note $B\subseteq A$. The usual two-block tangent splitting gives
+\[
+ D_k(I)\ge \min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l).
+\]
+The incidence bounds, certified lower-level projection cutoffs and rank-nine inverse envelope used in the rank-ten minimum proof \cite{min10,nine} apply verbatim. Two further monotone consequences of the published rank-nine inputs are useful: on seven occupied vertices, if $a\ge62$ and minimum incidence is at least $a-56$, then $D_8(A)\ge62$; if $a\ge58$ and minimum incidence is at least $a-51$, then $D_7(A)\ge56$. Indeed, successively remove maximal faces until sizes 62 or 58; every step removes at most one incidence per vertex, so the terminal minima are at least six or seven respectively, hence no vertex disappears. The published bounds in \cite{nine}, table of recursive inputs, apply. All other inequalities in \texttt{dp10-firstrow-v2.py} are the pinned rank-ten minimum code, with $m=81$. The exact entropy restriction is $vt\le L(a)+L(t)+t$, where $L(1)=0$ and $L(m)=\max_{1\le s\le m/2}(L(m-s)+L(s)+s)$; if $h=v-1-b>0$, one has $2t(2^h-1)\le2^h(m-2t)$ as in \cite{min10}. The minimum deletion incidence is at least $\lceil t/2\rceil$ since each original vertex occurs in $A$ at least as often as in $B$.
+
+The recursion returns 47 potentially deficient tuples. Of these 29 have $v=7$ and need not be excluded; the 18 with $v\ge8$ are
+\[
+\begin{array}{c|l}
+t &(v,b) \\\hline
+15 &(8,4),(9,4),(10,4)\\
+16 &(8,4),(8,5),(9,4),(9,5)\\
+17 &(9,5),(9,6)\\
+18 &(9,5),(9,6),(9,7)\\
+21 &(8,5),(9,5)\\
+22 &(9,6)\\
+27 &(8,6)\\
+28 &(8,7)\\
+29 &(8,7)
+\end{array}
+\]
+We close all eighteen below.
+
+\section{The fifteen small-link tuples}
+For $15\le t\le18$, the deletion has $D_8(A)\ge a-4$ and $D_2(B)+8\ge t$; for $t=21,22$, it has $D_7(A)\ge a-6$ and $D_3(B)+7\ge t$. The code reproduces these inequalities except that $(t,v,b)=(15,8,4)$ needs a small sharpening: $a=66$, seven deletion vertices and minimum incidence at least eight. If every vertex has incidence at least ten, any four successive maximal-face deletions give the level-eight size-62 bound. Otherwise choose a vertex of incidence eight or nine; every other vertex has incidence at least $66-32-9=25$, because the family avoiding both vertices has at most $2^5=32$ faces. Write the deletion split at the low vertex as $A_0\sqcup w A_1$ where $A_1\subseteq A_0$. Since $|A_0\setminus A_1|\ge48$, choose four maximal faces there, successively; each is also maximal in the full family (no extension contains $w$). This preserves incidence of $w$ and leaves all other incidences at least 21. The size-62 published rank bound applies.
+
+We adapt the two-dimensional partial-jet obstruction in \cite{min10}. Put $n=8$ at the first twelve tuples and $n=7$ at the three others; let $x$ be the $b$ link variables and $y$ the other deletion variables. After $n$ generic full jets, the remaining kernel in the polynomial span of $A$ has dimension at most $2(10-n)$. Suppose a two-dimensional subspace spanned by $F_1,F_2$ has value-and-$y$-derivative rank at most one identically. The ratio $F_1/F_2$ then belongs to $\mathbb C(x)$, so factoring their gcd gives $F_i=HG_i$, with independent base-only $G_i$ and disjoint variables for $H$ and $G_1,G_2$ (by degree at most one in each variable). Let $l$ be the number of variables used by the two base factors. Use full binary domains of sizes $G=2^l$ and $H_0=2^{v-1-l}$. Partition the $n$ generic points into $u$ nonzeros of $H$, $j$ simple zeros and $d=n-u-j$ double zeros. Product differentiation gives full jets of $G_i$ at the $u$ points and values at the $j$ points; $H$ has full jets at the $d$ points and values at the $j$ points. Consequently
+\[
+ R_u^{\rm cube}(l)+j\le G-2,\quad
+ R_d^{\rm cube}(v-1-l)+j<H_0.
+\]
+Here the $R$ are certified generic lower ranks on the indicated full domains, evaluated by exact modular elimination. Using the universal dominance cutoffs $S=(0,2,8,14,24,30,42,49,56)$ for zero through eight full jets from \cite{min10}, the support sizes of the union of the $G_i$ and of $H$ separately are at least $S_u+j+2$ and $S_d+j+1$. Generic additional values are independent until the kernel is zero, simultaneously for the finitely many supports and point subsets. Their product is at most $a$, by uniqueness of products of monomials on disjoint variables.
+
+The exact code \texttt{factor-firstrow.py}, at either of two primes, tests all 3,231 possibilities and leaves only five exceptions, with $H$ necessarily a single monomial and at least 58 base terms when $n=8$ or 51 when $n=7$. In all five, twice this many faces exceeds $a$, and the count exceeds $a-t$. A nonconstant $H$ would, by downward closure, produce another disjoint copy of all these terms after deleting a variable of $H$, impossible. A constant $H$ would force so many base-only faces although an extra vertex absent from the link has incidence at least $t$, also impossible. Thus every two-dimensional kernel subspace has partial-jet rank at least two at a generic further point, and a one-dimensional kernel is removed by an ordinary value.
+
+For the first $n$ points set $z=0$ in the full ideal. These yield $n$ complete $A$ jets and $n$ link values from the $z$ derivatives. At the remaining points set $z=1$; value minus $z\partial_z$ and the derivatives in $y$ provide pure $A$ partial jets, which kill the kernel by the preceding argument. Modulo the now spanned $A$ columns, the remaining $B$ conditions are $n$ generic values and $10-n$ full jets. These span by the stated lower bounds. The generic nonempty open conditions intersect, so full rank follows.
+
+\section{Three large links}
+For $t=27,28,29$ the recursion shows $D_7(A)\ge a-1$. It suffices to prove $D_3(B)\ge t-7$ under the actual incidence constraints. We certify this by the following finite enumeration of links, not of seven- or eight-cube deletion families.
+
+Enumerate all pair graphs on $b=6$ or $7$ vertices modulo relabeling. Mark the entire permutation orbit of each graph encountered, giving 156 or 1,044 representatives. For each graph, start with the empty face, its singleton and pair faces, and allow precisely the higher cliques to be considered. In increasing binary face order, include a face only when all its immediate proper subfaces are present, or exclude it and all its supersets. Prune when insufficient available faces or incidences remain, or when the current included rows already have rank $t-7$. Rank is exact modular Gaussian elimination on the value-and-Euler-derivative matrix at three fixed integer specializations. The latter pruning is valid for every descendant since rank is monotone under row addition. The minimum link incidences used are 1, 2, 3 respectively, since the incidence in $A$ is at most $\lfloor a/2\rfloor$. The results of the two independent primes, with different points, agree:
+\[
+\begin{array}{rrrrrr}
+b&t&\text{target}&\text{graphs feasible}&\text{certified branches}&\text{exceptions}\\\hline
+6&27&20&15&302&61\\
+7&28&21&267&437&0\\
+7&29&22&187&1116&1
+\end{array}
+\]
+Every modular exception on six vertices has an isolated vertex $w$ (incidence one); the seven-vertex exception is precisely the ideal consisting of all faces of size at most two, with incidence seven at every vertex. No claim of generic rank deficiency is needed for these exceptions: both shapes are impossible as the link in question.
+
+For $t=27$, $a=54$, $v=8$, $b=6$, let $x$ be the extra deletion vertex absent from $B$. Its incidence in $A$ is at least 27 and at most 27, so $A$ is a product with the binary variable $x$. The family avoiding $x$ has 27 faces and contains all 26 faces of $B$ avoiding the isolate $w$. Thus it has at most one face through $w$, and $A$ at most two. Adding the single link incidence contradicts $t=27$. For $t=29$, $a=52$, $v=8$, $b=7$, the complete pair ideal would force each of the seven deletion incidences to be at least $29-7=22$. Their total would be at least 154, but the exact downward-family incidence bound is $L(52)=140$. This contradiction excludes the final shape. All three links are therefore settled; the $l=3$ split gives full rank $81$. Lemma~\ref{81} follows.
+
+\section{Exact format-dependent envelope}
+If $r=80$ and $q>0$, the Borel criterion supplies an ideal $I$ of size $80+q$ with projected rank at most 80. Were there at least eight occupied vertices, begin with the empty face and eight singleton faces and extend by minimal outside faces within $I$ to size 81. This is a downward subideal contradicting Lemma~\ref{81}. With at most six occupied vertices one cannot have 81 faces. Thus there must be exactly seven. If $c_i$ categories occupy the $i$th physical factor, $\sum_i c_i=7$ and $|I|\le\prod_i(c_i+1)$. The integer product is at most $128$ with seven or more nontrivial factors, at most $3\cdot2^5=96$ with six, and at most $3^2\cdot2^3=72$ with five or fewer, by balancing the integer counts. This proves the upper bounds.
+
+With at least seven factors, select two coordinates in each of seven factors. With six and $N\ge80$, at least one factor has three coordinates, and we select three there and two in the other five. These rectangles have capacities 128 and 96 respectively. Each contains seven occupied categories, so its entire chart uses at most $10(7+1)=80$ parameters. Every downward subideal of any size $80+q$ up to the capacity therefore satisfies the projection criterion. Such ideals exist by taking an initial segment of any linear extension of the product order. This proves attainment at every indicated $q$, with zero padding in the remaining ambient dimensions, and finishes Theorem~\ref{thm}.
+
+\paragraph{Reproducibility and scope.}
+The pinned prior bounds and the new scripts give exact certificates over two primes, with 6,462 factor tests and 157,572 direct independent incremental/rollback rank comparisons. The arithmetic is not Lean verification. The ambient entangled-subspace theorem of Lovitz--Johnston \cite{lj} and the tangent-space splitting method of Abo--Ottaviani--Peterson \cite{aop} are important prior inputs. The theorem is the first positive-count row only; it does not claim higher rows, general numerical spectra or external peer review. AI tools assisted research and verification.
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}\small
+\bibitem{borel} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, preceding project, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}.
+\bibitem{min10} X. Wang, \emph{The exact unrestricted minimum non-positive-semidefinite witness rank at multipartite border rank ten}, January 1, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-minimum}{pinned source}.
+\bibitem{nine} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank nine}, January 1, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-nine-envelope}{pinned source}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, Induction for secant varieties of Segre varieties, Trans. Amer. Math. Soc. 361 (2009), 767--792.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+# Audit — January 1, 2027
+Reviewed Gemini1 G1-02 ZIPs 1–6, byte-verified SHA-256. This supplement deliberately publishes only the independently closed lower-bound part of ZIPs 1 and 4. All six original archives have been checked, but broader proposed degree-eleven elimination/window 9–10 is held pending the remaining dependency audit.
+
+- Re-read Peng–Wu Hexagon 2612.01266v1 Section 4 and Appendix A: exact deficit term and incidence inequality, direction bound, profile and grid interpolation.
+- Restored all weight permutations in the cubic verifier (no unproved symmetry pruning) and reran four partitions, 0 survivors. Existing degree-nine theorem also replayed.
+- Rebuilt the supplied degree 1–7 profile table byte-identically (SHA256 b9318563f2b35721f2106c3e7a5e81044569848bd62fb51ef6605d94a143bded). Translation kills the next-leading coefficient for degrees 2–7 (invertible degree), input scaling reduces leading coefficient cosets, and all remaining coefficients/constant shifts are exhaustive. Only zero residues can lift by 19; energy formula follows by mass. No new claim based solely on log.
+- Independent normalized triangle clique search (3 and 4 directions), 94 partitions into at most four groups, exact lower bound 10 factor lines; strengthened to degree 9. All 6 surviving quadratic-grid matrices have 0 balanced slopes; 27,132 subsets and 7,396 ordered affine-orbit pairs checked. Row interpolation covers all quadratic numerators.
+- Replaced need for degree-specific upper-weight profiles in (8,>=10) by analytic local-energy cap 30: largest reduced degree j in 3..8 implies at least j+2 unbalanced normals and all weights >=9-j, so each weight <=39-(j+1)(9-j). This also fixes interpretation of the direction of the reduced-degree inequality.
+- 165 exact factor/deficit/incidence cases: zero survivors. Explicit source and authored PDF reviewed; no external specialist review or Lean verification.

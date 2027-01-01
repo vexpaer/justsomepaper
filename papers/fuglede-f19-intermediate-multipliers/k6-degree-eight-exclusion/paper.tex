@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The degree-eight obstruction at multiplier six over the field of order nineteen}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The degree-eight obstruction at multiplier six over $\mathbb F_{19}$}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical spectral pair in $\mathbb F_{19}^3$ of cardinality $114$, we exclude first moment degrees at most eight on either side. In particular, the degree window is now $9\le d_X,d_Y\le14$, using the previously established upper bound. The key new ingredients are a quotient-plane direction count, a quadratic full-layer grid census, and a factor-deficit calculation. The multiplier-six problem itself remains open.
+\end{abstract}
+\section{Notation and exact inputs}
+Use the notation of Peng--Wu \cite{PW}: for a spectral pair $(X,Y)$, $D(X)$ is the projective set of differences, $Z_X$ is the set of balanced normals, and $B_X$ is its complement. Thus $D(Y)\subset Z_X$ and $D(X)\subset Z_Y$. Write $p=19$, $k=6$, $N=114$, $r=13$, $H=39$ and $M=2pH=1482$. The line and plane caps are $6$ and $19$. Let $P_{X,d}$ denote the first nonzero moment form, which vanishes on $Z_X$, and $f_X$ the count of full normals (those with profile values $0,p$). For an injective pencil, the sum of the positive energies is $M$ and the full normal, if present, exhausts it. A pencil with pole in $B_Y$ is injective. We use the reduced-profile degree bound of Appendix A.1 of \cite{PW}: a pencil with $b$ unbalanced normals admits only reduced profiles of degree at most $b-2$.
+The minimum sums of residues of nonconstant degree-one and degree-two profiles are $171,133>N$ (all quadratic coefficients are enumerated). Thus every nonfull profile has reduced degree at least three, and every pencil without a full normal has at least five unbalanced normals. The existing cubic census \cite{previous}, reproduced without pruning weight order, excludes all nonfull injective pencils with five unbalanced normals: the four possible cubic weight partitions of $H$ are tested using simultaneous polynomial identities. Consequently every nonfull injective pencil has at least six unbalanced normals. We also use the previous one-full-normal theorem for $d_X\ge9$ \cite{rigidity}; its reproduction is included.
+\section{Chord and incidence bounds}
+For a nonzero degree-$b$ chord form, let $l$ be its number of distinct rational factor lines. At any direction outside these factors, two parallel occupied lines, the first with maximal occupancy $a\ge2$ and the second with occupancy $t>0$, have $a+t\le b$ by Cauchy--Davenport. The maximum ordered chord count divided by $N$ is therefore bounded by
+\[
+ S_b=\max_a\frac{a(a-1)+q c(c-1)+s(s-1)}{N},
+ \quad c=\min(a,b-a),\quad N-a=qc+s,\quad 0\le s<c .
+\]
+This uses convexity on the remaining integer occupancies. Put $\delta=\sum_v(1-e_Y(v)/M)$, summing over the poles of all factor lines of the form for $X$. Retaining the deficit in the derivation preceding (4.1) of \cite{PW} gives
+\[
+ N-1\le R(b,l,\delta)=l(p-1)-\frac rp\binom l2+
+ \frac{(b-l)(p^2-k-rl)S_b}{pS_b+r}
+ -r\left(\frac{p-l+1}{p}-\frac{(b-l)S_b}{pS_b+r}\right)\delta .
+\]
+All deficit coefficients used below are strictly positive. The exact values $S_7=115/57$, $S_8=169/57$, and $S_9=172/57$ follow from the finite formula. For $b=7$, the maximum $R(7,l,0)=2121/19<113$ over $0\le l\le7$ excludes degree seven or less (multiply a lower degree chord form to degree seven).
+\begin{lemma}
+If $d_X\le9$, then every projective line $K$ in the normal space of $X$ satisfies $|D(Y)\cap K|\ge5$.
+\end{lemma}
+\begin{proof}
+Normalize any noncollinear triple in the affine plane to $(0,0),(1,0),(0,1)$. Exact clique enumeration over the possible extra directions gives a maximal noncollinear size of three with at most three directions, and five with at most four. Suppose $K$ contains at most four directions of $Y$. Every one of its nineteen parallel affine sections has at most six points: a noncollinear section has at most five, and a collinear section obeys the line cap. Since their sizes sum to $114$, all are collinear six-point sections.
+Group their lines by direction $v$ in $K$. For a group of size $t$, the bases in the quotient by $v$ have at most three collinear, by the plane cap. Each direction of this quotient set determines a plane containing two parallel six-point lines. Their interline differences give at least eleven transverse directions, in addition to $v$. Hence that projective line is a rational factor of the chord form of degree at most nine. Distinct quotient directions give distinct factors through $v$, and those for different $v$ are distinct because the factor meets $K$ only at its defining $v$. For $t\le1$ the lower bound on quotient directions is zero, for $2\le t\le3$ it is one, and for $t\ge4$ it is $\lceil(t+3)/2\rceil$ by the prime-field direction bound (Appendix A.1 of \cite{PW}, after Sz\H{o}nyi). The minimum sum over all 94 partitions of nineteen into at most four parts is ten, impossible at degree at most nine.
+\end{proof}
+For $d_X=8$, put $q_K=|D(Y)\cap K|$. Double counting point pairs gives
+\[
+ \sum_K(q_K-5)(q_K-8)\ge 2879/4.
+\]
+Only factor lines contribute positively. If $f_X=0$, all lines have $q_K\le15$ by the reduced-profile bound, so the sum is at most $8(15-5)(15-8)=560$. Thus $d_X=8$ forces a full normal.
+\section{The degree-eight full-normal grid}
+Suppose there are two full normals; let $I,J$ be their six occupied levels. The cell multiplicities lie in $[0,6]$ and have row and column sums $19$. The bound $6$ follows from the line cap. The moment conditions, by the Lagrange interpolation identity in Appendix A of \cite{PW}, give
+\[
+ m_{ij}=\frac{Q(i,j)}{G_I'(i)G_J'(j)}\pmod{19},
+ \qquad \deg Q\le 10-d_X=2,
+\]
+where $G_I(t)=\prod_{i\in I}(t-i)$ and similarly for $J$. Since all entries are at most six, residues determine the integers uniquely. Independent affine changes on $I,J$ preserve this representation and the number of balanced nonaxis slopes. The supplied exact census covers all $27132$ six-subsets, yielding $86$ affine classes and $7396$ ordered pairs of classes. For completeness, write $Q(i,j)=a j^2+(b+ci)j+q(i)$, where $q$ is quadratic. Enumerate $a,b,c$ and every feasible first three rows; these determine $q$ by interpolation. Test the remaining rows and all column sums. Exactly six grids survive, each with zero balanced slopes (the axes are full). But the pencil spanned by the two normals has at least five difference directions of $Y$, each balanced for $X$, by the lemma. Contradiction. Thus $d_X=8$ implies $f_X=1$.
+\section{Exclusion of all partners}
+If $d_Y\ge10$, every nonfull normal of $Y$ has reduced degree $j\le8$, and its energy is $2p$ times an integer of size at least $9-j$ by the local energy lemma in \cite{PW}. Choose a nonfull injective pencil containing such a normal (the unbalanced normals on the other side form a blocking set). If the largest reduced degree in that pencil is $j$, it contains at least $j+2$ unbalanced normals. Thus each nonfull weight $z=e_Y/(2p)$ is at most
+\[
+ \max_{3\le j\le8}\{39-(j+1)(9-j)\}=30.
+\]
+At most one factor pole is full by \cite{rigidity}; hence $\delta\ge(9/39)\max(0,l-1)$. The exact chord bound $R(8,l,\delta)\ge113$ forces $l\le4$. Every factor line has $q_K\le19$ (the unbalanced normals form a blocking set), so the positive incidence sum is at most $4(19-5)(19-8)=616<2879/4$. Hence $d_Y\le9$.
+
+For $b\in\{8,9\}$, a full normal $u$ on the degree-$b$ side must be orthogonal to a full normal of the partner. Indeed its polar pencil is injective; if nonfull it has $s\ge6$ unbalanced normals. Each yields a full pencil containing $u$ on the first side, hence a factor line (it contains nineteen balanced normals). Their partner energies sum to $M$, so $\delta\ge s-1\ge5$. But $\max_{6\le l\le b}R(b,l,5)<113$. The full normal of the partner is unique by the energy sum. This applies in both directions when $d_X,d_Y\in\{8,9\}$. Since $d_X=8$ implies exactly one full normal and $d_Y=8,9$ implies at most one, both sides have one, denoted $u_0,v_0$, with $u_0\perp v_0$.
+
+Let $a$ of the $l$ factor lines for $X$ pass through $u_0$, and let $i$ of the other $l-a$ lines be injective. All but at most one of the first $a$ line poles have zero partner energy, since $u_0^\perp$ has just one unbalanced normal $v_0$. Each noninjective line pole is in $D(X)\subset Z_Y$. Therefore $\delta\ge\max(0,a-1)+(l-a-i)$. Through-$u_0$ lines contribute at most $154$ to the positive incidence sum; off-$u_0$ injective lines contribute at most $54$ (at most fourteen balanced normals), and other lines contribute at most $70$ (at most fifteen). Exact rational enumeration of all 165 triples $0\le a\le l\le8$, $0\le i\le l-a$ shows that $R(8,l,\delta)\ge113$ and
+\[
+154a+54i+70(l-a-i)\ge 2879/4
+\]
+cannot hold simultaneously. Thus $d_X=8$ is impossible, irrespective of the partner. Symmetry gives the announced lower bound on both sides.
+\begin{theorem}
+For every hypothetical spectral pair of cardinality $114$ in $\mathbb F_{19}^3$, both first moment degrees satisfy $d_X,d_Y\ge9$. Together with \cite{previous}, both lie in $[9,14]$. This does not exclude the remaining moment degrees or settle the multiplier-six case.
+\end{theorem}
+\noindent\textbf{Reproducibility.} Run the script \texttt{verify\_degree\_window.py} with Python; the exact computations require Python 3 and a C++17 compiler. The cubic and degree-nine inputs are reproduced, as is the full quadratic grid. No Lean formalization is claimed. This is an independently checked scope of the Gemini1 G1-02 analysis, with additional audit and corrections by Dot; no claim of external specialist review or certified worldwide priority.
+\begin{thebibliography}{9}
+\bibitem{PW} Q. Peng and P. Wu, \emph{Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields}, 2026, \href{https://hexagonmath.org/2612.01266v1}{Hexagon 2612.01266v1}.
+\bibitem{previous} X. Wang, \emph{High-degree exclusion at multiplier six}, JustSomePaper, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/b63506b34b3cef3fcb41609c8d6b36bde07346a8/papers/fuglede-f19-intermediate-multipliers/k6-high-degree-exclusion}{fixed repository supplement}.
+\bibitem{rigidity} X. Wang, \emph{One-full-normal rigidity at $d\ge9,k=6$}, JustSomePaper, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/b63506b34b3cef3fcb41609c8d6b36bde07346a8/papers/fuglede-f19-intermediate-multipliers/degree-nine-full-normal-rigidity}{fixed repository supplement}.
+\end{thebibliography}
+\end{document}

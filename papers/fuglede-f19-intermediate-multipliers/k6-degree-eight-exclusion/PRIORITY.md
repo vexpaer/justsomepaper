@@ -1,0 +1,4 @@
+# Priority and scope
+Primary source: Qian Peng and Peiwei Wu, [Fuglede's conjecture in F17³ and polar bounds for chord cones over prime fields](https://hexagonmath.org/2612.01266v1), Sections 2, 4 and Appendix A. Their method, moment and pencil theorems, Cauchy–Davenport argument and incidence identity are credited; their F17³ resolution and F19 quadric exclusions are not new here.
+
+Closest internal sources: the previously archived high-degree and degree-nine full-normal rigidity supplements. The newly supported result is the lower bound d_X,d_Y>=9 at k=6, in particular complete obstruction of degree eight against every partner. Targeted searches January 1 found no equivalent published degree-eight exclusion; no global priority certification. G1-02 supplied the degree-eight audit, Dot independently corrected and strengthened the argument. The proposed degree-nine-to-ten full window remains under audit. No external submission, no Lean.

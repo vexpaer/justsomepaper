@@ -1,0 +1,13 @@
+degree <=7 impossible, max R7 2121/19
+cap 3 (3, 1)
+cap 4 (5, 77)
+94 partitions, minimum quotient directions 10
+d8 requires full normal, incidence minimum 2879/4
+(8,>=10) impossible
+165 exact factor/deficit/incidence cases, no survivors
+Verified all 27132 6-subsets of F_19 partition into 86 affine orbits.
+DONE in 0.342488s: ordered_pairs=7396, total_valid_matrices=6, max_balanced_slopes=0
+  bal=0: 6
+[PASS] Every valid deg(H_0)<=2 two-full-normal matrix at k=6, d_X=8 has < 5 balanced slopes.
+
+PASS: universal 9 <= d_X,d_Y <=14 for k=6 (not k=6 exclusion)

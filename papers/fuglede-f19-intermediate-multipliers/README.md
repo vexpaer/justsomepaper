@@ -18,3 +18,7 @@ Run `bash REPRODUCE.sh` and `python verify_independent_lists.py` from this direc
 ## January 1 — k6 degree ten eleven exclusion
 
 G1-02 + Dot: for k=6, (10,11) requires two perpendicular full normals; (11,11) requires at least one full normal. Independent 47,045,881 centered septics plus 1,325 exact inequalities; corrected invalid length-ten centering by grouping high weights 20 and 21. (10,10), lower degrees and the remaining full-normal cases remain open. No Lean; A/72 retained. [Paper](k6-degree-ten-eleven-exclusion/paper.pdf) · [Audit](k6-degree-ten-eleven-exclusion/AUDIT.md) · [Priority](k6-degree-ten-eleven-exclusion/PRIORITY.md).
+
+## January 1 — Complete degree-eight obstruction at multiplier six
+
+G1-02 + Dot: both moment degrees ≥9, so the unconditional window is [9,14] with prior upper bound. Exact quotient-direction and quadratic grid census (7,396 ordered affine class pairs, 6 grids, zero balanced slopes) plus 165 factor-deficit cases. Further proposed degree-eleven exclusions remain under audit. No full k6 solution or Lean, parent A/72 retained. [Paper](k6-degree-eight-exclusion/paper.pdf) · [Audit](k6-degree-eight-exclusion/AUDIT.md) · [Priority](k6-degree-eight-exclusion/PRIORITY.md).

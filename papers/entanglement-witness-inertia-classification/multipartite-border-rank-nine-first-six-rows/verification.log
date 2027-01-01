@@ -1,0 +1,8 @@
+type 0 remaining 1 [(70, 22, 8, 6, 48, 69, 68)]
+type 1 remaining 8 [(68, 14, 8, 4, 54, 68, 67), (68, 21, 8, 6, 47, 68, 67), (69, 14, 8, 4, 55, 69, 68), (69, 15, 8, 4, 54, 69, 68), (69, 15, 8, 5, 54, 69, 68), (69, 21, 8, 6, 48, 69, 68), (69, 22, 8, 6, 47, 69, 68), (69, 22, 8, 7, 47, 69, 68)]
+CacheInfo(hits=69984, misses=2875, maxsize=None, currsize=2875)
+ex47-0.log all 4 rank deficiencies violate necessary incidence
+ex47-1.log all 3 rank deficiencies violate necessary incidence
+ex47a-0.log all 4 rank deficiencies violate necessary incidence
+ex47a-1.log all 3 rank deficiencies violate necessary incidence
+All nine exceptional tuples closed by the paper and exact certificates.

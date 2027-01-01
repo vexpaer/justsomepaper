@@ -1,0 +1,3 @@
+# Priority and scope
+
+The previously public exact first row is by Ximing Wang, pinned in the seven–nine minima supplement, and the complete level-eight envelope is at 78e1e3b0. The present finite extension uses those results, the lower-level exact coupled envelopes, the level-two graph formula, and new compatible-domain / exceptional incidence certificates. Related Segre degeneration method of Abo–Ottaviani–Peterson (arXiv:math/0607191) and ambient entangled-subspace results of Lovitz–Johnston (arXiv:2010.02876) are explicitly credited. The targeted search found no matching exact six-row coupled inertia statement, not a universal priority certification.

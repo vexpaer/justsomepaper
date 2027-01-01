@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The first six inertia rows at multipartite border rank nine}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\title{The first six inertia rows at multipartite border rank nine}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For Hermitian witnesses nonnegative on complex tensors of border rank at most nine, the exact unrestricted negative-count maximum is one at every positive count from 63 through 68. This count is attainable in a fixed format if and only if it has at least six nontrivial factors and sufficient ambient dimension. We combine two-sided tangent/evaluation splitting, recursively strengthened minimum-incidence rank bounds, seven-vertex exhaustive exact rank certificates and nine exceptional-case arguments. This extends the previously known single row at 63; higher rows remain open here.
+\end{abstract}
+\section{Statement and prerequisites}
+Write $D_k(I)$ for the generic Jacobian rank of the functions
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja},\qquad F\in I,
+\]
+where $I$ is a downward family on $v$ occupied non-base category vertices. A face cannot contain two vertices of the same physical factor. The previously proved Borel projection criterion identifies existence of a signature with $r$ positives and $q>0$ negatives with existence of such a coordinate ideal of size $r+q$ having $D_k(I)\le r$ \cite{hierarchy}. Dimensions are unchanged by regarding the categories as binary coordinates or by using the logarithmic derivative at nonzero parameters.
+\begin{theorem}
+For $63\le r\le68$, a level-nine witness with a negative eigenvalue can have at most one negative eigenvalue. Such a signature exists precisely in formats with at least six nontrivial factors and ambient dimension $N\ge r+1$. There are no negative eigenvalues possible at $r<63$.
+\end{theorem}
+The earlier minimum theorem \cite{minima} settles $r=63$ and the range below it. To prove the remaining rows we establish simultaneously, for $1\le s\le5$,
+\begin{align*}
+\text{(I)}\quad &|I|=65+s\Longrightarrow D_9(I)\ge64+s,\\
+\text{(II)}\quad &|I|=64+s,\ \text{fewer than six physical factors}
+\Longrightarrow D_9(I)\ge64+s.
+\end{align*}
+The case $s=0$ of each follows from the minimum theorem. Restriction to a subideal excludes all larger negative counts. For attainment take a six-dimensional binary cube (64 positions) of projected dimension at most $9(6+1)=63$ and adjoin $s$ positions along one additional compatible category with downward link of size $s$. Rank increases by at most $s$. If $N\ge64+s$ and there are at least six factors, such a category exists for $s>0$ (in an existing factor the link can use the other five binary vertices). The Borel criterion proves attainability.
+\section{Finite reduction}
+For deletion $A$ and link $B\subseteq A$ at a minimum-incidence vertex, put $t=|B|$, $a=|A|=m-t$, $b$ the occupied vertex count of $B$. The established ordinary and two-sided splitting inequalities \cite{eight,aop} are
+\[
+ D_k(I)\ge D_k(A)+\min(k,t),\quad
+ D_k(I)\ge\min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l).
+\]
+The latter specializes the two groups of product points to opposite coordinates and adds their opposite-side simple evaluation spans. Both rank opens hold simultaneously. At $t\le s$ apply the appropriate smaller-$s$ result; ordinary deletion adds $t$. At $t\ge s+1$, ordinary deletion suffices if $a\ge63$, since $D_9(A)\ge63$ and $\min(9,t)\ge s+1$. Otherwise $D_9(A)=a$ and only $t\ge11$ in (I), $t\ge10$ in (II) can fail. There are at least seven occupied vertices.
+
+For seven vertices in (I) extend the family to 73 positions in the full seven-cube, preserving minimum incidence $\ge11$. The certificate \texttt{core73-r9.cpp} proves rank at least 72 for every such extension; restriction gives rank $\ge m-1$. For (II) there is an incompatible pair. Extend inside its 96-position domain to size 72, preserving minimum incidence $\ge10$. The certificate \texttt{conflict72-r9.cpp} proves full rank 72; restriction proves full rank for the original.
+
+For $v\ge8$ we use the lower bounds $H_k(m)$, inverse to the existing unrestricted envelopes \cite{low,eight}, or conservative truncated bounds from their known first rows ($k=3,4$). For $k=9$ use $\min(m,63)$. The first independent greedy affine-incidence basis on a downward family has size $v+1$; removing it yields lower bound $v+1+H_{k-1}(m-v-1)$ \cite{minima}. For $k=2$ the remainder of size $u$ has affine rank at least $1+\lceil\log_2 u\rceil$ for $u>0$. When minimal incidence is $\delta$ and $2(\delta-1)>v$, no pair-graph component can be bipartite: a bipartite component has no triples and needs at least $\delta-1$ neighbors on each side. If there is a triple (guaranteed by $\delta>v$ or $m>1+v+\binom v2$), the second greedy affine-incidence basis also has size $v+1$. Thus the two-basis rank bound is $2(v+1)+H_{k-2}(m-2(v+1))$. All lower bounds are capped by $m$.
+
+The entropy and missing-link inequalities of \cite{eight} give
+\[
+ vt\le L(a)+L(t)+t,\quad L(j)=\max_{1\le u\le j/2}(L(j-u)+L(u)+u),\quad L(1)=0;
+\]
+\[
+ 2^b\ge t;\quad 2t(2^h-1)\le2^h(m-2t)\quad(h=v-1-b>0).
+\]
+A further recursive bound uses the fact that each of the $v-1$ occupied vertices of $A$ has incidence at least $\lceil t/2\rceil$: its incidence in $I$ is the sum of those in $A$ and $B$, and $B\subset A$. Starting with the preceding greedy and envelope bounds for $(k,m,v,\delta)$, take the minimum over all feasible minimum-incidence $t$ and link size $b$ satisfying these integer constraints of the maximum of ordinary deletion and every two-sided split; combine with the preceding bounds by taking their maximum. Recursive calls strictly decrease the vertex count. For seven-vertex subfamilies, the previous certified ranks at sizes 55 (level seven, min incidence 16) and 72 (level eight, min incidence 17) also give $m-4$ and $m-8$ by extending within the cube. No unproved rank assumption enters this recursion. The complete implementation is \texttt{verify\_rows.py}. It leaves exactly the following tuples $(m,t,v,b,a)$:
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+(I)&$(70,22,8,6,48)$\\
+(II)&$(68,14,8,4,54),\ (68,21,8,6,47)$\\
+&$(69,14,8,4,55),\ (69,15,8,4,54),\ (69,15,8,5,54)$\\
+&$(69,21,8,6,48),\ (69,22,8,6,47),\ (69,22,8,7,47)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Closing all exceptional tuples}
+\paragraph{The four cases with $t=14,15$ in (II).}
+The seven-vertex deletion $A$ has at most five physical factors, so its incompatibility graph contains either two disjoint forbidden pairs or a forbidden triple (by pigeonhole). Enumerate all size-54 and size-55 ideals in these two domains (72 and 64 possible positions). The direct certificates prove $D_7(A)\ge52$ and $53$ respectively. The greedy bound gives $D_2(B)\ge10$ for $b=4$ and $\ge11$ for $b=5$ at the indicated sizes. Thus the split $p=7,l=2$ is full on both sides.
+
+\paragraph{The one case in (I).}
+Here the unique occupied vertex absent from the six-vertex link splits $A$ into $A_0,A_1$ with $B,A_1\subseteq A_0$, $|A_1|\ge22$ and $|A_0|\le26$. If $B$ has a triple, a bipartite pair-graph component has size at most three; each vertex in it occurs at most three times in $B$. Its total incidence in $I$ is at most $2(|A_0|-22+3)+3\le17<22$, impossible. The level-two graph rank formula \cite{low} then gives $D_2(B)=14$. Since $D_7(A)=48$, the split $p=7,l=2$ gives $48+21=69$. If $B$ has no triple, its size 22 forces the complete two-skeleton on six vertices. The pairs of sizes $(|A_0|,|A_1|)$ are $(24,24),(25,23),(26,22)$. The exceptional certificate gives $D_6(A)\ge44$ for all such families containing the skeleton in $A_0$. The greedy bound gives $D_3(B)\ge17$. Thus $p=6,l=3$ gives $47+22=69$.
+
+\paragraph{The three cases with $b=6,t=21,22$ in (II).}
+There are at most four physical factors in the link, since the selected vertex belongs to a different factor. Six singleton vertices in at most four factors have at least two missing pairs; a triple-free link has at most 20 faces. Thus $B$ contains a triple. For $t=21$, $|A_0|\le27$; for $t=22$, $|A_0|\le25$. A bipartite component of size three would limit the whole link to at most $1+5+7=13$ faces (the remaining three vertices have at most seven nonempty faces). Smaller bipartite components give incidence at most $2(|A_0|-t+2)+2\le18<t$. Hence $D_2(B)=14$. At $t=21$, $D_7(A)=a$ and $p=7,l=2$ is full. At $t=22$, use $p=6,l=3$. The six vertices of $A_0$ are precisely those of $B$ and have at most four factors; hence there are two disjoint forbidden pairs or a forbidden triple. Sizes $(24,23)$ or $(25,22)$ exhaust $A_0,A_1$. The corresponding exact rank tests give $D_6(A)\ge44$ in every case compatible with minimum incidence 22: the few rank-deficient tests violate the necessary inequality $2d_{A_0}(i)+d_{A_1}(i)\ge22$ (because $B\subseteq A_0$). With $D_3(B)\ge17$, the full split gives $47+22=69$.
+
+\paragraph{The final case $(69,22,8,7,47)$.}
+All seven vertices of the link occupy at most four factors. Without a triple, $B$ has 14 edges. A bipartite component would require an isolated vertex with the remaining six vertices having at least 14 of their 15 possible edges: all other disconnected configurations have at most 11 edges, and a connected bipartite graph has at most 12. Those six vertices would need at least five factors, impossible. Thus the graph formula gives $D_2(B)=15$. With a triple, two or more bipartite components can occur at size 22 only if there are five nonbipartite vertices and two isolated vertices: with at most four nonbipartite vertices there are at most $1+15+4=20$ faces (count singleton and pair faces of the remaining bipartite components). Each of two isolated vertices must occur in at least 21 faces of $A$. In any downward family the sum of incidences of two chosen vertices is at most $4/3$ times the number of faces containing at least one of them (fiber on those two vertices). But here at most $|A\setminus B|+2=27$ faces can contain either vertex, contradicting $42\le(4/3)27$. Hence at most one bipartite component and the graph formula with a triple again gives $D_2(B)\ge15$. The split $p=7,l=2$ is full: $D_7(A)=47$ and $15+7=22$.
+\section{Rank certificates and reproducibility}
+The seven-cube link orbit branch tests at size 73 give 14,855,831 and 16,008,108 certified branches, no failure. At size 72 with one incompatible pair, each field certifies 163,941 branches, no failures. The exhaustive 54- and 55-position compatible-domain tests give 27,292 and 18,862 rank certificates per field. The complete-skeleton 48-position tests give 3,901 certificates per field. The 47-position compatible-domain tests enumerate 17,281 cores per field; seven modular deficiencies per field all violate the necessary incidence constraint, leaving 17,274 exact rank certificates each. Every enumeration is by topological addition or maximal deletion, with only full orbit equivalence and necessary incidence/cardinality pruning. A branch is certified once present rows already give the required minor. Each modular nonzero minor is a characteristic-zero nonzero polynomial minor; modular rank deficiency is never treated as an upper rank. Two independent primes/point selections are supplied. The source and logs reproduce the finite reductions and all exceptional tests.
+\paragraph{Scope.} No claim for $r\ge69$, no complete higher-rank envelope, no Lean or external peer review. The result is about coupled inertia, distinct from ambient-only dimensions of entangled subspaces \cite{lj}. 
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{source}.
+\bibitem{minima} X. Wang, Exact minimum ranks and first inertia rows at multipartite border ranks seven, eight and nine, \href{https://github.com/vexpaer/justsomepaper/tree/a368a88b202be62f26df81875444fcbe143fb0b5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-seven-nine-minima}{source}.
+\bibitem{eight} X. Wang, Complete unrestricted inertia envelope at multipartite border rank eight, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification/multipartite-border-rank-eight-envelope}{source}.
+\bibitem{low} X. Wang, Border-rank two, three, four inertia and five through seven envelopes, \href{https://github.com/vexpaer/justsomepaper/tree/78e1e3b06b1682f85d59cfb59ffbd175e54c7d1c/papers/entanglement-witness-inertia-classification}{pinned project}.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, Induction for secant varieties of Segre varieties, \href{https://arxiv.org/abs/math/0607191}{arXiv:math/0607191}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}.
+\end{thebibliography}
+\end{document}

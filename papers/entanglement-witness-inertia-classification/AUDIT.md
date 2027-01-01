@@ -18,3 +18,7 @@ Limitations: no claim of complete numerical spectra, classification of indecompo
 ## January 1: complete unrestricted border-rank-eight inertia envelope
 
 [Supplement PDF](multipartite-border-rank-eight-envelope/paper.pdf) · [Audit](multipartite-border-rank-eight-envelope/AUDIT.md). January 1, 2027: Complete unrestricted border-rank-eight inertia envelope: Q8(r)=2^d−8(d+1) for r=8(d+1)+s, d≥6, 0≤s≤7, zero below r56; all intermediate counts, sharp ambient truncation with ≥d active factors and necessity for attaining the unrestricted maximum. Two-sided tangent/evaluation splitting (Abo–Ottaviani–Peterson credited), four exceptional eight-vertex tuples, 8,695,073 rank-certified branches and 168,599 direct rank tests with clean exact replay; entropy induction all rows. No exact all-budget smaller-factor law, numerical spectra, external review or Lean claim. Six axes reviewed, provisional O/92 retained.
+
+## January 1: first six border-rank-nine inertia rows
+
+[Supplement PDF](multipartite-border-rank-nine-first-six-rows/paper.pdf) · [Audit](multipartite-border-rank-nine-first-six-rows/AUDIT.md). Exact Q9(r)=1 at r=63–68, attainable iff at least six active factors and N≥r+1; zero below r63. Five newly closed rows, recursive incidence bounds, nine exceptional tuples, 31,191,821 two-field certified branches, 134,658 direct rank certificates and fourteen incidence exclusions; fresh independent core replay also passed. No claim for r≥69, full level-nine envelope, numerical spectra, external review or Lean. Provisional O/92 retained after six-axis review.

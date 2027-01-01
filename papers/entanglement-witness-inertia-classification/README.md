@@ -43,3 +43,8 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## January 1: superlinear asymptotic minimum rank
 
 [Supplement PDF](asymptotic-minimum-rank/paper.pdf) · [Audit](asymptotic-minimum-rank/AUDIT.md). Superlinear universal minimum-rank lower bound: liminf R_k (ln ln k)^2/(k ln k) ≥ 1/2, valid across arbitrary tensor formats and factor counts, with explicit bound R_k>k ln k/[32(ln ln k)^2] for k≥exp(64). Together with prior O(k log k) upper construction this narrows the gap to two iterated logarithms. Uses the Borel coordinate-ideal criterion, low-incidence peeling, downward-family entropy bound and probabilistic product-coordinate tangent covering. 167 exact downset incidence checks, 15,030 finite cover inequalities and eight exact large-k certificates. No general exact asymptotic, numerical spectrum, APPT–AS, Lean or external review. O/92 provisional retained.
+
+## January 1: sharp two-term asymptotic minimum rank
+
+[Supplement PDF](sharp-asymptotic-minimum-rank/paper.pdf) · [Audit](sharp-asymptotic-minimum-rank/AUDIT.md). Sharp two-term unrestricted minimum non-PSD level-k witness rank R_k=k log₂ k+k log₂ log₂ k+O(k), including universal leading constant 1. Explicit finite recurrence via sequential maximum-weight affine bases and a noncancelling toric Jacobian minor. 135,070 modular rank checks, 1,173 exact basis comparisons and 100,000 integer recurrence steps. No fixed-format or exact finite minimum, numerical spectrum, APPT–AS, external review or new Lean claim. Draisma toric secant method and previous Borel criterion explicitly credited. Six axes reviewed, provisional O/92 retained.
+

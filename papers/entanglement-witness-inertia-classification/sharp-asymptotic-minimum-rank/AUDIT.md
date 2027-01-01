@@ -1,0 +1,8 @@
+# Independent proof and evidence audit — January 1, 2027
+
+- Rechecked nonzero logarithmic-derivative column scaling and the old Borel projection-to-inertia equivalence (used as a companion theorem).
+- Greedy basis uniqueness uses rank of each descending prefix and strict consecutive individual-weight differences, not an unjustified assertion that distinct exponent sums are all distinct. The augmented Boolean projection bound uses an injective choice of affine coordinates, giving m≤2^(rank−1).
+- For every block choose an invertible minor, then use base L>R(2^v−1) so block exponent sums are digits without carries. In the Laplace expansion, any other nonzero ordered partition first differing at block j has strictly smaller digit there. The unique top-term coefficient is a nonzero product. Padding zero-weight summands is valid. This proves actual generic dominance, not a heuristic dimension count.
+- Exact recurrence monotonicity and summation establish the lower second-order term; binary parameter-count construction gives the matching upper term. No reliance on full Segre nondefectivity.
+- Python exact fractions: all 255 nonempty three-cube families, 360 greedy blocks, 1,173 basis comparisons, 100,000 integer recurrence steps. Both modular fields (trial-division primality checked, 1000003 and 1000033): all 65,535 nonempty four-cube subfamilies and 2,000 sampled categorical-grid subfamilies per field, 135,070 rank checks in total, no retries. These merely corroborate the analytic determinant proof.
+- PDF author Ximing Wang, South China University of Technology; rendered three pages and checked all. No new Lean verification, external specialist review, or independent certification of priority.

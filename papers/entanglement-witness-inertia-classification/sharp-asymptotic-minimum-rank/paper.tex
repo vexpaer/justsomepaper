@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Sharp asymptotic minimum rank of multipartite border-rank witnesses}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\title{Sharp two-term asymptotics for the minimum rank of multipartite border-rank witnesses}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Let $R_k$ be the smallest total rank of a non-positive-semidefinite Hermitian form that is nonnegative on all tensors of border rank at most $k$, minimizing over unrestricted finite tensor formats. We prove
+\[
+ R_k=k\log_2 k+k\log_2\log_2 k+O(k).
+\]
+This closes the logarithmic gap in the previous superlinear bound, including the second-order logarithmic term. The core is a deterministic toric Jacobian argument for arbitrary families of square-free monomials, not only coordinate order ideals: sequential maximum-weight affine bases yield a nonvanishing minor. An explicit integer recurrence provides a universal finite lower bound for every $k$.
+\end{abstract}
+\section{The extremal projection reduction}
+For $V=\bigotimes_i\C^{d_i}$, let $X_k$ be the affine cone of border rank at most $k$, the algebraic closure of the sums of $k$ decomposable tensors. For related generic entangled-subspace methods see \cite{LJ}. We use the previous order-ideal inertia theorem \cite{hierarchy}: an inertia with $q$ negative and $r$ positive eigenvalues exists at level $k$ exactly when some coordinate order ideal of size $q+r$ has projected cone of dimension at most $r$. In particular $R_k$ is the least cardinality of an order ideal $I$ for which $D_k(I):=\dim\pi_I(X_k)<|I|$. Indeed a non-PSD witness has $q\ge1$, and a deficient ideal of size $R$ gives the inertia with $q=1,r=R-1$.
+
+Associate a separate category vertex to each non-base local coordinate. Each product coordinate is a face $F$ with at most one category vertex per mode. There are $v$ category vertices. On the affine product chart, the coordinate functions of $k$ summands are
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}.
+\]
+The earlier argument by coordinate tangent covers and low-incidence peeling \cite{cover} gave a lower bound of order $k\log k/(\log\log k)^2$. To obtain the sharp rate we use nonsingular, noncoordinate product points, for which the logarithmic derivative in a variable multiplies the monomial by its incidence coefficient.
+\section{A weighted-basis Jacobian certificate}
+\begin{lemma}[Greedy affine bases]\label{greedy}
+Let $\mathcal F$ be any nonempty family of distinct subsets of $\{1,\ldots,v\}$, not necessarily downward closed. Associate to each $F$ the row $b_F=(1,\mathbf 1_F)$. Set $g(m)=1+\lceil\log_2 m\rceil$ for $m\ge1$. Give each face the distinct nonnegative integer weight
+\[
+ e(F)=\sum_{a\in F}2^{a-1}.
+\]
+Successively take the maximum-weight basis of the row span of the remaining $b_F$ and delete it. Each basis is unique, and if $m$ faces remain its size is at least $g(m)$.
+\end{lemma}
+\begin{proof}
+The greedy algorithm in decreasing weight order selects as many independent rows as the rank of each descending prefix. A different basis of the same row span has no larger prefix count for any prefix and has a strictly smaller count for at least one. Since every consecutive weight gap is positive, summation by parts shows that the greedy basis has strictly larger total weight. This proves uniqueness, without assuming that sums of binary weights of different subsets of rows are distinct.
+
+If the augmented rows have rank $s$, their unaugmented points have affine dimension $s-1$. There are $s-1$ coordinate functions giving an injective projection on this affine span (choose independent restrictions to its direction space). The projected points belong to $\{0,1\}^{s-1}$. Hence $m\le2^{s-1}$ and $s\ge g(m)$.
+\end{proof}
+
+\begin{theorem}[Universal dominance]\label{dominance}
+If the sequential basis procedure of Lemma~\ref{greedy} exhausts $\mathcal F$ in $h$ blocks, then the $k$-summand square-free chart on $\mathcal F$ is dominant for every $k\ge h$. In particular, this holds for any family of product coordinates, in every tensor format.
+\end{theorem}
+\begin{proof}
+Let the successively selected bases be $B_1,\ldots,B_h$ with $s_j=|B_j|$, and write $R=|\mathcal F|$. For each $j$, choose a set $C_j$ of $s_j$ column indices of the augmented incidence rows such that the corresponding square minor on $B_j$ is nonzero. Put
+\[
+ L=1+R(2^v-1),\qquad A_j=L^{h-j}.
+\]
+If $v=0$, the only face is empty and the statement is immediate; otherwise $L\ge2$. Specialize $w_j=1$, $x_{ja}=t^{A_j 2^{a-1}}$ for a positive scalar $t$. Take the derivative with respect to $w_j$ and the logarithmic derivatives $x_{ja}\partial_{x_{ja}}$ as columns (scalings of ordinary derivatives by nonzero numbers). The row of the $j$th block at $F$ is $t^{A_j e(F)}b_F$. Retain just the columns $C_j$ in each block, giving a square $R$ by $R$ matrix.
+
+Expand its determinant by column blocks. Each term, indexed by an ordered partition $(S_1,\ldots,S_h)$ of the faces with $|S_j|=s_j$, is
+\[
+ \pm\prod_{j=1}^h\det b_{S_j,C_j}\;
+ t^{\sum_{j=1}^h A_j \sum_{F\in S_j}e(F)}.
+\]
+For a nonzero term, $S_1$ is a basis of the initial row span. By uniqueness of the greedy maximum, its total weight is strictly less than that of $B_1$ unless $S_1=B_1$. Each digit $\sum_{F\in S_j}e(F)$ lies in $[0,L-1]$, so the exponent comparison is lexicographic. Conditioning on $S_1=B_1$, the same argument applies to $S_2$ in the remaining row span. Iterate. Thus $S_j=B_j$ for all $j$ is the unique nonzero term of maximal exponent. Its coefficient is a product of nonzero minors; it cannot cancel. The determinant polynomial is nonzero, and some positive $t$ attains full row rank.
+
+The affine sum chart is therefore dominant over $\C$ by the full-row-rank differential criterion. Add unused summands with zero weights if $k>h$. If the coordinates are product coordinates, the chart maps into the corresponding projection of $X_k$. This is a direct weighted-minor certificate, in the spirit of toric secant degeneration methods \cite{draisma}; no generic nondefectivity of the ambient Segre variety is assumed.
+\end{proof}
+
+\section{A finite recurrence and its sharp asymptotics}
+Define $b_0=0$ and, for $j\ge0$,
+\[
+ b_{j+1}=\max\{m\ge1:m-g(m)\le b_j\}.
+\]
+The set is an initial finite interval: $g(m)$ changes by zero or one on a unit increment, and grows logarithmically. Lemmas~\ref{greedy}--\ref{dominance} imply by induction that every family of at most $b_k$ faces has full-dimensional $k$-summand projection. In the first block at least $g(m)$ rows are removed; at most $b_{k-1}$ remain. In particular
+\begin{equation}\label{finite} R_k\ge b_k+1 \qquad(k\ge1).\end{equation}
+The recurrence is exact as a sufficient certificate, not claimed to equal the actual finite minimum. For instance:
+\[
+\begin{array}{r|rrrrrrrr}
+k&1&2&3&4&5&10&100&1000\\\hline
+b_k+1&4&8&13&19&25&59&971&13590
+\end{array}
+\]
+
+\begin{theorem}
+As $k\to\infty$,
+\[
+ R_k=k\log_2 k+k\log_2\log_2 k+O(k).
+\]
+In particular $R_k/(k\log_2 k)\to1$.
+\end{theorem}
+\begin{proof}
+Monotonicity of $g$ gives
+\[
+ b_{j+1}-b_j\ge g(b_j+1),
+\]
+since $m=b_j+g(b_j+1)$ obeys $m-g(m)\le b_j$. Thus $b_j\ge j$, and the increments are at least $1+\log_2(j+1)$. Summing or integrating $\log_2 x$ shows $b_j\ge j\log_2 j-O(j)$. For all sufficiently large $j$, this is at least $j\log_2 j/2$, so the increments are in turn at least $\log_2 j+\log_2\log_2 j$. Their sum is
+\[
+ b_k\ge k\log_2 k+k\log_2\log_2 k-O(k).
+\]
+For the second logarithm, restricting the sum to $\sqrt{k}\le j<k$ bounds each term below by $\log_2\log_2 k-1$ and loses only $o(k)$ compared with $k\log_2\log_2 k$.
+
+For the opposite bound, use the previous binary-product construction \cite{rankfive}. Choose $s$ so that $2^s>k(s+1)$ and take $k(s+1)+1$ faces forming an order ideal in the $s$-cube (e.g. an initial segment of an inclusion-compatible order). A sum of $k$ binary product tensors has affine parameter dimension at most $k(s+1)$; its projected dimension cannot exceed that number. The ideal is thus deficient. For $k\ge4$, taking
+\[
+ s=\left\lceil\log_2 k+\log_2\log_2 k+2\right\rceil
+\]
+ensures $2^s\ge4k\log_2 k>k(s+1)$ (the final strict inequality holds also at $k=4$). Consequently $R_k\le k(s+1)+1=k\log_2 k+k\log_2\log_2 k+O(k)$. Combine this with \eqref{finite}.
+\end{proof}
+
+\paragraph{Consistency checks and scope.}
+The exact verifier checks greedy maximum-weight uniqueness for all 255 nonempty subfamilies of the three-cube and 1,173 basis comparisons using rational echelon elimination; it also computes 100,000 exact recurrence steps. In two prime fields, an independent block determinant/rank implementation verifies all 65,535 nonempty subfamilies of the four-cube and 2,000 additional sampled families on a $3\times3\times2$ coordinate product, per prime. These checks do not substitute for the leading-term proof. The unrestricted-format minimum is characterized to the stated precision, not every finite $R_k$, fixed-format minima, or arbitrary numerical spectra. No new Lean formalization or external specialist review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections, JustSomePaper, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/21df125507b997d00e80c06a58ce566d20129c68/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{companion theorem}.
+\bibitem{cover} X. Wang, A superlinear lower bound for the minimum rank of multipartite border-rank witnesses, JustSomePaper, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/b63506b34b3cef3fcb41609c8d6b36bde07346a8/papers/entanglement-witness-inertia-classification/asymptotic-minimum-rank}{previous bound}.
+\bibitem{rankfive} X. Wang, First nonzero inertia rows at multipartite border rank five, JustSomePaper, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/e740a13fae94d28cce63addd28ef67b13aa28ed7/papers/entanglement-witness-inertia-classification/multipartite-border-rank-five-inertia}{upper construction}.
+\bibitem{draisma} J. Draisma, A tropical approach to secant dimensions, J. Pure Appl. Algebra 212 (2008), 349--363, \href{https://arxiv.org/abs/math/0605345}{arXiv:math/0605345}.
+\bibitem{LJ} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}.
+\end{thebibliography}
+\end{document}

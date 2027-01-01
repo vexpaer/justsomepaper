@@ -1,0 +1,16 @@
+Exact 0/1 affine matroid checks 255 families 360 greedy blocks 1173 basis comparisons
+100000 exact recurrence steps
+1 4 4
+2 8 11
+3 13 16
+4 19 25
+5 25 31
+6 31 43
+7 38 50
+8 45 57
+9 52 64
+10 59 81
+100 971 1201
+1000 13590 15001
+10000 173279 190001
+100000 2088068 2300001

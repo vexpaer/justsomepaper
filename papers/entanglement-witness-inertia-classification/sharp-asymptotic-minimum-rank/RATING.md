@@ -1,0 +1,4 @@
+# O.W.L. v1.3 reassessment
+Provisional O/92 retained (difficulty 21, originality 25, importance 18, reach 15, history/attention 8, methodological innovation 5).
+
+The prior score reflects the entire coupled inertia classification. The new theorem closes the unrestricted asymptotic problem—both the leading logarithm and the log-log correction—and gives a reusable sufficient dominance criterion for arbitrary coordinate families. This extends theoretical reach within the already credited high-level hierarchy. Since the central Borel theorem and binary upper construction are previous work and the key method builds on classical weighted degenerations, no additional above-reference score is awarded. Importance/history are those of the original inertia program rather than a newly credited unrelated problem. Internal proof review and exact supporting checks pass, priority and external specialist verification remain provisional. No new O project or new Lean.

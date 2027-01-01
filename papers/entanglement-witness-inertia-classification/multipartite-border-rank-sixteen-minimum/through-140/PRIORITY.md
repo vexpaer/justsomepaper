@@ -1,0 +1,3 @@
+# Priority and scope
+
+The prior level-fifteen envelope, Borel coordinate-projection criterion, previous size-139 universal and scoped size-144 low-incidence bounds remain expressly credited in the manuscript and its pinned references. Bezout intersection theory, the symmetric-square representation of a conic double cover, and finite-field generic-rank certificates are established ingredients. Claimed new work is the independent-scale kernel criterion and its application, the low-bidegree alternative/product-pencil obstruction, the 68-tuple closure and the resulting universal improvement 140→141 in the minimum-rank lower bound. Priority remains provisional; no claim of global exhaustive search or external peer review.

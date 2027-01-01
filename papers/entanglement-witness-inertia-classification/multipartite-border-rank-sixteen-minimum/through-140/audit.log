@@ -1,0 +1,4 @@
+Fixed-link certificates: {'30edge': 35, '31attach': 20, '34': 1, '35': 2, '36': 3, '37': 2} {'Dnodes': 38363203, 'cert': 9290537, 'rankops': 19181633, 'direct': 144}
+Link tests: 12 completed; all structural exceptions resolved by corresponding fixed-link runs.
+Full six-jet size58 link: n=7 m=58 target=48 md=17 prime=1000003 graphs=1044 feasible=3 nodes=625704855 cert=137542542 leaves=0 fails=0 rankops=312852510 direct_checks=33605
+68 residual tuples accounted for; 8-variable link rank >=30; exact factor audit 5,714,111 assignments.

@@ -85,8 +85,11 @@ theorem thm_exact_five_six_n6 :
     have hb := h6_base_match_bounds c
     have hpow_lo : r6_lo ^ c.val ≤ (2 * f6_exact - 1) ^ c.val :=
       pow_le_pow_left₀ (by simp [r6_lo]; norm_num) (le_of_lt hbr.1) c.val
+    have hr_nn : (0 : ℝ) ≤ 2 * f6_exact - 1 := by
+      have : (0 : ℝ) ≤ r6_lo := by simp [r6_lo]; norm_num
+      linarith [hbr.1]
     have hpow_hi : (2 * f6_exact - 1) ^ c.val ≤ r6_hi ^ c.val :=
-      pow_le_pow_left₀ (by have : (0 : ℝ) ≤ r6_lo := by simp [r6_lo]; norm_num; linarith [hbr.1]) (le_of_lt hbr.2) c.val
+      pow_le_pow_left₀ hr_nn (le_of_lt hbr.2) c.val
     exact abs_le.mpr ⟨by linarith, by linarith⟩
   have h_surf : ∀ F : Fin 6 → ℝ, (∀ i : Fin 6, |F i - f6_exact| ≤ (10 : ℝ) ^ (-14 : ℤ)) →
       (∏ i : Fin 6, (2 * F i) = 5) →
@@ -111,7 +114,7 @@ theorem thm_exact_five_six_n6 :
       pow_le_pow_left₀ (by simp [r6_lo]; norm_num) (by linarith) 6
     have h2 : (4 : ℝ) < (2 * ((1 + r6_lo) / 2 - (10 : ℝ) ^ (-16 : ℤ))) ^ 6 := by
       simp only [r6_lo]; norm_num
-    linarith
+    exact lt_of_lt_of_le h2 h1
   have h_raise_ub : (5 : ℝ) / (2 * (2 * (f6_exact - (10 : ℝ) ^ (-16 : ℤ))) ^ (6 - 1)) ≤
       f6_exact + (10 : ℝ) ^ (-14 : ℤ) := by
     have h1 : (2 * ((1 + r6_lo) / 2 - (10 : ℝ) ^ (-16 : ℤ))) ^ 5 ≤

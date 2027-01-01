@@ -97,8 +97,11 @@ theorem thm_exact_five_six_n5 :
     have hb := h5_base_match_bounds c
     have hpow_lo : r5_lo ^ c.val ≤ (2 * f5_exact - 1) ^ c.val :=
       pow_le_pow_left₀ (by simp [r5_lo]; norm_num) (le_of_lt hbr.1) c.val
+    have hr_nn : (0 : ℝ) ≤ 2 * f5_exact - 1 := by
+      have : (0 : ℝ) ≤ r5_lo := by simp [r5_lo]; norm_num
+      linarith [hbr.1]
     have hpow_hi : (2 * f5_exact - 1) ^ c.val ≤ r5_hi ^ c.val :=
-      pow_le_pow_left₀ (by have : (0 : ℝ) ≤ r5_lo := by simp [r5_lo]; norm_num; linarith [hbr.1]) (le_of_lt hbr.2) c.val
+      pow_le_pow_left₀ hr_nn (le_of_lt hbr.2) c.val
     exact abs_le.mpr ⟨by linarith, by linarith⟩
   have h_surf : ∀ F : Fin 5 → ℝ, (∀ i : Fin 5, |F i - f5_exact| ≤ (10 : ℝ) ^ (-14 : ℤ)) →
       (∏ i : Fin 5, (2 * F i) = 5) →
@@ -123,7 +126,7 @@ theorem thm_exact_five_six_n5 :
       pow_le_pow_left₀ (by simp [r5_lo]; norm_num) (by linarith) 5
     have h2 : (4 : ℝ) < (2 * ((1 + r5_lo) / 2 - (10 : ℝ) ^ (-16 : ℤ))) ^ 5 := by
       simp only [r5_lo]; norm_num
-    linarith
+    exact lt_of_lt_of_le h2 h1
   have h_raise_ub : (5 : ℝ) / (2 * (2 * (f5_exact - (10 : ℝ) ^ (-16 : ℤ))) ^ (5 - 1)) ≤
       f5_exact + (10 : ℝ) ^ (-14 : ℤ) := by
     have h1 : (2 * ((1 + r5_lo) / 2 - (10 : ℝ) ^ (-16 : ℤ))) ^ 4 ≤

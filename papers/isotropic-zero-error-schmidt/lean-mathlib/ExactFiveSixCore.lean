@@ -225,8 +225,7 @@ def projWeightTerm {n : ℕ} (Y X : BinTree Vec5 n) (bs : Bits n) : BinTree ℤ 
 
 /-- Unnormalized Pauli-support weight tree of `P = X A Xᵀ`. -/
 def projWeightTree {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) : BinTree ℤ n :=
-  let Y := mapTree (Vec5.matMul A) X
-  sumOverBits (projWeightTerm Y X)
+  withTree (mapTree (Vec5.matMul A) X) (fun Y => sumOverBits (projWeightTerm Y X))
 
 /-- Exact unnormalized Walsh-moment tree of `P = X A Xᵀ`. -/
 def projMomentsTree {n : ℕ} (X : BinTree Vec5 n) (A : Mat5) : BinTree ℤ n :=
@@ -278,7 +277,7 @@ theorem projMomentsTree_D_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
     ((evalTree (projMomentsTree X A) 0 : ℤ) : ℝ) =
       (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n, (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) a b ^ 2 := by
   unfold projMomentsTree projWeightTree
-  rw [withTree_eq, evalTree_fwhtTree_zero, sumTree_sumOverBits']
+  rw [withTree_eq, evalTree_fwhtTree_zero, withTree_eq, sumTree_sumOverBits']
   let P : Matrix (G2 n) (G2 n) ℝ := evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ
   change (∑ x : G2 n, (sumTree (projWeightTerm (mapTree (Vec5.matMul A) X) X (bitsOfG2 x)) : ℝ)) =
       (2 : ℝ) ^ n * ∑ a : G2 n, ∑ b : G2 n, P a b ^ 2
@@ -326,7 +325,7 @@ theorem projMomentsTree_walsh_eq {n : ℕ} (X : BinTree Vec5 n) (A : Mat5)
         ((-1 : ℝ) ^ (U ∩ pauliSupp x z).card) *
         (∑ a : G2 n, pauliSign a z * (evalVec5 X * evalMat5 A * (evalVec5 X)ᵀ) (a + x) a) ^ 2 := by
     unfold projMomentsTree projWeightTree
-    rw [withTree_eq, evalTree_fwht_sumOverBits']
+    rw [withTree_eq, withTree_eq, evalTree_fwht_sumOverBits']
     refine Finset.sum_congr rfl fun x _ => ?_
     dsimp only [projWeightTerm]
     rw [mapTree_sqInt, evalTree_fwht_orCollapse, evalBits_bitsOfG2]

@@ -39,7 +39,7 @@
         "history_attention": 5,
         "method_innovation": 5
       },
-      "basis": "Complete realization of every additive submonoid as the exact threshold/minimum-attainment pattern of one fixed normal diagonal pair. Answers the infinite alternation residual in Esa (2026) at order 9 (order-18 parent, order-12 and order-9 supplements), general dimension 9 sum of generators, strict quantitative nonmember gap, and exact UHF supernatural-divisibility criterion. Original finite-normal amplification counterexample and reference certificate credited to Esa; earlier MZ/MSZ and spectral-splitting sources credited. New relative trace interpolation, tangent label equalization and global dimension-free deformed trace certificate. Exact finite identity/combinatorial replay, internal second derivation, no Lean/external review; provisional O/90. Order-twelve supplement: exact four-list Gram completion and rational cycle with uniform relative estimate; minimum order remains open. Order-nine supplement uses zero-leading-cross direction, dual color quantization and two-scale uniform global trace bound; exact 78 direct Gram checks; minimum order unresolved.",
+      "basis": "Complete realization of every additive submonoid as the exact threshold/minimum-attainment pattern of one fixed normal diagonal pair. Answers the infinite alternation residual in Esa (2026) at order 9 (order-18 parent, order-12 and order-9 supplements), general dimension 9 sum of generators, strict quantitative nonmember gap, and exact UHF supernatural-divisibility criterion. Original finite-normal amplification counterexample and reference certificate credited to Esa; earlier MZ/MSZ and spectral-splitting sources credited. New relative trace interpolation, tangent label equalization and global dimension-free deformed trace certificate. Exact finite identity/combinatorial replay, internal second derivation, no external review; initial release had no Lean; provisional O/90. Order-twelve supplement: exact four-list Gram completion and rational cycle with uniform relative estimate; minimum order remains open. Order-nine supplement uses zero-leading-cross direction, dual color quantization and two-scale uniform global trace bound; exact 78 direct Gram checks; minimum order unresolved.\nPhase 3 scoped Lean verification (64 theorems) covers algebraic identities and conditional perturbation/coercivity implications; whole-paper analytic hypotheses not verified. Exact branch 04981500 passed CI 53202619616; main CI pending. Mathematical O/90 unchanged.",
       "gate_checks": {
         "A": true,
         "E": true,
@@ -69,10 +69,13 @@
         "papers/normal-orbit-amplification-monoids/order-nine/PRIORITY.md",
         "papers/normal-orbit-amplification-monoids/order-nine/RATING.md",
         "papers/normal-orbit-amplification-monoids/order-nine/README.md",
-        "papers/normal-orbit-amplification-monoids/order-nine/SHA256SUMS"
+        "papers/normal-orbit-amplification-monoids/order-nine/SHA256SUMS",
+        "papers/normal-orbit-amplification-monoids/lean/PerturbationAndCoercivity.lean",
+        "papers/normal-orbit-amplification-monoids/lean/Audit.lean",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/53202619616"
       ],
       "assessment_date": "2027-01-01",
-      "assessment_scope": "Exact all-positive amplification count classification for arbitrary additive submonoids; fixed diagonal normal pairs, one fixed threshold; UHF exact attainment, not strict infimum gap or minimality; order-nine upper bound.",
+      "assessment_scope": "Exact all-positive amplification count classification for arbitrary additive submonoids; fixed diagonal normal pairs, one fixed threshold; UHF exact attainment, not strict infimum gap or minimality; order-nine upper bound. Phase 3 scoped Lean verification (64 theorems) covers algebraic identities and conditional perturbation/coercivity implications; whole-paper analytic hypotheses not verified. Exact branch 04981500 passed CI 53202619616; main CI pending. Mathematical O/90 unchanged.",
       "review": {
         "type": "internal_scope_proof_and_evidence_review",
         "problem_significance": "Complete classification of normal unitary-orbit amplification attainment patterns and operator-algebraic consequence.",

@@ -10,3 +10,6 @@ Ximing Wang — South China University of Technology. Improves the unrestricted 
 
 
 **Latest universal improvement:** [Dominance through 140](through-140/paper.pdf), 141≤R16≤145; at least 140 positives. [Audit](through-140/AUDIT.md). Earlier [low-incidence through 144](low-incidence-through-144/paper.pdf) and [rational-net separation](rational-net-separation/paper.pdf) retained as scoped intermediate supplements.
+
+
+**Latest scoped improvement:** [Residual dominance at 141 and near-balanced links through 144](residual-141-near-balanced/paper.pdf). 67/90 residual tuples closed, 23 open; low-incidence cutoff 26 and six-link minimum-incidence ≥47 through size144. Universal 141≤R16≤145 unchanged. [Audit](residual-141-near-balanced/AUDIT.md).

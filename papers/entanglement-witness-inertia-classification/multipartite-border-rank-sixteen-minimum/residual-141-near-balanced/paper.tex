@@ -1,0 +1,117 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Residual sixteen-jet dominance at 141 and near-balanced links through 144}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Residual sixteen-jet dominance at 141 and near-balanced links through 144}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+We extend the independent-scale tangent-kernel method to arbitrary missing dimension and local kernel codimension. This closes new deletion configurations at size 141 and extends the universal eight-variable low-incidence bound from 25 to 26 through size 144, while a near-balanced decomposition and small complementary-relation rank updates prove dominance through 144 coordinates for eight-variable families with a six-variable minimum link of size at least 47. Of the ninety residual size-141 tuples, sixty-seven are now closed (including twenty-five from earlier results); twenty-three remain. The near-balanced certificate verifies 343,979,434 compatible configurations at size 144 and link size 47, with 361 opposite-prime rescues, and 29,552 at link size 48. The size-26 link cut uses 476,183,386 certified branches and 501 opposite-prime rescues. The universal minimum non-PSD witness rank remains $141\le R_{16}\le145$.
+\end{abstract}
+Use the notation and Borel coordinate-projection reduction of \cite{prior,low}: $I=A\sqcup zB$ is a downward family, $t=|B|$ is the minimum variable incidence, $v$ is the number of variables and $b$ is the number of active variables of $B$. Write $a=|A|=|I|-t$. The rank $D_k$ refers to the Jacobian with $k$ generic full jets of a multiaffine coordinate parametrization. The predecessor establishes universal $D_{16}(I)=|I|$ for $|I|\le140$; throughout this supplement no universal size-141 statement is asserted.
+\section{A kernel lift with arbitrary local codimension}
+At the split with $l$ infinity points the $A$ block receives $16-l$ full jets and $l$ values, while $B$ receives $l$ full jets and $16-l$ values. We may first quotient out all derivative columns genuinely zero on $B$: their independent perturbations have a fixed span in $A$ for all nonzero scales. Subsequent rank obstructions in the quotient extend polynomially to zero scales. Let $W$ be the remaining missing $A$ quotient of dimension $d$, let $K$ be the kernel of $B$ derivative columns modulo its value columns, and let $E_i$ map derivative coefficients at infinity point $i$ to $W$. With independent perturbation scales the first-order map is $M(w):K\to W$, $M(w)k=\sum_i w_i E_i k_i$, as in \cite{prior}.
+\begin{lemma}\label{general}
+Suppose a given directional derivative of $B$ has rank $c<l$ among the $l$ samples, with every $c$ of the columns spanning that image. Put $q=l-c$. Let the corresponding derivative vectors $a_i\in W$ span $W$. Suppose at a selected sample $i$, $E_i$ is onto, and the projection of $K$ onto that sample's local derivative coefficients has codimension at most $q-1$. Then the perturbation attains full rank.
+\end{lemma}
+\begin{proof}
+If not, every $M(w)$ has deficient rank. For any $q$-element set $S$ containing $i$, turn off scales outside $S$. The kernel restricted to this one directional derivative projects surjectively onto the coefficients on $S$, since its complementary $c$ columns span its image. Thus for all nonzero scales on $S$, the image of $M(w)$ contains $W_S=\operatorname{span}\{a_j:j\in S\}$. The matrix obtained by adjoining fixed columns for $W_S$ to $M(w)$ must have rank below $d$. Its maximal minors are polynomial in $w$; set all scales except $w_i$ to zero. We obtain
+\[
+ \dim\big(E_i(\operatorname{pr}_iK)+W_S\big)<d.
+\]
+The local space $H_i=E_i(\operatorname{pr}_i K)$ has codimension at most $q-1$ in $W$. Because the $a_j$ span $W$, choose at most $q-1$ of them which span $W/H_i$ (the image of $a_i$ is zero, as the one-direction kernel projects onto sample $i$). Include $i$ and fill to a set $S$ of size $q$. Then $H_i+W_S=W$, a contradiction. Full first-order rank gives a nonzero leading maximal minor.
+\end{proof}
+The proof uses no distinctness or full independence of subsets of the $a_j$; only their span and the rank of the complementary $B$ columns matter. The previous one-row-beyond criterion follows when $d=q+1$ and the local codimension is at most $d-2$. In particular, the new lemma reaches $d=q+2$ and beyond when $d\le l$, provided the local codimension is small enough. If $d\le q$ and every $d$ of the $a_i$ are independent, the ordinary lift on a support of size $q$ suffices. If the local projection of $K$ is onto, one selected perturbation suffices with no directional condition.
+\section{Eight-variable residuals}
+The new incidence ledger uses universal dominance through 140 and the exact six-variable rank tables of \cite{prior}; \texttt{ledger141.py} produces 90 residuals. The scoped theorem \cite{low} disposes of 25 with $v=8$ and $b\le5$ or $t\le25$. All calculations below use certified generic lower bounds and independently generic values, not approximate ranks.
+\paragraph{Six-variable links.}
+When $b=6$ one chart direction is absent on $B$. The previously certified $A$ partial capacities at $l=2,3,4,5$ are $116,110,104,98$, respectively, retaining that extra derivative at every infinity point. These capacities and the six-variable tables close $t=26,31,32,37,38,39,40,43,44,45,46$ by a direct full split. The table records the choices in \texttt{closure.log}.
+At $t=28$, minimum incidence $c\ge2$ in the link gives two-jet rank 14, so $l=2$ suffices. At $c=1$, use $l=3$ and quotient genuine zero columns; the remaining $A$ deficiency is $d=3$. The isolated-variable directional rank is one ($q=2$), the partial cap 113 includes all three additional derivative vectors, and the other two jets on the five-variable 27-face deletion have rank 12. These two jets, the singleton row and 14 remaining values leave at most one residual $B$ row. A full selected $A$ jet with the other partial samples gives full rank. Lemma~\ref{general} closes this case.
+At $t=33$, incidence $c\ge2$ gives rank at least 20 at three jets and the direct split; at $c=1$ use $l=4$ after quotienting the absent variable, $d=4,q=3$. The five-cube deletion has 32 faces, three-jet rank 18; the singleton row and 13 remaining values leave at most one residual row. The two-extra cap 108 supplies the span of the $a_i$. At $t=34$, incidence $c\ge3$ gives rank 21 at three jets; the only lower possible incidence is two. Again $l=4$, now $d=3,q=2$. The 32-face deletion, two link rows and 13 values leave at most one residual. The selected full $A$ jet fills $A$ in both cases by the partial cap 110. Lemma~\ref{general} applies. The last closed six-link tuple $t=47$ follows from Section~\ref{near}.
+\paragraph{Seven-variable links.}
+For $t=29,34,35$ the full $A$ splits use $l=2,3,3$ with respective link targets $15,21,22$. The prior exact link tests have 35, 1, 2 failing masks. All of these are closed by rechecking the simultaneous interpolation against every compatible $A$ of size $141-t$. We also recheck the 35, 20, 3, 2 previous exceptions at $t=30,31,36,37$ respectively; only the associated masks, not their whole tuples, are claimed without the additional arguments below.
+At $t=37$ and minimum link incidence $c\ge3$, use $l=3$ and target 24; the two exceptional masks are now closed. For $c=1,2$, use $l=4$, $d=4$, $q=4-c$. The six-variable deletion of size $37-c$ has three-jet rank 21; the $c$ link rows and 13 values leave at most $37-(21+c+13)=3-c=q-1$ residual rows. The cap 104 with one extra direction gives $d$ independent projected directions, and a full selected jet fills $A$. Lemma~\ref{general} closes both cases.
+At $t=43,44$, use $l=4$ directly for $c\ge t-40$ (the six-variable deletion split gives four-jet rank at least $t-12$). Otherwise take $l=5$; the $A$ deficiencies are respectively 5 and 4 and the cap 98 supplies all projected directions. The case $t=44,c=1$ is the ordinary lift. In the remaining cases $(t,c)=(43,1),(43,2),(44,2),(44,3)$, the six-variable deletion has size 41 or 42 and four-jet rank 28; adding $c$ link rows and 12 values leaves local codimension at most $t-40-c\le 4-c=q-1$. The new lemma closes these cases (in particular $d=5,q=3$ and $d=4,q=2$). A selected full $A$ jet is guaranteed by the preceding full 12-jet split. For all the low-incidence applications above, the full $B$ block follows from the tables or their seven-variable deletion splits; full univariate-link ranks hold because $c$ generic values span a $c$-dimensional coordinate space.
+At $t=51$, minimum incidence in the seven-variable link is at least 6; at 6 the two-block six-variable table split gives five-jet rank 40, and at least 7 the previously certified link test supplies rank 40. Take $l=5$. At $t=58$, incidence at least 17 and the previous six-jet rank-48 certificate allow $l=6$. Both $A$ blocks are full.
+\begin{theorem}
+For at most eight active variables and size at most 144, the minimum-incidence threshold in \cite{low} improves from 25 to 26: every family having minimum incidence at most 26 or at most five active link variables is dominant at sixteen jets.
+\end{theorem}
+\begin{proof}
+It remains to treat exactly eight variables, $t=26$ and $b=6,7$; the other cases are covered by \cite{low}. Extend $A$ to size $144-26=118$ by adjoining minimal missing faces of the seven-cube, leaving $B$ and the minimum incidence unchanged. For the maximal size use the simultaneous interpolation certificate of Section~\ref{near} without the near-balanced restriction: enumerate every compatible reversing complement $D$ of $A$, retaining the rank-saturation branches and necessary incidence floors. The six-link run has 13,049 link masks, 367,203,921 deletion nodes, 112,798,842 certified branches, and 115 deficient modular leaves; the seven-link run has 42,036 link masks, 1,183,009,842 deletion nodes, 363,384,544 branches and 386 deficient modular leaves. All 501 deficient leaves have full direct rank in the other prime. The 7,269 independent direct comparisons and replay logs are included. Thus all applicable size-144 configurations and their smaller projections are dominant.
+\end{proof}
+\section{Higher-variable residuals}
+We use the separated-factor support tests and low-bidegree net alternatives of \cite{prior}. For clarity, let $F$ fixed full jets and $V$ other values constrain a residual on $d_0$ variables of support size $M$. If a nonconstant ratio of two residual polynomials omits $h$ variables whose incidence is at least $c$, write its coprime pencil on $s$ used variables with union downward support $u$, and its common factor on the remaining variables with support $w$. Necessarily
+\[
+ uw\le M,\quad
+ u\lceil w/2^h\rceil\le M-\lceil c(2-2^{1-h})\rceil.
+\]
+As in \cite{prior}, distribution of fixed jets between the two factors imposes
+$D_x(u,s)+z+p\le u-2$ and
+$D_y(w,d_0-s)+z+V-p\le w-1$, with $x+y+z=F$ and $0\le p\le V$.
+The two-independent-pencil product has the second bound $w-2$ instead of $w-1$. All the tests for the following tuples use exact table/recursive minima. At an absent direction on $B$ the incidence in $A$ is at least $t$, which strengthens the union cut. The expanded \texttt{factor141.py} audit checks 7,220,499 integer assignments.
+\paragraph{Infinity recoveries.}
+For $(t,b,a)=(22,5,119)$ use $l=2$; for $(27,5,114)$, $(28,5,113)$, $(28,6,113)$, $(29,5,112)$, $(29,6,112)$, $(29,7,112)$ use $l=3$. Each has $v=9$; the $B$ block is full and the $A$ residual before the selected value has dimension at most two by the improved rank table and recurrence. The separated-factor tests exclude ratios omitting the absent chart directions. Consequently the value and genuine zero-column derivatives at the selected point fill the corresponding one-row deficiency, using polynomial perturbation as above.
+\paragraph{Zero recoveries.}
+For every row in the next table the $A$ block is full at the unperturbed split. The residual dimensions before the selected zero-point value are bounded as displayed: on $A$ retain all other full jets and the $l$ infinity values; on $B$ retain its $l$ full jets and the other $15-l$ values. At the selected point, the derivative kernel of $A$ recovers the missing $B$ rows. The rank inequalities are detailed in \texttt{closure.log}.
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$t$&$v$&$b$&$l$&$(\dim A_0,\dim B_0)$ upper bounds&Method\\
+\midrule
+32&10&5&3&(2,2)&absent direction\\
+33&9&6&3&(3,2)&net / pencil\\
+34&9&6,7&3&(2,2)&absent direction\\
+35&9&6,7&3&(2,2)&absent direction\\
+35&9&8&3&(2,2)&pencil separation\\
+42&9&7&4&(3,2)&net / pencil\\
+43&9&8&4&(3,2)&net / pencil\\
+44&9&7&4&(2,4)&absent direction\\
+44&9&8&4&(2,3)&pencil / net\\
+\bottomrule
+\end{tabular}
+\end{center}
+An absent-direction test ensures the selected value and retained absent derivatives fill $A_0$, so the kernel projects onto all removed base derivative coefficients. For the four-dimensional $B_0$ at $t=44,b=7$, a selected full jet fills it, since the five-jet lower bound plus eleven other values is at least 44. Thus all three missing rows are recovered without claiming that every independent quadruple is a dominant projective three-space.
+For net/pencil separation, the tests show every ratio of the $A$ net uses every variable and exclude a symmetric product of two pencils. The fixed-point projection alternative from \cite{prior} would omit a variable. The remaining linear projection would identify the reduced pencils; the $A$ ratio is full-variable so has constant common factor, and the opposed $B$ support is already dominated by the fixed $A$ jets. This is impossible. For two pencils the same conclusion follows directly by restricting to a coordinate line on which the full-variable ratio is nonconstant: a dependent joint image curve must have bidegree $(1,1)$.
+For the reverse net at $t=44,b=8$, the $A$ pencil is full-variable. If it were algebraic over the $B$ net, that net would also be active in all eight variables. The two-pencil product test excludes the product alternative. In the fixed-point alternative, the factor test for $B$ allows at most two omitted variables per ratio and in each nonempty omission case the common factor is constant. Thus every group of variables assigned to a fixed point has size at most two, and a monomial using variables from two distinct groups has coefficient vector zero (the two fixed directions are distinct). The union support lies in a downward family of at most $1+8+4=13$ faces, which the four fixed $B$ jets already dominate. This contradiction excludes the fixed-point alternative, leaving the impossible linear projection. In the smaller residual dimensions the analogous pencil argument or unconstrained derivative applies.
+These arguments close all but two higher-variable tuples: $(t,v,b)=(32,9,5),(43,9,7)$.
+\section{Near-balanced six-link families}\label{near}
+\begin{theorem}
+If $I$ has eight active variables, $|I|\le144$, and a minimum-incidence variable $z$ of incidence $t\ge47$ has a link $B$ on six active variables, then $D_{16}(I)=|I|$.
+\end{theorem}
+\begin{proof}
+Let $x$ be the seventh variable of the deletion, absent from $B$, and write $A=C\sqcup xL$ with $C,L$ downward families on six variables, $B,L\subseteq C$. Because $x$ has incidence $|L|\ge t$, $|C|\ge |L|\ge t$ and $|I|\ge3t$. Thus $t\in\{47,48\}$; at 144 and $t=48$ one has $C=L=B$. It suffices to handle size 144, since any smaller such family extends to 144 by adjoining missing minimal faces to $A$ (or to $C,L$ in downward order), preserving $B$ and the incidence floor $t$. Every coordinate projection of a dominant larger family is dominant.
+For $t=47$ and size 144, $|C|+|L|=97$ and $47\le |L|\le |C|\le50$. Enumerate $B$ up to pair-graph permutations, then $C$ by at most three additions of minimal missing faces in increasing mask order, and $L$ by removing maximal faces of $C$ in decreasing mask order. Every compatible pair appears: addition and deletion orders preserve the downset property. Reject only families violating the necessary original incidence floor $t$.
+\paragraph{Exact rank certificate.}
+Complete the argument by taking the invertible $128\times128$ seven-cube Jacobian $J$ at sixteen explicit integral sample points modulo a prime. For independent nonzero $z$-coordinates, set $T=J^{-1}\operatorname{diag}(z_i)J$, repeating the scalar over each value/derivative block. Verify $JT=\operatorname{diag}(z_i)J$ entrywise. As in \cite{low}, after eliminating the full cube variables, the kernel $N$ of the sixteen evaluation rows on $B$ must map under $T$ with full column rank $s=t-16$ to the coordinates missing from $A$. The program verifies $N$ as an actual nullspace, and the resulting missing-coordinate matrix rank directly. Reversing masks identifies the missing set with a downward set $D$.
+The balanced reference $A=B\sqcup xB$ has missing set $D_*=S\sqcup xS$, $S$ the reversing complement of $B$ in the six-cube; its restriction matrix $M_*$ has $n_*=2(64-t)$ rows. For $t=47$ this is 34 rows and $s=31$. It has full rank in the stated prime for all masks. In the near-balanced case the missing set differs by a few removed rows $R=D_*\setminus D$ and added rows $U=D\setminus D_*$. Precompute a basis of the left nullspace of $M_*$ and coefficient expressions of every new row in the span of $M_*$. Each expression and every reference relation is verified by exact multiplication. For the augmented matrix with all reference and new rows, its rank remains $s$ and a left nullspace basis consists of the old relations and one relation for each added row. If $r$ rows are removed, the rank of the remaining matrix is
+\[
+ s-r+\operatorname{rank}\big(\text{left-null basis restricted to }R\big).
+\]
+Indeed the left nullspace dimension decreases by the rank of the restriction, and row count decreases by $r$. This formula reduces each near-balanced check to a tiny relation matrix. Independent reverse elimination verifies sampled updates and every failing update. No genericity of the finite-field point is assumed: only certified nonzero minors are used.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$|I|$&$t$&compatible checks&first-prime failures&rescued\\
+\midrule
+141&47&40,460&0&0\\
+142&47&2,131,570&0&0\\
+144&47&343,979,434&361&361\\
+144&48&29,552&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 142 run is independently repeated with both direct elimination and the update formula (identical counts). The 144 near-balanced run has 5,611 direct checks, and all 361 exceptional masks have full direct rank in the other prime. At $t=48$ all 29,552 balanced reference checks pass directly. Every enumeration respects permutation symmetry only among the six active link variables, then exhausts all compatible deletions including the seventh variable. Thus the theorem holds in characteristic zero.\end{proof}
+\section{Scope and reproducibility}
+The 98 fixed seven-link masks at size 141 yield 51,522,584 deletion nodes and no failing terminal, independently reversing 200 selected ranks. The new ledger closure is 25 previous + 15 six-link + 9 seven-link + 18 higher-variable tuples. The remaining 23 are explicitly enumerated in the audit; no claim is made about universal dominance at size 141, the exact $R_{16}$, full rank-sixteen inertia envelope, Lean formalization, or external peer review. Parent assessment remains provisional O/92. AI assistance supported mathematical exploration, verification and drafting.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{pinned proof and certificates}, 2027.
+\bibitem{low} X. Wang, Low-incidence dominance through 144, \href{https://github.com/vexpaer/justsomepaper/commit/ea64c18e808400cfa12a891bb9588083dce93eb3}{pinned proof and certificates}, 2027.
+\bibitem{net} X. Wang, Rational-net separation, \href{https://github.com/vexpaer/justsomepaper/commit/7dd8eb1815fac8702b6ae6b8825b5ebe0750e2ec}{pinned proof and certificates}, 2027.
+\end{thebibliography}
+\end{document}

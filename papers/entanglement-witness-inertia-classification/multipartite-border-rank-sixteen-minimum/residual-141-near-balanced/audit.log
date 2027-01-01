@@ -1,0 +1,72 @@
+ledger 90 {'prior': 25, 'high-vertex': 18, 'six-link': 15, 'seven-link': 9, 'open': 23}
+six direct 26 2 115 13
+six direct 31 3 110 19
+six direct 32 3 109 19
+six direct 37 4 104 28
+six direct 38 4 103 28
+six direct 39 4 102 28
+six direct 40 4 101 28
+six direct 43 5 98 35
+six direct 44 5 97 35
+six direct 45 5 96 35
+six direct 46 5 95 35
+six regular 28 2 2 113 14
+six regular 33 3 2 108 20
+six regular 34 3 3 107 21
+seven A full 29 2 112 112
+seven A full 34 3 107 104
+seven A full 35 3 106 104
+seven A full 37 3 104 104
+seven A full 43 4 98 96
+seven A full 44 4 97 96
+seven A full 51 5 90 88
+seven A full 58 6 83 80
+local rank (27, 2, 5, 1, 12)
+local rank (27, 3, 5, 1, 18)
+local rank (32, 3, 5, 1, 18)
+local rank (36, 3, 6, 1, 21)
+local rank (35, 3, 6, 1, 21)
+local rank (42, 4, 6, 1, 28)
+local rank (41, 4, 6, 1, 28)
+higher infinity 22 9 5 119 2 116 12
+higher infinity 27 9 5 114 3 110 18
+higher infinity 28 9 5 113 3 109 18
+higher infinity 28 9 6 113 3 109 19
+higher infinity 29 9 5 112 3 108 18
+higher infinity 29 9 6 112 3 108 19
+higher infinity 29 9 7 112 3 108 20
+higher zero 32 10 5 109 3 104 18 2 2
+higher zero 33 9 6 108 3 102 19 3 2
+higher zero 34 9 6 107 3 102 20 2 2
+higher zero 34 9 7 107 3 102 20 2 2
+higher zero 35 9 6 106 3 101 21 2 2
+higher zero 35 9 7 106 3 101 21 2 2
+higher zero 35 9 8 106 3 101 21 2 2
+higher zero 42 9 7 99 4 92 29 3 2
+higher zero 43 9 8 98 4 91 30 3 2
+higher zero 44 9 7 97 4 91 29 2 4
+higher zero 44 9 8 97 4 91 30 2 3
+open tuples
+141 29 8 6 112 2
+141 30 8 6 111 3
+141 30 8 7 111 2
+141 31 8 7 110 3
+141 32 8 7 109 2
+141 32 9 5 109 1
+141 33 8 7 108 1
+141 35 8 6 106 1
+141 36 8 6 105 2
+141 36 8 7 105 1
+141 38 8 7 103 3
+141 39 8 7 102 2
+141 40 8 7 101 1
+141 41 8 6 100 1
+141 42 8 6 99 2
+141 42 8 7 99 1
+141 43 9 7 98 2
+141 45 8 7 96 3
+141 46 8 7 95 2
+141 47 8 7 94 1
+141 52 8 7 89 2
+141 53 8 7 88 2
+141 54 8 7 87 1

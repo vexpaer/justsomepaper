@@ -131,3 +131,8 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## Rank sixteen: low-incidence dominance through 144 (January 2, 2027)
 
 [Supplement PDF](multipartite-border-rank-sixteen-minimum/low-incidence-through-144/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/low-incidence-through-144/AUDIT.md). January 2, 2027: Full sixteen-jet dominance through 144 coordinates for at most eight active variables whenever the minimum-incidence link has size at most25 or uses at most five active variables. Exact simultaneous interpolation T=J^{-1}ZJ; 34 parameter pairs, 171,460,129 certified branches, 182 opposite-field/alternate-seed rescues and 2,639 direct reverse rank checks. Universal R16 remains [140,145]; structural exclusion only, no Lean/external review; parent O/92 retained.
+
+
+## Rank sixteen: rational-net separation (January 2, 2027)
+
+[Supplement PDF](multipartite-border-rank-sixteen-minimum/rational-net-separation/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/rational-net-separation/AUDIT.md). January 2, 2027: Rational-net separation extends the rank-sixteen tangent lift using a bidegree dichotomy for multiaffine nets and pencils. All eight-variable size-140 minimum links with at most six active variables are now covered, along with seven-variable-link regular cases t=31, 32, 38, 45 (minimum incidences 3, 3, 3, 4). Ten two-color, twelve three-color and one reverse-net exact charts; 129 exact rescues, 17 additional link tests and nine factor tests. Universal R16 remains [140,145], no complete rank-sixteen envelope, Lean or external review. Parent provisional O/92 retained.

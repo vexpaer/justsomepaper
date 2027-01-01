@@ -209,14 +209,21 @@ theorem thm2_continuous_het_cubes_and_four_copy :
         norm_num
       linarith
     have hgt4 : (4 : ℝ) < ∏ i : Fin 4, (2 * F i) := by
-      have hconst : (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 4 =
-          ∏ _i : Fin 4, (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) := by
-        simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      have hge : (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 4 ≤ ∏ i : Fin 4, (2 * F i) := by
-        rw [hconst]
-        exact Finset.prod_le_prod (fun _ _ => by norm_num) (fun i _ => by linarith [(hFi i).1])
+      rw [Fin.prod_univ_four]
+      have hl0 : 2 * (747363 / 1000000 - 11 / 1000000000 : ℝ) ≤ 2 * F 0 := by linarith [(hFi 0).1]
+      have hl1 : 2 * (747363 / 1000000 - 11 / 1000000000 : ℝ) ≤ 2 * F 1 := by linarith [(hFi 1).1]
+      have hl2 : 2 * (747363 / 1000000 - 11 / 1000000000 : ℝ) ≤ 2 * F 2 := by linarith [(hFi 2).1]
+      have hl3 : 2 * (747363 / 1000000 - 11 / 1000000000 : ℝ) ≤ 2 * F 3 := by linarith [(hFi 3).1]
+      have hmul01 : (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 2 ≤ (2 * F 0) * (2 * F 1) := by
+        nlinarith
+      have hmul23 : (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 2 ≤ (2 * F 2) * (2 * F 3) := by
+        nlinarith
+      have hprod_lb : (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 4 ≤
+          ((2 * F 0) * (2 * F 1)) * ((2 * F 2) * (2 * F 3)) := by
+        nlinarith
       have h4lt : (4 : ℝ) < (2 * (747363 / 1000000 - 11 / 1000000000 : ℝ)) ^ 4 := by norm_num
-      linarith
+      linarith [hprod_lb, show ((2 * F 0) * (2 * F 1)) * ((2 * F 2) * (2 * F 3)) =
+        (2 * F 0) * (2 * F 1) * (2 * F 2) * (2 * F 3) by ring]
     have hsn := hrow.2.1 (by linarith [(hFi 3).1]) hF3_le
     refine ⟨hsn.1, hsn.2 hgt4, ?_⟩
     have h_fw_old : ¬ HasFactorWidthLe 5 (coherenceKernel (fun _ : Fin 4 => 2)
@@ -239,7 +246,7 @@ theorem thm2_continuous_het_cubes_and_four_copy :
     thm1_rank_five_four_copy_sharper.2.2.1
   have h4_gap : (5 : ℝ) ^ ((1 : ℝ) / 4) / 2 - (74736312 / 100000000 : ℝ) < (311271 / 1000000000 : ℝ) := by
     by_contra hge
-    push Not at hge
+    rw [not_lt] at hge
     have hle : (2 * (74736312 / 100000000 + 311271 / 1000000000 : ℝ)) ≤
         2 * ((5 : ℝ) ^ ((1 : ℝ) / 4) / 2) := by linarith
     have hpow := pow_le_pow_left₀ (by norm_num) hle 4

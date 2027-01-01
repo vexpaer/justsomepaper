@@ -135,3 +135,8 @@ At border rank three, exact universal first two positive-count rows and all-ambi
 ## Rank sixteen: dominance through 139 (January 2, 2027)
 
 [Supplement PDF](multipartite-border-rank-sixteen-minimum/through-139/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/through-139/AUDIT.md). January 2, 2027: Universal border-rank-sixteen dominance through size139, tightening the minimum non-PSD witness rank to 140≤R16≤145, requiring at least 139 positives. Closes 51 further residual tuples including five higher-vertex cases. Rational-pencil separation, sixteen-point partial columns and mixed tangent charts; 2,398,819 exact separated-factor cases, 36 link +14 partial +8 mixed runs, 42,586,516 certified branches, 10,442 independent rank comparisons and two opposite-prime rescues. Exact R16, full envelope, Lean and external review remain open. Six-axis provisional O/92 unchanged.
+
+
+## Rank sixteen: low-incidence dominance through 144 (January 2, 2027)
+
+[Supplement PDF](multipartite-border-rank-sixteen-minimum/low-incidence-through-144/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/low-incidence-through-144/AUDIT.md). January 2, 2027: Full sixteen-jet dominance through 144 coordinates for at most eight active variables whenever the minimum-incidence link has size at most25 or uses at most five active variables. Exact simultaneous interpolation T=J^{-1}ZJ; 34 parameter pairs, 171,460,129 certified branches, 182 opposite-field/alternate-seed rescues and 2,639 direct reverse rank checks. Universal R16 remains [140,145]; structural exclusion only, no Lean/external review; parent O/92 retained.

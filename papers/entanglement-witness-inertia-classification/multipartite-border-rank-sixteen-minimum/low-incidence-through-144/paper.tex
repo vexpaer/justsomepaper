@@ -1,0 +1,59 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Full sixteen-jet rank through 144 coordinates\protect\\ in low-incidence eight-variable families}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a downward multiaffine coordinate family on at most eight variables, we give a direct interpolation certificate of sixteen-jet dominance up to the dimensional ceiling of 144 coordinates whenever a minimum-incidence vertex occurs at most 25 times or its link uses at most five variables. Unlike the previous two-block degeneration, the method treats all sample coordinates simultaneously with independent nonzero perturbation parameters. It certifies 171,460,129 finite branches with 182 direct opposite-field or alternate-seed rescues. The unrestricted rank-sixteen minimum remains in $[140,145]$; this is a new structural exclusion, not a complete unrestricted envelope.
+\end{abstract}
+
+Let $I\subseteq 2^{[v]}$ be downward, indexing the coordinate monomials $x^S=\prod_{j\in S}x_j$ of a multiaffine polynomial. Denote by $D_k(I)$ the generic rank of the matrix of values and all first derivatives at $k$ points. We retain the terminology, witness reduction and bounds in \cite{prior}. Write a deletion/link decomposition
+$I=A\sqcup zB$, where $A,B\subseteq 2^{[7]}$, $B\subseteq A$, and $z$ is a variable of minimum incidence $t=|B|$. Unused variables can be ignored.
+
+\begin{theorem}\label{thm}
+For every downward family $I$ on at most eight variables with $|I|\le144$, if a minimum-incidence vertex has $t\le25$, or if its link $B$ has at most five active variables, then $D_{16}(I)=|I|$.
+\end{theorem}
+For at most seven active variables the full seven-cube result already gives the assertion. The new cases concern eight actual variables and sizes up to 144, five beyond the previously proved unrestricted bound 139. The condition does not cover every eight-variable family or higher-vertex family. In particular the universal inequality $140\le R_{16}\le145$ is unchanged.
+
+\section{Exact simultaneous interpolation}
+Use the full seven-variable cube $\mathcal A=2^{[7]}$. At sixteen points $x_i\in(\mathbb C^*)^7$, let $J$ be its square $128\times128$ value/jet interpolation matrix (rows indexed by points and the eight local value/derivative functionals, columns by monomials). We scale derivative rows by the nonzero coordinates $x_{i,j}$; the rank does not change. Let $V$ be its sixteen value rows. The exact construction in the supplied code verifies $J$ invertible over each field used. It is also consistent with the previously used seven-variable Hamming cover. Choose sixteen nonzero scalars $z_i$, and write $Z$ for the diagonal matrix having each $z_i$ repeated eight times. Define
+\[
+T=J^{-1}ZJ.
+\]
+The code checks $JT=ZJ$ entry by entry over the chosen prime, with $J$ inverted by row elimination.
+
+A polynomial on $I$ is $f(x)+z g(x)$, with coefficients supported respectively in $A,B$. Vanishing with all first derivatives at the points $(x_i,z_i)$ is exactly the simultaneous system
+\[
+ Vg=0,\qquad Jf+ZJg=0 .
+\]
+The first equation follows from the $z$ derivatives, and the other comes from values and base-variable derivatives. Hence $f=-Tg$ is forced. Let $D=\{[7]\setminus S:S\notin A\}$ be the reflected deletion family; since $A$ is downward, $D$ is downward. The coefficient conditions for $f\in A$ are
+\[
+  (Tg)_{[7]\setminus S}=0\quad (S\in D).
+\]
+Thus a square or tall matrix with columns indexed by $B$ and rows indexed by the sixteen values and these reflected $T$ rows suffices for full row-family dominance. This is an exact full-jet criterion, not a claim that independently selected partial columns can be combined without cancellation.
+
+If $t\le16$, the generic value rows have full column rank on $B$ (distinct monomials are linearly independent functions on the torus), while the full seven-cube $J$ is generically invertible; the simultaneous nonempty Zariski-open conditions yield dominance. In particular, if $t=16$ and $|I|=144$, the whole base cube is permitted. If $t\ge17$ we may assume $|I|=144$: enlarge $A$ by adding minimal excluded monomials to size $144-t\le128$. This preserves $B\subseteq A$ and minimum incidence $t$, since all other incidence counts are nondecreasing. Rank for the enlarged family implies rank for the original subset. Then $|D|=t-16$. The number of rows in the tested matrix is exactly $t$, so a nonzero determinant suffices.
+
+\section{Finite family certificate}
+In the range $17\le t\le25$ the link has $5,6,$ or $7$ active variables. If it has at most five active variables and $t>25$, then it has exactly five and $t\le32$. These are precisely the 34 parameter pairs covered by the supplied program. Relabel active variables of $B$ to the first positions; relabeling the entire family does not alter generic rank. Enumerate the pair graph of $B$ up to vertex permutations, then all higher faces compatible with that graph, in increasing subset order, adding a face only after all lower faces. A branch is pruned only if count or incidence feasibility precludes completion. Every downward family is accounted for up to an allowed relabeling; no canonicalization of higher faces is needed.
+For every resulting link $B$, the sixteen value rows have exact rank sixteen. The routine computes a checked kernel basis $N_B$ for these rows, of dimension $s=t-16$, checking all $VN_B=0$ identities. It forms reflected rows $(TN_B)_{[7]\setminus S}$ for all $S$. To handle all complements $D$, it enumerates every labeled downward $s$-face family, starting at the empty face. A forbidden face $S$ with $[7]\setminus S\in B$ and its supersets are excluded, precisely enforcing $B\subseteq A$. The condition that the deleted vertex has minimum incidence is imposed as follows: for each base variable $j$,
+\[
+ |A_j|+|B_j|=64-|D|+|D_j|+|B_j|\ge t,
+ \quad\text{so}\quad
+ |D_j|\ge2t-80-|B_j| .
+\]
+These are necessary exact pruning conditions, never assumed sufficient for dominance. Incremental row elimination tracks the rank of the reflected rows on the current branch. A branch reaching rank $s$ certifies every extension. Reverse direct elimination checks representative branches. Remaining leaves are printed with their full labeled masks and checked in a different prime or point seed. Every computation is over an exact finite field; a nonzero determinant there proves nonvanishing of the integer polynomial determinant in characteristic zero.
+
+\section{Replay and scope}
+For prime 1000003 the 34 parameter pairs contain 78,136 link candidates (some higher-face duplicates are harmless), 551,057,040 complement-search nodes, and 171,460,129 certified rank branches. The only 182 modular failures were directly verified full-rank using prime 1000033 or an alternate seed as recorded by \texttt{combrescue.py}; none remain unresolved. The program checked 275,567,588 rank updates and 2,639 reverse eliminations. Full per-case logs, source and repeatable rescue script are included. This establishes Theorem~\ref{thm} without assuming probabilistic genericity beyond an explicitly checked rational specialization. No result is claimed for the remaining large-incidence links with six or seven variables, or for higher-vertex families. No Lean formalization or independent external peer review is claimed. AI assistance supported mathematical exploration, code, drafting and verification.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Dominance through 139 coordinates at multipartite border rank sixteen, \href{https://github.com/vexpaer/justsomepaper/tree/a12d8e0d7f209fc022069092ada3f8fd2ecb4fec/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum/through-139}{pinned source}, January 2027.
+\end{thebibliography}
+\end{document}

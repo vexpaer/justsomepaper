@@ -1,0 +1,2 @@
+34 parameter pairs, all failed leaves accounted for: {'B': 78136, 'Dnodes': 551057040, 'cert': 171460129, 'fails': 182, 'rankops': 275567588, 'direct': 2639}
+Every original modular failure rescued; all finite hypotheses matched.

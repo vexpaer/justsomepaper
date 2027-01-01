@@ -22,14 +22,16 @@ private lemma frobNormSq_neg {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [Complex.normSq_neg]
 
-/-- Conjugation-transpose invariance of the Frobenius squared norm: `‖Aᴴ‖_F^2 = ‖A‖_F^2`. -/\ntheorem frobNormSq_conjTranspose {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
+/-- Conjugation-transpose invariance of the Frobenius squared norm: `‖Aᴴ‖_F^2 = ‖A‖_F^2`. -/
+theorem frobNormSq_conjTranspose {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
     frobNormSq (Aᴴ) = frobNormSq A := by
   unfold frobNormSq
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [Matrix.conjTranspose_apply, Complex.normSq_apply]
 
-/-- Scalar homogeneity of the Frobenius squared norm: `‖c • A‖_F^2 = |c|^2 ‖A‖_F^2`. -/\ntheorem frobNormSq_smul {n : Type*} [Fintype n] (c : ℂ) (A : Matrix n n ℂ) :
+/-- Scalar homogeneity of the Frobenius squared norm: `‖c • A‖_F^2 = |c|^2 ‖A‖_F^2`. -/
+theorem frobNormSq_smul {n : Type*} [Fintype n] (c : ℂ) (A : Matrix n n ℂ) :
     frobNormSq (c • A) = Complex.normSq c * frobNormSq A := by
   unfold frobNormSq
   rw [Finset.mul_sum]
@@ -38,7 +40,8 @@ private lemma frobNormSq_neg {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   simp [Complex.normSq_mul]
 
-/-- Exact Frobenius parallelogram identity: `‖A + B‖_F^2 + ‖A - B‖_F^2 = 2‖A‖_F^2 + 2‖B‖_F^2`. -/\ntheorem frobNormSq_parallelogram {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
+/-- Exact Frobenius parallelogram identity: `‖A + B‖_F^2 + ‖A - B‖_F^2 = 2‖A‖_F^2 + 2‖B‖_F^2`. -/
+theorem frobNormSq_parallelogram {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
     frobNormSq (A + B) + frobNormSq (A - B) = 2 * frobNormSq A + 2 * frobNormSq B := by
   unfold frobNormSq
   rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -48,7 +51,8 @@ private lemma frobNormSq_neg {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
   simp [Complex.normSq_apply]
   ring
 
-/-- Quadratic triangle bound `‖A + B‖_F^2 ≤ 2‖A‖_F^2 + 2‖B‖_F^2`. -/\ntheorem frobNormSq_add_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
+/-- Quadratic triangle bound `‖A + B‖_F^2 ≤ 2‖A‖_F^2 + 2‖B‖_F^2`. -/
+theorem frobNormSq_add_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
     frobNormSq (A + B) ≤ 2 * frobNormSq A + 2 * frobNormSq B := by
   linarith [frobNormSq_parallelogram A B, frobNormSq_nonneg (A - B)]
 
@@ -56,7 +60,8 @@ private lemma frobNormSq_sub_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
     frobNormSq (A - B) ≤ 2 * frobNormSq A + 2 * frobNormSq B := by
   linarith [frobNormSq_parallelogram A B, frobNormSq_nonneg (A + B)]
 
-/-- Left unitary invariance of the Frobenius squared norm: `Uᴴ U = I → ‖U A‖_F^2 = ‖A‖_F^2`. -/\ntheorem frobNormSq_unitary_mul_left {n : Type*} [Fintype n] [DecidableEq n]
+/-- Left unitary invariance of the Frobenius squared norm: `Uᴴ U = I → ‖U A‖_F^2 = ‖A‖_F^2`. -/
+theorem frobNormSq_unitary_mul_left {n : Type*} [Fintype n] [DecidableEq n]
     (U A : Matrix n n ℂ) (hU : Uᴴ * U = 1) :
     frobNormSq (U * A) = frobNormSq A := by
   rw [← frobNormSq_eq_re_trace, ← frobNormSq_eq_re_trace]
@@ -66,7 +71,8 @@ private lemma frobNormSq_sub_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
       _ = Aᴴ * A := by rw [hU, Matrix.mul_one]
   rw [h]
 
-/-- Right unitary invariance of the Frobenius squared norm: `U Uᴴ = I → ‖A U‖_F^2 = ‖A‖_F^2`. -/\ntheorem frobNormSq_unitary_mul_right {n : Type*} [Fintype n] [DecidableEq n]
+/-- Right unitary invariance of the Frobenius squared norm: `U Uᴴ = I → ‖A U‖_F^2 = ‖A‖_F^2`. -/
+theorem frobNormSq_unitary_mul_right {n : Type*} [Fintype n] [DecidableEq n]
     (A U : Matrix n n ℂ) (hU : U * Uᴴ = 1) :
     frobNormSq (A * U) = frobNormSq A := by
   rw [← frobNormSq_conjTranspose (A * U), Matrix.conjTranspose_mul,
@@ -116,7 +122,8 @@ private lemma frobNormSq_sum_of_right_orth {n ι : Type*} [Fintype n]
     exact horth i hi j hj hne
 
 /-- Pythagorean left projection split: for any orthogonal projection `P`,
-`‖A‖_F^2 = ‖P A‖_F^2 + ‖(I - P) A‖_F^2`. -/\ntheorem frobNormSq_proj_mul_left_split {n : Type*} [Fintype n] [DecidableEq n]
+`‖A‖_F^2 = ‖P A‖_F^2 + ‖(I - P) A‖_F^2`. -/
+theorem frobNormSq_proj_mul_left_split {n : Type*} [Fintype n] [DecidableEq n]
     (P A : Matrix n n ℂ) (hP_herm : Pᴴ = P) (hP_idem : P * P = P) :
     frobNormSq A = frobNormSq (P * A) + frobNormSq ((1 - P) * A) := by
   have hsum : A = P * A + (1 - P) * A := by
@@ -133,7 +140,8 @@ private lemma frobNormSq_sum_of_right_orth {n ι : Type*} [Fintype n]
   exact frobNormSq_add_of_left_orth (P * A) ((1 - P) * A) horth
 
 /-- Pythagorean right projection split: for any orthogonal projection `P`,
-`‖A‖_F^2 = ‖A P‖_F^2 + ‖A (I - P)‖_F^2`. -/\ntheorem frobNormSq_mul_proj_right_split {n : Type*} [Fintype n] [DecidableEq n]
+`‖A‖_F^2 = ‖A P‖_F^2 + ‖A (I - P)‖_F^2`. -/
+theorem frobNormSq_mul_proj_right_split {n : Type*} [Fintype n] [DecidableEq n]
     (A P : Matrix n n ℂ) (hP_herm : Pᴴ = P) (hP_idem : P * P = P) :
     frobNormSq A = frobNormSq (A * P) + frobNormSq (A * (1 - P)) := by
   have h := frobNormSq_proj_mul_left_split P Aᴴ hP_herm hP_idem
@@ -172,7 +180,7 @@ private lemma frobNormSq_left_partition_sum {n α : Type*} [Fintype n] [Decidabl
       = Wᴴ * (P a * P b) * W := by
           rw [Matrix.conjTranspose_mul, hP_herm a]
           simp only [Matrix.mul_assoc]
-    _ = 0 := by rw [hP_orth a b, if_neg hab, Matrix.mul_zero, Matrix.zero_mul]
+    _ = 0 := by simp [hP_orth a b, hab]
 
 private lemma frobNormSq_right_partition_sum {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
@@ -190,10 +198,11 @@ private lemma frobNormSq_right_partition_sum {n α : Type*} [Fintype n] [Decidab
       = W * (P a * P b) * Wᴴ := by
           rw [Matrix.conjTranspose_mul, hP_herm b]
           simp only [Matrix.mul_assoc]
-    _ = 0 := by rw [hP_orth a b, if_neg hab, Matrix.mul_zero, Matrix.zero_mul]
+    _ = 0 := by simp [hP_orth a b, hab]
 
 /-- Exact block-wise Pythagorean decomposition of the Frobenius squared norm under any
-complete orthogonal spectral partition: `‖W‖_F^2 = ∑_{a,b} ‖P_a W P_b‖_F^2`. -/\ntheorem frobNormSq_block_sum {n α : Type*} [Fintype n] [DecidableEq n]
+complete orthogonal spectral partition: `‖W‖_F^2 = ∑_{a,b} ‖P_a W P_b‖_F^2`. -/
+theorem frobNormSq_block_sum {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (P : α → Matrix n n ℂ) (W : Matrix n n ℂ)
     (hP_herm : ∀ a, (P a)ᴴ = P a)
@@ -244,7 +253,8 @@ private lemma block_of_sub_pinch {n α : Type*} [Fintype n] [DecidableEq n]
   · simp [hab]
 
 /-- Exact Pythagorean splitting for spectral pinching:
-`‖𝒫_P(V)‖_F^2 + ‖V - 𝒫_P(V)‖_F^2 = ‖V‖_F^2`. -/\ntheorem frobNormSq_pinch_split {n α : Type*} [Fintype n] [DecidableEq n]
+`‖𝒫_P(V)‖_F^2 + ‖V - 𝒫_P(V)‖_F^2 = ‖V‖_F^2`. -/
+theorem frobNormSq_pinch_split {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (P : α → Matrix n n ℂ) (V : Matrix n n ℂ)
     (hP_herm : ∀ a, (P a)ᴴ = P a)
@@ -282,7 +292,8 @@ private lemma spectral_comm_block {n α : Type*} [Fintype n] [DecidableEq n]
 
 /-- Unconditional dimension-uniform spectral-gap pinching bound (Lemma 1 & Section 5.3):
 if the distinct eigenvalues of `X = ∑_a λ_a P_a` satisfy `|λ_a - λ_b|^2 ≥ δ^2`, then
-`δ^2 ‖V - 𝒫_X(V)‖_F^2 ≤ ‖[X, V]‖_F^2`. -/\ntheorem spectral_gap_pinching_frob_bound {n α : Type*} [Fintype n] [DecidableEq n]
+`δ^2 ‖V - 𝒫_X(V)‖_F^2 ≤ ‖[X, V]‖_F^2`. -/
+theorem spectral_gap_pinching_frob_bound {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (X V : Matrix n n ℂ) (lam : α → ℂ) (P : α → Matrix n n ℂ) (δ : ℝ)
     (hX : X = ∑ a : α, lam a • P a)
@@ -305,7 +316,8 @@ if the distinct eigenvalues of `X = ∑_a λ_a P_a` satisfy `|λ_a - λ_b|^2 ≥
     exact mul_le_mul_of_nonneg_right (hgap a b hab) (frobNormSq_nonneg (P a * V * P b))
 
 /-- Quantitative Lemma 1 transposition trace error bound (Section 2):
-`δ^2 |tr([X, Z] V)|^2 ≤ ‖[X, Z]‖_F^2 · ‖[X, V]‖_F^2` for spectral gap `δ`. -/\ntheorem trace_comm_mul_sq_bound {n α : Type*} [Fintype n] [DecidableEq n]
+`δ^2 |tr([X, Z] V)|^2 ≤ ‖[X, Z]‖_F^2 · ‖[X, V]‖_F^2` for spectral gap `δ`. -/
+theorem trace_comm_mul_sq_bound {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (X Z V : Matrix n n ℂ) (lam : α → ℂ) (P : α → Matrix n n ℂ) (δ : ℝ)
     (hX : X = ∑ a : α, lam a • P a)
@@ -328,7 +340,8 @@ if the distinct eigenvalues of `X = ∑_a λ_a P_a` satisfy `|λ_a - λ_b|^2 ≥
   exact le_trans h1 h2
 
 /-- Quantitative Lemma 1 spectral-triple symmetrization error bound (Section 2):
-`|tr(P Q R) - tr(P Q R Q)|^2 ≤ ‖[P, Q]‖_F^2 · ‖[Q, R]‖_F^2` for any orthogonal projection `Q`. -/\ntheorem trace_proj_triple_symm_error_sq_bound {n : Type*} [Fintype n] [DecidableEq n]
+`|tr(P Q R) - tr(P Q R Q)|^2 ≤ ‖[P, Q]‖_F^2 · ‖[Q, R]‖_F^2` for any orthogonal projection `Q`. -/
+theorem trace_proj_triple_symm_error_sq_bound {n : Type*} [Fintype n] [DecidableEq n]
     (P Q R : Matrix n n ℂ) (hQ_herm : Qᴴ = Q) (hQ_idem : Q * Q = Q) :
     Complex.normSq (Matrix.trace (P * Q * R) - Matrix.trace (P * Q * R * Q)) ≤
       frobNormSq (P * Q - Q * P) * frobNormSq (Q * R - R * Q) := by
@@ -351,7 +364,8 @@ if the distinct eigenvalues of `X = ∑_a λ_a P_a` satisfy `|λ_a - λ_b|^2 ≥
   exact le_trans hcs hmul
 
 /-- Spectral operator-norm bound on Frobenius norm (left multiplication):
-if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖Y S‖_F^2 ≤ M^2 ‖S‖_F^2`. -/\ntheorem frobNormSq_spectral_mul_left_le {n α : Type*} [Fintype n] [DecidableEq n]
+if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖Y S‖_F^2 ≤ M^2 ‖S‖_F^2`. -/
+theorem frobNormSq_spectral_mul_left_le {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (Y S : Matrix n n ℂ) (lam : α → ℂ) (P : α → Matrix n n ℂ) (M : ℝ)
     (hY : Y = ∑ a : α, lam a • P a)
@@ -370,7 +384,8 @@ if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖Y S‖_F^2 ≤ M^2 ‖
   exact mul_le_mul_of_nonneg_right (hM a) (frobNormSq_nonneg (P a * S))
 
 /-- Spectral operator-norm bound on Frobenius norm (right multiplication):
-if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖S Y‖_F^2 ≤ M^2 ‖S‖_F^2`. -/\ntheorem frobNormSq_spectral_mul_right_le {n α : Type*} [Fintype n] [DecidableEq n]
+if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖S Y‖_F^2 ≤ M^2 ‖S‖_F^2`. -/
+theorem frobNormSq_spectral_mul_right_le {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (S Y : Matrix n n ℂ) (lam : α → ℂ) (P : α → Matrix n n ℂ) (M : ℝ)
     (hY : Y = ∑ a : α, lam a • P a)
@@ -390,7 +405,8 @@ if `Y = ∑_a λ_a P_a` with `|λ_a|^2 ≤ M^2`, then `‖S Y‖_F^2 ≤ M^2 ‖
 
 /-- Quantitative Section 2 comparison `e^2 ≤ max(16 M^2, 5) D^2`:
 the aggregate commutator energy `‖[Y₁, Y₂]‖_F^2 + ‖[Y₁, Y₃]‖_F^2 + ‖[Y₂, Y₃]‖_F^2`
-is controlled uniformly by `‖S₀‖_F^2 + ‖[Y₁, Y₂]‖_F^2` where `S₀ = Y₁ + Y₂ + Y₃`. -/\ntheorem commutator_energy_le_defect_sq {n α β : Type*} [Fintype n] [DecidableEq n]
+is controlled uniformly by `‖S₀‖_F^2 + ‖[Y₁, Y₂]‖_F^2` where `S₀ = Y₁ + Y₂ + Y₃`. -/
+theorem commutator_energy_le_defect_sq {n α β : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (Y₁ Y₂ Y₃ : Matrix n n ℂ)
     (lam₁ : α → ℂ) (P : α → Matrix n n ℂ)
@@ -438,7 +454,8 @@ is controlled uniformly by `‖S₀‖_F^2 + ‖[Y₁, Y₂]‖_F^2` where `S₀
 
 /-- Quantitative Lemma 1 Part 3 bound (Section 2):
 for spectral projections `P, Q, R` of `Y₁, Y₂, Y₃` with eigenvalues `λ₁, λ₂, λ₃`,
-`|λ₁ + λ₂ + λ₃|^2 ‖P Q R‖_F^2 ≤ 4 (‖S₀‖_F^2 + ‖[Y₂, P]‖_F^2 + ‖[Y₃, P]‖_F^2 + ‖[Y₃, Q]‖_F^2)`. -/\ntheorem spectral_triple_nonzero_sum_frob_bound {n : Type*} [Fintype n] [DecidableEq n]
+`|λ₁ + λ₂ + λ₃|^2 ‖P Q R‖_F^2 ≤ 4 (‖S₀‖_F^2 + ‖[Y₂, P]‖_F^2 + ‖[Y₃, P]‖_F^2 + ‖[Y₃, Q]‖_F^2)`. -/
+theorem spectral_triple_nonzero_sum_frob_bound {n : Type*} [Fintype n] [DecidableEq n]
     (Y₁ Y₂ Y₃ P Q R : Matrix n n ℂ) (lam₁ lam₂ lam₃ : ℂ)
     (hP_herm : Pᴴ = P) (hP_idem : P * P = P)
     (hQ_herm : Qᴴ = Q) (hQ_idem : Q * Q = Q)
@@ -489,7 +506,8 @@ for spectral projections `P, Q, R` of `Y₁, Y₂, Y₃` with eigenvalues `λ₁
 /-- Exact Section 5.1 off-diagonal rigidity identity: for any unitary `W` and complete
 orthogonal partition `P`, twice the off-diagonal Frobenius squared norm of `W` equals
 the sum of squared partition conjugation distances:
-`2 ‖W - 𝒫_P(W)‖_F^2 = ∑_a ‖W P_a Wᴴ - P_a‖_F^2`. -/\ntheorem unitary_offdiag_frobNormSq_eq_half_partition_dist {n α : Type*} [Fintype n] [DecidableEq n]
+`2 ‖W - 𝒫_P(W)‖_F^2 = ∑_a ‖W P_a Wᴴ - P_a‖_F^2`. -/
+theorem unitary_offdiag_frobNormSq_eq_half_partition_dist {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
     (W : Matrix n n ℂ) (P : α → Matrix n n ℂ)
     (hW_left : Wᴴ * W = 1) (hW_right : W * Wᴴ = 1)
@@ -566,7 +584,8 @@ the sum of squared partition conjugation distances:
 
 /-- Section 5.3 positive-weight Loewner upper bound: if `H ≤ (γ + ε) I` witnessed by
 `((γ + ε) I - H) = Rᴴ R`, then for every positive-semidefinite weight `Bᴴ B`,
-`Re tr(Bᴴ B (H - γ I)) ≤ ε ‖B‖_F^2`. -/\ntheorem pos_weight_trace_le_of_loewner_bound {n : Type*} [Fintype n] [DecidableEq n]
+`Re tr(Bᴴ B (H - γ I)) ≤ ε ‖B‖_F^2`. -/
+theorem pos_weight_trace_le_of_loewner_bound {n : Type*} [Fintype n] [DecidableEq n]
     (B H R : Matrix n n ℂ) (γ ε : ℝ)
     (hloewner : ((γ + ε : ℝ) : ℂ) • (1 : Matrix n n ℂ) - H = Rᴴ * R) :
     (Matrix.trace (Bᴴ * B * (H - (γ : ℂ) • (1 : Matrix n n ℂ)))).re ≤ ε * frobNormSq B := by
@@ -596,7 +615,8 @@ the sum of squared partition conjugation distances:
 
 /-- Section 5.3 strict impossibility of squared norm `< γ`:
 if `B ≠ 0` and `H ≤ (γ - δ) I` (`δ > 0`) witnessed by `((γ - δ) I - H) = Rᴴ R`,
-then `Re tr(Bᴴ B (H - γ I)) < 0`. -/\ntheorem pos_weight_trace_lt_zero_of_strict_loewner_bound {n : Type*} [Fintype n] [DecidableEq n]
+then `Re tr(Bᴴ B (H - γ I)) < 0`. -/
+theorem pos_weight_trace_lt_zero_of_strict_loewner_bound {n : Type*} [Fintype n] [DecidableEq n]
     (B H R : Matrix n n ℂ) (γ δ : ℝ)
     (hB : B ≠ 0) (hδ : 0 < δ)
     (hloewner : ((γ - δ : ℝ) : ℂ) • (1 : Matrix n n ℂ) - H = Rᴴ * R) :

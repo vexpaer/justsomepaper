@@ -152,3 +152,12 @@ name = "QutritEntropyEquiv"
 
 [[lean_lib]]
 name = "QutritEntropyMatrix"
+
+[[lean_lib]]
+name = "QutritRigidityGap"
+
+[[lean_lib]]
+name = "QutritEqualityFace"
+
+[[lean_lib]]
+name = "QutritMatchingPolytope"

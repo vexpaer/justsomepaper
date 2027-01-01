@@ -1,0 +1,11 @@
+import QutritMatchingPolytope
+
+#print axioms QutritWernerHolevo.MatchingPolytope.pairSignProb_nonneg
+#print axioms QutritWernerHolevo.MatchingPolytope.pairSignProb_pos_iff
+#print axioms QutritWernerHolevo.MatchingPolytope.pairSignProb_sum
+#print axioms QutritWernerHolevo.MatchingPolytope.matchingWeight_nonneg
+#print axioms QutritWernerHolevo.MatchingPolytope.matchingWeight_pos_iff
+#print axioms QutritWernerHolevo.MatchingPolytope.matchingWeight_distinguish
+#print axioms QutritWernerHolevo.MatchingPolytope.matchingWeight_no_positive_mixture
+#print axioms QutritWernerHolevo.MatchingPolytope.oddDoubleFact_pos
+#print axioms QutritWernerHolevo.MatchingPolytope.oddDoubleFact_examples

@@ -308,7 +308,7 @@ theorem gramFactor_point_exists_weights {m : ℕ}
       evalTree (evalTree cCols j) u = evalTree (S (evalTree pivK j)) (permG2 (evalTree pivP j) u))
     (hcRows : ∀ u j : G2 4,
       evalTree (evalTree cRows u) j = evalTree (evalTree cCols j) u)
-    (hb : ∀ u : G2 4, (evalTree bNum u : ℝ) / (bDen : ℝ) = b_target u)
+    (hb : ∀ u : G2 4, ((evalTree bNum u : ℤ) : ℝ) / (bDen : ℝ) = b_target u)
     (hErr : checkRowsErrScaled (M_V * Q) (M_V * Q / 4) cCols id V_tree = true)
     (hAbs : checkRowsAbsScaled K_V_num V_tree = true)
     (hWMin : checkAllGe wMinNum w0 = true)
@@ -362,13 +362,16 @@ theorem gramFactor_point_exists_weights {m : ℕ}
             (dotTree (evalTree V_tree i) (evalTree cCols j) : ℝ)| / ((M_V : ℝ) * (Q : ℝ)) := fun j => by
       rw [Matrix.sub_apply, Matrix.one_apply, hVC_ap i j, evalBits_bitsOfG2 i, Bool.true_and]
       have hMQ_ne : (M_V : ℝ) * (Q : ℝ) ≠ 0 := ne_of_gt hMQ_pos
+      have hdiv_abs : ∀ x : ℝ, |x| / ((M_V : ℝ) * (Q : ℝ)) = |x / ((M_V : ℝ) * (Q : ℝ))| := fun x => by
+        rw [abs_div, abs_of_pos hMQ_pos]
+      rw [hdiv_abs]
+      congr 1
       by_cases hij : i = j
-      · simp only [hij, ↓reduceIte, decide_true, Int.cast_natCast, Nat.cast_mul]
-        rw [← abs_of_pos hMQ_pos, ← abs_div]
-        congr 1; field_simp [hMQ_ne]
-      · simp only [hij, ↓reduceIte, decide_false]
-        rw [← abs_of_pos hMQ_pos, ← abs_div]
-        congr 1; ring
+      · subst hij
+        simp only [↓reduceIte, decide_true, Int.cast_natCast, Nat.cast_mul]
+        field_simp [hMQ_ne]
+      · simp only [hij, ↓reduceIte, decide_false, Bool.false_eq_true, zero_sub]
+        ring
     simp_rw [hterm, ← Finset.sum_div, ← hrow]
     have herrR : (rowErrSumScaled ((M_V * Q : ℕ) : ℤ) (evalTree V_tree i) (bitsOfG2 i) true cCols : ℝ) ≤
         ((M_V * Q / 4 : ℕ) : ℝ) := by exact_mod_cast herr
@@ -412,7 +415,7 @@ theorem gramFactor_point_exists_weights {m : ℕ}
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcardG2]; ring
       _ ≤ 1 / 2 := by linarith [hNeum]
   -- Residual bound for `w0_R`
-  let w0_R : G2 4 → ℝ := fun j => (evalTree w0 j : ℝ) / (W_den : ℝ)
+  let w0_R : G2 4 → ℝ := fun j => ((evalTree w0 j : ℤ) : ℝ) / (W_den : ℝ)
   have hw0_ge : ∀ j : G2 4, (wMinNum : ℝ) / (W_den : ℝ) ≤ w0_R j := fun j =>
     div_le_div_of_nonneg_right (by exact_mod_cast checkAllGe_sound wMinNum w0 hWMin j) (le_of_lt hWden_pos)
   have hw0_nn : ∀ j : G2 4, 0 ≤ w0_R j := fun j =>
@@ -438,7 +441,7 @@ theorem gramFactor_point_exists_weights {m : ℕ}
       rw [hmul]
       have hden_pos : (0 : ℝ) < (bDen : ℝ) * ((Q : ℝ) * (W_den : ℝ)) :=
         mul_pos hbDen_pos (mul_pos hQ_pos hWden_pos)
-      have hdiff : (evalTree bNum u : ℝ) / (bDen : ℝ) -
+      have hdiff : ((evalTree bNum u : ℤ) : ℝ) / (bDen : ℝ) -
             (dotTree (evalTree cRows u) w0 : ℝ) / ((Q : ℝ) * (W_den : ℝ)) =
           (((evalTree bNum u * ((Q : ℤ) * (W_den : ℤ)) -
               (bDen : ℤ) * dotTree (evalTree cRows u) w0 : ℤ) : ℝ)) /
@@ -512,7 +515,7 @@ theorem gramFactor_point_exists_weights {m : ℕ}
     simp only [Matrix.mulVec, dotProduct]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mul_comm]
-    congr 1
+    refine congrArg ((w0_R j + δ j) * ·) ?_
     dsimp only [Xmat, C_ex]
     rw [gramFactor_perm_walshMoment]
     have hwalsh := gramMomentsTree_walsh_eq (X (evalTree pivK j))
@@ -595,7 +598,7 @@ lemma bTargetNum_div_eq (fNum dNum den : ℤ) (hden : (den : ℝ) ≠ 0)
   have hK : ∀ k : Fin 3, (bKNum fNum dNum den k : ℝ) / (den : ℝ) ^ 2 =
       bK ((fNum : ℝ) / (den : ℝ)) ((dNum : ℝ) / (den : ℝ)) k := fun k => by
     fin_cases k <;> simp only [bKNum, bK, Int.cast_mul, Int.cast_sub, Int.cast_add, Int.cast_ofNat] <;>
-      field_simp [hden] <;> ring
+      field_simp [hden]
   have hKL_prod :
       ((den : ℝ) * ∏ i : Fin 3,
           ((if u i.castSucc ≠ 0 then bKNum fNum dNum den (a i) else den * bLNum fNum dNum (a i) : ℤ) : ℝ)) /
@@ -635,18 +638,22 @@ private def liftPerm3 (τ : Equiv.Perm (Fin 3)) : Equiv.Perm (Fin 4) where
   invFun i := if h : i.val < 3 then (τ.symm ⟨i.val, h⟩).castSucc else 3
   left_inv i := by
     by_cases h : i.val < 3
-    · have h2 : (τ ⟨i.val, h⟩).castSucc.val < 3 := (τ ⟨i.val, h⟩).isLt
-      simp only [h, ↓reduceDIte, h2, Fin.val_castSucc, Fin.eta, Equiv.symm_apply_apply]
-      exact Fin.ext rfl
+    · simp only [h, ↓reduceDIte]
+      have h2 : ((τ ⟨i.val, h⟩).castSucc : Fin 4).val < 3 := (τ ⟨i.val, h⟩).isLt
+      simp only [h2, ↓reduceDIte]
+      apply Fin.ext
+      simp only [Fin.val_castSucc, Fin.eta, Equiv.symm_apply_apply]
     · have h3 : i = 3 := Fin.ext (by omega)
-      subst h3; decide
+      subst h3; simp
   right_inv i := by
     by_cases h : i.val < 3
-    · have h2 : (τ.symm ⟨i.val, h⟩).castSucc.val < 3 := (τ.symm ⟨i.val, h⟩).isLt
-      simp only [h, ↓reduceDIte, h2, Fin.val_castSucc, Fin.eta, Equiv.apply_symm_apply]
-      exact Fin.ext rfl
+    · simp only [h, ↓reduceDIte]
+      have h2 : ((τ.symm ⟨i.val, h⟩).castSucc : Fin 4).val < 3 := (τ.symm ⟨i.val, h⟩).isLt
+      simp only [h2, ↓reduceDIte]
+      apply Fin.ext
+      simp only [Fin.val_castSucc, Fin.eta, Equiv.apply_symm_apply]
     · have h3 : i = 3 := Fin.ext (by omega)
-      subst h3; decide
+      subst h3; simp
 
 private lemma liftPerm3_castSucc (τ : Equiv.Perm (Fin 3)) (i : Fin 3) :
     liftPerm3 τ i.castSucc = (τ i).castSucc := by
@@ -710,22 +717,25 @@ private lemma exists_sortPerm3 (a : Fin 3 → Fin 3) :
   · by_cases h12 : a 1 ≤ a 2
     · exact ⟨Equiv.refl _, h01, h12⟩
     · by_cases h02 : a 0 ≤ a 2
-      · exact ⟨p12, by simpa [p12] using h02, by simpa [p12] using le_of_not_ge h12⟩
-      · exact ⟨p02 * p01, by
-          have h20 : a 2 ≤ a 0 := le_of_not_ge h02
-          constructor
-          · simpa [p02, p01] using h20
-          · simpa [p02, p01] using h01⟩
+      · refine ⟨p12, ?_, ?_⟩
+        · rw [show p12 0 = 0 by decide, show p12 1 = 2 by decide]; exact h02
+        · rw [show p12 1 = 2 by decide, show p12 2 = 1 by decide]; exact le_of_not_ge h12
+      · refine ⟨p01 * p02, ?_, ?_⟩
+        · rw [show (p01 * p02) 0 = 2 by decide, show (p01 * p02) 1 = 0 by decide]; exact le_of_not_ge h02
+        · rw [show (p01 * p02) 1 = 0 by decide, show (p01 * p02) 2 = 1 by decide]; exact h01
   · have h10 : a 1 ≤ a 0 := le_of_not_ge h01
     by_cases h02 : a 0 ≤ a 2
-    · exact ⟨p01, by simpa [p01] using h10, by simpa [p01] using h02⟩
+    · refine ⟨p01, ?_, ?_⟩
+      · rw [show p01 0 = 1 by decide, show p01 1 = 0 by decide]; exact h10
+      · rw [show p01 1 = 0 by decide, show p01 2 = 2 by decide]; exact h02
     · have h20 : a 2 ≤ a 0 := le_of_not_ge h02
       by_cases h12 : a 1 ≤ a 2
-      · exact ⟨p01 * p12, by
-          constructor
-          · simpa [p01, p12] using h12
-          · simpa [p01, p12] using h20⟩
-      · exact ⟨p02, by simpa [p02] using le_of_not_ge h12, by simpa [p02] using h10⟩
+      · refine ⟨p02 * p01, ?_, ?_⟩
+        · rw [show (p02 * p01) 0 = 1 by decide, show (p02 * p01) 1 = 2 by decide]; exact h12
+        · rw [show (p02 * p01) 1 = 2 by decide, show (p02 * p01) 2 = 0 by decide]; exact h20
+      · refine ⟨p02, ?_, ?_⟩
+        · rw [show p02 0 = 2 by decide, show p02 1 = 1 by decide]; exact le_of_not_ge h12
+        · rw [show p02 1 = 1 by decide, show p02 2 = 0 by decide]; exact h10
 
 private def bern2 (u : ℝ) : Fin 3 → ℝ
   | ⟨0, _⟩ => (1 - u) ^ 2
@@ -801,7 +811,7 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
   let P3 : ℝ := ∏ i : Fin 3, (2 * F i.castSucc)
   have hP3_pos : 0 < P3 := Finset.prod_pos fun i _ => hFi_pos i
   have hP3_eq : P3 = (2 * F 0) * (2 * F 1) * (2 * F 2) := by
-    dsimp only [P3]; rw [Fin.prod_univ_three]; ring
+    dsimp only [P3]; rw [Fin.prod_univ_three]; rfl
   let W : (Fin 3 → Fin 3) → ℝ := fun a => (∏ i : Fin 3, bern2 (u i) (a i)) / P3
   have hW_nn : ∀ a : Fin 3 → Fin 3, 0 ≤ W a := fun a =>
     div_nonneg (Finset.prod_nonneg fun i _ => bern2_nonneg (hu0 i) (hu1 i) (a i)) (le_of_lt hP3_pos)
@@ -835,11 +845,11 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
     refine Finset.prod_congr rfl fun i _ => ?_
     by_cases hi : i.castSucc ∈ U
     · have hne : indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp only [hne, hi, ↓reduceIte]
+      simp_rw [if_pos hne, if_pos hi]
       have hK := bern2_sum_K f δ (F i.castSucc) hδ
       dsimp only [u]; linarith
     · have hzero : ¬ indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp only [hzero, hi, ↓reduceIte, mul_one]
+      simp_rw [if_neg hzero, if_neg hi, mul_one]
       exact bern2_sum_L f δ (F i.castSucc) hδ
   have hZ_sum :
       ∑ a : Fin 3 → Fin 3,
@@ -852,10 +862,10 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
     refine Finset.prod_congr rfl fun i _ => ?_
     by_cases hi : i.castSucc ∈ U
     · have hne : indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp only [hne, hi, ↓reduceIte]
+      simp_rw [if_pos hne, if_pos hi]
       exact bern2_sum_Z f δ (F i.castSucc) hδ
     · have hzero : ¬ indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp only [hzero, hi, ↓reduceIte, mul_one]
+      simp_rw [if_neg hzero, if_neg hi, mul_one]
       exact bern2_sum_one (u i)
   have hprod3_eq :
       ∏ i : Fin 3, (if i.castSucc ∈ U then (2 * F i.castSucc - 1) else 1) =
@@ -872,6 +882,7 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
       refine ⟨⟨j.val, hlt⟩, ?_, Fin.ext rfl⟩
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       convert hj.2 using 1
+      exact Fin.ext rfl
     · intro _ _; rfl
   have hP3_ne : P3 ≠ 0 := ne_of_gt hP3_pos
   unfold bTarget
@@ -1186,16 +1197,28 @@ theorem hetSurface_region_theorem (f δ : ℝ)
     intro h3lo h3hi hgt4 h4
     have hF01 : ∀ i : Fin 4, 0 ≤ F i ∧ F i ≤ 1 := fun i => by
       fin_cases i
-      · exact ⟨by linarith, by linarith⟩
-      · exact ⟨by linarith, by linarith⟩
-      · exact ⟨by linarith, by linarith⟩
-      · exact ⟨by linarith, by linarith [hF4_bounds.2]⟩
+      · change 0 ≤ F 0 ∧ F 0 ≤ 1; exact ⟨by linarith, by linarith⟩
+      · change 0 ≤ F 1 ∧ F 1 ≤ 1; exact ⟨by linarith, by linarith⟩
+      · change 0 ≤ F 2 ∧ F 2 ≤ 1; exact ⟨by linarith, by linarith⟩
+      · change 0 ≤ F 3 ∧ F 3 ≤ 1; exact ⟨by linarith, by linarith [hF4_bounds.2]⟩
     have hlb := (thm_divisible_and_overhead_isotropic (fun _ : Fin 4 => 2)
       (fun _ => le_rfl) F hF01).1 4 h4
     have hlb' : ∏ i : Fin 4, max (1 : ℝ) (2 * F i) ≤ 4 := by simpa using hlb
     have hprod_le : ∏ i : Fin 4, (2 * F i) ≤ ∏ i : Fin 4, max (1 : ℝ) (2 * F i) := by
-      refine Finset.prod_le_prod (fun i _ => ?_) (fun i _ => le_max_right 1 (2 * F i))
-      have := (hF01 i).1; linarith
+      rw [Fin.prod_univ_four, Fin.prod_univ_four]
+      have h0 : 0 ≤ 2 * F 0 := by linarith [(hF01 0).1]
+      have h1 : 0 ≤ 2 * F 1 := by linarith [(hF01 1).1]
+      have h2 : 0 ≤ 2 * F 2 := by linarith [(hF01 2).1]
+      have h3 : 0 ≤ 2 * F 3 := by linarith [(hF01 3).1]
+      have m0 : 2 * F 0 ≤ max 1 (2 * F 0) := le_max_right _ _
+      have m1 : 2 * F 1 ≤ max 1 (2 * F 1) := le_max_right _ _
+      have m2 : 2 * F 2 ≤ max 1 (2 * F 2) := le_max_right _ _
+      have m3 : 2 * F 3 ≤ max 1 (2 * F 3) := le_max_right _ _
+      have p01 : (2 * F 0) * (2 * F 1) ≤ max 1 (2 * F 0) * max 1 (2 * F 1) :=
+        mul_le_mul m0 m1 h1 (le_trans h0 m0)
+      have p012 : (2 * F 0) * (2 * F 1) * (2 * F 2) ≤ max 1 (2 * F 0) * max 1 (2 * F 1) * max 1 (2 * F 2) :=
+        mul_le_mul p01 m2 h2 (le_trans (mul_nonneg h0 h1) p01)
+      exact mul_le_mul p012 m3 h3 (le_trans (mul_nonneg (mul_nonneg h0 h1) h2) p012)
     linarith
   refine ⟨hF4_bounds, ?_, ?_⟩
   · intro h3lo h3hi
@@ -1205,8 +1228,10 @@ theorem hetSurface_region_theorem (f δ : ℝ)
     have hprod_eq : ∏ i : Fin 4, (2 * F i) = (2 * f) ^ 4 := by
       rw [Fin.prod_univ_four, h3eq]
       dsimp only [F4_star]
-      have hne : (2 * F 0) * (2 * F 1) * (2 * F 2) ≠ 0 := ne_of_gt hP_pos
-      field_simp [hne]
+      have h0ne : F 0 ≠ 0 := by linarith
+      have h1ne : F 1 ≠ 0 := by linarith
+      have h2ne : F 2 ≠ 0 := by linarith
+      field_simp [h0ne, h1ne, h2ne]
     exact ⟨prodIsoState_depolarize_site (3 : Fin 4) F F4_star (by linarith [hF4_bounds.1]) (by linarith) hSurf_sn5,
       hnot4_of_prod (by linarith [hF4_bounds.1]) (by linarith) (by linarith)⟩
 

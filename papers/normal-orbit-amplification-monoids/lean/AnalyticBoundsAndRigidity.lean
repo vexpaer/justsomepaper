@@ -473,9 +473,7 @@ theorem spectral_triple_nonzero_sum_frob_bound {n : Type*} [Fintype n] [Decidabl
   set D := P * (Y₃ * Q - Q * Y₃) * R
   have hnorm : Complex.normSq (lam₁ + lam₂ + lam₃) * frobNormSq (P * Q * R) =
       frobNormSq ((A - B) - (C + D)) := by
-    rw [← frobNormSq_smul, hid]
-    congr 1
-    abel
+    rw [← frobNormSq_smul, hid, sub_add_eq_sub_sub]
   have h4 : frobNormSq ((A - B) - (C + D)) ≤
       4 * (frobNormSq A + frobNormSq B + frobNormSq C + frobNormSq D) := by
     have h1 := frobNormSq_sub_le (A - B) (C + D)

@@ -59,22 +59,41 @@ private lemma hstar_s3 : star s3 = s3 := by unfold s3; simp
 private lemma hstar_s5 : star s5 = s5 := by unfold s5; simp
 private lemma hstar_I : star Complex.I = -Complex.I := by simp
 
+private lemma hconj_s2 : starRingEnd ℂ s2 = s2 := hstar_s2
+private lemma hconj_s3 : starRingEnd ℂ s3 = s3 := hstar_s3
+private lemma hconj_s5 : starRingEnd ℂ s5 = s5 := hstar_s5
+
 local macro "rad_ring" : tactic =>
   `(tactic| {
-    all_goals try ring_nf
-    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-      Complex.I_sq, hI_3, hI_4]
-    all_goals try ring_nf
-    all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-      Complex.I_sq, hI_3, hI_4]
-    all_goals ring
+    all_goals first
+      | ring
+      | {
+          simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+            Complex.I_sq, hI_3, hI_4]
+          ring
+        }
+      | {
+          ring_nf
+          simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+            Complex.I_sq, hI_3, hI_4]
+          first
+            | ring
+            | {
+                ring_nf
+                simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+                  Complex.I_sq, hI_3, hI_4]
+                ring
+              }
+        }
   })
 
 local macro "mat_rad_ring" : tactic =>
   `(tactic| {
     try simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_three, starRingEnd_apply, star_add, star_sub, star_neg, star_mul,
-      star_div₀, star_inv₀, star_one, star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I]
+      Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_inv₀,
+      star_one, star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I,
+      map_add, map_sub, map_neg, map_mul, map_div₀, map_inv₀, map_one, map_ofNat,
+      hconj_s2, hconj_s3, hconj_s5, Complex.conj_I]
     all_goals rad_ring
   })
 

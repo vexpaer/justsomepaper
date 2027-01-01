@@ -96,6 +96,7 @@ def XAll : Fin 79 → BinTree Vec5 4
   | ⟨76, _⟩ => X_76
   | ⟨77, _⟩ => X_77
   | ⟨78, _⟩ => X_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 def MAll : Fin 79 → BinTree ℤ 4
   | ⟨0, _⟩ => M_0
   | ⟨1, _⟩ => M_1
@@ -176,6 +177,7 @@ def MAll : Fin 79 → BinTree ℤ 4
   | ⟨76, _⟩ => M_76
   | ⟨77, _⟩ => M_77
   | ⟨78, _⟩ => M_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 def SAll : Fin 79 → BinTree ℤ 4
   | ⟨0, _⟩ => S_0
   | ⟨1, _⟩ => S_1
@@ -256,6 +258,7 @@ def SAll : Fin 79 → BinTree ℤ 4
   | ⟨76, _⟩ => S_76
   | ⟨77, _⟩ => S_77
   | ⟨78, _⟩ => S_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 lemma hMAll : ∀ k : Fin 79, gramMomentsTree (XAll k) = MAll k
   | ⟨0, _⟩ => gramMomentsTree_X_0
   | ⟨1, _⟩ => gramMomentsTree_X_1
@@ -336,6 +339,7 @@ lemma hMAll : ∀ k : Fin 79, gramMomentsTree (XAll k) = MAll k
   | ⟨76, _⟩ => gramMomentsTree_X_76
   | ⟨77, _⟩ => gramMomentsTree_X_77
   | ⟨78, _⟩ => gramMomentsTree_X_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 lemma hSAll : ∀ k : Fin 79, scaledM 10000000000000000 (MAll k) = SAll k
   | ⟨0, _⟩ => scaledM_M_0
   | ⟨1, _⟩ => scaledM_M_1
@@ -416,6 +420,7 @@ lemma hSAll : ∀ k : Fin 79, scaledM 10000000000000000 (MAll k) = SAll k
   | ⟨76, _⟩ => scaledM_M_76
   | ⟨77, _⟩ => scaledM_M_77
   | ⟨78, _⟩ => scaledM_M_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 lemma hDAll : ∀ k : Fin 79, 0 < evalTree (MAll k) 0
   | ⟨0, _⟩ => hD_pos_0
   | ⟨1, _⟩ => hD_pos_1
@@ -496,5 +501,6 @@ lemma hDAll : ∀ k : Fin 79, 0 < evalTree (MAll k) 0
   | ⟨76, _⟩ => hD_pos_76
   | ⟨77, _⟩ => hD_pos_77
   | ⟨78, _⟩ => hD_pos_78
+  | ⟨_ + 79, h⟩ => absurd h (by omega)
 
 end IsotropicZeroErrorSchmidt.HetSurfData

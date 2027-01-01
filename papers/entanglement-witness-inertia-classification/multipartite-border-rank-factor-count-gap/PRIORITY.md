@@ -1,0 +1,5 @@
+# Priority and scope
+
+Internal provisional claim: an explicit deficit from the unrestricted negative-inertia maximum at every d≥7 band for all k=5,…,9, uniformly over local dimensions when the physical factor count is smaller than d. Previously the same project's unrestricted envelopes supplied the sharp absolute maximum and, for k<9, factor-count necessity, but not this explicit quantitative gap. For k=9, the immediately prior manuscript limited smaller-factor necessity to r=63 through 69.
+
+On 2027-01-01 a targeted literature search of multipartite border-rank witnesses, factor-count inertia, secant projections and entangled subspaces identified Lovitz–Johnston arXiv:2010.02876 (ambient entangled-subspace dimensions) and classical secant-variety work, not an equivalent quantitative deficit. This is not exhaustive priority certification or an external review. The result depends on prior project results and does not claim the exact fixed-format envelope, all spectra, the general Abo–Ottaviani–Peterson conjecture, or an external open-problem resolution.

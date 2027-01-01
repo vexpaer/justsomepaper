@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Quantitative factor-count gaps for multipartite witness inertia}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\title{Quantitative factor-count gaps for multipartite witness inertia at border ranks five through nine}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+The unrestricted inertia envelopes at multipartite border ranks $5\le k\le9$ are known from the preceding project results. We show that dropping even one physical factor below the binary-cube threshold causes an explicit exponentially growing deficit in the maximum number of negative eigenvalues, uniformly over local dimensions and all positive-count residues. For each $d\ge7$, a witness with at most $d-1$ nontrivial factors loses at least $\lceil(2^d-2(k-1)(d+1))/(d+2)\rceil$ negatives relative to the unrestricted maximum (at least one in the exceptional $k=9,d=7$ case). In particular, the full unrestricted rank-nine envelope at every higher band requires at least $d$ physical factors. No exact restricted-format maximum is asserted.
+\end{abstract}
+
+\section{Statement and dependencies}
+A level-$k$ witness is Hermitian and nonnegative on all complex tensors of border rank at most $k$. Let $r,q$ count its strictly positive and negative eigenvalues, respectively. For a coordinate order ideal $I$, let $D_k(I)$ be the dimension of the image of the border-rank-$k$ cone under projection onto those coordinates. The established Borel projection criterion says that a signature with $q>0$ requires an order ideal of size $r+q$ with $D_k(I)\le r$ in the given format \cite{hierarchy}. The earlier envelopes \cite{five,six,seven,eight,nine} give the unrestricted maximum
+\[
+ Q_k(r)=2^d-k(d+1),\qquad r=k(d+1)+s,\quad 0\le s<k
+\]
+for $d\ge6$ (also $d=5$ for $k=5$).
+In particular, whenever $d\ge7$,
+\begin{equation}\label{seed}
+ |J|\ge 2^{d-1}+k\quad\Longrightarrow\quad D_k(J)\ge k(d+1).
+\end{equation}
+Indeed, the last positive budget of band $d-1$ is $k(d+1)-1$, whose maximal total nonzero rank is $2^{d-1}+k-1$. Subideal restriction, followed by the Borel criterion, proves \eqref{seed}. All results below depend on these previously established envelopes, not on a new independent verification of their finite seed certificates.
+
+\begin{theorem}\label{main}
+For $5\le k\le9$, $d\ge7$, define
+\[
+ H_{k,d}=\max\left\{1,\left\lceil
+ \frac{2^d-2(k-1)(d+1)}{d+2}\right\rceil\right\}.
+\]
+In a format with at most $d-1$ nontrivial physical tensor factors and arbitrary local dimensions, at $r=k(d+1)+s$, $0\le s<k$, every level-$k$ witness satisfies
+\[
+ q\le Q_k(r)-H_{k,d}.
+\]
+Consequently $H_{k,d}\sim 2^d/d$ as $d\to\infty$ for each fixed $k$. For rank nine this proves the missing physical-factor necessity for attaining the unrestricted maximum at every band $d\ge7$, independently of the two unsettled initial-band budgets.
+\end{theorem}
+
+\section{Proof}
+Encode a coordinate ideal as a downward-closed family $I$ of subsets of its $v$ occupied non-base local categories. Two categories of one physical factor may not appear together in any face. If $v\le d-1$, there are at most $2^{d-1}$ faces. If $v=d$ and there are at most $d-1$ physical factors, two occupied categories must share a factor, so the number of faces is at most $3\cdot2^{d-2}$ by excluding subsets containing both. Therefore
+\begin{equation}\label{vertices}
+ |I|>3\cdot2^{d-2}\quad\Longrightarrow\quad v\ge d+1.
+\end{equation}
+Set $h=H_{k,d}-1$ and $m_0=2^d-h$. We have $0\le h<2^{d-2}$: for the generic formula $h<2^d/(d+2)$, and $h=0$ in the exceptional case. Thus \eqref{vertices} applies to every size $m=m_0+s$, $0\le s<k$.
+
+For an occupied vertex of minimum incidence $t$, deleting it leaves a downward family $A$ of size $m-t$ in the same physical-factor restriction. The downward-family entropy inequality
+$\sum_{F\in I}|F|\le \tfrac12 m\log_2 m$ gives
+\begin{equation}\label{entropy}
+ |A|\ge f_d(m):=m\left(1-\frac{\log_2 m}{2(d+1)}\right).
+\end{equation}
+For completeness, splitting a family into deletion and link of sizes $a,t$ with $t\le a$ gives the incidence sum bound
+$\tfrac12 a\log_2 a+\tfrac12 t\log_2 t+t$. This is at most $\tfrac12 m\log_2 m$ since binary entropy at $t/m$ is at least $2t/m$, with strict inequality for $0<t/m<1/2$. Induction, starting at a singleton, proves the bound.
+
+Except at $(k,d)=(9,7)$, the ceiling choice gives
+\[
+ h<\frac{2^d-2(k-1)(d+1)}{d+2}.
+\]
+Since $m_0\le2^d$, we obtain
+\[
+ f_d(m_0)\ge 2^{d-1}+\frac{2^{d-1}}{d+1}
+ -\frac{h(d+2)}{2(d+1)}>2^{d-1}+k-1.
+\]
+The function $f_d$ is increasing throughout the relevant range $m_0\le m<2^{d+1}$, since its derivative is
+$1-(\log_2 m+1/\ln2)/(2(d+1))>0$. Integrality in \eqref{entropy} therefore gives $|A|\ge2^{d-1}+k$.
+
+In the exceptional case $d=7,k=9$, $m_0=128$ and $f_7(128)=72$. For $m>128$ strict increase gives $|A|\ge73$. At $m=128$, if $|A|=72$ then $t=56$ and $v\ge8$ imply an incidence sum of at least $448$, which is exactly the entropy upper bound. But $0<t/m=56/128<1/2$, so splitting at this occupied vertex gives strict inequality, a contradiction. Hence $|A|\ge73$ also at this endpoint.
+
+We now prove by induction on $s$ that every restricted ideal of size $m_0+s$ has $D_k(I)\ge k(d+1)+s+1$. By the deletion/evaluation inequality \cite{nine},
+\[
+ D_k(I)\ge D_k(A)+\min(k,t).
+\]
+If $t\ge s+1$, use \eqref{seed} and $s<k$. Otherwise $1\le t\le s$, so $A$ has size $m_0+(s-t)$ and retains the same restriction; induction supplies $D_k(A)\ge k(d+1)+s-t+1$. Adding $t$ proves the desired bound. This includes $s=0$ in the first case. Any larger ideal contains a subideal of size $m_0+s$, obtained by successively removing maximal faces. Thus $q\ge m_0+s-r=Q_k(r)-h$ violates the Borel criterion. Since $q$ is integral, $q\le Q_k(r)-h-1$, as claimed. These bounds are positive in the stated range even when a signature with $q>0$ does not exist. \qed
+
+\section{Numerical consequences and scope}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $k=5$ & $k=6$ & $k=7$ & $k=8$ & $k=9$\\
+\midrule
+7 & 8 & 6 & 4 & 2 & 1\\
+8 & 19 & 17 & 15 & 13 & 12\\
+9 & 40 & 38 & 36 & 34 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries are guaranteed deficits, not necessarily sharp. The proof concerns the unrestricted maximum: it does not assert an exact smaller-format envelope or determine whether an ambient-truncated maximum can be attained with fewer factors. In rank nine, $r=70,71$ remain the two initial-band physical-factor cases not settled here. The new result is a quantitative restriction on witness inertia, distinct from ambient-only entangled-subspace dimension results \cite{lj}; priority remains provisional. No Lean formalization or independent external peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Schmidt-number inertia hierarchy and Borel reductions, \href{https://github.com/vexpaer/justsomepaper/tree/96d63d2898bf302e8414785208a7dd6def03e69d/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}.
+\bibitem{five} X. Wang, Complete unrestricted border-rank-five inertia envelope, \href{https://github.com/vexpaer/justsomepaper/tree/96d63d2898bf302e8414785208a7dd6def03e69d/papers/entanglement-witness-inertia-classification}{pinned project}.
+\bibitem{six} X. Wang, Complete unrestricted border-rank-six inertia envelope, ibid.
+\bibitem{seven} X. Wang, Complete unrestricted border-rank-seven inertia envelope, ibid.
+\bibitem{eight} X. Wang, Complete unrestricted border-rank-eight inertia envelope, ibid.
+\bibitem{nine} X. Wang, Complete unrestricted border-rank-nine inertia envelope, \href{https://github.com/vexpaer/justsomepaper/tree/96d63d2898bf302e8414785208a7dd6def03e69d/papers/entanglement-witness-inertia-classification/multipartite-border-rank-nine-envelope}{pinned source}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}.
+\end{thebibliography}
+\end{document}

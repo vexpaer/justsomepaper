@@ -1,0 +1,4 @@
+PASS 278320 exact integer/rational assertions
+7 [8, 6, 4, 2, 1]
+8 [19, 17, 15, 13, 12]
+9 [40, 38, 36, 34, 32]

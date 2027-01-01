@@ -159,7 +159,7 @@ theorem order9_matching_iff_even (h : ℕ) :
       fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
         first
         | rfl
-        | (simp only [↓reduceIte]; exact hzero _ _ _ _ (by decide))
+        | exact hzero _ _ _ _ (by decide)
     have hx1 : d1 + o1 = h := by
       have := hmx 1
       simp only [Fin.sum_univ_three, hclear] at this
@@ -180,15 +180,19 @@ theorem order9_matching_iff_even (h : ℕ) :
     omega
   · rintro ⟨u, rfl⟩
     let m : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℕ := fun i j k l =>
-      if isSelected9 i j k l then u else 0
+      if (i, j, k, l) = (0, 0, 0, 1) ∨ (i, j, k, l) = (1, 1, 1, 1) ∨
+         (i, j, k, l) = (2, 2, 2, 0) ∨ (i, j, k, l) = (0, 1, 2, 0) ∨
+         (i, j, k, l) = (1, 2, 0, 2) ∨ (i, j, k, l) = (2, 0, 1, 2) then u else 0
     refine ⟨m, ?_, ?_, ?_, ?_, ?_⟩
     · intro i j k l hne
-      by_contra h
-      simp [m, h] at hne
-    · intro i; fin_cases i <;> simp [m, Fin.sum_univ_three, isSelected9, validTriple, targetColor]
-    · intro j; fin_cases j <;> simp [m, Fin.sum_univ_three, isSelected9, validTriple, targetColor]
-    · intro k; fin_cases k <;> simp [m, Fin.sum_univ_three, isSelected9, validTriple, targetColor]
-    · intro l; fin_cases l <;> simp [m, Fin.sum_univ_three, isSelected9, validTriple, targetColor]
+      fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
+        first
+        | (exfalso; simp [m] at hne)
+        | decide
+    · intro i; fin_cases i <;> simp [m, Fin.sum_univ_three]
+    · intro j; fin_cases j <;> simp [m, Fin.sum_univ_three]
+    · intro k; fin_cases k <;> simp [m, Fin.sum_univ_three]
+    · intro l; fin_cases l <;> simp [m, Fin.sum_univ_three]
 
 /-- Nonzero tangential derivative difference at `x = -1` (`y₀ = -4` vs `y₁ = -7`). -/
 theorem order9_tangential_nonzero :
@@ -207,6 +211,6 @@ theorem order9_extended_incidence_full_row_rank (u : Fin 6 → ℚ)
   simp only [y9, z9, y9z, z9z] at htan
   norm_num at htan
   intro r
-  fin_cases r <;> linarith
+  fin_cases r <;> dsimp <;> linarith
 
 end NormalOrbitMonoids.OrderNine

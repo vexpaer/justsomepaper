@@ -111,25 +111,25 @@ private theorem isAllowed12_iff_int (i j k l : Fin 4) :
 
 theorem x12_injective : Function.Injective x12 := by
   intro i j h
-  have : x12z i = x12z j := by exact_mod_cast h
-  revert i j this; decide
+  have : x12z i = x12z j := by unfold x12 at h; exact_mod_cast h
+  clear h; revert i j this; decide
 
 theorem y12_injective : Function.Injective y12 := by
   intro i j h
-  have : y12z i = y12z j := by exact_mod_cast h
-  revert i j this; decide
+  have : y12z i = y12z j := by unfold y12 at h; exact_mod_cast h
+  clear h; revert i j this; decide
 
 theorem z12_injective : Function.Injective z12 := by
   intro i j h
-  have : z12z i = z12z j := by exact_mod_cast h
-  revert i j this; decide
+  have : z12z i = z12z j := by unfold z12 at h; exact_mod_cast h
+  clear h; revert i j this; decide
 
 theorem w12_injective : Function.Injective w12 := by
   intro i j h
   have h' : (w12Num i : ℚ) = (w12Num j : ℚ) := by
     unfold w12 at h; linarith
   have : w12Num i = w12Num j := by exact_mod_cast h'
-  revert i j this; decide
+  clear h h'; revert i j this; decide
 
 /-- Exact characterization of all allowed quadruples among the `4^4 = 256` tuples. -/
 theorem order12_allowed_iff (i j k l : Fin 4) :
@@ -177,7 +177,7 @@ theorem order12_matching_iff_even (h : ℕ) :
       fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
         first
         | rfl
-        | (simp only [↓reduceIte]; exact hzero _ _ _ _ (by rw [order12_allowed_iff]; decide))
+        | exact hzero _ _ _ _ (by rw [order12_allowed_iff]; decide)
     have hx0 : d0 + o0 = h := by
       have := hmx 0
       simp only [Fin.sum_univ_four, hclear] at this
@@ -237,6 +237,6 @@ theorem order12_extended_incidence_full_row_rank (u : Fin 8 → ℚ)
   simp only [y12, z12, y12z, z12z] at htan
   norm_num at htan
   intro r
-  fin_cases r <;> linarith
+  fin_cases r <;> dsimp <;> linarith
 
 end NormalOrbitMonoids.OrderTwelve

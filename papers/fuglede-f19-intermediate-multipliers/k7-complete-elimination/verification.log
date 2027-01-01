@@ -1,0 +1,38 @@
+=== k = 7 (|X| = |Y| = 133) in F_19^3: COMPLETE END-TO-END VERIFIER (v4) ===
+[STEP 1 PASS] d >= 9 => f <= 1 unconditionally (23,716 orbit pairs, 57 valid matrices, max_balanced_slopes=0; Peng-Wu blocking set).
+[STEP 2 PASS] Exact h = 7 planar caps in AG(2, 19): {9: 13, 10: 13, 11: 14, 12: 14, 13: 14}.
+Finished degree j=2 (2 cosets) in 1.2189e-05s
+Finished degree j=3 (3 cosets) in 0.000103946s
+Finished degree j=4 (2 cosets) in 0.0005401s
+Finished degree j=5 (1 cosets) in 0.00460614s
+Finished degree j=6 (6 cosets) in 0.462117s
+[STEP 3 PASS] Live univariate bounds (exact integer for d>=10; exact rational NO-integrality for d=9):
+  m_min  : {15: '6', 14: '5', 13: '4', 12: '3', 11: '2', 10: '1', 9: '5/19'}
+  z_univ : {15: '20', 14: '23', 13: '27', 12: '29', 11: '30', 10: '33', 9: '708/19'}
+  z_cap13: {14: '12', 13: '12', 12: '15', 11: '15', 10: '17', 9: '375/19'}
+  z_cap14: {14: '15', 13: '15', 12: '16', 11: '18', 10: '19', 9: '708/19'}
+[STEP 4a PASS] d = 15 eliminated unconditionally (L=6,7 survivors=0, 8*6>42 => every pencil has L=5 => |B_X|=5*W=295/2 not an integer; Vo15_L5 <= 378).
+[STEP 4b PASS] Vo(14, L = 6) <= 358, L >= 7 <= 294 => Vo14_ord <= 358.
+  (14, 14): max_gap =   -4 < 0  [ELIMINATED]
+  (14, 13): max_gap =  -24 < 0  [ELIMINATED]
+  (14, 12): max_gap =  -45 < 0  [ELIMINATED]
+  (14, 11): max_gap =  -69 < 0  [ELIMINATED]
+  (14, 10): max_gap =  -98 < 0  [ELIMINATED]
+  (14,  9): max_gap = -127 < 0  [ELIMINATED]
+  (13, 13): max_gap =   -6 < 0  [ELIMINATED]
+  (13, 12): max_gap =  -27 < 0  [ELIMINATED]
+  (13, 11): max_gap =  -52 < 0  [ELIMINATED]
+  (13, 10): max_gap =  -82 < 0  [ELIMINATED]
+  (13,  9): max_gap = -111 < 0  [ELIMINATED]
+  (12, 12): max_gap =   -8 < 0  [ELIMINATED]
+  (12, 11): max_gap =  -32 < 0  [ELIMINATED]
+  (12, 10): max_gap =  -58 < 0  [ELIMINATED]
+  (12,  9): max_gap =  -83 < 0  [ELIMINATED]
+  (11, 11): max_gap =  -12 < 0  [ELIMINATED]
+  (11, 10): max_gap =  -40 < 0  [ELIMINATED]
+  (11,  9): max_gap =  -66 < 0  [ELIMINATED]
+  (10, 10): max_gap =   -4 < 0  [ELIMINATED]
+  (10,  9): max_gap =  -32 < 0  [ELIMINATED]
+  ( 9,  9): max_gap =   -3 < 0  [ELIMINATED]
+[STEP 5 PASS] ALL 21 unordered degree pairs in [9..14]^2 COMPLETELY ELIMINATED (global max gap = -3 < 0).
+[ALL PASS] 153 / 153 UNORDERED DEGREE PAIRS (2 <= d_X, d_Y <= 18) FOR k = 7 IN F_19^3 COMPLETELY ELIMINATED!

@@ -22,3 +22,9 @@ G1-02 + Dot: for k=6, (10,11) requires two perpendicular full normals; (11,11) r
 ## January 1 — Complete degree-eight obstruction at multiplier six
 
 G1-02 + Dot: both moment degrees ≥9, so the unconditional window is [9,14] with prior upper bound. Exact quotient-direction and quadratic grid census (7,396 ordered affine class pairs, 6 grids, zero balanced slopes) plus 165 factor-deficit cases. Further proposed degree-eleven exclusions remain under audit. No full k6 solution or Lean, parent A/72 retained. [Paper](k6-degree-eight-exclusion/paper.pdf) · [Audit](k6-degree-eight-exclusion/AUDIT.md) · [Priority](k6-degree-eight-exclusion/PRIORITY.md).
+
+## January 2 — complete k5, k6 and k7 exclusions
+
+January 2, 2027: Gemini1 G1-02 and dot complete all three separate multipliers k=5,6,7 (95,114,133 points). Each corrected exact verifier excludes all 153 unordered moment-degree pairs. Independent repairs: unconditional short-pencil/full-normal coupling at k5 and k6; symmetric-only incidence tradeoff at k5; rational cap-19 degree-nine bound, two-high-profile interaction majorant, exact knapsack and actual-intersection peak guard at k6; exact residue-count DP at k7. Combined with prior k8–12 results, k5–12 are individually excluded. Remaining tracked k2 and k4 are open; no complement inference, Lean or external review. Reassessed provisional E/76 (20/19/14/11/8/4), a substantive advance with three complete multiplier exclusions, not a full p19 theorem.
+
+[k=5 paper](k5-complete-elimination/paper.pdf) · [audit](k5-complete-elimination/AUDIT.md) · [k=6 paper](k6-complete-elimination/paper.pdf) · [audit](k6-complete-elimination/AUDIT.md) · [k=7 paper](k7-complete-elimination/paper.pdf) · [audit](k7-complete-elimination/AUDIT.md)

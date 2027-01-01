@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\title{Exclusion of Spectral Sets of Cardinality 133 in $\F_{19}^3$}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude spectral pairs of size $7\cdot19$ in $\F_{19}^3$. The calculation combines the Peng--Wu blocking and chord-energy framework, exact slice-profile enumeration, a full-normal incidence obstruction, and a finite rational bound on coupled pencil energies. The proof covers every moment-degree pair. This is one multiplier, not the full finite-field Fuglede conjecture.
+\end{abstract}
+\begin{theorem}
+There is no spectral pair $(X,Y)$ in $\F_{19}^3\times(\F_{19}^3)^*$ with $|X|=|Y|=133$.
+\end{theorem}
+\section{Incidence reduction}
+Put $p=19$, $k=7$, $N=133$, and $H=k(p-k)/2=42$. For a projective normal $u$ of $X$, write $n_t=|X\cap\{x:u(x)=t\}|$,
+\[
+ z_X(u)=\frac1{38}\sum_t(n_t-7)^2,
+ \qquad B_X=\{u:z_X(u)>0\},\quad Z_X=B_X^c.
+\]
+Define $z_Y,B_Y,Z_Y$ in the dual projective plane. Write $K_v$ for the polar line of $v$. From the Peng--Wu identities \cite{PW}, $Z_X,Z_Y$ are blocking sets, the line cap is seven, and
+\[
+ \sum_{u\in K_v}z_X(u)=H+c_X(v)/2,\qquad
+ \sum_{u\in B_X}z_X(u)=WH,\quad W=59/2.
+\]
+Here $c_X(v)$ counts ordered nonzero chords; $c_X(v)=0$ for $v\in B_Y$. Define $V_X(v)=\sum_{u\in K_v}z_X(u)^2$ and
+$U_X=\sum_{v\in B_Y}z_Y(v)V_X(v)/H$. The second moment chord identity gives
+\[
+ |Z_Y|\ge\left\lceil\frac{17556^2}
+ {4pU_X+(47082^2-381\cdot1596^2-2p\cdot1596\cdot17556)/p^2}\right\rceil .
+\]
+The minimal nonvanishing moment degree $d_X$ is at least nine by \cite{PW}, and at most eighteen; the slice polynomial degree is at most $18-d_X$. On a non-full injective pencil of length $L$, the $20-L$ balanced directions and binary homogeneous root bound additionally imply slice degree at most $L-2$. All these statements hold with $X,Y$ exchanged.
+\section{Exact sector exclusions and envelopes}
+A full normal has $z=H$ and slice counts in $\{0,p\}$. Two distinct full normals would project the set onto a $7\times7$ grid indexed by two seven-subsets with row and column sums 19. Vanishing moments through degree eight force its Lagrange numerator to have degree at most three. The exhaustive affine-orbit enumeration in \texttt{check\_k7\_d9\_two\_full\_normals.cpp} examines 154 affine orbit representatives (23,716 ordered pairs), obtaining 57 admissible matrices, none with a balanced diagonal slope. The corresponding polar line misses the blocking set, contradiction. Thus at most one full normal occurs in each set. The previously established parabolic rigidity excludes full normals for $d\ge13$ \cite{prior}.
+ 
+The exact planar clique scans with line cap seven give caps $13,13,14,14,14$ for numbers of allowed directions $9,10,11,12,13$. By B\'ezout they apply to a slice whenever its dual line is not a factor of the opposite moment polynomial. Univariate scans of exact degree up to eight (including residue-zero lifts to 19) apply because $z$ is integral there. No integrality assumption is used at degree nine: a nonconstant polynomial takes each residue at most nine times, so $z\ge5/19$. An exact count dynamic program over residue multiplicities, attaching a common cap to counts at zero and 19, gives
+\[
+ z\le708/19\quad\text{if non-full},\qquad z\le375/19\quad\text{if slice cap is 13}.
+\]
+The remaining profile bounds and all code are listed in the companion proof note.
+ 
+Degree-one slices are impossible, and degree-two energies cannot partition 42 into four or more positive terms. Consequently $d\le15$ and every injective pencil not containing a full normal has length at least five. For $d=15$, the exact length-six and length-seven checks exclude both, and $L\ge8$ is impossible from $z\ge6$. Thus all pencils have length five; summing the weighted incidence identity gives $|B_X|=5W=295/2$, contradiction. At $d=14$ the minimum-length six-pencil scan gives $V_X\le358$; longer pencils are bounded by elementary convexity.
+\section{Coupled incidence calculation}
+For a coupled pair of full normals, the moment polynomial has multiplicity at least $d-k+1$ at the full point, by reducing powers in the corresponding coordinate modulo its degree-$k$ support polynomial. Every other factor with an unbalanced pole avoids that point, so there are at most $k-1=6$ of them in this case.
+ 
+When $f_X,f_Y\in\{0,1\}$ count full normals and $m\in\{0,1\}$ counts their orthogonal pair, full pencils contribute precisely $f_X H^2$ to $U_X$ and use weight $f_X$. Partition the remaining pencils into ordinary/short and cap-valid/cap-exception. The ordinary threshold is $20-d_X$; short pencils must be moment-polynomial line factors. The total weight of short pencils is bounded by their number times the certified normalized energy bound, allowing weight one for the opposite full normal. Cap exceptions are bounded by the count of non-full opposite factor poles: each such pole meets pencils of total weight exactly one. This uses the identity only for unbalanced poles. Given the four energy envelopes $V_{oc},V_{on},V_{sc},V_{sn}$ and weight upper bounds $w_c,w_s$, the disjoint-region bound is
+\begin{align*}
+ U_X\le & f_XH^2+(W-f_X)V_{oc}\\
+ &+w_c(V_{on}-V_{oc})_++w_s(V_{sc}-V_{oc})_+\\
+ &+\min(w_c,w_s)(V_{sn}-V_{on}-V_{sc}+V_{oc})_+ .
+\end{align*}
+The companion proof note spells out the factor counts and the opposite-side cap indexing. For the incidence lower bound on $|B_Y|$, weight the lengths $|K_u\cap B_Y|$ by $z_X(u)/H$. Subtract maximal deficits of coupled full normals, uncoupled full normals, and non-full factor poles from $(20-d_Y)W$, rounding up. Compare the resulting upper bound on $|Z_Y|$ to the chord lower bound above, and symmetrically for $X$.
+ 
+The attached exact replay uses the conservative factor counts $d_{\rm opposite}-m$ capped by six in the coupled case; it tests all 21 unordered degree pairs in $[9,14]^2$ and all compatible full-pair choices. The largest residual gap is $-3$, strictly negative. Together with the degree floor and high-degree exclusions this exhausts all possible unordered pairs in $[2,18]^2$. The full proof note, eight finite enumerators, and Python verifier are supplied alongside this paper. The independent count DP replaces a greedy residue-cap calculation and returns the same used values.
+\section*{Scope and acknowledgments}
+Only the multiplier seven is excluded. In particular the result does not follow by complementing a spectral set in the entire ambient space; the remaining multipliers must be treated separately. The numerical certificates are exact finite arithmetic, with no floating-point assumptions and no Lean claim. AI assistance was used in derivation, enumeration, drafting and independent review. No external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{PW} Q. Peng and P. Wu, Fuglede's conjecture in $\F_{17}^3$ and polar bounds for chord cones over prime fields, \href{https://hexagonmath.org/pdf/2612.01266v1}{Hexagon 2612.01266v1}.
+\bibitem{prior} X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/b87bafca01470b835b7ee0d546d0c1d585a59313/papers/fuglede-f19-intermediate-multipliers/full-layer-parabolic-rigidity}{Full-layer parabolic rigidity}, pinned source.
+\end{thebibliography}
+\end{document}

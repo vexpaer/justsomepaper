@@ -39,11 +39,10 @@ open Matrix BigOperators IsotropicZeroErrorSchmidt.KrausChannel
 
 private lemma int_natAbs_cast_real (z : ℤ) : ((z.natAbs : ℕ) : ℝ) = |(z : ℝ)| := by
   rcases Int.natAbs_eq z with h | h
-  · conv_rhs => rw [h]
-    simp
-  · conv_rhs => rw [h]
-    push_cast
-    rw [abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
+  · have hR : (z : ℝ) = (z.natAbs : ℝ) := by exact_mod_cast h
+    rw [hR, abs_of_nonneg (Nat.cast_nonneg _)]
+  · have hR : (z : ℝ) = -(z.natAbs : ℝ) := by exact_mod_cast h
+    rw [hR, abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
 
 private lemma prod_le_prod_of_nonneg {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
     (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
@@ -190,16 +189,16 @@ theorem hasProjMix_finset_sum {n : ℕ} {ι : Type*} [Fintype ι]
     (hb : ∀ t : ι, HasProjMix (b t)) :
     HasProjMix (fun u => ∑ t : ι, c t * b t u) := by
   choose N w Y hw hpos h0 hbell hmatch using hb
-  let ΣIdx := (t : ι) × Fin (N t)
-  let e : Fin (Fintype.card ΣIdx) ≃ ΣIdx := (Fintype.equivFin ΣIdx).symm
-  refine ⟨Fintype.card ΣIdx, fun idx => c (e idx).1 * w (e idx).1 (e idx).2,
+  let SigmaIdx := (t : ι) × Fin (N t)
+  let e : Fin (Fintype.card SigmaIdx) ≃ SigmaIdx := (Fintype.equivFin SigmaIdx).symm
+  refine ⟨Fintype.card SigmaIdx, fun idx => c (e idx).1 * w (e idx).1 (e idx).2,
     fun idx => Y (e idx).1 (e idx).2, ?_, ?_, ?_, ?_, ?_⟩
   · intro idx; exact mul_nonneg (hc (e idx).1) (hw (e idx).1 (e idx).2)
   · intro idx; exact hpos (e idx).1 (e idx).2
   · intro idx; exact h0 (e idx).1 (e idx).2
   · intro idx; exact hbell (e idx).1 (e idx).2
   · intro U hU
-    rw [Fintype.sum_equiv e _ (fun p : ΣIdx => (c p.1 * w p.1 p.2) *
+    rw [Fintype.sum_equiv e _ (fun p : SigmaIdx => (c p.1 * w p.1 p.2) *
       gramWalshMoment (Y p.1 p.2 * (Y p.1 p.2)ᵀ) U) (fun _ => rfl)]
     rw [Fintype.sum_sigma]
     refine Finset.sum_congr rfl fun t _ => ?_
@@ -430,8 +429,10 @@ private lemma checkHetRepAux_sound {n m : ℕ} (Q W_den bDen fl_num rMax : ℕ)
     have hwt' : wt < n := by rwa [hu, hwteq] at hwt
     simp only [hwt', ↓reduceDIte, decide_eq_true_eq] at hchk
     have hfin : (⟨bitsCount (mkIdx (bitsOfG2 u)), hwt⟩ : Fin n) = ⟨wt, hwt'⟩ :=
-      Fin.ext (by rwa [hu])
-    simpa only [evalTree, hu, hfin] using hchk
+      Fin.ext (by dsimp only; rw [hu]; exact hwteq)
+    dsimp only
+    rw [hfin]
+    simpa only [evalTree, hu] using hchk
   | k + 1, mkIdx, wt, isAllOnes, .node l r, hwt_eq, hall_eq, hchk, u, hnotAll, hwt => by
     simp only [checkHetRepAux, Bool.and_eq_true] at hchk
     rcases zmod2_cases (u 0) with h0 | h0
@@ -1057,9 +1058,7 @@ lemma uniCoeffInt_eq (loN hiN den : ℤ) (hden : (den : ℝ) ≠ 0) (u h : Bool)
     (uniCoeffInt loN hiN den u h j : ℝ) =
       2 * (den : ℝ) ^ 2 * uniCoeff ((loN : ℝ) / (den : ℝ)) ((hiN : ℝ) / (den : ℝ)) u h j := by
   cases u <;> cases h <;> fin_cases j <;>
-    simp only [uniCoeffInt, uniCoeff] <;>
-    push_cast <;>
-    field_simp [hden] <;>
+    (simp only [uniCoeffInt, uniCoeff]; push_cast; field_simp [hden]) <;>
     ring
 
 lemma uniCoeff_01_pos {lo hi : ℝ} (hlo : (1 / 4 : ℝ) < lo) (hlt : lo < hi) (j : Fin 3) :

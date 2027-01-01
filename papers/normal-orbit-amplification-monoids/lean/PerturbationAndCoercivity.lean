@@ -18,7 +18,7 @@ def G4Main : Fin 3 → ℚ
   | 2 => -33 / 56
 
 /-- Traced order-two quadratic form in the four scalar coefficients `(z₁, z₂, z₃, z₄)` (Section 3). -/
-def reducedQuadForm (z : Fin 3 → ℝ) (z4 : ℝ) : ℝ :=
+noncomputable def reducedQuadForm (z : Fin 3 → ℝ) (z4 : ℝ) : ℝ :=
   (∑ i : Fin 3, ∑ j : Fin 3, (KMain i j : ℝ) * z i * z j) +
     (1 / 52 : ℝ) * (z4 + 52 * ∑ j : Fin 3, (G4Main j : ℝ) * z j) ^ 2
 
@@ -92,7 +92,6 @@ theorem schur_graph_residual {n : Type*} [Fintype n] [DecidableEq n]
     (E J R_F : Matrix n n ℂ) (γ : ℂ)
     (hE : E * E = E)
     (hRF_left : (1 - E) * R_F = R_F)
-    (hRF_right : R_F * (1 - E) = R_F)
     (hRF_inv : (γ • (1 - E) - (1 - E) * J * (1 - E)) * R_F = 1 - E) :
     let F := 1 - E
     let L_g := E + R_F * (F * J * E)
@@ -121,20 +120,21 @@ theorem schur_graph_residual {n : Type*} [Fintype n] [DecidableEq n]
       calc F * J * R_F = F * J * (F * R_F) := by rw [hRF_left]
       _ = F * J * F * R_F := by simp only [Matrix.mul_assoc]
     have hcancel : (F * J - γ • F) * R_F = -F := by
-      have h1 : (F * J - γ • F) * R_F = -(γ • F - F * J * F) * R_F := by
-        rw [Matrix.sub_mul, Matrix.smul_mul, hRF_left, hFJRF,
-          neg_sub, Matrix.sub_mul, Matrix.smul_mul, hRF_left]
-      rw [h1, Matrix.neg_mul, hRF_inv]
+      have h1 : (F * J - γ • F) * R_F = -((γ • F - F * J * F) * R_F) := by
+        rw [Matrix.sub_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.smul_mul,
+          hRF_left, hFJRF, neg_sub]
+      rw [h1, hRF_inv]
     dsimp [L_g]
     calc F * (J - γ • (1 : Matrix n n ℂ)) * (E + R_F * (F * J * E))
         = (F * J - γ • F) * (E + R_F * (F * J * E)) := by
             rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one]
       _ = (F * J - γ • F) * E + ((F * J - γ • F) * R_F) * (F * J * E) := by
-            rw [Matrix.mul_add, Matrix.mul_assoc]
+            simp only [Matrix.mul_add, Matrix.mul_assoc]
       _ = (F * J * E - γ • (F * E)) + (-F) * (F * J * E) := by
             rw [Matrix.sub_mul, Matrix.smul_mul, hcancel]
       _ = F * J * E - (F * F) * (J * E) := by
-            rw [hFE, smul_zero, sub_zero, Matrix.neg_mul, ← Matrix.mul_assoc F F, sub_eq_add_neg]
+            rw [hFE, smul_zero, sub_zero, Matrix.neg_mul, sub_eq_add_neg]
+            simp only [Matrix.mul_assoc]
       _ = 0 := by
             rw [hFF, ← Matrix.mul_assoc, sub_self]
   have hsplit : (J - γ • (1 : Matrix n n ℂ)) * L_g =
@@ -153,7 +153,6 @@ theorem schur_graph_pullback {n : Type*} [Fintype n] [DecidableEq n]
     (hEherm : Eᴴ = E)
     (hE : E * E = E)
     (hRF_left : (1 - E) * R_F = R_F)
-    (hRF_right : R_F * (1 - E) = R_F)
     (hRF_inv : (γ • (1 - E) - (1 - E) * J * (1 - E)) * R_F = 1 - E) :
     let F := 1 - E
     let L_g := E + R_F * (F * J * E)
@@ -161,7 +160,7 @@ theorem schur_graph_pullback {n : Type*} [Fintype n] [DecidableEq n]
     L_gᴴ * ((J - γ • (1 : Matrix n n ℂ)) * L_g) = S := by
   intro F L_g S
   have hres : (J - γ • (1 : Matrix n n ℂ)) * L_g = S :=
-    schur_graph_residual E J R_F γ hE hRF_left hRF_right hRF_inv
+    schur_graph_residual E J R_F γ hE hRF_left hRF_inv
   rw [hres]
   have hEF : E * F = 0 := by
     dsimp [F]; rw [Matrix.mul_sub, Matrix.mul_one, hE, sub_self]
@@ -175,12 +174,15 @@ theorem schur_graph_pullback {n : Type*} [Fintype n] [DecidableEq n]
     exact h
   have hES : E * S = S := by
     dsimp [S]
-    rw [Matrix.mul_sub, Matrix.mul_add, Matrix.mul_smul,
-      ← Matrix.mul_assoc E E, ← Matrix.mul_assoc E E, ← Matrix.mul_assoc E E, hE]
+    rw [Matrix.mul_sub, Matrix.mul_add, Matrix.mul_smul]
+    simp only [← Matrix.mul_assoc, hE]
+  have hRFhS : R_Fᴴ * S = 0 := by
+    calc R_Fᴴ * S = R_Fᴴ * (E * S) := by rw [hES]
+    _ = (R_Fᴴ * E) * S := by rw [Matrix.mul_assoc]
+    _ = 0 := by rw [hRFhE, Matrix.zero_mul]
   dsimp [L_g]
   rw [Matrix.conjTranspose_add, hEherm, Matrix.conjTranspose_mul,
-    Matrix.add_mul, hES, ← hES, Matrix.mul_assoc (F * J * E)ᴴ,
-    ← Matrix.mul_assoc R_Fᴴ E, hRFhE, Matrix.zero_mul, Matrix.mul_zero, add_zero]
+    Matrix.add_mul, hES, Matrix.mul_assoc, hRFhS, Matrix.mul_zero, add_zero]
 
 /-- Nearest deformed reference Lipschitz comparison (Section 5.3):
 from `r ≤ a + C_L t² (r + a)` with `C_L t² ≤ 1/2`, we obtain `r ≤ 3 a`. -/
@@ -193,8 +195,8 @@ theorem nearest_deformed_ref_bound {r a C_L t : ℝ}
 /-- Global coercivity inequality `G_t ≥ (c/2) t⁴ D² + (c₀/18) r²` (Equation (6) of Section 5.3)
 derived unconditionally via Young's inequality from Equation (5) and the nearest-reference bound. -/
 theorem young_coercivity_from_global_bound {G_t c c0 C1 C2 t D r a : ℝ}
-    (hc : 0 < c) (hc0 : 0 < c0) (ht : 0 < t)
-    (hD : 0 ≤ D) (hr : 0 ≤ r) (ha : 0 ≤ a)
+    (hc : 0 < c) (hc0 : 0 < c0)
+    (hr : 0 ≤ r) (ha : 0 ≤ a)
     (hra : r ≤ 3 * a)
     (ht1 : C2 * t ≤ c0 / 36)
     (ht2 : C1 ^ 2 * t ^ 2 ≤ c * c0 / 18)

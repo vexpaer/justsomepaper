@@ -190,7 +190,8 @@ theorem trace_heron_sub_S0_quotientRaw {n : Type*} [Fintype n] [DecidableEq n]
   dsimp only [L, P]
   ring
 
-/-- Self-adjoint quotient polynomial `Q = (1/2) (Q₀ + Q₀ᴴ)` on complex matrices. -/\nnoncomputable def quotientPolySym {n : Type*} [Fintype n] [DecidableEq n]
+/-- Self-adjoint quotient polynomial `Q = (1/2) (Q₀ + Q₀ᴴ)` on complex matrices. -/
+noncomputable def quotientPolySym {n : Type*} [Fintype n] [DecidableEq n]
     (X Z C : Matrix n n ℂ) : Matrix n n ℂ :=
   ((1 : ℂ) / 2) • (quotientPolyRaw X Z C + (quotientPolyRaw X Z C)ᴴ)
 

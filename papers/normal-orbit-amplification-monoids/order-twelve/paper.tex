@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Order twelve suffices for infinite alternation of normal amplified orbit distances}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the order of a fixed diagonal normal pair exhibiting strict alternating unitary-orbit distances at every positive amplification count from eighteen to twelve. The new ingredient is a fourth spectral list, placed in a previously unused block whose first weighted Schur variation vanishes in every complex direction. Its quadratic stationary coefficient imposes a nonlinear fourth matching constraint. This gives an elementary rational four-cycle obstruction. The smallest possible order is not determined. The proof uses the global perturbation certificate of our earlier paper and the reference theorem of Esa; the new calculation is exact but is not Lean verified.
+\end{abstract}
+\begin{theorem}
+There are diagonal matrices $A,B\in M_{12}(\mathbb C)$ such that, writing $d_h=\min_U\norm{A\otimes I_h-U(B\otimes I_h)U^*}$, one has $d_{2j}^2=27/13$ and $d_{2j-1}^2\ge 27/13+c/(2j-1)$ for every $j\ge1$, with fixed $c>0$. Thus the minimum order in Esa's second open question is at most twelve.
+\end{theorem}
+\section{A fourth spectral variable}
+We use the notation and exact reference certificate of \cite{esa,wang}. In particular $A_0,C_0,D_0,E,F,\rho,\gamma=27/13$, the transverse space and flat direction $X_{\rm fl}$ are unchanged. All Hermitian multiplicity matrices below have fixed finite spectral lists repeated $h$ times. Set $Y_4$ in the unused third left block (so $L_4=P_3,N_4=0$), and use the first three positions of \cite{wang}, $L_1=P_1,L_2=P_2,N_3=RP_1R$. The first weighted response at $P_3$ vanishes exactly: $\tr(\rho D_0^*P_3)=0$. Hence every complex displacement there can be canceled transversely to first order.
+
+For the first three tangent directions use $\eta_1=\eta_3=-15/17+i\sqrt3$, $\eta_2=-9/5+i\sqrt3$, and use $\eta_4=1$. The normal response coefficients at the first three positions remain $d=(153,225,153)/182$. The transverse first-order correction for each tangent is uniquely defined by solving $\mathcal L(X_j)=-Eh(\eta_j(L_j+N_j))E$ in the specified transverse space, where $h(M)=D_0^*M+M^*D_0$. The exact arithmetic code accompanying this note evaluates these linear systems and the full five-by-five traced Gram matrix using the polarizations of \cite[Sec.~4]{esa}. Eliminating its flat coordinate with coefficient $1/52$ gives the four-by-four matrix
+\[
+ K=\begin{pmatrix}
+ 20631/14161&195/833&1677/28322&5/3332\\
+ 195/833&-2262/245&2301/1666&1/196\\
+ 1677/28322&2301/1666&20631/14161&-25/6664\\
+ 5/3332&1/196&-25/6664&3865/30576
+ \end{pmatrix}.
+\]
+Write $v=K_{1:3,4}$, $\lambda=K_{44}>0$, and $K'=K_{1:3,1:3}-vv^T/\lambda$. Put
+\[
+\begin{gathered}
+ b=(9231,396,1564),\quad \kappa=4629122784/5411,\\
+ q=-\lambda^{-1}(v_j b_j)_{j=1}^3=(-84708/773,-61776/3865,35880/773).
+\end{gathered}
+\]
+The identities $K'_{ij}b_i b_j=\kappa$ for $i\ne j$ hold exactly. For $j\le3$ set $e_j=-\kappa-K'_{jj}b_j^2$ and
+\[
+ f_j(x)=t^2\eta_j b_jx^2+t^3 x/d_j+t^4 e_j x^4/d_j,
+ \qquad f_4(w)=t^2w.
+\]
+The physical normal matrices before higher-order corrections are
+\[
+ A=\operatorname{diag}(a_1+f_1(Y_1^0),a_2+f_2(Y_2^0),a_3+f_4(Y_4^0)),\quad
+ B=-\operatorname{diag}(a_1+f_3(Y_3^0),a_2 I,a_3 I).
+\]
+Here $a_j$ are the reference eigenvalues. The four independent gauges are $V_1,V_2,W_1,V_3$ in the reference model $VRW$.
+
+For $S=Y_1+Y_2+Y_3$, $H=\sum_{i<j\le3}(Y_i^2Y_j^2+Y_j^2Y_i^2)-\sum_{i\le3}Y_i^4$, and $R_4=Y_4-\sum q_iY_i^2$, completing both flat and fourth-list squares gives the traced stationary scalar expansion
+\[
+ t^3\tau(S)+t^4\tau(\kappa H+\lambda R_4^2)+O(t^5).
+\]
+Here the only variable minimized in this expression is the flat coordinate; the fourth variable remains an independent spectral orbit. The second square completion is an identity in the trace, not a minimization over that orbit. The first-order transverse equations and the flat Hessian remain exactly those of the earlier argument. The ordered Gram expansion is valid with arbitrary noncommuting Hermitian multiplicity coefficients by cyclicity of the two-factor trace, as in \cite{esa,wang}.
+\section{Exact four-cycle}
+Take the three lists
+\[
+ x=(-4,1,4,-1),\qquad y=(5,3,-5,-3),\qquad z=(-1,-4,1,4).
+\]
+Let $c(x,y,z)=q_1x^2+q_2y^2+q_3z^2$. The fourth list (in the same order as its labels below) is
+\[
+ w=(-1628328/773,1890876/3865,-7153224/3865,180492/773).
+\]
+The only zero-sum, color-matched quadruples are, with indices $0,1,2,3$ modulo four,
+\[
+ (i,i,i,i\bmod2),\quad (i,i+1,i+2,2+i\bmod2).
+\]
+This follows by testing the $4^4=256$ rational tuples, or noting that the only cross sums belonging to $-z$ are the diagonal and next edges, and checking their colors. All four lists have distinct entries. In $h$ repetitions the row and column marginals force the number $u$ of next edges at each vertex to be constant. Each of colors $2,3$ has count $2u=h$, and each of colors $0,1$ has count $2(h-u)=h$; the third-list marginals are automatic because both edge sets permute that list. Conversely the two perfect edge matchings with $h/2$ copies each give a four-list matching for even $h$. Thus a commuting solution with $S=R_4=0$ exists exactly for even $h$.
+
+Add $t^5\delta_{j,a}/d_j$ normal shifts at the labels of the first three lists and one $t^3\eta_1\xi$ tangent correction at $x=-4$. As in \cite[Sec.~3]{wang}, solve the transverse equations and then the scalar flat stationary equation. At each of the eight allowed quadruples the scalar value vanishes through order four, since $S=R_4=0$ and scalar $H=0$. Divide by $t^5$. The derivative in the real shifts is the incidence matrix on the first three lists. Its left kernel is one-dimensional, alternating on the two edges at each vertex (the first two lists already give the connected even cycle). The extra tangent column pairs nontrivially with it: the difference of its entries at the two incident edges is
+\[
+ \frac{4\kappa}{b_1}(5-3)(5+3-4)\ne0.
+\]
+Indeed the first derivative of the completed $\lambda R_4^2$ term is zero there, and the remaining derivative is that of the reduced three-variable Gram matrix, giving the displayed formula just as in \cite{wang}. All earlier coefficients are unaffected by these higher-order corrections. The scaled equations are affine at $t=0$ and have full row rank in these parameters, so a nonsingular minor and the analytic implicit function theorem supply bounded real-analytic shifts, equalizing all eight scalar stationary values exactly to zero for every sufficiently small $t$. The exact complementary spectral gap yields the block-direct-sum upper bound for every even $h$ at one fixed $t$.
+\section{Relative estimates with four variables}
+We give the extension needed for a lower bound uniform in multiplicity. All norms $\norm{\cdot}_2$ use normalized trace. Set
+\[
+ D_*^2=\norm S_2^2+\norm{[Y_1,Y_2]}_2^2+\norm{R_4}_2^2.
+\]
+Every commutator of the four variables has Hilbert--Schmidt norm at most $C D_*$: first use $Y_3=S-Y_1-Y_2$, then $Y_4=R_4+\sum q_iY_i^2$ and boundedness of each variable. For each spectral quadruple let $P_1,P_2,P_3,P_4$ denote its four spectral projections, $J=P_1P_2P_3P_4$, and $p=\tau(JJ^*)$. The $p$ are nonnegative and sum to one. In an ordered trace word one can replace $\tau(P_1P_2P_3P_4)$ by $p$ with an error comprising terms with two commutator factors: first insert $P_3$ to the right of $P_4$ by subtracting the product with $(I-P_3)$ at both ends in cyclic trace; the two factors $(I-P_3)P_1P_2P_3$ and $P_3P_4(I-P_3)$ are both bounded by commutators. Next insert $P_2$ with the same argument, now treating $P_3P_4P_3$ as a bounded factor. The redundant ending $P_1$ follows by cyclicity. Similarly reordering any word under trace has errors with two commutator factors, using the spectral pinching of the first commutator as in \cite[Lemma 1]{wang}. Along paths in fixed spectral orbits their derivatives have bounds with one factor $D_*$ and one differentiated variable in Hilbert--Schmidt norm. The projections are fixed polynomials in the variables.
+
+If the quadruple is not allowed, either its scalar $S$ or its scalar $R_4$ is nonzero. Multiplying $J$ by that scalar differs from $SJ$ or $R_4J$ by terms with one commutator factor (move the variable powers past earlier projections). Hence $\norm{J}_2\le C D_*$. All nonzero scalar defects have a fixed positive minimum modulus, since the lists are finite. This bounds $p$ by $C D_*^2$ and its orbit derivative by $C D_*\sum_j\norm{Y_j'}_2$.
+
+Consequently any analytic word series $G$ with bounded weighted word norm and scalar values zero on allowed quadruples satisfies
+\[
+ |\tau G|\le C D_*^2,\quad |(\tau G)'|\le C D_*\sum_j\norm{Y_j'}_2,\quad \norm G_2\le C D_*.
+\]
+For the last bound use ordering with one commutator, followed by the bad-quadruple estimate on $J$. The word-length polynomial factors are absorbed by a smaller convergence radius as in the three-variable case. This strengthened formulation needs no interpolation on disallowed tuples.
+
+Let $Q$ denote the self-adjoint quartic trace-quotient polynomial from \cite[Sec.~2]{wang}, so
+$\tau H-\tau(SQ)=\norm{[Y_1,Y_2]}_2^2$, and at scalar tuples $H=SQ$. Take a positive multiplicity weight $W=I+t(\mu S-\kappa Q)$ with any fixed $\mu>0$ and sufficiently small $t$. Solve the same transverse equations and the gradient of $\tau(W f)$ in the flat coordinate by the analytic free-word implicit function theorem, where $f$ is the effective weighted Schur defect. The fixed inverse linear term for the transverse direction and the strictly positive flat Hessian are unchanged. Call the resulting center $\widehat X=O(t^2)$ and defect $f_*$. On every allowed scalar quadruple the flat equation reduces to the same stationary scalar equation used for equalization, since there the positive scalar weight is fixed. Therefore $f_*=0$ on those quadruples exactly. The defect starts at order three because all order-two scalar weighted linear responses vanish after enforcing the transverse equation. The ordered Gram identity gives
+\[
+ \tau(Wf_*)=t^3\tau S+t^4\big(\mu\norm S_2^2+
+ \kappa\norm{[Y_1,Y_2]}_2^2+\lambda\norm{R_4}_2^2\big)+t^5\tau G_t .
+\]
+The remainder after subtracting the actual word coefficients is uniformly analytic, with scalar value zero on allowed quadruples: each subtracted scalar coefficient vanishes there. Apply the preceding bounds, noting $\tau S=0$ on the prescribed orbits. For small $t$, uniformly in dimension, this yields
+\[
+ \tau(Wf_*)\ge c_0 t^4 D_*^2,\qquad
+ \norm{f_*}_2\le Ct^3D_*,\qquad
+ |(\tau Wf_*)'|\le Ct^4D_*\sum_j\norm{Y_j'}_2 .
+\]
+The middle estimate uses the word series $f_*/t^3$ whose scalar values vanish on the allowed quadruples.
+\section{Global passage and gap}
+The rest of the global certificate argument of \cite[Sec.~5]{wang} applies with these three estimates and the fourth independent gauge. For clarity, the base trace certificate and its Hilbert--Schmidt reference rigidity are unchanged. At the center choose the deformed positive Schur graph weight with partial trace $W$ that annihilates the transverse derivative (a uniformly invertible perturbation of the same fixed block map). Transport the two positive reference weights to this graph and polar graph. The global trace objective $G_t(K)$ is still nonpositive whenever the squared physical residual is at most $\gamma$, and at $K=I$ equals $\tau(Wf_*)$. Its derivative there is bounded by $Ct^3D_*\norm Z_2$: weight-factor and polar derivative contributions cost $O(\norm{f_*}_2\norm Z_2)$, the transverse and flat terms vanish, and differentiation in the outer gauges (including $V_3$) uses the third displayed estimate and the bounded derivative of $W$. The perturbed objective differs from the base trace polynomial in bounded coefficients by $O(t)$, so the logarithm Taylor estimate gives
+\[
+ G_t(K)\ge c_0t^4D_*^2+G_0(K)-Ct^3D_*\norm{K-I}_2-Ct\norm{K-I}_2^2.
+\]
+The deformation of the reference model has left factor $O(t^2)$-Lipschitz in both norms by the same canonical first-row and first-column gauge recovery, now also recovering $V_3^*Y_4^0V_3$. Choosing a closest deformed model in normalized Hilbert--Schmidt norm gives $\operatorname{dist}_2(KR,\mathcal M)\ge c\norm{K-I}_2$. Thus the base rigidity and Young's inequality give
+\[
+ G_t(K)\ge c_1t^4D_*^2+c_2\norm{K-I}_2^2.
+\]
+All arguments use finite block charts and bounded words with dimension-independent constants; no uniform operator-norm nearness to the reference is assumed. Equality at $\gamma$ forces commuting matching; a smaller squared residual is impossible. This proves strict alternation for a fixed pair of order twelve.
+
+For the quantitative gap, if all three defect operators have sufficiently small operator norm, pinch $Y_2$ into the spectral blocks of $Y_1$ and round it spectrally to its original labels, retaining multiplicities. The negative of the commuting sum then has exactly the spectrum of $Y_3$ by Weyl's bound and the fixed rational spectral gaps. Replace $Y_3$ by this sum. The commuting polynomial $\sum q_iY_i^2$ of the rounded representatives is operator-norm close to $Y_4$, and its possible values belong to a fixed finite rational set. A further Weyl comparison therefore gives exactly the multiplicity list of $Y_4$. This is an allowed matching, impossible for odd $h$. Hence $D_*\ge c/\sqrt{4h}$ for odd $h$, since the operator norm of each of the three defect operators is at most $\sqrt{4h}$ times its normalized Hilbert--Schmidt norm. Positive bounded global weights imply $G_t(K)\le C\epsilon$ if the squared residual is $\gamma+\epsilon$. The coercive estimate therefore gives the claimed $c/h$ for a single sufficiently small fixed $t$.
+
+\paragraph{Scope and reproducibility.}
+The exact Gram entries, fourth completion, incidence rank and 256 rational tuple tests are in \texttt{exact\_gram.py}. The global analytic argument reuses the explicitly cited fixed reference certificate and our earlier paper; the new proof is not a formal verification. Esa's original order-eighteen counterexample and open questions, as well as the earlier three-point rigidity theorem, retain their original attribution. This result reduces the upper bound on the smallest order; it does not establish minimality. AI-assisted mathematical work and proof drafting were used.
+\begin{thebibliography}{9}
+\bibitem{esa} E.~Esa, \emph{Unitary-orbit distance under finite block repetition}, December 2026, \href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69}{pinned manuscript}.
+\bibitem{wang} X.~Wang, \emph{Every additive monoid as an exact attainment pattern for normal unitary-orbit distances}, January 1, 2027, \href{https://github.com/vexpaer/justsomepaper/tree/c6cb13532d71637a168fcd1fa2e9f9de81ef4dec/papers/normal-orbit-amplification-monoids}{pinned manuscript}.
+\end{thebibliography}
+\end{document}

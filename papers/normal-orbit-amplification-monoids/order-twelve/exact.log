@@ -1,0 +1,25 @@
+G [[Fraction(11791, 8092) Fraction(403, 2380) Fraction(897, 16184)
+  Fraction(23, 5712) Fraction(1, 476)]
+ [Fraction(403, 2380) Fraction(6331, 700) Fraction(11661, 4760)
+  Fraction(-1189, 1680) Fraction(-83, 140)]
+ [Fraction(897, 16184) Fraction(11661, 4760) Fraction(49179, 32368)
+  Fraction(-173, 3808) Fraction(-33, 952)]
+ [Fraction(23, 5712) Fraction(-1189, 1680) Fraction(-173, 3808)
+  Fraction(8083, 52416) Fraction(101, 4368)]
+ [Fraction(1, 476) Fraction(-83, 140) Fraction(-33, 952)
+  Fraction(101, 4368) Fraction(1, 52)]]
+K [[Fraction(20631, 14161) Fraction(195, 833) Fraction(1677, 28322)
+  Fraction(5, 3332)]
+ [Fraction(195, 833) Fraction(-2262, 245) Fraction(2301, 1666)
+  Fraction(1, 196)]
+ [Fraction(1677, 28322) Fraction(2301, 1666) Fraction(20631, 14161)
+  Fraction(-25, 6664)]
+ [Fraction(5, 3332) Fraction(1, 196) Fraction(-25, 6664)
+  Fraction(3865, 30576)]]
+reduced [[Fraction(2278224, 1563779) Fraction(21528, 91987)
+  Fraction(92664, 1563779)]
+ [Fraction(21528, 91987) Fraction(-7137, 773) Fraction(127062, 91987)]
+ [Fraction(92664, 1563779) Fraction(127062, 91987)
+  Fraction(9112311, 6255116)]] b [9231 396 1564] kappa 4629122784/5411 q [Fraction(-84708, 773) Fraction(-61776, 3865) Fraction(35880, 773)]
+Z4 [Fraction(-1628328, 773), Fraction(1890876, 3865), Fraction(-7153224, 3865), Fraction(180492, 773)] edges [(0, 0, 0, 0), (0, 1, 2, 2), (1, 1, 1, 1), (1, 2, 3, 3), (2, 2, 2, 0), (2, 3, 0, 2), (3, 0, 1, 3), (3, 3, 3, 1)]
+PASS

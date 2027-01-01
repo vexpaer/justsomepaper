@@ -6,3 +6,7 @@
 - Today's targeted searches of the stated residual, attainment/repetition semigroups, UHF/supernatural divisibility and the above source chain did not identify an equivalent fixed-pair all-monoid realization or threshold-attainment theorem. The [Formal Conjectures entry](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/UnitaryOrbitAmplification/) records the parent question, not certification of this new result; public catalog status of the parent is not evidence that the residual remains unresolved indefinitely.
 
 New mathematical contribution: all additive multiplicity patterns for one fixed normal pair, exact uniform-in-h coercivity, infinite alternation, quantitative individual nonmember gap, and UHF attainment characterized by the supernatural divisibility. Scope explicitly excludes minimal dimension and strict infimum separation in nondivisible infinite UHF tails. Priority remains provisional, no comprehensive worldwide search or peer review.
+
+## Order-twelve follow-up (2027-01-01)
+
+The [supplement](order-twelve/paper.pdf) reduces order 18 to 12, retaining infinite alternation and the c/h gap. The NLA canonical SP-09 record and Esa's pinned open questions were rechecked; no order-12 equivalent was located in targeted searches. The fourth-list square completion and rational matching cycle are new, using the same credited reference. No claim of minimality, global priority, Lean or human review; no change to the earlier original counterexample attribution.

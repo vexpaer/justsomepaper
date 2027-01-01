@@ -13,3 +13,5 @@
 | Total | 90 | |
 
 O gate: problem significance derives from the stronger complete universal classification rather than merely SP-09 catalog status. Breakthrough is the removal of dependence on a finite repetition horizon, with exact minimum attainment patterns and UHF characterization, beyond Esa's finite-range theorem. The new dimension-free proof framework works over fixed finite spectra and lifts the attainment argument to a C*-algebra via a contracting retraction. Internal audit found no unresolved proof step; targeted priority provisional. Do not claim the earlier normal counterexample, simple/Gaussian-integer spectrum, general minimal size, Lean, external acceptance, or exhaustive priority.
+
+**Follow-up reassessment, 2027-01-01:** the [order-twelve supplement](order-twelve/paper.pdf) gives a fourth-list matching criterion and reduces the counterexample order by one third, with the same fixed-pair all-count gap. This is a substantive improvement within the existing project, not another O item or resolution of the smallest-order problem. Retain the existing provisional O/90 and component scores pending external review.

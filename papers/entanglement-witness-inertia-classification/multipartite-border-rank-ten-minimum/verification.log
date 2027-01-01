@@ -1,0 +1,45 @@
+75 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+76 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+77 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+78 v>=8 cases closed by exact factor tables or analytic graph lemma: 2
+79 v>=8 cases closed by exact factor tables or analytic graph lemma: 6
+80 v>=8 cases closed by exact factor tables or analytic graph lemma: 13
+prime 1000003 high-vertex tuples= 21 factor checks= 4050 support exceptions= 2 PASS
+prime 1000003 ranges 62 covered link orbits 9234 nodes 54914688 certified branches 11838253 rankcalls 27707610 failed leaf records 12 unique rescues 12
+105693300777811967 7932829704191 80
+252052043395465215 18790607167487 80
+287966493361045503 98907930495 80
+522170716414541823 408375738367 80
+540282418884509695 3431733336063 80
+1404876790308012031 20989798719487 80
+1404938362959134719 5733869387775 80
+1440892393732702207 282707919585279 80
+1440905586932662271 282948437753855 80
+1666085567764365311 1971660590628863 80
+1681909740713541631 1370149036031 80
+6149515755437129727 270870216703 80
+FULL ALL-LINK EXACT CERTIFICATE PASS
+75 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+76 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+77 v>=8 cases closed by exact factor tables or analytic graph lemma: 0
+78 v>=8 cases closed by exact factor tables or analytic graph lemma: 2
+79 v>=8 cases closed by exact factor tables or analytic graph lemma: 6
+80 v>=8 cases closed by exact factor tables or analytic graph lemma: 13
+prime 1000033 high-vertex tuples= 21 factor checks= 4050 support exceptions= 2 PASS
+prime 1000033 ranges 62 covered link orbits 9234 nodes 54914688 certified branches 11838249 rankcalls 27707610 failed leaf records 15 unique rescues 15
+105693301851553791 18928308787199 80
+387309565261119487 1973653438676991 80
+393853308051128319 73484034300133375 80
+396131496143880191 76848265005318143 80
+537994887761494015 18824900319103 80
+1242817573137940479 18928276807679 80
+1386888233148743679 408375738367 80
+1404902628973871103 21126965043199 80
+1531012213559492607 852151584653311 80
+1537979269391581183 408379932543 80
+1672867356558229503 1370383917055 80
+1690890551554998271 408073764863 80
+1690925734459080703 852151579932671 80
+1693212169828564991 1410737846564863 80
+2269602553522028543 282604560924671 80
+FULL ALL-LINK EXACT CERTIFICATE PASS

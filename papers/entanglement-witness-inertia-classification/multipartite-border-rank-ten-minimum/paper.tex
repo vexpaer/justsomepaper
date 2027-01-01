@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact unrestricted minimum non-positive-semidefinite witness rank at multipartite border rank ten}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+We close the previously established interval $75\le R_{10}\le81$ for the minimum rank of a non-positive-semidefinite Hermitian operator nonnegative on all complex tensors of border rank at most ten. The exact unrestricted minimum is $R_{10}=81$. The result reduces to full-rank Jacobians of compatible order ideals with at most 80 faces. We use exact finite incidence bounds, a new partial-jet factor obstruction at eight and more occupied categories, and exact modular certification on the seven-cube. The first possible positive count is 80, with one negative attainable at the minimum; other inertia rows and exact smaller-factor maxima are not addressed.
+\end{abstract}
+\section{Criterion and finite reduction}
+Write $R_k$ for the minimum total non-PSD witness rank at level $k$, over arbitrary finite formats. The preceding Borel and border-rank projection results \cite{hierarchy,nine,threshold} imply that all projections of rank $m<R_k$ are dominant; equivalently, it suffices to prove $D_k(I)=m$ for every coordinate order ideal $I$ of size $m$. Represent each such ideal as a downward family of binary category faces on $v$ occupied vertices. The relevant generic moment Jacobian comes from $M_F=\sum_{j=1}^k w_j\prod_{i\in F}x_{ji}$, and its dual rank is the rank of value and first derivative conditions on the polynomial span $P_I$. The model is unchanged on forgetting which categories share a physical factor. \begin{theorem}
+The unrestricted minimum is $R_{10}=81$. The minimum positive count of a non-PSD witness is exactly 80, and the minimum rank is attained with one negative and 80 positive eigenvalues.\end{theorem}
+The established interval $75\le R_{10}\le81$ follows from the prior minimum-rank and Boolean-hyperplane argument; the upper bound uses a size-81 ideal in the seven-cube and at most 80 chart parameters. We use earlier exact row dominance cutoffs at lower levels, and the full unrestricted level-nine envelope
+\[
+Q_9(r)=\begin{cases}
+0,&r<63,\\2^d-9(d+1),&r=9(d+1)+s,\ d\ge6,\ 0\le s<9.
+\end{cases}
+\]
+Suppose a deficient ideal of size $m\le80$ exists at level ten. Choose a minimal deficient subideal. It has $m\ge75$ and every vertex has incidence $t\ge11$, since otherwise deletion and its independent evaluations restore full rank. With at most six vertices the binary six-cube is filled by ten summands (Catalisano--Geramita--Gimigliano \cite{cgg}). Choose a minimum-incidence vertex $z$, deletion $A$, link $B$ and notation $(m,t,v,b,a)=(|I|,|B|,|V(I)|,|V(B)|,|A|)$. Use the exact incidence and entropy restrictions and ordinary/two-sided tangent/evaluation split from the preceding rank-nine paper; in particular $D_k(I)\ge D_k(A)+\min(k,t)$ and
+\[
+D_k(I)\ge \min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l).
+\]
+Use the incidence recursion $L(m)=\max_{1\le t\le m/2}(L(m-t)+L(t)+t)$, with $L(1)=0$, so $vt\le L(a)+L(t)+t$. If $h=v-1-b>0$, then $2t(2^h-1)\le 2^h(m-2t)$: partition the deletion by its base faces and apply the maximal average nonempty-face size $h2^{h-1}/(2^h-1)$ on each fiber in the absent link variables. The upper average follows from the downward-family entropy bound and monotonicity of $u\log_2(u)/(u-1)$ for $2\le u\le2^h$. The recursive lower-rank calculation in \texttt{dp10.py} uses the inverse envelope at level nine and previously certified lower-level inputs. It gives residual counts 8,14,19,27,35,42 at $m=75,76,77,78,79,80$. Exactly 21 of these have $v\ge8$, distributed $0,0,0,2,6,13$. Their link sizes are $15\le t\le17$, $t=21$, and a single $t=28$ case. All others lie on seven vertices.
+\section{Partial jets at large vertex counts}
+For the $v\ge8$ tuples with $15\le t\le17$, the deletion $A$ has $D_8(A)\ge a-4$, and $D_2(B)+8\ge t$. For the two $t=21$ tuples, $D_7(A)\ge a-6$ and $D_3(B)+7\ge t$. These lower bounds are reproduced by \texttt{verify10-high.py}. We prove the following strengthening adapted from the level-nine factor-threshold method. Let $x$ denote the $b$ variables of $B$, and $y$ the remaining deletion variables.
+\begin{lemma}
+For the indicated residual tuples, after $n=8$ or $n=7$ generic full value and first-derivative samples of $P_A$, every two-dimensional subspace of the remaining kernel has value-and-$y$-derivative rank at least two at a generic point.
+\end{lemma}
+\begin{proof}
+As in the preceding factor-kernel argument, if independent $F_1,F_2\in P_A$ have all such $2\times2$ minors identically zero, then $F_1/F_2$ is rational in the base variables $x$ alone. Factor out their gcd to write $F_i=HG_i$ with $G_i$ base-only and independent. The total degree in any variable is at most one, so variables of $H$ and all $G_i$ are disjoint. Let $l$ be the number of variables used by the $G_i$, $G=2^l$, $H_0=2^{v-1-l}$ (dummy variables can enlarge $H$'s domain). At the $n$ initial generic points, let $u$ be the count at which $H\ne0$, $j$ the count at which $H$ has a simple zero, and $d=n-u-j$ the count of double zeros. The products vanish with first jets; therefore each $G_i$ must have zero jets at $u$ points and zero values at $j$, while $H$ must have zero jets at $d$ points and values zero at $j$. Genericity simultaneously handles each possible finite support and choice of subsets of these points. Let $R_e^{\mathrm{cube}}(s)$ be a certified full binary $s$-cube jet rank at $e$ points; these are exact integer matrix ranks at fixed specializations. We require
+\[
+R_u^{\mathrm{cube}}(l)+j\le G-2,\qquad
+R_d^{\mathrm{cube}}(v-1-l)+j<H_0.
+\]
+The generic extra value ranks follow by independent evaluation of polynomial functions on affine space.
+Let $S_e$ be a universal dominant projection size for level $e$. Use
+\[
+(S_0,\ldots,S_8)=(0,2,8,14,24,30,42,49,56),
+\]
+which follows from the preceding established minimum-rank theorems (for $S_1=2$ use independence of two Boolean incidence vectors). For any monomial support of size $m'$ the rank at $e$ jets is at least $\min(m',S_e)$ by restricting to a dominant projection. Consequently the union support of the independent $G_i$ has size at least $S_u+j+2$, and the support of the nonzero $H$ has size at least $S_d+j+1$. Product monomials are unique on disjoint variable sets, so additionally
+\[
+(S_u+j+2)(S_d+j+1)\le a.
+\]
+Exact finite field checks across all choices in \texttt{verify10-high.py} leave only two evaluations of the exceptional pattern $l=b=6,n=u=8,j=d=0$. Then the union support of $G_i$ has at least 58 terms. Since $a\le65$, $H$ has only one monomial. If it is nonconstant, downward closure by deleting one of its variables produces another disjoint copy of all at least 58 base terms, impossible. If constant, there are at least 58 base-only faces in $A$. But an extra vertex absent from $B$ has incidence at least $t\ge17$ in $A$, leaving at most $a-t<58$ base-only faces. Contradiction.
+\end{proof}
+At the first $n$ samples set $z=0$, isolating full $A$ jets and $B$ values (the derivative in $z$). At the remaining $10-n$ samples set $z=1$. The value minus $z\partial_z$ and all extra-variable derivatives yield partial $A$-only jets. By the lemma, each such sample cuts the kernel dimension by at least two until dimension is at most one, when a generic value cuts it to zero. The remaining $B$ columns give $n$ values and $10-n$ full jets. These span by the recursive bounds, giving full rank $a+t$ on the total family. Nonempty generic open conditions for the two ranks intersect.
+
+\paragraph{The single remaining large-vertex graph case.}
+For $(m,t,v,b,a)=(80,28,8,7,52)$ every link vertex has incidence at least two in $B$ since its incidence in $A$ is at most $26$. If $B$ has a triple and a bipartite graph component, its nonbipartite part must have at least five vertices: four or fewer plus the remaining bipartite part give at most $1+7+(2^4-1-4)+\lfloor3^2/4\rfloor=21$ faces at four vertices, and no more for smaller parts. Exactly five leaves a two-vertex edge component. Both its vertices have link incidence two and hence deletion incidence 26, exactly half of $A$. For a downward family equality of incidence to half the family size forces full product with that vertex. Deleting both gives a family of size 13, but contains the 25 link faces avoiding the two vertices, contradiction. Thus the graph has no bipartite component and the second greedy affine basis has size eight; after the first two bases there are twelve rows with affine rank at least five, giving $D_3(B)\ge21$. Without triples $B$ has twenty pair faces; the second basis has size seven, leaving thirteen pair faces whose incidence rank is at least six (two or more bipartite components on seven vertices permit at most ten edges, and an entirely bipartite graph has at most twelve). Again $D_3(B)\ge21$. Since $D_7(A)\ge51$, the split with $l=3$ yields full rank 80.
+\section{Seven-vertex finite certificate}
+Every seven-vertex ideal of size $75$ through $80$ and minimum incidence at least eleven extends to a size-80 ideal in the seven-cube by adding faces in downward order; its incidence lower bound remains. Thus only size 80 is required. The residual tuples of the exact recursion restrict the possible minimum-incidence link sizes and occupied link counts. The finite certificate generates all such six-vertex links, modulo all permutations of those six vertices (each canonical representative's full orbit is marked). The link must be contained in the deletion. Starting from the link as included deletion faces and all other faces as available, branch in topological order, including a face when every proper subface is already included, or excluding its entire upward closure. Prune only infeasible cardinality/incidence and exact full rank of a possible descendant or its entire available superset. Projection by exact row operations modulo a prime eliminates the link rows from the remaining matrix. For an 80-column rank-ten Jacobian every row operation includes all 80 columns; separate exact direct comparisons independently check the projection implementation. If a candidate fails at a fixed modular specialization, an independently chosen prime/point is sufficient to rescue the orbit. A genuine zero polynomial minor cannot become nonzero at any specialization. At prime 1,000,003 the canonical link list has 9,234 orbits (4,559,920 labeled links), and the 62 disjoint batches certify 11,838,253 branches after 54,914,688 nodes and 27,707,610 incremental rank operations. Twelve canonical leaves fail only at the given specialization; independent direct elimination at prime 1,000,033 restores full rank 80 in all twelve. Thus every residual seven-category ideal is covered. The entire enumeration was independently repeated modulo 1,000,033 with the byte-identical canonical link list: 11,838,249 certified branches, 54,914,688 nodes and 27,707,610 incremental operations; fifteen modular failures all recover full rank at the other prime. Across both enumerations there are 23,676,502 certified branches and 27 direct rescues. The complete batch logs, exact canonical list and rescue verifier are supplied, with independent rank comparisons of the projected and direct matrix at 2,002 input pairs per field. The high-vertex calculation has 4,050 exact factor checks per prime (8,100 total), with two excluded support exceptions per prime. Consequently no deficient ideal of size at most 80 exists, finishing the theorem.
+
+\section{Scope}
+This minimum-rank result implies the minimum positive count is 80 (since an ideal with image rank at most $r$ and total size $r+q$ would otherwise contain a subideal of size $r+1\le80$); the construction places one negative in an 81-position ideal of the seven-cube. The $80$-row restriction is full rank, so its image dimension is exactly 80. It does not classify smaller-factor minima, the full first positive-count row, or numerical spectra. Exact arithmetic certificates are not Lean formalizations or peer review.
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, preceding project.
+\bibitem{nine} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank nine}, January 1, 2027, preceding project.
+\bibitem{threshold} X. Wang, \emph{The exact physical-factor threshold for the multipartite border-rank-nine inertia envelope}, January 1, 2027, preceding project, fixed commit d9453790.
+\bibitem{cgg} M. V. Catalisano, A. V. Geramita and A. Gimigliano, \emph{Secant varieties of $(\mathbb P^1)^n$ are not defective for $n\ge5$}, J. Algebraic Geom. 20 (2011), 295--327; \href{https://arxiv.org/abs/0809.1701}{arXiv:0809.1701}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760.
+\end{thebibliography}
+\end{document}

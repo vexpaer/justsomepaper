@@ -2,6 +2,8 @@ import MonoidStructure
 import CyclicQuotient
 import OrderTwelveMatching
 import OrderNineColorCert
+import MainMatchingData
+import ReferenceModel
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -35,3 +37,27 @@ import OrderNineColorCert
 #print axioms NormalOrbitMonoids.OrderNine.order9_matching_iff_even
 #print axioms NormalOrbitMonoids.OrderNine.order9_tangential_nonzero
 #print axioms NormalOrbitMonoids.OrderNine.order9_extended_incidence_full_row_rank
+
+#print axioms NormalOrbitMonoids.MainMatching.sum_alpha_eq_sum_beta
+#print axioms NormalOrbitMonoids.MainMatching.six_label_relation_unique
+#print axioms NormalOrbitMonoids.MainMatching.cycle_total_increment_zero
+#print axioms NormalOrbitMonoids.MainMatching.cycle_const_edge_counts
+#print axioms NormalOrbitMonoids.MainMatching.general_monoid_matching_iff
+#print axioms NormalOrbitMonoids.MainMatching.general_monoid_matching_iff_mem_closure
+#print axioms NormalOrbitMonoids.MainMatching.cycle_left_null_alternating
+#print axioms NormalOrbitMonoids.MainMatching.cycle_extended_full_row_rank
+#print axioms NormalOrbitMonoids.MainMatching.tangential_derivative_diff_formula
+
+#print axioms NormalOrbitMonoids.Reference.vRef_norm_sq
+#print axioms NormalOrbitMonoids.Reference.RRef_hermitian
+#print axioms NormalOrbitMonoids.Reference.RRef_sq
+#print axioms NormalOrbitMonoids.Reference.ERef_hermitian
+#print axioms NormalOrbitMonoids.Reference.ERef_idem
+#print axioms NormalOrbitMonoids.Reference.D0Ref_spectral_decomp
+#print axioms NormalOrbitMonoids.Reference.rhoRef_hermitian
+#print axioms NormalOrbitMonoids.Reference.rhoRef_trace
+#print axioms NormalOrbitMonoids.Reference.ERef_mul_rhoRef
+#print axioms NormalOrbitMonoids.Reference.first_response_P3_zero
+#print axioms NormalOrbitMonoids.Reference.normal_response_values
+#print axioms NormalOrbitMonoids.Reference.tangential_response_zero
+#print axioms NormalOrbitMonoids.Reference.main_K_offdiag_kappa

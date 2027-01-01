@@ -1,5 +1,5 @@
 name = "NormalOrbitMonoids"
-defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert"]
+defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,9 @@ name = "OrderTwelveMatching"
 
 [[lean_lib]]
 name = "OrderNineColorCert"
+
+[[lean_lib]]
+name = "MainMatchingData"
+
+[[lean_lib]]
+name = "ReferenceModel"

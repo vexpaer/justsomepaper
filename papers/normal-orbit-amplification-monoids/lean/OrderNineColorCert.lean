@@ -23,14 +23,18 @@ def v9 : Fin 3 → ℚ
   | 1 => 215 / 196
   | 2 => -25 * 850 / 6664
 
-def x9 : Fin 3 → ℚ
+def x9z : Fin 3 → ℤ
   | 0 => -1 | 1 => 1 | 2 => -2
 
-def y9 : Fin 3 → ℚ
+def y9z : Fin 3 → ℤ
   | 0 => -4 | 1 => -7 | 2 => -6
 
-def z9 : Fin 3 → ℚ
+def z9z : Fin 3 → ℤ
   | 0 => 5 | 1 => 6 | 2 => 8
+
+def x9 (i : Fin 3) : ℚ := (x9z i : ℚ)
+def y9 (j : Fin 3) : ℚ := (y9z j : ℚ)
+def z9 (k : Fin 3) : ℚ := (z9z k : ℚ)
 
 def Fe9 (i j k : Fin 3) : ℚ :=
   a9 0 * x9 i + v9 0 * x9 i ^ 2 +
@@ -48,7 +52,11 @@ theorem c9_eq_neg_theta2_div_lam : c9 = -theta2 / lam9 := by
 theorem order9_zero_sum_iff (i j k : Fin 3) :
     x9 i + y9 j + z9 k = 0 ↔
       (j = i ∧ k = i) ∨ (j = i + 1 ∧ k = i + 2) := by
-  decide
+  have hcast : x9 i + y9 j + z9 k = 0 ↔ x9z i + y9z j + z9z k = 0 := by
+    unfold x9 y9 z9
+    exact_mod_cast Iff.rfl
+  rw [hcast]
+  revert i j k; decide
 
 /-- The 6 valid zero-sum triples ordered by `Fe9`: `O0, D2, D1, D0, O1, O2`. -/
 def validTriple : Fin 6 → Fin 3 × Fin 3 × Fin 3
@@ -85,14 +93,14 @@ theorem order9_Fe_table :
     196 * Fe9 0 0 0 = -2429 ∧
     196 * Fe9 1 2 0 = -1951 ∧
     196 * Fe9 2 0 1 = -1694 := by
-  unfold Fe9 a9 v9 x9 y9 z9
+  unfold Fe9 a9 v9 x9 y9 z9 x9z y9z z9z
   norm_num
 
 /-- Exact midpoint identities for `theta1` and `theta2`. -/
 theorem order9_thresholds_midpoints :
     theta1 = (Fe9 2 2 2 + Fe9 1 1 1) / 2 ∧
     theta2 = (Fe9 0 0 0 + Fe9 1 2 0) / 2 := by
-  unfold theta1 theta2 Fe9 a9 v9 x9 y9 z9
+  unfold theta1 theta2 Fe9 a9 v9 x9 y9 z9 x9z y9z z9z
   norm_num
 
 /-- The dual potential identity `ψ(w_e) = ψ(1) * 1_{z=8}` on all 6 valid triples. -/
@@ -107,7 +115,8 @@ theorem order9_strict_dual_gap (e : Fin 6) (w : Fin 3) (hw : w ≠ targetColor e
     (colorVal w * f - psi9 w) - (colorVal (targetColor e) * f - psi9 (targetColor e)) ≥
       239 / 196 := by
   fin_cases e <;> fin_cases w <;>
-    simp_all [validTriple, targetColor, colorVal, psi9, Fe9, a9, v9, x9, y9, z9, theta1, theta2] <;>
+    simp_all [validTriple, targetColor, colorVal, psi9, Fe9, a9, v9, x9, y9, z9,
+      x9z, y9z, z9z, theta1, theta2] <;>
     norm_num
 
 def isSelected9 (i j k l : Fin 3) : Prop :=
@@ -167,7 +176,6 @@ theorem order9_matching_iff_even (h : ℕ) :
       have := hmw 2
       simp only [Fin.sum_univ_three, hclear] at this
       simpa using this
-    have ho1_eq_o2 : o1 = o2 := by omega
     refine ⟨o1, ?_⟩
     omega
   · rintro ⟨u, rfl⟩
@@ -185,7 +193,7 @@ theorem order9_matching_iff_even (h : ℕ) :
 /-- Nonzero tangential derivative difference at `x = -1` (`y₀ = -4` vs `y₁ = -7`). -/
 theorem order9_tangential_nonzero :
     (4 * kappa9 / b9 0) * (y9 0 - y9 1) * (y9 0 + y9 1 + x9 0) ≠ 0 := by
-  unfold kappa9 b9 x9 y9
+  unfold kappa9 b9 x9 y9 x9z y9z
   norm_num
 
 /-- Full row rank of the extended 6-row incidence + tangential derivative system:
@@ -196,7 +204,8 @@ theorem order9_extended_incidence_full_row_rank (u : Fin 6 → ℚ)
     (hy0 : u 0 + u 5 = 0) (hy1 : u 1 + u 3 = 0) (hy2 : u 2 + u 4 = 0)
     (htan : u 0 * (y9 0 ^ 2 + z9 0 ^ 2) + u 3 * (y9 1 ^ 2 + z9 2 ^ 2) = 0) :
     ∀ r : Fin 6, u r = 0 := by
-  simp only [y9, z9] at htan
+  simp only [y9, z9, y9z, z9z] at htan
+  norm_num at htan
   intro r
   fin_cases r <;> linarith
 

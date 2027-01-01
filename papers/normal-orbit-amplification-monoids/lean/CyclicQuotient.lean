@@ -23,11 +23,6 @@ theorem scalar_heron_eq_mul_quotient {R : Type*} [CommRing R] (x z c : R) :
   unfold heronPoly quotientPolyRaw
   ring
 
-private lemma trace_mul_cycle3 {n : Type*} [Fintype n] [DecidableEq n]
-    {R : Type*} [CommRing R] (A B C : Matrix n n R) :
-    Matrix.trace (A * B * C) = Matrix.trace (C * A * B) := by
-  rw [Matrix.trace_mul_comm (A * B) C, Matrix.mul_assoc]
-
 private lemma trace_sub_mul_telescoping {n : Type*} [Fintype n] [DecidableEq n]
     {R : Type*} [CommRing R] (C L : Matrix n n R) :
     Matrix.trace ((C - L) * (C ^ 3 + L * C ^ 2 + L ^ 2 * C + L ^ 3)) =
@@ -105,9 +100,6 @@ private lemma trace_sub_mul_P_part_rev {n : Type*} [Fintype n] [DecidableEq n]
   have h1 : Matrix.trace (C ^ 2 * P) = Matrix.trace (P * C ^ 2) :=
     Matrix.trace_mul_comm (C ^ 2) P
   have h2 : Matrix.trace (L * (C * P)) = Matrix.trace (C * (P * L)) := by
-    rw [← Matrix.mul_assoc, Matrix.trace_mul_comm (L * C) P, Matrix.mul_assoc,
-      Matrix.trace_mul_comm P (L * C)]
-    -- simpler: L * (C * P) -> (C * P) * L = C * (P * L)
     rw [Matrix.trace_mul_comm L (C * P), Matrix.mul_assoc]
   have h3 : Matrix.trace (L * (P * L)) = Matrix.trace (P * L ^ 2) := by
     have : P * L ^ 2 = (P * L) * L := by noncomm_ring
@@ -142,7 +134,6 @@ private lemma trace_two_var_reduction {n : Type*} [Fintype n] [DecidableEq n]
   have hM2 : M ^ 2 = X * Z * X * Z + X * (Z ^ 2 * X) + Z * (X ^ 2 * Z) + Z * X * Z * X := by
     dsimp [M]; noncomm_ring
   have htr_XZ2X : Matrix.trace (X * (Z ^ 2 * X)) = Matrix.trace (X ^ 2 * Z ^ 2) := by
-    have : X ^ 2 * Z ^ 2 = X * (X * Z ^ 2) := by noncomm_ring
     rw [Matrix.trace_mul_comm X (Z ^ 2 * X)]
     have h4 : Z ^ 2 * X * X = Z ^ 2 * X ^ 2 := by noncomm_ring
     rw [h4, htr_Z2X2]
@@ -173,10 +164,9 @@ theorem trace_heron_sub_S0_quotientRaw {n : Type*} [Fintype n] [DecidableEq n]
   set P := X ^ 2 + Z ^ 2
   have hS : X + Z + C = C - L := by dsimp [L]; noncomm_ring
   have hQ : (C - L) * quotientPolyRaw X Z C =
-      2 • ((C - L) * (P * C + L * P)) -
+      ((C - L) * (P * C + L * P) + (C - L) * (P * C + L * P)) -
         (C - L) * (C ^ 3 + L * C ^ 2 + L ^ 2 * C + L ^ 3) := by
     dsimp [quotientPolyRaw, L, P]
-    rw [nsmul_eq_mul]
     noncomm_ring
   have htr_heron : Matrix.trace (heronPoly X Z C) =
       2 * Matrix.trace (X ^ 2 * Z ^ 2) + 2 * Matrix.trace (P * C ^ 2) -
@@ -192,7 +182,7 @@ theorem trace_heron_sub_S0_quotientRaw {n : Type*} [Fintype n] [DecidableEq n]
     simp only [Matrix.trace_sub, Matrix.trace_add, hP]
     rw [h1, h2, h3]
     ring
-  rw [hS, hQ, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul,
+  rw [hS, hQ, Matrix.trace_sub, Matrix.trace_add,
     trace_sub_mul_P_part, trace_sub_mul_telescoping, htr_heron]
   have hred := trace_two_var_reduction X Z
   dsimp only at hred
@@ -220,8 +210,10 @@ theorem trace_heron_sub_S0_quotientSym {n : Type*} [Fintype n] [DecidableEq n]
     simp only [Matrix.conjTranspose_add, sq, Matrix.conjTranspose_mul, hX, hZ]
   have hQ0_adj :
       (quotientPolyRaw X Z C)ᴴ =
-        2 * (C * P + P * L) - (C ^ 3 + C ^ 2 * L + C * L ^ 2 + L ^ 3) := by
-    dsimp [quotientPolyRaw, L, P]
+        (C * P + P * L) + (C * P + P * L) - (C ^ 3 + C ^ 2 * L + C * L ^ 2 + L ^ 3) := by
+    have hraw : quotientPolyRaw X Z C =
+        (P * C + L * P) + (P * C + L * P) - (C ^ 3 + L * C ^ 2 + L ^ 2 * C + L ^ 3) := by
+      dsimp [quotientPolyRaw, L, P]; noncomm_ring
     have hpow2 : ∀ A : Matrix n n ℂ, Aᴴ = A → (A ^ 2)ᴴ = A ^ 2 := by
       intro A hA; rw [sq, Matrix.conjTranspose_mul, hA, ← sq]
     have hpow3 : ∀ A : Matrix n n ℂ, Aᴴ = A → (A ^ 3)ᴴ = A ^ 3 := by
@@ -229,23 +221,25 @@ theorem trace_heron_sub_S0_quotientSym {n : Type*} [Fintype n] [DecidableEq n]
       have : A ^ 3 = A * A ^ 2 := by noncomm_ring
       rw [this, Matrix.conjTranspose_mul, hpow2 A hA, hA]
       noncomm_ring
+    rw [hraw]
     simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_add, Matrix.conjTranspose_mul,
-      Matrix.conjTranspose_ofNat, hC, hL, hP, hpow2 C hC, hpow2 L hL, hpow3 C hC, hpow3 L hL]
+      hC, hL, hP, hpow2 C hC, hpow2 L hL, hpow3 C hC, hpow3 L hL]
     noncomm_ring
   have hS : X + Z + C = C - L := by dsimp [L]; noncomm_ring
   have htr_adj : Matrix.trace ((X + Z + C) * (quotientPolyRaw X Z C)ᴴ) =
       Matrix.trace ((X + Z + C) * quotientPolyRaw X Z C) := by
     rw [hS, hQ0_adj]
-    have h1 : (C - L) * (2 * (C * P + P * L) - (C ^ 3 + C ^ 2 * L + C * L ^ 2 + L ^ 3)) =
-        2 • ((C - L) * (C * P + P * L)) -
+    have h1 : (C - L) * ((C * P + P * L) + (C * P + P * L) -
+          (C ^ 3 + C ^ 2 * L + C * L ^ 2 + L ^ 3)) =
+        ((C - L) * (C * P + P * L) + (C - L) * (C * P + P * L)) -
           (C - L) * (C ^ 3 + C ^ 2 * L + C * L ^ 2 + L ^ 3) := by
-      rw [nsmul_eq_mul]; noncomm_ring
+      noncomm_ring
     have h2 : (C - L) * quotientPolyRaw X Z C =
-        2 • ((C - L) * (P * C + L * P)) -
+        ((C - L) * (P * C + L * P) + (C - L) * (P * C + L * P)) -
           (C - L) * (C ^ 3 + L * C ^ 2 + L ^ 2 * C + L ^ 3) := by
-      dsimp [quotientPolyRaw, L, P]; rw [nsmul_eq_mul]; noncomm_ring
-    rw [h1, h2, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_sub_mul_P_part_rev, trace_sub_mul_P_part,
+      dsimp [quotientPolyRaw, L, P]; noncomm_ring
+    rw [h1, h2, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_add,
+      trace_sub_mul_P_part_rev, trace_sub_mul_P_part,
       trace_sub_mul_telescoping_rev, trace_sub_mul_telescoping]
   have hsym : Matrix.trace ((X + Z + C) * quotientPolySym X Z C) =
       Matrix.trace ((X + Z + C) * quotientPolyRaw X Z C) := by

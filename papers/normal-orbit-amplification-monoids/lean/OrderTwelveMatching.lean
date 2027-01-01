@@ -53,21 +53,35 @@ theorem K12Reduced_offdiag_kappa (i j : Fin 3) (hij : i ≠ j) :
     K12Reduced i j * b12 i * b12 j = kappa12 := by
   fin_cases i <;> fin_cases j <;> simp_all [K12Reduced, K12, b12, lam12, kappa12] <;> norm_num
 
-/-- Exact 4-cycle spectral lists `x, y, z, w` from Section 2 of the order-twelve supplement. -/
-def x12 : Fin 4 → ℚ
+/-- Exact integer coordinates for the 4-cycle lists and cleared-denominator color (`3865 * w`). -/
+def x12z : Fin 4 → ℤ
   | 0 => -4 | 1 => 1 | 2 => 4 | 3 => -1
 
-def y12 : Fin 4 → ℚ
+def y12z : Fin 4 → ℤ
   | 0 => 5 | 1 => 3 | 2 => -5 | 3 => -3
 
-def z12 : Fin 4 → ℚ
+def z12z : Fin 4 → ℤ
   | 0 => -1 | 1 => -4 | 2 => 1 | 3 => 4
 
-def w12 : Fin 4 → ℚ
-  | 0 => -1628328 / 773
-  | 1 => 1890876 / 3865
-  | 2 => -7153224 / 3865
-  | 3 => 180492 / 773
+def w12Num : Fin 4 → ℤ
+  | 0 => -8141640
+  | 1 => 1890876
+  | 2 => -7153224
+  | 3 => 902460
+
+def color12Num (x y z : ℤ) : ℤ :=
+  -423540 * x ^ 2 - 61776 * y ^ 2 + 179400 * z ^ 2
+
+/-- Rational 4-cycle spectral lists `x, y, z, w` from Section 2 of the order-twelve supplement. -/
+def x12 (i : Fin 4) : ℚ := (x12z i : ℚ)
+def y12 (j : Fin 4) : ℚ := (y12z j : ℚ)
+def z12 (k : Fin 4) : ℚ := (z12z k : ℚ)
+def w12 (l : Fin 4) : ℚ := (w12Num l : ℚ) / 3865
+
+theorem w12_values :
+    w12 0 = -1628328 / 773 ∧ w12 1 = 1890876 / 3865 ∧
+    w12 2 = -7153224 / 3865 ∧ w12 3 = 180492 / 773 := by
+  unfold w12 w12Num; norm_num
 
 def color12 (x y z : ℚ) : ℚ :=
   q12 0 * x ^ 2 + q12 1 * y ^ 2 + q12 2 * z ^ 2
@@ -75,20 +89,55 @@ def color12 (x y z : ℚ) : ℚ :=
 def isAllowed12 (i j k l : Fin 4) : Prop :=
   x12 i + y12 j + z12 k = 0 ∧ color12 (x12 i) (y12 j) (z12 k) = w12 l
 
-instance (i j k l : Fin 4) : Decidable (isAllowed12 i j k l) := by
-  unfold isAllowed12; infer_instance
+private theorem isAllowed12_iff_int (i j k l : Fin 4) :
+    isAllowed12 i j k l ↔
+      x12z i + y12z j + z12z k = 0 ∧ color12Num (x12z i) (y12z j) (z12z k) = w12Num l := by
+  unfold isAllowed12 x12 y12 z12 w12 color12 q12 color12Num
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨by exact_mod_cast h1, ?_⟩
+    have h2' : ((color12Num (x12z i) (y12z j) (z12z k) : ℚ)) = (w12Num l : ℚ) := by
+      unfold color12Num
+      push_cast
+      linarith
+    exact_mod_cast h2'
+  · rintro ⟨h1, h2⟩
+    refine ⟨by exact_mod_cast h1, ?_⟩
+    have h2' : ((color12Num (x12z i) (y12z j) (z12z k) : ℚ)) = (w12Num l : ℚ) := by
+      exact_mod_cast h2
+    unfold color12Num at h2'
+    push_cast at h2'
+    linarith
 
-theorem x12_injective : Function.Injective x12 := by decide
-theorem y12_injective : Function.Injective y12 := by decide
-theorem z12_injective : Function.Injective z12 := by decide
-theorem w12_injective : Function.Injective w12 := by decide
+theorem x12_injective : Function.Injective x12 := by
+  intro i j h
+  have : x12z i = x12z j := by exact_mod_cast h
+  revert i j this; decide
+
+theorem y12_injective : Function.Injective y12 := by
+  intro i j h
+  have : y12z i = y12z j := by exact_mod_cast h
+  revert i j this; decide
+
+theorem z12_injective : Function.Injective z12 := by
+  intro i j h
+  have : z12z i = z12z j := by exact_mod_cast h
+  revert i j this; decide
+
+theorem w12_injective : Function.Injective w12 := by
+  intro i j h
+  have h' : (w12Num i : ℚ) = (w12Num j : ℚ) := by
+    unfold w12 at h; linarith
+  have : w12Num i = w12Num j := by exact_mod_cast h'
+  revert i j this; decide
 
 /-- Exact characterization of all allowed quadruples among the `4^4 = 256` tuples. -/
 theorem order12_allowed_iff (i j k l : Fin 4) :
     isAllowed12 i j k l ↔
       (j = i ∧ k = i ∧ l.val = i.val % 2) ∨
       (j = i + 1 ∧ k = i + 2 ∧ l.val = 2 + i.val % 2) := by
-  decide
+  rw [isAllowed12_iff_int]
+  revert i j k l; decide
 
 /-- Exact parity obstruction for the order-twelve 4-cycle:
 a nonnegative integer matching supported on the 8 allowed quadruples with all four
@@ -106,7 +155,6 @@ theorem order12_matching_iff_even (h : ℕ) :
       intro i j k l hna
       by_contra hne
       exact hna (hsupp i j k l hne)
-    -- Extract the 8 allowed weights
     set d0 := m 0 0 0 0
     set d1 := m 1 1 1 1
     set d2 := m 2 2 2 0
@@ -129,7 +177,7 @@ theorem order12_matching_iff_even (h : ℕ) :
       fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
         first
         | rfl
-        | (simp only [↓reduceIte]; exact hzero _ _ _ _ (by decide))
+        | (simp only [↓reduceIte]; exact hzero _ _ _ _ (by rw [order12_allowed_iff]; decide))
     have hx0 : d0 + o0 = h := by
       have := hmx 0
       simp only [Fin.sum_univ_four, hclear] at this
@@ -154,8 +202,6 @@ theorem order12_matching_iff_even (h : ℕ) :
       have := hmw 2
       simp only [Fin.sum_univ_four, hclear] at this
       simpa using this
-    have ho0_eq_o1 : o0 = o1 := by omega
-    have ho1_eq_o2 : o1 = o2 := by omega
     refine ⟨o0, ?_⟩
     omega
   · rintro ⟨u, rfl⟩
@@ -175,7 +221,7 @@ theorem order12_matching_iff_even (h : ℕ) :
 /-- Nonzero tangential derivative difference at `x = -4` (`y₀ = 5` vs `y₁ = 3`). -/
 theorem order12_tangential_nonzero :
     (4 * kappa12 / b12 0) * (y12 0 - y12 1) * (y12 0 + y12 1 + x12 0) ≠ 0 := by
-  unfold kappa12 b12 x12 y12
+  unfold kappa12 b12 x12 y12 x12z y12z
   norm_num
 
 /-- Full row rank of the extended 8-row incidence + tangential derivative system:
@@ -188,7 +234,8 @@ theorem order12_extended_incidence_full_row_rank (u : Fin 8 → ℚ)
     (hy2 : u 2 + u 5 = 0) (hy3 : u 3 + u 6 = 0)
     (htan : u 0 * (y12 0 ^ 2 + z12 0 ^ 2) + u 4 * (y12 1 ^ 2 + z12 2 ^ 2) = 0) :
     ∀ r : Fin 8, u r = 0 := by
-  simp only [y12, z12] at htan
+  simp only [y12, z12, y12z, z12z] at htan
+  norm_num at htan
   intro r
   fin_cases r <;> linarith
 

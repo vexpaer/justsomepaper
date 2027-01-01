@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.Submonoid.Basic
+import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Finset.Basic
@@ -83,9 +84,7 @@ theorem addSubmonoid_nat_finitely_generated (S : AddSubmonoid ℕ) :
         have hmod : m % a = n % a := hm_spec.2
         have hdiv : a ∣ (n - m) := by
           have h1 : m + (n - m) = n := Nat.add_sub_of_le hm_le
-          have h2 : (n - m) % a = 0 := by
-            have := congrArg (· % a) h1
-            omega
+          have h2 : (n - m) % a = 0 := by omega
           exact Nat.dvd_of_mod_eq_zero h2
         rcases hdiv with ⟨q, hq⟩
         have hn_eq : n = m + q * a := by
@@ -169,8 +168,6 @@ theorem addSubmonoid_eventually_all_gcd_multiples (S : AddSubmonoid ℕ) (G : Fi
           Nat.coprime_div_gcd_div_gcd hg_pos
         have hb_div_pos : 0 < b / g :=
           Nat.div_pos (Nat.le_of_dvd hb_pos (Nat.gcd_dvd_left b g')) hg_pos
-        have hg'_div_pos : 0 < g' / g :=
-          Nat.div_pos (Nat.le_of_dvd hg'_pos (Nat.gcd_dvd_right b g')) hg_pos
         refine ⟨N' * (g' / g) + (b / g) * (g' / g), ?_⟩
         intro k hk
         have hdiff : (b / g) * (g' / g) ≤ k - N' * (g' / g) := by omega
@@ -235,20 +232,14 @@ theorem uhf_stage_in_monoid_iff_gcd_dvd (S : AddSubmonoid ℕ) (G : Finset ℕ)
     obtain ⟨hg_pos, N₀, hN₀⟩ := addSubmonoid_eventually_all_gcd_multiples S G hGS hpos
     obtain ⟨j₁, hj₁⟩ := hunb (N₀ * G.gcd id)
     let j := max j₀ j₁
-    have hdiv : G.gcd id ∣ h j := dvd_trans hj₀ (hdvd_le (le_max_left j₀ j₁))
-    have hge : N₀ * G.gcd id ≤ h j := by
-      rcases hdiv with ⟨k, hk⟩
-      have hj₁_le : h j₁ ∣ h j := hdvd_le (le_max_right j₀ j₁)
-      by_cases hhj : h j = 0
-      · rw [hhj]
-        exact S.zero_mem |> fun _ => by
-          -- handled below
-          omega
-      · exact le_trans hj₁ (Nat.le_of_dvd (Nat.pos_of_ne_zero hhj) hj₁_le)
-    rcases hdiv with ⟨k, hk⟩
     by_cases hhj : h j = 0
     · exact ⟨j, by rw [hhj]; exact S.zero_mem⟩
-    · have hk_ge : N₀ ≤ k := by
+    · have hdiv : G.gcd id ∣ h j := dvd_trans hj₀ (hdvd_le (le_max_left j₀ j₁))
+      have hj₁_le : h j₁ ∣ h j := hdvd_le (le_max_right j₀ j₁)
+      have hge : N₀ * G.gcd id ≤ h j :=
+        le_trans hj₁ (Nat.le_of_dvd (Nat.pos_of_ne_zero hhj) hj₁_le)
+      rcases hdiv with ⟨k, hk⟩
+      have hk_ge : N₀ ≤ k := by
         have h1 : N₀ * G.gcd id ≤ G.gcd id * k := by rwa [← hk]
         have h2 : N₀ * G.gcd id ≤ k * G.gcd id := by linarith
         exact Nat.le_of_mul_le_mul_right h2 hg_pos

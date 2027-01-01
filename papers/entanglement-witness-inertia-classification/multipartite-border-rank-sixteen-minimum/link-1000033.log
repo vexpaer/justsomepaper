@@ -1,0 +1,13 @@
+FAIL 15032385535 0 rank=20
+n=6 m=33 target=21 md=2 prime=1000033 graphs=156 feasible=6 nodes=1162 cert=421 leaves=1 fails=1 rankops=698 direct_checks=1
+FAIL 17179869183 0 rank=20
+n=6 m=34 target=21 md=2 prime=1000033 graphs=156 feasible=6 nodes=942 cert=332 leaves=1 fails=1 rankops=588 direct_checks=1
+n=7 m=34 target=21 md=2 prime=1000033 graphs=1044 feasible=124 nodes=252 cert=161 leaves=0 fails=0 rankops=2924 direct_checks=1
+FAIL 6148914691236517207 3 rank=21
+n=7 m=35 target=22 md=2 prime=1000033 graphs=1044 feasible=106 nodes=1436 cert=601 leaves=1 fails=1 rankops=3133 direct_checks=1
+n=5 m=27 target=15 md=1 prime=1000033 graphs=34 feasible=1 nodes=1 cert=1 leaves=0 fails=0 rankops=16 direct_checks=1
+n=5 m=28 target=15 md=1 prime=1000033 graphs=34 feasible=1 nodes=1 cert=1 leaves=0 fails=0 rankops=16 direct_checks=1
+n=5 m=32 target=24 md=1 prime=1000033 graphs=34 feasible=1 nodes=17 cert=1 leaves=0 fails=0 rankops=24 direct_checks=1
+n=7 m=42 target=30 md=3 prime=1000033 graphs=1044 feasible=42 nodes=76394 cert=30277 leaves=0 fails=0 rankops=39212 direct_checks=8
+n=6 m=42 target=31 md=1 prime=1000033 graphs=156 feasible=2 nodes=9826 cert=1876 leaves=0 fails=0 rankops=4955 direct_checks=1
+n=7 m=49 target=38 md=6 prime=1000033 graphs=1044 feasible=15 nodes=15184841 cert=4851576 leaves=0 fails=0 rankops=7592804 direct_checks=1186

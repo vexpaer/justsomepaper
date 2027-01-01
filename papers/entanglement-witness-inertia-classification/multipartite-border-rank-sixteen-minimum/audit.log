@@ -1,0 +1,9 @@
+1000003 link runs 10 exception masks 3 certified branches 4885247 direct rank checks 1202
+maximal faces [15, 23, 27, 29, 30, 33] rank=20
+maximal faces [31, 33] rank=20
+maximal faces [62, 65] rank=21
+1000033 link runs 10 exception masks 3 certified branches 4885247 direct rank checks 1202
+maximal faces [15, 23, 27, 29, 30, 33] rank=20
+maximal faces [31, 33] rank=20
+maximal faces [62, 65] rank=21
+ALL AUDIT CHECKS PASS

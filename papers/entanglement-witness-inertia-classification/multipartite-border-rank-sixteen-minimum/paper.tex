@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Dominance through 136 coordinates at multipartite border rank sixteen}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the unrestricted minimum non-positive-semidefinite witness rank at border rank sixteen from $130\le R_{16}\le145$ to $137\le R_{16}\le145$. Every projected coordinate family of size at most 136 is dominant at level sixteen. A discrete deletion ledger, mixed partial-jet certificates and two-sided tangent perturbations close the small remaining link cases. The full level-sixteen envelope is not asserted.
+\end{abstract}
+\begin{theorem}
+Every multiaffine downward family $I$ of at most 136 faces satisfies $D_{16}(I)=|I|$. Consequently $137\le R_{16}\le145$; no non-PSD level-sixteen witness has fewer than 136 positive eigenvalues.
+\end{theorem}
+\section{Reduction}
+Use the Borel projection criterion and full lower-level envelopes through fifteen \cite{fifteen}. A length-seven binary Hamming code gives complete tangent coverage of the seven-cube with sixteen points. The previous lower bound proves dominance through size 129 \cite{twelve}. Induct on size. At a minimum-incidence vertex $z$ of incidence $t$, write $I=A\sqcup zB$, $a=m-t$, $b$ the number of occupied link variables. If $t\le16$, the induction hypothesis and ordinary deletion gain give dominance. For $t\ge17$, apply the exact incidence recurrence and two-sided splits of \cite{fifteen}, including the rank-two graph bound. The exact ledger leaves
+\[
+\begin{array}{c|rrrrrrr}
+m&130&131&132&133&134&135&136\\\hline
+\text{remaining}&0&0&0&1&2&6&13
+\end{array}
+\]
+with eight original vertices in every residual. Thus $A$ is on seven variables and $B$ on at most seven. The complete tuple list is in \texttt{ledger.log}; all lower-level numerical inputs are pinned, and no assertion for a larger size is used.
+\section{Two-sided perturbation}
+For $l$ samples put the removed variable at infinity, using local coordinate $w=1/z$. At the other $16-l$ samples put $z=0$. In the affine tangent chart the $A$ block receives $16-l$ full jets on seven variables and $l$ ordinary evaluations; the $B$ block receives $l$ full jets on its variables and $16-l$ evaluations. The two blocks are independent at this specialization.
+\begin{lemma}[Infinity lift]
+Suppose the $B$ block has full row rank. If adjoining all extra-variable derivatives to the $l$ evaluation columns on $A$ gives full row rank, where the extras are absent from $B$, then the complete chart has full row rank.
+\end{lemma}
+\begin{proof}
+The derivatives in the extra variables at the infinity points vanish in the $B$ block and are zero columns of the original chart. Vary $w$ from zero at those points. These columns acquire the corresponding $A$ extra derivatives to first order. Choose a subset independent in the cokernel of the original image; appending them to an independent original column set gives a minor with nonzero leading coefficient. The same argument works if there is one missing $A$ row and a variable $y$ whose derivative columns at infinity lie in a $c$-dimensional space of $B$ rows, $l>c$, such that each such column is a combination of the other $l-1$ columns. If a selected derivative pairs nontrivially with the $A$ cokernel, cancel its $B$ column using the others and perturb just its own $w$. The first-order image of that kernel vector is the required nonzero $A$ pairing. We use only $c=1$, the isolated-variable case, for which all columns are nonzero multiples of the single singleton row.
+\end{proof}
+In the ordinary infinity lift the pinned fifteen-point partial-column lemma applies to $16-l$ full jets and $l-1$ values with extra derivatives. If $b=5$ and $l\le4$, or $b=6$ and $l\le5$, their rank is
+\[
+ \min(a,120-b(l-1)).
+\]
+Adding the last point's ordinary evaluation increases rank by one whenever this is less than $a$. This is a generic linear independence fact for polynomial evaluations.
+\begin{lemma}[Zero lift for a single missing link row]
+Suppose $A$ is dominant in its block and $B$ has exactly one missing row. A nonzero annihilating link polynomial $q$ depends only on a set of five base variables. If deleting those five derivative columns at any one zero point leaves the $A$ block full row rank, then the complete chart is dominant.
+\end{lemma}
+\begin{proof}
+The polynomial $q$ has zero values at all zero points and zero full jets at infinity points. The sixteen full jets on its five variables span every projected row, so at least one zero point has nonzero base gradient. Full rank of the retained $A$ columns implies that the $A$ relation kernel projects surjectively to the five removed derivative coefficients. Choose a relation pairing nontrivially with that gradient. Vary the removed variable at that zero point from zero to $\varepsilon$. The first-order contribution to the missing $B$ row is precisely the gradient pairing: the value column contribution is already in the old $B$ value image and the other derivative coordinates act trivially on $q$. Independence modulo the old image gives a nonzero leading maximal minor.
+\end{proof}
+For $l=3$, the deletion chart in the zero lift after removing five derivatives is twelve full jets, four evaluations and two remaining extra derivatives (102 columns). Our colored dual-deletion program, adapted from \cite{fifteen}, certifies that every downward family of at most 102 rows has full rank. In prime 1000003 the full chart has rank 102 and all size-26 complement downsets have independent rows in its 26-dimensional left annihilator (492,545 cases); the nullspace equation is checked. Prime 1000033 has a single modular failure, already covered by the first prime. Extension/restriction gives the lemma for all smaller $A$.
+\section{Completing the residuals}
+The following grouping includes the entire ledger through 136:
+\[
+\begin{array}{c|l|l}
+b&t&\text{choice and method}\\\hline
+5&27,28&l=3,\ \text{infinity lift}\\
+5&32&l=4,\ \text{infinity lift}\\
+6&28&l=2\text{ if no isolate; otherwise }l=3\\
+6&33&l=3\text{ if no isolate; otherwise }l=4\\
+6&34,35&l=4,\ \text{infinity lift}\\
+6&41,42&l=5,\ \text{infinity lift}\\
+7&34,35&l=3,\ \text{full split or five-base zero lift}\\
+7&42&l=4\text{ or }5,\ \text{isolated-variable lift}\\
+7&49&l=5,\ \text{full split}
+\end{array}
+\]
+For the first two lines, three link jets have rank at least 15 at sizes 27 and 28, and four jets span rank 24 on the full five-cube. With the remaining evaluations the link is fully dominant. The fifteen-point retained-column bound on $A$ is sufficient for all listed $a$.
+ 
+On six variables, at size 28 the pair graph either has an isolate or no bipartite component (a nontrivial bipartite component has too small a capacity), and a triple occurs. Without an isolate, two jets have full rank 14, so $l=2$ suffices. With an isolate, its five-variable deletion has at least 27 rows and the three-jet bound plus singleton row suffices at $l=3$. At size 33 and no isolate, the exact three-jet test gives rank at least 20, which with thirteen evaluations gives 33. With an isolate the base is the full five-cube; use four jets and the remaining evaluations. The same two-sided split at sizes 34 and 35 yields full link as certified by the ledger or the earlier rank-three/four tables. In every $l=4$ case here $a\le103$; the preceding fifteen-point partial chart has rank at least $\min(a,102)$, and the final ordinary evaluation suffices. At sizes 41 and 42, four six-variable jets have rank 28. A fifth generic value and one derivative increase rank by at least two at size 41, since the polynomial residual space spans dimension greater than one (if all projective derivatives vanished it would be one-dimensional). At size 42, the finite five-jet table gives at least 31. Eleven other values yield full link. Here $a\le95$ and the fifteen-point partial bound at $l=5$ is 96. This proves the six-base cases.
+ 
+For seven-variable size 34 with no isolate, exact three-jet rank is at least 21; at size 35 it is at least 22 except the full five-cube plus a separate two-vertex edge component. For a single isolate remove it; the resulting six-variable family has size 33 or 34. Its three jets have full rank 21 except the two explicitly enumerated 20-rank families, which are a five-cube (or that cube minus its maximal face) plus $y,xy$ for one base coordinate $x$. In these cases the derivative in $y$ at three generic infinity points annihilates the coefficients of $y,xy$ in any link cokernel. If two isolates occur, only size 34 is possible and the base is the five-cube. For the separate edge component in size 35, its $y,w,yw$ coefficients are annihilated by the generic infinity derivatives. Thus in every non-full split, the three-jet plus thirteen-value link block misses at most one row, and any missing polynomial depends only on the five base variables. Its deletion block $a\le102$ satisfies the zero-lift certificate. This proves both sizes.
+ 
+For size 42 with minimum link incidence at least three, four jets have rank at least 30, giving full link with twelve evaluations, and $a=94$ has full deletion rank. If a vertex $y$ has incidence one or two, deleting it gives a six-variable family of size 41 or 40. Its four jets have rank 28, and four generic derivatives in $y$ supply respectively one or two independent rows, because the link of $y$ has that many monomials. Incidence two therefore gives the full split. At incidence one the link polynomial has only its singleton extra row, so take $l=5$: base five jets have rank at least 30 and the singleton adds one, giving full link after eleven evaluations. The $A$ block has rank at least 93 (eleven full jets and five values); if one row remains, adjoining the $y$ derivatives gives full rank since the fifteen-point $b=6,l-1=4$ partial chart has rank 94. The isolated-variable version of the infinity lift applies, with five derivative columns proportional to the same singleton row. At size 49 the incidence lower bound $t-\lfloor a/2\rfloor$ is six. The finite rank-five table yields 38, so eleven other values give full link and eleven deletion jets are already dominant for $a=87$.
+\section*{Audit and scope}
+The new arithmetic ledger, mixed dual-deletion code, finite link rank tables and precise exceptional masks are included. All nonzero modular minors are characteristic-zero certificates. The exceptional rank masks used above are identified by their maximal faces; each structural exceptional link is handled analytically. The result improves the earlier lower bound by seven; the upper bound 145 remains from the eight-cube parameter count. No exact minimum, arbitrary-rank result, Lean formalization or external peer review is asserted.
+\begin{thebibliography}{9}
+\bibitem{fifteen} X. Wang, Complete unrestricted inertia envelope at multipartite border rank fifteen, \href{https://github.com/vexpaer/justsomepaper/tree/6423bd4aeecbedc14cccaf3ecaf4dc29129631cb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-fifteen-envelope}{pinned source}.
+\bibitem{twelve} X. Wang, Complete unrestricted inertia envelopes at multipartite border ranks ten through twelve, \href{https://github.com/vexpaer/justsomepaper/tree/355a7d8583796b9011cb5e03f994eac7279c8eb1/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-twelve-envelope}{pinned source}.
+\end{thebibliography}
+\end{document}

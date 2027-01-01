@@ -1,0 +1,7 @@
+AST_AUDIT: PASS (pure integer, zero float, zero '/')
+THRESHOLD_INEQUALITIES: 7/7 PASS
+AFFINE_WEIL_BURNSIDE_PRIME_POWERS: 1619 (M,F,w) pairs, 18202 power checks, 11345 exact Z[zeta_M] monomial trace checks PASS
+NONCANONICAL_DICHOTOMY: 954 non-canonical elements checked, 48 exceptions (all p=3, tell=3), 0 violations PASS
+EXACT_CYCLOTOMIC_LIFTS_M5_M9_M27: 3/3 PASS
+COMPOSITE_CRT_COPRIME_ELIMINATION: 4/4 PASS
+ROUND420_VERIFICATION: ALL PASS

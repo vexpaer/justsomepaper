@@ -96,3 +96,7 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## R419 prime-power spectral caps and complementary Schmidt sectors
 
 [PDF](prime-power-spectral-sector-caps/paper.pdf) · [audit](prime-power-spectral-sector-caps/AUDIT.md). Uniform phase-free Clifford spectral fraction ≤7/31 at all eligible prime-power exponents for p-primary orders p≥11, p≥5 k≥2, p=3 k≥3; all critical shallow cases proved via Weyl character blocks. CRT mixed modulus local support and global matched Schmidt capacity/empty-sector bounds, strict (p−1)/(p+3). 59,914 exact supporting checks; no general SIC conjecture solution, Lean or external validation. E/89 retained.
+
+## R420–422 exact affine spectral folding and matched-sector capacities
+
+[PDF](affine-spectral-folding-capacity/paper.pdf) · [audit](affine-spectral-folding-capacity/AUDIT.md). Exact affine folding over arbitrary odd CRT moduli: the first local fixed-point powers yield Q, and every spectral multiplicity equals 1/Q times the corresponding multiplicity of the linear power. Non-linearizable prime-power lifts have tmax≤2/9 (except p=3, order 3), and strict affine-order lifts are uniform. Exact all-phase matched-sector cap for shear and balanced full-order semisimple composite complement plus Schmidt purity pinning. Original R420–422 replays passed; independently verified 72,168 affine elements, 654,170 power-support checks and 635,028 phase capacities (2,148 parameter cases). No additional excluded dimensions in this finite capacity census; general SIC cyclicity open, no Lean. E/89 retained.

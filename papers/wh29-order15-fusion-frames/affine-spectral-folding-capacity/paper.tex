@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact affine spectral folding and matched-sector capacity obstructions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Exact affine spectral folding and matched-sector capacity obstructions for Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the preceding prime-power spectral caps to arbitrary projective Clifford lifts in odd dimension. Every affine Clifford spectrum is an exact repeated folding of the spectrum of a linear symplectic power, where the folding index is the product of the least local fixed-point power indices. Non-linearizable prime-power lifts have maximal normalized multiplicity at most $2/9$, except order three at characteristic three. We also evaluate the global matched Schmidt-sector capacity sharply over all phases for a unipotent shear and a balanced semisimple complement, including composite coprime complements with full local order. The exact capacity refines the empty-sector bound without claiming extra excluded dimensions. These are necessary conditions for stabilizers, not a proof of general odd-order cyclicity or SIC existence. No new Lean formalization.
+\end{abstract}
+
+\section{Affine spectral identities and exact global folding}
+Let $m$ be odd, $V=(\Z/m\Z)^2$, and let $D_v$ be the Weyl displacement basis, with symplectic commutator
+$D_uD_vD_u^*=\exp(2\pi i\langle u,v\rangle/m)D_v$. Let $U(F)$ implement $D_v\mapsto D_{Fv}$ for $F\in\mathrm{SL}_2(\Z/m\Z)$, and put
+$g=D_wU(F)$ and $\phi(v)=Fv+w$. For a projective unitary of order $L$ choose a phase making its $L$th power the identity; normalized eigenvalue multiplicities are denoted $t_j$ for $j\in\Z/L\Z$.
+
+\begin{lemma}
+The projective order of $g$ is $\ord(\phi)$, and for every $n\ge0$,
+\[
+ |\tr g^n|^2=|\operatorname{Fix}(\phi^n)|.
+\]
+Consequently $\sum_j t_j^2$ is the number of orbits of $\phi$ on $V$ divided by $m^2$.
+\end{lemma}
+\begin{proof}
+Writing $w_n=\sum_{i=0}^{n-1}F^i w$, conjugation by $g^n$ acts on the displacement basis as the monomial transformation with output $D_{F^nv}$ and scalar $\exp(2\pi i\langle w_n,F^nv\rangle/m)$. Nondegeneracy shows it is the identity exactly if $F^n=I,w_n=0$. Its trace, equal to $|\tr g^n|^2$, is the character sum over $\ker(F^n-I)$. This sum is zero unless $w_n$ is in its symplectic annihilator, which equals $\im(F^n-I)$ by adjointness and cardinality. Otherwise the sum is $|\ker(F^n-I)|$, exactly the number of solutions to $(I-F^n)v=w_n$. Parseval followed by the elementary orbit-counting lemma proves the last assertion.
+\end{proof}
+This identity uses the established Clifford--Weyl structure; the refinement below is its exact folding consequence for all local lifts.
+
+\begin{theorem}[Full affine folding]\label{fold}
+For every odd $m=\prod_p p^{e_p}$ let $\phi_p$ be the local affine map. If $\phi_p$ has a fixed point, set $a_p=0$. Otherwise its order is a power $p^{b_p}$, and define
+\[
+ a_p=\min\{a\in\{1,\ldots,b_p\}:\operatorname{Fix}(\phi_p^{p^a})\ne\varnothing\}.
+\]
+Put $Q=\prod_p p^{a_p}$. Then $Q\mid L=\ord(\phi)$,
+$\operatorname{Fix}(\phi^n)\ne\varnothing$ if and only if $Q\mid n$, and $g^Q$ is Weyl-conjugate, up to scalar, to $U(F^Q)$. In a compatible phase normalization,
+\[
+ t_j(g)=Q^{-1}t_{j\bmod (L/Q)}(U(F^Q)).
+\]
+Thus even the full spectrum (up to cyclic phase shift), not merely a multiplicity bound, is determined by the first fixed-point power and its linear spectrum.
+\end{theorem}
+\begin{proof}
+On $p^e$, if $F-I$ is not invertible then $F$ modulo $p$ has both eigenvalues one, so is unipotent; the congruence kernel is a $p$-group, hence $F$ and its affine lift have $p$-power orders. If $F-I$ is invertible then every affine lift has a fixed point. For the $p$-power case, the fixed set of $\phi_p^n$ depends only on the cyclic subgroup it generates and is increasing along the chain of powers $p^a$. This proves the criterion $p^{a_p}\mid n$. Chinese remaindering gives the product criterion. At $Q$, choose a global fixed point; shifting by its displacement removes $w_Q$ from $g^Q$. In particular the projective order of $U(F^Q)$ equals $L/Q$. The Fourier formula for multiplicities at order $L$ contains only powers divisible by $Q$ by the lemma, and reduces exactly to the Fourier formula at order $L/Q$ divided by $Q$.
+\end{proof}
+
+\begin{theorem}[Non-linearizable local lifts]
+On odd $m=p^e$, if $\phi$ has no fixed point, then $t_{\max}(g)\le 2/9$ except $p=3,L=3$, which has uniform spectrum $1/3$. For $p\ge5$ the bound is $1/p$. If its affine order strictly exceeds its linear order, the spectrum is uniform on all $L$ phases.
+\end{theorem}
+\begin{proof}
+The folding theorem gives $Q\ge p$. For $p\ge5$ this suffices. If $p=3$ and $Q\ge9$, it gives $1/9$. If $p=3,Q=3$ and $L/3=1$, the spectrum is uniform on three phases. Otherwise the linear power has order $3^j\ge3$. For order three, write $\alpha=\tr U(H)$ under an order-three phase normalization. If $|\ker(H-I)|\le m^2/9$, the trace formula gives $t_{\max}\le(1+2/3)/3=5/9$. If the kernel size is $m^2/3$, $|\alpha|^2=3^{2e-1}$, and unique factorization in $\Z[\zeta_3]$ yields $\alpha=\pm\zeta_3^a(\zeta_3-\zeta_3^2)3^{e-1}$. The three multiplicities are $2/3,1/3,0$.
+For linear order $3^j$ with $j\ge2$, any element of order $3^i$ has image $(H-I)$ of size at least $3^i$: if $H=I+3^sB$ at positive depth, binomial lifting gives $i=e-s$ and a unit entry of $B$ supplies the bound; at depth zero use a unit entry of $H-I$ and $i\le e$. Counting powers of order $3^i$ in the Fourier triangle bound gives
+\[
+ t_{\max}\le 3^{-j}\left(1+\tfrac23\sum_{i=1}^j3^{i/2}\right).
+\]
+At $j=2$ it is $(3+\tfrac23\sqrt3)/9<2/3$; the bound decreases thereafter (the recurrence is $u_{j+1}=u_j/3+2\cdot3^{-(j+1)/2}/3$ and $u_j\ge(2/3)3^{-j/2}>3^{-(j+1)/2}$ is more than enough to compare; alternatively sum the geometric series). Dividing by $Q=3$ proves the claim. If $L=p^{k+s}$ exceeds $\ord F=p^k$, $s>0$, then no nonidentity power of the affine map can have a fixed point: conjugacy to its linear part would contradict their different orders. Thus $Q=L$ and folding yields uniformity.
+\end{proof}
+A global SIC stabilizer must have affine order equal to linear order, since otherwise its linear-order power is a nonidentity displacement, whose overlap with a SIC fiducial has magnitude $1/\sqrt{d+1}<1$. This condition does not force each local factor to have equal affine and linear order when other factors compensate. The folding bound applies in either case.
+
+\section{Capacity for all complementary phases}
+In an odd coprime factorization $d=MN$, the normalized SIC overlap identity yields
+\[
+ P:=\tr\rho_M^2=\frac{M+N}{MN+1},\qquad \rho_M=\tr_N|\psi\rangle\langle\psi|.
+\]
+For a stabilizer $g_M\otimes g_N$ of common order $L$ and phase $\lambda$, denote integer multiplicities by $a_j,b_j$. The prior capacity bound is recalled with its exact stability refinement.
+
+\begin{theorem}
+Put $c_j=\min(a_j,b_{\lambda-j})$, $R=\sum_jc_j$, and write $p_j$ for the sector weights of the reduced state. Then
+\[
+ R\ge \left\lceil\frac{MN+1}{M+N}\right\rceil,\qquad
+ \sum_{c_j>0}\frac{(p_j-c_j/R)^2}{c_j}\le P-1/R.
+\]
+Moreover padding the Schmidt coefficients by zeros within the respective capacities, their squares $s_{j,i}$ satisfy $\sum_{j,i}(s_{j,i}-1/R)^2=P-1/R$ and hence their total $\ell^1$ deviation from uniform is at most $\sqrt{RP-1}$. With $E=N-R$, one has $E(M+N)\le N^2-1$; in particular $M\ge N^2-N$ forces $a_j\ge b_{\lambda-j}$ for every sector.
+\end{theorem}
+\begin{proof}
+The phase condition splits the state orthogonally among $V_j\otimes W_{\lambda-j}$; at most $c_j$ nonzero Schmidt coefficients belong to each block. Orthogonality kills cross terms under partial trace. The squared Schmidt coefficients have sum one and squared sum $P$, giving the identity and the Cauchy--Schwarz bound, and summing within each block gives the weight bound. The inequality $R\ge1/P$ rearranges to the excess claim; its right side divided by $M+N$ is strictly below one at the stated threshold.
+\end{proof}
+
+\begin{theorem}[Exact all-phase maximum]\label{capacity}
+Let $M=p^e$ and let its action be an order $L=p^r$ canonical shear, $1\le r\le e$. Its multiplicities $a_j$ are the counts of $x^2/2=j\bmod L$ times $p^{e-r}$. Suppose the coprime complement has multiplicities $b_j=c+\sigma\mathbf1_{j=j_0}$, where $\sigma=\pm1$, $c=(N-\sigma)/L\ge1$. Write $S=\sum_j\min(a_j,c)$ and $a_* =\max a_j$. Then the exact maximum over global phases is
+\[
+ R_{\max}=\begin{cases}S+\mathbf1_{a_*>c}&\sigma=+1,\\S&\sigma=-1.\end{cases}
+\]
+In particular $R_{\max}(M+N)<MN+1$ excludes every phase, and retains more information than the empty-sector obstruction. The hypothesis includes a prime complement with full odd semisimple order $L$ and a product of coprime odd prime-power semisimple factors each of full order $L$.
+\end{theorem}
+\begin{proof}
+The shear acts diagonally with the quadratic phases, up to a global scalar, so the claimed multiplicities are exact. There is at least one empty sector since $L$ is an odd prime power. For any $\lambda$ the special complement multiplicity aligns with one arbitrary shear sector; its change to $S$ is exactly $\min(a_j,c+\sigma)-\min(a_j,c)$. The two formulas follow, using an empty sector for the negative case. For the semisimple complement assertion, over a prime power $q^h$ coprime to $L$, a full-order prime-to-$q$ matrix has reduction of order $L$ and no eigenvalue one in any nonidentity power. Thus the absolute trace is one in all nonidentity powers. Also $q^h\equiv\pm1\pmod L$ since the reduction belongs to a split or anisotropic torus of order dividing $q-1$ or $q+1$. The product has the same two properties by CRT. Write $N=Lc+\sigma$. Parseval gives $\sum b_j^2=(N^2+L-1)/L$. This is the minimal sum of squares of integer nonnegative multiplicities with sum $N$ (pairwise balancing). Hence exactly one entry differs from the common $c$ by $\sigma$, independent of Weil phase conventions.
+\end{proof}
+For comparison, the number of empty shear sectors is $z=L-1-\frac{p-1}{2}\sum_{i=0}^{\lfloor(r-1)/2\rfloor}p^{r-1-2i}$. Empty sectors alone give $E\ge zc$ for $\sigma=+1$ and $E\ge zc-1$ for $\sigma=-1$, whereas Theorem~\ref{capacity} retains all occupied-sector capacities. This proves the earlier split and anisotropic inequalities and refines their numerical capacity whenever occupied sectors have insufficient rank. The exact finite census found no additional excluded dimension/order pair within its tested range.
+
+\paragraph{Scope and reproducibility.}
+The companion exact script enumerates small affine maps, their fixed-point power support, and balanced complement capacity across integer dimensions. The proof for all exponents is analytical. The source handoff from Gemini1 rounds 420--422 was independently reviewed and narrowed: round 422's canonical bounds already appeared in the preceding public supplement and are not counted again. The classical Weyl--Clifford representation and SIC order injection are background; the full folding index and explicit all-phase capacity formula are the new scoped consequences. No external specialist review, new Lean, general cyclicity or SIC existence is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{bos} L. Bos and S. Waldron, Clifford group and SICs, J. Phys. A 52 (2019), 105301.
+\bibitem{gh} S. Gurevich and R. Hadani, The geometric Weil representation, Selecta Math. 13 (2007), 465--481.
+\bibitem{abdf} D. M. Appleby, I. Bengtsson, H. B. Dumitru and S. T. Flammia, Dimension towers of SICs I, J. Math. Phys. 58 (2017), 112201.
+\bibitem{prior} X. Wang, Prime-power spectral caps and complementary phase sectors, companion manuscript, pinned \href{https://github.com/vexpaer/justsomepaper/commit/a04e3249f9e2b46ec5532ab3daae3cbc35587ecf}{a04e3249}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+AST_AUDIT: PASS (pure integer, zero float, zero '/')
+QUADRATIC_RESIDUE_SHEAR_COUNTS: 11/11 PASS
+SCHMIDT_CAPACITY_OBSTRUCTIONS: 8 dominance thresholds, 16 order-p all-phase kills, 8 order-p^2 all-phase kills PASS
+PER_SECTOR_PURITY_SLACK_IDENTITY: 3/3 PASS
+LEVEL0_NONSHEAR_PADIC_CLASSIFICATION: 99 matrices at p=3 (e=2..4), 100 matrices at p in {5,7} (e=2..3) PASS
+ROUND421_VERIFICATION: ALL PASS

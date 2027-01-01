@@ -1,0 +1,6 @@
+AST_AUDIT: PASS (pure integer, zero float, zero '/', zero round())
+THRESHOLD_INEQUALITIES: 6/6 PASS
+JOINT_CHARACTER_QUADRATIC_FORMS (e >= 2k): 1727 traceless forms verified PASS
+EXACT_CYCLOTOMIC_SMALL_LAYERS (zero rounding): 11 unitaries, 107 exact Z[zeta_M] traces PASS
+ACTIVE_PRODUCT_PARSEVAL_BOUND: 139 odd active products A across p in {3..19} PASS
+ROUND422_VERIFICATION: ALL PASS

@@ -1,0 +1,3 @@
+# O.W.L. v1.3 reassessment — parent provisional O/90
+
+Six axes remain 23 / 24 / 18 / 15 / 5 / 5 = 90. The order-nine result is a substantive extension of the complete fixed-pair/additive-monoid result: 18→12→9, quantitative gap at every odd count, independent color-quantization construction and anisotropic global coercivity. It does not establish minimality. The recent residual has not independently acquired the historical stature of the parent question; no separate O item or score inflation. Parent complete universal monoid classification and UHF theorem remain the significance basis. Internal scope, proof and targeted novelty review; no external review or Lean.

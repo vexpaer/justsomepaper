@@ -10,6 +10,8 @@ In particular order 18 admits infinite strict odd/even alternation; this answers
 
 The new proof uses exact scalar equalization, finite-spectral relative trace interpolation, and a global deformed trace certificate with dimension-free normalized Hilbert–Schmidt coercivity. It credits Esa's initial finite normal counterexample and reference certificate, and the preceding three-point and spectral-splitting work. A new [order-twelve supplement](order-twelve/paper.pdf) reduces the fixed-pair infinite-alternation example and the upper bound on the smallest counterexample order from 18 to 12 using a fourth exact spectral constraint. The minimum itself, full simple spectra and uniform nonmember gaps remain outside scope.
 
+The [order-nine supplement](order-nine/paper.pdf) reduces the fixed-pair infinite-alternation construction further to order 9. A zero-leading-cross fourth spectral direction, dual color quantization and two-scale relative trace coercivity preserve the strict c/h odd gap. This is a new upper bound, not a minimality claim.
+
 ## Reproduction
 Run `python trace_quotient.py` and `python monoid_tangent.py` with Python 3. Both are exact integer/rational checks of the new finite identities and constructions, not a substitute for the analytic proof. See [verification.log](verification.log) and [SHA256SUMS](SHA256SUMS). Build the TeX twice using standard LaTeX with amsmath, amsthm and hyperref. The prior exact rigidity and Gram input is available in the pinned source linked in the paper; this project does not redistribute that archive.
 

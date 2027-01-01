@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Order nine suffices for infinite alternation of normal amplified orbit distances}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Order nine suffices for infinite alternation of normal amplified orbit distances}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+A fixed pair of diagonal normal matrices of order nine suffices to exhibit strict infinite alternation of unitary-orbit distances under equal block repetition. This improves the order-twelve construction. We introduce a smaller-scale spectral direction whose leading reduced Gram cross terms vanish. At the next order a dual transportation potential quantizes a scalar label into three colors, forcing even multiplicity while admitting all even repetitions. A two-scale relative trace estimate and the existing global orbit certificate yield a uniform lower bound and a gap proportional to the reciprocal of the multiplicity. The minimum possible order is not determined.
+\end{abstract}
+
+\begin{theorem}\label{main}
+There are fixed diagonal $A,B\in M_9(\mathbb C)$ and a fixed $c_*>0$ such that, with
+\[
+ d_h=\min_{U\in U(9h)}\norm{A\otimes I_h-U(B\otimes I_h)U^*},
+\]
+one has $d_{2j}^2=27/13$ and $d_{2j-1}^2\ge27/13+c_* /(2j-1)$ for every $j\ge1$.
+\end{theorem}
+
+\section{Reference and the smaller-scale direction}
+We use the notation, Schur defect, transverse and flat charts, and global rigidity certificate of \cite{esa,wang}. In particular $A_0,C_0,D_0,E,F,\rho$ and $\gamma=27/13$ are those of \cite[Sec.~3]{wang}; $P_i$ are the three coordinate projections, $R$ the reference reflection. Write $\sigma=i\sqrt3$. Put
+\[
+ \eta_1=\eta_3=-15/17+\sigma,\quad
+ \eta_2=-9/5+\sigma,\quad b=(5015,215,850),\quad
+ d=(153,225,153)/182 .
+\]
+The positions of the first three variables are $L_1=P_1,L_2=P_2,N_3=RP_1R$ as before, so these scalings have the same products $b_j\eta_j$ as \cite{wang}. Let $K$ now denote the three-variable reduced Gram matrix, after elimination of the flat direction. In this normalization
+\[
+ \begin{gathered}
+ K_{12}=195/833,\quad K_{13}=1677/28322,\quad K_{23}=2301/1666,\\
+ K_{ij}b_i b_j=\kappa=12367875/49\ (i\ne j).
+ \end{gathered}
+\]
+Use $e_j=-\kappa-K_{jj}b_j^2$. The base displacement at these positions is
+\[
+ f_j(t,y)=t^2\eta_j b_j y^2+t^3 y/d_j+t^4 e_j y^4/d_j.
+\]
+The usual higher-order scalar equalization corrections will be specified below.
+
+The fourth position is the third left block $L_4=P_3,N_4=0$, with real-scaled complex direction $\eta_4=45+\sigma$. Its first weighted response is zero in every complex direction, since $\tr(\rho D_0^*P_3)=0$. Its reduced quadratic Gram cross coefficient with each of the three preceding tangent directions is exactly zero. Write $\lambda$ for its reduced diagonal entry. The reduced crosses with the real normal directions $1/d_j$ in the first three positions are denoted by $a_j$, and the crosses of the real direction $1$ in the fourth position with the scaled directions $b_j\eta_j$ by $v_j$. The identities are
+\[
+\begin{split}
+ \lambda&=1755/7,\\
+ a&=(-195/28,39/14,65/7),\\
+ v&=(5\cdot5015/3332,215/196,-25\cdot850/6664).
+\end{split}
+\]
+Here the normal-direction transverse solutions eliminate $E h(M) E-E\Phi h(M)$, where $h(M)=D_0^*M+M^*D_0$ and $\Phi=\tr_3(\rho\,\cdot)$. The tangent solutions eliminate all of $E h(M)E$. The flat Hessian coefficient is $1/52$ in the quadratic energy; both types of transverse solutions use the same invertible map on the traceless Schur component. For clarity the finite calculation is obtained by polarizing
+\[
+ \Phi\left(M_1^*M_1+h(M_2)+\tfrac{13}{23} h(M_1)Fh(M_1)\right),
+\]
+where $M_1=V+N+[X,C_0]$ and $M_2=[X,N]+[X,[X,C_0]]/2$ for first-order direction $X$ and displacements $V,N$. Complete the flat-coordinate square. The companion exact rational-field script verifies the full polarizations and, separately, the unpolarized expansion at each unit and each pair of unit directions.
+
+\section{Color quantization and exact scalar witnesses}
+Set the three lists
+\[
+ x=(-1,1,-2),\qquad y=(-4,-7,-6),\qquad z=(5,6,8).
+\]
+The only zero-sum triples of indices, modulo three, are
+\[
+ D_i=(i,i,i),\qquad O_i=(i,i+1,i+2)\quad(0\le i<3).
+\]
+For a triple of values define the scalar $F_e=\sum_{j=1}^3(a_j y_j+v_j y_j^2)$. On these six triples its exact order and values are
+\[
+\begin{array}{c|rrrrrr}
+e&O_0&D_2&D_1&D_0&O_1&O_2\\\hline
+196F_e&-15887&-12346&-4757&-2429&-1951&-1694\\
+w_e&1&1&0&0&-1&-1
+\end{array}
+\]
+where the fourth list has values $w=1,0,-1$. Put
+\[
+ \theta_1=-17103/392,\qquad \theta_2=-1095/98,\qquad
+ c=-\theta_2/\lambda=73/1638.
+\]
+The thresholds are the exact midpoints between adjacent color classes. The potential
+\[
+ \psi(1)=\theta_1-\theta_2,\qquad \psi(0)=\psi(-1)=0
+\]
+makes $w_e$ the unique minimizer over $w\in\{1,0,-1\}$ of $w(F_e-\theta_2)-\psi(w)$. Every wrong-color cost exceeds the minimum by at least $239/196$. Moreover
+\[
+ \psi(w_e)=\psi(1)\mathbf 1_{z=8}
+\]
+on the six triples. This last identity, a potential on the third list alone, will cancel exactly by fixed marginals in the trace argument.
+
+Use the physical fourth displacement
+\[
+ f_4(t,w)=t^3\eta_4 c+t^4\eta_4 w+t^5 w .
+\]
+First consider the base with only its constant part $t^3\eta_4 c$. As in \cite[Sec.~3]{wang}, solve the transverse equations and then the scalar stationary equation in the flat coordinate. The base's linear coefficient is $t^3 S$, $S=Y_1+Y_2+Y_3$, and its stationary quadratic trace coefficient in the $t^2$ displacements is $t^4\kappa H$, where
+\[
+ H=\sum_{i<j\le3}(Y_i^2Y_j^2+Y_j^2Y_i^2)-\sum_{i\le3}Y_i^4.
+\]
+The constant fourth perturbation affects neither coefficient. On the six scalar triples with $S=0$, both vanish. Add the base per-label $t^5\delta_{j,a}/d_j$ real corrections and the $t^3\eta_1\xi$ tangent correction at $x=-1$. At $t=0$ the divided equations at order five have the label-incidence derivative of rank five and the extra tangent column. The left kernel alternates between the two matchings, and the additional column pairs nontrivially with it: the incident difference at $x=-1$ is
+\[
+ (4\kappa/b_1)(-4+7)(-4-7-1)\ne0 .
+\]
+The coefficient equations at the initial order are affine in the corrections and can be set to zero. The analytic implicit function theorem gives bounded analytic coefficients that make all six scalar stationary defects exactly zero for sufficiently small $t$. This base is independent of the fourth color variable.
+
+Next turn on the color-dependent part $t^4\eta_4 w+t^5w$. The scalar stationary change through order six vanishes: there is no direct linear fourth response, and the reduced crosses of $\eta_4$ at order $2+4$ are zero. The order-seven scalar change is $2w(F_e-\theta_2)$ from the normal crosses, the real fourth direction at order five, and the constant fourth shift. The original $t^3$ tangent correction has zero cross with $\eta_4$, so does not change this coefficient. Add new $t^7$ normal label shifts divided by $d_j$, and a new $t^5\eta_1$ tangent correction at $x=-1$. These leave all coefficients below seven unchanged. Divide the full-minus-base scalar stationary values on the six selected colored tuples by $t^7$. At $t=0$ the corrections enter affinely with the same rank-six derivative (normal incidence plus the nonzero alternating tangent column). Hence a second analytic implicit function theorem fixes these new bounded analytic coefficients, giving scalar stationary defect exactly zero on every selected quadruple. On all six original valid triples, the scalar coefficient at order seven of the full-minus-base defect is now
+\[
+ 2(w-w_e)(F_e-\theta_2).
+\]
+The equation holds also for the unselected colors, since the corrections only depend on the first three lists. The Schur complement with complementary spectral gap gives a scalar residual of squared norm $\gamma$ on every selected tuple.
+
+Every commuting matching of the three original lists repeated $h$ times gives count $u$ on each $O_i$ and $h-u$ on each $D_i$, by the first and second list marginals; the third is automatic. The required count of color $-1$ is $2u=h$. Each even $h$ permits the full matching (half of each original perfect matching), with all three fourth-list counts equal to $h$. No odd $h$ permits it. The block-direct-sum scalar construction proves the upper bound at even $h$.
+
+\section{The two-scale relative trace estimate}
+Write $W$ for the fourth spectral variable to distinguish it from the positive trace weight $V_t$ used below. In normalized Hilbert--Schmidt norm on multiplicity matrices put
+\[
+ D^2=\norm S_2^2+\norm{[Y_1,Y_2]}_2^2 .
+\]
+Use spectral partitions $P_{1,a},P_{2,b},P_{3,c},R_w$. With $J_e=P_{1,a}P_{2,b}P_{3,c}$ for a triple $e=(a,b,c)$, take
+\[
+ p_{e,w}=\tau(J_eR_wJ_e^*)=\norm{J_eR_w}_2^2,
+ \qquad \delta^2=\sum_{e:\,S(e)=0}\sum_{w\ne w_e}p_{e,w}.
+\]
+The weights are nonnegative, sum to one, and have all four prescribed marginals. The sum of weights with invalid original triple is $O(D^2)$, by \cite[Lemma 1]{wang}: on each such triple $\norm{J_e}_2\le CD$ since its scalar sum gap is nonzero. Choose an arbitrary $w_e$ for each invalid triple. Then exactly
+\[
+ W-\sum_e w_e J_e=\sum_{e,w}(w-w_e)J_e R_w .
+\]
+Consequently $\norm{W-\sum_e w_e J_e}_2\le C(D+\delta)$, and every color commutator with an original variable has norm at most $C(D+\delta)$, since the ordered function itself has commutators $O(D)$. All original commutators are $O(D)$ using $Y_3=S-Y_1-Y_2$.
+
+We need a refined trace comparison for the lowest color-dependent term. For any polynomial with at most one occurrence of $W$ in each word, its trace differs from the scalar $p$ average by at most $C D(D+\delta)$. For terms independent of color this is the original trace ordering estimate. For a color word put $W$ first by cyclicity and reorder the other variables. Each adjacent transposition contributes $\tau([Y_i,Y_j]V)$, with $V$ a bounded word possibly containing $W$. Pinching $V$ in the spectral blocks of $Y_i$ kills its diagonal contribution and bounds its off-diagonal Hilbert--Schmidt norm by $C\norm{[Y_i,V]}_2\le C(D+\delta)$. The first commutator has norm $O(D)$. For fixed spectral projections $P_1,P_2,P_3$ in an ordered word, the difference
+\[
+ \tau(WP_1P_2P_3)-\tau(WP_3P_2P_1P_2P_3)
+\]
+splits by inserting $P_3$ first and then $P_2$. The two respective differences are
+\[
+ \tau(P_3W(I-P_3)P_1P_2P_3),\qquad
+ \tau(P_2P_3WP_3(I-P_2)P_1P_2).
+\]
+Each is a product of two off-diagonal factors, one with norm $O(D)$ and the other $O(D+\delta)$. Sum over the finite spectral resolutions to obtain the stated comparison, since $\tau(WJ_e^*J_e)=\sum_w w p_{e,w}$. The same decompositions differentiate along the fixed spectral orbits: one commutator factor is replaced by its derivative while the other remains bounded by $C(D+\delta)$, giving a derivative bound $C(D+\delta)\sum_i\norm{Y_i'}_2$ (with $Y_4=W$). Differentiating a bounded factor gives the same bound by operator boundedness of the others and trace Cauchy--Schwarz.
+
+For arbitrary analytic words, ordinary four-variable reordering of \cite[Sec.~3]{twelve} instead gives error $O((D+\delta)^2)$ in trace, $O(D+\delta)$ in Hilbert--Schmidt norm. If scalar evaluations vanish on the six selected quadruples, the trace is $O((D+\delta)^2)$ and the Hilbert--Schmidt norm is $O(D+\delta)$ because the total bad-tuple weight is $O(D^2+\delta^2)$. These estimates have the same derivative bound as above for the trace: differentiating the squared norms $p_{e,w}$ gives one factor $\norm{J_eR_w}_2$ on each bad tuple. Convergence in a fixed weighted word norm absorbs the polynomial word-length factors. The constants in these statements depend only on the fixed finite lists and analytic coefficient bounds, not on the multiplicity.
+
+Choose the positive base trace weight $V_t(t,Y)$ from \cite[Sec.~4]{wang}: interpolate the base stationary scalar defects at all nonzero-sum triples, with first jet $I+t(\mu S-\kappa Q)$, where $Q$ is the quartic quotient in that paper and $\mu>0$. It depends only on the first three variables; the constant fourth displacement changes no relevant leading coefficient. With this same weight solve the transverse Schur and flat trace-gradient equations for both base and full perturbations, using the free-word implicit function theorem of \cite{wang}. Denote the effective operator defects by $f_b$ and $f_*$, both centered at a displacement $O(t^2)$. The base relative estimates are
+\[
+ \tau(V_t f_b)\ge c_0t^4D^2,\quad
+ \norm{f_b}_2\le Ct^3D,\quad
+ |d\tau(V_tf_b)|\le Ct^4D\sum_i\norm{Y'_i}_2.
+\]
+For the full-minus-base difference, the operator series starts at order six: the first color perturbation enters at order four with zero direct weighted linear response, and base leading displacement is order two. No order-five contribution occurs, since the direct linear fourth response vanishes in every direction and the new tangent correction has zero linear response. The order-six trace term is identically zero by the reduced quadratic cross identities and cyclicity (the weight starts with the identity). The order-seven coefficient of $V_t(f_*-f_b)$, call it $C_7$, is a polynomial linear in color plus a color-independent term; two color factors cannot occur before order eight. Its scalar evaluation on the six valid original triples equals $2(w-w_e)(F_e-\theta_2)$, since at scalars the weight does not change stationarity and the order-six change vanishes.
+
+In the scalar $p$ average of $C_7$, subtract $2(\psi(w)-\psi(1)\mathbf1_{z=8})$. Its total average is zero by the fixed marginals. On valid triples the remaining cost is nonnegative, at least $2\cdot239/196$ on the wrong colors. On invalid triples the absolute value is bounded and their total weight is $O(D^2)$. The refined comparison thus yields
+\[
+ \tau C_7\ge c_7\delta^2-C D(D+\delta),\qquad
+ |d\tau C_7|\le C(D+\delta)\sum_i\norm{Y_i'}_2.
+\]
+For the derivative, the same potential subtraction has identically zero average along the spectral orbits, and the remaining scalar term vanishes on all good quadruples. Differentiate its bad-tuple weights as above.
+
+Subtract the actual coefficients through order seven from $V_t(f_*-f_b)$. The remainder divided by $t^8$ is uniformly analytic and vanishes scalarly on the six selected quadruples because each full and base scalar stationary value is exactly zero there, as are all their difference coefficients. Apply the ordinary four-variable bounds to this remainder, and likewise the Hilbert--Schmidt bound to $(f_*-f_b)/t^6$. Absorbing the error $t^7D\delta$ by the two leading scales and the $t^8(D+\delta)^2$ remainder for small $t$, we obtain
+\begin{align}
+ \tau(V_t f_*)&\ge c_1t^4D^2+c_2t^7\delta^2,\\
+ \norm{f_*}_2&\le C(t^3D+t^6\delta),\\
+ |d\tau(V_t f_*)|&\le C(t^4D+t^7\delta)\sum_i\norm{Y_i'}_2.
+\end{align}
+The use of the higher scale for the color defect is essential; a single undecomposed remainder at order five or six would not establish this conclusion.
+
+\section{Global orbit bound and the odd gap}
+Use the global positive trace certificate and its uniform reference rigidity from \cite[Sec.~5]{wang}; inclusion of the fourth independent left spectral gauge $V_3$ is exactly as in \cite[Sec.~4]{twelve}. For completeness, its reference polynomial objective $G_0(K)$ is bounded below by a positive constant times $\operatorname{dist}_2(KR,\mathcal M)^2$, where $\mathcal M=\{VRW_0\}$ is the block-diagonal reference gauge orbit. At the deformed center transport both positive polynomial weights to the Schur graph and the polar graph, choosing the positive graph partial-trace weight $V_t$ and the zero-partial-trace correction annihilating the transverse derivative. The construction works unchanged since the transverse derivative and flat Hessian are small uniformly invertible perturbations of their fixed block maps. The resulting trace $G_t(K)$ is nonpositive if the physical squared norm is at most $\gamma$, equals $\tau(V_tf_*)$ at $K=I$, and its gradient at $I$ is bounded by $C(t^3D+t^6\delta)\norm{Z}_2$ in a skew direction $Z$. Indeed the transverse and flat contributions vanish; derivatives of transported weight factors and the polar cost $C\norm{f_*}_2\norm Z_2$ using the exact Schur graph residual. Outer gauge contributions use the trace derivative bound and the uniformly bounded derivative of $V_t$. The extra left fourth gauge simply varies $W$ in its fixed orbit. All estimates are uniform in dimension.
+
+For a skew logarithm of $K$, the second derivative of $G_t-G_0$ is $O(t\norm Z_2^2)$, since each polynomial coefficient is an $O(t)$ operator perturbation and each term has two logarithm factors under trace. Therefore, putting $r=\norm{K-I}_2$,
+\[
+ G_t(K)\ge c_1t^4D^2+c_2t^7\delta^2+G_0(K)
+       -C(t^3D+t^6\delta)r-Ctr^2.
+\]
+As in the parent proof, choose the nearest deformed reference point in normalized Hilbert--Schmidt norm. The deformation has left factor $I+O(t^2)$, with Lipschitz constant $O(t^2)$ by canonical first-row/column recovery of the block gauges, now also recovering the fourth representative. Thus $\operatorname{dist}_2(KR,\mathcal M)\ge c r$. Young's inequality absorbs the cross-gradient costs $O(t^6D^2+t^{12}\delta^2)$ into the two leading scales and yields
+\[
+ G_t(K)\ge c'_1t^4D^2+c'_2t^7\delta^2+c'_3r^2 .
+\]
+This argument uses global polynomial weights and normalized Hilbert--Schmidt nearest points, not uniform operator-norm proximity.
+
+If the squared norm is at most $\gamma$, all defects vanish and the selected quadruples form a commuting matching. A squared norm strictly below $\gamma$ would make the nonzero positive weights at the center strictly negative, a contradiction. For odd multiplicity one also has $D+\delta\ge c/\sqrt{3h}$. Otherwise the operator norms of the first defects are small, permitting the spectral pinch and rounding procedure of \cite[Sec.~5]{wang}: round $Y_2$ within the spectral blocks of $Y_1$ to its original list, preserving multiplicities, then round $Y_3$ to the negative of the commuting sum, which has exactly its original spectrum by the fixed integer spectral gaps. All changes are bounded in operator norm by $C\sqrt{3h}D$. Its joint triple projection polynomial $\sum w_eJ_e$ changes by the same order because each spectral partition is a fixed polynomial on its list. Before rounding the color differs from this polynomial by at most $C\sqrt{3h}(D+\delta)$; after rounding the polynomial is a self-adjoint matrix with assigned labels $1,0,-1$. Small operator error forces identical eigenvalue counts with $W$ by Weyl's inequality, contradicting $2u=h$. Finally positive bounded weights give $G_t(K)\le C\varepsilon$ if the squared norm is $\gamma+\varepsilon$. Fixing one sufficiently small $t>0$ therefore proves a gap at least $c_*/h$ at odd $h$.
+
+Taking $A=\operatorname{diag}(a_1+f_1(t,Y_1^0),a_2+f_2(t,Y_2^0),a_3+f_4(t,W^0))$ and $B=-\operatorname{diag}(a_1+f_3(t,Y_3^0),a_2I,a_3I)$, with the two sets of scalar corrections understood and $a_i$ the reference eigenvalues, finishes Theorem~\ref{main}. Each spectral list has three entries. We do not prove minimality of order nine or a new answer to the already disproved general amplification equality.
+
+\paragraph{Scope.} The exact coefficients, finite color assignment, scalar incidence and independent direct Gram expansion are in the companion script. The proof uses the earlier global certificate and analytic perturbation theorem, not numerical extrapolation in multiplicity. The original counterexample of Esa is explicitly credited; earlier results on finite nonmonotonicity retain their attribution. AI-assisted research and drafting were used. No formal verification or external referee assessment is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{esa} E.~Esa, \emph{Unitary-orbit distance under finite block repetition}, December 2026, \href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69}{pinned manuscript, proof and certificate}.
+\bibitem{wang} X.~Wang, \emph{Every additive monoid as an exact attainment pattern for normal unitary-orbit distances}, January 2027, \href{https://github.com/vexpaer/justsomepaper/tree/c6cb13532d71637a168fcd1fa2e9f9de81ef4dec/papers/normal-orbit-amplification-monoids}{pinned manuscript}.
+\bibitem{twelve} X.~Wang, \emph{Order twelve suffices for infinite alternation of normal amplified orbit distances}, January 2027, \href{https://github.com/vexpaer/justsomepaper/tree/5d561805e62aa6514ee4324fdd2d3d804c567660/papers/normal-orbit-amplification-monoids/order-twelve}{pinned supplement}.
+\end{thebibliography}
+\end{document}

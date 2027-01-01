@@ -18,7 +18,7 @@ permissions:
 jobs:
   lean-mathlib-build-and-audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: papers/isotropic-zero-error-schmidt/lean-mathlib

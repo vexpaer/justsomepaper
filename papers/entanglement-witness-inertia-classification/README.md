@@ -31,3 +31,7 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## January 1: border-rank-three minimum inertia and three-qutrit law
 
 [Supplement PDF](multipartite-border-rank-three-inertia/paper.pdf) · [Audit](multipartite-border-rank-three-inertia/AUDIT.md). At border rank three, exact universal first two positive-count rows and all-ambient minimum non-PSD rank 15/16/19 or nonexistence; complete 3×3×3 inertia and explicit rational minimum-rank witnesses. Simplicial moment complexes, exact degree≤k peeling and 5,442 exact modular rank certificates, with algebraic upper bounds. No general higher rows or numerical spectra, APPT–AS, Lean or external review. Provisional O/92 retained.
+
+## January 1: border-rank-four minimum and first two rows
+
+[Supplement PDF](multipartite-border-rank-four-inertia/paper.pdf) · [Audit](multipartite-border-rank-four-inertia/AUDIT.md). In arbitrary multipartite dimensions at level four, exact minimum non-PSD rank 25/27/29 or nonexistence; exact first two positive-count rows r=24,25 and complete laws on 3×3×3 and 2×2×2×4. 31,336 exhaustive core ranks, 30,823 box ranks, 323 one-face extensions; upper bounds analytic, including a new K6 double-anchor core. Explicit rational three-qutrit witness. No general higher secants, APPT–AS, numerical spectra, external review or new Lean. Six axes reviewed; provisional O/92 (21/25/18/15/8/5) retained, no new O project.

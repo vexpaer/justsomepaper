@@ -1,0 +1,3 @@
+# Provisional O/92 — parent assessment retained
+
+The parent resolves the documented fully product-block-positive inertia question and extends the exact Schmidt threshold hierarchy. This supplement adds a genuinely global level-four minimum, two positive-count rows, and small-format complete laws that are not deductions from standard secant defect alone. All six axes reviewed under policy v1.3: 21 difficulty, 25 originality, 18 importance, 15 reach, 8 history, 5 methodology. No extra point for repeating the method, established Strassen equations, or count of modular checks. No separate O admission or above-reference credit without external evidence; scoped priority provisional; no Lean.

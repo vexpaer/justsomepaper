@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Minimum inertia of multipartite border-rank-four witnesses},hidelinks}
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Minimum inertia of multipartite border-rank-four witnesses:\\exact small-positive-count classification}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first two nonzero positive-eigenvalue rows of the inertia tradeoff for Hermitian operators nonnegative on tensors of border rank at most four, in arbitrary finite tensor products. The minimum total rank of a non-positive-semidefinite witness is 25, 27, or 29, or such witnesses do not exist, according to an explicit classification of the local dimensions. We also obtain the complete inertia laws on three qutrits and on the format $2\times2\times2\times4$. The proof uses an order-ideal projection criterion, exact low-incidence peeling, a finite exhaustive classification of simplicial cores by modular Jacobian minors, and analytic upper bounds for every deficient type. No upper dimension bound is inferred from repeated modular rank deficiency. An explicit rational minimum-rank witness on three qutrits follows from the Strassen flattening. 
+\end{abstract}
+
+\section{Statement}
+Let $V=\bigotimes_{i=1}^m\C^{d_i}$, with dimension $N=\prod d_i$, and discard factors of dimension one. Let $X_4$ be the affine closure of tensors that are sums of at most four products. A level-four witness is a Hermitian operator $W$ satisfying $x^*Wx\ge0$ for every $x\in X_4$. Its inertia is $(q,z,r)$, with negative, zero and positive counts, respectively. We call a bipartition large if both products of local dimensions are at least five. All signatures below are subject to $r+q\le N$; the maximum over nonnegative $q$ is understood only for $r\le N$.
+
+\begin{theorem}[First rows and exact minimum]\label{main}
+For $r<24$ no non-PSD witness exists. At $r=24$ and $r=25$, the maximum number of negative eigenvalues is
+\[
+\begin{array}{c|cc}
+ &r=24&r=25\\\hline
+m\ge5 & \min(8,N-24)&\min(8,N-25)\\
+m<5,\ \text{large split} &\min(1,N-24)&\min(1,N-25)\\
+\text{otherwise}&0&0.
+\end{array}
+\]
+Every smaller nonnegative count is possible. The minimum total rank of a non-PSD witness in any ambient tensor product is
+\[
+\begin{cases}
+25,&m\ge5\text{ or there is a large split},\\
+27,&m=3,\quad 3\le d_1,d_2,d_3\le4,\\
+29,&(d_1,\ldots,d_m)\text{ is a permutation of }(2,2,2,4),\\
+\text{no such witness},&\text{otherwise}.
+\end{cases}
+\]
+\end{theorem}
+\begin{theorem}[Two complete small-format laws]\label{small}
+The maximal negative count in $3\times3\times3$ is one at $r=26$ and zero otherwise. In $2\times2\times2\times4$ it is zero at $r<28$ and $32-r$ at $28\le r\le32$. All smaller nonnegative counts are attained.
+\end{theorem}
+
+\section{Coordinate ideals, peeling and finite reduction}
+Use the product-order projection criterion from the accompanying Schmidt-number hierarchy and border-rank-three manuscript. In detail, for an order ideal $I$ of the product of local index chains let $D(I)=\dim\overline{\pi_I(X_4)}$, an affine dimension. The criterion is existence of an ideal of cardinality $r+q$ with $D(I)\le r$. Necessity: the spectral-coordinate linear projection of the cone has closure avoiding an entire negative projective $q$-plane, so its affine dimension is at most $r$. The locus of row spaces with that dimension bound is closed by the polynomial Jacobian minors. Local triangular groups preserve the tensor cone, and Borel fixed point gives a torus-invariant coordinate row space in the orbit closure; triangular invariance makes its index set an order ideal. Conversely a generic $q$-plane avoids the projected projective cone if $D(I)\le r$; compactness supplies a small negative coefficient with positivity on the cone. This constructs a form on the coordinate support, zero elsewhere. Reducing negative counts by positive-semidefinite changes, or choosing smaller ideals, shows the stated monotonic realizability.
+
+Each nonzero local category is a vertex, and a coordinate of $I$ is a face of the corresponding simplicial complex $\mathcal K$ (including the empty face). No face has two vertices of the same physical factor. On the dense chart with leading factor coordinates nonzero the coordinate functions are
+\[
+ M_F=\sum_{\ell=1}^4 w_\ell\prod_{j\in F}x_{\ell j}.
+\]
+The variables are independent and $D$ is the generic Jacobian rank. Hence dimension depends on the abstract complex, not grouping into modes. If a vertex occurs in $t\le4$ faces, deleting it decreases both cardinality and dimension by exactly $t$. Indeed old rows do not involve its four latent variables and the new derivative block is the evaluation of $t$ distinct monomials at four generic points, multiplied by the weights. It has full row rank, as the monomials are linearly independent. We may peel until nonempty cores have incidence at least five at every vertex. This preserves the deficiency $R-D$, where $R$ is cardinality including the empty face.
+
+For $R\le26$ there are no faces of size at least five. Write $v,e,t,u$ for vertices, edges, triangles, tetrahedra. Graph degree at least three is necessary for incidence five, so $e\ge3v/2$. Then
+\[
+ 4v\le2e+3t+4u\le4(25-v)-2e\le100-7v.
+\]
+Consequently $v\le9$. At $v=9$ we need $e\ge14$, $e+t+u\le16$, so $u=0$ (a tetrahedron requires four triangles) and $2e+3t\le34<36$. Thus $v\le8$, uniformly over all ambient dimensions.
+
+\section{Exhaustive core certificate and analytic bounds}
+The exact C++ enumerator generates undirected graphs up to isomorphism by adjoining a vertex with every possible neighborhood and retaining the minimum adjacency encoding among permutations ordered by degree (within each degree class take all permutations). Induction gives every graph, with no reliance on a graph database. The graph counts for $v=2,\ldots,8$ are $2,4,11,34,156,1044,12346$. For each graph enumerate every triangle subcollection below the size cap, then every tetrahedron subcollection whose four triangles are present, and check the incidence condition. Some complexes related by graph automorphisms are counted repeatedly. Their rank certificates evaluate the four-component moment Jacobian, with $w_\ell=1$ but including the four weight columns, over the prime $1000003$ at fixed integer arguments generated by the supplied pseudorandom recurrence. A nonzero modular minor proves a nonzero characteristic-zero polynomial minor. The table is thus an exhaustive finite proof of lower bounds, not a sample of tensor dimensions.
+\[
+\begin{array}{r|rrrrrrr}
+ R&13&14&15&16&17&18&19\\\hline
+ \text{cores}&6&4&1&4&23&74&159\\
+ \text{deficient}&0&0&0&0&0&0&0\\[1mm]
+ R&20&21&22&23&24&25&26\\\hline
+ \text{cores}&265&409&674&1333&3032&7326&18026\\
+ \text{deficient}&0&0&0&0&0&98&82
+\end{array}
+\]
+All lower rows certify full rank. For the deficient rows the following independently verified abstract types exhaust the enumeration.
+\begin{lemma}\label{core}
+At $R=25$ every deficient core has dimension 24 and is either on five vertices with all ten edges, or is a join of two complexes each with five faces (including their empty face). The latter consists of one type each with six, seven and eight vertices. At $R=26$ there are 61 deficient presentations on five vertices with all ten edges, of dimension 24, and 21 other presentations of dimension 25. Of the latter, six are one-face extensions of the joins, and fifteen have the complete graph on six vertices and exactly four triple faces sharing one pair of vertices. All 24 one-face extensions on the existing vertices of the $R=25$ join presentations have dimension at least 25; all 299 such extensions of the dimension-25 cores at $R=26$ have dimension at least 26.
+\end{lemma}
+The attached independent Python type verifier compares every exceptional list under exhaustive vertex permutations and checks the join factorization or common pair, with actual counts. To certify the upper bounds analytically, a five-vertex core has only $4(5+1)=24$ parameters. The join moment matrix is $5\times5$ and rank at most four, so the determinant gives dimension at most 24; an additional coordinate increases dimension at most one.
+
+For the remaining six-vertex type, let $x_1,x_2$ be its distinguished pair. Normalize total mass on a dense open chart, subtract means, and use a basis of the three-dimensional weighted mean-zero space of four atoms with Gram metric the identity. The off-diagonal centered pair data are entries of a symmetric Gram matrix of rank at most three. The variety of symmetric rank-three $6\times6$ matrices has dimension 15, and its projection on the 15 off-diagonal entries is generically finite. To see this, at a generic rank-three matrix with kernel basis $A$ of size $6\times3$, the normal space is $\{ASA^T:S=S^T\}$. The differential of the projection is surjective precisely when the only normal with zero diagonal is zero. The six squared row forms of a generic $A$ span $\mathrm{Sym}_3$: for example use $e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3$, whose six evaluations have determinant of absolute value eight. Hence generic off-diagonal data have finitely many Gram completions. For a fixed generic completion the centered category vectors in $\C^3$ are fixed up to a common orthogonal change of basis. Let $z$ be the normalized centered latent vector with weighted second moment identity. Each of the four triple moments, after subtracting known lower moments, equals the corresponding category form applied to the single vector
+\[
+ \mathbb E[(x_1\cdot z)(x_2\cdot z)z]\in\C^3.
+\]
+Their dimension contribution is at most three. Adding mass, means and pair entries gives $1+6+15+3=25$. This and the other upper arguments establish all exceptional dimensions; repeated modular deficiency was not used as an upper bound.
+\section{First two rows}
+Every complex of size at most 24 is full-dimensional by peeling and the census. Thus if $r<24$, a deficient ideal of cardinality $r+q$ would contain a downclosed subset of cardinality $r+1$ of dimension at most $r$, impossible. At $r=24$ the same argument finds a deficient 25-face ideal, necessarily a core. Its five-vertex type requires five distinct physical modes, because all ten pairs occur. Its join type requires a large split: every cross pair occurs, hence each physical mode can occur only on one side; each side has five different coordinate monomials. Conversely five modes give a five-qubit subcube with dimension at most 24, and any large split has a five-coordinate order ideal on each side. Its join has rank at most 24. These provide the needed size-25 ideal. The join cannot extend while retaining dimension at most 24, by the one-face checks and the independent dimension increment of a new singleton. For the five-vertex type extending outside the five vertices likewise increases dimension. On these five vertices the full cube has 32 faces and dimension 24, and all intermediate size ideals exist. This proves the first row.
+
+At $r=25$ a 26-face deficient ideal is necessary. If no vertex can peel, Lemma~\ref{core} applies. A new vertex or a one-face extension of a dimension-25 core increases the dimension to at least 26; such cores cannot support more than 26 faces. The five-vertex deficient cores have rank 24. If a vertex peels from the 26-face ideal, it must have incidence exactly one, since no smaller than 25 deficient complex exists. The remaining 25-face core is a join or the five-vertex type. A join with an isolated vertex cannot extend while retaining rank at most 25: an extension on the old core has rank at least 25 plus the independent singleton; an edge incident to the new vertex gives increment two by peeling, and another singleton also gives increment two. Any extension not involving a new vertex on the old join alone was already checked. For the five-vertex case, a larger complex may contain at most one extra isolated vertex, since the 25-face subcore with two new singletons, or with a new singleton and an incident edge, has rank at least 26. The same argument applies when the initial 26-face core is on five vertices. Thus at most 33 faces are possible, and only a five-mode ambient can realize more than 26 at dimension at most 25. To attain 33, take the full 32-face five-qubit subcube and one additional isolated category, which exists in any such ambient other than exactly five qubits. On exactly five qubits use the full cube and positive padding to $r=25$. A large split realizes one negative by positive padding whenever $N\ge26$. A rank-25 core with all six pair vertices requires six distinct modes, so no additional small-mode case arises. These arguments give exactly the second row.
+\section{All other formats and the minimum total rank}
+Suppose that there are fewer than five active factors and no large split. For at most two factors the smaller matrix dimension is at most four, so $X_4=V$. For three ordered dimensions $a\le b\le c$, if $c\ge5$ the absence of a large split forces $a=b=2$, where expansion in four basis products gives $X_4=V$. If $c\le4$ and $a=2$, embed in $2\times c\times c$; a generic matrix pencil with first slice invertible and simple relative spectrum is simultaneously diagonalizable by left and right changes, and is a sum of at most $c\le4$ products. Its closure fills the ambient. The remaining three-factor boxes are $(3,3,3),(3,3,4),(3,4,4),(4,4,4)$. For four factors, two dimensions at least three would give a large split; one dimension at least five also gives one. The only remaining boxes are $(2,2,2,d)$, $d=2,3,4$.
+
+In the four three-factor boxes the attached exhaustive order-ideal rank checks show full dimension for every ideal of size at most 26. In $(2,2,2,4)$ they show full dimension through every size at most 28. Sizes at most 24 already follow from the global core result. The certificate enumerates ideals by the immediate predecessor condition in a linear extension of the product order, and a separate recursive height-table enumeration verifies the counts through the listed caps:
+\[
+\begin{array}{c|r|r|r}
+ \text{format}&\text{cap}&\text{ideals incl. empty}&\text{rank checks at size}\ge25\\\hline
+ (2,2,2,3)&24&887&0\\
+ (2,2,2,4)&29&3484&133\\
+ (3,3,3)&27&980&5\\
+ (3,3,4)&27&3946&327\\
+ (3,4,4)&27&17222&4145\\
+ (4,4,4)&27&67519&26213
+\end{array}
+\]
+The minimum deficient ideals in the last four rows have size 27 and contain the full three-qutrit box up to reindexing; the size-29 deficits in $(2,2,2,4)$ have dimension 28. For the minimality assertion only full ranks below the caps are needed.
+
+For an algebraic upper bound on the three-qutrit secant, use Strassen's classical skew block flattening
+\[
+ K(T)=\begin{pmatrix}0&C&-B\\-C&0&A\\B&-A&0\end{pmatrix},
+\]
+where $A,B,C$ are the three slices. A product contributes rank at most two, so $\det K=0$ on $X_4$. It is nonzero for $A=I_3$, $B=\operatorname{diag}(0,1,2)$, and $C$ the cyclic permutation matrix, where it has absolute value two. Thus the 27-coordinate box has dimension at most 26, and embeds as an order ideal in every remaining three-factor format. For $(2,2,2,4)$ the parameter bound is $4(1+1+1+1+3)=28$, so every size-29 ideal has smaller image dimension. The full $(2,2,2,d)$ for $d=2,3$ has size at most 24, full dimension by the global result. The ideal criterion proves Theorem~\ref{main} for all formats and Theorem~\ref{small} follows from the exact dimensions of the full three-qutrit and $(2,2,2,4)$ projections and dominance of every smaller ideal below their respective minima.
+
+\section{Explicit rational witnesses and reproducibility}
+For a large split choose a $5\times5$ coordinate support and the normalized maximally entangled vector $b$. The form $I-(5/4)bb^*$ on that support, zero elsewhere, is nonnegative on tensors of bipartite rank at most four, because their squared overlap is at most $4/5$. Its inertia on that support is one negative and 24 positives. This is the standard Schmidt overlap construction.
+
+For the three-qutrit example let $w$ be the three slices specified above. Its squared norm is 11 and $|\det K(w)|=2$. On the unit ball the determinant polynomial is Lipschitz with constant $L=9\cdot9!$, by telescoping each of the $9!$ monomials of degree nine, since each linear entry has magnitude at most one. With $b=w/\sqrt{11}$ its value has absolute value at least $2/11^5$. For any unit $x\in X_4$, align its phase with $b$, then $\|x-b\|\ge\delta=2/(11^5L)$. Consequently $|\langle x,b\rangle|^2\le1-\eta$, where $\eta=\delta^2/2$. The rational witness $I-(1+\eta)ww^*/11$ has 26 positives and one negative, since $(1+\eta)(1-\eta)\le1$. The verifier evaluates the determinant, squared norm and rational $\eta=1/138327312896332187443200$ exactly. Zero padding gives the same signature in larger three-factor boxes.
+
+The complete source and logs are included. Run \texttt{sh reproduce.sh} with a C++17 compiler and Python 3. All 31,336 core ranks through size 26, 30,823 box-minimum rank checks, 323 one-face extension ranks, and independent exact type/height classifications are reproduced, with analytic upper bounds in the text. The code searches with deterministic finite-field evaluations; the certificates are nonzero minors, not probabilities. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{LJ} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, \emph{Quantum} 6 (2022), 760, \url{https://arxiv.org/abs/2010.02876}.
+\bibitem{LM} J. M. Landsberg and L. Manivel, Generalizations of Strassen's equations for secant varieties of Segre varieties, \emph{Comm. Algebra} 36 (2008), 405--422, \url{https://arxiv.org/abs/math/0601097}.
+\bibitem{La} J. M. Landsberg, \emph{Tensors: Geometry and Applications}, AMS, 2012.
+\bibitem{W} X. Wang, Complete inertia classification of entanglement witnesses, accompanying hierarchy and level-three supplements, JustSomePaper (2026--2027).
+\end{thebibliography}
+\end{document}

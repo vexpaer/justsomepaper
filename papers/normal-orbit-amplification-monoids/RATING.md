@@ -1,0 +1,15 @@
+# O.W.L. v1.3 assessment, 2027-01-01
+
+**Provisional O/90** (internal proof, scope and targeted priority review; no external endorsement).
+
+| Axis | Points | Evidence |
+| --- | ---: | --- |
+| Difficulty | 23 | Several specialist obstacles: analytic exact equalization with rank deficiency, relative trace estimates, global dimension-free coercivity and UHF recovery without norm-compactness. |
+| Originality | 24 | Universal if-and-only-if classification of additive attainment patterns, not merely a fresh example or finite range; exact UHF attainment as corollary. |
+| Importance | 18 | Characterizes the full set of attainable amplification counts of normal orbit distances and relates it to C*-algebra supernatural divisibility; directly addresses a residual named in the recent general counterexample. |
+| Reach | 15 | Arbitrary additive monoids (finite gaps and nontrivial gcd), arbitrary multiplicity with one pair, finite-dimensional numerical matrix analysis to infinite UHF operator algebra; reusable relative trace/interpolation and deformed-certificate mechanism. |
+| History / attention | 5 | Parent explicitly posed in JFA 2021, independent 2025 investigation, 2026 reference/finite-counterexample work. Exact residual is recent, so no transfer of full history or claimed longstanding monoid conjecture. |
+| Method innovation | 5 | Dimension-uniform global perturbation of a positive trace certificate with relative errors and nearest deformed model; analytic and arithmetic certificates. |
+| Total | 90 | |
+
+O gate: problem significance derives from the stronger complete universal classification rather than merely SP-09 catalog status. Breakthrough is the removal of dependence on a finite repetition horizon, with exact minimum attainment patterns and UHF characterization, beyond Esa's finite-range theorem. The new dimension-free proof framework works over fixed finite spectra and lifts the attainment argument to a C*-algebra via a contracting retraction. Internal audit found no unresolved proof step; targeted priority provisional. Do not claim the earlier normal counterexample, simple/Gaussian-integer spectrum, general minimal size, Lean, external acceptance, or exhaustive priority.

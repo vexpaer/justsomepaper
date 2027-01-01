@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 4,
+    "O": 5,
     "E": 37,
     "A": 45,
     "P": 171,
@@ -27,6 +27,48 @@
     "Pending": 13
   },
   "projects": {
+    "papers/normal-orbit-amplification-monoids": {
+      "grade": "O",
+      "assessment": "provisional",
+      "total": 90,
+      "dimensions": {
+        "difficulty": 23,
+        "originality": 24,
+        "importance": 18,
+        "reach": 15,
+        "history_attention": 5,
+        "method_innovation": 5
+      },
+      "basis": "Complete realization of every additive submonoid as the exact threshold/minimum-attainment pattern of one fixed normal diagonal pair. Answers the infinite alternation residual in Esa (2026) at order 18, general dimension 9 sum of generators, strict quantitative nonmember gap, and exact UHF supernatural-divisibility criterion. Original finite-normal amplification counterexample and reference certificate credited to Esa; earlier MZ/MSZ and spectral-splitting sources credited. New relative trace interpolation, tangent label equalization and global dimension-free deformed trace certificate. Exact finite identity/combinatorial replay, internal second derivation, no Lean/external review; provisional O/90.",
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": "provisional pass, conditional on validity and priority"
+      },
+      "evidence": [
+        "https://doi.org/10.1016/j.jfa.2020.108778",
+        "https://arxiv.org/abs/2508.13834",
+        "https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69",
+        "papers/normal-orbit-amplification-monoids/paper.pdf",
+        "papers/normal-orbit-amplification-monoids/paper.tex",
+        "papers/normal-orbit-amplification-monoids/AUDIT.md",
+        "papers/normal-orbit-amplification-monoids/PRIORITY.md",
+        "papers/normal-orbit-amplification-monoids/RATING.md",
+        "papers/normal-orbit-amplification-monoids/trace_quotient.py",
+        "papers/normal-orbit-amplification-monoids/monoid_tangent.py",
+        "papers/normal-orbit-amplification-monoids/verification.log",
+        "papers/normal-orbit-amplification-monoids/SHA256SUMS"
+      ],
+      "assessment_date": "2027-01-01",
+      "assessment_scope": "Exact all-positive amplification count classification for arbitrary additive submonoids; fixed diagonal normal pairs, one fixed threshold; UHF exact attainment, not strict infimum gap or minimal order.",
+      "review": {
+        "type": "internal_scope_proof_and_evidence_review",
+        "problem_significance": "Complete classification of normal unitary-orbit amplification attainment patterns and operator-algebraic consequence.",
+        "breakthrough_significance": "Resolves fixed-pair infinite alternation and gives universal monoid patterns, not previously established finite ranges.",
+        "independent_impact": "Relative trace interpolation, dimension-free global certificate deformation and contraction retraction in UHF; scores 23/24/18/15/5/5.",
+        "priority_status": "Provisional targeted search; original parent counterexample credited."
+      }
+    },
     "papers/entanglement-witness-inertia-classification": {
       "grade": "O",
       "assessment": "provisional",

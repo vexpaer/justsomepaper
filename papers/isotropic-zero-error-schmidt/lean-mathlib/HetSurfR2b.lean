@@ -280,19 +280,36 @@ theorem cert_2_2_2 :
 
 theorem all_sorted_R2 (a0 a1 a2 : Fin 3) (h01 : a0 ≤ a1) (h12 : a1 ≤ a2) :
     HasGramFactorMix (bTarget ((934204 : ℝ) / 1250000) ((625 : ℝ) / 1250000) (fn3 a0 a1 a2)) := by
-  fin_cases a0 <;> fin_cases a1 <;> fin_cases a2
-  all_goals first
-    | exact absurd h01 (by decide)
-    | exact absurd h12 (by decide)
-    | exact cert_0_0_0
-    | exact cert_0_0_1
-    | exact cert_0_0_2
-    | exact cert_0_1_1
-    | exact cert_0_1_2
-    | exact cert_0_2_2
-    | exact cert_1_1_1
-    | exact cert_1_1_2
-    | exact cert_1_2_2
-    | exact cert_2_2_2
+  fin_cases a0
+  · fin_cases a1
+    · fin_cases a2
+      · exact cert_0_0_0
+      · exact cert_0_0_1
+      · exact cert_0_0_2
+    · fin_cases a2
+      · exact absurd h12 (by decide)
+      · exact cert_0_1_1
+      · exact cert_0_1_2
+    · fin_cases a2
+      · exact absurd h12 (by decide)
+      · exact absurd h12 (by decide)
+      · exact cert_0_2_2
+  · fin_cases a1
+    · exact absurd h01 (by decide)
+    · fin_cases a2
+      · exact absurd h12 (by decide)
+      · exact cert_1_1_1
+      · exact cert_1_1_2
+    · fin_cases a2
+      · exact absurd h12 (by decide)
+      · exact absurd h12 (by decide)
+      · exact cert_1_2_2
+  · fin_cases a1
+    · exact absurd h01 (by decide)
+    · exact absurd h01 (by decide)
+    · fin_cases a2
+      · exact absurd h12 (by decide)
+      · exact absurd h12 (by decide)
+      · exact cert_2_2_2
 
 end IsotropicZeroErrorSchmidt.HetSurfR2b

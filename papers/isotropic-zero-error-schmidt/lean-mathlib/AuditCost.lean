@@ -70,6 +70,8 @@ import ExactFiveSixCore
 import ExactFiveSixN5
 import ExactFiveSixN6
 import FourCopySharper
+import HetSurfCore
+import FourCopyHetSurfaces
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -700,3 +702,13 @@ import FourCopySharper
 #print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.thm1_rank_five_exact_five_six
 #print axioms IsotropicZeroErrorSchmidt.FourCopySharper.f45_upper_pow
 #print axioms IsotropicZeroErrorSchmidt.FourCopySharper.thm1_rank_five_four_copy_sharper
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.scaledM_approx
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.gramFactor_point_exists_weights
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.bTargetNum_div_eq
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.bernstein_surface_isSchmidtNumberLe_five
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.prodIsoState_depolarize_site
+#print axioms IsotropicZeroErrorSchmidt.HetSurfCore.hetSurface_region_theorem
+#print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm_het_surface_row0
+#print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm_het_surface_row1
+#print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm_het_surface_row2
+#print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm1_rank_five_four_copy_heterogeneous_surfaces

@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Exclusion of Spectral Sets of Cardinality 95 in $\mathbb F_{19}^3$}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the absence of spectral sets of size $5\cdot19$ in prime three-space over $\mathbb F_{19}$ by weighted polar incidence, exact slice-profile and planar direction caps, and a finite pencil-energy ledger. The short-pencil obstruction applies independently of global moment degree and forces every full normal to be coupled. The result excludes a single multiplier.
+\end{abstract}
+\begin{theorem}
+There is no spectral pair $(X,Y)$ of size 95 in $\mathbb F_{19}^3\times(\mathbb F_{19}^3)^*$.
+\end{theorem}
+\section{Reduction}
+Take $p=19,k=5,N=95,H=k(p-k)/2=35,W=178/7$. In the two dual projective planes let $z_X(u)=\sum_t(n_t(u)-5)^2/38$, $B_X=\{u:z_X(u)>0\}$ and $Z_X=B_X^c$. For ordered nonzero chord counts $c_X(v)$, orthogonality gives $c_X(v)=0$ for $v\in B_Y$. The Peng--Wu framework \cite{PW} yields blocking sets, line cap five, and the identities
+\[
+ \sum_{u\in K_v} z_X(u)= H+c_X(v)/2,\qquad
+ \sum_{u\in B_X}z_X(u)=WH.
+\]
+For $V_X(v)=\sum_{u\in K_v}z_X(u)^2$ and $U_X=\sum_{v\in B_Y}z_Y(v)V_X(v)/H$ the summed squared chord count is
+\[
+ 4pU_X+\frac{33820^2-381\cdot1330^2-2p\cdot1330\cdot8930}{p^2}.
+\]
+Its reciprocal times $8930^2$, rounded up, bounds $|Z_Y|$ below. The previous high-moment exclusion \cite{previous} bounds the possible global minimal moment degree by $7\le d_X,d_Y\le12$; the parabolic rigidity result \cite{rigidity} excludes full normals for $d\ge11$. A full normal has $z=35$ and every nonempty affine slice has 19 points. The exact two-full-normal grid check with two five-subsets and Lagrange numerator degree at most one yields no balanced slope, contradiction to blocking. Thus each side has at most one full normal.
+\section{Unconditional short-pencil exclusion}
+Suppose $v\in B_Y$ has no full normal in its opposite pencil and unbalanced length $L\le7$. The $20-L$ balanced directions force every moment polynomial through degree $19-L$ to vanish identically on $K_v$ by the binary homogeneous root bound. Each slice polynomial has degree at most $L-2\le5$. Squaring it gives degree less than 18 and hence zero field sum; parity of integer squared slice counts gives $38\mid e_X(u)$, with $e_X=38z_X$. Thus every participating $z_X$ is a positive integer and the pencil sum is 35. The prior exact grade-at-most-four and length-seven grade-five exclusions at \cite{previous} apply independently of global degree. Hence every non-full injective pencil has length at least eight.
+ 
+Now suppose a full normal is not coupled to a full normal of the opposite side. Its injective opposite pencil has at least eight unbalanced directions, leaving at most twelve balanced directions for every chord of a full slice. The exact affine-plane direction cap with line cap five and twelve allowed directions is 13, whereas the nonempty full slice has 19 points. Contradiction. Therefore either both sides have no full normal or both have coupled full normals.
+\section{Finite energy envelopes and dual comparison}
+The exact planar direction caps for allowed-direction counts 7--12 are $7,10,10,11,13,13$. Ordinary slices satisfy the appropriate opposite-side cap by B\'ezout. Exact univariate scans give integer profile bounds for $d\ge10$, including residue-zero lifts to 19. At $d\le9$ do not assume integral $z$; use exact rational energy bounds. Independent finite pencil checks give the ordinary envelopes for degree 12 (205), degree 11/minimum length 9/cap 13 (237), degree 10/minimum length 10/cap 11 (231) and the degree-nine minimum-length rational bound $393340/1444$. The individual exceptional-point excesses are obtained by the exact certificate and Gale--Ryser majorization of the injective planar projection; all numerical bounds, longer-length relaxations and short-pencil energies are recorded in the companion proof note.
+ 
+On a coupled full pair, the moment polynomial vanishes to multiplicity at least $d-k+1$ at the full point by reducing in the full coordinate modulo its degree-$k$ support polynomial. Hence at most four off-point factor lines remain. Full-pencil contribution to $U_X$ is $f_X H^2$ and uses total weight $f_X$. The remaining ordinary pencil contribution is bounded by a convex energy envelope; short-line and opposite cap exceptions contribute only the explicitly bounded excess, since a factor pole has total incidence weight one. The exact incidence identity is
+\[
+ |B_Y|=\sum_{u\in B_X}\frac{z_X(u)}H |K_u\cap B_Y|.
+\]
+Subtracting maximal nonnegative deficits from $(20-d_Y)W$ gives a lower bound (not equality after taking positive parts). In each symmetric diagonal case with long-pencil tradeoff, exchange the two sets so $|B_X|\le|B_Y|$, use the larger allowed off-point factor count, and compute an identical conservative baseline $B_0$ for both sides. The weight of long pencils of $X$ is then at most $|B_X|-B_0\le |B_Y|-B_0$. The old asymmetric comparison is unnecessary by the preceding full-normal obstruction.
+ 
+For a full normal, the subset of balanced chords in its polar line has total chord count 1710. If it has $n$ directions, Cauchy--Schwarz split into this subset and its complement gives
+\[
+ |Z_Y|\ge n+\left\lceil
+ \frac{(8930-1710)^2}{S_{c^2}(U_X)-1710^2/n}
+ \right\rceil
+\]
+for every feasible $n$ with positive denominator, where $S_{c^2}$ is the chord second-moment bound. In the coupled case $n\le19$; the previous proof closes the off-point factor-count cases by chord coverage. The companion end-to-end calculation verifies each remaining degree pair and both sides of the split/ordinary inequalities. Every one of the 21 unordered pairs in $[7,12]^2$ is eliminated, including the final symmetric gaps $-1,-10,-1,-3,-2,-11,-2$ listed in the replay. Combined with the known degree restrictions this excludes all 153 unordered pairs.
+\section*{Scope and provenance}
+The exact finite proof is reproduced by the accompanying C++17 and rational-arithmetic verifiers; the full proof note includes the corrected incidence orientation and exception accounting. Only size 95 is excluded. No complement-to-size-266 implication, full finite-field conjecture, Lean formalization or external peer review is claimed. AI assistance was used in derivation, enumeration, independent audit, and drafting.
+\begin{thebibliography}{9}
+\bibitem{PW} Q. Peng and P. Wu, Fuglede's conjecture in $\mathbb F_{17}^3$ and polar bounds for chord cones over prime fields, \href{https://hexagonmath.org/pdf/2612.01266v1}{Hexagon 2612.01266v1}.
+\bibitem{previous} X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/7f0f0763707d3cd26d3cf636d3cacad36e07bdf2/papers/fuglede-f19-intermediate-multipliers/k5-high-moment-exclusion}{High-moment and short-pencil exclusion}, pinned source.
+\bibitem{rigidity} X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/b87bafca01470b835b7ee0d546d0c1d585a59313/papers/fuglede-f19-intermediate-multipliers/full-layer-parabolic-rigidity}{Full-layer parabolic rigidity}, pinned source.
+\end{thebibliography}
+\end{document}

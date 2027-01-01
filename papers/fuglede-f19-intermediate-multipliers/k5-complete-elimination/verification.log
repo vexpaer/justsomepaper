@@ -1,0 +1,14 @@
+=== k = 5 (N = 95) AT p = 19: AUDIT-HARDENED v2 END-TO-END VERIFICATION ===
+[STEP 1 PASS] Two full normals at d >= 7: max_balanced_slopes = 0 => f_X, f_Y <= 1.
+[STEP 2 PASS] Exact h = 5 planar caps verified live: {7: 7, 8: 10, 9: 10, 10: 11, 11: 13, 12: 13}
+[STEP 3 PASS] m_min(12,11,10) = (3, 2, 1); exact z_poly_cap verified live.
+[STEP 4 PASS] Live pencil envelopes: Vo(12,L=8)<=205, Vo(11,L=9)<=237, Vo(10,L=10)<=231 (t=1<=297, exc_pt=71.0), Vo(9,L=11)<=272.396 (e_max_cap13=640, exc_pt=155.839).
+[STEP 5 PASS] ALL 21 unordered degree pairs in [7..12]^2 COMPLETELY ELIMINATED (zero d <= 9 integrality):
+  - (11,11)(0,0,0): max_gap = -1 < 0
+  - (10,10)(0,0,0): max_gap = -10 < 0
+  - (10,10)(1,1,1): max_gap = -1 < 0
+  - (9,9)(0,0,0): max_gap = -3 < 0
+  - (9,9)(1,1,1): max_gap = -2 < 0
+  - (8,8)(0,0,0): max_gap = -11 < 0
+  - (8,8)(1,1,1): max_gap = -2 < 0
+[ALL PASS] 153 / 153 UNORDERED DEGREE PAIRS (2 <= d_X, d_Y <= 18) FOR k = 5 IN F_19^3 COMPLETELY ELIMINATED!

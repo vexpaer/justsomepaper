@@ -121,3 +121,8 @@ Replay: `python3 verify.py` (Python standard library; 147,251 exact checks). The
 ## Rank sixteen: dominance through 138 (January 2, 2027)
 
 [Supplement PDF](multipartite-border-rank-sixteen-minimum/through-138/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/through-138/AUDIT.md). January 2, 2027: Rank sixteen dominance through 138 (all 55 residual tuples in sizes137–138), improving minimum interval to 139≤R16≤145 and requiring at least 138 positive eigenvalues. Multi-row infinity lifting, two-point 104-column mixed jet certificate, and separated-factor obstruction at the sole nine-vertex tuple (246,428 exact cases); 74 link runs and two mixed runs, 63,799,519 certified branches and 15,650 independent reverse elimination comparisons. Exact minimum, full rank-sixteen envelope, Lean and external review remain open. Six-axis O/92 provisional retained.
+
+
+## Rank sixteen: dominance through 139 (January 2, 2027)
+
+[Supplement PDF](multipartite-border-rank-sixteen-minimum/through-139/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/through-139/AUDIT.md). January 2, 2027: Universal border-rank-sixteen dominance through size139, tightening the minimum non-PSD witness rank to 140≤R16≤145, requiring at least 139 positives. Closes 51 further residual tuples including five higher-vertex cases. Rational-pencil separation, sixteen-point partial columns and mixed tangent charts; 2,398,819 exact separated-factor cases, 36 link +14 partial +8 mixed runs, 42,586,516 certified branches, 10,442 independent rank comparisons and two opposite-prime rescues. Exact R16, full envelope, Lean and external review remain open. Six-axis provisional O/92 unchanged.

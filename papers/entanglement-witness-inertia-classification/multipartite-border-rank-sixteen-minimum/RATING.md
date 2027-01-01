@@ -3,3 +3,6 @@ Difficulty 21, originality 25, importance 18, reach 15, history/attention 8, met
 
 
 January 2: through-138 supplement adds two to the universal lower bound; six-axis review retains parent O/92, no separate entry.
+
+
+January 2: through-139 rational-pencil and partial-jet supplement strengthens the minimum further; parent six-axis provisional O/92 unchanged.

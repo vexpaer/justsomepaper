@@ -1,0 +1,17 @@
+7 122 6 15 0 85680 all excluded
+7 115 6 14 1 147840 all excluded
+7 108 6 13 2 190260 all excluded
+7 101 6 12 3 214032 all excluded
+7 94 6 11 4 222300 all excluded
+7 87 6 10 5 217008 all excluded
+8 112 5 13 2 222705 all excluded
+8 107 5 12 3 246428 all excluded
+9 107 5 12 3 293748 all excluded
+8 106 5 12 3 246428 all excluded
+8 97 6 11 4 312390 all excluded
+total exact separated-factor tests: 2398819
+higher-vertex rank 8 112 27 13 108
+higher-vertex rank 8 107 32 12 102
+higher-vertex rank 9 107 32 12 102
+higher-vertex rank 8 106 33 12 101
+higher-vertex rank 8 97 42 11 91

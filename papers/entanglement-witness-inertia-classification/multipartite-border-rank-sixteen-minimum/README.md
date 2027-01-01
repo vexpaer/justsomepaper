@@ -4,3 +4,6 @@ Ximing Wang — South China University of Technology. Improves the unrestricted 
 
 
 **Latest improvement:** [Dominance through 138](through-138/paper.pdf) proves 139≤R16≤145, requiring at least 138 positives; [audit](through-138/AUDIT.md). Original through-136 certificate retained.
+
+
+**Latest:** [Dominance through 139](through-139/paper.pdf), 140≤R16≤145; [audit](through-139/AUDIT.md). Through-138 archive retained.

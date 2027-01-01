@@ -1,0 +1,3 @@
+# Priority and scope
+
+New result is dominance through 139 coordinates at rank sixteen and the rational-pencil gradient separation argument, extending the pinned [through-138 work](https://github.com/vexpaer/justsomepaper/tree/95e7dc5904d7504097ccea64630e7e711a860562/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum/through-138). Earlier Borel reduction, partial jets, 15-level envelopes, and infinity/zero lifts are dependencies. Targeted public searches for this fixed rank-sixteen projected Segre dominance and witness minimum rank 140 did not locate a matching result. This is provisional, not an exhaustive first-publication certification. No general minimum exact value, Lean or external review.

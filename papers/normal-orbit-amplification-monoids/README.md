@@ -15,4 +15,7 @@ The [order-nine supplement](order-nine/paper.pdf) reduces the fixed-pair infinit
 ## Reproduction
 Run `python trace_quotient.py` and `python monoid_tangent.py` with Python 3. Both are exact integer/rational checks of the new finite identities and constructions, not a substitute for the analytic proof. See [verification.log](verification.log) and [SHA256SUMS](SHA256SUMS). Build the TeX twice using standard LaTeX with amsmath, amsthm and hyperref. The prior exact rigidity and Gram input is available in the pinned source linked in the paper; this project does not redistribute that archive.
 
-Mathematical proof internally reviewed, priority provisional. No Lean or external peer-review claim.
+Mathematical proof internally reviewed, priority provisional. No external peer-review claim.
+
+## Scoped Lean verification
+The [Lean 4.36.0 development](lean/) covers the additive-monoid algebra, cyclic trace identities, finite order-nine/order-twelve matching certificates, the general integer matching model and 3-by-3 reference-matrix identities. The exact source snapshot [d869c483](https://github.com/vexpaer/justsomepaper/commit/d869c483d0cb3db76e24a7c41d91ba92d73dacfa) passed [branch CI run 53196545434](https://github.com/vexpaer/justsomepaper/actions/runs/53196545434), auditing 51 named theorems with only standard axioms, no banned tokens or audit-output warnings; build emitted module-system migration warnings. These results do not formalize the full analytic deformation, global unitary-orbit coercivity, infinite alternating-distance theorem or UHF operator-algebra attainment theorem. Main CI after integration is pending; no whole-paper verification claim.

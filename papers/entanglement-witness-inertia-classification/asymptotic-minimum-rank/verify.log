@@ -1,0 +1,10 @@
+Small downsets: 167 exact incidence checks; 15030 exact covering inequalities.
+k=2^128: certificate excludes every deficient ideal of size <=2*k
+k=2^256: certificate excludes every deficient ideal of size <=2*k
+k=2^512: certificate excludes every deficient ideal of size <=3*k
+k=2^1024: certificate excludes every deficient ideal of size <=5*k
+k=2^2048: certificate excludes every deficient ideal of size <=8*k
+k=2^4096: certificate excludes every deficient ideal of size <=12*k
+k=2^8192: certificate excludes every deficient ideal of size <=20*k
+k=2^16384: certificate excludes every deficient ideal of size <=33*k
+PASS

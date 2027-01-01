@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Superlinear lower bounds for multipartite border-rank witness rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\title{A superlinear lower bound for the minimum rank of multipartite border-rank witnesses}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\emergencystretch=2em
+\begin{document}\maketitle
+\begin{abstract}
+For all tensor formats simultaneously, we prove a superlinear lower bound on the total rank of a non-positive-semidefinite Hermitian form nonnegative on tensors of border rank at most $k$. If $R_k$ denotes the unrestricted-format minimum, then
+\[
+\liminf_{k\to\infty}\frac{R_k(\ln\ln k)^2}{k\ln k}\ge\frac12.
+\]
+Combined with the previous $O(k\log k)$ upper construction, this confines the minimum to within two iterated logarithms. The proof combines the order-ideal characterization, generic low-incidence peeling, a downward-family incidence bound, and a probabilistic covering by coordinate-product tangent spaces. No generic secant nondefectivity assumption or computation of large tensor formats is needed.
+\end{abstract}
+
+\section{Reduction and notation}
+For a finite product space $V=\bigotimes_{i=1}^m\C^{d_i}$, let $X_k$ be the affine algebraic cone of border rank at most $k$, the closure of sums of $k$ decomposable tensors. A level-$k$ witness is a Hermitian form nonnegative on $X_k$. Let $R_k$ be the minimum total matrix rank of a non-PSD level-$k$ witness, over all finite tensor formats (factors of dimension one may be discarded).
+
+An order ideal $I$ in the product coordinate grid corresponds to a downward-closed family of subsets of category vertices, with at most one vertex from each physical mode in a face. Write $D_k(I)$ for the affine dimension of the projected cone. The earlier general extremal-projection and inertia theorem \cite{hierarchy} states that an inertia $(q,z,r)$ exists if and only if there is an order ideal of size $r+q$ whose projected dimension is at most $r$. It follows that $R_k$ is exactly the least size of a deficient order ideal, that is, one with $D_k(I)<|I|$. For one direction, a non-PSD witness has $q\ge1$; for the other, a deficient ideal of size $R$ supplies inertia with $r=R-1,q=1$.
+
+The previous low-incidence method \cite{rankfive} will be used with arbitrary $k$. We recall why it applies. In the product chart on the cone the coordinate functions are
+\[
+ M_F=\sum_{\ell=1}^k w_\ell\prod_{j\in F}x_{\ell j}
+ \qquad(F\in I).
+\]
+If $t\le k$ faces contain a vertex $v$, their $t$ derivatives with respect to the $k$ variables $x_{\ell v}$ have full row rank at generic parameters: they are evaluations of $t$ distinct monomials in the other coordinates at $k$ independently variable points, times the nonzero weights. Distinct monomials are linearly independent polynomial functions, so one can choose $t$ evaluation points yielding an invertible matrix by successive evaluation (otherwise the evaluation vectors would span a proper subspace). The rows not containing $v$ are identically zero in these columns. Combining their generic full-rank minor with this block gives
+\[
+ D_k(I)=D_k(I\setminus v)+t.
+\]
+The opposite inequality follows because only $t$ rows were added. Thus peeling vertices of incidence at most $k$ preserves deficiency. A minimal deficient ideal is a nonempty core in which every vertex lies in at least $k+1$ faces; the family containing only the empty face is not deficient.
+
+\section{Coordinate tangent covering}
+\begin{lemma}[Incidence bound]\label{incidence}
+A nonempty downward-closed family $I$ of $R$ faces satisfies
+\[
+ \sum_{F\in I}|F|\le\tfrac12 R\log_2 R.
+\]
+If $I$ is a deficient core at level $k$ with $v$ vertices then
+$v(k+1)\le R\log_2 R/2$.
+\end{lemma}
+\begin{proof}
+Induct on the number of vertices. Split at one vertex into families of sizes $A,B$ not containing and containing it (remove it in the second family); downward closure gives $B\le A$. Apply the induction hypothesis in each family. The upper bound for the sum is
+$(A\log_2 A+B\log_2 B)/2+B$, interpreting $0\log_2 0=0$. The comparison with $(A+B)\log_2(A+B)/2$ is exactly $H_2(B/(A+B))\ge 2B/(A+B)$, where $H_2$ is binary entropy. This holds by concavity between zero and one half. The last claim counts incidences twice and uses the core property.
+\end{proof}
+
+\begin{lemma}[Tangent covering]\label{cover}
+Suppose $I$ can be covered by the closed radius-one Hamming neighborhoods of at most $k$ faces of $I$, where addition or deletion of one category vertex is an allowed step. Then $D_k(I)=|I|$.
+\end{lemma}
+\begin{proof}
+For each chosen face $G$, take the corresponding coordinate product tensor. The differential of the product tensor map at this product point contains its own coordinate axis and all axes obtained by changing one physical factor; in particular it includes the axes of faces obtained by removing or adding a single category, when those coordinates belong to $I$. The differential of the sum of the chosen product maps is the sum of these tangent spaces. Padding to $k$ inputs if necessary, its projection onto $I$ is surjective by the covering hypothesis. A polynomial map with full-row-rank derivative at any point is dominant onto its coordinate target over $\C$ (equivalently, use the local submersion theorem). Its image is in $\pi_I(X_k)$. This proves full affine dimension. The argument uses product points themselves, not a claim of generic nondefectivity.
+\end{proof}
+
+\begin{theorem}[Finite covering certificate]\label{finite}
+For a deficient core with $R$ faces and $v$ vertices, every integer $t\ge1$ and real $u\in[0,1]$ satisfy
+\[
+ k<\sum_{i=0}^{t-1}\binom vi+R\bigl(u+(1-u)^{t+1}\bigr).
+\]
+In particular the first term can be bounded by $(v+1)^t$, and $v\le R\log_2 R/(2(k+1))$.
+\end{theorem}
+\begin{proof}
+Include all faces of size below $t$ as centers. Independently select each face of $I$ with probability $u$. A face of size at least $t$ is covered if itself or any immediate subface was selected. All of these at least $t+1$ distinct faces belong to $I$. Thus the probability this face is uncovered is at most $(1-u)^{t+1}$; add every uncovered high face as its own center. Expected number of centers, counting duplicates as an upper bound, is at most the displayed right-hand side. Some realization has no more than that expectation. If it were at most $k$, Lemma~\ref{cover} would contradict deficiency. The final two bounds are elementary counting and Lemma~\ref{incidence}.
+\end{proof}
+
+\section{Asymptotic consequence}
+\begin{theorem}\label{lower}
+For integer $k\ge e^{64}$,
+\[
+ R_k>\frac{k\ln k}{32(\ln\ln k)^2}.
+\]
+More sharply,
+\[
+ \liminf_{k\to\infty} \frac{R_k(\ln\ln k)^2}{k\ln k}\ge\frac12.
+\]
+\end{theorem}
+\begin{proof}
+Write $L=\ln k$ and $l=\ln L$. Suppose a minimal deficient core has size $R\le kL/(32l^2)$. Since $R\le kL$ and $\ln R\le 2L$, Lemma~\ref{incidence} gives
+$v\le L^2/\ln 2$; for $L\ge64$ this implies $v+1\le L^3$.
+Take $t=\lfloor L/(8l)\rfloor\ge1$ and $u=\ln(t+1)/(t+1)$. The low-face term is at most
+$(v+1)^t\le e^{3L/8}=k^{3/8}$. Since $(1-u)^{t+1}\le e^{-u(t+1)}=1/(t+1)$, the high-face term is at most
+\[
+ R\,\frac{\ln(t+1)+1}{t+1}
+ \le R\,\frac{16l^2}{L}\le\frac{k}{2}.
+\]
+Here $t+1\le L$, $t+1>L/(8l)$, and $l+1\le2l$. Since $k^{3/8}+k/2<k$, this contradicts Theorem~\ref{finite}.
+
+For the asymptotic constant, fix $0<c<1/2$ and suppose $R\le c kL/l^2$ along an unbounded sequence. Then $v+1=O(L^2/l^2+1)$, so $\ln(v+1)\le (2+o(1))l$. Choose a fixed $\eta\in(0,1)$ such that $2c<1-\eta$, and set
+$t=\lfloor (1-\eta)L/(2l)\rfloor$ with the same choice of $u$. The low-face bound is
+$\exp((1-\eta+o(1))L)=o(k)$, and the high-face bound is
+\[
+ R\frac{\ln(t+1)+1}{t+1}
+ \le \left(\frac{2c}{1-\eta}+o(1)\right)k.
+\]
+The sum is strictly below $k$ for sufficiently large $k$, another contradiction. Letting $c$ approach $1/2$ proves the liminf.
+\end{proof}
+
+The preceding parameter-count upper construction \cite{rankfive} chooses the smallest $s$ such that $2^s>k(s+1)$ and an order ideal of size $k(s+1)+1$ in the $s$-qubit cube. Its dimension is at most the $k(s+1)$ parameters, giving
+\[
+ R_k\le k\log_2 k+k\log_2\log_2 k+O(k).
+\]
+Thus
+\[
+ \Omega\!\left(\frac{k\log k}{(\log\log k)^2}\right)\le R_k\le O(k\log k).
+\]
+This excludes linear growth, with an unrestricted number and dimension of factors. The exact asymptotic and sharper lower order remain open. No numerical spectra or APPT--AS claim is made.
+
+\paragraph{Reproduction and scope.}
+The accompanying Python script checks finite covering inequalities with exact rational arithmetic and small-family incidence combinatorics; the proof, not the checks, establishes the asymptotic. The tangent-space differential and entropy bound are standard arguments used here jointly with the earlier order-ideal and peeling reductions. No new Lean formalization or external review is claimed.
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections, companion manuscript, JustSomePaper, 2027.
+\bibitem{rankfive} X. Wang, First nonzero inertia rows at multipartite border rank five, pinned \href{https://github.com/vexpaer/justsomepaper/commit/e740a13fae94d28cce63addd28ef67b13aa28ed7}{e740a13f}, 2027.
+\bibitem{LJ} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760, \url{https://arxiv.org/abs/2010.02876}.
+\bibitem{CGG} M. V. Catalisano, A. V. Geramita and A. Gimigliano, Secant varieties of products of projective lines are not defective for at least five factors, J. Algebraic Geom. 20 (2011), 295--327.
+\end{thebibliography}
+\end{document}

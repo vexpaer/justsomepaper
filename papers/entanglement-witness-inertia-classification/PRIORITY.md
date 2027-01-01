@@ -33,3 +33,7 @@ Targeted searches for general block-positive inertia classifications, positive-e
 ## January 1: border-rank-five first two rows
 
 [Supplement PDF](multipartite-border-rank-five-inertia/paper.pdf) · [Audit](multipartite-border-rank-five-inertia/AUDIT.md). Universal minimum non-PSD rank 31, attained iff at least five active modes; no rank at most 32 with fewer modes. Exact first two positive rows r=30,31, and general O(k log k) upper construction for unrestricted-format minimum. Two finite fields independently reproduce the full 1,877,977 ordinary-core census; upper ranks analytic. No higher-row or full small-mode minimum classification, APPT–AS, external review or Lean. Six axes reviewed, O/92 provisional retained.
+
+## January 1: superlinear asymptotic minimum rank
+
+[Supplement PDF](asymptotic-minimum-rank/paper.pdf) · [Audit](asymptotic-minimum-rank/AUDIT.md). Superlinear universal minimum-rank lower bound: liminf R_k (ln ln k)^2/(k ln k) ≥ 1/2, valid across arbitrary tensor formats and factor counts, with explicit bound R_k>k ln k/[32(ln ln k)^2] for k≥exp(64). Together with prior O(k log k) upper construction this narrows the gap to two iterated logarithms. Uses the Borel coordinate-ideal criterion, low-incidence peeling, downward-family entropy bound and probabilistic product-coordinate tangent covering. 167 exact downset incidence checks, 15,030 finite cover inequalities and eight exact large-k certificates. No general exact asymptotic, numerical spectrum, APPT–AS, Lean or external review. O/92 provisional retained.

@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Complete unrestricted inertia envelope at multipartite border rank fourteen}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}\emergencystretch=2em\maketitle
+\begin{abstract}
+We extend the coupled positive/negative inertia classification of multipartite border-rank witnesses to the complete level-fourteen unrestricted envelope. For $r=14(d+1)+s$, $d\ge7$, $0\le s\le13$, the maximum negative inertia is $2^d-14(d+1)$; it vanishes below 112 positives. The unrestricted maximum requires at least $d$ physical factors when the ambient dimension permits, and a quantitative loss is proved for fewer factors. New partial-rank tangent recovery handles links with one or two missing variables, and a flexible three-layer corner interpolation covers low-incidence link vertices without assuming generic graph structure.
+\end{abstract}
+\section{Statement and previously established inputs}
+Write $r,q$ for strictly positive and negative inertia, $N$ for total ambient dimension and $p$ for the number of physical factors of dimension at least two. As in the Borel projection theorem \cite{hier}, a pair with $q>0$ is attainable if and only if $r+q\le N$ and an admissibly colored coordinate order ideal $I$ of size $r+q$ satisfies $D_k(I)\le r$. Here $D_k$ is the generic projected dimension of the border-rank-$k$ cone, the generic rank of the multiaffine moment Jacobian. Ignoring colors gives a downward Boolean family without changing this chart.
+\begin{theorem}\label{main}
+The complete unrestricted negative-inertia envelope at level fourteen is
+\[
+ Q_{14}(r)=\begin{cases}
+ 0,&0\le r<112,\\
+ 2^d-14(d+1),&r=14(d+1)+s,\ d\ge7,\ 0\le s\le13.
+ \end{cases}
+\]
+All smaller nonnegative counts are attainable. In any format with $p\ge d$ and $N\ge r$ the sharp maximum is $\min(Q_{14}(r),N-r)$; if $N\ge r+Q_{14}(r)$, attainment of the full maximum requires $p\ge d$. Moreover for $p\le d-1$, $d\ge8$,
+\[
+ q\le Q_{14}(r)-\left\lceil\frac{2^d-26(d+1)}{d+2}\right\rceil .
+\]
+\end{theorem}
+We use the pinned result $R_{14}=113$, including dominance for every coordinate subfamily of size at most 112 and first-positive-row dominance at size 113 when at least eight categories are occupied \cite{prior}. We use the prior complete unrestricted envelopes through level thirteen \cite{thirteen}. These statements are not consequences of the new envelope and there is no circular use of level-fourteen higher rows.
+
+\section{A transparent recursive finite reduction}
+As before, it suffices to prove rank at least $113+s$ for initial-band families of size $m=129+s$ without format restrictions, and $m=128+s$ when $p\le6$, $0\le s\le13$. In either class $v\ge8$ occupied vertices by capacity (at most 128 faces for seven vertices; at most 96 under the six-factor constraint). Choose a least-incidence vertex $z$ of incidence $t$; deletion $A$ has size $a=m-t$, link $B$ has size $t$ and $b\le v-1$ vertices. If $t\le s$ apply induction on the residue and the deletion gain $\min(k,t)$. Otherwise test the following necessary conditions:
+\[
+  vt\le L(a)+L(t)+t,\qquad
+  2t(2^h-1)\le 2^h(m-2t),\quad h=v-1-b>0.
+\]
+Here $L(1)=0$, $L(m)=\max_{1\le t\le m/2}[L(m-t)+L(t)+t]$ is the established total-face-cardinality bound. The minimum incidences of the deletion and link are at least $\lceil t/2\rceil$ and $\max(1,t-\lfloor a/2\rfloor)$, respectively: in each retained variable the link incidence is at most its deletion incidence, which itself is at most $\lfloor a/2\rfloor$.
+
+The standalone program \texttt{check14.py} uses the earlier inverse envelope $H_j(n)$ (levels $2$ through $13$; conservative truncated bounds at levels 3 and 4 on the tested size range), the one-affine-basis bound $G_j(n,v)$ from \cite{prior}, and the prior two-affine-basis lower bound whenever its graph/incidence conditions hold. For $j=2$ it also uses the exact graph formula $1+2v-\beta+\tau$, where $\beta$ is the number of bipartite connected components of the pair graph and $\tau=1$ if a triple occurs, else zero \cite{minimum}. To bound this using only size and minimum incidence, let $x$ be the number of vertices in nonbipartite components. The number of faces is at most
+\[
+ 1+v+\left\lfloor\frac{(v-x-\beta+1)^2}{4}\right\rfloor
+ +\begin{cases}2^x-1-x,&\tau=1,\\ \binom{x}{2},&\tau=0.\end{cases}
+\]
+The bipartite term is zero if $\beta=0$. Indeed their components have only singleton and pair faces and maximizing the sum of quadratic edge bounds puts all but one component at size one; the nonbipartite term is a capacity relaxation. A nontrivial minimum incidence $u\ge2$ also forces each bipartite component to have at least $2(u-1)$ vertices. Minimizing the graph rank formula over the necessary integer possibilities therefore gives a lower bound. Cases that fail capacity are impossible.
+
+Recursively use deletion and every split $1\le l<k$,
+\[
+ D_k(I)\ge \min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l),
+\]
+with the subfamily incidence bounds above and the smaller recursively computed ranks. The recursive minimum over all admissible size/vertex/incidence tuples gives a valid lower bound by induction on the number of vertices, with the stated prior envelopes as base bounds. The top-level tests use only $l,k-l\le13$; the first-row strengthening for $10\le j\le13$ with at least eight vertices is $D_j\ge\min(n,8j+1)$, independently established in \cite{prior}. No fitted special-case flag or unproved numerical rank is used. The program leaves 58 unrestricted and 65 restricted tuples, all on eight vertices:
+\[
+\begin{array}{lrr}
+\toprule
+\text{closure}&\text{unrestricted}&\text{restricted}\\
+\midrule
+\text{five-base perturbation}&4&6\\
+\text{small six-link or isolate}&3&4\\
+\text{six-base partial perturbation}&18&20\\
+\text{three-layer corners}&11&10\\
+\text{seven-base two jets or corners}&3&0\\
+\text{seven-base three jets or corners}&14&0\\
+\text{seven-base four jets}&5&0\\
+\text{color-capacity contradiction}&0&25\\
+\bottomrule
+\end{array}
+\]
+The complete arithmetic is included, together with an exact capacity and sample-budget assertion for every residual tuple.
+
+\section{Partial tangent recovery}
+We record the specialization used in all perturbation cases. Throughout the deletion $A$ uses seven variables and $a\le111$. At fourteen generic sample points in $A$, set the removed variable $z_j=0$ and all scalar weights one. By $R_{14}=113$, the deletion rows have rank $a$. The fourteen $z$ derivative columns yield independent link evaluations (there are $t\ge30$ monomials). The old Jacobian has rank $a+14$; its kernel $K$ has dimension $112-a$ and no $z$ derivative coefficients. An additional rank $u=(113+s)-(a+14)$ suffices, not necessarily the full kernel dimension.
+
+If $B$ omits one or more deletion variables, call the remaining variables base variables. In the six-base case the base coefficient projection of the kernel, taken jointly over all samples, is injective: restriction to the base-only link polynomials kills value coefficients, and the omitted variable has at least $t$ incident monomials in $A$, so its fourteen derivative evaluations are independent. If two variables are treated as extra (five-base case), the same argument restricts to the base-only polynomials first; then the rows incident to one extra variable but not the other isolate its derivative evaluations. Downwardness gives at least half its incident monomials in this exclusive link. In the five-base residuals $t\ge30$, so each such link has at least fifteen monomials. Joint base projection is again injective.
+
+Suppose a chosen collection of sample coefficient projections has rank $w$ on $K$. Using joint injectivity, we can add at most $\max(0,u-w)$ more samples to attain rank at least $u$. If $h$ samples are selected and the corresponding full base jets plus the remaining ordinary values are independent in $B$, then varying exactly their $z_j=\varepsilon$ gives at least $u$ new independent columns. As in \cite{thirteen}, modulo the old link evaluations the first-order map from $K$ is the selected base derivative projection evaluated on $B$. The chosen independent directions have a nonzero leading minor at order $\varepsilon^u$. All required generic jet and evaluation properties can be imposed simultaneously; ordinary evaluation functionals span the dual of the finite polynomial space, and the finitely many possible sample subsets cause no restriction on genericity.
+
+Here is a sharper way to estimate $w$ without finding a kernel basis. With $b$ base variables, removing the $b h_0$ base derivative columns at any initial $h_0$ samples leaves $112-bh_0$ deletion columns. They include $14-h_0$ complete jets and $h_0$ additional value columns. The previously established minimum rank gives rank at least $\min(a,112-7h_0)$ for these columns (we use $h_0=1,2,3,4$). Complete jets contribute $8(14-h_0)$ independent columns whenever the row count permits, and the additional generic values increase rank one at a time. Therefore the first $h_0$ projections have joint rank at least
+\[
+ w\ge b h_0+\min(a,112-7h_0)-a.
+\]
+This is a bound on partial image rank, not an assertion of full separation in every case.
+
+\paragraph{Five-base links and small six-variable links.}
+For $b=5$, $30\le t\le32$, $a\ge108$, one initial sample leaves a kernel of dimension at most two ($112-5=107$ columns, rank at least 105). Three chosen samples therefore suffice to recover the full kernel. Three full jets on the five-variable link have rank 18; appending the remaining eleven ordinary values uses only 29 monomials.
+
+For $b=6$, $30\le t\le33$, either its pair graph has no bipartite component, or the only possible such component is one isolated vertex $w$. Indeed a bipartite component of size at least two allows at most $2^{6-2}+2+1=19$ faces (the analogous bound for larger size is smaller), and two isolates allow at most 18. In the former case a triple exists, $D_2(B)=14$, and one initial sample leaves at most one kernel dimension since $a\ge108$; two samples suffice. In the isolate case treat $w$ and the omitted deletion variable as the two extras and restrict link evaluation and derivatives to the base-only family $B_0$ on five vertices. Its size is $t-1\ge29$; it has all five vertices. The two extra incidences in $A$ are at least $t-1$ and $t$, so each exclusive link has at least fifteen monomials. This proves joint base injectivity as before. The five-base projection estimate and three independent full jets on $B_0$ resolve the entire kernel even though the original link has deficient higher jet rank. Derivatives of $w$ vanish on $B_0$, so independence there suffices modulo the original link evaluations.
+
+\paragraph{Six-base partial perturbation.}
+For $34\le t\le43$ there are no isolated or bipartite components by capacity. For each tuple use the above $w$ bound with $h_0\in\{1,2,3\}$ and choose $h=h_0+\max(0,u-\max(0,w))$. The exact ledger verifies in every case that one choice has $h\le4$, $14+6h\le t$, and $t\ge35$ if $h>2$, $t\ge37$ if $h>3$. The rank-two graph formula supplies two full jets; the finite rank tables below give three jets at size 35 and 36, and four jets at sizes 37 through 47. Thus the required selected jet and remaining value functionals are independent. This proves the target even in cases where full kernel separation using only four samples would not follow.
+
+\section{Flexible three-layer corner interpolation}
+The following construction resolves both ordinary missing-link cases and low-incidence vertices in full links. Suppose we can write the face-polynomial space as
+\[
+ F(x)+wG(x)+zH(x)+zwJ(x),
+\]
+with six base variables $x$. The four coefficient spaces correspond to distinct face blocks; the last term may be absent or may have multiple monomials. Choose $f,g,h$ samples with $(w,z)$ equal to $(0,0),(1,0),(0,1)$ respectively, $f+g+h=14$. At a point of the second group subtract its $w$-derivative from its value column, and at a point of the third group subtract its $z$-derivative from its value column. These are pure $F$ evaluations. Project a putative column relation first to $G$: the second group's base derivatives plus all fourteen $w$ derivatives amount to $g$ full jets and $14-g$ ordinary values. They are independent if the family has $14+6g$ monomials and admits $g$ independent full jets. Thus all those coefficients vanish. Projection to $H$ separately kills the third group's base derivatives and all $z$ derivatives by the same argument. The remaining pure $F$ relation vanishes if its $f$ full jets plus $14-f$ ordinary values are independent. The $J$ rows may be ignored in this proof. Consequently it suffices to choose group sizes satisfying
+\[
+ |F|\ge14+6f,\quad |G|\ge14+6g,\quad |H|\ge14+6h
+\]
+and the corresponding full jet independence.
+
+For the six-link-variable tuples with $t\ge44$, the omitted deletion variable is $w$ and $J=0$. One has $|G|\ge t$, $|H|=t$, $|F|\ge\lceil a/2\rceil\ge47$. Choose $(f,g,h)=(5,5,4)$. Full rank 126 follows.
+
+For a seven-variable link, if a vertex $w$ has low incidence $c\in\{1,2\}$ in $B$, separate it as above, leaving six base variables. Now
+\[
+ |H|=t-c,\qquad |G|\ge t-c,\qquad |F|+|G|=a,\quad |F|\ge |G|.
+\]
+These follow from downwardness and the original minimum incidence $t$. For $41\le t\le50$ choose $h=4$, since $H\ge39$. For $38\le t\le40$ only the isolated case needs this construction, so $c=1$; choose $h=3$ for $t=38$ and $h=4$ otherwise. In every permitted tuple the finite arithmetic verifies
+\[
+ \left\lfloor\frac{|F|-14}{6}\right\rfloor+
+ \left\lfloor\frac{|G|-14}{6}\right\rfloor\ge14-h
+\]
+for every allowable $|G|$. It therefore provides $f,g$ with the required sum and capacity. Each family has at least 37 faces and six occupied vertices. Full jets at orders at most five follow from the finite tables and restriction to a downset of a tested size. If six, seven, or eight jets are needed, the proven unrestricted minima $R_6=43,R_7=50,R_8=57$ and the corresponding capacity inequalities ($14+6k$) guarantee full column rank. The independent appended values complete the interpolation.
+
+\section{Seven-variable full links and colors}
+When $b=7$ in a restricted format, $z$ must occupy a distinct factor and $A$ has at most five remaining factors. Its seven categories have capacity at most $3^2\cdot2^3=72$, contradicting $a>72$ in every residual tuple.
+
+For unrestricted $b=7$ there is no omitted variable, hence the joint base projection on $K$ is injective by evaluating on $B$. For $38\le t\le40$ with no isolate, no bipartite component can occur (capacity of a nontrivial such component is at most 35). A triple is forced. The graph formula gives $D_2(B)=16$. Removing all seven base derivatives at two samples leaves 98 independent deletion columns, since $a\ge102$ and the other twelve complete jets plus two ordinary values are independent. Thus two selected link jets suffice, with total 28 constraints. The isolate case uses the corner construction.
+
+For $41\le t\le50$, if all link incidences are at least three, the finite rank certificate proves $D_3(B)=24$. Removing all seven base derivatives at three samples leaves 91 independent columns ($a\ge91$); three selected jets suffice, totaling 35 link constraints. Otherwise use a vertex of incidence one or two and the corner construction. The admissible size ranges guarantee its capacity tests.
+
+For $51\le t\le55$ the minimum link incidence is at least $t-\lfloor(142-t)/2\rfloor$. The exact four-jet certificate gives $D_4(B)=32$. Removing the seven base derivatives at four samples leaves 84 independent columns (ten full jets and four values, $a\ge84$), so four selected link jets suffice, with 42 total constraints. All residual classes are now closed.
+
+\paragraph{Finite certificates.}
+The independent modular verification follows \cite{thirteen}: enumerate pair graphs up to relabeling, then all feasible higher-face extensions by order-ideal include/exclude recursion. Deterministic generic-sample candidates yield exact value/log-derivative evaluation rows. Full modular rank in even one prime certifies the characteristic-zero rank lower bound, since a nonzero minor is a nonzero polynomial. The supplied tables check five-variable three-jet ranks at sizes 29--32; six-variable three-jet ranks at 35--36, four-jet ranks at 37--47, and five-jet ranks at 43--47; seven-variable three-jet ranks at 41--50 with minimum incidence three, and four-jet ranks at 51--55 with the stated incidence threshold. The reverse-column direct checker independently recomputes sampled terminal rank certificates. Exact output in both prime fields accompanies the source.
+
+\section{Later bands and physical factors}
+For $d\ge8$, $m=2^d+s+1$, the entropy incidence bound gives a deletion of size
+\[
+ f_d(m)\ge f_d(2^d)=2^{d-1}+\frac{2^{d-1}}{d+1}
+ \ge 2^{d-1}+14,
+ \qquad f_d(u)=u\left(1-\frac{\log_2u}{2(d+1)}\right).
+\]
+The last inequality holds at $d=8$ and strengthens thereafter; $f_d$ increases on the band. The preceding band's final residue gives rank at least $14(d+1)$ in the deletion. If $t\ge s+1$, the deletion gain finishes; otherwise use the earlier residue. Thus the entire unrestricted upper bound follows from the finite initial band. Attainment is by a $d$-dimensional binary cube, extending it with up to $s$ faces, then taking the required subideals exactly as in \cite{thirteen}. This gives the claimed ambient truncation and all intermediate counts.
+
+For $p\le d-1$, $d\ge8$, take $H=\lceil(2^d-26(d+1))/(d+2)\rceil\ge1$ and $h=H-1$. At size $2^d-h+s$, capacity forces at least $d+1$ occupied vertices. Then
+\[
+ |A|\ge f_d(2^d-h)\ge2^{d-1}+\frac{2^{d-1}}{d+1}-\frac{h(d+2)}{2(d+1)}
+ >2^{d-1}+13.
+\]
+Integrality and the same residue induction prove the factor deficit. The restricted initial band proves the remaining necessity. This completes Theorem~\ref{main}.
+
+\paragraph{Scope.} This is the unrestricted envelope and full-attainment factor threshold at level fourteen; it does not claim the complete smaller-format higher-row law, arbitrary levels, or numerical spectra. No Lean formalization or external human review. AI tools assisted research and exact verification.
+\begin{thebibliography}{9}\small
+\bibitem{hier} X. Wang, Schmidt-number inertia hierarchy and Borel reductions, \href{https://github.com/vexpaer/justsomepaper/tree/e1fc77bc51925d23be12250fbd63efc664e40125/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}.
+\bibitem{minimum} X. Wang, Exact unrestricted minimum at multipartite border rank ten, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-minimum}{pinned source}.
+\bibitem{prior} X. Wang, Complete unrestricted inertia envelopes at multipartite border ranks ten through twelve, \href{https://github.com/vexpaer/justsomepaper/tree/355a7d8583796b9011cb5e03f994eac7279c8eb1/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-twelve-envelope}{pinned source}.
+\bibitem{thirteen} X. Wang, Complete unrestricted inertia envelope at multipartite border rank thirteen, \href{https://github.com/vexpaer/justsomepaper/tree/40ac1fed1801de57079ba6c0b389ab1cb76cef2b/papers/entanglement-witness-inertia-classification/multipartite-border-rank-thirteen-envelope}{pinned source}.
+\end{thebibliography}
+\end{document}

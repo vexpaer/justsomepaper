@@ -161,3 +161,6 @@ name = "QutritEqualityFace"
 
 [[lean_lib]]
 name = "QutritMatchingPolytope"
+
+[[lean_lib]]
+name = "QutritRigidityEndToEnd"

@@ -130,7 +130,9 @@ private lemma two_copy_kernel_bell_sum (x0 x1 y0 y1 : Fin 3) :
     simp only [oneCopyKernel, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero]
     ring
   rw [hexpand, h1, h2, h3, h4]
-  by_cases h : x0 = y0 ∧ x1 = y1 <;> simp [h] <;> ring
+  by_cases h : x0 = y0 ∧ x1 = y1
+  · simp only [h, ite_true]; ring
+  · simp only [h, ite_false]; ring
 
 /-- Exact matrix identity `(Φ ⊗ Φ)(|Ω⟩⟨Ω|) = (1/12) I_9 + (1/4) |Ω⟩⟨Ω|ᵀ`. -/
 theorem whChannel_two_bellPair :
@@ -199,7 +201,7 @@ theorem whChannel_two_bellPair :
       star (if a 0 = a 1 then ((Real.sqrt 3)⁻¹ : ℂ) else 0) =
       if a 0 = a 1 then star ((Real.sqrt 3)⁻¹ : ℂ) else 0 := by
     by_cases h : a 0 = a 1 <;> simp [h]
-  rw [hprod, hstar_ite]
+  simp only [hprod, hstar_ite]
   by_cases hac : a 0 = c 0 ∧ a 1 = c 1 <;>
     by_cases hc : c 0 = c 1 <;>
     by_cases ha : a 0 = a 1 <;>
@@ -274,7 +276,7 @@ theorem even_spectrum_trace_eq_one (m : ℕ) :
       (m.choose j : ℝ) * (8 : ℝ) ^ j * ((3 : ℝ)⁻¹ ^ m * (4 : ℝ)⁻¹ ^ j)
           = (3 : ℝ)⁻¹ ^ m * (((8 : ℝ) ^ j * (4 : ℝ)⁻¹ ^ j) * (m.choose j : ℝ)) := by ring
       _ = (3 : ℝ)⁻¹ ^ m * ((2 : ℝ) ^ j * (m.choose j : ℝ)) := by rw [h84]
-  rw [hfac, ← add_pow]
+  rw [hfac, ← add_pow, ← mul_pow]
   norm_num
 
 /-- Purity of the even Bell-product output spectrum:
@@ -347,12 +349,11 @@ theorem face_minimizer_of_mul_P_n (n : ℕ) (ω : Matrix (CopyN n) (CopyN n) ℂ
     rw [Matrix.trace_mul_comm, hblk, Matrix.trace_smul, smul_eq_mul, P_n_trace]
     have hcast : (3 : ℂ) ^ n = (((3 : ℝ) ^ n : ℝ) : ℂ) := by push_cast; rfl
     rw [hcast, ← Complex.ofReal_mul, Complex.ofReal_re]
-    dsimp [c]
     field_simp
   refine ⟨htr, ?_⟩
   classical
   unfold matrixRelEntropy
-  rw [dif_pos hω]
+  rw [dite_eq_left hω]
   have hsupp : HasSupport (projWeights n hω) hω.eigenvalues := by
     intro j hj
     rw [eigenvalue_eq_of_mul_P_n n hω c hblk j hj]

@@ -34,7 +34,7 @@ theorem Matching.ext_pair {n : ℕ} {M N : Matching n} (h : M.pair = N.pair) : M
   cases M; cases N; simp_all
 
 /-- Pair sign probability: `1/3` for `(--)`, `2/3` for `(++)`, `0` otherwise. -/
-def pairSignProb (b₁ b₂ : Bool) : ℝ :=
+noncomputable def pairSignProb (b₁ b₂ : Bool) : ℝ :=
   match b₁, b₂ with
   | false, false => 1 / 3
   | true, true => 2 / 3
@@ -48,7 +48,7 @@ theorem pairSignProb_pos_iff (b₁ b₂ : Bool) : 0 < pairSignProb b₁ b₂ ↔
 
 theorem pairSignProb_sum :
     ∑ b₁ : Bool, ∑ b₂ : Bool, pairSignProb b₁ b₂ = 1 := by
-  simp [Fintype.sum_bool, pairSignProb]
+  simp [pairSignProb]
   norm_num
 
 /-- Single-site weight contributed by site `i` in matching `M` for sign string `s`:
@@ -96,16 +96,16 @@ theorem matchingWeight_pos_iff {n : ℕ} (M : Matching n) (s : SignString n) :
     · by_cases hlt : i < M.pair i
       · have hj := hprod_pos i
         unfold siteFactor at hj
-        rw [if_neg hfix, if_pos hlt] at hj
+        simp only [hfix, hlt, ite_false, ite_true] at hj
         exact ((pairSignProb_pos_iff _ _).mp hj).symm
-      · have hgt : M.pair i < i := lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm hfix)
+      · have hgt : M.pair i < i := lt_of_le_of_ne (not_lt.mp hlt) hfix
         have hfix' : M.pair (M.pair i) ≠ M.pair i := by
           rw [M.invol i]; exact Ne.symm hfix
         have hlt' : M.pair i < M.pair (M.pair i) := by
           rw [M.invol i]; exact hgt
         have hj := hprod_pos (M.pair i)
         unfold siteFactor at hj
-        rw [if_neg hfix', if_pos hlt', M.invol i] at hj
+        simp only [hfix', hlt', ite_false, ite_true, M.invol i] at hj
         exact (pairSignProb_pos_iff _ _).mp hj
   · intro hconst
     apply Finset.prod_pos
@@ -131,7 +131,7 @@ theorem matchingWeight_distinguish {n : ℕ} (M N : Matching n) (hne : M ≠ N) 
         constructor
         · intro h hk; exact h (by rw [hk, hNu])
         · intro h hk; exact h (N.pair.injective (hk.trans hNu.symm))
-      simp [hiff]
+      exact decide_eq_decide.mpr hiff
     · apply le_antisymm _ (matchingWeight_nonneg M s)
       by_contra hpos
       have hconst := (matchingWeight_pos_iff M s).mp (lt_of_not_ge hpos) u
@@ -161,7 +161,7 @@ theorem matchingWeight_distinguish {n : ℕ} (M N : Matching n) (hne : M ≠ N) 
           refine ⟨fun hk => h2 (by rw [hk]), fun hk => h1 (by rw [hk, N.invol i])⟩
         · intro ⟨h1, h2⟩
           refine ⟨fun hk => h2 (by rw [← hk, N.invol k]), fun hk => h1 (N.pair.injective hk)⟩
-      simp [hiff]
+      exact decide_eq_decide.mpr hiff
     · apply le_antisymm _ (matchingWeight_nonneg M s)
       by_contra hpos
       have hconst := (matchingWeight_pos_iff M s).mp (lt_of_not_ge hpos)

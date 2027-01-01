@@ -65,31 +65,22 @@ private lemma hconj_s5 : starRingEnd ℂ s5 = s5 := hstar_s5
 
 local macro "rad_ring" : tactic =>
   `(tactic| {
-    all_goals first
-      | ring
-      | {
-          simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-            Complex.I_sq, hI_3, hI_4]
-          ring
-        }
-      | {
-          ring_nf
-          simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-            Complex.I_sq, hI_3, hI_4]
-          first
-            | ring
-            | {
-                ring_nf
-                simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
-                  Complex.I_sq, hI_3, hI_4]
-                ring
-              }
-        }
+    all_goals (
+      try ring_nf
+      try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+        Complex.I_sq, hI_3, hI_4]
+      try ring_nf
+      try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
+        Complex.I_sq, hI_3, hI_4]
+      ring
+    )
   })
 
 local macro "mat_rad_ring" : tactic =>
   `(tactic| {
     try simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Matrix.vecMul, dotProduct, Matrix.diagonal_apply, Matrix.of_apply,
+      Matrix.vecHead, Matrix.vecTail,
       Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_inv₀,
       star_one, star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I,
       map_add, map_sub, map_neg, map_mul, map_div₀, map_inv₀, map_one, map_ofNat,

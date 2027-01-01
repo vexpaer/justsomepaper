@@ -114,7 +114,7 @@ lemma scaledM_approx (Q : ℕ) (hQ : 0 < Q) (m : BinTree ℤ 4) (hD : 0 < evalTr
   set d : ℤ := evalTree m 0
   set q : ℤ := (x * (Q : ℤ)) / d
   set r : ℤ := (x * (Q : ℤ)) % d
-  have hdiv : d * q + r = x * (Q : ℤ) := Int.ediv_add_emod (x * (Q : ℤ)) d
+  have hdiv : d * q + r = x * (Q : ℤ) := Int.mul_ediv_add_emod (x * (Q : ℤ)) d
   have hr0 : 0 ≤ r := Int.emod_nonneg _ (ne_of_gt hD)
   have hrd : r < d := Int.emod_lt_of_pos _ hD
   have hdR_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hD
@@ -368,8 +368,9 @@ theorem gramFactor_point_exists_weights {m : ℕ}
       congr 1
       by_cases hij : i = j
       · subst hij
-        simp only [↓reduceIte, decide_true, Int.cast_natCast, Nat.cast_mul]
+        simp only [↓reduceIte, decide_true, Nat.cast_mul]
         field_simp [hMQ_ne]
+        push_cast; rfl
       · simp only [hij, ↓reduceIte, decide_false, Bool.false_eq_true, zero_sub]
         ring
     simp_rw [hterm, ← Finset.sum_div, ← hrow]
@@ -514,14 +515,14 @@ theorem gramFactor_point_exists_weights {m : ℕ}
     rw [← hrow_eq]
     simp only [Matrix.mulVec, dotProduct]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [mul_comm]
-    refine congrArg ((w0_R j + δ j) * ·) ?_
-    dsimp only [Xmat, C_ex]
-    rw [gramFactor_perm_walshMoment]
-    have hwalsh := gramMomentsTree_walsh_eq (X (evalTree pivK j))
-      (by rw [hM]; exact ne_of_gt (hD (evalTree pivK j))) (U.map (evalTree pivP j).symm.toEmbedding)
-    rw [hM (evalTree pivK j), indVec_map_symm] at hwalsh
-    exact hwalsh
+    have hwalsh_j : gramWalshMoment (Xmat j * (Xmat j)ᵀ) U = C_ex (indVec U) j := by
+      dsimp only [Xmat, C_ex]
+      rw [gramFactor_perm_walshMoment]
+      have hwalsh := gramMomentsTree_walsh_eq (X (evalTree pivK j))
+        (by rw [hM]; exact ne_of_gt (hD (evalTree pivK j))) (U.map (evalTree pivP j).symm.toEmbedding)
+      rw [hM (evalTree pivK j), indVec_map_symm] at hwalsh
+      exact hwalsh
+    rw [hwalsh_j, mul_comm]
 
 /-! ### Part 3: Degree-2 Tensor Bernstein Surface Reduction -/
 
@@ -845,11 +846,11 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
     refine Finset.prod_congr rfl fun i _ => ?_
     by_cases hi : i.castSucc ∈ U
     · have hne : indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp_rw [if_pos hne, if_pos hi]
+      simp only [eq_true hne, eq_true hi, ↓reduceIte]
       have hK := bern2_sum_K f δ (F i.castSucc) hδ
       dsimp only [u]; linarith
     · have hzero : ¬ indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp_rw [if_neg hzero, if_neg hi, mul_one]
+      simp only [eq_false hzero, eq_false hi, ↓reduceIte, mul_one]
       exact bern2_sum_L f δ (F i.castSucc) hδ
   have hZ_sum :
       ∑ a : Fin 3 → Fin 3,
@@ -862,10 +863,10 @@ theorem bernstein_surface_isSchmidtNumberLe_five (f δ : ℝ)
     refine Finset.prod_congr rfl fun i _ => ?_
     by_cases hi : i.castSucc ∈ U
     · have hne : indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp_rw [if_pos hne, if_pos hi]
+      simp only [eq_true hne, eq_true hi, ↓reduceIte]
       exact bern2_sum_Z f δ (F i.castSucc) hδ
     · have hzero : ¬ indVec U i.castSucc ≠ 0 := by simp [indVec, hi]
-      simp_rw [if_neg hzero, if_neg hi, mul_one]
+      simp only [eq_false hzero, eq_false hi, ↓reduceIte, mul_one]
       exact bern2_sum_one (u i)
   have hprod3_eq :
       ∏ i : Fin 3, (if i.castSucc ∈ U then (2 * F i.castSucc - 1) else 1) =

@@ -1,0 +1,5 @@
+# Priority and scope
+
+Provisional first-located exact unrestricted positive-versus-negative inertia envelope for six-summand multipartite border-rank witnesses, and the proved active-factor lower requirement at maximal negative count. This is an extension of the existing project, not a new unrelated O project.
+
+Closest background: Lovitz–Johnston, [Entangled subspaces and generic local state discrimination](https://arxiv.org/abs/2010.02876), which treats maximal r-entangled subspaces and gives ambient-dimension constraints, not a fixed positive-count envelope over arbitrary formats. The Borel reduction, exact R6 minimum and level-four small-positive-row theorem are prerequisites from the earlier pinned project papers. Classical Segre dimension theory and general entanglement-witness inertia results credited there. Targeted searches for multipartite border rank, six-secant inertia, positive/negative eigenvalue counts and entangled subspace dimension did not locate an equivalent unrestricted row-by-row result. This is not proof of worldwide priority or independent peer review. AI-assisted research and drafting were used.

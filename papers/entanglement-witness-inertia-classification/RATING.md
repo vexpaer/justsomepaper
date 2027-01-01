@@ -61,3 +61,7 @@ At border rank three, exact universal first two positive-count rows and all-ambi
 ## January 1: exact minima and first inertia rows at border ranks seven through nine
 
 [Supplement PDF](multipartite-border-rank-seven-nine-minima/paper.pdf) · [Audit](multipartite-border-rank-seven-nine-minima/AUDIT.md). Exact unrestricted minimum ranks R7=50, R8=57, R9=64; exact minimum positive rows r=49,56,63 with maximal negative counts 15,8,1 respectively, all attainable iff at least six nontrivial factors. Level-ten minimum narrowed to 75≤R10≤81 via four greedy bases and Boolean hyperplane obstruction. Analytic proof using prior R6 certificate and CGG; no Lean or external review. Provisional O/92 retained after six-axis review.
+
+## January 1: complete unrestricted border-rank-six inertia envelope
+
+[Supplement PDF](multipartite-border-rank-six-envelope/paper.pdf) · [Audit](multipartite-border-rank-six-envelope/AUDIT.md). For every positive count r=6(d+1)+s, d≥6, 0≤s≤5, exact unrestricted maximum negative count Q6(r)=2^d−6(d+1); zero below r=42. All intermediate counts attained. In formats with at least d nontrivial factors, truncate at N−r; attaining the unrestricted maximum requires at least d active factors. Two exact prime-field runs certify all 372 size-64 exceptional families (744 ranks), no high-incidence seven-vertex cores at sizes 65–70, then an analytic deletion/evaluation and entropy induction proves all remaining rows. No complete restricted-mode envelope, numerical spectra, new Lean or external review. Six axes reviewed, provisional O/92 retained.

@@ -1,0 +1,15 @@
+size=64 prime=1000003 nodes=446290592 leaves=7093 canonical_core=372 rank_ge_43=372 fail=0
+size=64 prime=1000033 nodes=446290592 leaves=7093 canonical_core=372 rank_ge_43=372 fail=0
+size=65 prime=1000003 nodes=188727032 leaves=4 canonical_core=0 rank_ge_43=0 fail=0
+size=65 prime=1000033 nodes=188727032 leaves=4 canonical_core=0 rank_ge_43=0 fail=0
+size=66 prime=1000003 nodes=65619331 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=66 prime=1000033 nodes=65619331 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=67 prime=1000003 nodes=18595595 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=67 prime=1000033 nodes=18595595 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=68 prime=1000003 nodes=3732262 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=68 prime=1000033 nodes=3732262 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=69 prime=1000003 nodes=545724 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=69 prime=1000033 nodes=545724 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=70 prime=1000003 nodes=42131 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+size=70 prime=1000033 nodes=42131 leaves=0 canonical_core=0 rank_ge_43=0 fail=0
+PASS exact entropy cutoffs, induction inequalities and 6000 plateau identities

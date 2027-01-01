@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The complete unrestricted inertia envelope at multipartite border rank six}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete unrestricted inertia envelope at multipartite border rank six}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the sharp number of negative eigenvalues of a Hermitian witness nonnegative on the tensors of complex border rank at most six, for every prescribed positive eigenvalue count and unrestricted finite tensor format. For $r=6(d+1)+s$, $d\ge6$, $0\le s<6$, the maximum is $2^d-6(d+1)$; for $r<42$ it is zero. Every intermediate count is attained. The bound is sharp in every format with at least $d$ nontrivial factors, subject to the ambient dimension, and attainment of the unrestricted maximum requires that many factors. The proof uses a dimension inequality for deleting a coordinate vertex, seven finite small-size certificates and an entropy induction covering all subsequent positive rows. This is a discrete inertia law, not a characterization of numerical eigenvalues or of all restricted-mode signatures.
+\end{abstract}
+
+\section{Statement and projection tools}
+Write $X_6$ for the Zariski closure of sums of at most six product tensors in a finite complex tensor format, and $(q,z,r)$ for negative, zero and positive eigenvalue counts of a Hermitian operator nonnegative on $X_6$. A factor is active when its dimension exceeds one. We use the Borel projection criterion of \cite{hierarchy}: for $q>0$ such an inertia exists if and only if some product-coordinate order ideal $I$ of cardinality $r+q$ has affine projected dimension $D_6(I)\le r$. Ambient dimension is the sum of the three inertia counts. The exact unrestricted minimum total non-PSD rank is $R_6=43$ \cite{six}. In particular every rank-$42$ linear projection is dominant. We also use the first two positive rows at level four from \cite{four}, which imply that any coordinate family of at least $34$ faces has dimension at least $26$ at level four, regardless of format. Indeed, the general linear-image version of the Borel criterion implies that a rank-$34$ image of dimension at most $25$ would allow nine negative eigenvalues at $r=25$, contradicting the sharp first-row bound eight.
+
+\begin{theorem}\label{thm}
+Across unrestricted finite tensor formats, the sharp maximum of $q$ at fixed positive count $r$ is zero for $r<42$. For $r\ge42$, write uniquely
+\[
+ r=6(d+1)+s,\qquad d\ge6,\quad 0\le s\le5.
+\]
+Then
+\[
+ Q_6(r)=2^d-6(d+1).
+\]
+Every integer $0\le q\le Q_6(r)$ occurs. In a fixed format of dimension $N$ having at least $d$ active factors, the sharp maximum is $\min(Q_6(r),N-r)$ whenever $r\le N$. Attainment of $Q_6(r)>0$ in any format requires at least $d$ active factors.
+\end{theorem}
+
+Represent an ideal by a downward family of subsets of its $v$ non-base category vertices (two categories from one physical factor never lie in the same face). Its chart is
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}.
+\]
+The generic row rank of its Jacobian is $D_k$. Regarding the family as a subset of the binary $v$-cube preserves these polynomials. We use the greedy affine basis deletion lemma of \cite{six}, in its rank form: deleting a greedy basis of rows $(1,\mathbf 1_F)$ of size $b$ leaves a family of rank $h$ at level $k-1$, so the original has rank at least $b+h$ at level $k$. Select $h$ independent terminal rows and use the unique maximal-weight toric Jacobian minor, as in the earlier proof. On an ideal the first basis consists of the empty face and all singletons.
+
+\begin{lemma}[Deletion with evaluation gain]\label{split}
+Let $A$ be the faces omitting a specified vertex and $B$ the link, of cardinality $t$. Then
+\[
+ D_k(I)\ge D_k(A)+\min(k,t).
+\]
+\end{lemma}
+\begin{proof}
+The tangent columns for the $k$ latent variables at the chosen vertex vanish on $A$. On $B$ they evaluate $t$ distinct remaining square-free monomials at the $k$ product points, multiplied by nonzero weights. This evaluation block has generic rank $\min(k,t)$: distinct monomials are linearly independent functions, so generic independent evaluation points realize this rank. The open rank conditions for $A$ and for this block intersect in the same irreducible product-point parameter space. Extend independent rows/columns of $A$ by the independent evaluations on $B$ to get the claimed rank, even if some of the other columns have nonzero link components.
+\end{proof}
+
+A downward family of $m$ faces has total vertex incidence at most $m\log_2(m)/2$. To see this, split into base and link of sizes $a\ge b$, use induction and add $b$ incidences, then apply binary entropy $H(p)\ge 2p$ on $0\le p=b/m\le1/2$. Hence some vertex has incidence $t\le m\log_2(m)/(2v)$.
+
+\section{The finite seed}
+\begin{lemma}\label{seed}
+Every ideal of size $64$ using at least seven vertices has $D_6\ge43$. For $65\le m\le70$, a downward family with $v\ge7$ and minimum vertex incidence exceeding $m-42$ either has $v=8$ and $m=65$, or does not exist. In that exceptional case $D_6\ge44$.
+\end{lemma}
+\begin{proof}
+For $v\ge9$, entropy gives $t\le22$ when $m=64$, and $t\le m-42$ for $65\le m\le70$. For $v=8$ and $66\le m\le70$ it also gives $t\le m-42$. When $v=8$, $m=64$ or $65$, if $t\le m-42$ the base has at least $42$ faces and Lemma~\ref{split} gives rank at least $43$. Otherwise every vertex occurs at least $23$ times. The pair graph has no bipartite component, since a bipartite component has no higher faces and incidence at most eight. Its pair incidence has unaugmented rank eight: a linear relation forces opposite values at adjacent vertices and vanishes by an odd cycle in each component. A triple exists since the family has more than $1+8+\binom82$ faces. Its augmented incidence gives rank nine (the pair rows obey sum of category entries equal to twice the first entry). After deleting the first basis of rank nine, the second greedy basis has rank nine. The remaining $46$ or $47$ rows have level-four rank at least $26$ by \cite{four}, so the level-six rank is at least $44$.
+
+For $v=7$ and $m=64$ through $70$, the only cases not covered by the deletion lemma have minimum degree at least $m-41$. We enumerate these high-incidence families exactly. Entropy bounds the chosen minimum link size by $27,27,28,29,29,30,30$, respectively. Use a bit for each of the $64$ faces on the remaining six vertices, in increasing cardinality order. Enumerate every downward link $B$ of these sizes, retaining one representative under all $720$ permutations. Enumerate downward bases $A\supseteq B$ of size $m-|B|$; a face may be added only if every immediate subface has been included. Reject if any of the other six incidences is less than $|B|$. At a partial base, reject if its current incidence plus link incidence plus the lesser of the remaining base slots and the number of remaining incident face candidates is less than $|B|$. This is a valid upper bound on any extension's incidence. Retain the minimum base under the stabilizer of $B$. Any candidate has some distinguished minimum-incidence vertex, so this enumeration is exhaustive up to relabeling.
+
+The census for each size at a fixed prime is
+\[
+\begin{array}{c|r|r|r}
+m&\text{search nodes}&\text{terminal bases}&\text{retained cores}\\\hline
+64&446290592&7093&372\\
+65&188727032&4&0\\
+66&65619331&0&0\\
+67&18595595&0&0\\
+68&3732262&0&0\\
+69&545724&0&0\\
+70&42131&0&0
+\end{array}
+\]
+Every one of the $372$ retained size-$64$ families has rank at least $43$ in two independent exact prime-field Jacobian certificates, at primes $1000003$ and $1000033$. A nonzero modular minor is an exact characteristic-zero polynomial-minor certificate. Rows are $(\prod_{a\in F}x_{ja})(1,\mathbf 1_F)$ for each of six summands, with nonzero evaluation coordinates and weights one; logarithmic column scalings are invertible. The supplied code independently reproduces counts and ranks. All subsequent sizes have no high-incidence family. This completes the finite seed.
+\end{proof}
+
+\section{All positive rows by an entropy induction}
+\begin{lemma}\label{ind}
+For every $d\ge6$ and $0\le s\le5$, the following hold.
+\begin{enumerate}
+\item Every ideal of size $2^d+s+1$ has dimension at least $6(d+1)+s+1$ at level six.
+\item Every ideal of size $2^d+s$ occurring in a format with fewer than $d$ active factors has dimension at least $6(d+1)+s+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion at $d=6$, use induction on $s$. The ideal of size $65+s$ has at least seven vertices. Choose a minimum-incidence vertex of degree $t$. If $t\le s$, apply the smaller-$s$ bound to its base and add $t$ by Lemma~\ref{split}. Otherwise $t\ge s+1$. When the base contains at least $42$ faces, its dimension is at least $42$ by $R_6=43$, and the evaluation gain is at least $s+1$. The only possible case of a smaller base is $m=65,v=8$ by Lemma~\ref{seed}, where rank at least $44$ suffices. For the second assertion at $d=6$, begin with $s=0$: $64$ faces without six active factors must use at least seven vertices (a six-vertex family of $64$ faces is the whole six-cube, requiring six distinct factors). Use Lemma~\ref{seed}. For $1\le s\le5$ repeat the argument with $m=64+s$. If $t\le s$ use the second assertion at smaller $s$ for the base, whose active-factor count cannot increase. Otherwise use the same base and evaluation argument; the exceptional case $m=65,v=8$ has the required rank $44$.
+
+Now $d\ge7$, and suppose the two assertions are established at $d-1$. In the first assertion $v\ge d+1$ by cardinality. For the second assertion $v\ge d+1$ as well: if $v\le d$, a family of at least $2^d$ faces would have to be the full $d$-cube, requiring $d$ active factors. In either assertion take the minimum-incidence vertex. For $2^d\le m\le2^d+6$, entropy gives
+\[
+ m-t\ge m\left(1-\frac{\log_2m}{2(d+1)}\right)
+ \ge 2^{d-1}\left(1+\frac{7}{8(d+1)}\right)
+ \ge 2^{d-1}+6.
+\]
+Here $\log_2m\le d+1/8$ since $(1+6/128)^8<2$; the extra term at $d=7$ is seven and increases thereafter. In particular the base has a subideal of size $2^{d-1}+6$. The first assertion at $(d-1,5)$ yields rank at least $6(d+1)$ there, hence on the base. If $t\ge s+1$, the evaluation gain proves the desired bound. If $1\le t\le s$, apply the corresponding assertion at $(d,s-t)$ to the base (in the second assertion retaining the fewer-factor restriction), followed by the gain $t$. This is induction on $s$ inside the induction on $d$, finishing both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+If $r<42$ and $q>0$, the Borel criterion and a rank-$r+1$ subprojection contradict $R_6=43$. For the remaining rows the first assertion of Lemma~\ref{ind} forbids $r+q\ge2^d+s+1$, by restricting a larger ideal to that size. Conversely a full $d$-cube has chart dimension at most $6(d+1)$. Adjoin $s$ faces using one extra category and a downward link of size $s$, which increases projected dimension by at most $s$ (for $s=0$ no extension is needed). The ideal of size $2^d+s$ thus realizes the claimed maximum by the Borel criterion, and its subideals realize all smaller counts. In a format with at least $d$ active factors, use $d$ binary choices. If $N=2^d$ use just subideals of this cube; if $N>2^d$ there is an extra category compatible with at least $d-1$ of the binary vertices, permitting every requested link of size at most five. This proves the ambient-truncated maximum. Finally the second assertion of Lemma~\ref{ind} forbids the unrestricted maximum in fewer than $d$ active factors.
+\end{proof}
+
+The first plateaux are $22$ for $42\le r\le47$, $80$ for $48\le r\le53$, and $202$ for $54\le r\le59$. This contrasts with ambient-only maximum entangled-subspace results \cite{lj}; here $r$ is fixed while the format is unrestricted. The analytic induction covers every subsequent positive count without extrapolating numerical rank tests. The zero count is arbitrary subject to the ambient dimension. The theorem does not give the sharp maximum in every format with fewer than $d$ active factors, or a new Lean or external-review claim.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, \href{https://github.com/vexpaer/justsomepaper/tree/a368a88b202be62f26df81875444fcbe143fb0b5/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{fixed source}, 2027.
+\bibitem{six} X. Wang, \emph{The exact minimum rank at border rank six}, \href{https://github.com/vexpaer/justsomepaper/tree/6190936810e032848dec1e5197fc21b02e3abf91/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-minimum}{fixed source}, 2027.
+\bibitem{four} X. Wang, \emph{Multipartite border-rank-four witness inertia}, \href{https://github.com/vexpaer/justsomepaper/tree/c6dc6ffe58ba5ec961e6491351e4c2f6aa05387e/papers/entanglement-witness-inertia-classification/multipartite-border-rank-four-inertia}{fixed source}, 2027.
+\bibitem{lj} B. Lovitz and N. Johnston, \emph{Entangled subspaces and generic local state discrimination with pre-shared entanglement}, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}, 2020.
+\end{thebibliography}
+\end{document}

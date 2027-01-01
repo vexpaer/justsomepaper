@@ -332,7 +332,49 @@ theorem thm_full_het_box_n6 :
 /-- Unified Theorem 1 of `papers/isotropic-zero-error-schmidt/rank-five-full-heterogeneous-boxes`:
 simultaneous full-box rank-5 Bell-threshold surfaces, full `I_n^n` boxes, and `l_∞` cubes
 (radii `29/5000` and `7/2500`) for `n = 5` and `n = 6`. -/
-theorem thm1_rank_five_full_heterogeneous_boxes :=
+theorem thm1_rank_five_full_heterogeneous_boxes :
+    ((∀ F : Fin 5 → ℝ,
+      (∀ i : Fin 4, (171 / 250 : ℝ) ≤ F i.succ ∧ F i.succ ≤ (87 / 125 : ℝ)) →
+      (1 / 4 : ℝ) < 5 / (2 * ∏ i : Fin 4, (2 * F i.succ)) ∧
+      5 / (2 * ∏ i : Fin 4, (2 * F i.succ)) < 1) ∧
+    (∀ F : Fin 5 → ℝ,
+      (∀ i : Fin 4, (171 / 250 : ℝ) ≤ F i.succ ∧ F i.succ ≤ (87 / 125 : ℝ)) →
+      (1 / 4 : ℝ) ≤ F 0 → F 0 ≤ 1 →
+      (IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 5 => 2) F) ↔
+        F 0 ≤ 5 / (2 * ∏ i : Fin 4, (2 * F i.succ))) ∧
+      ((4 : ℝ) < ∏ i : Fin 5, (2 * F i) →
+        ∏ i : Fin 5, (2 * F i) ≤ 5 →
+        IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 5 => 2) F) ∧
+        ¬ IsSchmidtNumberLe 4 (prodIsoState (fun _ : Fin 5 => 2) F))) ∧
+    (∀ F : Fin 5 → ℝ,
+      (∀ i : Fin 5, (171 / 250 : ℝ) ≤ F i ∧ F i ≤ (87 / 125 : ℝ)) →
+      ((IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 5 => 2) F) ∧
+        ¬ IsSchmidtNumberLe 4 (prodIsoState (fun _ : Fin 5 => 2) F)) ↔
+        ∏ i : Fin 5, (2 * F i) ≤ 5)) ∧
+    (∀ F : Fin 5 → ℝ,
+      (∀ i : Fin 5, |F i - IsotropicZeroErrorSchmidt.ExactFiveSixN5.f5_exact| ≤ (29 / 5000 : ℝ)) →
+      ∀ i : Fin 5, (171 / 250 : ℝ) ≤ F i ∧ F i ≤ (87 / 125 : ℝ))) ∧
+    ((∀ F : Fin 6 → ℝ,
+      (∀ i : Fin 5, (651 / 1000 : ℝ) ≤ F i.succ ∧ F i.succ ≤ (821 / 1250 : ℝ)) →
+      (1 / 4 : ℝ) < 5 / (2 * ∏ i : Fin 5, (2 * F i.succ)) ∧
+      5 / (2 * ∏ i : Fin 5, (2 * F i.succ)) < 1) ∧
+    (∀ F : Fin 6 → ℝ,
+      (∀ i : Fin 5, (651 / 1000 : ℝ) ≤ F i.succ ∧ F i.succ ≤ (821 / 1250 : ℝ)) →
+      (1 / 4 : ℝ) ≤ F 0 → F 0 ≤ 1 →
+      (IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 6 => 2) F) ↔
+        F 0 ≤ 5 / (2 * ∏ i : Fin 5, (2 * F i.succ))) ∧
+      ((4 : ℝ) < ∏ i : Fin 6, (2 * F i) →
+        ∏ i : Fin 6, (2 * F i) ≤ 5 →
+        IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 6 => 2) F) ∧
+        ¬ IsSchmidtNumberLe 4 (prodIsoState (fun _ : Fin 6 => 2) F))) ∧
+    (∀ F : Fin 6 → ℝ,
+      (∀ i : Fin 6, (651 / 1000 : ℝ) ≤ F i ∧ F i ≤ (821 / 1250 : ℝ)) →
+      ((IsSchmidtNumberLe 5 (prodIsoState (fun _ : Fin 6 => 2) F) ∧
+        ¬ IsSchmidtNumberLe 4 (prodIsoState (fun _ : Fin 6 => 2) F)) ↔
+        ∏ i : Fin 6, (2 * F i) ≤ 5)) ∧
+    (∀ F : Fin 6 → ℝ,
+      (∀ i : Fin 6, |F i - f6_exact| ≤ (7 / 2500 : ℝ)) →
+      ∀ i : Fin 6, (651 / 1000 : ℝ) ≤ F i ∧ F i ≤ (821 / 1250 : ℝ))) :=
   And.intro IsotropicZeroErrorSchmidt.FullHetBoxN5.thm_full_het_box_n5 thm_full_het_box_n6
 
 end IsotropicZeroErrorSchmidt.FullHetBoxN6

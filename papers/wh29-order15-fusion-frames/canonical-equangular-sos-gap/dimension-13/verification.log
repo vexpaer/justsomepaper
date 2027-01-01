@@ -1,0 +1,20 @@
+STEP A PASS: Exact F_13 symplectic, Gauss-sum (rank P_0 = 5), D_4 orbit-permutation, and L_0 > sqrt(3) verified.
+STEP B PASS: Outward interval V_0(13) & Q_24 constructed (max Q_24 interval width = 682065940723961786582 / 10^40).
+STEP C PASS: Exact D_4 signed-permutation and pure-integer irrep bases verified (n_inv = 2710).
+STEP D PASS: Outward interval orbit quadratics built (max d_k interval width = 3393399057648986057348 / 10^40).
+STEP E PASS: Exact interval polynomial residual computed over 2,710 monomials (max |Delta_m| <= 467262694559742412322099302976007 / 10^40).
+STEP F PASS: Exact zero-residual absorption covered 2,710/2,710 monomials (max row-l1 shift <= 1709913898877272636978896202030507 / 10^40).
+STEP G: Exact Interval Cholesky strict positive definiteness proofs:
+  G_A1 (55x55) - diag(rho): STRICT PD (min_piv_lo = 89072061188194299492146890765525185375 / 10^40, max_rho = 1709913898877272636978896202030507 / 10^40)
+  G_A2 (30x30) - diag(rho): STRICT PD (min_piv_lo = 82490762358812183028368562983153276737 / 10^40, max_rho = 108708085617593779226714434184 / 10^40)
+  G_B1 (42x42) - diag(rho): STRICT PD (min_piv_lo = 85270005924255427524821612752528918562 / 10^40, max_rho = 639421778527344835657510707729092 / 10^40)
+  G_B2 (42x42) - diag(rho): STRICT PD (min_piv_lo = 93201970077503236636015734097681168986 / 10^40, max_rho = 87696663817371348635809458403855 / 10^40)
+  G_E  (78x78) - diag(rho): STRICT PD (min_piv_lo = 107012886309590524262387340187399355080 / 10^40, max_rho = 0 / 10^40)
+  S1_A1 ( 6x 6)            : STRICT PD (min_piv_lo = 1128809013803948190847604899954123427 / 10^40)
+  S1_A2 ( 1x 1)            : STRICT PD (min_piv_lo = 1182457270000000000000000000000000000 / 10^40)
+  S1_B1 ( 3x 3)            : STRICT PD (min_piv_lo = 590237985809491954754123793359766059 / 10^40)
+  S1_B2 ( 3x 3)            : STRICT PD (min_piv_lo = 2047351943758945368769605490425154398 / 10^40)
+  S1_E  ( 6x 6)            : STRICT PD (min_piv_lo = 717835509244180648837058452399888539 / 10^40)
+
+ALL CHECKS PASSED: Unconditional Global Putinar Degree-4 Refutation of [0, 1.732100] on Full Herm_1(V_0(13))!
+Conclusion: L_eq(Herm_1(V_0(13))) > 1.732100 > sqrt(3).

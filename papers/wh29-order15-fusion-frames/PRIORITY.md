@@ -104,3 +104,7 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## R425 canonical coherence dichotomy (audited revision 2)
 
 [PDF](canonical-coherence-dichotomy/paper.pdf) · [audit](canonical-coherence-dichotomy/AUDIT.md). Seven canonical fixed spaces have strict all-Hermitian normalized coherence lower bounds above sqrt(3); nine full-rank density certificates have strict upper bounds below sqrt(3), obstructing tensor-power relaxations with the stated product objective. Exact interval verifier 16/16, independent byte-identical replay, algebraic twirl and Fourier–chirp audit. No signed-weight/private R423–424 dependency, no bosonic or SIC conjecture claim, no Lean. E/89 retained.
+
+## R430 Rev. 2 and R431: full canonical equiangular SOS gaps
+
+[Dimension 7 and dimension 13 supplements](canonical-equangular-sos-gap/): all trace-one Hermitian operators supported on the specified canonical Zauner spaces; no extra symmetry or positivity assumption in the lower bounds. For dimension 7 the second-order SDP optimum lies in [1.347560, 1.347570], every exact equiangular operator has L > 1.347700, and a strictly positive density attains 1.349200. In dimension 13 a D4-averaged degree-four zero-residual certificate proves L > 1.732100 > sqrt(3) for every exact equiangular operator. Independent exact covariance audit (88,084 entrywise identities), original integer interval replay and rigorous residual-absorption checks. No new claim from the private R428 upper bound; no general WH-SIC/Zauner/cyclicity solution, no Lean. E/89 retained.

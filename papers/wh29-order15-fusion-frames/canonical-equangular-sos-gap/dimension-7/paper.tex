@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+cmtext-bsr-interpolated.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor,microtype}
+\emergencystretch=1.5em
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{\textbf{An Unconditional Two-Sided Outward-Interval Sandwich on\\Full Un-Symmetrized $\mathrm{Herm}_1(V_0(7))$ and $\mathcal{D}(V_0(7))$}\\[4pt]
+\large\normalfont (Track 1 / Round 430 Rev.~2 --- \textit{Status: Unformalized})}
+
+\author{Ximing Wang\\
+\small South China University of Technology}
+
+\date{January 1, 2027}
+
+\begin{document}
+\sloppy
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\maketitle
+
+\begin{abstract}
+Let $V_0(7) \subset \C^7$ denote the canonical $3$-dimensional Zauner eigenspace of the Weyl--Heisenberg (WH) metaplectic Clifford operator $U_Z'$ in dimension $p=7$, let $\Herm_1(V_0(7)) = \{\rho \in \Herm(V_0(7)) : \Tr(\rho)=1\} \cong \R^8$ be the full un-symmetrized affine space of unit-trace Hermitian operators supported on $V_0(7)$, and let $\mathcal{D}(V_0(7)) = \{\rho \in \Herm_1(V_0(7)) : \rho \succeq 0\}$ be the corresponding convex set of mixed quantum states. Using exact finite-field Gauss-sum identities, outward-rounded integer interval arithmetic at scale $S = 10^{40}$ (zero floating-point operations), a Neumann-series inverse bound for exact primal equality, exact zero-residual real absorption for degree-$4$ Putinar certificates, and an outward-interval Banach fixed-point certification, we prove the unconditional two-sided sandwich
+\begin{align*}
+1.347560 &\;\le\; L_2^{\mathrm{SDP}}\bigl(\Herm_1(V_0(7))\bigr) \;\le\; 1.347570 \;<\; 1.347700 \\
+         &\;<\; L_{\mathrm{eq}}\bigl(\Herm_1(V_0(7))\bigr) \;\le\; L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(7))\bigr) \;\le\; 1.349200 \;<\; \frac{7(\sqrt{2}-1)}{2},
+\end{align*}
+where the upper bound is witnessed by a genuine strictly positive definite mixed state $\rho^* \in \mathcal{D}(V_0(7))$ satisfying $\rho^* \succ 0.13\,I_3$. This revision (Rev.~2) replaces all fixed-point midpoint approximations from the initial Round~430 draft with true outward-rounded intervals and exact zero-residual perturbation arguments.
+\end{abstract}
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+In Zauner's program~\cite{Zauner1999,Appleby2005,ScottGrassl2010,ABDF2017,AFK2020} and the ambient WH frame geometry~\cite{BosWaldron2015,GurevichHadani2007}, a unit-trace Hermitian operator $\rho \in \Herm_1(V_0(7))$ is \emph{equiangular} if all $48$ non-trivial squared WH overlaps $q_v(\rho) = |\Tr(\rho D_v)|^2$ ($v \in \F_7^2 \setminus \{(0,0)\}$) share a common value $\bar q(\rho)$, with scaled coherence $L(\rho) = 7\sqrt{\bar q(\rho)}$. Because $\rho$ is Hermitian and supported on the Zauner eigenspace $V_0(7)$, $q_v(\rho)$ is constant on each of the $8$ orbits of $\langle -I, F_Z\rangle$ in $\F_7^2 \setminus \{(0,0)\}$.
+
+\paragraph{Explicit scope boundaries and audit revisions.}
+This manuscript establishes an exact two-sided separation between the degree-$2$ semidefinite relaxation $L_2^{\mathrm{SDP}}(\Herm_1(V_0(7)))$ and the true equiangular infima $L_{\mathrm{eq}}(\Herm_1(V_0(7)))$ and $L_{\mathrm{eq}}(\mathcal{D}(V_0(7)))$ on the fixed $3$-dimensional subspace $V_0(7)$. Specifically:
+\begin{enumerate}
+\item The scope is strictly limited to mixed and unit-trace Hermitian operators supported on $V_0(7)$; it does \textbf{not} solve Zauner's conjecture or establish global pure-state WH-SIC existence.
+\item Following independent mathematical audit feedback from \texttt{dot} on the initial Round~430 package, this revision (Rev.~2) eliminates every midpoint-as-interval approximation: (i) $(U_Z')^3 = I_7$ and $\mathrm{rank}(P_0)=3$ are proved algebraically via exact $\F_7$ quadratic Gauss sums; (ii) Theorem~\ref{thm:t1}(b) achieves \emph{exact} primal equality via a $9$-coordinate Neumann inverse bound $\|A_{\mathrm{true}}^{-1}\|_\infty < 9$; (iii) Theorem~\ref{thm:t2} achieves \emph{identically zero} polynomial residual via exact real symmetric absorption $\delta G$ (with zero floor rounding and zero ``$1\,\mathrm{ulp}$'' claims); and (iv) Theorem~\ref{thm:t3} propagates outward-rounded intervals through every step of the Banach fixed-point and positivity proof.
+\item Verification status is \textbf{Unformalized} (no Lean~4 formalization and no CI badge). All bounds are certified by the standalone zero-float Python verifier \texttt{verify\_round430\_rev2.py}.
+\end{enumerate}
+
+\section{Exact \texorpdfstring{$\F_7$}{F7} Gauss-Sum Projector and Outward-Interval Geometry}
+\label{sec:algebra}
+
+Fix $p=7$, $\omega := e^{2\pi i / 7}$, and $2^{-1} \equiv 4 \pmod 7$. Define the WH displacement operators $D(a,b)_{x+a,x} = \omega^{4ab + bx}$ and the metaplectic Zauner kernel
+\[
+(U_{Z,\mathrm{raw}})_{x,y} := \frac{1}{\sqrt{7}}\,\omega^{4x^2 + xy} \qquad (x,y \in \F_7),
+\]
+and set $U_Z' := i\, U_{Z,\mathrm{raw}}$ and $P_0 := \frac{1}{3}\bigl(I_7 + U_Z' + (U_Z')^2\bigr) = \frac{1}{3}\bigl(I_7 + i\,U_{Z,\mathrm{raw}} - U_{Z,\mathrm{raw}}^2\bigr)$.
+
+\begin{theorem}[Exact $\F_7$ Gauss-Sum Projector and Covariance]
+\label{thm:algebra}
+Over $\C^7$, the following identities hold \emph{exactly}:
+\begin{enumerate}
+\item $(U_{Z,\mathrm{raw}})^3 = i\, I_7$, hence $(U_Z')^3 = I_7$, and $P_0$ is an exact orthogonal projector onto $V_0(7) := \ker(U_Z' - I_7)$ of rank $\Tr(P_0) = 3$.
+\item $U_Z'$ satisfies exact Fourier--chirp Weyl covariance $U_Z' D(1,0) (U_Z')^\dagger = D(0,1)$ and $U_Z' D(0,1) (U_Z')^\dagger = D(6,6)$, so $q_v(\rho)$ is invariant under $\langle -I, F_Z\rangle$ for every $\rho \in \Herm_1(V_0(7))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $2\cdot 4 \equiv 1 \pmod 7$, completing the square gives $4y^2 + (x+z)y \equiv 4(y+x+z)^2 - 4(x+z)^2 \pmod 7$. Because $7 \equiv 3 \pmod 4$, the standard quadratic Gauss sum is $g(7) = \sum_{u=0}^6 \omega^{u^2} = +i\sqrt{7}$, and $\bigl(\frac{4}{7}\bigr) = +1$, so
+\[
+(U_{Z,\mathrm{raw}}^2)_{x,z} = \frac{1}{7}\omega^{4x^2 - 4(x+z)^2}\sum_{u=0}^6 \omega^{4u^2} = \frac{i}{\sqrt{7}}\,\omega^{-4z^2 - xz}.
+\]
+Multiplying once more by $U_{Z,\mathrm{raw}}$ yields $(U_{Z,\mathrm{raw}}^3)_{x,w} = \frac{i}{7}\sum_{z=0}^6 \omega^{z(w-x)} = i\,\delta_{x,w}$. Thus $(U_Z')^3 = i^3 (i I_7) = I_7$. Using $\bigl(\frac{5}{7}\bigr) = -1$ and $\bigl(\frac{-1}{7}\bigr) = -1$, we obtain
+\[
+\Tr(P_0) = \frac{1}{3}\Bigl(7 + \frac{i}{\sqrt{7}}\Bigl(\frac{5}{7}\Bigr)(i\sqrt{7}) - \frac{i}{\sqrt{7}}\Bigl(\frac{-5}{7}\Bigr)(i\sqrt{7})\Bigr) = \frac{7 + 1 + 1}{3} = 3.
+\]
+Weyl covariance follows by direct comparison of the exponents in $U_Z' D(a,b)=D(-b,a-b)U_Z'$ modulo $7$; the accompanying \texttt{exact\_covariance.py} checks every such entry.
+\end{proof}
+
+Applying outward-rounded integer interval arithmetic at scale $S = 10^{40}$ (Machin's formula for $\pi$ with alternating tail bound, degree-$55$ Taylor series for $\cos/\sin$ with Lagrange remainder, and exact \texttt{isqrt} for $\sqrt{7}, \sqrt{2}, \sqrt{6}$) to Gram--Schmidt orthonormalization of columns $0,1,2$ of $P_0$ produces a rigorous interval enclosure of a true exact orthonormal basis $V_0 \in \C^{7\times 3}$ of $V_0(7)$ (every pivot norm lower bound strictly positive). Parameterizing $\rho(x) = \frac{1}{3}I_3 + \sum_{j=1}^8 x_j H_j \in \Herm_1(V_0(7))$ in the standard orthonormal basis $\{H_j\}_{j=1}^8$ of $\Herm_0(V_0(7))$ yields outward-rounded interval enclosures for all $8$ orbit quadratic forms $q_k(x) = \begin{pmatrix}1 & x^T\end{pmatrix}\widetilde{Q}_k\begin{pmatrix}1\\ x\end{pmatrix}$ ($k=0,\dots,7$), with maximum entry interval width $\le 2.34\times 10^{-25}$.
+
+\section{Main Results: Outward-Interval Two-Sided Sandwich}
+\label{sec:main}
+
+\begin{theorem}[Tight $t=2$ SDP Bracket with Exact Primal Equality]
+\label{thm:t1}
+On the full un-symmetrized space $\Herm_1(V_0(7))$, the degree-$2$ Shor/moment relaxation value $L_2^{\mathrm{SDP}}(\Herm_1(V_0(7)))$ satisfies
+\[
+\frac{1{,}347{,}560}{1{,}000{,}000} \;\le\; L_2^{\mathrm{SDP}}\bigl(\Herm_1(V_0(7))\bigr) \;\le\; \frac{1{,}347{,}570}{1{,}000{,}000}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound (1a).} Let $\gamma_{\mathrm{lb}} = \frac{1{,}347{,}560^2}{49\cdot 10^{12}}$ and let $w \in 10^{-12}\Z^8$ ($\sum_{k=0}^7 w_k = 1$) be the dual weights in \texttt{r430\_canonical\_payload.json}. Evaluating $M_{\mathrm{dual,true}} = \sum_{k=0}^7 w_k \widetilde{Q}_{k,\mathrm{true}} - \gamma_{\mathrm{lb}} E_{00}$ in outward-rounded intervals gives a symmetric midpoint matrix $M_{\mathrm{dual,mid}}$ with row-radius sum $\max_i \rho_{\mathrm{dual},i} \le 5.88\times 10^{-25}$. Interval Cholesky certifies $M_{\mathrm{dual,mid}} - \mathrm{diag}(\rho_{\mathrm{dual}}) \succ 0$ (minimum pivot lower bound $\ge 4.315\times 10^{-7}$), whence $M_{\mathrm{dual,true}} \succ 0$ by diagonal dominance.
+
+\emph{Upper bound (1b, exact primal equality).} Let $\mu_{\mathrm{ub}}^2 = \frac{1{,}347{,}570^2}{49\cdot 10^{12}}$ and let $M_{\mathrm{mid}} \in 10^{-12}\Z^{9\times 9}$ be the symmetric payload matrix. Across the $9$ primal constraints ($M_{00}=1$ and $\langle \widetilde{Q}_{k,\mathrm{true}}, M\rangle = \mu_{\mathrm{ub}}^2$ for $k=0,\dots,7$), outward-rounded interval evaluation bounds the true residual vector $r_{\mathrm{true}} \in \R^9$ at $M_{\mathrm{mid}}$ by $\|r_{\mathrm{true}}\|_\infty \le r_{\mathrm{ub}} \le 5.166\times 10^{-13}$. Restricting perturbations $\delta M$ to the $9$ symmetric coordinate pairs
+\[
+\mathcal{C}_9 = \bigl\{(0,0),(4,4),(8,7),(5,5),(7,3),(8,6),(7,7),(1,1),(6,1)\bigr\}
+\]
+defines a $9\times 9$ linear map $A_{\mathrm{true}}$ enclosed in outward-rounded intervals. Using the exact rational inverse $B \in \Q^{9\times 9}$ of the truncated midpoint matrix, outward-rounded interval arithmetic proves $\|I_9 - B A_{\mathrm{true}}\|_\infty \le \theta_{\mathrm{ub}} < 10^{-6}$ and $\|B\|_\infty / (1 - \theta_{\mathrm{ub}}) \le 7.206114 < 9$. By the Neumann series theorem, $A_{\mathrm{true}}$ is invertible with $\|A_{\mathrm{true}}^{-1}\|_\infty \le 7.206114$, so $\delta v := -A_{\mathrm{true}}^{-1} r_{\mathrm{true}}$ defines an \emph{exact} real symmetric perturbation $\delta M$ supported on $\mathcal{C}_9$ such that $M_{\mathrm{true}} := M_{\mathrm{mid}} + \delta M$ satisfies all $9$ primal constraints \emph{identically with zero residual}. The exact row-$\ell_1$ perturbation bound satisfies $\max_i \rho_{M,i} \le 1.117\times 10^{-11}$, and interval Cholesky certifies $M_{\mathrm{mid}} - \mathrm{diag}(\rho_M) \succ 0$ (minimum pivot lower bound $\ge 4.756\times 10^{-7}$), proving $M_{\mathrm{true}} \succ 0$.
+\end{proof}
+
+\begin{theorem}[Global Putinar Degree-$4$ Refutation with Exact Zero-Residual Absorption]
+\label{thm:t2}
+No equiangular operator $\rho \in \Herm_1(V_0(7))$ satisfies $L(\rho) \le 1.347700$. Consequently,
+\[
+L_{\mathrm{eq}}\bigl(\Herm_1(V_0(7))\bigr) \;>\; \frac{1{,}347{,}700}{1{,}000{,}000} = 1.347700.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\bar q = \frac{1}{8}\sum_{k=0}^7 q_k$, $d_k = q_k - \bar q$ ($k=0,\dots,6$), and $g(x) = \mu_0^2 - \bar q(x)$ with $\mu_0 = \frac{1{,}347{,}700}{7\cdot 10^6}$. Using the rational payload multipliers $\lambda_{k,m} \in 10^{-12}\Z$ and matrices $S_{1,\mathrm{mid}} \in 10^{-12}\Z^{9\times 9}$, $G_{\mathrm{mid}} \in 10^{-12}\Z^{45\times 45}$, outward-rounded interval arithmetic computes an exact enclosure $[\Delta_m^{\mathrm{lo}}, \Delta_m^{\mathrm{hi}}]$ for the true real residual $\Delta_m$ of
+\[
+1 + \sum_{k=0}^6 \sum_{|m|\le 2} \lambda_{k,m}\, m(x)\, d_{k,\mathrm{true}}(x)
++ \bigl(m_1(x)^T S_{1,\mathrm{mid}} m_1(x)\bigr)\, g_{\mathrm{true}}(x)
++ m_2(x)^T G_{\mathrm{mid}} m_2(x)
+\]
+at every one of the $495$ monomials $m$ of degree $\le 4$ in $8$ variables, yielding $\max_m |\Delta_m| \le 3.281\times 10^{-11}$. Assigning each monomial $m$ to its canonical symmetric pair $(i(m), j(m))$ in the $45\times 45$ Gram matrix and defining the \emph{exact} real symmetric perturbation $(\delta G)_{i,i} = -\Delta_m$ ($i=j$) or $(\delta G)_{i,j} = (\delta G)_{j,i} = -\Delta_m/2$ ($i\neq j$) yields an exact real matrix $G_{\mathrm{true}} := G_{\mathrm{mid}} + \delta G$ for which the Putinar polynomial identity holds \emph{identically with zero residual} over $\R[x_1,\dots,x_8]$. Outward row-$\ell_1$ bounds give $\max_i \rho_{G,i} \le 1.786\times 10^{-10}$. Interval Cholesky certifies both $G_{\mathrm{mid}} - \mathrm{diag}(\rho_G) \succ 0$ (minimum pivot lower bound $\ge 9.488\times 10^{-2}$) and $S_{1,\mathrm{mid}} \succ 0$ (minimum pivot lower bound $\ge 1.815\times 10^1$). Hence $G_{\mathrm{true}} \succ 0$, ruling out every equiangular point with $L(\rho) \le 1.347700$. (The verifier likewise certifies the intermediate thresholds $L = 1.347600$ and $L = 1.347650$.)
+\end{proof}
+
+\begin{theorem}[Outward-Interval Banach Certification of a Genuine Mixed State]
+\label{thm:t3}
+There exists an exact equiangular mixed state $\rho^* \in \mathcal{D}(V_0(7))$ with $\rho^* \succ 0.13\,I_3$ and $L(\rho^*) = \frac{1{,}349{,}200}{1{,}000{,}000} = 1.349200 < \frac{7(\sqrt{2}-1)}{2}$. Consequently,
+\[
+L_{\mathrm{eq}}\bigl(\mathcal{D}(V_0(7))\bigr) \;\le\; 1.349200 \;<\; \frac{7(\sqrt{2}-1)}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $F_{\mathrm{true}}(x) = \bigl(q_{k,\mathrm{true}}(x) - \mu_3^2\bigr)_{k=0}^7$ with $\mu_3 = \frac{1{,}349{,}200}{7\cdot 10^6}$, and consider the Newton map $T(x) = x - A F_{\mathrm{true}}(x)$ on the $\ell_\infty$-ball $B_\infty(x_0, r_{\mathrm{ball}})$ of radius $r_{\mathrm{ball}} = 10^{-11}$, where $x_0 \in 10^{-12}\Z^8$ and $A \in 10^{-12}\Z^{8\times 8}$ are given in the payload. Propagating outward-rounded intervals through $F_{\mathrm{true}}(x_0)$, $J_{\mathrm{true}}(x_0)$, and the global Lipschitz constant $\mathrm{Lip}_{\mathrm{ub}} \ge 2\max_k \sum_{i,j}|Q_{k,\mathrm{true},ij}|$, \texttt{verify\_round430\_rev2.py} certifies:
+\[
+\kappa_{\mathrm{ub}} := \|I_8 - A J_{\mathrm{true}}(x_0)\|_\infty^{\mathrm{ub}} + \|A\|_\infty \mathrm{Lip}_{\mathrm{ub}} r_{\mathrm{ball}} \le 1.482\times 10^{-8} < \frac{1}{2},
+\]
+and $\|A F_{\mathrm{true}}(x_0)\|_\infty^{\mathrm{ub}} + \kappa_{\mathrm{ub}} r_{\mathrm{ball}} \le 3.169\times 10^{-13} < 10^{-11} = r_{\mathrm{ball}}$. By the Banach fixed-point theorem (and invertibility of $A$ implied by $\|I_8 - A J_{\mathrm{true}}(x_0)\|_\infty < 1$), $F_{\mathrm{true}}$ has a unique exact root $x^* \in B_\infty(x_0, 10^{-11})$. Finally, interval Cholesky on the $6\times 6$ real representation of $\rho(x_0)$ (with entry radii subtracted from the diagonal) certifies $\rho(x_0) \succ 0.14\,I_3$ (minimum pivot lower bound $\ge 1.715\times 10^{-2}$). Since $\|H_j\|_{\mathrm{op}} \le 1$ and $\|x^* - x_0\|_\infty \le 10^{-11}$, $\|\rho(x^*) - \rho(x_0)\|_{\mathrm{op}} \le 8\times 10^{-11} < 0.01$, so $\rho^* := \rho(x^*) \succ 0.13\,I_3$. Exact integer arithmetic $(2\cdot 1{,}349{,}200 + 7\cdot 10^6)^2 < 2\cdot (7\cdot 10^6)^2$ confirms $1.349200 < \frac{7(\sqrt{2}-1)}{2}$.
+\end{proof}
+
+\paragraph{Attainment and scope.}
+The infimum over unit-trace Hermitian operators at fixed finite dimension cannot approach a finite forbidden threshold without attaining it. Indeed, Weyl orthogonality gives
+$\sum_{v\ne0}|\operatorname{Tr}(\rho D_v)|^2=p\operatorname{Tr}(\rho^2)-1$,
+so bounded common overlap controls the Hilbert--Schmidt norm. Equiangularity and the trace constraint are closed. Thus a nonempty finite sublevel sequence has a convergent subsequence; the strict exclusion extends to a strict infimum inequality. This argument does not assume positivity or additional symmetry and does not assert a new pure-state SIC result.
+
+\section{Reproducibility and Audit Summary}
+\label{sec:repro}
+
+The verification directory includes {\small\texttt{verify\_round430\_rev2.py}}, {\small\texttt{r430\_canonical\_payload.json}}, {\small\texttt{paper.tex}}, and {\small\texttt{paper.pdf}}. An AST audit confirms zero floating-point literals, zero \texttt{float} casts, and zero external numeric imports. Across three independent replays, running {\small\texttt{python3 verify\_round430\_rev2.py}} completes in $\approx 0.4\,\mathrm{s}$ with byte-identical stdout SHA-256:
+\begin{center}
+{\small\texttt{c949f0a6cb5341a19d6c996861eebdec78f0ec08bece928ed5b81497ced54335}}.
+\end{center}
+
+\paragraph{Acknowledgments.}
+We gratefully acknowledge Zauner, Appleby, Scott--Grassl, ABDF, AFK, Bos--Waldron, Gurevich--Hadani, Putinar, our merged public baselines (\texttt{81f03d47}--\texttt{1bd2b5a9}), and \texttt{dot} for the precise mathematical audit of the initial Round~430 draft that directly motivated this outward-interval revision. AI assistance was used for symbolic exploration, SDP formulation, and draft/verifier preparation under human direction.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2020} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 / related AFK framework.
+\bibitem{BosWaldron2015} L.~Bos and S.~Waldron, \emph{Remarks on spherical designs and equiangular tight frames}, 2015.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\end{thebibliography}
+
+\end{document}

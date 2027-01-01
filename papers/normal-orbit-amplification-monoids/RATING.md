@@ -19,4 +19,7 @@ O gate: problem significance derives from the stronger complete universal classi
 **Further reassessment, 2027-01-01:** [Order-nine supplement](order-nine/paper.pdf), dual color quantization and two-scale global trace bound, improves 12→9 without minimality claim. Six axes reviewed; provisional O/90 retained, no distinct O admission.
 
 
-**Scoped Lean supplement (2027-01-02):** Phase 3 scoped Lean verification (64 theorems) covers algebraic identities and conditional perturbation/coercivity implications; whole-paper analytic hypotheses not verified. Exact branch 04981500 passed CI 53202619616; main CI pending. Mathematical O/90 unchanged.
+**Scoped Lean supplement (2027-01-02):** Phase 3 scoped Lean verification (64 theorems) covers algebraic identities and conditional perturbation/coercivity implications; whole-paper analytic hypotheses not verified. Exact branch 04981500 passed CI 53202619616; main CI 53208147356 passed. Mathematical O/90 unchanged.
+
+
+**Phase 4 scoped supplement:** Phase 4 scoped Lean verification (78 theorems): exact Hilbert–Schmidt Cauchy–Schwarz/trace pinching identities, spectral projection weight identities, commutator elimination and conditional rational common-stage UHF monoid arithmetic. Exact branch 99aefe4b passed CI 53213358784; Phase 4 main CI pending. Previous Phase 3 main CI 53208147356 passed. Full analytic estimates and UHF projection existence/quantization hypotheses not formalized, no whole-paper claim. Mathematical O/90 unchanged.

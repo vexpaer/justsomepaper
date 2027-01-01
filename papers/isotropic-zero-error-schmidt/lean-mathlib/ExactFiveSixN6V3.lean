@@ -1,6 +1,7 @@
 import Mathlib
 import GramFactorCertCore
 import ExactFiveSixN6Data
+import ExactFiveSixN6V1
 
 namespace IsotropicZeroErrorSchmidt.ExactFiveSixN6
 

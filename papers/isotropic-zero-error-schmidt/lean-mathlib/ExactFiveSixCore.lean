@@ -386,6 +386,72 @@ def allOnes (n : ℕ) : G2 n := fun _ => 1
 lemma indVec_univ (n : ℕ) : indVec (Finset.univ : Finset (Fin n)) = allOnes n := by
   ext i; simp [indVec, allOnes]
 
+/-- Replace the rightmost leaf (`allOnes n`) of a `BinTree α n` with `v` by pure structural recursion. -/
+def setRightmost {α : Type*} (v : α) : {n : ℕ} → BinTree α n → BinTree α n
+  | 0, .leaf _ => .leaf v
+  | _ + 1, .node l r => .node l (setRightmost v r)
+
+/-- Perfect binary tree of depth `n` with `1` at `allOnes n` and `0` elsewhere. -/
+def unitRightmost : (n : ℕ) → BinTree ℤ n
+  | 0 => .leaf 1
+  | n + 1 => .node (zeroTree n) (unitRightmost n)
+
+private lemma evalTree_zeroTree_aux : {n : ℕ} → (u : G2 n) → evalTree (zeroTree n) u = 0
+  | 0, _ => rfl
+  | _ + 1, u => by
+    simp only [zeroTree, evalTree]
+    split_ifs <;> exact evalTree_zeroTree_aux _
+
+lemma evalTree_setRightmost {α : Type*} (v : α) :
+    {n : ℕ} → (t : BinTree α n) → (u : G2 n) →
+      evalTree (setRightmost v t) u = if u = allOnes n then v else evalTree t u
+  | 0, .leaf _, u => by
+    have hu : u = allOnes 0 := by ext i; exact i.elim0
+    simp [setRightmost, evalTree, hu]
+  | n + 1, .node l r, u => by
+    simp only [setRightmost, evalTree]
+    by_cases h0 : u 0 = 0
+    · have hne : u ≠ allOnes (n + 1) := fun h => by
+        have := congr_fun h 0
+        simp [allOnes, h0] at this
+      simp [h0, hne]
+    · have h1 : u 0 = 1 := by
+        rcases zmod2_cases (u 0) with h | h
+        · exact absurd h h0
+        · exact h
+      have hiff : (u = allOnes (n + 1)) ↔ (fun i : Fin n => u i.succ) = allOnes n := by
+        constructor
+        · intro h; ext i; simpa [allOnes] using congr_fun h i.succ
+        · intro h; ext i; refine Fin.cases ?_ ?_ i
+          · simpa [allOnes] using h1
+          · intro j; simpa [allOnes] using congr_fun h j
+      simp only [h0, ↓reduceIte, evalTree_setRightmost v r (fun i => u i.succ), hiff]
+
+lemma evalTree_unitRightmost :
+    (n : ℕ) → (u : G2 n) →
+      evalTree (unitRightmost n) u = if u = allOnes n then 1 else 0
+  | 0, u => by
+    have hu : u = allOnes 0 := by ext i; exact i.elim0
+    simp [unitRightmost, evalTree, hu]
+  | n + 1, u => by
+    simp only [unitRightmost, evalTree]
+    by_cases h0 : u 0 = 0
+    · have hne : u ≠ allOnes (n + 1) := fun h => by
+        have := congr_fun h 0
+        simp [allOnes, h0] at this
+      simp [h0, hne, evalTree_zeroTree_aux]
+    · have h1 : u 0 = 1 := by
+        rcases zmod2_cases (u 0) with h | h
+        · exact absurd h h0
+        · exact h
+      have hiff : (u = allOnes (n + 1)) ↔ (fun i : Fin n => u i.succ) = allOnes n := by
+        constructor
+        · intro h; ext i; simpa [allOnes] using congr_fun h i.succ
+        · intro h; ext i; refine Fin.cases ?_ ?_ i
+          · simpa [allOnes] using h1
+          · intro j; simpa [allOnes] using congr_fun h j
+      simp only [h0, ↓reduceIte, evalTree_unitRightmost n (fun i => u i.succ), hiff]
+
 lemma suppOfG2_allOnes (n : ℕ) : suppOfG2 (allOnes n) = Finset.univ := by
   ext i; simp [suppOfG2, allOnes]
 

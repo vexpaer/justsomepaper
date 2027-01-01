@@ -83,21 +83,26 @@ lemma h_piv6_inj : ∀ j1 j2 : G2 6, j1 ≠ allOnes 6 → j2 ≠ allOnes 6 →
   simp only [pivKey6Tree, evalTree_buildTree, h1, h2, ↓reduceIte, h]
 
 def cCols6 : BinTree (BinTree ℤ 6) 6 :=
-  buildTree 6 (fun j =>
-    if j = allOnes 6 then buildTree 6 (fun u => if u = allOnes 6 then 1 else 0)
-    else buildTree 6 (fun u => if u = allOnes 6 then 0 else evalTree (M6 (evalTree pivK6 j)) (permG2 (evalTree pivP6 j) u)))
+  setRightmost (unitRightmost 6)
+    (buildTree 6 (fun j =>
+      setRightmost 0
+        (buildTree 6 (fun u => evalTree (M6 (evalTree pivK6 j)) (permG2 (evalTree pivP6 j) u)))))
 
 def cDens6 : BinTree ℤ 6 :=
-  buildTree 6 (fun j => if j = allOnes 6 then 1 else evalTree (M6 (evalTree pivK6 j)) 0)
+  setRightmost 1 (buildTree 6 (fun j => evalTree (M6 (evalTree pivK6 j)) 0))
 
 lemma hcCols6 : ∀ j u : G2 6,
     evalTree (evalTree cCols6 j) u =
       if j = allOnes 6 then (if u = allOnes 6 then 1 else 0)
       else (if u = allOnes 6 then 0 else evalTree (M6 (evalTree pivK6 j)) (permG2 (evalTree pivP6 j) u)) := by
-  intro j u; by_cases hj : j = allOnes 6 <;> simp [cCols6, evalTree_buildTree, hj]
+  intro j u
+  by_cases hj : j = allOnes 6
+  · simp [cCols6, evalTree_setRightmost, evalTree_unitRightmost, hj]
+  · simp [cCols6, evalTree_setRightmost, evalTree_buildTree, hj]
 
 lemma hcDens6 : ∀ j : G2 6,
     evalTree cDens6 j = if j = allOnes 6 then 1 else evalTree (M6 (evalTree pivK6 j)) 0 := by
-  intro j; rw [cDens6, evalTree_buildTree]
+  intro j
+  simp [cDens6, evalTree_setRightmost, evalTree_buildTree]
 
 end IsotropicZeroErrorSchmidt.ExactFiveSixN6

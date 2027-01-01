@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Complete unrestricted inertia envelope at multipartite border rank fifteen}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}\emergencystretch=2em\maketitle
+\begin{abstract}
+We determine the complete unrestricted coupled inertia envelope for Hermitian operators nonnegative on all tensors of complex border rank at most fifteen. For $r=15(d+1)+s$, $d\ge7$, $0\le s\le14$, the maximum negative inertia is $2^d-15(d+1)$, and it is zero below 120 positives. All intermediate counts occur; the full maximum requires at least $d$ nontrivial physical factors when the ambient dimension is sufficient. An exact colored dual-deletion certificate for partial jets permits higher-dimensional tangent-relation recovery without assuming that a partially specified jet imposes generic conditions. The last cases are resolved through low-incidence link projection, flexible corner interpolation and a subsidiary rank-six lemma.
+\end{abstract}
+\section{Statement}
+Let $r,q$ be strictly positive and negative inertia, $N$ the ambient dimension and $p$ the number of physical factors with local dimension at least two. As in the preceding work, we use the Borel projection criterion \cite{hier}: for $q>0$, attainability is equivalent to $r+q\le N$ and the existence of a compatible coordinate order ideal of that size whose generic projected border-rank-$k$ cone dimension $D_k$ is at most $r$. Ignoring color incompatibility leaves the multiaffine moment Jacobian unchanged.
+\begin{theorem}\label{main}
+The complete unrestricted negative-inertia envelope at level fifteen is
+\[
+ Q_{15}(r)=\begin{cases}
+ 0,&0\le r<120,\\
+ 2^d-15(d+1),&r=15(d+1)+s,\ d\ge7,\ 0\le s\le14 .
+ \end{cases}
+\]
+All intermediate nonnegative counts are attainable. In a format with $p\ge d$ and $N\ge r$, the maximum is $\min(Q_{15}(r),N-r)$; when $N\ge r+Q_{15}(r)$, full attainment requires $p\ge d$. Moreover for $p\le d-1$, $d\ge8$,
+\[
+ q\le Q_{15}(r)-\left\lceil\frac{2^d-28(d+1)}{d+2}\right\rceil.
+\]
+\end{theorem}
+We use the earlier exact $R_{15}=121$ (dominance of every projected coordinate family of size at most 120) and its first-row rigidity \cite{prior}, as well as the full unrestricted envelopes through level fourteen \cite{fourteen}. No part of the level-fifteen higher envelope is assumed.
+
+\section{Exact initial-band reduction}
+We must prove rank at least $121+s$ for families of size $m=129+s$ in unrestricted formats and $m=128+s$ when $p\le6$, $0\le s\le14$. Every such family has at least eight categories. Choose a minimum-incidence vertex $z$ of incidence $t$; its deletion $A$ has size $a=m-t$ and link $B$ has size $t$ on $b$ vertices. If $t\le s$, ordinary deletion gain $\min(15,t)$ and residue induction settle the case.
+
+Use the transparent recursive arithmetic from \cite{fourteen}: the upper total-incidence recurrence $L(1)=0$, $L(m)=\max_{1\le t\le m/2}(L(a)+L(t)+t)$ yields $vt\le L(a)+L(t)+t$ for $v$ vertices. The missing-link condition is $2t(2^e-1)\le2^e(m-2t)$ for $e=v-1-b>0$. Deletion and link minimum incidences propagate as at least $\lceil t/2\rceil$ and $\max(1,t-\lfloor a/2\rfloor)$. The lower rank uses prior inverse envelopes $H_j$ ($j\le14$, conservative truncated input for levels 3 and 4), one- and two-affine-basis estimates, and the exact rank-two graph formula with its bipartite-component capacity bound. The same recursive deletion and two-sided splits
+\[
+D_k(I)\ge\min(a,D_{k-l}(A)+l)+\min(t,D_l(B)+k-l)
+\]
+give the lower bounds by induction on vertex count. The independently established first-row dominance for $10\le j\le14$ with at least eight occupied categories is $D_j\ge\min(n,8j+1)$ and is used as another base bound. This is the public recursion in \cite{fourteen}, without special numerical flags; the sole change is the prior level-fourteen input and the new target.
+
+The exact program \texttt{check15.py} leaves 144 unrestricted and 157 restricted tuples, all $v=8$, as follows.
+\[
+\begin{array}{lrr}
+\toprule
+\text{closure}&m=129+s&m=128+s\\
+\midrule
+\text{partial five-base jets}&26&30\\
+\text{partial six-base jets}&51&50\\
+\text{six-link two jets or isolate reduction}&12&15\\
+\text{seven-link two jets or small-component reduction}&12&0\\
+\text{seven-link three jets or low-incidence reduction}&16&0\\
+\text{seven-link four jets or corners}&16&0\\
+\text{seven-link five jets}&9&0\\
+\text{seven-link six jets (subsidiary lemma)}&2&0\\
+\text{three-layer corners}&0&2\\
+\text{physical color-capacity contradiction}&0&60\\
+\bottomrule
+\end{array}
+\]
+All residual deletions have $a\le119$. When $b=7$ and $p\le6$, $z$ shares no factor with any other category; the seven deletion categories occupy at most five factors, so $a\le72$, contradicting every such residual.
+
+\section{Partial jets by dual deletion}
+The following separate finite rank lemma is the principal new certificate. For generic fifteen points of the seven-variable full multiaffine chart, retain the entire value/first-derivative jet at $15-h$ points and retain only the value and derivatives in the $7-b$ extra variables at the first $h$ points. There are $C=120-bh$ retained columns.
+\begin{lemma}\label{partial}
+For every downward family $A$ of the seven-cube, the generic retained columns have rank $\min(|A|,C)$ in the following cases:
+\[
+ (b,h)=(5,1),(5,2),(5,3),(6,1),(6,2),(6,3),(6,4).
+\]
+\end{lemma}
+\begin{proof}
+On the full cube form the $128\times C$ integer-polynomial Jacobian, with logarithmic derivatives at nonzero coordinates. The finite program certifies rank $C$ at explicit sample points modulo a prime. Its left annihilator has dimension $M=128-C$; let $V$ be its basis matrix with 128 rows. Deleting a set $D$ of rows of the Jacobian leaves column rank
+\[
+ C-|D|+\operatorname{rank}V_D.
+\]
+Indeed the image of the full column map intersects the coordinate subspace supported on $D$ in dimension $|D|-\operatorname{rank}V_D$. After complementing each face of the seven-cube, a missing upper set becomes a downward family. It suffices to prove $\operatorname{rank}V_D=M$ for every such family of size exactly $M$: smaller downward families extend to size $M$ and inherit independent rows, while larger ones contain an $M$-face subfamily.
+
+The program \texttt{partial-delete.cpp} computes the exact RREF of the transposed full Jacobian over the prime field, constructs a basis of its left annihilator and checks the nullspace equation. It then enumerates all $M$-element downward families, with vertex relabeling restricted to permutations separately preserving the base and extra categories (generic rank is invariant under these permutations). More explicitly, group by the occupied base and extra counts, enumerate the pair graph up to the remaining colored permutations, and enumerate all downward higher-face choices consistent with its edges. In increasing face-mask order each included face requires all immediate predecessors, while excluding a face excludes every superset. The rank of the corresponding annihilator rows is computed by exact incremental elimination with rollback. The tested deletion sizes are 13,18,23,14,20,26,32. Both prime fields certify all cases except a few size-32 pivots which are individually rescued in the other prime by direct exact rank of the retained Jacobian. Every exceptional occupied-color placement is checked (ten direct rescues in total). A nonzero specialized minor modulo either prime is a nonzero integer polynomial minor in characteristic zero. Thus every required family has the asserted generic rank.
+\end{proof}
+This method tests the retained columns themselves rather than assuming their independence from full-jet dominance. For reference, the complete output, explicit exceptions and standalone direct elimination are supplied.
+
+\section{Tangent-relation recovery}
+At all fifteen sample points first set $z_j=0$; the $a$ deletion rows have full rank by $R_{15}=121$ and the $z$ derivative columns are fifteen independent link evaluations. Thus the old rank is $a+15$ and the relation kernel $K$ has dimension $120-a$ and zero $z$-derivative coefficients. Write $u=(121+s)-(a+15)>0$ for the additional rank needed in a residual tuple.
+
+For a choice of $b'$ base variables and $h$ selected sample indices, the projection of $K$ to their $b'h$ base-derivative coefficients has dimension
+\[
+ b'h +\operatorname{rank}(\text{retained deletion columns})-a .
+\]
+Whenever Lemma~\ref{partial} applies, this equals $\min(b'h,120-a)$. Choose $h=\lceil u/b'\rceil$ (the finite ledger checks the permitted cases and row counts). At the selected samples vary $z_j=\varepsilon$. Restrict link rows, if necessary, to those involving only the designated base variables, which annihilates all omitted extra-variable derivatives. Modulo the fifteen old link evaluations the first-order map on $K$ is given by the selected base derivatives. If the $h$ full base jets and remaining $15-h$ value evaluations are independent on this base link, then the first-order map has rank at least $u$. The leading-minor argument of \cite{fourteen} proves the target rank.
+
+All five-base residuals use $h=1$ or 2; the link has at least 23 faces (at least 28 for $h=2$). A one-jet family has its full affine rank. For two jets, the pair graph has no bipartite component by capacity (one isolate would allow at most 17 faces, and a nontrivial bipartite component fewer); a triple exists. Its exact rank-two dimension is therefore 12. In each case the $15+5h$ value and selected derivative conditions fit.
+
+For the six-base residuals with $h\le4$, the exact ledger verifies $15+6h\le t$. Rank one is the full affine rank. Rank two is full 14 unless an isolate occurs at the small link sizes $t\le33$ (a nontrivial bipartite component would allow at most 19 faces, and two isolates at most 18). If an isolate occurs, drop it from the base, leaving five base variables and $t-1$ link faces. Use Lemma~\ref{partial} with $h'=\lceil u/5\rceil\le3$: $15+5h'\le t-1$, and whenever three jets are needed the base link has at least 29 faces. The extra derivative coefficients may be projected away; the partial-column lemma controls the chosen five-base projection directly. Three six-variable jets are full when needed at $t\ge35$, and four at $t\ge37$, by the pinned exact rank tables \cite{fourteen}. The two remaining six-base tuples require five jets at $t=47$; these are solved by corners below rather than an additional partial-jet table.
+
+\section{Seven-variable links}
+When the base uses all seven variables, Lemma~\ref{partial} is unnecessary. Removing all seven derivatives at $h$ points leaves $15-h$ full jets and the $h$ additional values. The previous minima guarantee rank $\min(a,120-7h)$ for $2\le h\le5$ in these tuples. For $h=6$, $a=83$ or 84, the level-nine envelope gives $D_9(A)\ge72$, so nine full jets and six additional values are independent as well. Thus the desired projection has dimension at least $u$ in every seven-base case provided the link rank is adequate.
+
+\paragraph{Two-jet cases, $31\le t\le37$.}
+If no bipartite component exists, rank two is 16. Otherwise every bipartite component is a singleton or a single edge: a bipartite component on three or more vertices gives capacity $\le21$ at these sizes. Two isolated vertices allow at most 34 faces, an isolated vertex together with a separate edge at most 20. Hence one can remove an isolated vertex (one missing link row), two isolated vertices (two rows), or the two vertices of a single edge (three rows) to leave a base-only family with six or five vertices. The finite ledger checks the required $h'=\lceil u/b'\rceil$, capacity $15+b'h'\le|B_0|$, and, if three jets are needed, sizes $\ge35$ for six variables or $\ge29$ for five variables. The remaining link pair graph is nonbipartite in the two-jet case and has a triple. Use the partial-column lemma in the reduced base and restrict first-order evaluation to $B_0$.
+
+\paragraph{Three-jet cases, $38\le t\le44$.}
+If minimum link incidence is at least three, the finite table proves full rank 24 for three jets. Otherwise remove one vertex of incidence at most two, leaving a six-variable family of size at least $t-2$. Use the partial-column lemma with $h'\le4$. The ledger verifies the required size and prior three- or four-jet certificate.
+
+\paragraph{Four-jet cases, $45\le t\le51$.}
+If all incidences are at least four, the four-jet table under the actual lower bound $\max(4,t-\lfloor(143-t)/2\rfloor)$ proves rank 32. Otherwise a vertex of incidence $c\le3$ can be removed from the base, with $|B_0|=t-c$. For the cases with $h'\le4$ the partial-column lemma and previous six-variable tables again apply. The ledger shows the remaining cases have $t-c\ge45$ and $a\ge90$. These use the corner construction.
+
+\paragraph{Five- and six-jet cases.}
+For $52\le t\le58$ the new exact seven-variable five-jet table at minimum incidence $t-\lfloor(143-t)/2\rfloor$ proves full rank 40. For $t=59,60$ use Lemma~\ref{aux} below, proving full rank 48. The ledger verifies the value-plus-jet capacity in every case.
+
+\section{Corner interpolation and the subsidiary six-jet lemma}
+The corner argument from \cite{fourteen} can be used directly with fifteen points. In the two remaining ordinary six-base cases write $I=F(x)+wG(x)+zH(x)$, so $|G|\ge t=47$, $|H|=47$, $|F|\ge\lceil a/2\rceil\ge47$. In the low-incidence seven-link cases write $I=F(x)+wG(x)+zH(x)+zwJ(x)$, with $|H|=t-c\ge45$, $|G|\ge|H|$, $|F|\ge|G|$. In both cases choose five samples at each of $(w,z)=(0,0),(1,0),(0,1)$, all generic in the six base variables. Subtract the respective $w$ or $z$ derivative from the value at the latter two groups. Projection onto $G$ and $H$ separately kills their five full base jets plus ten values (45 independent conditions), and then projection onto $F$ kills the remaining 45 conditions. The earlier six-variable five-jet table gives independence for any family of at least 45 faces. The $J$ rows do not affect the argument. This proves full rank 135.
+
+\begin{lemma}\label{aux}
+Every seven-variable downward family of size 59 with minimum incidence at least 17, or size 60 with minimum incidence at least 19, has six full jets (rank 48).
+\end{lemma}
+\begin{proof}
+Use the same recursive arithmetic at level six with the exact size and incidence conditions. The program \texttt{check15.py} reduces all but five deletion-link tuples to rank at least 48: $(m,t,a,b)=(59,17,42,5),(59,18,41,5),(59,19,40,5),(60,19,41,5),(60,20,40,5)$. For these, $A$ uses six variables, $B$ uses five, and the level-six minimum $R_6=43$ gives full rank $a\le42$ in the deletion. Set all six removed-variable coordinates to zero; the old rank is $a+6$ and relation kernel dimension $42-a\le2$. As before, base derivatives jointly separate the kernel since restriction to $B$ kills value coefficients and the omitted extra variable occurs in at least $t\ge17$ rows, whose six evaluations are independent. At most two selected samples suffice. If $t=17$ then $a=42$ already gives full rank. For $t\ge18$, the five-vertex pair graph has no bipartite component by capacity (an isolate allows at most 17 faces); a triple exists, and the exact rank-two graph formula gives 12. Two full jets plus four further values use just 16 rows. The first-order perturbation fills all 48 columns. This closes the final auxiliary tuples without enumerating six-jet families on seven variables.
+\end{proof}
+
+\paragraph{Rank evidence.}
+The new finite full-jet tables enumerate seven-variable pair graphs up to relabeling and all downward higher-face extensions, as in \cite{fourteen}. Exact rank grows monotonically along an extension branch, so once a target is certified all its extensions are certified. The new tests cover three jets at sizes 38--40 with minimum incidence three, four jets at sizes 45--51 with the stated floor/degree threshold, and five jets at sizes 52--58 with their actual incidence threshold. Earlier lower-size three/four/five-jet tables are pinned in \cite{thirteen,fourteen}; ordinary two-jet uses the prior exact graph formula. Both prime fields supply exact evidence; a second direct rank implementation verifies sparse deterministic samples of the rank-certified branches. The partial-deletion certificates are separate arithmetic tests of the retained columns, not simulation.
+
+\section{Higher bands, ambient truncation and factor threshold}
+For $d\ge8$, $m=2^d+s+1$, the usual incidence entropy estimate on $v\ge d+1$ vertices gives
+\[
+ |A|\ge f_d(m)\ge f_d(2^d)=2^{d-1}+\frac{2^{d-1}}{d+1}
+ >2^{d-1}+14,
+ \quad f_d(u)=u\left(1-\frac{\log_2u}{2(d+1)}\right).
+\]
+At $d=8$ the fraction is $128/9>14$, so the integer deletion size is at least $2^{d-1}+15$ (we use integrality, not a false real bound by 15). The ratio increases for later bands. This gives rank at least $15(d+1)$ from the last residue of the preceding band. If $t\ge s+1$, ordinary deletion gains $s+1$; otherwise use the same-band earlier residue. The unrestricted upper bound and no-negativity range follow.
+
+The binary $d$-cube's rank is at most $15(d+1)$, and adding up to $s$ available faces costs at most one rank per face. Subideals of all smaller sizes prove every intermediate count, including the ambient-truncated bound. For $p\le d-1$, $d\ge8$, set $H=\lceil(2^d-28(d+1))/(d+2)\rceil\ge1$ and $h=H-1$. At size $m=2^d-h+s$ the physical capacity bound forces $v\ge d+1$; the same entropy estimate gives
+\[
+ |A|\ge f_d(2^d-h)\ge 2^{d-1}+\frac{2^{d-1}}{d+1}
+       -\frac{h(d+2)}{2(d+1)}>2^{d-1}+14.
+\]
+Integrality and the same residue induction establish the claimed loss. The restricted first-band reduction proves necessity in the remaining band. This proves Theorem~\ref{main}.
+
+\paragraph{Scope.} Level fifteen complete; no arbitrary-level or level-sixteen full envelope is asserted. Numerical eigenvalue magnitudes and exact restricted-format higher rows remain separate problems. No Lean formalization or external peer review. AI tools assisted research and exact verification.
+\begin{thebibliography}{9}\small
+\bibitem{hier} X. Wang, Schmidt-number inertia hierarchy and Borel reductions, \href{https://github.com/vexpaer/justsomepaper/tree/e1fc77bc51925d23be12250fbd63efc664e40125/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}.
+\bibitem{prior} X. Wang, Complete unrestricted inertia envelopes at multipartite border ranks ten through twelve, \href{https://github.com/vexpaer/justsomepaper/tree/355a7d8583796b9011cb5e03f994eac7279c8eb1/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-twelve-envelope}{source}; prior minima and full first rows through fifteen.
+\bibitem{thirteen} X. Wang, Complete unrestricted inertia envelope at multipartite border rank thirteen, \href{https://github.com/vexpaer/justsomepaper/tree/40ac1fed1801de57079ba6c0b389ab1cb76cef2b/papers/entanglement-witness-inertia-classification/multipartite-border-rank-thirteen-envelope}{source}.
+\bibitem{fourteen} X. Wang, Complete unrestricted inertia envelope at multipartite border rank fourteen, \href{https://github.com/vexpaer/justsomepaper/tree/a8dc0b7e9876d12c32eb4aa29b75a691b6f62deb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-fourteen-envelope}{source}.
+\end{thebibliography}
+\end{document}

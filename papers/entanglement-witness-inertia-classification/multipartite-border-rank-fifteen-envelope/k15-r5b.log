@@ -1,0 +1,7 @@
+n=7 m=52 target=40 md=7 prime=1000033 graphs=1044 feasible=13 nodes=44026361 cert=12665904 leaves=0 fails=0 rankops=22013515 direct_checks=3095
+n=7 m=53 target=40 md=8 prime=1000033 graphs=1044 feasible=12 nodes=33061882 cert=9429941 leaves=0 fails=0 rankops=16531251 direct_checks=2304
+n=7 m=54 target=40 md=10 prime=1000033 graphs=1044 feasible=9 nodes=24355179 cert=6958778 leaves=0 fails=0 rankops=12177825 direct_checks=1701
+n=7 m=55 target=40 md=11 prime=1000033 graphs=1044 feasible=8 nodes=18249002 cert=5162775 leaves=0 fails=0 rankops=9124711 direct_checks=1262
+n=7 m=56 target=40 md=13 prime=1000033 graphs=1044 feasible=7 nodes=13288727 cert=3658199 leaves=0 fails=0 rankops=6644548 direct_checks=894
+n=7 m=57 target=40 md=14 prime=1000033 graphs=1044 feasible=6 nodes=9765980 cert=2670778 leaves=0 fails=0 rankops=4883150 direct_checks=653
+n=7 m=58 target=40 md=16 prime=1000033 graphs=1044 feasible=6 nodes=6720508 cert=1723006 leaves=0 fails=0 rankops=3360414 direct_checks=421

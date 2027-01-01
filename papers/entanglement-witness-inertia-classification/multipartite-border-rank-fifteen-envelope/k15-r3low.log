@@ -1,0 +1,3 @@
+n=7 m=38 target=24 md=3 prime=1000003 graphs=1044 feasible=66 nodes=32478 cert=13475 leaves=0 fails=0 rankops=17790
+n=7 m=39 target=24 md=3 prime=1000003 graphs=1044 feasible=60 nodes=27852 cert=11535 leaves=0 fails=0 rankops=15344
+n=7 m=40 target=24 md=3 prime=1000003 graphs=1044 feasible=57 nodes=23951 cert=9887 leaves=0 fails=0 rankops=13326

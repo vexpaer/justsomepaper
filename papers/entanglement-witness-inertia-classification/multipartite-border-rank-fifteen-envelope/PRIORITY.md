@@ -1,0 +1,3 @@
+# Scope and priority
+
+The ambient subspace-to-witness correspondence of Lovitz–Johnston and standard secant tangent methods are prior tools, as are the existing Wang Borel reduction and level-two through fourteen envelopes. The new contribution is the complete all-budget level-fifteen law, its physical-factor threshold and a colored dual-deletion certificate for partial tangent jets, including exceptional-link recovery. The earlier primary-literature searches found no equivalent unrestricted all-budget law at these levels. Priority is provisional pending independent review; no claim of solving arbitrary border rank.

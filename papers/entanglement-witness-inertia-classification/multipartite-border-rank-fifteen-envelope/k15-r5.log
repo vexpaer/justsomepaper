@@ -1,0 +1,7 @@
+n=7 m=52 target=40 md=7 prime=1000003 graphs=1044 feasible=13 nodes=44026365 cert=12665906 leaves=0 fails=0 rankops=22013517
+n=7 m=53 target=40 md=8 prime=1000003 graphs=1044 feasible=12 nodes=33061880 cert=9429941 leaves=0 fails=0 rankops=16531250
+n=7 m=54 target=40 md=10 prime=1000003 graphs=1044 feasible=9 nodes=24355181 cert=6958781 leaves=0 fails=0 rankops=12177826
+n=7 m=55 target=40 md=11 prime=1000003 graphs=1044 feasible=8 nodes=18249006 cert=5162777 leaves=0 fails=0 rankops=9124713
+n=7 m=56 target=40 md=13 prime=1000003 graphs=1044 feasible=7 nodes=13288733 cert=3658203 leaves=0 fails=0 rankops=6644551
+n=7 m=57 target=40 md=14 prime=1000003 graphs=1044 feasible=6 nodes=9765984 cert=2670780 leaves=0 fails=0 rankops=4883152
+n=7 m=58 target=40 md=16 prime=1000003 graphs=1044 feasible=6 nodes=6720512 cert=1723007 leaves=0 fails=0 rankops=3360416

@@ -1,0 +1,6 @@
+129 144 {(8, 5): 26, (8, 6): 63, (8, 7): 55}
+129 {'partial 5-base': 26, 'partial 6-base': 51, 'two jets or reduce isolated vertex': 12, '7-base 3 jets or drop low-incidence vertex': 16, '7-base 4 jets or reduce/corners': 16, '7-base 2 jets or small component projection': 12, '7-base 5 jets': 9, '7-base 6 jets via low-rank sublemma': 2}
+128 157 {(8, 5): 30, (8, 6): 67, (8, 7): 60}
+128 {'partial 5-base': 30, 'partial 6-base': 50, 'two jets or reduce isolated vertex': 15, 'color capacity': 60, '5+5+5 corners': 2}
+auxiliary 6 59 17 3 [(59, 17, 5, 42, 1, 47), (59, 18, 5, 41, 1, 47), (59, 19, 5, 40, 1, 47)]
+auxiliary 6 60 19 2 [(60, 19, 5, 41, 1, 47), (60, 20, 5, 40, 1, 47)]

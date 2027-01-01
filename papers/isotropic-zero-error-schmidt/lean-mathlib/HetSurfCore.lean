@@ -519,7 +519,8 @@ theorem gramFactor_point_exists_weights {m : ℕ}
       dsimp only [Xmat, C_ex]
       rw [gramFactor_perm_walshMoment]
       have hwalsh := gramMomentsTree_walsh_eq (X (evalTree pivK j))
-        (by rw [hM]; exact ne_of_gt (hD (evalTree pivK j))) (U.map (evalTree pivP j).symm.toEmbedding)
+        (U.map (evalTree pivP j).symm.toEmbedding)
+        (by rw [hM]; exact_mod_cast ne_of_gt (hD (evalTree pivK j)))
       rw [hM (evalTree pivK j), indVec_map_symm] at hwalsh
       exact hwalsh
     rw [hwalsh_j, mul_comm]

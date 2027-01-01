@@ -1,0 +1,3 @@
+# O.W.L. review — parent retained O/92
+
+2027-01-02, rubric v1.3. The full unrestricted envelopes at three further levels, their attainment factor thresholds and the first-row/minimum sequence through k=15 substantially enlarge the coupled classification. The new vertex-jet and tangent-relation perturbation are valid independent proof tools, but the prior parent already receives high originality and reach credit; do not add a separate O item or inflate axes on each threshold. Retain six axes 21/25/18/15/8/5, total 92 provisional. The parent significance is the coupled arbitrary-format inertia hierarchy and extremal projection criterion, not a claim of solving APPT–AS. External peer review, Lean and exhaustive priority remain outstanding.

@@ -1,0 +1,59 @@
+11 129 {'ord': 8313, 'greedy1': 1, 'greedy2': 1, 'absent': 39, 'split': 39} residual 0
+11 128 {'ord': 8165, 'greedy1': 2, 'greedy2': 2, 'absent': 43, 'split': 43} residual 0
+12 129 {'ord': 8572, 'greedy1': 11, 'greedy2': 13, 'absent': 180, 'split': 168} residual 9
+  resolved tuple 140 45 8 6 95 108
+  resolved tuple 140 46 8 6 94 108
+  resolved tuple 140 52 8 7 88 108
+  resolved tuple 140 53 8 7 87 108
+  resolved tuple 140 54 8 7 86 108
+  resolved tuple 140 55 8 7 85 108
+  resolved tuple 140 56 8 7 84 108
+  resolved tuple 140 57 8 7 83 108
+  resolved tuple 140 58 8 7 82 108
+12 128 {'ord': 8409, 'greedy1': 13, 'greedy2': 15, 'absent': 188, 'split': 193} residual 11
+  resolved tuple 138 57 8 7 81 107
+  resolved tuple 139 44 8 6 95 108
+  resolved tuple 139 45 8 6 94 108
+  resolved tuple 139 46 8 6 93 108
+  resolved tuple 139 51 8 7 88 108
+  resolved tuple 139 52 8 7 87 108
+  resolved tuple 139 53 8 7 86 108
+  resolved tuple 139 54 8 7 85 108
+  resolved tuple 139 55 8 7 84 108
+  resolved tuple 139 56 8 7 83 108
+  resolved tuple 139 57 8 7 82 108
+initial bands 11 and 12: all residuals covered by graph lemma or tangent perturbation + exact three-jet rank.
+unrestricted
+s=0 m=129 max_t=52 min_deletion=77 target_deletion=71
+s=1 m=130 max_t=52 min_deletion=78 target_deletion=72
+s=2 m=131 max_t=53 min_deletion=78 target_deletion=73
+s=3 m=132 max_t=54 min_deletion=78 target_deletion=74
+s=4 m=133 max_t=54 min_deletion=79 target_deletion=75
+s=5 m=134 max_t=55 min_deletion=79 target_deletion=76
+s=6 m=135 max_t=55 min_deletion=80 target_deletion=77
+s=7 m=136 max_t=56 min_deletion=80 target_deletion=78
+s=8 m=137 max_t=57 min_deletion=80 target_deletion=79
+s=9 m=138 max_t=57 min_deletion=81 target_deletion=80
+at most six factors
+s=0 m=126 max_t=50 min_deletion=76 target_deletion=71
+s=1 m=127 max_t=51 min_deletion=76 target_deletion=72
+s=2 m=128 max_t=52 min_deletion=76 target_deletion=73
+s=3 m=129 max_t=52 min_deletion=77 target_deletion=74
+s=4 m=130 max_t=52 min_deletion=78 target_deletion=75
+s=5 m=131 max_t=53 min_deletion=78 target_deletion=76
+s=6 m=132 max_t=54 min_deletion=78 target_deletion=77
+s=7 m=133 max_t=54 min_deletion=79 target_deletion=78
+s=8 m=134 max_t=55 min_deletion=79 target_deletion=79
+s=9 m=135 max_t=55 min_deletion=80 target_deletion=80
+exact initial band incidences 1315
+higher-band inequalities 505 PASS
+rank-ten unrestricted envelope and full attainment threshold PASS
+restricted upper bounds [16, 38, 38, 39, 40, 40, 42, 42, 44, 45]
+length-seven Hamming tangent cover and first rows 10–15 PASS
+n=6 m=44 target=21 md=1 prime=1000003 graphs=156 feasible=2 nodes=140 cert=43 leaves=0 fails=0 rankops=112
+n=6 m=45 target=21 md=1 prime=1000003 graphs=156 feasible=2 nodes=106 cert=31 leaves=0 fails=0 rankops=95
+n=6 m=46 target=21 md=1 prime=1000003 graphs=156 feasible=2 nodes=106 cert=31 leaves=0 fails=0 rankops=95
+n=6 m=44 target=21 md=1 prime=1000033 graphs=156 feasible=2 nodes=140 cert=43 leaves=0 fails=0 rankops=112
+n=6 m=45 target=21 md=1 prime=1000033 graphs=156 feasible=2 nodes=106 cert=31 leaves=0 fails=0 rankops=95
+n=6 m=46 target=21 md=1 prime=1000033 graphs=156 feasible=2 nodes=106 cert=31 leaves=0 fails=0 rankops=95
+rank-eleven and rank-twelve envelopes PASS

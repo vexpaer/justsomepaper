@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\title{Complete unrestricted inertia envelopes at multipartite border ranks ten through twelve}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}\emergencystretch=2em\renewcommand{\labelitemi}{$\bullet$}\maketitle
+\begin{abstract}
+We determine the entire unrestricted negative-inertia envelope for Hermitian operators nonnegative on tensors of complex border rank at most ten. No negative eigenvalues occur below 80 positives. For $r=10(d+1)+s$, $d\ge7$, $0\le s\le9$, the maximum is $2^d-10(d+1)$. Every intermediate multiplicity is attained. If the ambient dimension permits the unrestricted maximum, attainment is equivalent to at least $d$ nontrivial physical tensor factors. This follows from the preceding exact minimal-rank theorem, a sharp discrete incidence calculation for the first band, and higher-band entropy induction. We also quantify a loss with fewer factors, including separate bounds in the first band. A vertex-jet induction then determines the exact unrestricted minimum and the full first row in every format through level fifteen. Using these minima, we prove the entire unrestricted envelopes and factor thresholds at levels eleven and twelve by a finite initial-band reduction and a new tangent-relation perturbation argument.
+\end{abstract}
+
+\section{Statement}
+Write $r,q$ for strictly positive and negative inertia, $N$ for the ambient dimension and $p$ for the number of nontrivial physical factors (local dimension at least two). We use the Borel projection criterion \cite{hier}: an inertia with $q>0$ is possible only if $r+q\le N$ and there exists a compatible coordinate order ideal $I$ of size $r+q$ with $D_{10}(I)\le r$, where $D_k$ is the generic projected dimension of the border-rank-$k$ cone. Conversely these conditions suffice. Forgetting color incompatibilities gives a downward Boolean family with the same moment Jacobian.
+\begin{theorem}\label{main}
+In unrestricted formats the maximum negative inertia is
+\[
+Q_{10}(r)=
+\begin{cases}
+0,&0\le r<80,\\
+2^d-10(d+1),&r=10(d+1)+s,\ d\ge7,\ 0\le s<10.
+\end{cases}
+\]
+All intermediate counts are possible. In any format with $p\ge d$ and $N\ge r$, the sharp maximum in the latter range is $\min(Q_{10}(r),N-r)$. If $N\ge r+Q_{10}(r)$, attaining the full $Q_{10}(r)$ requires $p\ge d$.
+\end{theorem}
+The prior exact minimum $R_{10}=81$ \cite{minimum} gives $D_{10}(A)\ge\min(|A|,80)$ for all ideals $A$, and excludes positive budgets below 80. The prior first-row theorem \cite{first} gives $D_{10}(A)\ge81$ for $|A|\ge81$ and at least eight occupied categories; more precisely, at 80 positives the exact maximum in six nontrivial factors is 16. We will use the first-row theorem only to improve the restricted-format bound at that endpoint.
+
+\section{First unrestricted band}
+The deletion inequality at any occupied category of incidence $t$ is
+\begin{equation}\label{del}
+D_{10}(I)\ge D_{10}(A)+\min(10,t),
+\end{equation}
+where $A$ is the deletion. Use the recursive upper incidence bound
+\[
+ L(1)=0,\qquad L(m)=\max_{1\le t\le m/2}\bigl(L(m-t)+L(t)+t\bigr).
+\]
+It bounds the sum of face cardinalities by induction on deletion and link. For a minimum-incidence vertex in an ideal on $v$ occupied vertices, $vt\le L(m-t)+L(t)+t$. For $m=129+s$, $0\le s<10$, necessarily $v\ge8$. Hence $8t\le L(m-t)+L(t)+t$. The exact integer recurrence in \texttt{verify.py} yields
+\[
+\begin{array}{c|rrrrrrrrrr}
+s&0&1&2&3&4&5&6&7&8&9\\\hline
+\max t&52&52&53&54&54&55&55&56&57&57\\
+\min |A|&77&78&78&78&79&79&80&80&80&81
+\end{array}
+\]
+These are necessary bounds, not claims of feasible extremizers. In particular $|A|\ge71+s$. We prove by induction on $s$ that every family of size $129+s$ has rank at least $81+s$. If $t\ge s+1$ and $t\le10$, then $|A|\ge119+s>80$, so \eqref{del} gives at least $80+t\ge81+s$. If $t>10$, the preceding minimum theorem and $|A|\ge71+s$ give at least $71+s+10$. If $1\le t\le s$, apply the earlier residue assertion to size $129+s-t$ and add $t$. The base case is included in the first two alternatives. Thus the entire initial band is proved.
+
+\section{All higher unrestricted bands}
+Let $d\ge8$, $m=2^d+s+1$. Necessarily $v\ge d+1$. The downward-family entropy bound on total incidence gives a deletion of size
+\[
+ |A|\ge f_d(m):=m\left(1-\frac{\log_2 m}{2(d+1)}\right).
+\]
+Its proof follows by the same recursion, using binary entropy $H_2(t/m)\ge2t/m$ for $0<t\le m/2$; see also \cite{nine,gap}. On the indicated interval $2^d\le m<2^{d+1}$ the function is increasing because $1-(\log_2m+1/\ln2)/(2(d+1))>0$. Moreover
+\[
+ f_d(2^d)=2^{d-1}+\frac{2^{d-1}}{d+1}\ge2^{d-1}+10
+\]
+for all $d\ge8$, as holds at $d=8$ and the exponential ratio increases. The last assertion of the preceding band now gives $D_{10}(A)\ge10(d+1)$ (restrict to a subideal of size $2^{d-1}+10$). If $t\ge s+1$, inequality \eqref{del} implies rank at least $10(d+1)+s+1$. Otherwise apply induction on $s$ in the current band to the deletion and add $t$. Induction proves the bound for every ideal of size $m$. By subideal restriction this rules out $q>Q_{10}(r)$.
+
+For attainment, the binary $d$-cube in $d$ distinct physical factors has $2^d$ coordinates and chart dimension at most $10(d+1)$. Extend it within the ambient product order by $s$ faces if room permits, or by as many as are available, each increasing rank by at most one. Restrict to a downward subideal of the desired size $r+q$ (any size up to the resulting capacity exists by maximal-face deletion). This proves the stated sharp bound with ambient truncation. Taking sufficiently large dimensions gives the unrestricted envelope.
+
+\section{Physical-factor necessity and quantitative gaps}
+For $d=7$, if $p\le6$ then every compatible family on at most seven occupied categories has at most $3\cdot2^5=96$ faces. For size $126+s$ we therefore have $v\ge8$. The exact same incidence calculation gives
+\[
+\begin{array}{c|rrrrrrrrrr}
+s&0&1&2&3&4&5&6&7&8&9\\\hline
+\max t&50&51&52&52&52&53&54&54&55&55\\
+\min |A|&76&76&76&77&78&78&78&79&79&80
+\end{array}
+\]
+Again $|A|\ge71+s$, so induction with \eqref{del} yields rank at least $81+s$ at every size $126+s$. It follows that $q\le45$ with at most six factors, rather than the unrestricted maximum 48. One can refine this estimate by using the first-row result \cite{first}: let $M_0=97$ and, by exact incidence tests, choose $M_s$ such that any family of size $M_s$ in at most six factors has rank at least $81+s$. The test is that for every possible $t$, either $\min(a,80)+\min(t,10)\ge81+s$, or there exists $j<s$ with $a\ge M_j$ and $81+j+\min(t,10)\ge81+s$, where $a=M_s-t$. The verified choices and resulting bounds are
+\[
+\begin{array}{c|rrrrrrrrrr}
+s&0&1&2&3&4&5&6&7&8&9\\\hline
+M_s&97&120&121&123&125&126&129&130&133&135\\
+q\text{ upper}&16&38&38&39&40&40&42&42&44&45.
+\end{array}
+\]
+The first entry is exact (six factors, dimension at least 80); subsequent entries are upper bounds only. In particular every first-band residue loses at least three negatives.
+
+For $d\ge8$, define the guaranteed gap
+\[
+ H_{10,d}=\left\lceil\frac{2^d-18(d+1)}{d+2}\right\rceil\ge1.
+\]
+We apply the entropy argument of \cite{gap} with $k=10$ now that this envelope is established. Put $h=H_{10,d}-1$, $m_0=2^d-h$. Then $0\le h<2^{d-2}$ and $h(d+2)<2^d-18(d+1)$. When $p\le d-1$, any compatible family on $d$ occupied categories has at most $3\cdot2^{d-2}$ faces (two must share a factor). Families of size $m=m_0+s$ therefore have $v\ge d+1$. The deletion size satisfies
+\[
+ |A|\ge f_d(m)\ge f_d(m_0)\ge
+ 2^{d-1}+\frac{2^{d-1}}{d+1}-\frac{h(d+2)}{2(d+1)}
+ >2^{d-1}+9.
+\]
+Integrality gives $|A|\ge2^{d-1}+10$. Using the preceding unrestricted band gives rank at least $10(d+1)$ on $A$. As before, induction on $s$ with \eqref{del} gives $D_{10}(I)\ge10(d+1)+s+1$ for restricted families of size $m_0+s$. Therefore
+\[
+ q\le Q_{10}(r)-H_{10,d}\quad(p\le d-1,\ d\ge8).
+\]
+In particular a positive loss is forced in every band if even one physical factor is missing. This completes Theorem~\ref{main}. The higher-band gap is asymptotic to $2^d/d$, and need not be sharp.
+
+
+\section{Exact first rows at levels eleven through fifteen}
+The following consequence uses the full dominance threshold at level ten, together with a direct vertex-jet specialization. It does not require an additional finite search.
+
+\begin{theorem}\label{more}
+For every $10\le k\le15$, the unrestricted minimum rank of a non-positive-semidefinite level-$k$ witness is $R_k=8k+1$. At the first positive count $r=8k$ and $N\ge r$, every format admits precisely the negative multiplicities from zero up to
+\[
+Q_k(8k;p)=\begin{cases}
+0,&p\le5,\\
+\max(0,96-8k),&p=6,\\
+128-8k,&p\ge7.
+\end{cases}
+\]
+In addition $130\le R_{16}\le145$.
+\end{theorem}
+\begin{proof}
+The Borel extremal-projection theorem in \cite{hier} implies that if every coordinate order ideal of size at most $R$ is dominant at some level, then every projection onto a coordinate subfamily (or any linear row space) of size at most $R$ is dominant at that level. This is essential because subtracting a first affine basis need not leave a downset.
+
+Starting with $R_{10}=81$, proceed by induction. Let $I$ have size $m\le8k$ for $11\le k\le15$. If it has at most six occupied vertices, then $m\le64$ and the level-ten result already gives full rank. Otherwise $v\ge7$. At the first point of the $k$-sample moment chart set every category variable to zero and its scalar weight to one. This value and the $v$ ordinary first derivatives isolate the empty and the singleton face rows; all remaining face rows vanish in those columns. The remaining subfamily has $m-v-1\le8(k-1)$ rows and hence full rank at $k-1$ generic points by induction and the extremal-projection theorem. The specialization therefore certifies full row rank. The seven-cube supplies the upper bound $8k+1$ since it has 128 faces and its $k$-sample chart dimension is at most $8k$; for these levels $8k+1\le128$.
+
+At $m=8k+1$ and $v\ge8$, the same argument leaves at most $8(k-1)$ rows, so such ideals are dominant. Thus any deficient larger ideal of projected dimension at most $8k$ must have exactly seven occupied vertices (choose a subideal of size $8k+1$ containing eight singleton faces to exclude more vertices). The capacity bounds $72,96,128$ by factor count in \cite{first} and the same rectangle constructions give the exact claimed row in every format. In the six-factor case, whenever $96-8k>0$ and $N\ge8k$, at least one factor indeed has dimension at least three, permitting the $3\times2^5$ rectangle.
+
+At $k=16$, every ideal on at most seven occupied vertices is dominant: the sixteen codewords of the binary length-seven Hamming code cover the seven-cube by disjoint radius-one balls, and the affine tangent spaces at the corresponding binary product basis vectors span every coordinate (a projection retains this property). For $v\ge8$ and $m\le129$, a first zero point leaves at most 120 rows, which are dominant at level fifteen by the preceding bound. This proves $R_{16}\ge130$; the $8$-cube with $16\cdot9=144$ parameters supplies an ideal of size 145 and the upper bound. No exact level-sixteen minimum is asserted.
+\end{proof}
+
+Explicit first-row maxima for six and at least seven factors are, respectively, $(16,8,0,0,0,0)$ and $(48,40,32,24,16,8)$ for $k=10,11,12,13,14,15$. For five or fewer factors the maxima are all zero.
+
+
+\section{The complete envelopes at levels eleven and twelve}
+\begin{theorem}\label{bigger}
+For each $k=11,12$, the full unrestricted envelope is zero below $r=8k$ and
+\[
+ Q_k(r)=2^d-k(d+1),\qquad r=k(d+1)+s,\quad d\ge7,\quad0\le s<k.
+\]
+Every intermediate multiplicity occurs. The sharp ambient-truncated bound is attained in every format with at least $d$ nontrivial factors and $N\ge r$, and full attainment when $N\ge r+Q_k(r)$ requires at least $d$ factors.
+\end{theorem}
+
+Work in order: complete level eleven (including the higher-band induction below) before using its envelope at level twelve. We prove the initial band at $m=129+s$ in unrestricted formats, and at $m=128+s$ in formats with at most six nontrivial factors, in both cases requiring rank at least $8k+s+1$. The latter gives strict loss of at least one from the full first-band maximum. Every tested family has at least eight occupied vertices. If $t\le s$, induction on the residue closes the tuple by deletion. Otherwise use $D_k(A)\ge\min(a,8k)$ from Theorem~\ref{more}; if this and the deletion gain do not suffice, use the one- and two-affine-basis lower bounds from \cite{minimum,nine}, and the two-sided split. Precisely, with $H_j(m)$ the inverse of the previously proved unrestricted total-rank envelope at level $j<k$ (conservative truncated bounds at levels three and four), put
+\[
+ G_j(m,v)=\max(H_j(m),\min(m,v+1+H_{j-1}(m-v-1)))
+\]
+for $j\ge3$; at $j=1$ use $v+1$, at $j=2$ use the affine-incidence lower bound $v+1+\lceil\log_2(m-v-1)\rceil+1$ for a nonempty remainder, capped at $m$ and combined with $H_2$. These are the same elementary greedy-basis input bounds as in \cite{nine}. Use the missing-link entropy restriction in \cite{minimum} for $h=v-1-b>0$:
+\[
+ 2t(2^h-1)\le2^h(m-2t).
+\]
+The exact integer program \texttt{initial11-12.py} tests the remaining tuples and applies all splits $1\le l<k$,
+\[
+ D_k(I)\ge\min(a,G_{k-l}(a,v-1)+l)+\min(t,G_l(t,b)+k-l).
+\]
+It returns no remaining tuple at level eleven (either format class). At level twelve there are nine unrestricted and eleven restricted residual tuples, all with $v=8$, in two categories:
+\begin{itemize}
+\item $b=7$, $51\le t\le58$, $81\le a\le88$. Every link vertex has incidence at least $t-\lfloor a/2\rfloor\ge7$ because its total incidence in the original ideal is at least $t$. No bipartite graph component can then occur: within it there are only singleton and pair faces, so every vertex would have graph degree at least six, impossible in a bipartite component on at most seven vertices. A triple exists since $t>1+7+\binom72$. Thus the exact level-two graph rank is 16. As $D_{10}(A)\ge80$, the $l=2$ split gives $\min(a,82)+26$, which is at least the required 107 or 108 in every case.
+\item $b=6$, $44\le t\le46$, $93\le a\le95$, rank target 108. Here a new perturbation provides the missing one or more columns, as follows.
+\end{itemize}
+
+\paragraph{Tangent-relation perturbation.}
+In the second category write $I=A\sqcup zB$ where $A$ uses seven variables $(x,y)$ with six base variables $x$ and one extra variable $y$ absent from $B$. Take the twelve points with all $z_j=0$ and generic remaining coordinates, all scalar weights one. The moment Jacobian has $a$ full-rank deletion rows (Theorem~\ref{more} at level twelve) and twelve independent link values from the $z$ derivatives. Thus its rank is $a+12$, with column kernel $K$ of dimension $96-a\le3$. The $z$-derivative coefficients of any relation vanish, because their values on the link are independent.
+
+The base-variable derivative components of a relation in $K$ over all twelve points cannot all vanish unless the relation is zero. Indeed, restricting the remaining value and extra-variable derivative functionals to the subspace of base-only polynomials indexed by $B\subseteq A$ kills the $y$ derivatives. The twelve independent evaluations on $B$ force all value coefficients to be zero. The twelve $y$-derivative functionals on $A$ are themselves independent: the incidence of $y$ in $A$ is at least $t\ge44$, so the link of $y$ in $A$ has at least 44 linearly independent monomials, on which twelve generic evaluations are independent.
+
+Consequently one can choose a set of at most $\dim K\le3$ sample indices whose base-derivative coefficient projections are jointly injective on $K$, successively shrinking the joint kernel. At up to three chosen samples, the full base jets on $B$ are independent: the exact finite graph/link certificate \texttt{link-rank3.cpp} proves $D_3(B)=21$ for every 44-, 45-, or 46-face six-vertex family, with respectively 43, 31, 31 certified branches and no exception in each prime field. Fewer jets are independent as subsets. Adding the other generic value conditions preserves independence because $|B|\ge44>12+3\cdot6$.
+
+Now vary $z_j=\varepsilon$ at precisely the selected indices, leaving the other $z$ zero. At first order the induced map from $K$ to the cokernel of the original column map consists, modulo the twelve old link values, of the selected base directional derivatives on $B$. It is injective by the two injectivity statements just proved. More explicitly, take a basis of columns mapping to a basis of the unperturbed image and append a basis of $K$ as domain vectors. A maximal minor of their perturbed images has a nonzero leading coefficient at $\varepsilon^{\dim K}$, by independence modulo the original image. The full 108-column specialization therefore has rank 108 for generic small nonzero $\varepsilon$. This closes the remaining tuples in both format classes.
+
+The higher bands now follow the same induction as for level ten: $f_d(2^d)\ge2^{d-1}+12$ for all $d\ge8$, so the preceding band's last bound applies to the deletion. Use $\min(k,t)$ as gain and induct on $s$. Binary rectangle attainment remains identical. For restricted formats at $d\ge8$, the gap proof of Section 4 applies with
+\[
+ H_{k,d}=\left\lceil\frac{2^d-2(k-1)(d+1)}{d+2}\right\rceil\ge1,
+\]
+since the numerator is positive for $d\ge8$, $11\le k\le12$. The first-band restricted calculation already forces a positive loss. This completes Theorem~\ref{bigger}.
+
+\paragraph{Scope and checks.}
+The proof uses the pinned previous exact finite minimum theorem and an exact integer seed calculation (1,315 incidence tests plus the residue-dependent restricted thresholds). The 505 higher-band arithmetic checks are supplementary to the analytic inequality. This gives unconditional unrestricted envelopes and attainment thresholds at levels ten, eleven and twelve, and exact first rows through level fifteen, not a general exact smaller-format envelope or numerical spectrum theorem. No Lean or external peer review is claimed; AI tools assisted research and verification.
+\begin{thebibliography}{9}\small
+\bibitem{hier} X. Wang, Schmidt-number inertia hierarchy and Borel reductions, \href{https://github.com/vexpaer/justsomepaper/tree/e1fc77bc51925d23be12250fbd63efc664e40125/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}.
+\bibitem{minimum} X. Wang, Exact unrestricted minimum at multipartite border rank ten, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-minimum}{pinned source}.
+\bibitem{first} X. Wang, Complete first positive-inertia row at multipartite border rank ten, \href{https://github.com/vexpaer/justsomepaper/tree/e1fc77bc51925d23be12250fbd63efc664e40125/papers/entanglement-witness-inertia-classification/multipartite-border-rank-ten-first-row}{pinned source}.
+\bibitem{nine} X. Wang, Complete unrestricted border-rank-nine envelope, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-nine-envelope}{pinned source}.
+\bibitem{gap} X. Wang, Quantitative factor-count gaps for multipartite witness inertia, \href{https://github.com/vexpaer/justsomepaper/tree/48d85180002decf81427c723bbcaf6a5a713bcdb/papers/entanglement-witness-inertia-classification/multipartite-border-rank-factor-count-gap}{pinned source}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760.
+\end{thebibliography}
+\end{document}

@@ -16,6 +16,8 @@ open Matrix BigOperators IsotropicZeroErrorSchmidt.GramFactorTwirlCore
   IsotropicZeroErrorSchmidt.ExactFiveSixN6
   IsotropicZeroErrorSchmidt.FullHetBoxCore
 
+set_option maxRecDepth 100000
+
 private def extra6_7 : List (Fin 6 × Equiv.Perm (Fin 6) × ℤ) := [
   (0, (p6 2 1 0 3 5 4 2 1 0 3 5 4), 15237),
   (0, (p6 2 1 0 4 5 3 2 1 0 5 3 4), 341875961484),

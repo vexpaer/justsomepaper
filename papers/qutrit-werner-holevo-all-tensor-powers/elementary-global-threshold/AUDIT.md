@@ -1,0 +1,7 @@
+# Internal mathematical audit — January 1, 2027
+- Prior reduction: pinned [global paper](https://github.com/vexpaer/justsomepaper/commit/f2baad03f332dbd15f572f6df9bcfc066067d9e5) and [effective appendix](https://github.com/vexpaer/justsomepaper/commit/f54f3279047d00e049a00afd18d4848d27ea6d6a). Uses their stationary all-small minimal-counterexample reduction; no new claim for dimensions above three.
+- Haar frame: Schur decomposition dimensions 36 and 9; balanced covariance eigenvalues 1/54 and 1/27. Exact replay verifies all 6,561 entries.
+- Product-space estimate: flattening minors, polar isometry, column-pair dichotomy, phase alignment and Frobenius-to-operator bound. Checked the two alternative fixed-factor cases.
+- Unitary-preserver estimate: polar/unital normalization, two unitary identities for projections, eigenvalue rounding, Jordan polarization, two-entry support for off-diagonal matrix units and consistent orientation/cocycle phases. Constants checked rationally at the stated threshold.
+- Final normalized Choi distance ≤1/5000 contradicts the all-small pair marginal bound. Earlier connected-superlevel/stationary factorization argument applies because the new threshold lies within its applicability bounds.
+- Replayed verify.py successfully; PDF five pages, author Ximing Wang, SCUT affiliation, visually inspected and no compile warning/overflow. The finite checks do not substitute for the analytic proof. No new Lean or independent external review; priority provisional.

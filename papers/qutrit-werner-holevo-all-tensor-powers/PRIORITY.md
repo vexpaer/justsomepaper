@@ -33,3 +33,5 @@ Targeted web searches of the all-copy qutrit maximum output infinity norm and an
 
 
 [Uniform local optimizer stability](uniform-local-optimizer-stability/PRIORITY.md): exact normal Hessians and explicit radius bounds; no equivalent statements located in targeted review. Prior norm, equality and classical matrix perturbation credited.
+
+[Elementary quantitative threshold](elementary-global-threshold/PRIORITY.md): explicit uniform 10⁻⁹⁰ threshold, with Haar/Schur orthogonality and prior preserver literature credited. Targeted screening only, not external priority certification.

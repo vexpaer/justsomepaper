@@ -72,3 +72,7 @@ O/93 provisional (23 difficulty, 24 originality, 18 importance, 15 reach, 8 hist
 ### January 1 effective-radius review
 
 Effective-threshold appendix: a fixed-dimensional degree-four polynomial obstruction, direct Jordan-preserver classification and the explicit Jeronimo–Perrucci–Tsigaridas algebraic minimum bound give squared deficit threshold Δ*=2^(−2^43002) and diagonal deficit e₀=Δ*/4. This astronomically small bound is rigorous, not practical or sharp. 6,598 exact auxiliary checks. No new norm, Lean or O count; O/93 retained. Previous existential-threshold proof stays available. Six axes 23/24/18/15/8/5 unchanged: the new bound establishes effectivity but does not change the O-gate scope or add independent importance or historical attention.
+
+## January 1: elementary effective threshold
+
+[Supplement](elementary-global-threshold/paper.pdf) · [Audit](elementary-global-threshold/AUDIT.md). Elementary effective threshold: the squared diagonal-deficit entrance bound improves from Δ*=2^(−2^43002) to Δ*=10^−90 (absolute entrance e₀=10^−90/4), uniformly for every even copy count. A degree-four Haar frame and quantitative product-subspace / 3×3 unitary-preserver estimates replace the semialgebraic separation step. 6,561 exact covariance entries and rational constant checks; the estimate is conservative, not sharp. No new norm, Lean, external review or O admission; O/93 retained.

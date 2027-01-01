@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={An elementary quantitative entrance threshold for Werner--Holevo rigidity},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\title{An elementary quantitative entrance threshold for\\qutrit Werner--Holevo optimizer rigidity}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The earlier copy-uniform global stability proof gave an effective but doubly exponential entrance threshold via an algebraic minimum. We replace it by a direct estimate: squared diagonal deficit at most $10^{-90}$ precludes all pair marginals having largest eigenvalue at most one half, uniformly in the number of even copies. The proof gives dimension-independent approximate linear product-subspace rigidity and a quantitative $3\times3$ unitary-preserver lemma, using a degree-four Haar frame bound. The explicit threshold remains deliberately conservative, but it no longer uses a semialgebraic separation theorem and improves the previous $2^{-2^{43002}}$ threshold enormously. The local stability coefficient and all-copy norm are unchanged.
+\end{abstract}
+\section{Setup from the preceding paper}
+We use the calibrated cubic, stationary factorization and two-site dichotomy of the preceding global-stability paper, and the reduction in its effective-threshold appendix. Write $T_N$ for the normalized determinant trilinear form on even qutrit copy length $N$. For a unit diagonal argument let $\Delta=1-|T_N(x^3)|^2$. In a least-length all-small counterexample, the stationary maximizing vector has flat one-site marginals, and removing two sites yields a linear map $W:M_3(\C)\to\C^9\otimes\C^{81}$ after compressing the environment. We recall precisely the properties needed (see the earlier effective proof):
+\[
+ \|W\|_F^2=9,\quad \delta=\|W^*W-I\|\le108\sqrt\Delta,
+ \qquad\gamma=10^9\sqrt\Delta.
+\]
+Here and below a matrix map has operator norm for Hilbert--Schmidt input and output Euclidean norms; $\|\cdot\|_F$ denotes Hilbert--Schmidt norm and plain $\|\cdot\|$ on a matrix denotes spectral norm. For all unitaries $U\in U(3)$, $z=W(U/\sqrt3)$ has $X=\|z\|^2\le2$ and normalized pair marginal with Bell fidelity at least $1-\gamma$ on a fixed physical pair $cd$ among the remaining sites. This previously follows by connectedness and the quantitative two-site gap. Let
+\[
+ w=\sum_{ia}|ia\rangle_{ab}W(E_{ia})_{cd,\mathrm{rest}} .
+\]
+The six two-site marginals of $w/3$ on the four physical sites $abcd$ have largest eigenvalue at most $1/2$. These properties are valid at $\Delta\le10^{-90}$, since the earlier reduction only used $\Delta$ small enough that the derived child deficit was below $10^{-7}$. We prove they are incompatible directly, without an algebraic minimum.
+\section{Every input is near a product}
+For a vector $x$ in a bipartite tensor space, let $m(x)$ be the array of all $2\times2$ flattening minors. Its squared norm is $(\|x\|^4-\Tr R^2)/2$ for the unnormalized reduced density $R$. Also $m(x)$ is the orthogonal projection of $x^{\otimes2}$ to the exterior-square summands after regrouping the factors, so its Lipschitz bound is
+\[
+ \|m(x)-m(y)\|\le(\|x\|+\|y\|)\|x-y\|.
+\]
+Apply this to the pair/rest split of $W$. For each unitary input, Bell fidelity gives $\|m(z)\|^2\le \gamma X^2\le4\gamma$.
+
+\begin{lemma}[Haar frame]\label{haar}
+For every homogeneous quadratic vector-valued polynomial $p$ on $M_3(\C)$ and every Hilbert--Schmidt unit matrix $M$,
+\[
+ \|p(M)\|^2\le54\,\EE_U\|p(U/\sqrt3)\|^2.
+\]
+\end{lemma}
+\begin{proof}
+Write $p(x)=L(x^{\otimes2})$ on $\mathrm{Sym}^2(\C^3\otimes\C^3)$. Regroup the two row and two column factors to identify this symmetric space with the direct sum of the symmetric-square row and column spaces and the exterior-square row and column spaces, of dimensions $6^2$ and $3^2$. Schur orthogonality for the inequivalent irreducible representations $\mathrm{Sym}^2 U$ and $\wedge^2 U$ gives the Haar covariance of $\mathrm{vec}(U/\sqrt3)^{\otimes2}$ equal to $I/54$ and $I/27$ on these summands, respectively. Indeed the matrix coefficient orthogonality is $1/6$ or $1/3$, and division by $\sqrt3$ in each factor contributes $1/9$ to the covariance. Therefore the expectation is at least $\|L\|_F^2/54$, while $\|p(M)\|^2\le\|L\|_F^2$. Scalar phases do not affect the balanced Haar calculation.
+\end{proof}
+
+It follows that $\|m(WM)\|^2\le216\gamma$ for every unit $M$. Let $V$ be the polar isometry of $W$; $\|V-W\|\le\delta$ because the singular values of $W$ lie between $\sqrt{1-\delta}$ and $\sqrt{1+\delta}$. If $\sigma_i$ are the decreasing flattening singular values of $WM$, then $\sigma_1^2\ge \|WM\|^2/9\ge1/18$. Also $\|m(WM)\|^2\ge\sigma_1^2\sum_{i>1}\sigma_i^2$. Hence $WM$ lies within $\sqrt{3888\gamma}<63\sqrt\gamma$ of a product. Since $V$ is isometric, normalizing the approximating product at most doubles its distance to $VM$. Using $\delta\le\sqrt\gamma$ gives the uniform estimate
+\[
+ \operatorname{dist}(VM,\{a\otimes b:\|a\|=\|b\|=1\})\le
+ \epsilon:=200\sqrt\gamma .
+\tag{1}
+\]
+The zero-deficit case follows by the same non-strict bounds.
+
+\begin{lemma}[Quantitative product-subspace rigidity]\label{prod}
+Let $V:\C^9\to A\otimes B$ be an isometry satisfying (1) on the unit sphere, with $\epsilon\le10^{-6}$. Then either $V$ lies within $123\epsilon$ in operator norm of a map $a\otimes L$ with fixed unit $a$, or it lies within $123\epsilon$ of $L\otimes b$ with fixed unit $b$.
+\end{lemma}
+\begin{proof}
+Fix an orthonormal basis and put $v_i=Ve_i$. Approximate each $v_i$ by $r_i=a_i\otimes b_i$ within $\epsilon$. For distinct $i,j$, put $\alpha=|\langle a_i,a_j\rangle|$, $\beta=|\langle b_i,b_j\rangle|$. Orthogonality gives $\alpha\beta\le3\epsilon$. Since $(v_i+v_j)/\sqrt2$ has a unit product approximation, $(r_i+r_j)/\sqrt2$ lies within $3\epsilon$ of a unit product. The minor Lipschitz inequality (its norm is at most $\sqrt2$) yields
+\[
+ \sqrt{1-\alpha^2}\sqrt{1-\beta^2}\le20\epsilon.
+\]
+Here the minors of the sum have norm exactly half the product of the two wedge norms. At least one inner product magnitude exceeds $1/\sqrt2$. If $\alpha$ is that one, then $\beta\le5\epsilon$ and the phase-aligned distance between $a_i,a_j$ is at most $40\epsilon$. The other case is symmetric. Classify indices relative to index 1 by which factor is close (the other has inner product at most $5\epsilon$). The two classes cannot both be nonempty among the other indices: a comparison across them gives both factor inner product magnitudes at most $45\epsilon$, contrary to the preceding dichotomy. Thus all columns share an approximately fixed factor. Absorb the phases into the other factor, making a fixed-factor linear map with each column within $41\epsilon$ of $v_i$. Its operator error is at most $3\cdot41\epsilon=123\epsilon$.
+\end{proof}
+
+If the first alternative has the pair factor fixed, then $w/3$ lies within $124\epsilon$ of a vector with that pair factor fixed, by the Frobenius error of nine columns divided by three. Its projection onto that pair factor has norm at least $1-124\epsilon$, contradicting the all-small constraint for our threshold. In the other alternative the rest factor is fixed and $L$ is a square map $M_3\to M_3$. Its singular values differ from one by at most $123\epsilon$, so its Hilbert--Schmidt polar isometry $A$ satisfies
+\[
+ \|W-A\otimes b\|\le251\epsilon .
+\tag{2}
+\]
+For each unitary $U$, the vector $W(U/\sqrt3)$ lies within $\delta+3\sqrt\gamma\le\epsilon$ of a unit product with Bell pair factor, since its normalized projection onto a Bell pair has squared norm at least $1-\gamma$ and $X\le2$. Hence $A(U/\sqrt3)\otimes b$ lies within $252\epsilon$ of such a product. The overlap of normalized product vectors factors, so $A(U/\sqrt3)$ itself is within $252\epsilon$ of a Bell vector after phase adjustment. With the standard matrix identification of Bell vectors this gives
+\[
+ \operatorname{dist}_F(A(U),U(3))\le\zeta:=500\epsilon
+ \quad\text{for all unitaries }U.
+\tag{3}
+\]
+
+\section{An elementary quantitative unitary preserver}
+\begin{lemma}\label{preserver}
+Let $A:M_3(\C)\to M_3(\C)$ be a complex-linear Hilbert--Schmidt isometry satisfying (3) and set $\tau=6\zeta\le10^{-12}$. There exist unitaries $P,Q$ such that either
+\[
+ \|A-(M\mapsto PMQ)\|\le2\cdot10^8\tau
+ \quad\text{or}\quad
+ \|A-(M\mapsto PM^{\mathsf T}Q)\|\le2\cdot10^8\tau .
+\]
+\end{lemma}
+\begin{proof}
+Let $P_0$ be the unitary polar factor of $A(I)$, and let $\widetilde J(M)=P_0^*A(M)$. Then $\|\widetilde J(I)-I\|_F\le\zeta$. Define the exactly unital map
+\[
+ J(M)=\widetilde J(M)+\tfrac{\Tr M}{3}(I-\widetilde J(I)).
+\]
+Its Hilbert--Schmidt operator error from $\widetilde J$ is at most $\zeta$; for every unitary input the correction itself is at most $\zeta$ in Frobenius norm. Hence $\|J(U)^*J(U)-I\|\le\tau$ for all unitaries. Also $\|J\|_{F\to F}\le1+\zeta$ and $|\Tr J(M)-\Tr M|\le2\zeta\|M\|_F$ (use the isometry and $\|\widetilde J^*(I)-I\|_F\le\zeta$).
+
+For any orthogonal projection $P_1$ put $K=J(P_1)$. Unitarity defects for the inputs $I-2P_1$ and $I+(i-1)P_1$ give
+\[
+ \|-2(K+K^*)+4K^*K\|\le\tau,\qquad
+ \|-(K+K^*)+i(K-K^*)+2K^*K\|\le\tau.
+\]
+Subtracting half the first gives $\|K-K^*\|\le3\tau/2$. Since $\|K\|\le2$, the first also gives $\|K^2-K\|\le10\tau$. The Hermitian part of $K$ then has idempotence defect at most $17\tau$; rounding its eigenvalues to zero and one gives an orthogonal projection within $35\tau$ of $K$ (distance to one of the two roots is at most twice the absolute product). For the three diagonal matrix units the rounded projections have trace one, since the trace defect is less than $105\tau+2\zeta$, and their sum differs from $I$ by at most $105\tau$. Take unit column vectors spanning them; the polar factor $V_0$ of the column matrix differs from it by at most $105\tau$. Consequently after conjugating the output by $V_0^*$, the resulting $J'$ satisfies $\|J'(E_{ii})-E_{ii}\|\le250\tau$. All the preceding uniform estimates for $J$ inherit to $J'$.
+
+We record approximate Jordan and adjoint identities. For two orthogonal projections, the square defect of their sum and the individual square defects show that $\|J'(P)J'(Q)+J'(Q)J'(P)\|\le30\tau$. Decomposing any Hermitian contraction into at most three orthogonal spectral projections gives square defect at most $3\cdot10\tau+3\cdot30\tau=120\tau$. Real polarization on the sum of two Hermitian contractions, with norm at most two, gives Jordan defect at most $360\tau$. Splitting a complex contraction into real and imaginary Hermitian parts gives
+\[
+ \|J'(X\circ Y)-J'(X)\circ J'(Y)\|\le2000\tau,
+ \qquad \|J'(X^*)-J'(X)^*\|\le10\tau
+\]
+for contractions $X,Y$, where $X\circ Y=(XY+YX)/2$. The latter follows directly from the projection adjoint estimate applied to the two Hermitian parts.
+
+For $i\ne j$, let $K=J'(E_{ij})$. Its Jordan products with $E_{ii}$ and $E_{jj}$ have target $K/2$, so $\|E_{ii}K+KE_{ii}-K\|\le5000\tau$ and the same for $j$. Entrywise, every entry other than $(i,j)$ and $(j,i)$ is bounded by $5000\tau$. Hence $K$ is within $15000\tau$ in Frobenius norm of $L=aE_{ij}+bE_{ji}$. Its zero-square Jordan identity gives $\|K^2\|\le2000\tau$, so $|ab|=\|L^2\|\le80000\tau$. The Frobenius norm of $K$ differs from one by at most $\zeta$ (because $J'$ differs by a unitary output conjugation from an isometry by that operator error). Therefore one of $|a|,|b|$ is at least $0.7$, the other at most $120000\tau$, and the larger differs from one by at most $200000\tau$. Thus $J'(E_{ij})$ is within $10^6\tau$ in Frobenius norm of a phase times one of the two matrix units, say $Q_{ij}$. Adjoint preservation forces $Q_{ji}$ to have the opposite matrix position with conjugate phase up to $3\cdot10^6\tau$: different matrix positions would have distance $\sqrt2$.
+
+Now use $E_{ij}\circ E_{jk}=E_{ik}/2$ for distinct indices. Replacing by $Q_{ij},Q_{jk},Q_{ik}$ leaves an error at most $10^7\tau$ in spectral norm. Mixed orientation would give zero on the left, impossible. Consistent orientation forces the same orientation of $Q_{ik}$, and the phases satisfy $|\alpha_{ij}\alpha_{jk}-\alpha_{ik}|\le2\cdot10^7\tau$. Together with the reverse-pair relation this makes all three unordered pairs share a single orientation. A diagonal unitary removes the phases up to $3\cdot10^7\tau$ error per matrix unit (choose the phases involving index 1 as the reference; for the transpose orientation reverse the diagonal phase convention). Thus $J'$ is within $9\cdot10^7\tau$ as a Hilbert--Schmidt linear map of a unitary conjugation or transposed conjugation. Undo the output conjugation and the unital correction of size at most $\zeta$; the displayed bound follows.
+\end{proof}
+
+\section{Uniform improved threshold}
+\begin{theorem}
+In the copy-uniform global-stability theorem, an allowed squared diagonal-deficit threshold is $\Delta_*=10^{-90}$, and an allowed absolute diagonal-deficit entrance threshold is $e_0=10^{-90}/4$. No change is required to the local stability coefficients or their pure/mixed-state implications.
+\end{theorem}
+\begin{proof}
+At $\Delta\le10^{-90}$, we have $\gamma\le10^{-36}$, $\epsilon\le2\cdot10^{-16}$, and $\tau=3000\epsilon\le6\cdot10^{-13}$. These verify all conditions of the lemmas. The fixed-pair alternative was already impossible. In the other alternative, (2) and Lemma~\ref{preserver} show that the operator norm difference of $W$ from $M\mapsto(PMQ)\otimes b$ or $M\mapsto(PM^{\mathsf T}Q)\otimes b$ is less than $10^{12}\epsilon\le2\cdot10^{-4}$. Its normalized four-site Choi vector $w/3$ lies within the same distance of the normalized Choi vector of that map, which has two crossed Bell pairs. Its projection on at least one crossed Bell pair therefore has norm at least $1-2\cdot10^{-4}>1/\sqrt2$, contrary to the all-small bound. This rules out the least-length all-small counterexample uniformly. The stationary factorization and connected-superlevel argument from the preceding proof apply with the improved entrance threshold, because it is below their required $10^{-12}$ squared threshold and $15/512$ local barrier. This proves the assertion.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The improvement is elementary effectivity of the previously established copy-uniform optimizer stability, not a new norm value or a practical optimal threshold. The degree-four Haar frame bound follows from finite-dimensional Schur orthogonality. The attached exact rational script checks the numerical inequality margins, the Schur covariance constants and the bounds used in the quantitative proof. No numerical matrix optimization, new Lean formalization or external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{global} X. Wang, Copy-uniform global stability of qutrit determinant and Werner--Holevo optimizer rigidity, companion manuscript, pinned commit \href{https://github.com/vexpaer/justsomepaper/commit/f2baad03f332dbd15f572f6df9bcfc066067d9e5}{f2baad03}.
+\bibitem{effective} X. Wang, An explicit uniform entrance threshold for qutrit Werner--Holevo stability, companion appendix, pinned commit \href{https://github.com/vexpaer/justsomepaper/commit/f54f3279047d00e049a00afd18d4848d27ea6d6a}{f54f3279}.
+\bibitem{cs} B. Collins and P. \v{S}niad\'y, Integration with respect to the Haar measure on unitary, orthogonal and symplectic groups, Comm. Math. Phys. 264 (2006), 773--795.
+\end{thebibliography}
+\end{document}

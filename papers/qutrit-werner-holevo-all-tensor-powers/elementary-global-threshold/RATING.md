@@ -1,0 +1,2 @@
+# O.W.L. review — January 1, 2027
+Parent O/93 provisional retained: difficulty 23, originality 24, importance 18, reach 15, historical attention 8, method 5. This is substantive quantitative strengthening of the prior global result rather than a separate open-problem solution. The original O-gate basis is unchanged; the six scores are retained to avoid double counting. No independent expert review or new Lean. See [audit](AUDIT.md).

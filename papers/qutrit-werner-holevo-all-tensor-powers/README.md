@@ -49,3 +49,7 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).
 - Concept DOI: [10.5281/zenodo.25125986](https://doi.org/10.5281/zenodo.25125986).
 - Author: Ximing Wang.
+
+## January 1: elementary effective threshold
+
+[Supplement](elementary-global-threshold/paper.pdf) · [Audit](elementary-global-threshold/AUDIT.md). Elementary effective threshold: the squared diagonal-deficit entrance bound improves from Δ*=2^(−2^43002) to Δ*=10^−90 (absolute entrance e₀=10^−90/4), uniformly for every even copy count. A degree-four Haar frame and quantitative product-subspace / 3×3 unitary-preserver estimates replace the semialgebraic separation step. 6,561 exact covariance entries and rational constant checks; the estimate is conservative, not sharp. No new norm, Lean, external review or O admission; O/93 retained.

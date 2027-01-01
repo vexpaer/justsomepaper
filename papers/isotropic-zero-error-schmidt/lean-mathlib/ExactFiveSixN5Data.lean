@@ -59,6 +59,7 @@ def M5 : Fin 5 → BinTree ℤ 5
 
 private lemma hAdj5_0 : checkGramAdj X5_0 A5_0 d5_0 = true := rfl
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16384 in
 private lemma hM5_0 : projMomentsTree X5_0 A5_0 = M5_0 := rfl
 private lemma hD5_0 : 0 < evalTree M5_0 0 := by decide
 private lemma hBell5_0 : sumTree M5_0 = 5 * evalTree M5_0 0 := rfl
@@ -66,6 +67,7 @@ private lemma cs5_0 : cardSumsTree M5_0 = [1600000001941063773388707589074464065
 private lemma den5_0 : evalTree M5_0 0 = 160000000194106377338870758907446406560000000000000000000000000000000000000 := rfl
 private lemma hAdj5_1 : checkGramAdj X5_1 A5_1 d5_1 = true := rfl
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16384 in
 private lemma hM5_1 : projMomentsTree X5_1 A5_1 = M5_1 := rfl
 private lemma hD5_1 : 0 < evalTree M5_1 0 := by decide
 private lemma hBell5_1 : sumTree M5_1 = 5 * evalTree M5_1 0 := rfl
@@ -73,6 +75,7 @@ private lemma cs5_1 : cardSumsTree M5_1 = [1600000001090676184772124435372023217
 private lemma den5_1 : evalTree M5_1 0 = 160000000109067618477212443537202321747417856335994219972328014375917552301308440811313794655357306906029125791171443525957273214639842321867208488340360247860753252579964174573275040 := rfl
 private lemma hAdj5_2 : checkGramAdj X5_2 A5_2 d5_2 = true := rfl
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16384 in
 private lemma hM5_2 : projMomentsTree X5_2 A5_2 = M5_2 := rfl
 private lemma hD5_2 : 0 < evalTree M5_2 0 := by decide
 private lemma hBell5_2 : sumTree M5_2 = 5 * evalTree M5_2 0 := rfl
@@ -80,6 +83,7 @@ private lemma cs5_2 : cardSumsTree M5_2 = [1600000000407842790518136087284861717
 private lemma den5_2 : evalTree M5_2 0 = 160000000040784279051813608728486171758404027227550084934795041699256963474103986149322946535955472911600596715084814503930813533788149834944047785780589917954728308581390818866800640 := rfl
 private lemma hAdj5_3 : checkGramAdj X5_3 A5_3 d5_3 = true := rfl
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16384 in
 private lemma hM5_3 : projMomentsTree X5_3 A5_3 = M5_3 := rfl
 private lemma hD5_3 : 0 < evalTree M5_3 0 := by decide
 private lemma hBell5_3 : sumTree M5_3 = 5 * evalTree M5_3 0 := rfl
@@ -87,6 +91,7 @@ private lemma cs5_3 : cardSumsTree M5_3 = [1599999996204524576759267913860141129
 private lemma den5_3 : evalTree M5_3 0 = 159999999620452457675926791386014112969855458547136656062864288204853645467472472049646986875730577644039333484574555267418880075065333115586595521670924288412771608149463075035623040 := rfl
 private lemma hAdj5_4 : checkGramAdj X5_4 A5_4 d5_4 = true := rfl
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16384 in
 private lemma hM5_4 : projMomentsTree X5_4 A5_4 = M5_4 := rfl
 private lemma hD5_4 : 0 < evalTree M5_4 0 := by decide
 private lemma hBell5_4 : sumTree M5_4 = 5 * evalTree M5_4 0 := rfl
@@ -102,19 +107,19 @@ lemma hD5_pos : ∀ k : Fin 5, 0 < evalTree (M5 k) 0 := fun k => by
 lemma hBell5 : ∀ k : Fin 5, sumTree (M5 k) = 5 * evalTree (M5 k) 0 := fun k => by
   fin_cases k <;> [exact hBell5_0; exact hBell5_1; exact hBell5_2; exact hBell5_3; exact hBell5_4]
 
-def w5_base : Fin 5 → ℝ
+noncomputable def w5_base : Fin 5 → ℝ
   | ⟨0, _⟩ => (2779536143262473 : ℝ) / (10000000000000000 : ℝ)
   | ⟨1, _⟩ => (22743404945449 : ℝ) / (10000000000000000 : ℝ)
   | ⟨2, _⟩ => (1059829631903569 : ℝ) / (5000000000000000 : ℝ)
   | ⟨3, _⟩ => (105419507773879 : ℝ) / (5000000000000000 : ℝ)
   | ⟨4, _⟩ => (2433611086218591 : ℝ) / (5000000000000000 : ℝ)
 
-def w5_min : ℝ := (22743404945449 : ℝ) / (10000000000000000 : ℝ)
+noncomputable def w5_min : ℝ := (22743404945449 : ℝ) / (10000000000000000 : ℝ)
 lemma hw5_min : ∀ k : Fin 5, w5_min ≤ w5_base k := fun k => by
   fin_cases k <;> (simp only [w5_min, w5_base]; norm_num)
 
-def r5_lo : ℝ := (3797296614612148 : ℝ) / (10000000000000000 : ℝ)
-def r5_hi : ℝ := (3797296614612149 : ℝ) / (10000000000000000 : ℝ)
+noncomputable def r5_lo : ℝ := (3797296614612148 : ℝ) / (10000000000000000 : ℝ)
+noncomputable def r5_hi : ℝ := (3797296614612149 : ℝ) / (10000000000000000 : ℝ)
 lemma hr5_bracket : (1 + r5_lo) ^ 5 < (5 : ℝ) ∧ (5 : ℝ) < (1 + r5_hi) ^ 5 := by
   simp only [r5_lo, r5_hi]; exact ⟨by norm_num, by norm_num⟩
 
@@ -157,7 +162,7 @@ lemma hcCols5 : ∀ j u : G2 5,
     evalTree (evalTree cCols5 j) u =
       if j = allOnes 5 then (if u = allOnes 5 then 1 else 0)
       else (if u = allOnes 5 then 0 else evalTree (M5 (evalTree pivK5 j)) (permG2 (evalTree pivP5 j) u)) := by
-  intro j u; simp only [cCols5, evalTree_buildTree]; split_ifs <;> simp [evalTree_buildTree]
+  intro j u; by_cases hj : j = allOnes 5 <;> simp [cCols5, evalTree_buildTree, hj]
 
 lemma hcDens5 : ∀ j : G2 5,
     evalTree cDens5 j = if j = allOnes 5 then 1 else evalTree (M5 (evalTree pivK5 j)) 0 := by

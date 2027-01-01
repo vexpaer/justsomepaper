@@ -39,19 +39,19 @@ lemma hD6_pos : ∀ k : Fin 6, 0 < evalTree (M6 k) 0 := fun k => by
 lemma hBell6 : ∀ k : Fin 6, sumTree (M6 k) = 5 * evalTree (M6 k) 0 := fun k => by
   fin_cases k <;> [exact hBell6_0; exact hBell6_1; exact hBell6_2; exact hBell6_3; exact hBell6_4; exact hBell6_5]
 
-def w6_base : Fin 6 → ℝ
+noncomputable def w6_base : Fin 6 → ℝ
   | ⟨0, _⟩ => (1615027630259267 : ℝ) / (2500000000000000 : ℝ)
   | ⟨1, _⟩ => (178575437817 : ℝ) / (312500000000000 : ℝ)
   | ⟨2, _⟩ => (170497739670091 : ℝ) / (10000000000000000 : ℝ)
   | ⟨3, _⟩ => (360229360309957 : ℝ) / (2000000000000000 : ℝ)
   | ⟨4, _⟩ => (777780910079917 : ℝ) / (5000000000000000 : ℝ)
   | ⟨5, _⟩ => (6968703573077 : ℝ) / (10000000000000000 : ℝ)
-def w6_min : ℝ := (178575437817 : ℝ) / (312500000000000 : ℝ)
+noncomputable def w6_min : ℝ := (178575437817 : ℝ) / (312500000000000 : ℝ)
 lemma hw6_min : ∀ k : Fin 6, w6_min ≤ w6_base k := fun k => by
   fin_cases k <;> (simp only [w6_min, w6_base]; norm_num)
 
-def r6_lo : ℝ := (3076604860118305 : ℝ) / (10000000000000000 : ℝ)
-def r6_hi : ℝ := (3076604860118306 : ℝ) / (10000000000000000 : ℝ)
+noncomputable def r6_lo : ℝ := (3076604860118305 : ℝ) / (10000000000000000 : ℝ)
+noncomputable def r6_hi : ℝ := (3076604860118306 : ℝ) / (10000000000000000 : ℝ)
 lemma hr6_bracket : (1 + r6_lo) ^ 6 < (5 : ℝ) ∧ (5 : ℝ) < (1 + r6_hi) ^ 6 := by
   simp only [r6_lo, r6_hi]; exact ⟨by norm_num, by norm_num⟩
 
@@ -94,7 +94,7 @@ lemma hcCols6 : ∀ j u : G2 6,
     evalTree (evalTree cCols6 j) u =
       if j = allOnes 6 then (if u = allOnes 6 then 1 else 0)
       else (if u = allOnes 6 then 0 else evalTree (M6 (evalTree pivK6 j)) (permG2 (evalTree pivP6 j) u)) := by
-  intro j u; simp only [cCols6, evalTree_buildTree]; split_ifs <;> simp [evalTree_buildTree]
+  intro j u; by_cases hj : j = allOnes 6 <;> simp [cCols6, evalTree_buildTree, hj]
 
 lemma hcDens6 : ∀ j : G2 6,
     evalTree cDens6 j = if j = allOnes 6 then 1 else evalTree (M6 (evalTree pivK6 j)) 0 := by

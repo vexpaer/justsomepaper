@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\hypersetup{hidelinks}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Empty Equiangular Variety in the Order-$10$ Sector and Sub-$\sqrt{3}$ Degree-$2$ Relaxation in the Order-$5$ Sector of the Canonical Zauner Eigenspace $V_0(31)$}}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the unconditional zero-float Weyl--Heisenberg equiangularity program on prime Zauner eigenspaces $V_0(p)$ to the third prime $p = 31$ in the $L_{17}$-type family ($p \equiv 1 \pmod{6}$, $\dim V_0(31) = 11$), following the earlier certified results for $p=7$ (Round~430 rev~2), $p=13$ (Rounds~431--432), and $p=19$ (Round~433). Using exact $\F_{31}$ quadratic Gauss sums and a standalone zero-float outward-rounded integer interval arithmetic verifier (\texttt{verify\_round434.py}, scale $S = 10^{40}$, zero external libraries, 3/3 bit-identical replay), we establish two unconditional theorems on symmetry sectors of the affine hyperplane $\Herm_1(V_0(31))$ of unit-trace Hermitian operators on $V_0(31)$:
+\begin{enumerate}
+  \item \textbf{Empty equiangular variety in the order-$10$ sector (dimension 12).} While the degree-$2$ semidefinite relaxation satisfies $L_2^{\mathrm{SDP}}(31; \Herm_1(V_0(31))^{T_{31}}) \ge 1.701300$, a pure global degree-$4$ Positivstellensatz certificate ($100\%$ single-hit zero-residual absorption across all $1{,}444$ anti-unitary $J$-invariant monomials, with outward-interval Cholesky certification of the $79 \times 79$ and $12 \times 12$ Gram blocks) proves unconditionally that the real algebraic equiangularity variety is empty:
+  \[
+    \mathcal{E}_{\mathrm{eq}}\!\left(\Herm_1(V_0(31))^{T_{31}}\right) = \emptyset \qquad \bigl(L_{\mathrm{eq}} = +\infty\bigr).
+  \]
+  In particular, no unit-trace Hermitian operator in $\Herm_1(V_0(31))^{T_{31}}$---positive semidefinite or not, at any equiangularity scale $L > 0$---can satisfy the Weyl--Heisenberg equiangularity equations.
+  \item \textbf{Tight sub-$\sqrt{3}$ bracket in the order-$5$ sector (dimension 24).} Combining a strictly positive-definite dual certificate with an exact $33$-coordinate Neumann-series inverse primal feasibility certificate ($\|A_{\mathrm{true}}^{-1}\|_\infty < 30$, contraction factor $\theta_{\mathrm{ub}} < 3.75 \times 10^{-9}$), we prove unconditionally that
+  \[
+    1.689250 \le L_2^{\mathrm{SDP}}\!\left(31; \Herm_1(V_0(31))^{T_{31}^2}\right) \le 1.689350 < \sqrt{3}.
+  \]
+  Thus the degree-$2$ SDP relaxation on the canonical order-$5$ sector lies strictly below the canonical benchmark $\sqrt{3}$ within a certified width-$10^{-4}$ bracket.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Context}
+Symmetric informationally complete positive operator-valued measures (SIC-POVMs) covariant under the Weyl--Heisenberg (WH) group in dimension $d$ were conjectured by Zauner~\cite{Zauner1999} to exist in every finite dimension $d \ge 2$, with fiducial projectors lying in a a canonical order-$3$ Clifford eigenspace~\cite{Appleby2005,ScottGrassl2010}. For prime dimensions $p \equiv 1 \pmod 3$, the canonical Zauner symmetry $F_Z = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & -1 \end{smallmatrix}\bigr) \in \SL_2(\F_p)$ commutes with a cyclic torus $\langle F_T \rangle \subset \SL_2(\F_p)$ of order $p-1$, inducing an order-$(p-1)/3$ projective symmetry group on the canonical eigenspace $V_0(p)$ of dimension $r = (p+2)/3$~\cite{Appleby2005,ABDF2018,AFK2019}.
+
+For any unit-trace Hermitian operator $\rho \in \Herm_1(V_0(p))$, the Weyl--Heisenberg equiangularity problem asks whether the $p^2 - 1$ non-identity displacement overlaps $|\Tr(\rho D_{a,b})|^2$ can all equal a common constant $\mu^2 = (L/p)^2$ for some $L > 0$. The value $L = \sqrt{3}$ serves as the \emph{canonical benchmark} for the normalized overlap parameter $L = p\mu$ across prime-dimensional Zauner eigenspaces (corresponding to $\mu = \sqrt{3}/p$; for $p \ge 7$ a rank-$1$ WH-SIC fiducial has $L_{\mathrm{SIC}}(p) = p/\sqrt{p+1} > \sqrt{3}$, e.g.\ $L_{\mathrm{SIC}}(31) = 31/\sqrt{32} \approx 5.4801$).
+
+Following the methodology established in our earlier merged baselines (\texttt{81f03d47}--\texttt{ae1616a6}, covering $p=7$ in Round~430 rev~2 and $p=13$ in Round~431) and public Round~432 and Round~433 supplements at commit \texttt{24266339}, we separate the \emph{open conjecture} (Zauner's conjecture on the existence of rank-$1$ WH-SIC fiducials in $V_0(p)$) from the \emph{specific structural gaps closed here}:
+\begin{itemize}
+  \item At $p = 31$ ($\dim V_0(31) = 11$), the torus $\langle F_T \rangle$ has order $30$ in $\SL_2(\F_{31})$, and its action on $\Herm_1(V_0(31))$ factors through a cyclic group of order $10$ generated by $T_{31}$ (since $F_T^5 \equiv -F_Z \pmod{31}$ acts as parity $P$ on $V_0(31)$).
+  \item In Theorem~\ref{thm:empty}, we prove unconditionally via a pure global degree-$4$ Positivstellensatz~\cite{Putinar1993} that the parity-invariant order-$10$ sector $\Herm_1(V_0(31))^{T_{31}}$ ($\dim 12$) has \emph{empty} equiangular variety $\mathcal{E}_{\mathrm{eq}} = \emptyset$ ($L_{\mathrm{eq}} = +\infty$), while its degree-$2$ SDP relaxation has the certified lower bound $L_2^{\mathrm{SDP}} \ge 1.701300$. This lower bound alone does not assert primal feasibility. This confirms at $p=31$ the same structural obstruction discovered at $p=19$ (Round~433): imposing parity-conjugation invariance together with the canonical order-$(p-1)/6$ torus symmetry eliminates all real equiangular solutions, regardless of positivity or scale $L$.
+  \item In Theorem~\ref{thm:bracket}, we drop the parity-invariant constraint and pass to the canonical order-$5$ sector $\Herm_1(V_0(31))^{T_{31}^2}$ ($\dim 24$), proving the tight width-$10^{-4}$ two-sided bracket $1.689250 \le L_2^{\mathrm{SDP}} \le 1.689350 < \sqrt{3}$ strictly below the canonical benchmark $\sqrt{3}$.
+\end{itemize}
+
+\section{Exact \texorpdfstring{$\F_{31}$}{F\_31} Weil Representation, Gauss Sums, and Orbit Structure}
+Let $p = 31$, $\omega = e^{2\pi i / 31}$, and $2^{-1} \equiv 16 \pmod{31}$. The Weyl--Heisenberg displacement operators $D_{a,b} \in U(31)$ for $(a,b) \in \F_{31}^2$ act on the standard basis $\{|x\rangle : x \in \F_{31}\}$ by
+\[
+  (D_{a,b})_{x+a, x} = \omega^{16 ab + bx}.
+\]
+For any $F = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL_2(\F_{31})$ with $b \not\equiv 0 \pmod{31}$, the standard metaplectic (Weil) representative~\cite{Appleby2005,GurevichHadani2007} is
+\[
+  (U_{\mathrm{raw}}(F))_{x,y} = \frac{1}{\sqrt{31}}\,\omega^{16 b^{-1}(d x^2 - 2xy + a y^2)} \qquad (x, y \in \F_{31}).
+\]
+
+\begin{proposition}[Exact $\F_{31}$ Gauss Sums, Canonical Eigenspace Rank, and Torus Relations]
+\label{prop:f31}
+Define the matrices in $\SL_2(\F_{31})$:
+\[
+  F_Z = \begin{pmatrix} 0 & 30 \\ 1 & 30 \end{pmatrix}, \qquad
+  F_T = \begin{pmatrix} 3 & 22 \\ 9 & 25 \end{pmatrix}, \qquad
+  F_J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+Then the following identities hold identically over $\F_{31}$ and $\C^{31}$:
+\begin{enumerate}
+  \item $\det(F_Z) \equiv \det(F_T) \equiv 1 \pmod{31}$, $F_Z^3 \equiv I_2$, $F_T F_Z \equiv F_Z F_T$, $F_T^{30} \equiv I_2$, $F_T^{15} \equiv -I_2$, and
+  \[
+    F_T^5 \equiv \begin{pmatrix} 0 & 1 \\ 30 & 1 \end{pmatrix} \equiv -F_Z \pmod{31}.
+  \]
+  \item Let $U_{Z,\mathrm{raw}} = U_{\mathrm{raw}}(F_Z)$. Then $(U_{Z,\mathrm{raw}})^3 = +i I_{31}$, so $U_Z := (+i)\, U_{Z,\mathrm{raw}}$ satisfies $(U_Z)^3 = I_{31}$. Moreover, $\Tr(U_{Z,\mathrm{raw}}) = -i$, $\Tr(U_Z) = \Tr(U_Z^2) = +1$, and the canonical Zauner projector $P_0 = \frac{1}{3}(I_{31} + U_Z + U_Z^2)$ has exact rank
+  \[
+    \rank(P_0) = \Tr(P_0) = \frac{31 + 1 + 1}{3} = 11.
+  \]
+  \item Under the subgroup $\langle -I_2, F_Z \rangle$ of order $6$, the $31^2 - 1 = 960$ nonzero points of $\F_{31}^2$ partition into $160$ orbits of size $6$. Under the order-$5$ action of $\langle F_T^2 \rangle$, these $160$ orbits partition into $32$ orbits of size $5$. Under the anti-unitary involution $F_J$, these $32$ orbits collapse into $31$ $J$-orbits ($30$ fixed and $1$ swapped pair).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) and Part~(3) are finite exact modular arithmetic computations over $\F_{31}$ (explicitly asserted in Step~A of \texttt{verify\_round434.py}). For Part~(2), since $a=0$, $b \equiv d \equiv -1 \pmod{31}$, and $2^{-1} \equiv 16 \pmod{31}$, we have $16 b^{-1}(d x^2 - 2xy) \equiv 16 x^2 + xy \pmod{31}$, so $(U_{Z,\mathrm{raw}})_{x,y} = 31^{-1/2}\omega^{16 x^2 + xy}$. Squaring gives
+\[
+  (U_{Z,\mathrm{raw}})^2_{x,z}
+  = \frac{1}{31}\omega^{16 x^2} \sum_{y \in \F_{31}} \omega^{16 y^2 + (x+z)y}
+  = \frac{1}{31}\omega^{16 x^2 - 16(x+z)^2} \sum_{u \in \F_{31}} \omega^{16 u^2},
+\]
+where we completed the square using $2 \cdot 16 \equiv 1 \pmod{31}$. Since $p = 31 \equiv 3 \pmod 4$, the standard quadratic Gauss sum is $g(31) = \sum_{u \in \F_{31}} \omega^{u^2} = +i\sqrt{31}$, and the Legendre symbol satisfies $\bigl(\frac{16}{31}\bigr) = \bigl(\frac{4^2}{31}\bigr) = +1$. Because $16 x^2 - 16(x+z)^2 \equiv -16 z^2 - xz \pmod{31}$, we obtain $(U_{Z,\mathrm{raw}})^2_{x,z} = (i/\sqrt{31})\,\omega^{-16 z^2 - xz}$. Multiplying once more by $U_{Z,\mathrm{raw}}$ yields
+\[
+  (U_{Z,\mathrm{raw}})^3_{x,w}
+  = \frac{i}{31} \sum_{z \in \F_{31}} \omega^{-16 z^2 - xz + 16 z^2 + zw}
+  = \frac{i}{31} \sum_{z \in \F_{31}} \omega^{(w-x)z}
+  = +i\,\delta_{x,w}.
+\]
+Thus $U_Z = (+i)\,U_{Z,\mathrm{raw}}$ satisfies $U_Z^3 = (+i)^3 (+i) I_{31} = I_{31}$. Finally,
+\[
+  \Tr(U_{Z,\mathrm{raw}})
+  = \frac{1}{\sqrt{31}} \sum_{x \in \F_{31}} \omega^{(16 + 1)x^2}
+  = \left(\frac{17}{31}\right)\frac{g(31)}{\sqrt{31}}
+  = (-1)\cdot i = -i,
+\]
+since $\bigl(\frac{17}{31}\bigr) = \bigl(\frac{31}{17}\bigr) = \bigl(\frac{14}{17}\bigr) = \bigl(\frac{2}{17}\bigr)\bigl(\frac{7}{17}\bigr) = (+1)\bigl(\frac{3}{7}\bigr) = -1$. Hence $\Tr(U_Z) = (+i)(-i) = +1$, $\Tr(U_Z^2) = \overline{\Tr(U_Z)} = +1$, and $\rank(P_0) = \Tr(P_0) = (31+1+1)/3 = 11$.
+\end{proof}
+
+\section{Symmetry-Adapted Coordinates and Quadratic Orbit Polynomials}
+Let $V_0(31) = \operatorname{im}(P_0) \subset \C^{31}$ ($\dim_\C V_0(31) = 11$). Applying deterministic Gram--Schmidt to the $11$ canonical columns $\{0,1,2,3,4,5,6,7,9,11,22\}$ of $P_0$ produces an orthonormal isometry $V_0 \in \C^{31 \times 11}$ ($V_0^\dagger V_0 = I_{11}$). The commuting unitary $U_T = U_{\mathrm{raw}}(F_T)$ preserves $V_0(31)$ and restricts to $U_{T,V_0} = V_0^\dagger U_T V_0 \in U(11)$. The anti-unitary involution $J$ acts on $\Herm_0(V_0(31))$ ($\dim_\R = 11^2 - 1 = 120$) by $\Delta \mapsto U_{J,V_0}\overline{\Delta} U_{J,V_0}^\dagger$, where $U_{J,V_0} = V_0^\dagger U_{\mathrm{raw}}\bigl(\begin{smallmatrix} 0 & 30 \\ 1 & 0 \end{smallmatrix}\bigr)\overline{V_0}$.
+
+The covariance $U_FD_v=D_{Fv}U_F$ follows by expanding the quadratic exponents in the displayed kernel, checked independently on all $2{,}770{,}563$ entries for $F_Z,F_T$ and the Fourier matrix in \texttt{covariance.py}. Complex conjugation implements $(a,b)\mapsto(a,-b)$, hence $J$ implements $F_J$. The relations $F_JF_ZF_J=F_Z^{-1}$ and $F_JF_TF_J=F_T^{-1}$ hold modulo 31. By irreducibility of the displacement representation, conjugations implementing the same symplectic matrix differ only by a phase. Since $\Tr(U_Z)=\Tr(U_Z^{-1})=1$, these phases for $U_T U_Z U_T^{-1}$ and $J U_Z J^{-1}$ are exactly 1, so both preserve $V_0$. Parity-conjugation invariance concerns operators commuting with parity, not restriction of their vectors to the parity-positive eigenspace.
+
+On the $120$-dimensional real space $\Herm_0(V_0(31))$, the conjugation actions $R_T(\Delta) = U_{T,V_0}\Delta U_{T,V_0}^\dagger$ and $R_J$ are real orthogonal. By Proposition~\ref{prop:f31}(1), $F_T^5 \equiv -F_Z \pmod{31}$, so $R_P := R_T^5$ is an involution (parity) commuting with $R_T^2$ and $R_J$. The fixed-point subspace $\Herm_0(V_0(31))^{T_{31}^2}$ of the order-$5$ operator $R_T^2$ has real dimension $24$, decomposing into four simultaneous $(R_P, R_J)$ eigenspaces of dimensions
+\[
+  (s_P, s_J) \in \{(+1,+1)^{11},\; (+1,-1)^{1},\; (-1,+1)^{6},\; (-1,-1)^{6}\}.
+\]
+For completeness these ranks are independently guarded in \texttt{verify\_round434\_guarded.py}. On traceless Hermitians, $\operatorname{tr} R_{T}^{a}=|\Tr(U_{T,V_0}^{a})|^2-1$. An antiunitary $U_{T,V_0}^{a}J$ squares to a scalar by covariance and the reversing relation; as an antiunitary its square if scalar is $\pm I$, and its determinant as a square forces $+I$ in odd dimension 11. Its transpose-conjugation map has real trace $11-1=10$. The four commuting projection traces are therefore the exact integers obtained from averaging $R_T^{2j}(I+s_PR_T^5)(I+s_JR_J)/20$ over $0\le j<5$. Outward intervals isolate $11,1,6,6$ respectively. Also, the $31$ $J$ representatives are verified against the complete orbit involution. The Gram--Schmidt pivots are strictly positive and establish a basis of each full projected component.
+
+The first $12$ basis vectors span the order-$10$ (parity-invariant) subspace $\Herm_0(V_0(31))^{T_{31}}$ ($\dim 12$), and all $24$ basis vectors $H_1, \dots, H_{24}$ form an orthonormal $(P,J)$-adapted basis of $\Herm_0(V_0(31))^{T_{31}^2}$.
+
+Every operator $\rho(x) = \frac{1}{11} I_{11} + \sum_{j=1}^d x_j H_j \in \Herm_1(V_0(31))^{G}$ ($d = 12$ for $G = \langle T_{31}\rangle$, $d = 24$ for $G = \langle T_{31}^2\rangle$) determines $32$ real quadratic polynomials
+\[
+  q_k(x) := \bigl|\Tr\!\left(\rho(x)\, V_0^\dagger D_{a_k, b_k} V_0\right)\bigr|^2
+  = \begin{pmatrix} 1 \\ x \end{pmatrix}^{\!\top} Q_{t,k} \begin{pmatrix} 1 \\ x \end{pmatrix}
+  \qquad (k = 0, \dots, 31),
+\]
+where $(a_k, b_k)$ is a representative of the $k$-th $T_{31}^2$-orbit. The real algebraic equiangularity variety is
+\[
+  \mathcal{E}_{\mathrm{eq}}\!\left(\Herm_1(V_0(31))^G\right)
+  := \left\{ x \in \R^d : q_0(x) = q_1(x) = \dots = q_{31}(x) \right\},
+\]
+with optimal equiangularity scale $L_{\mathrm{eq}} := \inf\{31\sqrt{q_0(x)} : x \in \mathcal{E}_{\mathrm{eq}}\}$ (and $L_{\mathrm{eq}} = +\infty$ if $\mathcal{E}_{\mathrm{eq}} = \emptyset$). Its degree-$2$ Shor/Lasserre SDP relaxation is given by
+\begin{multline*}
+  \bigl(L_2^{\mathrm{SDP}}(31; \Herm_1(V_0(31))^G)\bigr)^2 \\
+  := 31^2 \inf\left\{ \mu^2 : M \in \mathbb{S}^{d+1}_+,\; M_{00} = 1,\; \langle Q_{t,k}, M \rangle = \mu^2 \;\; (\forall k = 0,\dots,31) \right\}.
+\end{multline*}
+
+\section{Main Unconditional Theorems}
+All certificates below are verified from scratch in \texttt{verify\_round434.py} using pure Python integer arithmetic with outward-rounded intervals at scale $S = 10^{40}$ (zero floating-point operations, AST zero-float audit: $0$ issues, zero external libraries, 3/3 bit-identical replay).
+
+\begin{theorem}[Order-$10$ Sector: Degree-$2$ Lower Bound and Empty Equiangular Variety]
+\label{thm:empty}
+On the $12$-dimensional parity-invariant order-$10$ sector $\Herm_1(V_0(31))^{T_{31}}$:
+\begin{enumerate}
+  \item \emph{(Degree-$2$ Dual Lower Bound.)} There exist exact rational signed weights $w_0, \dots, w_{31} \in 10^{-12}\Z$ ($\sum_{k=0}^{31} w_k = 1$) such that
+  \[
+    \sum_{k=0}^{31} w_k Q_{t,k}^{(12)} - \left(\frac{1701300}{31 \cdot 10^6}\right)^2 E_{00} \succ 0,
+  \]
+  certified by outward-interval Cholesky with minimum pivot lower bound $> 9.43 \times 10^{-7}$ against maximum interval radius $< 2.30 \times 10^{-9}$. Consequently,
+  \[
+    L_2^{\mathrm{SDP}}\!\left(31; \Herm_1(V_0(31))^{T_{31}}\right) \ge 1.701300.
+  \]
+  \item \emph{(Pure Global Degree-$4$ Positivstellensatz: Empty Variety.)} Let $\bar{q}(x) = \frac{1}{32}\sum_{k=0}^{31} q_k(x)$ and $d_k(x) = q_k(x) - \bar{q}(x)$ for the $31$ $J$-orbit representatives $k \in \mathcal{R}_J$. There exist degree-$2$ multiplier polynomials $\lambda_k(x) \in \R[x]_{\le 2}$ and strictly positive-definite symmetric matrices $\widetilde{G}_{+1} \in \mathbb{S}^{79}_{++}$ and $\widetilde{G}_{-1} \in \mathbb{S}^{12}_{++}$ (acting on the $79$ $J$-even and $12$ $J$-odd monomials of degree $\le 2$) such that the $J$-symmetrized polynomial identity
+  \[
+    -1 + \mathcal{P}_J\!\left(\sum_{k \in \mathcal{R}_J} \lambda_k(x)\, d_k(x)\right)
+    = b_{+1}(x)^\top \widetilde{G}_{+1}\, b_{+1}(x) + b_{-1}(x)^\top \widetilde{G}_{-1}\, b_{-1}(x)
+  \]
+  holds identically in $\R[x]_{\le 4}$. In particular, at any point $x \in \mathcal{E}_{\mathrm{eq}}$, every $d_k(x) = 0$ and the left-hand side equals $-1$, whereas the right-hand side is $\ge 0$---a contradiction. Therefore,
+  \[
+    \mathcal{E}_{\mathrm{eq}}\!\left(\Herm_1(V_0(31))^{T_{31}}\right) = \emptyset \qquad \text{and} \qquad
+    L_{\mathrm{eq}}\!\left(\Herm_1(V_0(31))^{T_{31}}\right) = +\infty.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof via Exact Single-Hit Residual Absorption]
+In the $12$-variable $J$-adapted basis ($11$ variables with $s_J=+1$ and $1$ variable with $s_J=-1$), the space of $J$-invariant monomials of degree $\le 4$ has dimension $1{,}444$. Evaluating the residual polynomial $\Delta(x) := -1 + \mathcal{P}_J(\sum_k \lambda_k d_k) - b_{+1}^\top G_{+1} b_{+1} - b_{-1}^\top G_{-1} b_{-1}$ in outward-rounded intervals at scale $S = 10^{40}$ yields a coefficient-wise bound $|\Delta_m| \le 5.391 \times 10^{-6}$ across all $1{,}444$ monomials. Every one of the $1{,}444$ monomials appears in at least one entry $(a,b)$ of $b_{+1} b_{+1}^\top$ or $b_{-1} b_{-1}^\top$ ($100\%$ single-hit coverage: $1{,}444/1{,}444$). Absorbing each $\Delta_m$ into a single assigned matrix entry $(a_m, b_m)$ adds a symmetric perturbation $E_\pm$ whose Gershgorin row-sum radius satisfies $\rho_{+1} \le 1.249 \times 10^{-4}$ (and $\rho_{-1} = 0$). Outward-interval Cholesky then proves $G_{+1} - \diag(\rho_{+1}) \succ 0$ (minimum pivot lower bound $> 1.417 \times 10^{-2}$, over $110\times$ larger than $\max \rho_{+1}$) and $G_{-1} - \diag(\rho_{-1}) \succ 0$ (minimum pivot lower bound $> 1.421 \times 10^{-2}$). Thus $\widetilde{G}_\pm := G_\pm + E_\pm \succ 0$ satisfy the polynomial identity with exact zero residual.
+\end{proof}
+
+\begin{theorem}[Canonical Order-$5$ Sector: Tight Sub-$\sqrt{3}$ Two-Sided $L_2^{\mathrm{SDP}}$ Bracket]
+\label{thm:bracket}
+On the $24$-dimensional canonical order-$5$ sector $\Herm_1(V_0(31))^{T_{31}^2}$,
+\[
+  1.689250 \le L_2^{\mathrm{SDP}}\!\left(31; \Herm_1(V_0(31))^{T_{31}^2}\right) \le 1.689350 < \sqrt{3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Exact rational signed weights $w_k \in 10^{-12}\Z$ ($\sum_{k=0}^{31} w_k = 1$) certify $\sum_{k=0}^{31} w_k Q_{t,k}^{(24)} - (1689250/(31 \cdot 10^6))^2 E_{00} \succ 0$ via outward-interval Cholesky (minimum pivot lower bound $> 8.127 \times 10^{-7}$, maximum interval radius $< 1.013 \times 10^{-9}$).
+
+\emph{Upper bound via $33$-coordinate Neumann-series inversion.} Let $L_{\mathrm{ub}} = 1689350/10^6$ (exact integer check: $1689350^2 < 3 \cdot 10^{12}$, so $L_{\mathrm{ub}} < \sqrt{3}$) and $\mu_{\mathrm{ub}}^2 = (L_{\mathrm{ub}}/31)^2$. Given the integer-scaled $25 \times 25$ symmetric matrix $M_{\mathrm{ub}} \in 10^{-12}\Z^{25 \times 25}$, the $33$ linear primal equality residuals $r_0 = (M_{\mathrm{ub}})_{00} - 1$ and $r_{k+1} = \langle Q_{t,k}^{(24)}, M_{\mathrm{ub}} \rangle - \mu_{\mathrm{ub}}^2$ ($k=0,\dots,31$) satisfy $\|r\|_\infty \le 5.751 \times 10^{-12}$ in outward intervals. Selecting $33$ well-conditioned symmetric matrix coordinates $\mathcal{C}_{33}$ (with $(0,0) \in \mathcal{C}_{33}$), let $A_{\mathrm{true}} \in \R^{33 \times 33}$ be the exact linear constraint operator restricted to $\mathcal{C}_{33}$, and let $B \in \Q^{33 \times 33}$ be the exact rational inverse (computed over $\Q$ via Gauss--Jordan elimination) of a $12$-digit rational midpoint $A_{\mathrm{mid}}$. Outward-interval matrix multiplication verifies
+\[
+  \theta := \|I_{33} - B A_{\mathrm{true}}\|_\infty \le 3.746 \times 10^{-9} < 10^{-3},
+\]
+so by the Neumann series, $A_{\mathrm{true}}$ is invertible with
+\[
+  \|A_{\mathrm{true}}^{-1}\|_\infty \le \frac{\|B\|_\infty}{1 - \theta} \le 24.986787 < 30.
+\]
+Hence there exists a unique exact correction $\delta \in \R^{33}$ supported on $\mathcal{C}_{33}$ with $\|\delta\|_\infty \le \|A_{\mathrm{true}}^{-1}\|_\infty \|r\|_\infty \le 1.437 \times 10^{-10}$ such that $\widetilde{M} := M_{\mathrm{ub}} - \Delta(\delta)$ satisfies all $33$ equality constraints identically. The Gershgorin row-sum perturbation of $\Delta(\delta)$ is bounded by $\max_i \rho_i \le 7.185 \times 10^{-10}$, and outward-interval Cholesky certifies $M_{\mathrm{ub}} - \diag(\rho) \succ 0$ (minimum pivot lower bound $> 2.324 \times 10^{-7}$, over $320\times$ larger than $\max \rho$). Thus $\widetilde{M} \succ 0$ is strictly primal-feasible at $L_{\mathrm{ub}} = 1.689350 < \sqrt{3}$.
+\end{proof}
+
+\section{Summary of Cross-Prime Progression and Verification Audit}
+Table~\ref{tab:summary} places the present $p=31$ theorems alongside our prior unconditional zero-float results for $p=7, 13, 19$, and Table~\ref{tab:audit} summarizes the exact verification telemetry from \texttt{verify\_round434.py}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{.8cm}p{2.8cm}p{.7cm}p{3.0cm}p{3.0cm}@{}}
+\toprule
+Prime & Rank & Sector & Dim. & SDP bound & $L_{\mathrm{eq}}$ bound \\
+\midrule
+$p=7$ (R430 rev~2) & $3$ & Full $\Herm_1(V_0(7))$ & $8$ & $[1.347560,1.347570]$ & $>1.347700$ \\
+$p=13$ (R432) & $5$ & Full $\Herm_1(V_0(13))$ & $24$ & $[1.58280, 1.58290] < \sqrt{3}$ & $> 1.79000 > \sqrt{3}$ \\
+$p=19$ (R433 rev~2) & $7$ & $\Herm_1(V_0(19))^{T_{19}}$ & $8$ & $\ge 1.673000$ & $+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$) \\
+$p=19$ (R433 rev~2) & $7$ & $\Herm_1(V_0(19))^{T_{19}^2}$ & $16$ & $[1.66920, 1.66930] < \sqrt{3}$ & $> 1.90000 > \sqrt{3}$ \\
+\textbf{$p=31$ (R434)} & \textbf{$11$} & \textbf{$\Herm_1(V_0(31))^{T_{31}}$} & \textbf{$12$} & \textbf{$\ge 1.701300$} & \textbf{$+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$)} \\
+\textbf{$p=31$ (R434)} & \textbf{$11$} & \textbf{$\Herm_1(V_0(31))^{T_{31}^2}$} & \textbf{$24$} & \textbf{$[1.68925, 1.68935] < \sqrt{3}$} & \emph{(deg-$4$ open)} \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional zero-float progression across prime Zauner eigenspaces $V_0(p)$ ($p \in \{7,13,19,31\}$). Here $\sqrt{3} \approx 1.732051$ denotes the canonical benchmark.}
+\label{tab:summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.9cm}p{1.5cm}p{4.5cm}p{1.65cm}@{}}
+\toprule
+Certificate Check & Size & Key Bound / Margin & Status \\
+\midrule
+Step A ($\F_{31}$ Gauss sum, $F_T^5 \equiv -F_Z$) & $31 \to 11$ & $160 \to 32 \to 31$ orbits & Exact PASS \\
+Step B--C ($V_0, B_{24}, Q_{t,k}$, $S=10^{40}$) & $25\times 25$ & $\max\text{width}(Q_t) < 7.39\times 10^{-9}$ & Interval PASS \\
+Thm~\ref{thm:empty}(1) Dual LB ($L=1.701300$) & $13\times 13$ & $\lambda_{\min}^{\mathrm{piv}} > 9.43\times 10^{-7}$ & Strict PD \\
+Thm~\ref{thm:empty}(2) Empty ($1{,}444/1{,}444$) & $79^2, 12^2$ & $\lambda_{\min}^{\mathrm{piv}} > 1.417\times 10^{-2}$ ($\rho \le 1.25\times 10^{-4}$) & Strict PD \\
+Thm~\ref{thm:bracket} Dual LB ($L=1.689250$) & $25\times 25$ & $\lambda_{\min}^{\mathrm{piv}} > 8.12\times 10^{-7}$ & Strict PD \\
+Thm~\ref{thm:bracket} Primal UB ($L=1.689350$) & $25^2$, $33$ c. & $\|A^{-1}\|_\infty < 24.99$, $\lambda_{\min}^{\mathrm{piv}} > 2.32\times 10^{-7}$ & Strict PD \\
+\bottomrule
+\end{tabular}
+\caption{Zero-float verification summary for \texttt{verify\_round434.py} (AST zero-float issues: $0$; 3/3 bit-identical independent replay in $\approx 13.5\,$s; stdout SHA-256 \texttt{7661eed49c94c1a4}\,\ldots\,\texttt{12345f348} (full digest in the audit)).}
+\label{tab:audit}
+\end{table}
+
+\section*{Acknowledgments}
+AI assistance was used in certificate search, script engineering and drafting. The original standalone verifier and independent rank/covariance audit are provided. No Lean formalization or external peer review is claimed.
+This work builds on the foundational theory of Weyl--Heisenberg SIC-POVMs and Clifford symmetries due to G.~Zauner, D.~M.~Appleby, A.~J.~Scott, M.~Grassl, I.~Bengtsson, S.~Flammia, G.~S.~Kopp, L.~Bos, S.~Waldron, S.~Gurevich, R.~Hadani, and M.~Putinar, as well as the earlier merged public baselines (\texttt{81f03d47}--\texttt{ae1616a6}) and rigorous audit feedback from \texttt{dot}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2018} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2019} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron2017} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{49} (2016), 315301.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\end{thebibliography}
+
+\end{document}

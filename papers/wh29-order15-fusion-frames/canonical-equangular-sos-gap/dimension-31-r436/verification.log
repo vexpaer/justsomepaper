@@ -1,0 +1,26 @@
+==============================================================================
+ROUND 436 ZERO-FLOAT ZERO-TRUEDIV INTERVAL VERIFIER (SCALE S = 10^40)
+Target: FULL 120-dim Herm_1(V_0(31)) & D(V_0(31)) (ZERO symmetry on rho)
+Payload SHA-256: 1d4bf5df5874cdfb2bf5073daabb7db62f1f6d9ff8b1f10619b1d74a9c5249d3
+==============================================================================
+[Step 1] F_31 Gauss sum G_31=+i*sqrt(31) err <= 3.743000e-37, ||U_Z^3 - I||_max <= 2.466000e-37, rank(P_0) = 11 CERTIFIED.
+[Step 1b] Exact 960 nonzero points of F_31^2 partitioned into 160 disjoint <-I_2, F_Z>-orbits of size 6.
+[Step 2] Canonical V_0(31) basis (31x11) certified: ||V0^H V0 - I_11||_max <= 4.593212e-30, ||U_Z V0 - V0||_max <= 3.985377e-30
+[Step 3] Built all 160 orbit linear/quadratic forms on FULL 120-dim Herm_1(V_0(31)).
+[Theorem 1] DUAL LB CERTIFIED: L_2^SDP(31; Herm_1(V_0(31))) >= 1676450/1000000 = 1.676450
+            121x121 Cholesky min pivot^2 >= 1.612459e-6 > 0 (ALL 160 orbits, ZERO symmetry on rho)
+[Step 6a] Primal residual ||r||_inf <= 3.319823e-14 across all 160 orbits + M0[0,0]=1.
+[Step 6b] 161x161 Neumann Inverse CERTIFIED:
+          ||B_161||_inf = 58.925314, theta_ub <= 3.335040e-11 < 1e-3
+          ||A_161^-1||_inf <= 58.925314, ||Delta||_F <= 3.488433e-11
+[Step 6c] 121x121 Shifted Primal Moment Matrix M0 - ||Delta||_F I > 0 CERTIFIED:
+          min pivot^2 >= 4.595221e-8 > 0
+[Cone 1] L_M(rho) > 0 (11x11 Herm / 22x22 real): min pivot^2 >= 6.459701e-2, pert <= 2.466695e-11
+[Cone 2] L_M(rho - rho^2) > 0 (11x11 Herm / 22x22 real): min pivot^2 >= 5.812567e-2, pert <= 4.215272e-9
+[Cone 3] L_M(rho x rho) > 0 (121x121 Herm / 242x242 real): min pivot^2 >= 4.355324e-3, pert <= 4.975907e-11
+[Cone 4] L_M(rho x rho^T) > 0 (121x121 Herm / 242x242 real): min pivot^2 >= 4.436479e-3, pert <= 4.975907e-11
+==============================================================================
+ALL ROUND 436 THEOREMS CERTIFIED IN ZERO-FLOAT ZERO-TRUEDIV S=10^40 INTERVALS!
+  1.676450 <= L_2^SDP(31; Herm_1(V_0(31))) <= L_2^{SDP,DPS-PPT}(31; D(V_0(31))) <= 1.676550 < sqrt(3)
+  Strict symmetry drop > 0.012700 vs R434 order-5 (>= 1.689250) and > 0.024750 vs order-10 (>= 1.701300).
+==============================================================================

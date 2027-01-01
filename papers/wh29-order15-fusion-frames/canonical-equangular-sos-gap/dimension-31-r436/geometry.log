@@ -1,0 +1,4 @@
+7 2401 exact covariance exponents; cube/trace phase guards passed
+13 28561 exact covariance exponents; cube/trace phase guards passed
+31 923521 exact covariance exponents; cube/trace phase guards passed
+954483 exponent identities; phase and Taylor-tail guards passed

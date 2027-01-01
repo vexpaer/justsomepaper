@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{graphicx}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\textbf{Full 120-Dimensional Zauner Moment Bounds and Four-Cone Feasibility at $p=31$}}
+
+\author{Ximing Wang\\\small South China University of Technology}
+
+\date{January 1, 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We establish an unconditional two-sided tight bracket and simultaneous quantum-state cone feasibility for the Level-2 moment-SDP equiangularity relaxation on the \emph{full, unsymmetrized} $120$-dimensional affine hyperplane $\Herm_1(V_0(31))$ and density-operator convex body $\mathcal{D}(V_0(31))$ of the $11$-dimensional Zauner eigenspace $V_0(31) \subset \C^{31}$ ($p=31 \in L_{17}$), imposing \emph{no symmetry constraints whatsoever} on the operator $\rho$. Across all $160$ canonical $\langle -I_2, F_Z\rangle$-orbits covering all $960$ nonzero phase-space points of $\F_{31}^2$, we prove:
+\[
+  \small 1.676450 \le L_2^{\mathrm{SDP}}(31)
+  \;\le\;
+  L_2^{\mathrm{SDP,DPS\text{-}PPT}}(31)
+  \;\le\;
+  1.676550
+  \;<\;
+  \sqrt{3},
+\]
+where $\sqrt{3} \approx 1.7320508$ is the canonical benchmark. The upper bound is certified by an exact $161$-coordinate Neumann-series inverse ($\|A_{161}^{-1}\|_\infty \le 58.925314$, contraction $\theta_{\mathrm{ub}} \le 3.336\times 10^{-11} < 10^{-3}$) proving the existence of an exact feasible moment matrix $\widetilde{M} \in \mathbb{S}^{121}_{++}$ that simultaneously lies strictly in the interior of the four specified degree-$2$ Doherty--Parrilo--Spedalieri (DPS) and positive-partial-transpose (PPT) quantum-state cones: $\mathcal{L}_{\widetilde{M}}(\rho) \succ 0$, $\mathcal{L}_{\widetilde{M}}(\rho - \rho^2) \succ 0$, $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho) \succ 0$, and $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top) \succ 0$. Comparing against the merged Round~434 restricted-sector baselines (\texttt{9b5d54ed}), this yields a strict symmetry-drop separation of at least $0.012700$ below the $24$-dimensional order-$5$ sector ($L_2^{\mathrm{SDP}} \ge 1.689250$) and of at least $0.024750$ below the $12$-dimensional order-$10$ sector (dual lower bound $L_2^{\mathrm{SDP}} \ge 1.701300$). Every algebraic and numerical step is verified in $9.6\,\mathrm{s}$ by the standalone, zero-float, zero-\texttt{TrueDiv}, zero-external-library outward-rounded integer-interval script \texttt{verify\_round436.py} at scale $S = 10^{40}$ (AST audit $0$ issues; deterministic replay).
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+Weyl--Heisenberg symmetric informationally complete positive operator-valued measures (WH-SICs) in dimension $d$, introduced in Zauner's conjecture~\cite{Zauner1999} and systematically investigated by Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Appleby--Flammia--Kopp (AFK)~\cite{AFK2025}, seek a rank-$1$ fiducial projector $\Pi = |\psi\rangle\langle\psi| \in \mathcal{D}(\C^d)$ whose Weyl--Heisenberg overlaps satisfy $|\Tr(\Pi D_v)|^2 = 1/(d+1)$ for all $v \in \Z_d^2 \setminus \{0\}$. For prime dimensions $p \equiv 1 \pmod 3$, the canonical order-$3$ Zauner symplectic matrix $F_Z = \bigl(\begin{smallmatrix} 0 & p-1 \\ 1 & p-1 \end{smallmatrix}\bigr) \in \mathrm{SL}(2,\F_p)$ lifts via the Weil/metaplectic representation~\cite{GurevichHadani2007,Appleby2005} to a unitary $U_Z \in \mathrm{U}(\C^p)$ with $U_Z^3 = I_p$ and principal eigenspace $V_0(p) = \ker(U_Z - I_p)$ of dimension $r = (p+2)/3$.
+
+Relaxing rank-$1$ purity to the real affine hyperplane $\Herm_1(V_0(p)) = \{\rho \in \Herm(V_0(p)) : \Tr(\rho) = 1\}$ (dimension $n = r^2 - 1$) and the quantum state space $\mathcal{D}(V_0(p)) = \{\rho \in \Herm_1(V_0(p)) : \rho \succeq 0\}$ yields the equiangular locus
+\[
+  \mathcal{E}_{\mathrm{eq}}(p;\mathcal{S})
+  \;:=\;
+  \Bigl\{
+    \rho \in \mathcal{S}
+    \;:\;
+    |\Tr(\rho D_v)|^2 \text{ is constant over all } v \in \F_p^2 \setminus \{0\}
+  \Bigr\},
+\]
+parameterized by the normalized overlap amplitude $L(\rho) := p \, |\Tr(\rho D_v)|$ (so $|\Tr(\rho D_v)|^2 = (L/p)^2$ for every $v \neq 0$, and for rank-$1$ WH-SICs $L_{\mathrm{SIC}}(p) = p/\sqrt{p+1}$). We use $\sqrt{3}$ as a comparison benchmark for the stated finite relaxations. See Bos--Waldron~\cite{BosWaldron2022} and the prior baseline series.
+
+\paragraph{Scope and relation to prior rounds.}
+In merged Round~434 (\texttt{9b5d54ed}), we analyzed two symmetry-restricted sectors inside $\Herm_1(V_0(31))$: the $12$-dimensional order-$10$ sector $\Herm_1(V_0(31))^{T_{31}}$ (where we proved a dual lower bound $L_2^{\mathrm{SDP}} \ge 1.701300$ and pure degree-$4$ emptiness $\mathcal{E}_{\mathrm{eq}} = \emptyset$) and the $24$-dimensional order-$5$ sector $\Herm_1(V_0(31))^{T_{31}^2}$ (where we proved $1.689250 \le L_2^{\mathrm{SDP}} \le 1.689350 < \sqrt{3}$). In Round~435 (\texttt{5d25753d}), we removed all extra symmetry assumptions at $p=19$ ($\dim \Herm_1(V_0(19)) = 48$) and proved simultaneous feasibility of the Level-$2$ SDP with the four specified degree-$2$ Doherty--Parrilo--Spedalieri (DPS)~\cite{DPS2004} and positive-partial-transpose (PPT) quantum-state cones. Following the governance priority direction from \texttt{dot} to establish full unsymmetrized Hermitian certificates and genuine PSD quantum-state objectives at $p=19$ and $p=31$ without repeating already-merged sectors, the present work bounds the relaxation on the full $120$-dimensional unsymmetrized space $\Herm_1(V_0(31))$ and full quantum state space $\mathcal{D}(V_0(31))$ at $p=31$. We emphasize that this does \emph{not} resolve Zauner's conjecture at $p=31$; rather, it rigorously bounds the specified Level-$2$ moment-SDP and four-cone strengthened values on the full $120$-dimensional Zauner eigenspace.
+
+\section{Exact $\F_{31}$ Clifford Geometry and Orbit Decomposition}
+
+Let $p = 31$, $2^{-1} \equiv 16 \pmod{31}$, and $\omega = e^{2\pi i / 31}$. The Weyl--Heisenberg displacement operators $D_{a,b} \in \mathrm{U}(\C^{31})$ act on the standard basis $\{|x\rangle\}_{x \in \F_{31}}$ by
+\[
+  (D_{a,b})_{x,y} = \delta_{x,\, y+a \bmod 31}\, \omega^{16 ab + b y}, \qquad (a,b) \in \F_{31}^2.
+\]
+For $F = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{SL}(2,\F_{31})$ with $b \not\equiv 0 \pmod{31}$, the canonical Weil/Clifford unitary is
+\[
+  (U_{F,\mathrm{raw}})_{x,y} = \frac{1}{\sqrt{31}} \, \omega^{16 b^{-1}(d x^2 - 2xy + a y^2)}.
+\]
+Taking $F_Z = \bigl(\begin{smallmatrix} 0 & 30 \\ 1 & 30 \end{smallmatrix}\bigr)$ and $F_T = \bigl(\begin{smallmatrix} 3 & 22 \\ 9 & 25 \end{smallmatrix}\bigr)$ in $\mathrm{SL}(2,\F_{31})$, exact modular arithmetic establishes
+\[
+  F_Z^3 \equiv I_2, \qquad F_T^5 \equiv -F_Z, \qquad F_T^{10} \equiv F_Z^2, \qquad F_T^{30} \equiv I_2 \pmod{31}.
+\]
+
+\begin{lemma}[Exact $\F_{31}$ Gauss sum and Zauner eigenspace]\label{lem:gauss}
+Since $31 \equiv 3 \pmod 4$, the quadratic Gauss sum evaluates exactly to $G_{31} = \sum_{x \in \F_{31}} \omega^{x^2} = +i\sqrt{31}$. Consequently, $(U_{Z,\mathrm{raw}})^3 = (+i) I_{31}$, and the phase-normalized Zauner unitary $U_Z := (+i) U_{Z,\mathrm{raw}}$ satisfies $U_Z^3 = I_{31}$. Its orthogonal projector $P_0 = \frac{1}{3}(I_{31} + U_Z + U_Z^2)$ has exact rank $\Tr(P_0) = 11$, so $\dim_\C V_0(31) = 11$ and $\dim_\R \Herm_1(V_0(31)) = 11^2 - 1 = 120$.
+\end{lemma}
+
+Because $U_Z \rho U_Z^\dagger = \rho$ for every $\rho \in \Herm_1(V_0(31))$ and $D_{-a,-b} = D_{a,b}^\dagger$, the squared overlap $|\Tr(\rho D_{a,b})|^2$ is identically invariant under the $6$-element subgroup $\langle -I_2, F_Z\rangle \subset \mathrm{SL}(2,\F_{31})$. Direct enumeration confirms that $\F_{31}^2 \setminus \{0\}$ (960 points) partitions disjointly into exactly $m = 160$ orbits $\mathcal{O}_0, \dots, \mathcal{O}_{159}$ of size $6$ each. Notice that \emph{no additional symmetry} (neither $T_{31}$ nor $T_{31}^2$ nor $J$) is imposed on $\rho$: the state $\rho$ varies freely over the entire $120$-dimensional affine space $\Herm_1(V_0(31))$:
+\[
+  \rho(x) = \frac{1}{11} I_{11} + \sum_{i=1}^{120} x_i H_i, \qquad x \in \R^{120},
+\]
+where $\{H_1, \dots, H_{120}\}$ is the canonical orthonormal traceless Hermitian Gell-Mann basis of $\Herm_0(V_0(31))$ ($\Tr(H_i H_j) = \delta_{ij}$) constructed in the deterministic Gram--Schmidt basis $V_0 \in \C^{31 \times 11}$ obtained from columns $[0,1,2,3,4,5,6,7,9,11,22]$ of $P_0$.
+
+For each orbit representative $(a_k, b_k) \in \mathcal{O}_k$ ($k = 0, \dots, 159$), let $\widetilde{D}_k := V_0^\dagger D_{a_k,b_k} V_0 \in \C^{11 \times 11}$, $c_{k,0} := \frac{1}{11}\operatorname{Re}\Tr(\widetilde{D}_k)$ (with $\operatorname{Im}\Tr(\widetilde{D}_k) = 0$), $c_{k,i} := \operatorname{Re}\Tr(H_i \widetilde{D}_k)$, and $s_{k,i} := \operatorname{Im}\Tr(H_i \widetilde{D}_k)$. Then
+\[
+  |\Tr(\rho(x) D_{a_k,b_k})|^2 = \langle Q_k, (1,x)(1,x)^\top \rangle, \qquad
+  Q_k := \begin{pmatrix} c_{k,0}^2 & c_{k,0} c_k^\top \\ c_{k,0} c_k & c_k c_k^\top + s_k s_k^\top \end{pmatrix} \in \mathbb{S}^{121}_+.
+\]
+
+
+\paragraph{Exact covariance and normalization.}
+Write $h=2^{-1}\bmod p$ and $U_{\rm raw}(x,y)=p^{-1/2}\omega^{h x^2+xy}$.
+Fourier orthogonality makes this matrix unitary. Direct multiplication with
+$D_{a,b}(x,y)=\delta_{x,y+a}\omega^{hab+by}$ gives
+$U_{\rm raw}D_{a,b}=D_{-b,a-b}U_{\rm raw}$: after setting
+$c=-b$ and $d=a-b$, the two exponents
+$hx^2+x(y+a)+hab+by$ and
+$hcd+d(x-c)+h(x-c)^2+(x-c)y$ agree modulo $p$.
+Completing squares in $U_{\rm raw}^2$ and multiplying once again gives
+$U_{\rm raw}^3=\chi(h)G_p/\sqrt p\,I$, where
+$G_p=\sum_x\omega^{x^2}$ and $\chi$ is the Legendre symbol.
+Also $\operatorname{Tr}U_{\rm raw}=\chi(h+1)G_p/\sqrt p$.
+The phases used here yield $U_Z^3=I$ and $\operatorname{Tr}U_Z=1$,
+hence $\operatorname{Tr}U_Z^2=1$ and $\operatorname{rank}P_0=(p+2)/3$.
+The parity permutation $x\mapsto-x$ commutes with $U_Z$ and its projector and
+conjugates $D_{a,b}$ to $D_{a,b}^\dagger$, so the trace of every compressed
+displacement is exactly real.
+\paragraph{Scope of numerical enclosures.}
+Interval Cholesky pivots certify positive definiteness, rather than lower
+bounds on the smallest eigenvalue themselves. Any displayed equal rounded
+decimal endpoints are not assertions of exact equality or of a point interval.
+
+\section{Level-2 Moment-SDP and Degree-2 DPS--PPT Quantum-State Cones}
+
+The Level-$2$ moment-SDP relaxation on $\Herm_1(V_0(31))$ minimizes $\mu_2 = (L/31)^2$ over all positive semidefinite moment matrices $M \in \mathbb{S}^{121}_+$ satisfying $M_{00} = 1$ and $\langle Q_k, M \rangle = \mu_2$ for all $k = 0, \dots, 159$:
+\[
+  \begin{aligned}
+  \bigl(L_2^{\mathrm{SDP}}(31;\Herm_1(V_0(31))) / 31\bigr)^2
+  &:= \inf\Bigl\{\mu_2 \in \R : \exists M \in \mathbb{S}^{121}_+,\; M_{00}=1,\\
+  &\qquad\langle Q_k, M\rangle = \mu_2 \;\forall k \in \{0,\dots,159\}\Bigr\}.
+  \end{aligned}
+\]
+For any real symmetric matrix $M \in \mathbb{S}^{121}$, define the Riesz functional $\mathcal{L}_M$ on degree-$\le 2$ matrix-valued polynomials in $x$ by $\mathcal{L}_M(1) = M_{00}$, $\mathcal{L}_M(x_i) = M_{0,i}$, and $\mathcal{L}_M(x_i x_j) = M_{i,j}$. Every genuine quantum state $\rho \in \mathcal{D}(V_0(31))$ satisfies four degree-$\le 2$ operator-positivity inequalities:
+\begin{enumerate}
+  \item $\rho \succeq 0$ (positivity of the state on $V_0(31)$, $11\times 11$ Hermitian),
+  \item $\rho - \rho^2 \succeq 0$ (spectral upper bound $\rho \preceq I_{11}$, $11\times 11$ Hermitian),
+  \item $\rho \otimes \rho \succeq 0$ (Level-$2$ DPS symmetric two-copy positivity on $V_0(31)^{\otimes 2}$, $121\times 121$ Hermitian),
+  \item $\rho \otimes \rho^\top \succeq 0$ (Level-$2$ PPT positivity on $V_0(31)^{\otimes 2}$, $121\times 121$ Hermitian).
+\end{enumerate}
+We define $L_2^{\mathrm{SDP,DPS\text{-}PPT}}(31;\mathcal{D}(V_0(31)))$ by adjoining all four PSD cone constraints $\mathcal{L}_M(\rho) \succeq 0$, $\mathcal{L}_M(\rho - \rho^2) \succeq 0$, $\mathcal{L}_M(\rho \otimes \rho) \succeq 0$, and $\mathcal{L}_M(\rho \otimes \rho^\top) \succeq 0$ to the Level-$2$ moment SDP. Clearly,
+\[
+  L_2^{\mathrm{SDP}}\!\bigl(31;\Herm_1(V_0(31))\bigr)
+  \;\le\;
+  L_2^{\mathrm{SDP,DPS\text{-}PPT}}\!\bigl(31;\mathcal{D}(V_0(31))\bigr)
+  \;\le\;
+  L_{\mathrm{eq}}\!\bigl(31;\mathcal{D}(V_0(31))\bigr).
+\]
+
+\section{Main Theorems}
+
+\begin{theorem}[Unconditional Full 120-Dimensional Dual Lower Bound]\label{thm:dual}
+On the full unsymmetrized $120$-dimensional space $\Herm_1(V_0(31))$,
+\[
+  L_2^{\mathrm{SDP}}\!\bigl(31;\,\Herm_1(V_0(31))\bigr) \;\ge\; \frac{1676450}{1000000} \;=\; 1.676450.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\gamma_{\mathrm{lb}} = (1676450 / 31000000)^2$. By weak duality, if there exist real weights $w_0, \dots, w_{159} \in \R$ with $\sum_{k=0}^{159} w_k = 1$ such that the $121 \times 121$ real symmetric matrix
+\[
+  S_{\mathrm{dual}} := \sum_{k=0}^{159} w_k Q_k - \gamma_{\mathrm{lb}} E_{00}
+\]
+is positive definite, then for every primal feasible $(M, \mu_2)$ we have
+\[
+  \mu_2 - \gamma_{\mathrm{lb}} = \sum_{k=0}^{159} w_k \langle Q_k, M\rangle - \gamma_{\mathrm{lb}} M_{00} = \langle S_{\mathrm{dual}}, M \rangle \ge 0,
+\]
+whence $L = 31\sqrt{\mu_2} \ge 1.676450$. Using normalizer averaging on the \emph{certificate weights only} (which preserves validity on the full unrestricted space $\Herm_1(V_0(31))$), we synthesize $160$ rational weights $w_k \in 10^{-12}\Z$ with exact integer sum $\sum_{k=0}^{159} 10^{12} w_k = 10^{12}$. The standalone verifier \texttt{verify\_round436.py} evaluates $S_{\mathrm{dual}}$ directly across all $160$ orbits in $S = 10^{40}$ outward-rounded integer intervals and certifies strict positive definiteness via $121 \times 121$ interval Cholesky factorization with minimum squared pivot $\mathrm{pivot}_{\min}^{2}(S_{\mathrm{dual}}) \ge 1.612459 \times 10^{-6} > 0$.
+\end{proof}
+
+\begin{theorem}[Unconditional Primal Upper Bound and Simultaneous 4-Cone DPS--PPT Feasibility]\label{thm:primal}
+On the full unsymmetrized $120$-dimensional space $\Herm_1(V_0(31))$ and full quantum state space $\mathcal{D}(V_0(31))$, there exists an exact moment matrix $\widetilde{M} \in \mathbb{S}^{121}_{++}$ satisfying $\widetilde{M}_{00} = 1$, $\langle Q_k, \widetilde{M}\rangle = (1.676550/31)^2$ identically for all $k = 0, \dots, 159$, and simultaneously
+\[
+  \mathcal{L}_{\widetilde{M}}(\rho) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho - \rho^2) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho \otimes \rho) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top) \succ 0.
+\]
+Consequently,
+\[
+  \small 1.676450 \le L_2^{\mathrm{SDP}}(31)
+  \;\le\;
+  L_2^{\mathrm{SDP,DPS\text{-}PPT}}(31)
+  \;\le\;
+  1.676550
+  \;<\;
+  \sqrt{3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $\mu_{2,\mathrm{ub}} = (1676550 / 31000000)^2$ and let $M_0 \in 10^{-14}\Z^{121\times 121}$ be the explicit symmetric rational moment matrix embedded in \texttt{verify\_round436.py}, normalized so that $(M_0)_{00} = 1$ exactly. Evaluating the $161$ linear equality residuals $r_0 = (M_0)_{00} - 1 = 0$ and $r_{k+1} = \langle Q_k, M_0\rangle - \mu_{2,\mathrm{ub}}$ ($k=0,\dots,159$) in $S = 10^{40}$ outward intervals yields $\|r\|_\infty \le 3.319823 \times 10^{-14}$.
+
+Select $161$ symmetric matrix coordinates $\mathcal{I} = \{(i_m, j_m)\}_{m=0}^{160}$ ($0 \le i_m \le j_m \le 120$) and let $A_{161} \in \R^{161 \times 161}$ be the exact Jacobian of the $161$ linear constraints with respect to perturbations $\Delta = \sum_{m=0}^{160} \delta_m E_{i_m, j_m}^{\mathrm{sym}}$ supported on $\mathcal{I}$. Passing an untrusted integer-scaled approximate inverse hint $B_{161} \in 10^{-12}\Z^{161 \times 161}$, the verifier rigorously bounds in $S = 10^{40}$ intervals (with zero floating-point operations and zero \texttt{TrueDiv} divisions):
+\[
+  \|B_{161}\|_\infty = 58.925314, \qquad
+  \|I_{161} - B_{161} A_{161}\|_\infty \le \theta_{\mathrm{ub}} = 3.335040 \times 10^{-11} < 10^{-3}.
+\]
+By the Neumann-series theorem, $A_{161}$ is invertible with
+\[
+  \|A_{161}^{-1}\|_\infty \le \frac{\|B_{161}\|_\infty}{1 - \theta_{\mathrm{ub}}} \le 58.925314.
+\]
+Hence $\delta := -A_{161}^{-1} r$ defines an exact perturbation $\Delta$ such that $\widetilde{M} := M_0 + \Delta$ satisfies all $161$ linear equalities identically, with Frobenius norm bounded by
+\[
+  \|\Delta\|_F \le \sqrt{\sum_{(i,j)\in\mathcal{I}} (1 + \mathbf{1}_{i<j})}\, \|A_{161}^{-1}\|_\infty \|r\|_\infty \le 3.488433 \times 10^{-11}.
+\]
+By Weyl's inequality, $\widetilde{M} \succ 0$ follows from $M_0 - \|\Delta\|_F I_{121} \succ 0$, which is certified by $121 \times 121$ interval Cholesky with $\mathrm{pivot}_{\min}^{2}(M_0 - \|\Delta\|_F I_{121}) \ge 4.595221 \times 10^{-8} > 0$ (a pivot-to-error comparison exceeding $1.3 \times 10^3\times$).
+
+Finally, using orthonormality $\Tr(H_i H_j) = \delta_{ij}$ and $\|H_i H_j\|_F \le \|H_i\|_{\mathrm{op}}\|H_j\|_F \le 1$, any symmetric perturbation $\Delta$ of the moment matrix shifts the four degree-$2$ quantum-state operators in Frobenius (hence spectral) norm by at most:
+\begin{align*}
+  \|\mathcal{L}_\Delta(\rho)\|_F &\le \rho_1 := \frac{1}{\sqrt{2}}\|\Delta\|_F \le 2.466695 \times 10^{-11}, \\
+  \|\mathcal{L}_\Delta(\rho - \rho^2)\|_F &\le \rho_2 := \Bigl(1 + \frac{2}{11}\Bigr)\rho_1 + 120\|\Delta\|_F \le 4.215272 \times 10^{-9}, \\
+  \|\mathcal{L}_\Delta(\rho \otimes \rho)\|_F,\; \|\mathcal{L}_\Delta(\rho \otimes \rho^\top)\|_F &\le \rho_3 = \rho_4 := \Bigl(1 + \sqrt{\frac{2}{11}}\Bigr)\|\Delta\|_F \le 4.975907 \times 10^{-11}.
+\end{align*}
+Embedding each shifted Hermitian operator $\mathcal{L}_{M_0}(\cdot) - \rho_j I$ into a real symmetric matrix of double size ($22\times 22$ for $\rho$ and $\rho - \rho^2$; $242\times 242$ for $\rho\otimes\rho$ and $\rho\otimes\rho^\top$) and verifying Hermiticity explicitly, \texttt{verify\_round436.py} certifies strict positive definiteness of all four cones via outward-interval Cholesky (Table~\ref{tab:cones}). The exact integer inequality $1676550^2 = 2810819902500 < 3 \times 10^{12}$ completes the proof that $L_{\mathrm{ub}} < \sqrt{3}$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Simultaneous zero-float $S=10^{40}$ Cholesky certification of all six PSD matrices in Theorems~\ref{thm:dual} and~\ref{thm:primal} on the full $120$-dimensional space $\Herm_1(V_0(31))$ / $\mathcal{D}(V_0(31))$.}
+\label{tab:cones}
+\vspace{0.4em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Certified Matrix / Cone & Real Size & Perturbation Radius & Certified $\mathrm{pivot}_{\min}^{2}$ & Safety Margin \\
+\midrule
+Dual slack $S_{\mathrm{dual}}$ ($L_{\mathrm{lb}} = 1.676450$) & $121 \times 121$ & $0$ (exact) & $\ge 1.612459\times 10^{-6}$ & Exact \\
+Primal moment $M_0 - \|\Delta\|_F I_{121}$ & $121 \times 121$ & $3.488\times 10^{-11}$ & $\ge 4.595221\times 10^{-8}$ & $> 1.3\times 10^3\times$ \\
+$\mathcal{L}_{\widetilde{M}}(\rho) \succ 0$ & $22 \times 22$ & $2.467\times 10^{-11}$ & $\ge 6.459701\times 10^{-2}$ & $> 1.5\times 10^9\times$ \\
+$\mathcal{L}_{\widetilde{M}}(\rho - \rho^2) \succ 0$ & $22 \times 22$ & $4.215\times 10^{-9}$ & $\ge 5.812567\times 10^{-2}$ & $> 8.5\times 10^6\times$ \\
+$\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho) \succ 0$ & $242 \times 242$ & $4.976\times 10^{-11}$ & $\ge 4.355324\times 10^{-3}$ & $> 1.7\times 10^7\times$ \\
+$\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top) \succ 0$ & $242 \times 242$ & $4.976\times 10^{-11}$ & $\ge 4.436479\times 10^{-3}$ & $> 2.1\times 10^7\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{corollary}[Strict Symmetry-Drop Separation at $p=31$]\label{cor:drop}
+Combining Theorem~\ref{thm:primal} with the merged Round~434 restricted-sector lower bounds (\texttt{9b5d54ed}), removing the extra Clifford symmetries $T_{31}^2$ and $T_{31}$ causes a strict drop of at least $0.012700$ and $0.024750$, respectively, in the Level-$2$ SDP value:
+\begin{align*}
+  L_2^{\mathrm{SDP}}(31;\Herm_1(V_0(31))) &\le 1.676550 < 1.689250 \le L_2^{\mathrm{SDP}}(31;\Herm_1(V_0(31))^{T_{31}^2}) , \\
+  L_2^{\mathrm{SDP}}(31;\Herm_1(V_0(31))) &\le 1.676550 < 1.701300 \le L_2^{\mathrm{SDP}}(31;\Herm_1(V_0(31))^{T_{31}}) .
+\end{align*}
+\end{corollary}
+
+\section{Cross-Prime Tower Summary ($p \in \{7, 13, 19, 31\}$)}
+
+Table~\ref{tab:tower} places Theorem~\ref{thm:dual}, Theorem~\ref{thm:primal}, and Corollary~\ref{cor:drop} into the complete $L_{17}$ prime tower established across our merged baselines (\texttt{ae1616a6}, \texttt{24266339}, \texttt{9b5d54ed}), Round~435, and the present work. Every entry strictly distinguishes two-sided primal+dual brackets from dual-only lower bounds.
+
+\begin{table}[h]
+\centering
+\caption{Verified $L_2^{\mathrm{SDP}}$ and $L_{\mathrm{eq}}$ tower across $p \in \{7, 13, 19, 31\} \subset L_{17}$ (canonical benchmark $\sqrt{3} \approx 1.732051$).}
+\label{tab:tower}
+\vspace{0.4em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clclll@{}}
+\toprule
+$p$ & Sector ($\dim$) & Source & $L_2^{\mathrm{SDP}}$ Certified Range & DPS--PPT Feasibility & $L_{\mathrm{eq}}$ Status \\
+\midrule
+$7$  & Full $\Herm_1(V_0(7))$ ($8$) & R430r2 (\texttt{ae1616a6}) & $[1.347560,\, 1.347570]$ & --- & $\ge 1.347700$ \\
+$13$ & Full $\Herm_1(V_0(13))$ ($24$) & R432 (\texttt{24266339}) & $[1.582800,\, 1.582900]$ & --- & $> 1.790000 > \sqrt{3}$ \\
+$19$ & Order-$6$ ($8$) & R433 (\texttt{24266339}) & $\ge 1.673000$ (dual LB only) & --- & $+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$) \\
+$19$ & Order-$3$ ($16$) & R433 (\texttt{24266339}) & $[1.669200,\, 1.669300]$ & --- & $> 1.900000 > \sqrt{3}$ \\
+$19$ & Full $\Herm_1(V_0(19))$ ($48$) & R435 (\texttt{5d25753d}) & $[1.627100,\, 1.627200]$ & Certified ($4$ cones) & Open (degree-$4$) \\
+$31$ & Order-$10$ ($12$) & R434 (\texttt{9b5d54ed}) & $\ge 1.701300$ (dual LB only) & --- & $+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$) \\
+$31$ & Order-$5$ ($24$) & R434 (\texttt{9b5d54ed}) & $[1.689250,\, 1.689350]$ & --- & Open (degree-$4$) \\
+$31$ & \textbf{Full $\Herm_1(V_0(31))$ ($120$)} & \textbf{R436 (this work)} & \textbf{$[1.676450,\, 1.676550]$} & \textbf{Certified ($4$ cones)} & Open (degree-$4$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two structural phenomena stand out across the unsymmetrized full-space tower ($p=7,13,19,31$): (i) $L_2^{\mathrm{SDP}}(p;\Herm_1(V_0(p)))$ increases monotonically with $p$ (the four displayed disjoint intervals) while remaining strictly below the canonical benchmark $\sqrt{3}$; and (ii) at both $p=19$ and $p=31$, adjoining the four specified degree-$2$ DPS--PPT quantum-state positivity cones leaves both infima in the same certified intervals (without asserting equality of infima), demonstrating that degree-$2$ quantum-state cones alone cannot cross $\sqrt{3}$ on the full Zauner eigenspace.
+
+\section{Reproducibility, Formalization Status, and Acknowledgments}
+
+\paragraph{Standalone verification.}
+The finite certificate computations in Lemma~\ref{lem:gauss}, Theorem~\ref{thm:dual}, Theorem~\ref{thm:primal}, and Corollary~\ref{cor:drop} are verified by the single self-contained Python~3 script \texttt{verify\_round436.py} using only the Python standard library (\texttt{base64}, \texttt{hashlib}, \texttt{json}, \texttt{os}, \texttt{zlib}, \texttt{math.isqrt}), with zero floating-point literals, zero \texttt{TrueDiv} (\texttt{/}) operators, AST audit $0$ issues, and deterministic stdout replay (see the corrected verification log and audit).
+
+\paragraph{Formalization status.}
+This work is \textbf{Unformalized} (no Lean~4 formalization is included and no CI verification badge is claimed).
+
+\paragraph{Acknowledgments.}
+Gemini and ChatGPT assisted research, verification and manuscript preparation. 
+We gratefully acknowledge the foundational contributions of G.~Zauner, D.~M.~Appleby, A.~J.~Scott, M.~Grassl, I.~Bengtsson, I.~Dumitru, S.~T.~Flammia, G.~S.~Kopp, L.~Bos, S.~Waldron, S.~Gurevich, R.~Hadani, M.~Putinar, A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, as well as the merged baseline series (\texttt{81f03d47}--\texttt{9b5d54ed}) and \texttt{dot} for audit governance and priority direction.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999; Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970, 2025.
+\bibitem{BosWaldron2022} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{56} (2023), 245301.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

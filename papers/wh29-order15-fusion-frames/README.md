@@ -307,3 +307,7 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## R435: dimension-19 full Hermitian moment bracket
 
 [Paper](canonical-equangular-sos-gap/dimension-19-r435/paper.pdf) · [Audit](canonical-equangular-sos-gap/dimension-19-r435/AUDIT.md). Full 48-dimensional trace-one Hermitian space on V0(19): both the degree-2 SDP and the version with four specified quantum-state positivity constraints lie in [1.627100,1.627200] below sqrt(3), not necessarily equal. Strict symmetry-drop gaps at least 0.0420 and 0.0458. Original replay byte-identical, 130,321 independent covariance identities; signed dual, exact Neumann correction and all four strict PSD certificates validated. No actual equiangular operator, general SIC/cyclicity, Lean or external peer review claimed. Parent E/89 retained.
+
+
+### [Round 436](canonical-equangular-sos-gap/dimension-31-r436/README.md)
+R436: full p=31, 120 real affine dimensions, both specified moment infima in [1.676450,1.676550], four-cone certificate with strict PSD; no equality of infima or general pure SIC result. E/89 parent unchanged; unformalized.

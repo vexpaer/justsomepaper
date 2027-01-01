@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
 namespace NormalOrbitMonoids.Reference
@@ -60,13 +60,19 @@ private lemma hstar_s5 : star s5 = s5 := by unfold s5; simp
 private lemma hstar_I : star Complex.I = -Complex.I := by simp
 
 local macro "rad_ring" : tactic =>
-  `(tactic| (ring_nf;
+  `(tactic| ring_nf;
     simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
       Complex.I_sq, hI_3, hI_4];
     ring_nf;
     simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
       Complex.I_sq, hI_3, hI_4];
-    ring))
+    ring)
+
+local macro "mat_rad_ring" : tactic =>
+  `(tactic| simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_one,
+      star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I];
+    rad_ring)
 
 /-- Reference diagonal normal matrix `A₀ = diag(1, (4 + 5i√3)/13, (-1 + 2i√3)/13)`. -/
 noncomputable def A0Ref : Matrix (Fin 3) (Fin 3) ℂ :=
@@ -115,8 +121,8 @@ private lemma RRef_entry :
         ![-s5 / 4, -s2 / 4, 3 / 4]] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [RRef, vvRef, vRef, star_div₀, star_mul, hstar_s2, hstar_s5] <;>
-    rad_ring
+    simp [RRef, vvRef, vRef] <;>
+    mat_rad_ring
 
 theorem RRef_hermitian : RRefᴴ = RRef := by
   rw [RRef_entry]
@@ -147,8 +153,8 @@ private lemma D0Ref_entry :
   rw [RRef_entry]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [A0Ref, zeta, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    rad_ring
+    simp [A0Ref, zeta] <;>
+    mat_rad_ring
 
 private lemma ERef_entry :
     ERef = Matrix.of
@@ -165,9 +171,7 @@ private lemma ERef_entry :
   rw [D0Ref_entry]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_three,
-      star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I] <;>
-    rad_ring
+    mat_rad_ring
 
 theorem ERef_hermitian : ERefᴴ = ERef := by
   rw [ERef_entry]
@@ -206,8 +210,8 @@ private lemma rhoRef_entry :
   rw [ERef_entry]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [vvRef, vRef, star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I] <;>
-    rad_ring
+    simp [vvRef, vRef] <;>
+    mat_rad_ring
 
 theorem rhoRef_hermitian : rhoRefᴴ = rhoRef := by
   rw [rhoRef_entry]
@@ -234,9 +238,8 @@ theorem ERef_mul_rhoRef : ERef * rhoRef = rhoRef := by
 theorem first_response_P3_zero :
     Matrix.trace (rhoRef * D0Refᴴ * P3Ref) = 0 := by
   rw [rhoRef_entry, D0Ref_entry]
-  simp [P3Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-    Fin.sum_univ_three, star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I]
-  rad_ring
+  simp only [P3Ref]
+  mat_rad_ring
 
 /-- Exact normal linear `Φ`-responses `d = (153, 225, 153) / 182` (Section 3 of the main paper). -/
 theorem normal_response_values :
@@ -246,15 +249,9 @@ theorem normal_response_values :
       (RRef * P1Ref * RRef)ᴴ * D0Ref)) = 153 / 182 := by
   rw [rhoRef_entry, D0Ref_entry, RRef_entry]
   refine ⟨?_, ?_, ?_⟩
-  · simp [P1Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_three, star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
-  · simp [P2Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_three, star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
-  · simp [P1Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_three, star_div₀, star_mul, hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
+  · simp only [P1Ref]; mat_rad_ring
+  · simp only [P2Ref]; mat_rad_ring
+  · simp only [P1Ref]; mat_rad_ring
 
 /-- Exact vanishing of the tangential linear `Φ`-responses along `η₁, η₂, η₃`
 (Section 3 of the main paper). -/
@@ -265,18 +262,9 @@ theorem tangential_response_zero :
       (eta1Ref • (RRef * P1Ref * RRef))ᴴ * D0Ref)) = 0 := by
   rw [rhoRef_entry, D0Ref_entry, RRef_entry]
   refine ⟨?_, ?_, ?_⟩
-  · simp [eta1Ref, zeta, P1Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply,
-      Matrix.conjTranspose_apply, Fin.sum_univ_three, star_div₀, star_mul,
-      hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
-  · simp [eta2Ref, zeta, P2Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply,
-      Matrix.conjTranspose_apply, Fin.sum_univ_three, star_div₀, star_mul,
-      hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
-  · simp [eta1Ref, zeta, P1Ref, Matrix.trace, Matrix.diag, Matrix.mul_apply,
-      Matrix.conjTranspose_apply, Fin.sum_univ_three, star_div₀, star_mul,
-      hstar_s2, hstar_s3, hstar_s5, hstar_I]
-    rad_ring
+  · simp only [eta1Ref, zeta, P1Ref]; mat_rad_ring
+  · simp only [eta2Ref, zeta, P2Ref]; mat_rad_ring
+  · simp only [eta1Ref, zeta, P1Ref]; mat_rad_ring
 
 /-- Exact main-paper `3 × 3` reduced Gram matrix `K`, weights `b`, and off-diagonal constant `κ`. -/
 def bMain : Fin 3 → ℚ

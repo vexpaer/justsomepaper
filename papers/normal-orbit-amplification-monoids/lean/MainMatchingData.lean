@@ -42,11 +42,11 @@ private lemma base_digit_zero {P a b : ℤ} (hP : 0 < P) (ha : |a| < P)
 
 /-- Base-`P` uniqueness of small integer relations on the six labels (Section 3.1):
 any integer relation `∑ c_u α_u + ∑ d_v β_v = 0` whose coefficients satisfy
-`|c_u| + |d_2| < P` and `|d_0| + |d_2| < P`, `|d_1| + |d_2| < P` is a multiple of
+`|c_u| + |d_2| < P` and `|d_0| + |d_2| < P` is a multiple of
 `∑ α - ∑ β = 0`. -/
 theorem six_label_relation_unique (P : ℤ) (c d : Fin 3 → ℤ) (hP : 0 < P)
     (hc : ∀ u, |c u| + |d 2| < P)
-    (hd0 : |d 0| + |d 2| < P) (hd1 : |d 1| + |d 2| < P)
+    (hd0 : |d 0| + |d 2| < P)
     (hrel : ∑ u : Fin 3, c u * alphaLabel P u + ∑ v : Fin 3, d v * betaLabel P v = 0) :
     c 0 = -d 2 ∧ c 1 = -d 2 ∧ c 2 = -d 2 ∧ d 0 = d 2 ∧ d 1 = d 2 := by
   simp only [Fin.sum_univ_three, alphaLabel, betaLabel] at hrel
@@ -117,7 +117,7 @@ theorem cycle_total_increment_zero (P : ℤ) (k : ℕ) (hk : 0 < k) :
     refine Finset.sum_congr rfl ?_
     intro v _
     rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
-      card_filter_div_eq k hk v, zsmul_eq_mul]
+      card_filter_div_eq k hk v, nsmul_eq_mul]
   rw [Finset.sum_sub_distrib, hsplit, hsplit, sum_alpha_eq_sum_beta P, sub_self]
 
 /-- On any cycle of length `m ≥ 1`, vertex marginals `d l + o l = h` and `o l + d (l+1) = h`
@@ -140,9 +140,8 @@ theorem cycle_const_edge_counts {m h : ℕ} (hm : 0 < m) (d o : Fin m → ℕ)
       have hy_n := hy ⟨n, hn⟩
       have hx_sn := hx ⟨n + 1, hsn⟩
       have hmod : (n + 1) % m = n + 1 := Nat.mod_eq_of_lt hsn
-      have hy_n' : o ⟨n, hn⟩ + d ⟨n + 1, hsn⟩ = h := by
-        convert hy_n using 2
-        exact Fin.ext hmod.symm
+      have hfin : (⟨(n + 1) % m, Nat.mod_lt _ hm⟩ : Fin m) = ⟨n + 1, hsn⟩ := Fin.ext hmod
+      rw [hfin] at hy_n
       exact ⟨by omega, by omega⟩
   intro l
   exact hind l.val l.isLt
@@ -170,7 +169,9 @@ theorem general_monoid_matching_iff {r : ℕ} (k : Fin r → ℕ) (hk : ∀ i, 0
     · have hb0 := hbeta 0
       have hconst : ∀ i l, o i l = c i := fun i l =>
         (cycle_const_edge_counts (by have := hk i; omega) (d i) (o i) (hx i) (hy i) l).1
-      simpa [hconst, sum_fin_three_mul_div_eq _ (hk _)] using hb0
+      simp_rw [hconst] at hb0
+      simp_rw [sum_fin_three_mul_div_eq _ (hk _)] at hb0
+      exact hb0
   · rintro ⟨c, hcle, hsum⟩
     let d : ∀ i : Fin r, Fin (3 * k i) → ℕ := fun i _ => h - c i
     let o : ∀ i : Fin r, Fin (3 * k i) → ℕ := fun i _ => c i
@@ -190,9 +191,10 @@ theorem general_monoid_matching_iff {r : ℕ} (k : Fin r → ℕ) (hk : ∀ i, 0
         have := hcle i
         rw [← Nat.mul_add, Nat.sub_add_cancel this]
       have h2 : h ≤ (∑ i : Fin r, k i) * h := by
-        rw [← hsum]
-        rw [Finset.sum_mul]
-        exact Finset.sum_le_sum fun i _ => Nat.mul_le_mul_left (k i) (hcle i)
+        calc h = ∑ i : Fin r, k i * c i := hsum.symm
+          _ ≤ ∑ i : Fin r, k i * h :=
+            Finset.sum_le_sum fun i _ => Nat.mul_le_mul_left (k i) (hcle i)
+          _ = (∑ i : Fin r, k i) * h := (Finset.sum_mul ..).symm
       by_cases hsumk : ∑ i : Fin r, k i = 0
       · have : h = 0 := by
           rw [hsumk, zero_mul] at h2
@@ -215,13 +217,14 @@ theorem general_monoid_matching_iff_mem_closure {r : ℕ} (k : Fin r → ℕ)
     refine AddSubmonoid.sum_mem _ ?_
     intro i _
     rw [mul_comm]
-    exact nsmul_mem_of_mem (AddSubmonoid.subset_closure ⟨i, rfl⟩) (c i)
+    exact nsmul_mem_of_mem (AddSubmonoid.subset_closure (⟨i, rfl⟩ : k i ∈ Set.range k)) (c i)
   · intro hh
     refine AddSubmonoid.closure_induction ?_ ?_ ?_ hh
     · rintro _ ⟨i, rfl⟩
       classical
       refine ⟨fun j => if j = i then 1 else 0, ?_, ?_⟩
       · intro j
+        dsimp
         split_ifs
         · exact hk i
         · exact Nat.zero_le _
@@ -253,9 +256,8 @@ theorem cycle_left_null_alternating {m : ℕ} (hm : 0 < m) (d o : Fin m → ℚ)
       have hy_n := hy ⟨n, hn⟩
       have hx_sn := hx ⟨n + 1, hsn⟩
       have hmod : (n + 1) % m = n + 1 := Nat.mod_eq_of_lt hsn
-      have hy_n' : o ⟨n, hn⟩ + d ⟨n + 1, hsn⟩ = 0 := by
-        convert hy_n using 2
-        exact Fin.ext hmod.symm
+      have hfin : (⟨(n + 1) % m, Nat.mod_lt _ hm⟩ : Fin m) = ⟨n + 1, hsn⟩ := Fin.ext hmod
+      rw [hfin] at hy_n
       exact ⟨by linarith, by linarith⟩
   intro l
   exact hind l.val l.isLt
@@ -270,7 +272,9 @@ theorem cycle_extended_full_row_rank {m : ℕ} (hm : 0 < m) (d o : Fin m → ℚ
     ∀ l : Fin m, d l = 0 ∧ o l = 0 := by
   have halt := cycle_left_null_alternating hm d o hx hy
   have h0 := (halt ⟨0, hm⟩).2
-  have hmul : d ⟨0, hm⟩ * (t_d - t_o) = 0 := by linarith
+  have hmul : d ⟨0, hm⟩ * (t_d - t_o) = 0 := by
+    rw [h0] at htan
+    linear_combination htan
   have hd0 : d ⟨0, hm⟩ = 0 := by
     rcases mul_eq_zero.mp hmul with h | h
     · exact h

@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Global Semidefinite Dual Barriers for First-Order Weyl--Heisenberg Zauner Witnesses and the Strict Threshold Partition of the $17$-Prime Lattice \texorpdfstring{$\mathcal{L}_{17}$}{L\_17}}
+\author{Ximing Wang\\
+\small South China University of Technology\\
+\small\textit{Status: Unformalized (standalone pure-integer interval verified; no Lean 4 formalization)}}
+\date{December 31, 2026}
+
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Global Semidefinite Dual Barriers for First-Order Weyl--Heisenberg Zauner Witnesses}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the merged public baselines \texttt{c50821f4}, \texttt{64367110}, and \texttt{012ad687}, algebraic Zauner-projection witnesses certified $131{,}055 / 131{,}072$ ($99.9870\%$) of the squarefree moduli in the $17$-prime Boolean lattice $\mathcal{L}_{17} = \{A \cdot B : A \mid \prod \mathcal{P}_{\mathrm{small}},\, B \mid \prod \mathcal{Q}_{29}\}$ strictly beyond the canonical lifting threshold $\sqrt{3} \approx 1.732051$, leaving exactly $17$ uncertified bases: the trivial modulus $M = 1$, the $12$ small split primes $\mathcal{P}_{\mathrm{small}} = \{7,13,19,31,37,43,61,67,73,79,97,103\}$, the composite split product $M = 91 = 7 \cdot 13$, and the three pure two-prime anisotropic products $\{55, 85, 115\}$. As noted during the prior audits of those baselines, it remained open whether those $17$ residuals merely reflected suboptimality of the symmetric shell-algebra ansatz or represented an intrinsic obstruction of the entire first-order witness class over $\mathcal{B}(\mathbb{C}^M)$.
+
+We resolve this question completely and unconditionally by constructing explicit $T_M$-invariant positive semidefinite density matrices $\rho_M^* \in \mathrm{Herm}(V_0(M))$ ($\rho_M^* \succeq 0$, $\operatorname{Tr}(\rho_M^*) = 1$) for all $16$ non-trivial residuals satisfying $\max_{v \ne 0} |\operatorname{Tr}(\rho_M^* D_v)| \le \beta_M < 1/(M/\sqrt{3} - 1)$. By weak semidefinite duality, \emph{no} first-order linear or semidefinite witness $W = \sum_{v \ne 0} c_v D_v \in \mathcal{B}(\mathbb{C}^M)$---across all $M^2 - 1$ non-identity displacements, with zero symmetry or Hermiticity restriction---satisfying $\operatorname{Re}\langle\psi|W|\psi\rangle \ge 1$ on $V_0(M)$ can achieve $L_{\mathrm{lift}}(M; W) \ge \sqrt{3}$ on any of the $17$ bases. For anisotropic primes $q \equiv 2 \pmod 3$, we derive an exact real-cosine closed form for the rank-$1$ norm-torus character projectors $P_m^{(q)}$; for $M = 91 = 7 \cdot 13$, a restricted numerical product-state search stalls above $\sqrt{3}$ (not a bound over all separable states), whereas including complex pure states with Gaussian-integer amplitudes $v \in \{0,\pm 1,\pm i\}^4$ inside the $4$-dimensional trivial-character block $\operatorname{span}\{|0\rangle,|\chi_0\rangle\}_7 \otimes \operatorname{span}\{|0\rangle,|\chi_0\rangle\}_{13}$ certify $L_{\mathrm{lift}}^{\mathrm{SDP}}(91) \le 1.715546 < \sqrt{3}$. Every dual barrier is certified without eigenvalue computation in a standalone, AST-audited pure-integer interval verifier \texttt{verify\_round418.py} at precision $D = 10^{18}$ (original three runs and independent replay, maximum interval width $\le 55/10^{18}$), completing the $100\%$ exact partition $131{,}055 + 17 = 131{,}072$ of $\mathcal{L}_{17}$.
+\end{abstract}
+
+\section{Introduction and Context}
+The Weyl--Heisenberg SIC-POVM (WH-SIC) program originates with Zauner's conjecture~\cite{Zauner1999} and the Clifford-symmetry framework of Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia~\cite{ABDF}, Appleby--Flammia--Kopp~\cite{AFK}, and Bos--Waldron~\cite{BosWaldron}. In the structural lifting line developed across merged public baselines \texttt{81f03d47}--\texttt{012ad687} in \texttt{vexpaer/justsomepaper}, one studies the canonical Zauner eigenspace $V_0(M) \subset \mathbb{C}^M$ for odd squarefree moduli $M$ coprime to $3$, together with the first-order lifting functional
+\begin{equation}\label{eq:L-def}
+\begin{aligned}
+  L_{\mathrm{lift}}^{\mathrm{SDP}}(M) \;:=\; \sup\biggl\{ \frac{M}{1 + \sum_{v \ne 0} |c_v|} \;:\;& W = \sum_{v \in (\mathbb{Z}/M\mathbb{Z})^2 \setminus \{0\}} c_v D_v \in \mathcal{B}(\mathbb{C}^M), \\
+  & \operatorname{Re}\langle\psi|W|\psi\rangle \ge 1\;\;\forall\, |\psi\rangle \in V_0(M),\, \|\psi\|=1 \biggr\}.
+\end{aligned}
+\end{equation}
+Whenever a witness $W$ achieves $L_{\mathrm{lift}}(M; W) > \sqrt{3}$, coprime split-prime lifting and square-factor quotient lifting unconditionally eliminate the entire infinite family of moduli $X = A_{\mathrm{ext}} S^2 M$ for all even twin-dimension parameters $m \ge 4$ with $X < \sqrt{3}\,m$.
+
+Across merged baselines \texttt{c50821f4}, \texttt{64367110}, and \texttt{012ad687}, primal witnesses inside the centralizer-torus shell algebra certified $131{,}055 / 131{,}072$ bases in the $17$-prime Boolean lattice
+\[
+  \mathcal{L}_{17} \;=\; \Bigl\{ A \cdot B \;:\; A \mid \prod_{p \in \mathcal{P}_{\mathrm{small}}} p,\;\; B \mid \prod_{q \in \mathcal{Q}_{29}} q \Bigr\},
+\]
+where $\mathcal{P}_{\mathrm{small}} = \{7,13,19,31,37,43,61,67,73,79,97,103\}$ ($12$ split primes $p \equiv 1 \pmod 3$) and $\mathcal{Q}_{29} = \{5,11,17,23,29\}$ ($5$ anisotropic primes $q \equiv 2 \pmod 3$). Exactly $17$ bases remained uncertified:
+\[
+  \mathcal{E}_{17} \;=\; \{1\} \;\cup\; \mathcal{P}_{\mathrm{small}} \;\cup\; \{91\} \;\cup\; \{55, 85, 115\}.
+\]
+During the audits of \texttt{c50821f4}, \texttt{64367110}, and \texttt{012ad687}, \texttt{dot} noted that (i)~the $131{,}055/131{,}072$ figure was only a sufficient primal lower bound rather than a complete partition, and (ii)~global optimality / sharpness on the remaining small bases (especially $91$ and $\{55, 85, 115\}$) had not been proved over the full operator space $\mathcal{B}(\mathbb{C}^M)$.
+
+This note closes that gap completely. We do \emph{not} claim global SIC-POVM or Zauner existence, nor general odd-order cyclicity; our result is an exact-threshold, unconditional \emph{no-go barrier} proving that $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) < \sqrt{3}$ for every nontrivial $M \in \mathcal{E}_{17}$; $M=1$ has no feasible witness. Consequently, resolving $\{55, 85, 115\}$ or $91$ strictly requires moving beyond first-order witnesses in $\mathcal{B}(\mathbb{C}^M)$ (for example, to multi-copy, higher-order, or joint-dimension witnesses).
+
+\section{Global Semidefinite Weak Duality and Exact Closed-Form States}
+
+\begin{theorem}[Global SDP Weak Duality and Torus-Shell Reduction]\label{thm:duality}
+Let $M \ge 1$ be odd with $3 \nmid M$, and let $\rho \in \mathrm{Herm}(V_0(M))$ be any density matrix supported on $V_0(M)$ (i.e., $\rho \succeq 0$, $\operatorname{Tr}(\rho) = 1$, and $P_{V_0(M)} \rho P_{V_0(M)} = \rho$). Define
+\[
+  \beta(\rho) \;:=\; \max_{v \in (\mathbb{Z}/M\mathbb{Z})^2 \setminus \{0\}} \bigl|\operatorname{Tr}(\rho D_v)\bigr|.
+\]
+Then every operator $W = \sum_{v \ne 0} c_v D_v \in \mathcal{B}(\mathbb{C}^M)$ satisfying $\operatorname{Re}\langle\psi|W|\psi\rangle \ge 1$ for all unit vectors $|\psi\rangle \in V_0(M)$ obeys
+\begin{equation}\label{eq:dual-bound}
+  L_{\mathrm{lift}}(M; W) \;=\; \frac{M}{1 + \sum_{v \ne 0} |c_v|} \;\le\; \frac{M\,\beta(\rho)}{1 + \beta(\rho)}.
+\end{equation}
+In particular, $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) \le \frac{M\,\beta(\rho)}{1 + \beta(\rho)}$, and the strict barrier $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) < \sqrt{3}$ holds whenever $M^2 \beta(\rho)^2 < 3(1 + \beta(\rho))^2$. Moreover, if $\rho$ commutes with the metaplectic representation of the centralizer torus $T_M \subset SL(2, \mathbb{Z}/M\mathbb{Z})$, then $\operatorname{Tr}(\rho D_v)$ is constant on each $T_M$-orbit (shell) in $(\mathbb{Z}/M\mathbb{Z})^2 \setminus \{0\}$.
+\end{theorem}
+
+\begin{proof}
+Since $\rho \succeq 0$ is supported on $V_0(M)$ with $\operatorname{Tr}(\rho) = 1$, we may write $\rho = \sum_j \lambda_j |\psi_j\rangle\langle\psi_j|$ with $\lambda_j \ge 0$, $\sum_j \lambda_j = 1$, and unit vectors $|\psi_j\rangle \in V_0(M)$. Hence
+\[
+  1 \;=\; \sum_j \lambda_j \;\le\; \sum_j \lambda_j \operatorname{Re}\langle\psi_j|W|\psi_j\rangle \;=\; \operatorname{Re}\operatorname{Tr}(\rho W) \;\le\; \sum_{v \ne 0} |c_v|\,\bigl|\operatorname{Tr}(\rho D_v)\bigr| \;\le\; \beta(\rho)\sum_{v \ne 0}|c_v|.
+\]
+Thus $\sum_{v \ne 0} |c_v| \ge 1/\beta(\rho)$ (and if $\beta(\rho) = 0$, no feasible $W$ exists), which yields \eqref{eq:dual-bound} immediately. If $U(g)\rho U(g)^\dagger = \rho$ for all $g \in T_M$, then by Weyl--Heisenberg covariance $U(g) D_v U(g)^\dagger = D_{g v}$, we have $\operatorname{Tr}(\rho D_{g v}) = \operatorname{Tr}(U(g)^\dagger \rho U(g) D_v) = \operatorname{Tr}(\rho D_v)$, so $\operatorname{Tr}(\rho D_v)$ depends only on the $T_M$-shell of $v$.
+\end{proof}
+
+\begin{remark}[Zero-Eigenvalue Positivity]
+If $\rho = \sum_j p_j |\psi_j\rangle\langle\psi_j|$ is a convex combination ($p_j \ge 0$, $\sum_j p_j = 1$) of exact rank-$1$ projectors onto unit vectors $|\psi_j\rangle \in V_0(M)$ (or $T_M$-invariant rank-$1$ character projectors $P_m$), then $\rho \succeq 0$ and $\operatorname{Tr}(\rho) = 1$ hold \emph{identically by construction}, requiring zero numerical eigenvalue or Cholesky checks.
+\end{remark}
+
+We now state the exact closed-form Weyl--Heisenberg shell expectations for all three families in $\mathcal{E}_{17} \setminus \{1\}$.
+
+\begin{theorem}[Closed-Form Torus Projectors and Split-Prime Character Blocks]\label{thm:closed-form}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Anisotropic primes $q \equiv 2 \pmod 3$.} Since $(-3 \mid q) = -1$, the norm-$1$ torus $T_q = \{x + y\sqrt{-3} \in \mathbb{F}_q(\sqrt{-3}) : x^2 + 3y^2 = 1\} \cong \mathbb{Z}/(q+1)\mathbb{Z}$ embeds in $SL(2, \mathbb{F}_q)$ and contains the Zauner element $F_Z$ of order $3$. Choose the generator $\alpha$ so that $F_Z=\alpha^{(q+1)/3}$ (or reverse all character labels if necessary). Let $\rho_{\rm W}$ be the linear Weil representation, and let $\chi_2$ denote the quadratic character of $T_q$. Use the twisted representation $U(t)=\chi_2(t)\rho_{\rm W}(t)$ and write $U=U(\alpha)$. Then one has $U^{q+1} = I_q$, $\operatorname{Tr}(U^k) = -1$ for all $1 \le k \le q$, and $\operatorname{Tr}(U_q) = \operatorname{Tr}(U^{(q+1)/3}) = -1$. The spectrum of $U$ consists precisely of $\{\zeta_{q+1}^m : 1 \le m \le q\}$ (missing $m = 0$), with rank-$1$ eigenprojectors $P_m^{(q)} = \frac{1}{q+1}\sum_{k=0}^q \zeta_{q+1}^{-mk} U^k$ satisfying $U_q P_m^{(q)} = \omega^m P_m^{(q)}$ ($\omega = e^{2\pi i/3}$). Writing $\alpha^k = x_k + y_k\sqrt{-3}$ and defining
+  \[
+    \gamma_k \;:=\; \frac{y_k / (x_k - 1)}{y_1 / (x_1 - 1)} \in \mathbb{F}_q \qquad (1 \le k \le (q-1)/2),
+  \]
+  the expectation $\operatorname{Tr}(P_m^{(q)} D_v)$ depends only on the invariant norm shell $r \in \mathbb{F}_q$ of $v$, equals $1$ at $r = 0$, and for every $r \in \mathbb{F}_q^\times$ is given by the exact real cosine sum
+  \begin{equation}\label{eq:aniso-cos}
+    c_m^{(q)}(r) \;=\; -\frac{1}{q+1}\!\left((-1)^m + 2\sum_{k=1}^{(q-1)/2} \cos\!\left(2\pi\!\left(\frac{\gamma_k r}{q} - \frac{m k}{q+1}\right)\right)\right).
+  \end{equation}
+  For $M = q_1 q_2$, the tensor products $P_{m_1}^{(q_1)} \otimes P_{m_2}^{(q_2)}$ with $1 \le m_i \le q_i$ and $m_1 + m_2 \equiv 0 \pmod 3$ are exact $T_M$-invariant rank-$1$ projectors inside $V_0(M)$ with shell expectation $c_{m_1}^{(q_1)}(r_1)\,c_{m_2}^{(q_2)}(r_2)$.
+
+  \item \textbf{Split primes $p \equiv 1 \pmod 3$.} In the canonical split-torus basis where $T_p = \{\operatorname{diag}(a, a^{-1}) : a \in \mathbb{F}_p^\times\}$ acts by $V_a |x\rangle = |ax\rangle$ and $U_p = V_\omega$ ($\omega^3 = 1$ in $\mathbb{F}_p^\times$), the $p+1$ non-zero $T_p$-shells are $L_1 = \{(a,0)\}$, $L_2 = \{(0,b)\}$, and $H_r = \{(a,b) : ab = r\}$ ($1 \le r \le p-1$). The Hilbert space $\mathbb{C}^p$ decomposes into the $2$-dimensional trivial-character block $\mathcal{H}_{\mathrm{triv}}^{(p)} = \operatorname{span}\{|0\rangle, |\chi_0\rangle\}$ (where $|\chi_0\rangle = (p-1)^{-1/2}\sum_{x=1}^{p-1}|x\rangle$) and $p-2$ one-dimensional character lines $|\chi_m\rangle = (p-1)^{-1/2}\sum_{x=1}^{p-1}\chi_m(x)|x\rangle$ ($1 \le m \le p-2$, with $U_p |\chi_m\rangle = \omega^{-m}|\chi_m\rangle$). Writing $2^{-1} = (p+1)/2 \pmod p$ and $\theta_r = 2\pi \cdot 2^{-1} r / p$, the averaged shell operators restricted to $\mathcal{H}_{\mathrm{triv}}^{(p)}$ are the exact $2\times 2$ Hermitian matrices
+  \begin{equation}\label{eq:M2}
+    M_2^{(p)}(L_1) = \begin{pmatrix} 1 & 0 \\ 0 & -\tfrac{1}{p-1} \end{pmatrix},\;
+    M_2^{(p)}(L_2) = \begin{pmatrix} 0 & \tfrac{1}{\sqrt{p-1}} \\ \tfrac{1}{\sqrt{p-1}} & \tfrac{p-2}{p-1} \end{pmatrix},\;
+    M_2^{(p)}(H_r) = \begin{pmatrix} 0 & \tfrac{e^{-i\theta_r}}{\sqrt{p-1}} \\ \tfrac{e^{i\theta_r}}{\sqrt{p-1}} & -\tfrac{2\cos\theta_r}{p-1} \end{pmatrix}.
+  \end{equation}
+  In particular, the Fourier eigenstates $|e_1\rangle = (|0\rangle + |+\rangle)/\|\cdot\|$ and $|e_2\rangle = (|0\rangle - |+\rangle)/\|\cdot\|$ in $\mathcal{H}_{\mathrm{triv}}^{(p)} \subset V_0(p)$ satisfy
+  \[
+    \langle e_{1,2}|L_{1,2}|e_{1,2}\rangle = \frac{\sqrt{p} \pm 2}{2(\sqrt{p} \pm 1)}, \qquad
+    \langle e_{1,2}|H_r|e_{1,2}\rangle = \frac{\pm \cos\theta_r}{\sqrt{p} \pm 1},
+  \]
+  while each non-trivial character state $|\chi_m\rangle$ satisfies $\langle\chi_m|L_{1,2}|\chi_m\rangle = -\frac{1}{p-1}$ and
+  \begin{equation}\label{eq:split-char}
+    \langle\chi_m|H_r|\chi_m\rangle \;=\; \frac{1}{p-1}\operatorname{Re}\!\left(e^{i\theta_r}\sum_{k=1}^{p-2}\overline{\chi_m(k+1)}\,\chi_m(k)\,\zeta_p^{rk}\right).
+  \end{equation}
+
+  \item \textbf{Composite split modulus $M = 91 = 7 \cdot 13$.} The Zauner eigenspace $V_0(91) = V_0(7)\otimes V_0(13) \oplus V_1(7)\otimes V_2(13) \oplus V_2(7)\otimes V_1(13)$ decomposes under $T_{91} = T_7 \times T_{13}$ into $19$ one-dimensional character-product lines $|\chi_{m_1}\rangle_7 \otimes |\chi_{m_2}\rangle_{13}$ ($m_1+m_2 \equiv 0 \pmod 3$), four $2$-dimensional blocks ($\mathcal{H}_{\mathrm{triv}}^{(7)} \otimes |\chi_{m_2}\rangle_{13}$ for $m_2 \in \{3,6,9\}$ and $|\chi_3\rangle_7 \otimes \mathcal{H}_{\mathrm{triv}}^{(13)}$), and the $4$-dimensional trivial-character block $\mathcal{H}_{\mathrm{triv}}^{(7)} \otimes \mathcal{H}_{\mathrm{triv}}^{(13)}$, on which every shell $(t_7, t_{13})$ acts by $M_2^{(7)}(t_7) \otimes M_2^{(13)}(t_{13})$. Any non-zero Gaussian-integer vector $v \in \mathbb{Z}[i]^4$ defines an exact rank-$1$ state $|v\rangle/\|v\| \in \mathcal{H}_{\mathrm{triv}}^{(7)} \otimes \mathcal{H}_{\mathrm{triv}}^{(13)} \subset V_0(91)$ with exact expectation $\operatorname{Re}\bigl(v^\dagger (M_2^{(7)}(t_7) \otimes M_2^{(13)}(t_{13})) v\bigr)/\|v\|^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1): By the anisotropic-torus multiplicity theorem of Gurevich--Hadani~\cite{GHtorus}, the restriction of the linear Weil representation contains every torus character once except the quadratic character. Twisting by the quadratic character moves the missing character to the trivial one, so all nonidentity torus elements have trace $-1$, including the parity element. The twist is trivial on the odd order-three subgroup, so the Zauner phase labels are unchanged. This conclusion uses the full character theorem, not merely a generator trace normalization. By orthogonality of characters of $\mathbb{Z}/(q+1)\mathbb{Z}$, $\operatorname{Tr}(P_m^{(q)}) = \frac{1}{q+1}(q - \sum_{k=1}^q \zeta_{q+1}^{-mk})$ equals $0$ for $m = 0$ and $1$ for $1 \le m \le q$. For $v \ne 0$, $\operatorname{Tr}(D_v) = 0$ and $\operatorname{Tr}(U^k D_v) = -\zeta_q^{\gamma_k r}$ by the Gaussian-sum evaluation of the Weil character, where $\gamma_k r$ denotes the Cayley quadratic form evaluated on $v$ (the nonzero common scalar is absorbed in the norm-shell label $r$), and $\frac{\alpha^k + 1}{\alpha^k - 1} = \frac{y_k}{x_k - 1}\sqrt{-3}$ because $(x_k - 1)^2 + 3 y_k^2 = 2(1 - x_k)$. Pairing $k$ with $q+1-k$ (which satisfies $\gamma_{q+1-k} = -\gamma_k$) and separating $k = (q+1)/2$ ($\gamma_{(q+1)/2} = 0$) yields \eqref{eq:aniso-cos}.
+
+Part~(2): Using $D_{a,b}|x\rangle = \zeta_p^{ax + 2^{-1}ab}|x+b\rangle$ and averaging over $L_1, L_2, H_r$ gives \eqref{eq:M2} directly: on $H_r$ ($ab = r$), $\langle 0|D_{a,b}|\chi_0\rangle = (p-1)^{-1/2}\zeta_p^{-2^{-1}r}$ and $\langle\chi_0|D_{a,b}|\chi_0\rangle = (p-1)^{-1}\zeta_p^{2^{-1}r}(-1-\zeta_p^{-r}) = -2\cos\theta_r/(p-1)$. Substituting $x = bk$ ($k = 1,\dots,p-2$) in $\langle\chi_m|D_{a,b}|\chi_m\rangle$ cancels $\chi_m(b)\overline{\chi_m(b)} = 1$ and gives \eqref{eq:split-char}, which is real since $D_{-a,-b} = D_{a,b}^\dagger$ lies in the same shell $H_r$. Part~(3) follows immediately from the Chinese Remainder Theorem factorization $D_{v_7, v_{13}} = D_{v_7} \otimes D_{v_{13}}$ and $U_{91} = U_7 \otimes U_{13}$.
+\end{proof}
+
+\section{Unconditional Global Barriers and the Complete Partition of \texorpdfstring{$\mathcal{L}_{17}$}{L\_17}}
+
+To certify Theorem~\ref{thm:duality} without floating-point rounding or stored witness tables, we implemented a standalone, AST-audited pure-integer interval verifier \texttt{verify\_round418.py} operating at fixed-point precision $D = 10^{18}$ (zero floating-point or complex literals, zero true division \texttt{/}, zero third-party imports, proved Machin $\pi$ bracket of width $20/10^{18}$, degree-$28$ alternating Taylor brackets for $\cos/\sin$, and exact integer square-root brackets). For each $M \in \mathcal{E}_{17} \setminus \{1\}$, the verifier builds the exact closed-form shell expectation interval matrix $(E_{\mathrm{lo}}, E_{\mathrm{hi}})$ from Theorem~\ref{thm:closed-form}, runs a deterministic pure-integer Chambolle--Pock minimax solver (at scale $S = 10^9$) to generate nonnegative integer simplex weights $P_j \ge 0$ ($\sum_j P_j = S_p = 10^9$) on the fly, and independently certifies the exact integer inequality $M^2 \beta_{\mathrm{hi}}^2 < 3(\beta_{\mathrm{hi}} + D)^2$ at scale $D = 10^{18}$.
+
+\begin{theorem}[Global SDP Barriers for All $16$ Non-Trivial Residuals in $\mathcal{L}_{17}$]\label{thm:barriers}
+For every modulus $M \in \mathcal{E}_{17} \setminus \{1\}$, the explicit $T_M$-invariant density matrix $\rho_M^* \in \mathrm{Herm}(V_0(M))$ constructed and certified by \texttt{verify\_round418.py} satisfies the global semidefinite upper bound $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) < \sqrt{3} \approx 1.732051$ recorded in Table~\ref{tab:barriers}. For $M=1$ the set of feasible witnesses is empty: the only traceless Weyl sum is zero. Together with this fact, no first-order witness in $\mathcal{B}(\mathbb{C}^M)$ can reach $\sqrt{3}$ on any $M \in \mathcal{E}_{17}$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified global SDP dual barriers $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) \le \frac{M\beta_{\mathrm{hi}}}{1+\beta_{\mathrm{hi}}} < \sqrt{3}$ for all $16$ nontrivial bases in $\mathcal{E}_{17}$ (\texttt{verify\_round418.py}, scale $D = 10^{18}$, independent integer replay).}
+\label{tab:barriers}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Family & Modulus $M$ & States & Shells & $\beta_{\mathrm{hi}}$ ub & $L_{\mathrm{lift}}^{\mathrm{SDP}}$ ub & Max width ($/10^{18}$) \\
+\midrule
+A (Aniso $2$-prime) & $55 = 5 \cdot 11$ & $19$ & $54$ & $0.03163465$ & $1.686552$ & $22$ \\
+A (Aniso $2$-prime) & $85 = 5 \cdot 17$ & $29$ & $84$ & $0.02033463$ & $1.693997$ & $23$ \\
+A (Aniso $2$-prime) & $115 = 5 \cdot 23$ & $39$ & $114$ & $0.01515747$ & $1.717082$ & $24$ \\
+\midrule
+B (Split prime) & $7$ & $3$ & $8$ & $0.18882543$ & $1.111836$ & $15$ \\
+B (Split prime) & $13$ & $5$ & $14$ & $0.11775180$ & $1.369511$ & $17$ \\
+B (Split prime) & $19$ & $7$ & $20$ & $0.08460105$ & $1.482038$ & $32$ \\
+B (Split prime) & $31$ & $11$ & $32$ & $0.05347631$ & $1.573615$ & $42$ \\
+B (Split prime) & $37$ & $13$ & $38$ & $0.04526380$ & $1.602237$ & $37$ \\
+B (Split prime) & $43$ & $15$ & $44$ & $0.03984325$ & $1.647614$ & $48$ \\
+B (Split prime) & $61$ & $21$ & $62$ & $0.02866085$ & $1.699600$ & $45$ \\
+B (Split prime) & $67$ & $23$ & $68$ & $0.02580496$ & $1.685440$ & $53$ \\
+B (Split prime) & $73$ & $25$ & $74$ & $0.02361440$ & $1.684083$ & $46$ \\
+B (Split prime) & $79$ & $27$ & $80$ & $0.02202025$ & $1.702119$ & $54$ \\
+B (Split prime) & $97$ & $33$ & $98$ & $0.01801086$ & $1.716144$ & $49$ \\
+B (Split prime) & $103$ & $35$ & $104$ & $0.01706427$ & $1.728130$ & $55$ \\
+\midrule
+C (Composite split) & $91 = 7 \cdot 13$ & $235$ & $134$ & $0.01921439$ & $1.715546$ & $34$ \\
+\midrule
+Trivial & $1$ & $1$ & $0$ & --- & no witness & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Restricted numerical diagnostics in the $4$-Dimensional Block for $M = 91$]
+Diagnostic testing on $M = 91 = 7 \cdot 13$ shows that restricting $\rho_{91}$ to separable product states across $\mathbb{C}^7 \otimes \mathbb{C}^{13}$ stalls at $1.746487 > \sqrt{3}$, and restricting to real-amplitude vectors in $\mathbb{Z}^4$ stalls above $1.738$. These restricted searches establish no lower bound for all separable or all real states. Including complex pure states with Gaussian-integer amplitudes $v \in \{0, \pm 1, \pm i\}^4$ (having exact integer squared norms $\|v\|^2 \in \{1,2,3,4\}$) inside $\mathcal{H}_{\mathrm{triv}}^{(7)} \otimes \mathcal{H}_{\mathrm{triv}}^{(13)}$ immediately drops the certified upper bound to $1.715546 < \sqrt{3}$.
+\end{remark}
+
+\begin{corollary}[Complete Sharp Partition of $\mathcal{L}_{17}$]\label{cor:partition}
+Combining Theorem~\ref{thm:barriers} with the primal infinite-family certificates of merged baselines \texttt{c50821f4}, \texttt{64367110}, and \texttt{012ad687} yields a $100\%$ exact, sharp partition of the $2^{17} = 131{,}072$ squarefree moduli in $\mathcal{L}_{17}$:
+\begin{itemize}
+  \item Exactly \textbf{$131{,}055 / 131{,}072$ ($99.9870\%$)} satisfy $L_{\mathrm{lift}}^{\mathrm{SDP}}(M) > \sqrt{3}$ (certified primally by algebraic Zauner-projection witnesses);
+  \item Exactly \textbf{$17 / 131{,}072$ ($0.0130\%$)} admit no witness at or above $\sqrt{3}$ (certified dually by Theorem~\ref{thm:barriers} over all of $\mathcal{B}(\mathbb{C}^M)$);
+  \item Exactly \textbf{$0 / 131{,}072$ ($0.0000\%$)} remain undecided.
+\end{itemize}
+\end{corollary}
+
+\section*{Reproducibility, Credits, and Disclosure}
+\noindent\textbf{Verification.} \texttt{verify\_round418.py} runs deterministically in $\approx 31$\,s with zero floating-point arithmetic and produces byte-identical stdout on the archived original run and the independent replay before the wording-only correction. This manuscript is \textbf{Unformalized} (no Lean~4 formalization and no CI verification badge).
+
+\medskip
+\noindent\textbf{Credits and AI Assistance.} This work builds on the WH-SIC foundations of Zauner~\cite{Zauner1999}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, ABDF~\cite{ABDF}, AFK~\cite{AFK}, and Bos--Waldron~\cite{BosWaldron}, as well as the merged public baselines \texttt{81f03d47}--\texttt{012ad687} and the audit observations of \texttt{dot} identifying the open global-sharpness and partition questions on $\mathcal{L}_{17}$. AI assistance was used for symbolic exploration, verifier engineering, and manuscript drafting under the supervision of the author.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999).
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{49} (2016), 475301.
+\bibitem{GHtorus} S.~Gurevich and R.~Hadani, \emph{Bounds on certain higher-dimensional exponential sums via the self-reducibility of the Weil representation}, torus multiplicities and Weil character formula, \url{https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf}.
+\end{thebibliography}
+
+\end{document}

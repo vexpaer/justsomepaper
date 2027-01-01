@@ -1,0 +1,33 @@
+AST_AUDIT: PASS (zero float/complex literals, zero true division, zero stored tables)
+PI_BRACKET_WIDTH: 20 / 10^18
+
+=== FAMILY A: PURE TWO-PRIME ANISOTROPIC BASES (3/3) ===
+  M= 55 ( 5*11): states= 19, shells= 54, beta_hi<=0.03163465, L_SDP*<=1.686552 < sqrt(3), max_iv_width=22/10^18 [PASS]
+  M= 85 ( 5*17): states= 29, shells= 84, beta_hi<=0.02033463, L_SDP*<=1.693997 < sqrt(3), max_iv_width=23/10^18 [PASS]
+  M=115 ( 5*23): states= 39, shells=114, beta_hi<=0.01515747, L_SDP*<=1.717082 < sqrt(3), max_iv_width=24/10^18 [PASS]
+
+=== FAMILY B: SMALL SINGLE SPLIT PRIMES (12/12) ===
+  M=  7: states=  3, shells=  8, beta_hi<=0.18882543, L_SDP*<=1.111836 < sqrt(3), max_iv_width=15/10^18 [PASS]
+  M= 13: states=  5, shells= 14, beta_hi<=0.11775180, L_SDP*<=1.369511 < sqrt(3), max_iv_width=17/10^18 [PASS]
+  M= 19: states=  7, shells= 20, beta_hi<=0.08460105, L_SDP*<=1.482038 < sqrt(3), max_iv_width=32/10^18 [PASS]
+  M= 31: states= 11, shells= 32, beta_hi<=0.05347631, L_SDP*<=1.573615 < sqrt(3), max_iv_width=42/10^18 [PASS]
+  M= 37: states= 13, shells= 38, beta_hi<=0.04526380, L_SDP*<=1.602237 < sqrt(3), max_iv_width=37/10^18 [PASS]
+  M= 43: states= 15, shells= 44, beta_hi<=0.03984325, L_SDP*<=1.647614 < sqrt(3), max_iv_width=48/10^18 [PASS]
+  M= 61: states= 21, shells= 62, beta_hi<=0.02866085, L_SDP*<=1.699600 < sqrt(3), max_iv_width=45/10^18 [PASS]
+  M= 67: states= 23, shells= 68, beta_hi<=0.02580496, L_SDP*<=1.685440 < sqrt(3), max_iv_width=53/10^18 [PASS]
+  M= 73: states= 25, shells= 74, beta_hi<=0.02361440, L_SDP*<=1.684083 < sqrt(3), max_iv_width=46/10^18 [PASS]
+  M= 79: states= 27, shells= 80, beta_hi<=0.02202025, L_SDP*<=1.702119 < sqrt(3), max_iv_width=54/10^18 [PASS]
+  M= 97: states= 33, shells= 98, beta_hi<=0.01801086, L_SDP*<=1.716144 < sqrt(3), max_iv_width=49/10^18 [PASS]
+  M=103: states= 35, shells=104, beta_hi<=0.01706427, L_SDP*<=1.728130 < sqrt(3), max_iv_width=55/10^18 [PASS]
+
+=== FAMILY C: COMPOSITE SPLIT BASE M = 91 = 7 * 13 (1/1) ===
+  M= 91 ( 7*13): states=235, shells=134, beta_hi<=0.01921439, L_SDP*<=1.715546 < sqrt(3), max_iv_width=34/10^18 [PASS]
+
+=== TRIVIAL BASE M = 1 (1/1) ===
+  M=  1: No feasible witness (empty traceless Weyl sum) [PASS]
+
+=== COMPLETE SHARP PARTITION OF L_17 ===
+  PRIOR_PRIMAL_CERTIFIED_GT_SQRT3: 131055/131072 (99.9870%) [R411-R415 merged baselines]
+  DUAL_BARRIER_LT_SQRT3:     17/131072 (0.0130%) [Round 418 global SDP duals]
+  UNDECIDED:                 0/131072 (0.0000%)
+ALL_ROUND418_CHECKS: PASS

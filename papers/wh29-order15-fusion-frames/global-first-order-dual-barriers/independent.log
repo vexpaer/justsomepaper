@@ -1,0 +1,5 @@
+q=5: all 25 Weyl expectations matched a common shell across every rank-one projector; trace twist checked.
+q=11: all 121 Weyl expectations matched a common shell across every rank-one projector; trace twist checked.
+q=17: all 289 Weyl expectations matched a common shell across every rank-one projector; trace twist checked.
+q=23: all 529 Weyl expectations matched a common shell across every rank-one projector; trace twist checked.
+PASS: 964 independent displacement-vector checks.

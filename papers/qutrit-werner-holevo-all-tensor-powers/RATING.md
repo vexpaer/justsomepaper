@@ -1,6 +1,6 @@
 # O.W.L. independent reassessment (v1.3)
 
-**🐦‍🔥 **O** / 92 — provisional · 2026-12-31**
+**🐦‍🔥 **O** / 93 — provisional · 2027-01-01**
 
 Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers).
 
@@ -9,10 +9,10 @@ Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/jus
 | difficulty | 23 | 25 |
 | originality | 24 | 25 |
 | importance | 18 | 20 |
-| reach | 14 | 15 |
+| reach | 15 | 15 |
 | history attention | 8 | 10 |
 | method innovation | 5 | 5 |
-| **Total** | **92** | 100 (reference only) |
+| **Total** | **93** | 100 (reference only) |
 
 ## Independent judgment
 
@@ -20,7 +20,7 @@ A complete all-copy formula for the canonical qutrit example, if correct, closes
 
 - **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
 - **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
-- **Independent theoretical impact:** 14 (reach reference 15); all-copy exact optimizer structure plus reusable composition-gap argument. O gate provisionally supported.
+- **Independent theoretical impact:** 15 (reach reference 15); all-copy exact optimizer structure plus reusable composition-gap argument and copy-uniform global stability. O gate provisionally supported.
 - **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
 
 ## Evidence and limits
@@ -62,3 +62,8 @@ Exact rank of all t-site-and-lower moments: for n=2m, sum of binom(n,j)−binom(
 
 
 Uniform local quantitative optimizer stability: exact diagonal and maximum-output normal Hessian spectra for every even copy count, pure-output ratio ≤(1−δ/4)^2 at δ≤1/256, arbitrary mixed-input deficit between δ/3 and δ at δ≤1/1024 (lower coefficient 127/256 at δ≤1/4096), local unrestricted triple/odd reference-encoding estimates and exact matching separation. 8,402 exact eigenspace and contraction comparisons, 23 rational endpoints and 1,069 matching overlaps. No copy-uniform global neighborhood entry, new norm, Lean or expert review. Provisional O/92 retained. Six axes 23/24/18/14/8/5 reviewed and retained. [Audit](uniform-local-optimizer-stability/AUDIT.md).
+
+
+## January 1 global neighborhood entry reassessment
+
+O/93 provisional (23 difficulty, 24 originality, 18 importance, 15 reach, 8 history, 5 method), up from O/92. Copy-independent global neighborhood entry is now proved by approximate calibration, exact adjoint-mean channel composition, minimal-length fixed-dimensional compactness and exact stationary factorization. Diagonal infidelity is bounded linearly near the optimum with a uniform (existential) threshold; unrestricted even/odd triples, arbitrary mixed inputs and separable-overlap/twirled relative-entropy robustness follow. Reach +1 for extending the local-only result to global near-optimal inputs uniformly for all lengths; other axes unchanged to avoid double counting. 5,910 exact auxiliary checks; no new norm, higher dimension, Lean, externally reviewed theorem or new O admission. [Audit](copy-uniform-global-stability/AUDIT.md).

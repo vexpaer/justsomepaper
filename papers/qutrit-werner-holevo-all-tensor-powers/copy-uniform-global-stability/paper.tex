@@ -1,0 +1,232 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Copy-uniform global stability of qutrit determinant and Werner--Holevo optimizer rigidity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\title{Copy-uniform global stability of qutrit determinant and\ Werner--Holevo optimizer rigidity}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove copy-independent global neighborhood entry for near optimizers of the grouped qutrit determinant tensor and its Werner--Holevo channel, resolving the uniformity issue left open by the local stability supplement. The proof gives an approximate calibration for arbitrary orthonormal encodings, a quantitative two-site dichotomy by exact mean-preserving channel composition, and a minimal-length compactness argument confined to a fixed finite-dimensional space. Near-top stationary diagonal vectors are exact Bell products, and a superlevel-component argument yields uniform global stability with linear infidelity. An explicit quantitative complex trilinear collinearity lemma extends the conclusion to unrestricted triples and arbitrary mixed inputs; odd powers admit uniform approximation by the corresponding two-dimensional local input support. The global small-deficit threshold is existential, not a claimed numerical constant. No new copy norm, higher-dimensional result, or Lean verification is asserted.
+\end{abstract}
+
+\section{Notation and hypotheses from the preceding work}
+Let $E_n=\epsilon^{\otimes n}$ be regrouped as a complex trilinear form, with $\epsilon$ the determinant in dimension three. The established norm is $t_{2m}=t_{2m+1}=(2/\sqrt3)^m$, and we put $T_n=E_n/t_n$ (including $T_0$ as multiplication of scalars). For even $n$ this is symmetric; for odd $n$ it is alternating. Each has injective norm one. The already classified even maximizers are the Bell products $\B_n$, namely products over perfect matchings of maximally entangled qutrit pairs, with arbitrary unit phases. Set
+\[
+ d_n(x)=1-\max_{B\in\B_n}|\langle B,x\rangle|^2,\quad
+ d_n(\rho)=1-\max_{B\in\B_n}\langle B,\rho B\rangle .
+\]
+We use the prior exact calibration and signed cubic-moment bound from \cite{norm}, the determinant-preserver argument and contraction of \cite{rigid}, and the local diagonal bound
+$1-|T_n(x,x,x)|\ge 15d_n(x)/32$ whenever $d_n(x)\le 1/16$, from \cite{local}. The previous supplement explicitly did not establish a copy-uniform entrance radius. All these source dependencies are stated, not reasserted to be newly formalized here.
+
+\section{A quantitative complex trilinear lemma}
+\begin{lemma}\label{col}
+For a complex symmetric trilinear form $T$ of norm one, let unit $x,y,z$ satisfy $|T(x,y,z)|\ge1-e$, $0\le e\le1$. Then for every pair of the arguments,
+\[
+ 1-|\langle x,y\rangle|\le200e,\qquad
+ 1-|T(x,x,x)|\le860e.
+\]
+The same diagonal assertion holds at $y,z$.
+\end{lemma}
+\begin{proof}
+First, if $a,b$ are orthogonal unit vectors and $c$ is unit, the two values $|T(a,a,c)|,|T(b,b,c)|$ cannot both be at least $99/100$. Rephase $a,b$ to make both values real and nonnegative. Write $A=T(a,a,\cdot)$, $D=T(b,b,\cdot)$, $C=T(a,b,\cdot)$, and $r=99/100$, $s=\sqrt{2(1-r)}$. The Riesz functionals of $A,D$ differ from the unit functional of $c$ by norm at most $s$. The norm constraints on $T((a\pm b)/\sqrt2,(a\pm b)/\sqrt2,\cdot)$ give, by the parallelogram law,
+$\|C\|^2+\|(A+D)/2\|^2\le1$, hence $\|C\|\le s$. Consequently $|\langle c,a\rangle|\le|D(a)|+s\le2s$ and $|A(a)|\le3s$.
+For any unit $w\perp a$, the coefficient of $e^{i\theta}$ in
+$T(\sqrt{2/3}a+e^{i\theta}w/\sqrt3)^3$ (notation for its diagonal polynomial)
+has absolute value $(2/\sqrt3)|T(a,a,w)|\le1$, by Fourier averaging. Decomposition of $c$ along $a$ and its complement therefore gives
+$r\le|A(c)|\le6s^2+\sqrt3/2=12(1-r)+\sqrt3/2<r$, a contradiction.
+
+Rephase $x,y$ so $c_0=\langle x,y\rangle\ge0$ is real, and rephase $z$ to make $T(x,y,z)$ nonnegative. If $c_0<1$, use the orthogonal unit vectors proportional to $x+y$ and $i(x-y)$; the bilinear polarization of $T(\cdot,\cdot,z)$ gives the weighted average of their diagonal evaluations with weights $(1+c_0)/2,(1-c_0)/2$. If the smaller weight were at least $100e$ and positive, both real parts would be at least $99/100$, impossible. Thus $1-c_0\le200e$ (the collinear case is immediate).
+
+To deduce the diagonal estimate, again align the argument phases so $\langle x,y\rangle,\langle x,z\rangle$ are nonnegative real. Both squared vector distances to $x$ are at most $400e$. The unit-dual approximation to the functional $T(x,z,\cdot)$ at $y$ has norm error at most $\sqrt{2e}$, with a suitable phase, so
+$|T(x,z,y-x)|\le200e+\sqrt{800}e<229e$ for $e>0$.
+The same estimate holds for $|T(x,y,z-x)|$. Telescoping the two arguments and using $|T(x,x-y,z-x)|\le400e$ gives
+$|T(x,y,z)-T(x,x,x)|\le858e$. The desired modulus bound follows, including $e=0$ by continuity or the collinearity conclusion. 
+\end{proof}
+This explicit cubic estimate is a quantitative version in the direction of Carando--Rodr\'iguez's complex norm-attainment and qualitative near-attainment result \cite{cr}; we do not claim the underlying qualitative theorem.
+
+\section{Approximate calibration and a copy-uniform two-site dichotomy}
+For an odd length $n\ge1$, take an orthonormal triple $u_i$ and phase it to have normalized alternating value $r\ge0$. For $n=1$ the reference encoding is already a Bell pair. For $n\ge3$, separate an arbitrary output site, $u_i=\sum_a e_a\otimes v_{ia}$, and write $A=T_{n-1}$. Let $L(U)=\sum U_{ia}v_{ia}$, $G=L^*L$, $G_B=\Tr_1G$, $H=G-I\otimes G_B/3$; then $\Tr_2G=I$, $\Tr G=3$. Put $Y(U)=\langle U,HU\rangle$, $v=\|H\|_F^2/8$ and $p(U)=A(L(U),L(U),L(U))$ on $SU(3)$. The parent proof gives $\EE Y=0,\EE Y^2=v,|\EE Y^3|\le2v^{3/2}$ and $|p|^2\le(1+Y)^3$. These identities do not require attainment.
+\begin{lemma}[Approximate calibration]\label{cal}
+With $D=1-r^2$,
+\[
+ v(1-2\sqrt v)\le D(1+4v)+6\sqrt2\sqrt{vD}.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+For each cyclic permutation $(i,j,k)$, the functional $T_n(u_i,u_j,\cdot)$ has norm at most one, value $r$ at $u_k$, and vanishes on $u_i,u_j$. Its difference $e_k$ from $r\langle u_k,\cdot\rangle$ has norm at most $\sqrt D$. In the notation of the parent cubic contraction, $S_{abc}=A(v_a,v_b,v_c)$, $\mathcal E_{(i,a),(j,b),(k,c)}=\epsilon_{ijk}\epsilon_{abc}$, and $M(S)_{kl}=\sum_{ab}\mathcal E_{abk}S_{abl}$. The same alternating contraction now yields
+\[
+ M(S)=2rG+F,\qquad F_{(k,c),l}=2e_k(e_c\otimes v_l).
+\]
+Hence $\|F\|_F^2\le4\sum_k\|e_k\|^2\sum_l\|v_l\|^2\le36D$.
+The trace of $M(S)$ is exactly $6r$, by expanding the alternating value. The scalar and adjoint-by-adjoint components of the cubic therefore give $p=r+2rY+e+q$, where $q$ is orthogonal to both components and $\|e\|_{L^2}\le\|F\|_F/\sqrt8$ by the parent contraction formula and Schur orthogonality. In particular,
+\[
+ \EE|p|^2\ge r^2(1+4v)-4r\sqrt v\,\|e\|_{L^2}
+ \ge r^2(1+4v)-6\sqrt2\sqrt{vD}.
+\]
+Together with the pointwise cubic norm bound this proves (1). No unitality of the output-site channel or stationarity of the triple was assumed.
+\end{proof}
+
+\begin{lemma}[Finite-copy approximate composition gap]\label{comp}
+For the isometry $V:e_i\mapsto u_i$ into an odd length, let $M$ be the traceless Hilbert--Schmidt matrix of any one output-site channel $\Phi$ of $V$, $\alpha=\|M\|_F^2/8$. If $D=1-r^2\le1/200000$, then either $\alpha\le160D$ or $1-\alpha\le500000D$.
+\end{lemma}
+\begin{proof}
+The Choi state $\rho$ of $\Phi$ has flat reference marginal. The Gram identity gives $G=3\rho^{\mathsf T}$ up to factor ordering, so
+$\|M\|_F^2=\|H\|_F^2=9\Tr\rho^2-3\Tr\rho_B^2\le8$.
+This applies to nonunital trace-preserving maps too: the affine component is removed by $H$. By irreducibility of the adjoint action $R(U)$ on traceless matrices, as in \cite{rigid},
+$\EE\|M R(U)Q\|_F^2=\alpha\|Q\|_F^2$.
+Since the norm-square is continuous on a connected compact group, its mean is attained exactly. Iteratively insert such unitaries and replace the continuing output wire by the same encoding $V$. Each composite isometry is into odd length, and its alternating coefficient relative to its tensor norm has modulus $r^j$ after $j$ encodings: this follows from the exact identity $T_n(Va,Vb,Vc)=r\epsilon(a,b,c)$ up to a phase and multiplication of the parity norm factors. Its continuing channel has traceless squared norm $8\alpha^j$. Nonunital affine terms do not enter composition on the traceless subspace. Applying (1) therefore gives for every $j\ge1$
+\[
+ \alpha^j(1-2\sqrt{\alpha^j})
+ \le D_j(1+4\alpha^j)+6\sqrt2\sqrt{\alpha^j D_j},
+ \qquad D_j=1-(1-D)^j\le jD.
+\tag{2}
+\]
+If $v\in[1/64,1/8]$ and $0\le D_j\le10^{-5}$, divide (1) by $v$: the left is $>1/4$, the right is at most $68D_j+72\sqrt{D_j}<1/4$ (use $\sqrt{D_j}<1/316$). Thus that interval is excluded. If $v<1/64$, (1) gives $3v/4\le(17/16)D_j+9\sqrt{vD_j}$, which forces $v\le160D_j$ (divide by $v$ and use $\sqrt{160}>25/2$). This gives the small branch for $j=1$. If $1/8<\alpha<1$, take the first $j$ with $\alpha^j\le1/8$, so $\alpha^j>1/64$. The excluded interval forces $jD>10^{-5}$, whereas $j\le1+\log(8)/(1-\alpha)<1+(5/2)/(1-\alpha)$. Since $D\le10^{-5}/2$, this implies $1-\alpha<500000D$. The cases $D=0$ or $\alpha=1$ follow directly from (2). 
+\end{proof}
+
+\begin{theorem}[Approximate two-site classification]\label{pair}
+Let $N$ be even, $x$ unit, $\Delta=1-|T_N(x,x,x)|^2\le10^{-7}$. Every pair marginal of $x$ satisfies one of
+\[
+ \|\rho_{ab}-I_9/9\|_1\le40\sqrt\Delta,
+ \qquad
+ \max_{B\ \mathrm{Bell}}\langle B,\rho_{ab}B\rangle\ge1-10^6\Delta.
+\tag{3}
+\]
+The second alternative defines a matching of the sites, and the alternatives are disjoint.
+\end{theorem}
+\begin{proof}
+At either chosen reference site flatten the Schmidt coefficients $b_i$ of $x$ while keeping its Schmidt vectors. The resulting normalized $x'$ is a reference encoding with odd alternating value $r$, satisfying $r^2\ge1-\Delta$ and $|\langle x,x'\rangle|^2\ge1-\Delta$: indeed the diagonal value factor is $\sqrt{27\prod b_i^2}\,r$, and the squared overlap $(\sum b_i)^2/3$ is at least $(27\prod b_i^2)^{1/3}$. For $x'$, the output site's marginal also has fidelity with $I_3/3$ at least $1-D$ by the same Schmidt estimate, so its trace distance to $I_3/3$ is at most $2\sqrt D$. Lemma~\ref{comp} applies. In the small branch,
+$\|\rho'_{ab}-I_9/9\|_1\le\|H\|_F+2\sqrt D\le(\sqrt{1280}+2)\sqrt D$; restoring $x$ costs at most $2\sqrt\Delta$. 
+In the large branch the pair state's purity is at least $(1+8\alpha)/9$, and its largest eigenvalue $\lambda$ is at least that purity, so $1-\lambda\le(8/9)500000D$. A top eigenvector $\phi$ has reduced state $\phi_A\preceq I/(3\lambda)$ because the reference marginal is flat. Its maximum Bell overlap squared is $(\Tr\sqrt{\phi_A})^2/3\ge\lambda$ (each eigenvalue is at most $1/(3\lambda)$). Thus some Bell expectation in $\rho'_{ab}$ is at least $\lambda^2$. For its lifted projector $P$, decomposition along $x'$ shows $\|(I-P)x\|\le\sqrt\Delta+\sqrt{1-\lambda^2}<1000\sqrt\Delta$ when $\Delta>0$. This proves the large branch, including zero deficit by equality. It gives expectation at least $9/10$ at the stated radius, incompatible with the small branch; the latter has largest eigenvalue below $1/2$. For overlapping Bell projectors $P_{ab}$, $P_{ac}$, the product norm is $1/3$ (contracting the common maximally entangled wire), hence $\|P_{ab}+P_{ac}\|=4/3$. Two expectations at least $9/10$ cannot coexist, proving the matching statement.
+\end{proof}
+
+\section{Ruling out the all-small branch uniformly}
+The preceding dichotomy by itself does not show that there is a large pair: the number of copies is unbounded. The following compactness argument resolves that issue without compactifying the whole growing Hilbert space.
+\begin{theorem}[Copy-uniform existence of a Bell-like pair]\label{entrypair}
+There is a number $\varepsilon_*>0$, independent of even $N\ge2$, such that any unit $x$ with $|T_N(x,x,x)|>1-\varepsilon_*$ has at least one pair marginal with largest eigenvalue $>1/2$.
+\end{theorem}
+\begin{proof}
+Suppose not. For a sequence of thresholds $s_l\uparrow1$ choose the \emph{least} even copy number $N_l$ admitting a unit vector of diagonal value at least $s_l$ with every pair eigenvalue at most $1/2$. Necessarily $N_l\ge4$. Maximize the diagonal modulus under these closed pair constraints on this fixed finite-dimensional sphere, obtaining $x_l$ of value $r_l\ge s_l$. For large $l$, (3) implies that all pairs are in the small branch and their largest eigenvalues are strictly below $1/2$. Thus $x_l$ is an unconstrained local maximum, in particular stationary. At a nonzero stationary diagonal vector, the Schmidt coefficients across any single site are exactly flat by varying the positive coefficients in their product formula. Varying the resulting orthonormal triple in directions perpendicular to its span, including imaginary multiples, gives the exact calibration identity $T_{N_l-1}(u_i,u_j,\cdot)=r_l\sum_k\epsilon_{ijk}\langle u_k,\cdot\rangle$ after phases. It is stationarity, not global optimality, that supplies this identity. Thus the original exact calibrated cubic holds with coefficient $r_l$.
+
+Separate two fixed sites, writing $x_l=\frac13\sum_{ia}|ia\rangle W_l(E_{ia})$, where $W_l=\sqrt3 L_l$ in the calibration notation. Both marginals are flat; their pair is small, so $W_l^*W_l\to I_9$, $v_l\to0$. Put $p_l(U)=T_{N_l-2}(W_l(U/\sqrt3)^3)$ and $X_l(U)=\|W_l(U/\sqrt3)\|^2=1+Y_l(U)$. The superscript $3$ denotes diagonal evaluation. The exact calibration gives $p_l=r_l(1+2Y_l)+q_l$, with $q_l$ orthogonal to $1,Y_l$. As $v_l\le1/4$ eventually,
+\[
+ r_l^2(1+4v_l)\le\EE|p_l|^2,\qquad
+ \EE X_l^3\le1+3v_l+2v_l^{3/2}\le1+4v_l.
+\]
+Consequently at least one normalized child $W_l(U/\sqrt3)/\sqrt{X_l(U)}$ has diagonal value at least $r_l$. Moreover \emph{every} normalized child converges in value to one, uniformly in $U$. Indeed $Y_l\to0$ uniformly by its fixed $9\times9$ matrix bound and $\|q_l\|_2^2\le(1-r_l^2)(1+4v_l)\to0$. The residual $q_l$ is in the fixed matrix-coefficient space of $\operatorname{Sym}^3\C^3$ (dimension 10 representation), where $\|q_l\|_\infty\le10\|q_l\|_2$ by Schur orthogonality. Thus $p_l\to1$, $X_l\to1$ uniformly.
+
+By minimality of $N_l$, the best child has a pair of remaining sites with largest eigenvalue $>1/2$. Relabel this pair as sites $c,d$. By (3), every normalized child has each pair eigenvalue either below $1/2$ or above it with a uniform gap for all large $l$. Continuity and connectedness of $SU(3)$ imply that the chosen pair $c,d$ is large for \emph{every} $U$, with Bell fidelity tending uniformly to one.
+
+Compress the remaining Hilbert space after these four sites to the span of the rest coefficients of the nine columns of $W_l$ across the chosen $9$-dimensional pair. It has dimension at most $81$. Isometrically embed it into $\C^{81}$, so each $W_l$ is now a map $M_3(\C)\to\C^9\otimes\C^{81}$. Restrict $T_{N_l-4}$ to the same subspace (extend to $\C^{81}$ by orthogonal projection). Its norm is at most one. Along a subsequence both the maps and these trilinear forms converge, by finite-dimensional compactness. Write $W$ for the limit isometry. Then $W(U/\sqrt3)$ is a product vector across $cd$ versus rest, with a Bell factor on $cd$, for every $U\in SU(3)$. The flattening minors are homogeneous quadratics in the entries of $U$; vanishing on $SU(3)$ implies vanishing on all matrices by Zariski density in $SL_3(\C)$ and homogeneity. The linear product-subspace lemma from \cite{rigid} implies that the image of $W$ has one of the two factors fixed.
+
+If the $cd$ factor is fixed, it is a Bell vector. Then the limiting four-site-plus-rest state $\frac13\sum|ia\rangle W(E_{ia})$ has a pure Bell marginal on $cd$, violating its inherited eigenvalue bound $1/2$. Otherwise the rest factor $w$ is fixed and $W(M)=A_0(M)\otimes w$ with $A_0$ a surjective isometry of $M_3(\C)$ to the pair. By the uniform convergence $p_l(U)\to1$ and tensor factorization of the normalized forms, the limiting rest trilinear coefficient $z$ at $w$ has $|z|\le1$ and $z\,3\sqrt3\det A_0(U/\sqrt3)=1$ on $SU(3)$. Both moduli must equal one. Hence $\det A_0(M)=z^{-1}\det M$ for every matrix. The classical determinant-preserver theorem \cite{mm}, as in \cite{rigid}, yields $A_0(M)=PMQ$ or $PM^{\mathsf T}Q$, with $P,Q$ rescalable to unitaries. The limiting four-site state is then two crossed Bell pairs, again violating the inherited pair bound. This contradiction proves the assertion. The fixed-dimensional compression is essential: compactness at each fixed tensor length alone would not prove uniformity.
+\end{proof}
+
+\section{No spurious stationary maxima near the optimum}
+\begin{lemma}[Exact factorization at a near-top stationary vector]\label{stationary}
+Let $x$ be a stationary unit diagonal vector of $T_N$ with $r=|T_N(x,x,x)|$ and $\Delta=1-r^2\le10^{-12}$. If one pair has largest eigenvalue $>1/2$, then $x$ factors exactly as a Bell vector on that pair times a unit vector on the rest.
+\end{lemma}
+\begin{proof}
+Choose the Bell vector $B$ maximizing the expectation of its projector on that pair, and write $x=a B\otimes y+v$, $a=\sqrt{1-\kappa}$, with $v\perp B\otimes H_{\rm rest}$ and $\kappa=\|v\|^2\le10^6\Delta\le10^{-6}$ by (3). Choose phases and local bases so that $T_N(x^3)=r$, $B=I/\sqrt3$ and $T_2(B^3)=1$; any harmless unit phase is moved into the normalized rest form $T'$. Decompose $v=v_0\otimes y+v_1$ with $v_0\perp B$, $v_1$ in the complementary rest subspace. By first variation of the Bell expectation on that pair, $v_0$ is Hermitian trace-free in these matrix coordinates: the real tangent of the Bell orbit is the anti-Hermitian subspace, and the phase tangent is already removed.
+Write $s=T'(y^3)$. The contraction of $T_2$ against $B$ vanishes between $B$ and $B^\perp$, and on $B^\perp$ it is $-\Tr(XZ)/2$, with norm $1/2$. In particular $T_2(B,v_0,v_0)=-\|v_0\|^2/2$ is real. Expanding $r$ and dropping its vanishing linear term gives
+$\Re s\ge r-3\kappa/2-\kappa^{3/2}\ge1-\Delta-2\kappa>0$.
+Let $u=\sqrt{1-|s|^2}\le\sqrt{2\Delta+4\kappa}$.
+Lemma~\ref{col}, applied to $T'(y,z,w)$ with $z\perp y$, bounds its contraction restricted to $y^\perp$ by $199/200$. Its mixed block between $y$ and $y^\perp$ has norm at most $u$, since $T'(y,y,\cdot)$ has norm at most one and value $s$ at $y$. Tensoring the pair contraction with the rest contraction therefore gives
+\[
+ 2\Re T_N(B\otimes y,v,v)
+ \le-\Re(s)\|v_0\|^2+(199/200)\|v_1\|^2
+       +2u\|v_0\|\|v_1\|
+ \le(199/200+u)\kappa .
+\]
+The formula is valid also for $N=2$ (the $v_1$ space is zero). Stationarity yields $T_N(x,x,v)=r\langle x,v\rangle=r\kappa$, so if $\kappa>0$, expansion and the norm-one cubic remainder give
+\[
+ r\le a(199/200+u)+\sqrt\kappa\le199/200+u+\sqrt\kappa.
+\]
+But $u<21/10000$, $\sqrt\kappa\le1/1000$, and the right side is below $999/1000<r$ at the stated radius. Thus $\kappa=0$.
+\end{proof}
+
+\begin{theorem}[Uniform global diagonal stability]\label{global}
+There exists an absolute $e_0>0$ such that, for every even length and every unit $x$ with $1-|T_N(x^3)|<e_0$, one has
+\[
+  d_N(x)\le\frac{32}{15}\bigl(1-|T_N(x^3)|\bigr).
+\tag{4}
+\]
+In particular there is an absolute finite $C$ such that $d_N(x)\le C(1-|T_N(x^3)|)$ for every unit $x$ at every even length.
+\end{theorem}
+\begin{proof}
+Choose $e_0<\min(\varepsilon_*,10^{-12}/2,15/512)$. Every stationary vector in the open diagonal superlevel $|T_N|>1-e_0$ has a large pair by Theorem~\ref{entrypair}. Lemma~\ref{stationary} factors it exactly; variation in the remaining normalized factor proves that factor is stationary at the same diagonal value. Induction (with $T_0$ as scalar multiplication) proves that every such stationary vector is a Bell product.
+
+Fix any vector in that open superlevel. Its connected component on the unit sphere is open and path connected; the maximum of the modulus on its compact closure is attained within the component itself, because it exceeds the threshold and components are relatively closed. This point is a local maximum on the sphere, hence a Bell product. If a path to the given vector reached infidelity $1/16$, by continuity the first such point would satisfy the local bound from \cite{local}, so its value would be at most $1-15/512$, contradicting the superlevel. Therefore the given vector has $d_N(x)<1/16$ and the local result proves (4). Outside the superlevel, $d_N(x)\le1\le (1-|T_N|)/e_0$. Neither compactness of a fixed sphere alone nor a sum of errors over all sites is being used to obtain a uniform threshold.
+\end{proof}
+
+\section{Global entry for triples and for mixed channel inputs}
+\begin{corollary}\label{triples}
+For sufficiently small deficit $e=1-|T_N(x_1,x_2,x_3)|$, with the threshold independent of the even length, a single Bell product $B$ satisfies
+$\sum_i(1-|\langle B,x_i\rangle|^2)\le10e$.
+For odd length, at a copy-uniform sufficiently small deficit $e$, there is one unpaired site, an orthonormal basis $v_i$ on it and a common Bell product $B$ on the other sites with
+$\sum_i\|x_i-v_i\otimes B\|^2\le50e$.
+\end{corollary}
+\begin{proof}
+In the even case Lemma~\ref{col} implies diagonal near-optimality at $x_1$ with deficit at most $860e$ and squared phase-aligned distances at most $400e$ to the other arguments. By (4), a common Bell product has each overlap tending to one uniformly as $e\to0$. Thus the product of squared overlaps exceeds $8/9$ for all sufficiently small $e$ independent of length. The uniform local triple estimate of \cite{local} applies, giving the assertion with a maximizing Bell product. In the odd case the Gram determinant bound and polar orthogonalization from \cite{local} give an orthonormal triple with total squared error $\le12e$ and at least the original alternating value. Its flat reference encoding has even diagonal value at least $1-e$. By (4) it lies in the required Bell neighborhood. The odd-triple estimate of \cite{local}, now with that neighborhood hypothesis proved uniformly, gives $50e$.
+\end{proof}
+
+For a Werner--Holevo input $\rho$, let $\eta=1-\|\Phi_{\rm WH}^{\otimes N}(\rho)\|_\infty/q_N$ where $q_N=t_N^2/2^N$. Pick a conjugated output tester $y$ attaining the output norm. For any pure decomposition $\rho=\sum_i w_i|x_i\rangle\langle x_i|$, put $f_i=\max_z |T_N(x_i,y,z)|^2$ and $e_i=1-\sqrt{f_i}$. The Choi isometry and the reality of the determinant tensor give exactly $\sum_i w_i f_i=1-\eta$; in particular $\sum_i w_i e_i\le\eta$.
+
+\begin{corollary}[Global even mixed-input entry]\label{mixed}
+There is an absolute positive threshold for $\eta$ such that for all even lengths and arbitrary density matrices $\rho$,
+\[
+  \frac{127}{256}d_N(\rho)\le\eta\le d_N(\rho)
+\]
+whenever $\eta$ is below that threshold. No near-optimizer decomposition is assumed.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{col} gives $1-|\langle x_i,y\rangle|^2\le400e_i$ even when the bound is trivial. Thus $1-\langle y,\rho y\rangle\le400\eta$. Some $i$ has $e_i\le\eta$, so the diagonal deficit of $y$ is at most $860\eta$. Applying (4) to $y$, choose a Bell product $B$ with infidelity at most $(32/15)860\eta$. For square roots of projection failure probabilities the triangle bound, followed by weighted Minkowski, gives
+\[
+ \sqrt{1-\langle B,\rho B\rangle}
+ \le\sqrt{1-\langle y,\rho y\rangle}+\sqrt{1-|\langle y,B\rangle|^2}
+ \le63\sqrt\eta .
+\]
+Therefore $d_N(\rho)\le3969\eta$ (with equality cases interpreted by continuity), uniformly; for sufficiently small $\eta$ this is at most $1/4096$. The mixed-input bound from \cite{local} now gives the stated stronger coefficient. Equivalently, near extremal output forces near purity of the input as well as near Bell-product structure. 
+\end{proof}
+
+\begin{corollary}[Global odd mixed-input entry]\label{oddmixed}
+There is an absolute finite constant $C_o$ and an absolute positive threshold for $\eta$, such that for odd length any such input $\rho$ has trace distance at most $2\sqrt{C_o\eta}$ from a maximizing input supported on a common Bell product times a local two-dimensional subspace.
+\end{corollary}
+\begin{proof}
+Choose a pure component with $e_i\le\eta$. By Corollary~\ref{triples}, the fixed tester $y$ is within squared distance $50\eta$ of $v\otimes B$ for a partial matching and local unit vector $v$. Choose a universal $\tau>0$ smaller than the odd-triple entry threshold and $10^{-3}$. For any good component $e_i\le\tau$ its triple gives approximants $u_i\otimes B_i$ to $x_i$ and $v_i\otimes B_i$ to $y$, with squared errors at most $50e_i$ and $u_i\perp v_i$. Assume $\eta\le\tau$. Distinct partial matchings have overlap in modulus at most $1/3$: a pair in one matching absent from the other has maximally mixed independent marginals, or one independent pure marginal and one maximally mixed marginal, so its Bell expectation is $1/9$. If there are no pairs (length one), the matching is unique. Since
+$d_i:=\|v_i\otimes B_i-v\otimes B\|\le\sqrt{50}(\sqrt{e_i}+\sqrt\eta)$
+and $d_i^2\le200\tau<4/3$, the partial matchings coincide. The product overlap gives $1-|\langle B_i,B\rangle|^2\le d_i^2$ and $1-|\langle v_i,v\rangle|^2\le d_i^2$. Hence the squared projection failure of $u_i\otimes B_i$ onto $S=v^\perp\otimes B$ is at most $2d_i^2$. For $x_i$ the projection failure norm is at most $\sqrt{50e_i}+\sqrt2 d_i\le18\sqrt{e_i}+10\sqrt\eta$, so its squared failure is at most $648e_i+200\eta$. Bad components have total weight at most $\eta/\tau$. Therefore $1-\Tr(P_S\rho)\le(848+1/\tau)\eta=:C_o\eta$. Normalize the compression $P_S\rho P_S$, using a smaller threshold so its trace is positive. Projecting a purification and comparing its overlap with the original purification bounds the trace distance by $2\sqrt{C_o\eta}$. Such a state is an exact odd optimizer by the previously established mixed equality characterization \cite{all}. 
+\end{proof}
+
+\section{Separable-overlap robustness}
+Let $P=P_-^{\otimes N}$ and $\mathcal F_N$ be the maximizing separable face of $\Tr(P\sigma)$ on the grouped bipartition. For any separable $\sigma$ set $\eta=1-\Tr(P\sigma)/q_N$.
+\begin{corollary}
+There is an absolute $C_s<\infty$ such that $\inf_{\omega\in\mathcal F_N}\|\sigma-\omega\|_1\le2\sqrt{C_s\eta}$ at all lengths. For the independently twirled separable states this is also a bound on distance to the relative-entropy minimizer face; if $D(P/3^N\|\sigma)$ in bits is at most $-\log_2 q_N+\xi$, the independently twirled state has distance at most $2\sqrt{C_s(1-2^{-\xi})}$ from that face.
+\end{corollary}
+\begin{proof}
+Each pure product in a separable decomposition gives a trilinear test (one conjugated vector as appropriate) with squared value equal to its normalized overlap with $P$. For sufficiently high overlap, Corollary~\ref{triples} supplies an exact maximizing pure product having squared overlap loss at most a constant times its own deficit. Outside that regime the loss at most one is bounded by the deficit divided by the uniform threshold. Choose one such maximizing product for each term and average; pure-state trace distance and Cauchy--Schwarz give the claimed estimate. Twirling contracts trace norm and preserves the objective and separability. On its antisymmetric support the twirled state's relative entropy is exactly $-\log_2\Tr(P\sigma)$, and data processing bounds this above by the original relative entropy. Hence the bound in terms of $\xi$. This compares to the \emph{twirled} relative-entropy minimizer face, not to untwirled relative-entropy minimizers.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The main novelty is the copy-independent entrance theorem, by approximate channel composition, the minimal-length fixed-space limiting argument and factorization of stationary near-extremizers. An explicit universal value for $e_0$ in the compactness argument is not given. The constants in the conditional dichotomy and the local conclusions are explicit. The preceding exact norm/equality theorems and local Hessians remain prerequisites and are not newly proved in this manuscript. The companion exact verifier checks the algebraic contraction and rational constant inequalities, including nonunital affine removal, but cannot substitute for the stationarity and compactness arguments. Targeted literature searches found the preceding classical qualitative trilinear norm-attainment result and the original Werner--Holevo example, not this all-copy global stability conclusion. Novelty and internal proof review are provisional; no independent expert peer review, new Lean verification, new norm value or general local dimension is asserted. AI assistance was used in research, proof development and writing.
+\begin{thebibliography}{9}
+\bibitem{norm} X. Wang, Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm, \href{https://doi.org/10.5281/zenodo.25125987}{Zenodo 25125987} (2026), revised repository source.
+\bibitem{rigid} X. Wang, Complete Bell-pair rigidity, preceding supplement (2026).
+\bibitem{all} X. Wang, All channel optimizers and optimal separable face, preceding supplement (2026).
+\bibitem{local} X. Wang, Uniform local optimizer stability, preceding supplement (2027).
+\bibitem{cr} D. Carando and J. T. Rodr\'iguez, Symmetric multilinear forms on Hilbert spaces: Where do they attain their norm?, Linear Algebra Appl. 563 (2019), 178--192, \href{https://arxiv.org/abs/1810.09373}{arXiv:1810.09373}.
+\bibitem{mm} M. Marcus and B. N. Moyls, Linear transformations on algebras of matrices, Can. J. Math. 11 (1959), 61--66, \href{https://doi.org/10.4153/CJM-1959-008-0}{doi}.
+\bibitem{wh} R. F. Werner and A. S. Holevo, Counterexample to an additivity conjecture for output purity of quantum channels, J. Math. Phys. 43 (2002), 4353--4357, \href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\end{thebibliography}
+\end{document}

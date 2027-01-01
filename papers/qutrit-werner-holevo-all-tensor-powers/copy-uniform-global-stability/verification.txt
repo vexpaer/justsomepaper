@@ -1,0 +1,15 @@
+Bell mixed determinant 40
+Bell square determinant 40
+Choi purity 11
+HS basis 81
+calibration contraction 3240
+centered Gram adjoint norm 11
+composition without affine term 88
+nonunital sample 11
+normal Hermitian sign 40
+overlapping Bell projectors 2187
+rational constants 22
+scalar calibration 40
+trace preserving 11
+traceless channel 88
+TOTAL 5910

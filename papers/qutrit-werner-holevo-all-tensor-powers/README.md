@@ -38,6 +38,10 @@ An exact SU(3) moment calculation controls near-separable site marginals. Symmet
 
 [Supplement PDF](uniform-local-optimizer-stability/paper.pdf) · [Audit](uniform-local-optimizer-stability/AUDIT.md). Uniform local quantitative optimizer stability: exact diagonal and maximum-output normal Hessian spectra for every even copy count, pure-output ratio ≤(1−δ/4)^2 at δ≤1/256, arbitrary mixed-input deficit between δ/3 and δ at δ≤1/1024 (lower coefficient 127/256 at δ≤1/4096), local unrestricted triple/odd reference-encoding estimates and exact matching separation. 8,402 exact eigenspace and contraction comparisons, 23 rational endpoints and 1,069 matching overlaps. No copy-uniform global neighborhood entry, new norm, Lean or expert review. Provisional O/92 retained.
 
+## January 1: copy-uniform global optimizer stability (new, not Lean-formalized)
+
+[Supplement PDF](copy-uniform-global-stability/paper.pdf) · [Audit](copy-uniform-global-stability/AUDIT.md). The formerly open copy-uniform entrance problem is resolved: approximate calibration and exact mean-preserving composition give a quantitative pair dichotomy; minimal-length compression to a fixed finite-dimensional limit excludes all-small near-maximizers, and near-top stationary vectors are exact Bell products. The global entrance threshold is positive and independent of length, but not explicitly numerical. Linear diagonal infidelity ≤(32/15) times the deficit in that regime; the previous even triple, odd triple and mixed-input local bounds now apply globally near the optimum. Odd mixed states are uniformly close to a common Bell product times a local two-dimensional support; separable overlap and independently twirled relative entropy are also robust. 5,910 exact auxiliary checks. No new norm, higher-dimensional claim, Lean or external peer review. O/93 provisional (23/24/18/15/8/5), parent only.
+
 ## Zenodo archive
 
 - Version 1.0.0: [10.5281/zenodo.25125987](https://doi.org/10.5281/zenodo.25125987) — Mathematical manuscript and exact replay (the later Lean release is separate).

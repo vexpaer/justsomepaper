@@ -1,0 +1,4 @@
+13 129 {'ord': 8640, 'greedy1': 46, 'greedy2': 58, 'split': 626, 'absent': 381} residual 38
+all residuals closed by {'three seven-variable jets': 19, 'tangent perturbation (four jets)': 13, 'two-link isolate case (five jets)': 3, 'graph rank two, no bipartite component': 3}
+13 128 {'ord': 8450, 'greedy1': 52, 'greedy2': 63, 'split': 687, 'absent': 389} residual 42
+all residuals closed by {'color-capacity contradiction': 28, 'tangent perturbation (four jets)': 14}

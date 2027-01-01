@@ -97,17 +97,14 @@ theorem frobNormSq_eq_zero_iff {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
 `|tr(Aᴴ B)|^2 ≤ ‖A‖_F^2 · ‖B‖_F^2`. -/
 theorem hilbert_schmidt_cauchy_schwarz {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
     Complex.normSq (Matrix.trace (Aᴴ * B)) ≤ frobNormSq A * frobNormSq B := by
-  have htr : Matrix.trace (Aᴴ * B) = ∑ p : n × n, star (A p.1 p.2) * B p.1 p.2 := by
+  have h := complex_finset_cauchy_schwarz (Finset.univ ×ˢ Finset.univ : Finset (n × n))
+    (fun p => A p.1 p.2) (fun p => B p.1 p.2)
+  rw [Finset.sum_product, Finset.sum_product, Finset.sum_product] at h
+  have htr : Matrix.trace (Aᴴ * B) = ∑ i : n, ∑ j : n, star (A i j) * B i j := by
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply]
-    rw [Finset.sum_comm, Fintype.sum_prod_type]
-  have hA : frobNormSq A = ∑ p : n × n, Complex.normSq (A p.1 p.2) := by
-    unfold frobNormSq
-    rw [Fintype.sum_prod_type]
-  have hB : frobNormSq B = ∑ p : n × n, Complex.normSq (B p.1 p.2) := by
-    unfold frobNormSq
-    rw [Fintype.sum_prod_type]
-  rw [htr, hA, hB]
-  exact complex_finset_cauchy_schwarz Finset.univ (fun p => A p.1 p.2) (fun p => B p.1 p.2)
+    exact Finset.sum_comm
+  rw [htr]
+  exact h
 
 /-- Spectral pinching operator `𝒫_P(V) = ∑_a P_a V P_a` (Lemma 1, Section 2). -/
 def pinch {n α : Type*} [Fintype n] [DecidableEq n] [Fintype α]
@@ -121,7 +118,7 @@ private lemma mul_spectral_proj_left {n α : Type*} [Fintype n] [DecidableEq n]
     (hP_orth : ∀ a b, P a * P b = if a = b then P a else 0) (a : α) :
     P a * X = lam a • P a := by
   rw [hX, Matrix.mul_sum]
-  simp [Matrix.mul_smul, hP_orth]
+  simp [hP_orth]
 
 private lemma mul_spectral_proj_right {n α : Type*} [Fintype n] [DecidableEq n]
     [Fintype α] [DecidableEq α]
@@ -130,7 +127,7 @@ private lemma mul_spectral_proj_right {n α : Type*} [Fintype n] [DecidableEq n]
     (hP_orth : ∀ a b, P a * P b = if a = b then P a else 0) (a : α) :
     X * P a = lam a • P a := by
   rw [hX, Matrix.sum_mul]
-  simp [Matrix.smul_mul, hP_orth]
+  simp [hP_orth]
 
 /-- The spectral pinching `𝒫_X(V)` commutes identically with `X` (Lemma 1). -/
 theorem pinch_comm_eq_zero {n α : Type*} [Fintype n] [DecidableEq n]
@@ -195,15 +192,17 @@ theorem sub_pinch_eq_offdiag_comm_sum {n α : Type*} [Fintype n] [DecidableEq n]
     intro a b
     by_cases hab : a = b
     · simp [hab]
-    · simp only [if_neg hab]
+    · simp only [hab, ↓reduceIte]
       have hcomm : P a * (X * V - V * X) * P b = (lam a - lam b) • (P a * V * P b) := by
-        rw [Matrix.mul_sub, Matrix.sub_mul,
-          ← Matrix.mul_assoc (P a) X V, mul_spectral_proj_left X lam P hX hP_orth a,
-          Matrix.smul_mul, Matrix.smul_mul,
-          Matrix.mul_assoc (P a * V) X (P b),
-          Matrix.mul_assoc (P a) V (X * P b),
-          mul_spectral_proj_right X lam P hX hP_orth b,
-          Matrix.mul_smul, Matrix.mul_smul, ← Matrix.mul_assoc, sub_smul]
+        calc P a * (X * V - V * X) * P b
+            = (P a * X) * V * P b - P a * V * (X * P b) := by
+                rw [Matrix.mul_sub, Matrix.sub_mul]
+                simp only [Matrix.mul_assoc]
+          _ = (lam a • P a) * V * P b - P a * V * (lam b • P b) := by
+                rw [mul_spectral_proj_left X lam P hX hP_orth a,
+                    mul_spectral_proj_right X lam P hX hP_orth b]
+          _ = (lam a - lam b) • (P a * V * P b) := by
+                rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, sub_smul]
       rw [hcomm, smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr (hlam a b hab)), one_smul]
   have hrhs :
       (∑ a : α, ∑ b : α,
@@ -215,10 +214,9 @@ theorem sub_pinch_eq_offdiag_comm_sum {n α : Type*} [Fintype n] [DecidableEq n]
   have hV : V = ∑ a : α, ∑ b : α, P a * V * P b := by
     calc V = (1 : Matrix n n ℂ) * V * (1 : Matrix n n ℂ) := by rw [Matrix.one_mul, Matrix.mul_one]
       _ = (∑ a : α, P a) * V * (∑ b : α, P b) := by rw [hP_sum]
-      _ = ∑ a : α, ∑ b : α, P a * V * P b := by
-            rw [Matrix.sum_mul]
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [Matrix.mul_sum]
+      _ = ∑ a : α, (P a * V) * (∑ b : α, P b) := by rw [Matrix.sum_mul, Matrix.sum_mul]
+      _ = ∑ a : α, ∑ b : α, P a * V * P b :=
+            Finset.sum_congr rfl fun a _ => Matrix.mul_sum (P a * V) Finset.univ P
   have hsplit :
       (∑ a : α, ∑ b : α, P a * V * P b) =
         pinch P V + ∑ a : α, ∑ b : α, if a = b then (0 : Matrix n n ℂ) else P a * V * P b := by
@@ -230,7 +228,8 @@ theorem sub_pinch_eq_offdiag_comm_sum {n α : Type*} [Fintype n] [DecidableEq n]
     conv_rhs => rw [hdiag, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun b _ => ?_
     by_cases hab : a = b <;> simp [hab]
-  rw [hV, hsplit, add_sub_cancel_left]
+  conv_lhs => arg 1; rw [hV, hsplit]
+  rw [add_sub_cancel_left]
 
 /-- Exact symmetrization error identity for spectral projection triples (Lemma 1, Section 2):
 `tr(P Q R) - tr(P Q R Q) = tr((I - Q) P Q R (I - Q))`. -/
@@ -266,11 +265,13 @@ theorem trace_proj_triple_error_two_commutators {n : Type*} [Fintype n] [Decidab
     have h0 : Q * (1 - Q) = 0 := by
       rw [Matrix.mul_sub, Matrix.mul_one, hQ, sub_self]
     rw [Matrix.sub_mul, Matrix.mul_assoc R Q (1 - Q), h0, Matrix.mul_zero, sub_zero]
-  rw [hleft, hright, trace_proj_triple_sub_symm P Q R hQ]
-  congr 1
-  calc (1 - Q) * P * Q * R * (1 - Q)
-      = (1 - Q) * P * (Q * Q) * R * (1 - Q) := by rw [hQ]
-    _ = ((1 - Q) * P * Q) * (Q * R * (1 - Q)) := by simp only [Matrix.mul_assoc]
+  have hmat : ((1 - Q) * (P * Q - Q * P)) * ((Q * R - R * Q) * (1 - Q)) =
+      (1 - Q) * P * Q * R * (1 - Q) := by
+    rw [hleft, hright]
+    calc ((1 - Q) * P * Q) * (Q * R * (1 - Q))
+        = (1 - Q) * P * (Q * Q) * R * (1 - Q) := by simp only [Matrix.mul_assoc]
+      _ = (1 - Q) * P * Q * R * (1 - Q) := by rw [hQ]
+  rw [hmat, trace_proj_triple_sub_symm P Q R hQ]
 
 /-- Nonnegativity of each symmetrized spectral weight `Re(tr(P Q R Q P)) ≥ 0` (Lemma 1). -/
 theorem spectral_weight_nonneg {n : Type*} [Fintype n] [DecidableEq n]
@@ -285,6 +286,14 @@ theorem spectral_weight_nonneg {n : Type*} [Fintype n] [DecidableEq n]
   rw [hsq, frobNormSq_eq_re_trace]
   exact frobNormSq_nonneg (R * Q * P)
 
+private lemma trace_finset_sum {n ι : Type*} [Fintype n] (s : Finset ι) (f : ι → Matrix n n ℂ) :
+    ∑ i ∈ s, Matrix.trace (f i) = Matrix.trace (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, Matrix.trace_add, ih]
+
 /-- Normalization of the symmetrized spectral weights:
 `∑_{a,b,c} tr(P_a Q_b R_c Q_b P_a) = card n` (so normalized weights `p_{abc}` sum to `1`). -/
 theorem spectral_weights_sum {n α β γ : Type*} [Fintype n] [DecidableEq n]
@@ -298,7 +307,7 @@ theorem spectral_weights_sum {n α β γ : Type*} [Fintype n] [DecidableEq n]
       ∑ c : γ, Matrix.trace (P a * Q b * R c * Q b * P a) =
         Matrix.trace (P a * Q b * P a) := by
     intro a b
-    rw [← map_sum]
+    rw [trace_finset_sum]
     have hmat :
         ∑ c : γ, P a * Q b * R c * Q b * P a = P a * Q b * P a := by
       calc ∑ c : γ, P a * Q b * R c * Q b * P a
@@ -315,7 +324,7 @@ theorem spectral_weights_sum {n α β γ : Type*} [Fintype n] [DecidableEq n]
   have hQ : ∀ a,
       ∑ b : β, Matrix.trace (P a * Q b * P a) = Matrix.trace (P a) := by
     intro a
-    rw [← map_sum]
+    rw [trace_finset_sum]
     have hmat : ∑ b : β, P a * Q b * P a = P a := by
       rw [← Matrix.sum_mul, ← Matrix.mul_sum, hQ_sum, Matrix.mul_one, hP_idem a]
     rw [hmat]
@@ -324,7 +333,7 @@ theorem spectral_weights_sum {n α β γ : Type*} [Fintype n] [DecidableEq n]
           Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => hR a b
     _ = ∑ a : α, Matrix.trace (P a) :=
           Finset.sum_congr rfl fun a _ => hQ a
-    _ = Matrix.trace (∑ a : α, P a) := by rw [← map_sum]
+    _ = Matrix.trace (∑ a : α, P a) := trace_finset_sum Finset.univ P
     _ = Matrix.trace (1 : Matrix n n ℂ) := by rw [hP_sum]
     _ = (Fintype.card n : ℂ) := by simp [Matrix.trace]
 
@@ -346,7 +355,7 @@ theorem spectral_sum_S0_commutator_identity {n : Type*} [Fintype n] [DecidableEq
         _ = P * (lam₂ • Q) * R := by rw [h2]
         _ = lam₂ • (P * Q * R) := by rw [Matrix.mul_smul, Matrix.smul_mul]
     rw [Matrix.sub_mul, Matrix.sub_mul, sub_sub_eq_add_sub,
-      ← Matrix.mul_assoc, ← Matrix.mul_assoc, sub_self, zero_add, hpy]
+      ← Matrix.mul_assoc, ← Matrix.mul_assoc, add_sub_cancel_left, hpy]
   have ht3 : Y₃ * (P * Q * R) - (Y₃ * P - P * Y₃) * Q * R - P * (Y₃ * Q - Q * Y₃) * R =
       lam₃ • (P * Q * R) := by
     have hpq : P * Q * Y₃ * R = lam₃ • (P * Q * R) := by

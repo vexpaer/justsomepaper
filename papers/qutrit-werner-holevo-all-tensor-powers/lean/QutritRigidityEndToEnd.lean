@@ -43,6 +43,7 @@ theorem odd_norming_siteVariance_gap (m : ℕ) (x y z : QWord (2 * m + 1) → �
   have hratio : tSq (2 * m + 1) / tSq (2 * m) = 1 := by
     rw [heven, hodd]
     exact div_self (by positivity)
+  change (tSq (2 * m + 1) / tSq (2 * m)) * (1 + 4 * v) ≤ 1 + 3 * v + 2 * v * Real.sqrt v at hgate
   rw [hratio, one_mul] at hgate
   have hv : 0 ≤ v := by
     dsimp only [v]

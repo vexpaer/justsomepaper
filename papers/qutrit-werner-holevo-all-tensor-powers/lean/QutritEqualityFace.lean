@@ -30,109 +30,21 @@ open QutritWernerHolevo.Entropy.MatrixBridge
 
 /-! ### 1. Exact two-site Bell-pair output formula `(Φ ⊗ Φ)(Q) = I_9/12 + Qᵀ/4` -/
 
+private lemma two_copy_kernel_bell_sum_int (x0 x1 y0 y1 : Fin 3) :
+    ∑ i : Fin 3, ∑ j : Fin 3,
+      oneCopyKernel x0 i y0 j * oneCopyKernel x1 i y1 j =
+      (if x0 = y0 ∧ x1 = y1 then (1 : ℤ) else 0) +
+      (if y0 = y1 ∧ x0 = x1 then (1 : ℤ) else 0) := by
+  decide
+
 private lemma two_copy_kernel_bell_sum (x0 x1 y0 y1 : Fin 3) :
     ∑ i : Fin 3, ∑ j : Fin 3,
       (oneCopyKernel x0 i y0 j : ℂ) * (oneCopyKernel x1 i y1 j : ℂ) =
       (if x0 = y0 ∧ x1 = y1 then (1 : ℂ) else 0) +
       (if y0 = y1 ∧ x0 = x1 then (1 : ℂ) else 0) := by
-  have h1 :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (if x0 = y0 ∧ i = j then (1 : ℂ) else 0) * (if x1 = y1 ∧ i = j then (1 : ℂ) else 0) =
-      if x0 = y0 ∧ x1 = y1 then (3 : ℂ) else 0 := by
-    by_cases h : x0 = y0 ∧ x1 = y1
-    · rcases h with ⟨h0, h1⟩
-      subst h0; subst h1
-      simp [Fin.sum_univ_three]
-    · rw [if_neg h]
-      apply Finset.sum_eq_zero; intro i _
-      apply Finset.sum_eq_zero; intro j _
-      by_cases h0 : x0 = y0
-      · have h1' : x1 ≠ y1 := fun h1 => h ⟨h0, h1⟩
-        simp [h1']
-      · simp [h0]
-  have h2 :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (if x0 = y0 ∧ i = j then (1 : ℂ) else 0) * (if y1 = i ∧ j = x1 then (1 : ℂ) else 0) =
-      if x0 = y0 ∧ x1 = y1 then (1 : ℂ) else 0 := by
-    calc
-      _ = ∑ i : Fin 3,
-          (if x0 = y0 ∧ i = x1 then (1 : ℂ) else 0) * (if y1 = i then (1 : ℂ) else 0) := by
-        apply Finset.sum_congr rfl; intro i _
-        rw [Finset.sum_eq_single x1]
-        · simp
-        · intro j _ hj; simp [hj]
-        · intro h; exact absurd (Finset.mem_univ x1) h
-      _ = (if x0 = y0 ∧ y1 = x1 then (1 : ℂ) else 0) := by
-        rw [Finset.sum_eq_single y1]
-        · simp
-        · intro i _ hi; simp [Ne.symm hi]
-        · intro h; exact absurd (Finset.mem_univ y1) h
-      _ = if x0 = y0 ∧ x1 = y1 then (1 : ℂ) else 0 := by
-        by_cases h : x0 = y0 ∧ x1 = y1
-        · rcases h with ⟨h0, h1⟩; simp [h0, h1]
-        · rw [if_neg h, if_neg]; intro ⟨h0, h1⟩; exact h ⟨h0, h1.symm⟩
-  have h3 :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (if y0 = i ∧ j = x0 then (1 : ℂ) else 0) * (if x1 = y1 ∧ i = j then (1 : ℂ) else 0) =
-      if x0 = y0 ∧ x1 = y1 then (1 : ℂ) else 0 := by
-    calc
-      _ = ∑ i : Fin 3,
-          (if y0 = i then (1 : ℂ) else 0) * (if x1 = y1 ∧ i = x0 then (1 : ℂ) else 0) := by
-        apply Finset.sum_congr rfl; intro i _
-        rw [Finset.sum_eq_single x0]
-        · simp
-        · intro j _ hj; simp [hj]
-        · intro h; exact absurd (Finset.mem_univ x0) h
-      _ = if x1 = y1 ∧ y0 = x0 then (1 : ℂ) else 0 := by
-        rw [Finset.sum_eq_single y0]
-        · simp
-        · intro i _ hi; simp [Ne.symm hi]
-        · intro h; exact absurd (Finset.mem_univ y0) h
-      _ = if x0 = y0 ∧ x1 = y1 then (1 : ℂ) else 0 := by
-        by_cases h : x0 = y0 ∧ x1 = y1
-        · rcases h with ⟨h0, h1⟩; simp [h0, h1]
-        · rw [if_neg h, if_neg]; intro ⟨h1, h0⟩; exact h ⟨h0.symm, h1⟩
-  have h4 :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (if y0 = i ∧ j = x0 then (1 : ℂ) else 0) * (if y1 = i ∧ j = x1 then (1 : ℂ) else 0) =
-      if y0 = y1 ∧ x0 = x1 then (1 : ℂ) else 0 := by
-    calc
-      _ = ∑ i : Fin 3,
-          (if y0 = i then (1 : ℂ) else 0) * (if y1 = i ∧ x0 = x1 then (1 : ℂ) else 0) := by
-        apply Finset.sum_congr rfl; intro i _
-        rw [Finset.sum_eq_single x0]
-        · simp
-        · intro j _ hj; simp [hj]
-        · intro h; exact absurd (Finset.mem_univ x0) h
-      _ = if y1 = y0 ∧ x0 = x1 then (1 : ℂ) else 0 := by
-        rw [Finset.sum_eq_single y0]
-        · simp
-        · intro i _ hi; simp [Ne.symm hi]
-        · intro h; exact absurd (Finset.mem_univ y0) h
-      _ = if y0 = y1 ∧ x0 = x1 then (1 : ℂ) else 0 := by
-        by_cases h : y0 = y1 ∧ x0 = x1
-        · rcases h with ⟨h0, h1⟩; simp [h0, h1]
-        · rw [if_neg h, if_neg]; intro ⟨h0, h1⟩; exact h ⟨h0.symm, h1⟩
-  have hexpand :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (oneCopyKernel x0 i y0 j : ℂ) * (oneCopyKernel x1 i y1 j : ℂ) =
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        (if x0 = y0 ∧ i = j then (1 : ℂ) else 0) * (if x1 = y1 ∧ i = j then (1 : ℂ) else 0)) -
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        (if x0 = y0 ∧ i = j then (1 : ℂ) else 0) * (if y1 = i ∧ j = x1 then (1 : ℂ) else 0)) -
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        (if y0 = i ∧ j = x0 then (1 : ℂ) else 0) * (if x1 = y1 ∧ i = j then (1 : ℂ) else 0)) +
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        (if y0 = i ∧ j = x0 then (1 : ℂ) else 0) * (if y1 = i ∧ j = x1 then (1 : ℂ) else 0)) := by
-    simp only [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl; intro i _
-    apply Finset.sum_congr rfl; intro j _
-    simp only [oneCopyKernel, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero]
-    ring
-  rw [hexpand, h1, h2, h3, h4]
-  by_cases h : x0 = y0 ∧ x1 = y1
-  · simp only [h, ite_true]; ring
-  · simp only [h, ite_false]; ring
+  have h := congrArg (Int.cast (R := ℂ)) (two_copy_kernel_bell_sum_int x0 x1 y0 y1)
+  simpa only [Int.cast_sum, Int.cast_mul, Int.cast_add, Int.cast_ite, Int.cast_one,
+    Int.cast_zero] using h
 
 /-- Exact matrix identity `(Φ ⊗ Φ)(|Ω⟩⟨Ω|) = (1/12) I_9 + (1/4) |Ω⟩⟨Ω|ᵀ`. -/
 theorem whChannel_two_bellPair :
@@ -205,7 +117,10 @@ theorem whChannel_two_bellPair :
   by_cases hac : a 0 = c 0 ∧ a 1 = c 1 <;>
     by_cases hc : c 0 = c 1 <;>
     by_cases ha : a 0 = a 1 <;>
-    simp [hac, hc, ha, hsq] <;> ring
+    simp only [hac, hc, ha, and_true, and_false, true_and, false_and,
+      ite_true, ite_false, mul_zero, zero_mul, add_zero, zero_add,
+      mul_one, one_mul, mul_assoc, hsq] <;>
+    norm_num
 
 /-- `bellPair` is an eigenvector of `whChannel 2 (pureInput bellPair)` with exact
     top eigenvalue `1/3` (matching `whOperatorMax 2 = 1/3`). -/

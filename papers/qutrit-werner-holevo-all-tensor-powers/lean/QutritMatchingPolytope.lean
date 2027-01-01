@@ -99,13 +99,10 @@ theorem matchingWeight_pos_iff {n : ℕ} (M : Matching n) (s : SignString n) :
         simp only [hfix, hlt, ite_false, ite_true] at hj
         exact ((pairSignProb_pos_iff _ _).mp hj).symm
       · have hgt : M.pair i < i := lt_of_le_of_ne (not_lt.mp hlt) hfix
-        have hfix' : M.pair (M.pair i) ≠ M.pair i := by
-          rw [M.invol i]; exact Ne.symm hfix
-        have hlt' : M.pair i < M.pair (M.pair i) := by
-          rw [M.invol i]; exact hgt
+        have hfix'' : i ≠ M.pair i := Ne.symm hfix
         have hj := hprod_pos (M.pair i)
         unfold siteFactor at hj
-        simp only [hfix', hlt', ite_false, ite_true, M.invol i] at hj
+        simp only [M.invol i, hfix'', hgt, ite_false, ite_true] at hj
         exact (pairSignProb_pos_iff _ _).mp hj
   · intro hconst
     apply Finset.prod_pos

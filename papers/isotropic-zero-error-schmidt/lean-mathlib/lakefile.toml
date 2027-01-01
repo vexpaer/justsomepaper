@@ -327,3 +327,27 @@ name = "HetSurfR2b"
 
 [[lean_lib]]
 name = "FourCopyHetSurfaces"
+
+[[lean_lib]]
+name = "FullHetBoxCore"
+
+[[lean_lib]]
+name = "FullHetBoxN5"
+
+[[lean_lib]]
+name = "FullHetBoxN6Data"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert0"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert1"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert2"
+
+[[lean_lib]]
+name = "FullHetBoxN6"
+
+[[lean_lib]]
+name = "ContinuousHetThresholds"

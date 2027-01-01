@@ -72,6 +72,10 @@ import ExactFiveSixN6
 import FourCopySharper
 import HetSurfCore
 import FourCopyHetSurfaces
+import FullHetBoxCore
+import FullHetBoxN5
+import FullHetBoxN6
+import ContinuousHetThresholds
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -712,3 +716,16 @@ import FourCopyHetSurfaces
 #print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm_het_surface_row1
 #print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm_het_surface_row2
 #print axioms IsotropicZeroErrorSchmidt.FourCopyHetSurfaces.thm1_rank_five_four_copy_heterogeneous_surfaces
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.scaledM_approx
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.hasProjMix_perm
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.hasProjMix_finset_sum
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.hasProjMix_surface_isSchmidtNumberLe_five
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.proj_point_hasProjMix
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.bTarget_eq_bTargetTree
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.bernstein_full_box_surface_isSchmidtNumberLe_five
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxCore.fullHetBox_theorem
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxN5.thm_full_het_box_n5
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxN6.thm_full_het_box_n6
+#print axioms IsotropicZeroErrorSchmidt.FullHetBoxN6.thm1_rank_five_full_heterogeneous_boxes
+#print axioms IsotropicZeroErrorSchmidt.ContinuousHetThresholds.thm1_continuous_het_curves
+#print axioms IsotropicZeroErrorSchmidt.ContinuousHetThresholds.thm2_continuous_het_cubes_and_four_copy

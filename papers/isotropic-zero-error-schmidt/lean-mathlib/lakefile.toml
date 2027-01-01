@@ -1,0 +1,353 @@
+name = "IsotropicMathlib"
+version = "0.1.0"
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge", "TerhalHorodeckiExact", "JointSpinFlipOverlap", "MonotoneTransportCost", "ParityConditionedRigidity", "CorrelatedDephasing", "BranchParityRigidity", "PrincipalAngleRigidity", "TransitionSectorRigidity", "TwoSidedResolventWitness", "SpinFlipSpectral", "SpinFlipPauliN", "SpinFlipThm1", "SpinFlipHypercube", "SpinFlipFaceReduction", "SpinFlipEnvelope", "SpinFlipRankClipping", "ShiftedSpinFlipThm1", "ShiftedSpinFlipCertificate", "CornerCompressionThm1", "CornerCompressionCertificate", "ParityCornerCore", "ParityCornerResidual", "ParityCornerThm1", "ParityCornerTree", "ParityCornerCertificate", "OrthogonalSectorsCore", "OrthogonalSectorsTree", "OrthogonalSectorsThm1", "OrthogonalSectorsCertificate", "SingleBitCoherenceCore", "SingleBitCoherenceCauchy", "SingleBitCoherenceDPP", "SingleBitCoherenceThm1", "SingleBitCoherenceFidelity", "PositiveSymmetryTransferCore", "PositiveSymmetryTransferPinching", "ReweightedSymmetryGapCore", "ReweightedSymmetryGapTree", "ReweightedSymmetryGapTransfer", "SingleSiteNonattainmentCore", "SingleSiteNonattainmentRank23", "SingleSiteNonattainmentTransfer", "GramFactorTwirlCore", "GramFactorCertCore", "GramFactorImproveN4", "GramFactorImproveN5Data", "GramFactorImproveN5", "GramFactorImproveN6X0", "GramFactorImproveN6X1", "GramFactorImproveN6Data", "GramFactorImproveN6V0", "GramFactorImproveN6V1", "GramFactorImproveN6V2", "GramFactorImproveN6V3", "GramFactorImproveN6", "JointSlackParityTree", "JointSlackParityTransfer", "JointSlackParitySimplex", "JointSlackParityCompression", "JointSlackParityRank14", "JointSlackParityRank23", "ExactFiveSixCore", "ExactFiveSixN5Data", "ExactFiveSixN5", "ExactFiveSixN6X0", "ExactFiveSixN6X1", "ExactFiveSixN6Data", "ExactFiveSixN6V0", "ExactFiveSixN6V1", "ExactFiveSixN6V2", "ExactFiveSixN6V3", "ExactFiveSixN6", "FourCopySharper", "HetSurfCore", "HetSurfData0", "HetSurfData1", "HetSurfData2", "HetSurfData3", "HetSurfData", "HetSurfR0a", "HetSurfR0b", "HetSurfR1a", "HetSurfR1b", "HetSurfR2a", "HetSurfR2b", "FourCopyHetSurfaces", "FullHetBoxCore", "FullHetBoxN5", "FullHetBoxN6Data", "FullHetBoxN6Cert0", "FullHetBoxN6Cert1", "FullHetBoxN6Cert2", "FullHetBoxN6", "ContinuousHetThresholds"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "IsotropicCost"
+
+[[lean_lib]]
+name = "FourCopyNearBell"
+
+[[lean_lib]]
+name = "RankFiveFourToSix"
+
+[[lean_lib]]
+name = "BellOverlap"
+
+[[lean_lib]]
+name = "Twirling"
+
+[[lean_lib]]
+name = "KrausChannel"
+
+[[lean_lib]]
+name = "ConvexCompact"
+
+[[lean_lib]]
+name = "ImplicitDeriv"
+
+[[lean_lib]]
+name = "ParityThreshold"
+
+[[lean_lib]]
+name = "FinitePPT"
+
+[[lean_lib]]
+name = "Penultimate"
+
+[[lean_lib]]
+name = "BernsteinBox"
+
+[[lean_lib]]
+name = "LOCCSchmidt"
+
+[[lean_lib]]
+name = "TwoFactorBellSat"
+
+[[lean_lib]]
+name = "NestedBellWitness"
+
+[[lean_lib]]
+name = "PositiveBellGrid"
+
+[[lean_lib]]
+name = "OddSectorProjector"
+
+[[lean_lib]]
+name = "FixedRankOddSector"
+
+[[lean_lib]]
+name = "JointBlochTwoClassical"
+
+[[lean_lib]]
+name = "SingleClassicalExclusion"
+
+[[lean_lib]]
+name = "LOCCOperationalBridge"
+
+[[lean_lib]]
+name = "TerhalHorodeckiExact"
+
+[[lean_lib]]
+name = "JointSpinFlipOverlap"
+
+[[lean_lib]]
+name = "MonotoneTransportCost"
+
+[[lean_lib]]
+name = "ParityConditionedRigidity"
+
+[[lean_lib]]
+name = "CorrelatedDephasing"
+
+[[lean_lib]]
+name = "BranchParityRigidity"
+
+[[lean_lib]]
+name = "PrincipalAngleRigidity"
+
+[[lean_lib]]
+name = "TransitionSectorRigidity"
+
+[[lean_lib]]
+name = "TwoSidedResolventWitness"
+
+[[lean_lib]]
+name = "SpinFlipSpectral"
+
+[[lean_lib]]
+name = "SpinFlipPauliN"
+
+[[lean_lib]]
+name = "SpinFlipThm1"
+
+[[lean_lib]]
+name = "SpinFlipHypercube"
+
+[[lean_lib]]
+name = "SpinFlipFaceReduction"
+
+[[lean_lib]]
+name = "SpinFlipEnvelope"
+
+[[lean_lib]]
+name = "SpinFlipRankClipping"
+
+[[lean_lib]]
+name = "ShiftedSpinFlipThm1"
+
+[[lean_lib]]
+name = "ShiftedSpinFlipCertificate"
+
+[[lean_lib]]
+name = "CornerCompressionThm1"
+
+[[lean_lib]]
+name = "CornerCompressionCertificate"
+
+[[lean_lib]]
+name = "ParityCornerCore"
+
+[[lean_lib]]
+name = "ParityCornerResidual"
+
+[[lean_lib]]
+name = "ParityCornerThm1"
+
+[[lean_lib]]
+name = "ParityCornerTree"
+
+[[lean_lib]]
+name = "ParityCornerCertificate"
+
+[[lean_lib]]
+name = "OrthogonalSectorsCore"
+
+[[lean_lib]]
+name = "OrthogonalSectorsTree"
+
+[[lean_lib]]
+name = "OrthogonalSectorsThm1"
+
+[[lean_lib]]
+name = "OrthogonalSectorsCertificate"
+
+[[lean_lib]]
+name = "SingleBitCoherenceCore"
+
+[[lean_lib]]
+name = "SingleBitCoherenceCauchy"
+
+[[lean_lib]]
+name = "SingleBitCoherenceDPP"
+
+[[lean_lib]]
+name = "SingleBitCoherenceThm1"
+
+[[lean_lib]]
+name = "SingleBitCoherenceFidelity"
+
+[[lean_lib]]
+name = "PositiveSymmetryTransferCore"
+
+[[lean_lib]]
+name = "PositiveSymmetryTransferPinching"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapCore"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapTree"
+
+[[lean_lib]]
+name = "ReweightedSymmetryGapTransfer"
+
+[[lean_lib]]
+name = "SingleSiteNonattainmentCore"
+
+[[lean_lib]]
+name = "SingleSiteNonattainmentRank23"
+
+[[lean_lib]]
+name = "SingleSiteNonattainmentTransfer"
+
+[[lean_lib]]
+name = "GramFactorTwirlCore"
+
+[[lean_lib]]
+name = "GramFactorCertCore"
+
+[[lean_lib]]
+name = "GramFactorImproveN4"
+
+[[lean_lib]]
+name = "GramFactorImproveN5Data"
+
+[[lean_lib]]
+name = "GramFactorImproveN5"
+
+[[lean_lib]]
+name = "GramFactorImproveN6X0"
+
+[[lean_lib]]
+name = "GramFactorImproveN6X1"
+
+[[lean_lib]]
+name = "GramFactorImproveN6Data"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V0"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V1"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V2"
+
+[[lean_lib]]
+name = "GramFactorImproveN6V3"
+
+[[lean_lib]]
+name = "GramFactorImproveN6"
+
+[[lean_lib]]
+name = "JointSlackParityTree"
+
+[[lean_lib]]
+name = "JointSlackParityTransfer"
+
+[[lean_lib]]
+name = "JointSlackParitySimplex"
+
+[[lean_lib]]
+name = "JointSlackParityCompression"
+
+[[lean_lib]]
+name = "JointSlackParityRank14"
+
+[[lean_lib]]
+name = "JointSlackParityRank23"
+
+[[lean_lib]]
+name = "ExactFiveSixCore"
+
+[[lean_lib]]
+name = "ExactFiveSixN5Data"
+
+[[lean_lib]]
+name = "ExactFiveSixN5"
+
+[[lean_lib]]
+name = "ExactFiveSixN6X0"
+
+[[lean_lib]]
+name = "ExactFiveSixN6X1"
+
+[[lean_lib]]
+name = "ExactFiveSixN6Data"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V0"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V1"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V2"
+
+[[lean_lib]]
+name = "ExactFiveSixN6V3"
+
+[[lean_lib]]
+name = "ExactFiveSixN6"
+
+[[lean_lib]]
+name = "FourCopySharper"
+
+[[lean_lib]]
+name = "HetSurfCore"
+
+[[lean_lib]]
+name = "HetSurfData0"
+
+[[lean_lib]]
+name = "HetSurfData1"
+
+[[lean_lib]]
+name = "HetSurfData2"
+
+[[lean_lib]]
+name = "HetSurfData3"
+
+[[lean_lib]]
+name = "HetSurfData"
+
+[[lean_lib]]
+name = "HetSurfR0a"
+
+[[lean_lib]]
+name = "HetSurfR0b"
+
+[[lean_lib]]
+name = "HetSurfR1a"
+
+[[lean_lib]]
+name = "HetSurfR1b"
+
+[[lean_lib]]
+name = "HetSurfR2a"
+
+[[lean_lib]]
+name = "HetSurfR2b"
+
+[[lean_lib]]
+name = "FourCopyHetSurfaces"
+
+[[lean_lib]]
+name = "FullHetBoxCore"
+
+[[lean_lib]]
+name = "FullHetBoxN5"
+
+[[lean_lib]]
+name = "FullHetBoxN6Data"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert0"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert1"
+
+[[lean_lib]]
+name = "FullHetBoxN6Cert2"
+
+[[lean_lib]]
+name = "FullHetBoxN6"
+
+[[lean_lib]]
+name = "ContinuousHetThresholds"

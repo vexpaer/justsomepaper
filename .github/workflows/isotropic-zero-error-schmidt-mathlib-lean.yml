@@ -1,0 +1,91 @@
+name: Lean 4.36.0 + Mathlib — isotropic-zero-error-schmidt bridge
+
+on:
+  push:
+    branches: [main, 'isotropic-zero-error-schmidt-lean*']
+    paths:
+      - 'papers/isotropic-zero-error-schmidt/lean-mathlib/**'
+      - '.github/workflows/isotropic-zero-error-schmidt-mathlib-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/isotropic-zero-error-schmidt/lean-mathlib/**'
+      - '.github/workflows/isotropic-zero-error-schmidt-mathlib-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-mathlib-build-and-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: papers/isotropic-zero-error-schmidt/lean-mathlib
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Lean 4.36.0 and Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/isotropic-zero-error-schmidt/lean-mathlib
+          build: 'true'
+          test: 'false'
+
+      - name: Source hygiene and axiom audit
+        shell: bash
+        run: |
+          lake env lean AuditCost.lean > /tmp/audit.out 2>&1
+          cat /tmp/audit.out
+          python3 - << 'EOF'
+          import pathlib, re, sys
+
+          def strip_comments(text: str) -> str:
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if depth == 0 and text[i:i+2] == '--':
+                      while i < n and text[i] != '\n':
+                          i += 1
+                  elif text[i:i+2] == '/-':
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == '-/':
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(text[i])
+                      i += 1
+                  else:
+                      i += 1
+              return ''.join(out)
+
+          forbidden = re.compile(r'\b(sorry|admit|native_decide|unsafe|implemented_by|extern|axiom|opaque)\b')
+          files = sorted(pathlib.Path('.').glob('*.lean'))
+          for p in files:
+              clean = strip_comments(p.read_text(encoding='utf-8'))
+              for m in forbidden.finditer(clean):
+                  print(f"ERROR: forbidden token '{m.group(0)}' in {p}", file=sys.stderr)
+                  sys.exit(1)
+
+          audit_lines = [
+              ln for ln in pathlib.Path('/tmp/audit.out').read_text(encoding='utf-8').splitlines()
+              if not ln.startswith('warning: manifest out of date:')
+          ]
+          audit = '\n'.join(audit_lines)
+          if 'warning:' in audit or 'error:' in audit:
+              print("ERROR: warning or error in AuditCost.lean output", file=sys.stderr)
+              sys.exit(1)
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          count = 0
+          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit):
+              count += 1
+              if m.group(3) is not None:
+                  bad = {a.strip() for a in m.group(3).split(',') if a.strip()} - allowed
+                  if bad:
+                      print(f"ERROR: non-standard axioms {bad} in {m.group(1)}", file=sys.stderr)
+                      sys.exit(1)
+          assert count >= 458, f"Expected >= 458 audited theorems, got {count}"
+          print(f"OK: {count} audited theorems, 0 banned tokens, 0 warnings, standard axioms only.")
+          EOF

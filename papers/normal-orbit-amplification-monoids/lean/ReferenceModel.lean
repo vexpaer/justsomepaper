@@ -61,7 +61,7 @@ private lemma hstar_I : star Complex.I = -Complex.I := by simp
 
 local macro "rad_ring" : tactic =>
   `(tactic| {
-    ring_nf
+    all_goals try ring_nf
     all_goals try simp only [hs2, hs2_3, hs2_4, hs3, hs3_3, hs3_4, hs5, hs5_3, hs5_4,
       Complex.I_sq, hI_3, hI_4]
     all_goals try ring_nf
@@ -73,8 +73,8 @@ local macro "rad_ring" : tactic =>
 local macro "mat_rad_ring" : tactic =>
   `(tactic| {
     try simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_three, star_add, star_sub, star_neg, star_mul, star_div₀, star_one,
-      star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I]
+      Fin.sum_univ_three, starRingEnd_apply, star_add, star_sub, star_neg, star_mul,
+      star_div₀, star_inv₀, star_one, star_ofNat, hstar_s2, hstar_s3, hstar_s5, hstar_I]
     all_goals rad_ring
   })
 

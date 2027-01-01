@@ -1,0 +1,3 @@
+# Provisional priority — 2027-01-01
+
+Exact minimum R6=43 and inertia at that total rank, using the earlier Borel projection and level-four/five results. Targeted searches for border-rank-six witness minimum rank, Hermitian positivity on secant cones and rank 43 identified no equivalent. Classical binary Segre secant nondefectivity by Catalisano–Geramita–Gimigliano (arXiv:0809.1701) is credited in the stronger finite recurrence; the proof of R6 itself uses exact coordinate minors, not that theorem. Previously published R4/R5 and asymptotic two-term bounds credited. Provisional priority, not exhaustive worldwide or human referee validation.

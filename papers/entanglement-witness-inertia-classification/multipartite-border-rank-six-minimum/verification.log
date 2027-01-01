@@ -1,0 +1,20 @@
+nodes=70732834 leaves=144505 full=144505 rank_at_point_below42=0
+link orbits 338 from 87767 labeled links
+done 100 nodes 617434344 leaves 8797303 core 95561 pass 95561 fail 0
+done 200 nodes 1310970285 leaves 20788526 core 134342 pass 134342 fail 0
+done 300 nodes 2860591901 leaves 39818818 core 1168277 pass 1168277 fail 0
+nodes=4178328797 leaves=51566453 canonical_core=2715560 full=2715560 fail=0
+nodes=70732834 leaves=144505 full=144505 rank_at_point_below42=0
+link orbits 338 from 87767 labeled links
+done 100 nodes 617434344 leaves 8797303 core 95561 pass 95561 fail 0
+done 200 nodes 1310970285 leaves 20788526 core 134342 pass 134342 fail 0
+done 300 nodes 2860591901 leaves 39818818 core 1168277 pass 1168277 fail 0
+nodes=4178328797 leaves=51566453 canonical_core=2715560 full=2715560 fail=0
+6 31 43
+7 38 50
+8 45 57
+10 59 72
+100 971 1005
+1000 13590 13735
+100000 2088068 2099192
+100,000 recurrence steps PASS

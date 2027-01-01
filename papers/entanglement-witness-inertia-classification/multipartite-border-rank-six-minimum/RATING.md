@@ -1,0 +1,3 @@
+# OWL review (2027-01-01)
+
+Existing parent provisional O/92 (21/25/18/15/8/5) retained after six-axis evidence review. Exact R6=43 removes the former interval 31–43, proves minimum signature with one negative, and strengthens the universal finite recurrence. Difficulty: algebraic/projection reduction and exact finite enumeration; originality: new exact minimum beyond level five; importance and reach: unrestricted tensor formats; documented context unchanged; method: greedy deletion with arbitrary dominant terminal chart, graph incidence rank and finite core census. This is a substantive extension, not another O item, not full higher-level inertia, no Lean or external peer review.

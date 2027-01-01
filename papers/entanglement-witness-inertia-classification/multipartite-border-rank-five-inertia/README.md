@@ -7,3 +7,7 @@ Minimum non-PSD rank 31 in unrestricted tensor formats, attained iff at least fi
 ## January 1: superlinear asymptotic minimum rank
 
 [Supplement PDF](../asymptotic-minimum-rank/paper.pdf) · [Audit](../asymptotic-minimum-rank/AUDIT.md). Superlinear universal minimum-rank lower bound: liminf R_k (ln ln k)^2/(k ln k) ≥ 1/2, valid across arbitrary tensor formats and factor counts, with explicit bound R_k>k ln k/[32(ln ln k)^2] for k≥exp(64). Together with prior O(k log k) upper construction this narrows the gap to two iterated logarithms. Uses the Borel coordinate-ideal criterion, low-incidence peeling, downward-family entropy bound and probabilistic product-coordinate tangent covering. 167 exact downset incidence checks, 15,030 finite cover inequalities and eight exact large-k certificates. No general exact asymptotic, numerical spectrum, APPT–AS, Lean or external review. O/92 provisional retained.
+
+## January 1 follow-up: exact R6=43
+
+[New supplement](../multipartite-border-rank-six-minimum/paper.pdf) proves the unrestricted level-six minimum is exactly 43 and strengthens the finite recurrence at every higher level. See the supplement for scope and exact certificates.

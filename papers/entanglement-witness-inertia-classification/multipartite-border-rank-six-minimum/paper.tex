@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\title{The exact minimum rank at border rank six}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Across all finite multipartite tensor formats, the least rank of a non-positive-semidefinite Hermitian witness nonnegative on tensors of border rank at most six is exactly $43$. We prove the lower bound by a two-stage weighted Jacobian degeneration and the earlier exact projection minima at levels four and five. Only six- and seven-vertex downward families require finite computation; both exhaustive modular certificates use actual product-chart minors. The upper bound is the parameter-count obstruction in a six-qubit format. Every witness at that rank has exactly one negative eigenvalue. This resolves the unrestricted minimum rank, not all higher inertia rows or arbitrary fixed formats.
+\end{abstract}
+\section{Projection and removal lemmas}
+Let $R_k$ be the unrestricted minimum rank. By the earlier extremal-projection theorem \cite{hierarchy}, $R_k$ is the least size of a coordinate order ideal deficient under projection of the border-rank-at-most-$k$ cone. Moreover every linear projection of rank $m<R_k$ has full-dimensional image: a deficient one would degenerate to a deficient order ideal of the same size. We will use $R_4=25$ and $R_5=31$ established in \cite{four,five}.
+
+Write the order ideal as a downward family of faces on its category vertices (there is at most one non-base category per factor in each face). On the dense chart the $k$-summand coordinate functions are
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}.
+\]
+For any family $\mathcal F$, the incidence rows are $b_F=(1,\mathbf1_F)$. They are interpreted as binary tensor coordinates even if some combinations do not occur in the original physical format. The chart expressions in the independently variable non-base coordinates are identical in either interpretation. In particular if $|\mathcal F|<R_k$, projection dominance for the binary format implies dominance of the same chart on the family in any compatible physical format.
+
+\begin{lemma}[Greedy deletion with an arbitrary terminal chart]
+Give the augmented incidence rows distinct weights of the form $e(F)=\sum_{a\in F}2^{a-1}$, or their negatives. Let $B$ be the greedy maximum-weight basis of the row span. If the chart on $\mathcal F\setminus B$ is dominant with $k-1$ summands, then the chart on $\mathcal F$ is dominant with $k$.
+\end{lemma}
+\begin{proof}
+Select an invertible square incidence minor on $B$. In the first summand choose $w=1$, $x_a=t^{\pm2^{a-1}}$, retaining the columns of that minor from the weight and logarithmic derivatives. Choose the other $k-1$ summands and enough columns so that their Jacobian minor on the complement is nonzero, possible by dominance. Expand the resulting square determinant in the columns of the first block. Every nonzero term uses an independent row subset of the same size as $B$, hence a basis of the full initial row span. The maximum-weight basis is unique by the greedy prefix-rank argument of \cite{asymptotic}; the exponent of $t$ is its total weight. Thus the largest-exponent Laurent monomial comes only from $B$, with nonzero coefficient. Some nonzero $t$ gives full row rank, proving dominance. This does not require the terminal row set to remain an order ideal.
+\end{proof}
+
+We recall also two earlier elementary facts \cite{peeling}. For a minimal deficient downward family every vertex belongs to at least $k+1$ faces: if a vertex has incidence $t\le k$, the $t$ rows containing it have independent derivative evaluations in the $k$ corresponding chart variables and can be peeled without changing deficiency. If a downward family has $m$ faces and $v$ vertices,
+\[
+ \sum_{F\in\mathcal F}|F|\le \tfrac12m\log_2m .
+\]
+The latter follows by binary entropy induction on a vertex. Thus a minimal deficient family at level six has incidence at least seven at each vertex.
+
+\section{Reduction to at most seven vertices}
+\begin{theorem}\label{main}
+$R_6=43$.
+\end{theorem}
+\begin{proof}
+Suppose some order ideal of size $m\le42$ is deficient at level six. Choose a minimal deficient subideal and discard unused categories, so every remaining vertex has incidence at least seven. Let $v$ be the number of those vertices. The first greedy basis in increasing binary weight consists exactly of the empty face and the $v$ singletons: every larger face is dependent on the empty face and its already encountered singletons. Delete this basis of size $v+1$. If $v\ge11$, at most $42-12=30<R_5$ faces remain, and the greedy deletion lemma contradicts deficiency.
+
+Suppose $8\le v\le10$. Form the graph with an edge for every pair face. Every connected component is nonbipartite. Indeed, a bipartite component cannot contain a face of size three or larger (its triangle would appear in the graph), and then incidence at least seven imposes minimum graph degree at least six on that component. Each part must have at least six vertices, impossible with $v\le10$.
+
+The real matrix whose rows are $\mathbf1_{\{i,j\}}$ for graph edges consequently has full column rank $v$. To see this, a column-kernel vector has $z_i+z_j=0$ on every edge. Along an odd cycle it is zero, and connectedness then makes it zero throughout each component. Thus the remaining augmented rows, which still contain every edge, have rank at least $v$. If there is a face of size at least three that rank is at least $v+1$: the span of the augmented edge rows is in the hyperplane $\sum_i z_i=2z_0$, which does not contain the augmented row of such a face.
+
+Delete a second greedy basis. For $v=9$ or $10$ at most $42-(v+1)-v\le23<R_4$ faces remain. If $v=8$ and there is a larger face, at most $42-9-9=24<R_4$ remain; if not, $m\le1+8+\binom82=37$, so at most $37-9-8=20<R_4$ remain. Dominance on the terminal family at level four followed by two applications of the deletion lemma gives the contradiction. This reduces the lower bound to $v\le7$.
+
+For $v\le6$, embed the downward family in a six-cube. Extend it, maintaining downward closure, to a family of exactly $42$ faces: repeatedly add a missing face minimal by inclusion. The finite certificate of Section~\ref{census} proves dominance on all such families, hence on the original projection. If $v=7$, extend the deficient core to exactly $42$ faces in the same way. The extended family still has incidence at least seven at every vertex. The second finite certificate proves dominance on all seven-vertex families of that size satisfying this incidence condition, again a contradiction. This establishes $R_6\ge43$.
+
+For the upper bound take any order ideal of $43$ faces in the six-cube. The six-summand chart in six binary variables has $6(6+1)=42$ parameters. Its projected dimension is at most $42<43$, so the order-ideal criterion gives a level-six non-PSD witness with exactly one negative and $42$ positive eigenvalues. This proves the reverse inequality.
+\end{proof}
+
+\paragraph{Inertia at the minimum.}
+Every rank-$43$ non-PSD level-six witness has exactly one negative eigenvalue. Otherwise, with at least two negative eigenvalues the rank-$43$ spectral projection has image dimension at most $41$ by the earlier inertia criterion proof. Any further rank-$42$ linear projection of this image has dimension at most $41$, contradicting $R_6>42$. The construction above attains the signature with one negative and $42$ positive eigenvalues.
+\section{Exact finite certificates}\label{census}
+We give full reproducible enumeration and a modular rank certificate, rather than infer ranks from generic secant nondefectivity. Encode a six-vertex family by a 64-bit integer whose bit $F$ represents the subset $F$ of the six vertices. Generate sets in an increasing-cardinality order, breaking ties by the bit-mask value. At each step a face can be added exactly when every immediate proper subface is present. This generates each downward family once. The pruning that the remaining number of available positions must suffice to reach size $42$ cannot exclude a valid family.
+
+For seven vertices, choose a vertex of minimum incidence $t$. By the entropy bound,
+\[
+ 7\le t\le \left\lfloor 42\log_2 42/14\right\rfloor=16.
+\]
+The deletion and link at this vertex are six-vertex downward families $A,B$ with $B\subseteq A$, $|B|=t$, $|A|=42-t$. Conversely each such pair determines a seven-vertex family. Enumerate every six-vertex link of size $7$ through $16$ as above, retaining one representative per orbit under all $6!=720$ permutations. For each representative, enumerate every base of the prescribed size containing the link. Reject if some other vertex has combined incidence (its incidence in base plus link) less than $t$. Among those left, retain only the smallest bit mask of the orbit under the full stabilizer of the link. These reductions are exact: any minimal-incidence distinguished vertex may be relabeled as the seventh, its link carried to the selected representative, and then its base minimized under the stabilizer without changing incidence or rank.
+
+At each retained family evaluate the six-summand chart at six nonzero product points over $\mathbb F_p$ (here $p=1000003$ or $1000033$, both prime). The selected $42$ Jacobian rows are
+\[
+ \big(\mathrm m_j(F)b_F\big)_{j=1}^6,
+ \qquad \mathrm m_j(F)=\prod_{a\in F}x_{ja}\ne0,
+\]
+the ordinary weight derivative and the logarithmic derivatives at $w_j=1$. The logarithmic scalings are invertible at these points. The six-vertex census comprises 144,505 labeled size-42 downward families; the seven-vertex census retains 2,715,560 canonical bases from 51,566,453 leaf enumerations over 338 link orbits. Every retained family has rank 42 in the exact-prime certificate. Every rank result follows by exact modular row elimination; a nonzero minor over the prime field lifts to a nonzero integer polynomial minor in characteristic zero. The chart over $\C$ is therefore dominant. No floating-point or statistical test is needed.
+
+\paragraph{Replay.}
+The supplied sources \texttt{certificate6.cpp} and \texttt{certificate7.cpp} implement these procedures. A deterministic integer generator chooses nonzero coordinates, but the success criterion is an exact rank computation; no probability estimate is used. The seven-vertex enumeration uses the minimum-incidence restriction only after choosing the seventh vertex, never omitting a legitimate lower-incidence core. The accompanying shell script recompiles both independent prime runs; it checks their enumerated counts and absence of any failed rank certificate. The theoretical upper bound is independent of this calculation.
+
+\section{A stronger universal finite recurrence}
+The improved exact base case also propagates. For $k\ge6$ let $d_k$ be the largest integer $d$ with $2^d\le k(d+1)$, and set $c_6=42$. For $j\ge6$ define
+\[
+ c_{j+1}=\max\{m\ge1:m-\max(1+\lceil\log_2 m\rceil,d_{j+1}+2)\le c_j\}.
+\]
+Then $R_k\ge c_k+1$ for all $k\ge6$. To prove this, consider any family of $m\le c_k$ distinct faces with augmented incidence rank $r$. If $r\le d_k+1$, choose $r-1$ coordinate functions that give an injective projection of the affine span of its Boolean incidence points. Set all other chart variables equal to one. The surviving square-free monomials are distinct and belong to the $(r-1)$-cube. By Catalisano--Geramita--Gimigliano's nondefectivity theorem \cite{cgg}, the entire $d_k$-cube is filled by $k$ summands ($d_k\ge5$), and its projection to any subcube, hence to these coordinates, is dominant. If instead $r\ge d_k+2$, then $r\ge1+\lceil\log_2m\rceil$ as well, by the elementary Boolean-point bound in an affine space. The greedy basis has size $r$, and the remaining family has at most $c_{k-1}$ faces; use the deletion lemma and induction. The base $k=6$ follows from Theorem~\ref{main} and the general projection reduction. For example:
+\[
+\begin{array}{r|rrrrrr}
+ k&6&7&8&10&100&1000\\\hline
+ \text{previous recurrence plus one}&31&38&45&59&971&13590\\
+ c_k+1&43&50&57&72&1005&13735
+\end{array}
+\]
+These are rigorous lower bounds, not exact minima for $k>6$. The successor recurrence is exact integer arithmetic (see \texttt{recurrence.py}). This improvement does not alter the two-term asymptotic law already proved in \cite{asymptotic}.
+\medskip
+
+The exact $R_6$ proof uses the earlier Borel projection theorem and the exact minimum-rank certificates at levels four and five; the optional strengthened recurrence additionally uses the binary-Segre theorem \cite{cgg}. The result concerns the unrestricted-format minimum. It does not classify all level-six inertia rows, prove an exact minimum in every restricted format, or provide a new Lean formalization. Internal proof and exact computation checks, not external peer review or certification of worldwide priority, support this result.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, \href{https://github.com/vexpaer/justsomepaper/tree/21df125507b997d00e80c06a58ce566d20129c68/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{fixed source}, 2027.
+\bibitem{four} X. Wang, \emph{Multipartite border-rank-four witness inertia}, \href{https://github.com/vexpaer/justsomepaper/tree/c6dc6ffe58ba5ec961e6491351e4c2f6aa05387e/papers/entanglement-witness-inertia-classification/multipartite-border-rank-four-inertia}{fixed source}, 2027.
+\bibitem{five} X. Wang, \emph{First nonzero inertia rows at multipartite border rank five}, \href{https://github.com/vexpaer/justsomepaper/tree/e740a13fae94d28cce63addd28ef67b13aa28ed7/papers/entanglement-witness-inertia-classification/multipartite-border-rank-five-inertia}{fixed source}, 2027.
+\bibitem{asymptotic} X. Wang, \emph{Sharp two-term asymptotics for the minimum rank of multipartite border-rank witnesses}, \href{https://github.com/vexpaer/justsomepaper/tree/7ef9ac8295d07a75164c4af1743b0c5a918fe15e/papers/entanglement-witness-inertia-classification/sharp-asymptotic-minimum-rank}{fixed source}, 2027.
+\bibitem{peeling} X. Wang, \emph{A superlinear lower bound for the minimum rank of multipartite border-rank witnesses}, \href{https://github.com/vexpaer/justsomepaper/tree/b63506b34b3cef3fcb41609c8d6b36bde07346a8/papers/entanglement-witness-inertia-classification/asymptotic-minimum-rank}{fixed source}, 2027.
+\bibitem{cgg} M. V. Catalisano, A. V. Geramita and A. Gimigliano,
+\emph{Secant varieties of $\mathbb P^1\times\cdots\times\mathbb P^1$ ($n$ times) are not defective for $n\ge5$}, J. Algebraic Geom. 20 (2011), 295--327, \href{https://arxiv.org/abs/0809.1701}{arXiv:0809.1701}.
+\end{thebibliography}
+\end{document}

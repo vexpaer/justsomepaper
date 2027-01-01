@@ -10,3 +10,7 @@ Internal proof review, 2026-12-31. No external referee or Lean verification.
 6. Recomputed finite dimension formulas, budget optima, special low-dimensional cases, rational Helmert orthogonality and sampled exact product inequalities. `verify.py` replay passed 147,251 checks; see `verify.log`. They are supplementary checks and are not universal certificates.
 
 Limitations: no claim of complete numerical spectra, classification of indecomposable-only inertias, all NPT-only inertias, or unrestricted APPT–AS equivalence. External review and formal verification remain pending.
+
+## January 1: exact minima and first inertia rows at border ranks seven through nine
+
+[Supplement PDF](multipartite-border-rank-seven-nine-minima/paper.pdf) · [Audit](multipartite-border-rank-seven-nine-minima/AUDIT.md). Exact unrestricted minimum ranks R7=50, R8=57, R9=64; exact minimum positive rows r=49,56,63 with maximal negative counts 15,8,1 respectively, all attainable iff at least six nontrivial factors. Level-ten minimum narrowed to 75≤R10≤81 via four greedy bases and Boolean hyperplane obstruction. Analytic proof using prior R6 certificate and CGG; no Lean or external review. Provisional O/92 retained after six-axis review.

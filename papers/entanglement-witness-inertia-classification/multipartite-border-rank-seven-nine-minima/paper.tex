@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact minimum ranks and first inertia rows at multipartite border ranks seven, eight and nine}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For Hermitian witnesses nonnegative on every tensor of complex border rank at most $k$, we prove the unrestricted minimum non-PSD ranks $R_7=50$, $R_8=57$, and $R_9=64$. The minimum possible positive count is $7k$. At that count the sharp maximal negative counts are $15,8,1$, respectively; every intervening signature occurs precisely in formats having at least six nontrivial factors. A Boolean hyperplane argument also improves the level-ten minimum bound to $75\le R_{10}\le81$. These conclusions use the previously established exact level-six minimum, the Borel projection criterion, and binary Segre nondefectivity; they require no additional numerical rank census.
+\end{abstract}
+\section{Setup and exact minima}
+For a finite tensor format, write $(q,z,r)$ for the numbers of strictly negative, zero and strictly positive eigenvalues of a Hermitian operator. At level $k$ it is required to be nonnegative on the cone $X_k$ of tensors of border rank at most $k$. Let $R_k$ be the smallest rank $q+r$ of any such operator with $q>0$, allowing arbitrary finite formats. We use the following established facts from \cite{hierarchy,six}. For each rank $m$, the minimal dimension of a linear image of $X_k$ is attained by a product-coordinate order ideal $I$ of $m$ positions. The signature with $q>0$ exists precisely when some $I$ of size $r+q$ has affine image dimension at most $r$. In particular, every projection of rank less than $R_k$ is dominant. We have $R_6=43$.
+
+Represent each ideal as a downward family of sets on its $v$ non-base category vertices; no face uses two vertices from the same factor. The $k$-summand chart is
+\[
+M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}.
+\]
+We may embed the face family in the binary $v$-cube, since all these coordinate polynomials are unchanged. We recall the greedy deletion lemma of \cite{six}: give rows $(1,\mathbf1_F)$ the negative of distinct binary face weights; deleting a greedy basis leaves a family which, if dominant with $k-1$ summands, makes the original family dominant with $k$ summands. The lemma also works for arbitrary face families, not just ideals, by the unique maximal-weight term in the Jacobian determinant. For an ideal the first deleted basis consists of the empty face and all singletons, of size $v+1$.
+\begin{theorem}
+For $k=7,8,9$, $R_k=7k+1$. The minimum positive count for a non-PSD witness is $7k$. For $r=7k$ the exact non-PSD row in any format of total dimension $N$ having at least six nontrivial factors is
+\[
+(q,z,r)=(q,N-q-7k,7k),\qquad 1\le q\le64-7k.
+\]
+In formats having fewer than six nontrivial factors, this positive-count row has no non-PSD witnesses. In particular the unrestricted minimum total rank is attained in a format if and only if it has at least six nontrivial factors.
+\end{theorem}
+\begin{proof}
+Induct on $k$ starting with $R_6=43$. Every family of at most $7k$ faces and at most five category vertices is dominant: embed in the five-cube, whose $k$th secant fills the space by Catalisano--Geramita--Gimigliano \cite{cgg}. In an ideal with at least six vertices, delete the first greedy basis. At most $7k-7=7(k-1)<R_{k-1}$ faces remain, and the previous projection theorem gives dominance. Thus every rank-$7k$ projection is dominant. Conversely the size-$7k+1$ ideal in the six-cube exists because $7k+1\le64$. Its $k$-summand chart has at most $7k$ parameters, so it gives the required witness. This proves the induction.
+
+A rank-$7k+1$ deficient ideal cannot have at least seven vertices: the first deletion then leaves at most $7k-7$ faces. It cannot have at most five vertices, since there are at most $32$ faces. Thus it has exactly six category vertices. If any two belong to the same factor, the number of compatible faces is at most $3\cdot2^4=48<7k+1$ (merging more vertices only decreases the product). It therefore uses six different factors.
+
+For any ideal of size $65$ or more, there are at least seven vertices. Keep the empty face and seven singletons, then extend by inclusion-minimal missing faces until precisely $7k+1$ positions have been selected. This subideal has at least seven vertices and is dominant by the preceding deletion argument. Consequently the image dimension of the original ideal is at least $7k+1$. The signature criterion rules out $r=7k, q>64-7k$. Any allowed $q$ is attained by a size-$7k+q$ ideal in the six-cube; the chart dimension is at most $7k$. This construction is available in any format with six nontrivial factors, via choosing a binary coordinate subspace in each and fixing other factors at a base coordinate. In a format with fewer than six, any putative deficient ideal of size $7k+q$ has a subideal of size $7k+1$, which must be dominant by the six-distinct-factor necessity just proved. This contradicts image dimension at most $7k$. Finally $r<7k$ with $q>0$ contradicts dominance of projections of rank at most $7k$, by taking a projection of rank $r+1$ of the spectral image.
+\end{proof}
+\section{A stronger level-ten bound}
+\begin{lemma}
+If an affine hyperplane in the Boolean seven-cube contains more than $48$ cube vertices, it is of one of the forms $x_i=0$, $x_i=1$, $x_i=x_j$, or $x_i+x_j=1$.
+\end{lemma}
+\begin{proof}
+For $s$ nonzero coefficients of its equation, reflect coordinates to make all coefficients positive. For each fixation of the other coordinates the solutions form an antichain in a Boolean $s$-cube, hence there are at most $2^{7-s}\binom{s}{\lfloor s/2\rfloor}$ vertices. This is at most $48$ for $3\le s\le7$ by direct substitution. For $s=2$, more than $48$ requires two of the four assignments, which means equal magnitudes of the coefficients and the middle level; undoing reflections gives the two stated forms. For $s=1$ the hyperplane fixes the one coordinate.
+\end{proof}
+\begin{theorem}
+$75\le R_{10}\le81$.
+\end{theorem}
+\begin{proof}
+An ideal of $81$ faces in the seven-cube gives the upper bound by its $80$ chart parameters. For the lower bound suppose there is a deficient ideal of at most $74$ faces at level ten. Take a minimally deficient subideal $I$, let $m=|I|$, and discard unused vertices. By the peeling lemma used in \cite{six}, every vertex occurs at least eleven times. With at most six vertices the binary six-cube is already filled by ten summands \cite{cgg}. With $v\ge10$ the first greedy deletion leaves at most $63=R_9-1$ rows, impossible.
+
+For $v=8,9$, the graph of pair faces has no bipartite component. Indeed such a component would have no higher faces, and incidence at least eleven requires minimum degree at least ten, forcing at least twenty vertices. As in \cite{six}, the pair incidence rows have rank $v$, and a triple increases the augmented rank to $v+1$. If no triple is present then $m\le1+v+\binom v2\le46$, so the first deletion suffices. Otherwise two greedy deletions leave at most $74-2(v+1)\le56=R_8-1$. This gives dominance.
+
+It remains to check $v=7$. The same incidence argument gives a triple, and the second greedy basis has rank eight after the first basis of rank eight. The remaining family, call it $T_2$, has $m-16$ faces. If $m\le72$, dominance at level eight is already known. Otherwise $m=73$ or $74$, and $|T_2|=57$ or $58$. We claim its augmented incidence rank is eight. If it is at most seven its incidence points lie in an affine hyperplane, which the lemma restricts to four types. In type $x_i=1$, downward closure implies at least $2|T_2|$ faces of $I$. In type $x_i=x_j$, at least $|T_2|-32$ faces use both vertices, and the two deletions of just one vertex produce distinct faces outside $T_2$, giving at least $3|T_2|-64$ faces. In type $x_i+x_j=1$, deleting the present vertex gives at least $\lceil|T_2|/2\rceil$ further faces. All exceed $74$. In type $x_i=0$, at most $64-7=57$ faces omit $i$ after the first deletion; the second greedy basis must include at least one such row if any exist, since rows using $i$ obey the linear relation between their first and $i$th entries. Thus at most $56$ remain. This contradicts $|T_2|\ge57$.
+
+Delete the third basis. For $m=73$, its complement has $49=R_7-1$ faces and we are finished. For $m=74$, the complement $T_3$ has $50$ faces. We may choose the preceding greedy orders carefully. If $T_3$ has rank less than eight the same lemma again applies. The three hyperplane types other than $x_i=0$ require respectively at least $100$, $86$, and $75$ faces, all impossible. For type $x_i=0$ the original ideal contains at least $57$ faces omitting $i$ (the $50$ terminal faces and the empty face and six other singletons). There can be at most one such vertex $i$: for two, the intersection of the two deletion families has at most $32$ faces and their union would have at least $82$ faces. If this exceptional vertex exists choose the binary weight of $i$ largest, so that the greedy ordering of the second basis prioritizes rows omitting it. At least $50$ such rows remain after the first deletion; their augmented rank is seven by the elementary bound of $2^d$ Boolean points in a $d$-dimensional affine space, and the greedy basis includes seven of them. There are therefore at most $50$ rows omitting $i$ after the second deletion. If $T_3$ has $50$ such rows, the third basis removed none; this is impossible, since a spanning basis made solely of rows using $i$ cannot span a row omitting it. This rules out the last hyperplane type, so the fourth greedy basis has rank eight. Its complement has $42=R_6-1$ rows, hence is dominant at level six. Four applications of greedy deletion give dominance at level ten, the final contradiction.
+\end{proof}
+
+The exact rows concern signs, not numerical eigenvalues, the complete next positive row, or a classification of all higher levels. This is an analytic consequence and strengthening of the preceding work; no additional computational or Lean proof claim is made. Targeted literature review credits the classical Segre theorem and the existing entanglement-witness dimension results; external assessment and global priority remain provisional.
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, \href{https://github.com/vexpaer/justsomepaper/tree/6190936810e032848dec1e5197fc21b02e3abf91/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{fixed source}, 2027.
+\bibitem{six} X. Wang, \emph{The exact minimum rank at border rank six}, \href{https://github.com/vexpaer/justsomepaper/tree/6190936810e032848dec1e5197fc21b02e3abf91/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-minimum}{fixed source}, 2027.
+\bibitem{cgg} M. V. Catalisano, A. V. Geramita, A. Gimigliano, Secant varieties of $(\mathbb P^1)^n$ are not defective for $n\ge5$, J. Algebraic Geom. 20 (2011), 295--327, \href{https://arxiv.org/abs/0809.1701}{arXiv:0809.1701}.
+\end{thebibliography}
+\end{document}

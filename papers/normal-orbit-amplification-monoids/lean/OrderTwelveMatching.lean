@@ -231,7 +231,7 @@ theorem order12_extended_incidence_full_row_rank (u : Fin 8 → ℚ)
     (hx0 : u 0 + u 4 = 0) (hx1 : u 1 + u 5 = 0)
     (hx2 : u 2 + u 6 = 0) (hx3 : u 3 + u 7 = 0)
     (hy0 : u 0 + u 7 = 0) (hy1 : u 1 + u 4 = 0)
-    (hy2 : u 2 + u 5 = 0) (hy3 : u 3 + u 6 = 0)
+    (hy2 : u 2 + u 5 = 0) (_hy3 : u 3 + u 6 = 0)
     (htan : u 0 * (y12 0 ^ 2 + z12 0 ^ 2) + u 4 * (y12 1 ^ 2 + z12 2 ^ 2) = 0) :
     ∀ r : Fin 8, u r = 0 := by
   simp only [y12, z12, y12z, z12z] at htan

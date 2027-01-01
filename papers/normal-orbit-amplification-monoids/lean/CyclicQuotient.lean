@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic
 
 namespace NormalOrbitMonoids
@@ -186,10 +186,11 @@ theorem trace_heron_sub_S0_quotientRaw {n : Type*} [Fintype n] [DecidableEq n]
     trace_sub_mul_P_part, trace_sub_mul_telescoping, htr_heron]
   have hred := trace_two_var_reduction X Z
   dsimp only at hred
-  linarith
+  rw [← hred]
+  dsimp only [L, P]
+  ring
 
-/-- Self-adjoint quotient polynomial `Q = (1/2) (Q₀ + Q₀ᴴ)` on complex matrices. -/
-def quotientPolySym {n : Type*} [Fintype n] [DecidableEq n]
+/-- Self-adjoint quotient polynomial `Q = (1/2) (Q₀ + Q₀ᴴ)` on complex matrices. -/\nnoncomputable def quotientPolySym {n : Type*} [Fintype n] [DecidableEq n]
     (X Z C : Matrix n n ℂ) : Matrix n n ℂ :=
   ((1 : ℂ) / 2) • (quotientPolyRaw X Z C + (quotientPolyRaw X Z C)ᴴ)
 
@@ -224,7 +225,6 @@ theorem trace_heron_sub_S0_quotientSym {n : Type*} [Fintype n] [DecidableEq n]
     rw [hraw]
     simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_add, Matrix.conjTranspose_mul,
       hC, hL, hP, hpow2 C hC, hpow2 L hL, hpow3 C hC, hpow3 L hL]
-    noncomm_ring
   have hS : X + Z + C = C - L := by dsimp [L]; noncomm_ring
   have htr_adj : Matrix.trace ((X + Z + C) * (quotientPolyRaw X Z C)ᴴ) =
       Matrix.trace ((X + Z + C) * quotientPolyRaw X Z C) := by

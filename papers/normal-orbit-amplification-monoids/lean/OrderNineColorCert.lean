@@ -56,7 +56,7 @@ theorem order9_zero_sum_iff (i j k : Fin 3) :
     unfold x9 y9 z9
     exact_mod_cast Iff.rfl
   rw [hcast]
-  revert i j k; decide
+  clear hcast; revert i j k; decide
 
 /-- The 6 valid zero-sum triples ordered by `Fe9`: `O0, D2, D1, D0, O1, O2`. -/
 def validTriple : Fin 6 → Fin 3 × Fin 3 × Fin 3
@@ -164,7 +164,7 @@ theorem order9_matching_iff_even (h : ℕ) :
       have := hmx 1
       simp only [Fin.sum_univ_three, hclear] at this
       simpa using this
-    have hx2 : d2 + o2 = h := by
+    have hx2 : o2 + d2 = h := by
       have := hmx 2
       simp only [Fin.sum_univ_three, hclear] at this
       simpa using this
@@ -187,8 +187,8 @@ theorem order9_matching_iff_even (h : ℕ) :
     · intro i j k l hne
       fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
         first
-        | (exfalso; simp [m] at hne)
         | decide
+        | (exfalso; simp [m] at hne)
     · intro i; fin_cases i <;> simp [m, Fin.sum_univ_three]
     · intro j; fin_cases j <;> simp [m, Fin.sum_univ_three]
     · intro k; fin_cases k <;> simp [m, Fin.sum_univ_three]
@@ -205,7 +205,7 @@ any left-null vector `u : Fin 6 → ℚ` (ordered as `D0, D1, D2, O0, O1, O2`)
 vanishes identically. -/
 theorem order9_extended_incidence_full_row_rank (u : Fin 6 → ℚ)
     (hx0 : u 0 + u 3 = 0) (hx1 : u 1 + u 4 = 0) (hx2 : u 2 + u 5 = 0)
-    (hy0 : u 0 + u 5 = 0) (hy1 : u 1 + u 3 = 0) (hy2 : u 2 + u 4 = 0)
+    (hy0 : u 0 + u 5 = 0) (hy1 : u 1 + u 3 = 0) (_hy2 : u 2 + u 4 = 0)
     (htan : u 0 * (y9 0 ^ 2 + z9 0 ^ 2) + u 3 * (y9 1 ^ 2 + z9 2 ^ 2) = 0) :
     ∀ r : Fin 6, u r = 0 := by
   simp only [y9, z9, y9z, z9z] at htan

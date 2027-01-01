@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 namespace NormalOrbitMonoids
@@ -30,7 +30,7 @@ theorem mem_thresholdSubmonoid_iff (d : ℕ → ℝ) (t : ℝ)
 theorem nsmul_mem_of_mem {S : AddSubmonoid ℕ} {a : ℕ} (ha : a ∈ S) (k : ℕ) :
     k * a ∈ S := by
   induction k with
-  | zero => simpa using S.zero_mem
+  | zero => simp [S.zero_mem]
   | succ k ih =>
     rw [Nat.succ_mul]
     exact S.add_mem ih ha
@@ -75,17 +75,13 @@ theorem addSubmonoid_nat_finitely_generated (S : AddSubmonoid ℕ) :
         have hm_spec : m ∈ S ∧ m % a = r.val := Nat.find_spec hr
         have hm_le : m ≤ n := Nat.find_min' hr ⟨hn, rfl⟩
         have hm_eq_rep : rep r = m := by
-          dsimp [rep]
-          rw [dif_pos hr]
+          simp [rep, hr, m]
         have hmG : m ∈ G := by
           simp only [G, Finset.mem_insert, Finset.mem_image, Finset.mem_univ, true_and]
           exact Or.inr ⟨r, hm_eq_rep⟩
         have haG : a ∈ G := Finset.mem_insert_self a _
-        have hmod : m % a = n % a := hm_spec.2
-        have hdiv : a ∣ (n - m) := by
-          have h1 : m + (n - m) = n := Nat.add_sub_of_le hm_le
-          have h2 : (n - m) % a = 0 := by omega
-          exact Nat.dvd_of_mod_eq_zero h2
+        have hmod : m ≡ n [MOD a] := hm_spec.2
+        have hdiv : a ∣ (n - m) := (Nat.modEq_iff_dvd' hm_le).mp hmod
         rcases hdiv with ⟨q, hq⟩
         have hn_eq : n = m + q * a := by
           have h1 : m + (n - m) = n := Nat.add_sub_of_le hm_le
@@ -95,7 +91,7 @@ theorem addSubmonoid_nat_finitely_generated (S : AddSubmonoid ℕ) :
         exact (AddSubmonoid.closure (G : Set ℕ)).add_mem
           (AddSubmonoid.subset_closure (Finset.mem_coe.mpr hmG))
           (nsmul_mem_of_mem (AddSubmonoid.subset_closure (Finset.mem_coe.mpr haG)) q)
-  · push_neg at hpos
+  · push Not at hpos
     refine ⟨∅, by simp, ?_⟩
     apply le_antisymm
     · rw [AddSubmonoid.closure_le]
@@ -109,12 +105,12 @@ theorem addSubmonoid_nat_finitely_generated (S : AddSubmonoid ℕ) :
 is a nonnegative integer linear combination `x * a + y * b`. -/
 theorem frobenius_two_coprime {a b : ℕ} (ha : 0 < a) (hcop : Nat.Coprime a b)
     {n : ℕ} (hn : a * b ≤ n) : ∃ x y : ℕ, n = x * a + y * b := by
-  haveI : NeZero a := ⟨Nat.ne_of_gt ha⟩
+  have : NeZero a := ⟨Nat.ne_of_gt ha⟩
   let f : Fin a → Fin a := fun y => ⟨(y.val * b) % a, Nat.mod_lt _ ha⟩
   have hf_inj : Function.Injective f := by
     intro y₁ y₂ h
     have hmod : y₁.val * b ≡ y₂.val * b [MOD a] := congrArg Fin.val h
-    have hy : y₁.val ≡ y₂.val [MOD a] := hmod.cancel_right_of_coprime hcop.symm
+    have hy : y₁.val ≡ y₂.val [MOD a] := hmod.cancel_right_of_coprime hcop
     apply Fin.ext
     rw [Nat.ModEq, Nat.mod_eq_of_lt y₁.isLt, Nat.mod_eq_of_lt y₂.isLt] at hy
     exact hy
@@ -124,10 +120,7 @@ theorem frobenius_two_coprime {a b : ℕ} (ha : 0 < a) (hcop : Nat.Coprime a b)
   have hy_le : y.val * b ≤ n := by
     have h1 : y.val * b ≤ a * b := Nat.mul_le_mul_right b (Nat.le_of_lt y.isLt)
     exact le_trans h1 hn
-  have hdiv : a ∣ (n - y.val * b) := by
-    have h1 : y.val * b + (n - y.val * b) = n := Nat.add_sub_of_le hy_le
-    have h2 : (n - y.val * b) % a = 0 := by omega
-    exact Nat.dvd_of_mod_eq_zero h2
+  have hdiv : a ∣ (n - y.val * b) := (Nat.modEq_iff_dvd' hy_le).mp hymod
   rcases hdiv with ⟨x, hx⟩
   refine ⟨x, y.val, ?_⟩
   have h1 : y.val * b + (n - y.val * b) = n := Nat.add_sub_of_le hy_le
@@ -154,7 +147,7 @@ theorem addSubmonoid_eventually_all_gcd_multiples (S : AddSubmonoid ℕ) (G : Fi
       set g' := G'.gcd id
       set g := Nat.gcd b g'
       have hgcd_eq : (insert b G').gcd id = g := by
-        simp [g, g', Finset.gcd_insert]
+        rw [Finset.gcd_insert]; rfl
       rw [hgcd_eq]
       have hg_pos : 0 < g := Nat.gcd_pos_of_pos_right b hg'_pos
       refine ⟨hg_pos, ?_⟩
@@ -186,7 +179,7 @@ theorem addSubmonoid_eventually_all_gcd_multiples (S : AddSubmonoid ℕ) (G : Fi
             _ = x * b + (y + N') * g' := by rw [hb_mul, hg'_mul]
         rw [hkg]
         exact S.add_mem (nsmul_mem_of_mem hbS x) (hN' (y + N') (by omega))
-    · push_neg at hG'pos
+    · push Not at hG'pos
       have hb_pos : 0 < b := by
         rcases hpos with ⟨x, hx, hxpos⟩
         rcases Finset.mem_insert.mp hx with rfl | hxG'
@@ -219,7 +212,7 @@ theorem uhf_stage_in_monoid_iff_gcd_dvd (S : AddSubmonoid ℕ) (G : Finset ℕ)
   have hg_dvd_S : ∀ n ∈ S, G.gcd id ∣ n := by
     intro n hn
     rw [← hgen] at hn
-    refine AddSubmonoid.closure_induction (p := fun x _ => G.gcd id ∣ x) ?_ ?_ ?_ hn
+    refine AddSubmonoid.closure_induction ?_ ?_ ?_ hn
     · intro x hx
       exact Finset.gcd_dvd (Finset.mem_coe.mp hx)
     · exact dvd_zero _

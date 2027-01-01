@@ -5,6 +5,7 @@ import OrderNineColorCert
 import MainMatchingData
 import ReferenceModel
 import PerturbationAndCoercivity
+import TraceEstimatesAndPinching
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -76,3 +77,18 @@ import PerturbationAndCoercivity
 #print axioms NormalOrbitMonoids.Perturbation.young_coercivity_from_global_bound
 #print axioms NormalOrbitMonoids.Perturbation.zero_defect_from_nonpos_Gt
 #print axioms NormalOrbitMonoids.Perturbation.nonmember_norm_gap_lower_bound
+
+#print axioms NormalOrbitMonoids.TraceEstimates.frobNormSq_eq_re_trace
+#print axioms NormalOrbitMonoids.TraceEstimates.frobNormSq_nonneg
+#print axioms NormalOrbitMonoids.TraceEstimates.frobNormSq_eq_zero_iff
+#print axioms NormalOrbitMonoids.TraceEstimates.hilbert_schmidt_cauchy_schwarz
+#print axioms NormalOrbitMonoids.TraceEstimates.pinch_comm_eq_zero
+#print axioms NormalOrbitMonoids.TraceEstimates.trace_comm_mul_eq_sub_pinch
+#print axioms NormalOrbitMonoids.TraceEstimates.sub_pinch_eq_offdiag_comm_sum
+#print axioms NormalOrbitMonoids.TraceEstimates.trace_proj_triple_sub_symm
+#print axioms NormalOrbitMonoids.TraceEstimates.trace_proj_triple_error_two_commutators
+#print axioms NormalOrbitMonoids.TraceEstimates.spectral_weight_nonneg
+#print axioms NormalOrbitMonoids.TraceEstimates.spectral_weights_sum
+#print axioms NormalOrbitMonoids.TraceEstimates.spectral_sum_S0_commutator_identity
+#print axioms NormalOrbitMonoids.TraceEstimates.commutators_with_Y3_from_S0
+#print axioms NormalOrbitMonoids.TraceEstimates.uhf_common_stage_in_monoid

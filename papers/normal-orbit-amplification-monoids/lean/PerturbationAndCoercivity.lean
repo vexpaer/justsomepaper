@@ -121,8 +121,11 @@ theorem schur_graph_residual {n : Type*} [Fintype n] [DecidableEq n]
       _ = F * J * F * R_F := by simp only [Matrix.mul_assoc]
     have hcancel : (F * J - γ • F) * R_F = -F := by
       have h1 : (F * J - γ • F) * R_F = -((γ • F - F * J * F) * R_F) := by
-        rw [Matrix.sub_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.smul_mul,
-          hRF_left, hFJRF, neg_sub]
+        calc (F * J - γ • F) * R_F
+            = F * J * R_F - (γ • F) * R_F := Matrix.sub_mul (F * J) (γ • F) R_F
+          _ = F * J * F * R_F - (γ • F) * R_F := by rw [hFJRF]
+          _ = -((γ • F) * R_F - F * J * F * R_F) := by rw [neg_sub]
+          _ = -((γ • F - F * J * F) * R_F) := by rw [Matrix.sub_mul (γ • F) (F * J * F) R_F]
       rw [h1, hRF_inv]
     dsimp [L_g]
     calc F * (J - γ • (1 : Matrix n n ℂ)) * (E + R_F * (F * J * E))

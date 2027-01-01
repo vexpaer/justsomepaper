@@ -40,3 +40,7 @@ At border rank three, exact universal first two positive-count rows and all-ambi
 ## January 1: border-rank-four minimum and first two rows
 
 [Supplement PDF](multipartite-border-rank-four-inertia/paper.pdf) · [Audit](multipartite-border-rank-four-inertia/AUDIT.md). In arbitrary multipartite dimensions at level four, exact minimum non-PSD rank 25/27/29 or nonexistence; exact first two positive-count rows r=24,25 and complete laws on 3×3×3 and 2×2×2×4. 31,336 exhaustive core ranks, 30,823 box ranks, 323 one-face extensions; upper bounds analytic, including a new K6 double-anchor core. Explicit rational three-qutrit witness. No general higher secants, APPT–AS, numerical spectra, external review or new Lean. Six axes reviewed; provisional O/92 (21/25/18/15/8/5) retained, no new O project.
+
+## January 1: border-rank-five first two rows
+
+[Supplement PDF](multipartite-border-rank-five-inertia/paper.pdf) · [Audit](multipartite-border-rank-five-inertia/AUDIT.md). Universal minimum non-PSD rank 31, attained iff at least five active modes; no rank at most 32 with fewer modes. Exact first two positive rows r=30,31, and general O(k log k) upper construction for unrestricted-format minimum. Two finite fields independently reproduce the full 1,877,977 ordinary-core census; upper ranks analytic. No higher-row or full small-mode minimum classification, APPT–AS, external review or Lean. Six axes reviewed, O/92 provisional retained.

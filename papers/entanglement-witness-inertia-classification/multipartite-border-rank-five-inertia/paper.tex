@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={First nonzero inertia rows at multipartite border rank five},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\title{First nonzero inertia rows at multipartite border rank five}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a Hermitian form nonnegative on the multipartite border-rank-five cone cannot be non-positive-semidefinite with fewer than 30 positive eigenvalues, in any tensor format. The first two positive-count rows, 30 and 31, are completely classified. In particular the universal minimum total rank of a non-PSD witness is 31, attained precisely in tensor formats with at least five nontrivial factors; no tensor format with fewer than five such factors has a non-PSD witness of total rank at most 32. These obstructions require a projection analysis beyond the secant dimension of a five-qubit subspace. We give an exhaustive simplicial-core certificate in two different finite fields, and prove the upper dimension bounds analytically. We also record a general $O(k\log k)$ upper bound on the unrestricted-format minimum rank at border rank $k$.
+\end{abstract}
+\section{Statement}
+For $V=\bigotimes_{i=1}^m\C^{d_i}$, discard factors of dimension one and put $N=\prod_i d_i$. Let $X_k$ be the affine closure of sums of at most $k$ product vectors. A level-$k$ witness is a Hermitian operator nonnegative on $X_k$. Denote its inertia by $(q,z,r)$ with negative, zero and positive counts.
+\begin{theorem}\label{main}
+At level five no non-PSD witness exists for $r<30$. For $r=30$ or $31$, the maximal negative count is
+\[
+\begin{array}{c|cc}
+& r=30&r=31\\\hline
+ m\ge5&2&\min(2,N-31)\\
+ m<5&0&0.
+\end{array}
+\]
+The rows apply when $r\le N$. Every smaller nonnegative count is attainable. The universal minimum non-PSD total rank is 31; a rank-31 non-PSD witness exists if and only if $m\ge5$. For $m<5$ every witness of total rank at most 32 is PSD. No claim is made here about all higher rows or the exact minimum in formats with fewer than five modes.
+\end{theorem}
+
+\section{Finite reduction}
+The order-ideal projection theorem of the companion Schmidt-number hierarchy gives existence of inertia $(q,N-r-q,r)$ iff some product-coordinate order ideal $I$ of size $r+q$ has projected cone affine dimension $D(I)\le r$. It applies to $X_k$ for every $k$: spectral projection and the projective dimension theorem give necessity, the generic Jacobian rank condition on spectral row spaces is closed, and a local triangular Borel-fixed row space is a coordinate order ideal. A generic negative plane and compactness give sufficiency. We use the same reduction as in the level-three and level-four supplements.
+
+Replacing nonzero categories by vertices gives a downward-closed simplicial complex with one face per coordinate. No face has two categories of the same physical mode. Its moment map is
+\[
+  M_F=\sum_{\ell=1}^5 w_\ell\prod_{j\in F} x_{\ell j}.
+\]
+Distinct monomial evaluations show that deleting a vertex incident to $t\le5$ faces reduces the number of faces and generic Jacobian rank by exactly $t$: the $t\times5$ block of derivatives in that vertex's latent variables has full row rank. Hence we can peel until every vertex in a deficient core is in at least six faces.
+
+At size at most 32, any five-vertex face forces the full simplex on five vertices, with exactly 32 faces. Otherwise all faces have size at most four. Let $v,e,t,u$ be the numbers of vertices, edges, triangles and tetrahedra. Graph degree at least three is necessary for incidence six. Thus
+\[
+ 5v\le2e+3t+4u\le4(31-v)-2e\le124-7v,
+\]
+so $v\le10$. If $v=10$, then $e\ge15$ and $t+u\le21-e\le6$. Two distinct tetrahedra need at least seven distinct triangles, impossible here. Thus $u\le1$, giving
+\[
+ 2e+3t+4u\le 2e+3(21-e)+1=64-e\le49<50.
+\]
+This excludes $v=10$. Thus all ordinary cores have at most nine vertices, regardless of ambient format. The universal finite reduction is essential: enumerating only small tensor formats would not prove the claim.
+
+\section{Exact exhaustive certificate}
+Enumerate graphs via adjoining a vertex with every possible neighborhood to a representative graph on the preceding number of vertices. The representative is the minimum adjacency bit encoding among permutations within the degree-sorted classes. This is a canonical representation since isomorphic graphs have identical sorted degree lists; induction proves generation completeness. The graph counts for $v=2,\ldots,9$ are
+\[
+ 2,4,11,34,156,1044,12346,274668.
+\]
+For every graph satisfying the degree, incidence and size necessary bounds, enumerate all triangle subcollections and all tetrahedron subcollections supported on four chosen triangles. Retain cores with all vertex incidences at least six. The resulting census may contain several presentations of isomorphic complexes, which is harmless.
+\[
+\begin{array}{r|r|r@{\qquad}r|r|r}
+R&\text{cores}&\text{deficient}&R&\text{cores}&\text{deficient}\\\hline
+14&4&0&24&1278&0\\
+15&1&0&25&3930&0\\
+16&1&0&26&10927&0\\
+18&16&0&27&27043&0\\
+19&109&0&28&60279&0\\
+20&220&0&29&122402&0\\
+21&264&0&30&235828&0\\
+22&294&0&31&458954&1\\
+23&463&0&32&955964&0
+\end{array}
+\]
+In total we find 1,877,977 ordinary core presentations. All except one have a full-row-rank minor of the moment Jacobian. The same entire census and rank result are obtained independently modulo the prime $1000003$ and over $\mathbb F_{256}=\mathbb F_2[x]/(x^8+x^4+x^3+x+1)$. For the latter polynomial the included exact divisor test proves irreducibility. Both evaluate at explicit fixed pseudorandom integer labels in the relevant field. The weight coordinates are fixed at one for evaluation but their derivatives are included. Any nonzero characteristic-$p$ minor proves the corresponding characteristic-zero polynomial is nonzero, including in the extension field (a zero polynomial would vanish at every point over every extension). The two calculations are deterministic certificates and do not require a conjecture about generic random ranks.
+
+The unique ordinary deficient core has size 31: all proper subsets of a five-vertex set. Its dimension is at least 30 by the minor and at most $5(5+1)=30$ by the parameter count. The exceptional full five-face, omitted from the ordinary enumeration, has 32 faces and dimension exactly 30: it contains the boundary and uses the same 30 parameters. These are analytic upper dimension bounds, not consequences of finite-field deficiency.
+
+\section{Proof of Theorem~\ref{main}}
+Peeling preserves deficiency. It follows that every ideal of size at most 30 is full-dimensional; the only deficient size-31 complex is the five-vertex boundary. This forces five distinct physical modes since all pairs are present. At size 32 the deficient complexes are exactly the full five-face, or the boundary with one additional isolated vertex: any peeling must delete exactly one singleton to reach a 31-face deficient core. Their dimensions are 30 and 31 respectively.
+
+If a form has $q>0$ and $r<30$, downselect its ideal to size $r+1$ by deleting maximal faces, contradicting dominance. If $r=30$, any deficient ideal contains the 31-face boundary. A new vertex anywhere in it increases dimension to at least 31 by adding its isolated singleton as a subcomplex, so it has at most 32 faces. This proves the bound $q\le2$. Both the boundary and full cube are order ideals in five distinct qubit subspaces and attain the asserted row. If $r=31$, any deficient ideal contains a deficient size-32 subcomplex, hence contains the boundary. There can be at most one new vertex in addition to its five vertices: two singletons raise its rank to 32, and an incident edge to one new vertex also raises it to 32 by peeling incidence two. Thus at most 33 faces can occur, giving $q\le2$; in exactly five qubits $N=32$ gives $q\le1$. For larger formats with five or more active modes, the full cube plus one further isolated category is an order ideal of size 33 and dimension 31, giving two negatives. In exactly five qubits, positive padding of the size-32 rank-30 construction gives one negative at 31 positives. Smaller negative counts may be removed by PSD additions. For fewer than five modes no deficient ideal of size at most 32 exists. This proves the theorem.
+
+\section{General upper construction}
+For $k\ge1$ let $s$ be any integer with $2^s>k(s+1)$. The full $s$-qubit cube has parameter bound $k(s+1)$ and any order ideal of size $k(s+1)+1$ gives a non-PSD witness of that total rank. Therefore, letting $s$ be the smallest such integer, the unrestricted-format minimum rank is at most
+\[
+ k(s+1)+1=k\log_2 k+k\log_2\log_2 k+O(k)\qquad(k\to\infty).
+\]
+Indeed testing $s=\lceil\log_2 k+\log_2\log_2 k\rceil+2$ suffices for large $k$, and the opposite inequality for the least such $s$ follows by taking logarithms in $2^s>k(s+1)$. This is an upper construction only, not an asymptotic lower bound; at $k=5$ the construction is sharp by the theorem. 
+
+\section{Reproducibility and scope}
+Run \texttt{sh reproduce.sh} using a C++17 compiler and Python 3. The two finite-field codes regenerate identical full census and deficiency lists. The field polynomial irreducibility, rank lower witnesses, universal incidence reduction and analytic upper bounds are separate ingredients. The full arbitrary-format minimum is not classified for fewer than five active modes; higher positive-count rows, general APPT--AS equivalence and numerical spectra remain open. No Lean formalization or external verification is claimed. The known five-qubit secant dimension (Catalisano--Geramita--Gimigliano~\cite{CGG}, and equations studied by Oeding--Sam~\cite{OS}) and prior generic entangled-subspace theory are credited; novelty is the universal low-support obstruction and both exact rows.
+
+\begin{thebibliography}{9}
+\bibitem{LJ} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, \emph{Quantum} 6 (2022), 760, \url{https://arxiv.org/abs/2010.02876}.
+\bibitem{LM} J. M. Landsberg and L. Manivel, Generalizations of Strassen's equations for secant varieties of Segre varieties, \emph{Comm. Algebra} 36 (2008), 405--422, \url{https://arxiv.org/abs/math/0601097}.
+\bibitem{CGG} M. V. Catalisano, A. V. Geramita and A. Gimigliano, Secant varieties of products of projective lines are not defective for at least five factors, \emph{J. Algebraic Geom.} 20 (2011), 295--327, \url{https://arxiv.org/abs/0809.1701}.
+\bibitem{OS} L. Oeding and S. V. Sam, Equations for the fifth secant variety of Segre products of projective spaces, \emph{Experimental Mathematics} 25 (2016), 94--99, \url{https://arxiv.org/abs/1502.00203}.
+\bibitem{W} X. Wang, Complete inertia classification of entanglement witnesses, accompanying hierarchy and level-three/four supplements, JustSomePaper, January 2027.
+\end{thebibliography}
+\end{document}

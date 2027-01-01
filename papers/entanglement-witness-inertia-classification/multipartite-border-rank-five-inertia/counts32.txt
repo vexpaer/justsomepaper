@@ -1,0 +1,26 @@
+graphs 2 2
+graphs 3 4
+graphs 4 11
+graphs 5 34
+graphs 6 156
+graphs 7 1044
+graphs 8 12346
+graphs 9 274668
+R 14 cores 4 deficient 0
+R 15 cores 1 deficient 0
+R 16 cores 1 deficient 0
+R 18 cores 16 deficient 0
+R 19 cores 109 deficient 0
+R 20 cores 220 deficient 0
+R 21 cores 264 deficient 0
+R 22 cores 294 deficient 0
+R 23 cores 463 deficient 0
+R 24 cores 1278 deficient 0
+R 25 cores 3930 deficient 0
+R 26 cores 10927 deficient 0
+R 27 cores 27043 deficient 0
+R 28 cores 60279 deficient 0
+R 29 cores 122402 deficient 0
+R 30 cores 235828 deficient 0
+R 31 cores 458954 deficient 1
+R 32 cores 955964 deficient 0

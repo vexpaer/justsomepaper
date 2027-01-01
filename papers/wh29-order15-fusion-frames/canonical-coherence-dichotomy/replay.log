@@ -1,0 +1,24 @@
+=== Round 425 (Rev2) Pure-Integer Zero-Rounding Interval Verifier (Unformalized) ===
+  [PASS] Self-AST audit: zero float/complex/true-division/external-math tokens.
+
+--- Part A: Non-Negative Two-Copy Primal Certificates (Block 0 Only, 7/16 Residuals) ---
+  [PASS] Part A Primal M=55  (nb=19, K= 54, min_W=129 >= 0): L_{2,+}^SDP(55) >= 1.739693 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal M=115 (nb=39, K=114, min_W= 30 >= 0): L_{2,+}^SDP(115) >= 1.742585 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal p=61  (nb=23, K= 62, min_W=134 >= 0): L_{2,+}^SDP(61) >= 1.748114 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal p=79  (nb=29, K= 80, min_W= 80 >= 0): L_{2,+}^SDP(79) >= 1.739390 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal p=97  (nb=35, K= 98, min_W= 53 >= 0): L_{2,+}^SDP(97) >= 1.746829 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal p=103 (nb=37, K=104, min_W= 47 >= 0): L_{2,+}^SDP(103) >= 1.757389 > sqrt(3), min_piv_lo > 0
+  [PASS] Part A Primal M=91  (nb=51, K= 67, min_W= 52 >= 0): L_{2,+}^SDP(91) >= 1.746458 > sqrt(3), min_piv_lo > 0
+
+--- Part B: All-Order Genuine Mixed-State Barriers rho_M^* in D(V_0(M)) (9/16 Residuals) ---
+  [PASS] Part B Mixed  M=85  (r=29, K=84, diag rho^* > 0): mu_mixed(85)  <= 1.727941 < sqrt(3)  [ALL t >= 1 BLOCKED; SEPARATES FROM L_{2,eq}]
+  [PASS] Part B Mixed  p=  7 (r= 3, K=  8, 2x2+diag rho^* > 0): mu_mixed( 7) <= 1.321802 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 13 (r= 5, K= 14, 2x2+diag rho^* > 0): mu_mixed(13) <= 1.530794 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 19 (r= 7, K= 20, 2x2+diag rho^* > 0): mu_mixed(19) <= 1.607440 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 31 (r=11, K= 32, 2x2+diag rho^* > 0): mu_mixed(31) <= 1.657788 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 37 (r=13, K= 38, 2x2+diag rho^* > 0): mu_mixed(37) <= 1.674785 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 43 (r=15, K= 44, 2x2+diag rho^* > 0): mu_mixed(43) <= 1.713279 < sqrt(3)  [ALL t >= 1 BLOCKED]
+  [PASS] Part B Mixed  p= 67 (r=23, K= 68, 2x2+diag rho^* > 0): mu_mixed(67) <= 1.728954 < sqrt(3)  [ALL t >= 1 BLOCKED; SEPARATES FROM L_{2,eq}]
+  [PASS] Part B Mixed  p= 73 (r=25, K= 74, 2x2+diag rho^* > 0): mu_mixed(73) <= 1.723875 < sqrt(3)  [ALL t >= 1 BLOCKED; SEPARATES FROM L_{2,eq}]
+
+ALL 16/16 NON-TRIVIAL RESIDUALS OF L_17 VERIFIED UNCONDITIONALLY (7 PRIMAL > sqrt(3) + 9 MIXED-STATE ALL-ORDER BARRIERS < sqrt(3)).

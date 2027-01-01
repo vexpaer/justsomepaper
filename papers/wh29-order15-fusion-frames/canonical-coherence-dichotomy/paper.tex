@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact coherence dichotomy on sixteen canonical Weyl fixed spaces}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Herm}{Herm}
+\title{Exact coherence dichotomy on sixteen canonical Weyl fixed spaces}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\maketitle
+\begin{abstract}
+On sixteen specified canonical order-three Weyl--Heisenberg fixed spaces, we classify whether the minimum normalized maximum displacement overlap of a density matrix is above or below $\sqrt3$: seven strict lower bounds on all trace-one Hermitian operators and nine strictly positive density matrices with strict upper bounds. The latter also obstruct mixed-state tensor-product relaxations containing every density-matrix tensor power. The claims use exact interval certificates, not a solution of the SIC existence or general stabilizer cyclicity conjectures.
+\end{abstract}
+\section{Construction and scope}
+For odd prime $p$, use displacements $D_{a,b}|x\rangle=\zeta_p^{ab/2+bx}|x+a\rangle$ with indices in $\mathbb F_p$ and $2^{-1}$ taken in that field. For composite $M=pq$ use tensor products of the two local displacements; CRT labels differ by invertible local coordinate rescalings and phases, which do not change maximum modulus. Only the following canonical fixed spaces $V_0(M)$ are considered, not every order-three eigenspace or arbitrary Clifford stabilizer.
+
+For $p\equiv1\pmod3$, choose the smallest primitive root $g$ as in the verifier and the orthonormal basis of the full space consisting of $|0\rangle$ and
+\[
+ f_j=(p-1)^{-1/2}\sum_{h=0}^{p-2} \zeta_{p-1}^{-hj}|g^h\rangle,\quad j=0,\ldots,p-2.
+\]
+The character labels for the generator $|x\rangle\mapsto|gx\rangle$ are $0$ and $j$. Restrict to labels $0\pmod3$ for prime $M$. For $p\equiv2\pmod3$, use a generator of the norm-one torus
+$\{\left(\begin{smallmatrix}a&-b\\b&a-b\end{smallmatrix}\right):a^2-ab+b^2=1\}$.
+Choose the first generator in lexicographic enumeration of $(a,b)$ as in the verifier. Translate its character labels by the missing character so that the labels are $1,\ldots,p$. For a composite $M$ take the spans of pairs of local eigenvectors whose translated labels sum to zero modulo three, using the split labels unchanged. In each case the full product torus acts on this fixed space. These choices are the precise finite test objects; no transfer to other eigenphase or support settings is asserted.
+
+Let $\widetilde D_u$ denote compression to $V_0(M)$ and set
+\[
+ C_M(\rho)=M\max_{u\ne0}|\Tr(\rho\widetilde D_u)|,\qquad
+ c_M=\inf_{\rho\succeq0,\Tr\rho=1}C_M(\rho).
+\]
+\begin{theorem}
+On $M\in\{55,115,61,79,97,103,91\}$, every trace-one Hermitian operator on the stated fixed space satisfies $C_M>\sqrt3$. On $M\in\{7,13,19,31,37,43,67,73,85\}$, there is a positive definite density matrix with $C_M<\sqrt3$. In particular these sixteen fixed spaces have the indicated strict dichotomy for $c_M$.
+\end{theorem}
+\section{Proof and exact certificate}
+For orbit-constant nonnegative weights $w_u$ with sum one, define $Q_w(X)=\sum_{u\ne0}w_u|\Tr(X\widetilde D_u)|^2$. Let $E$ be averaging over conjugation by the product torus. The function $Q_w$ is convex and invariant, so $Q_w(E(X))\le Q_w(X)$ and $\Tr E(X)=\Tr X$. Thus $Q_w(X)\ge\gamma (\Tr X)^2$ for every Hermitian $X$ if and only if the same holds on the torus-invariant real Hermitian space. In a basis of its diagonal entries and the normalized real and imaginary off-diagonal entries within identical-character blocks, the condition is precisely
+\[
+ S_0=\sum_O w_O\sum_{u\in O}\operatorname{Re}(v_uv_u^*)-\gamma ee^T\succeq0,
+\]
+where $v_u$ contains the compressed displacement trace pairings and $e$ gives trace. This proves why the smaller matrix suffices; no signed weight argument is used for nonconstant overlaps. On the seven lower-bound rows the accompanying script certifies $S_0\succ0$ with positive rational weights, normalization, and $M^2\gamma>3$. Hence $C_M\ge M\sqrt\gamma>\sqrt3$ uniformly.
+
+For the anisotropic factors, an element $G=(\alpha,\beta;\gamma,\delta)$ with $\beta\ne0$ has implementing unitary entries
+\[
+ U_{x,y}=p^{-1/2}\zeta_p^{(\delta x^2-2xy+\alpha y^2)/(2\beta)}.
+\]
+The linear geometric sum in $UD_{a,b}U^*$ forces $x-z=\alpha a+\beta b$; substituting gives precisely $D_{\alpha a+\beta b,\gamma a+\delta b}$ by $\alpha\delta-\beta\gamma=1$. Since $G$ has order $p+1$, $U^{p+1}=\lambda I$ by irreducibility. The two chirps have determinant one ($p\ge5$), and the scaled Fourier matrix has determinant a fourth root of unity (its fourth power is identity). Therefore $\lambda^{4p}=1$. Exact interval root isolation separates the finite candidate roots; the verifier normalizes $U$ to order dividing $p+1$. Projectors obtained by the finite character sums have exact integer trace, isolated to zero or one, proving the one missing character and one-dimensional remaining lines. A nonzero diagonal entry of each rank-one projector gives a normalized eigenvector by dividing its column by the square root of that entry. The split character basis is given explicitly above. On the product of split factors for $91$, pairing product-torus orbits does not require any additional symmetry assumption: the paired orbits simply receive equal weight and the verifier sums both separately.
+
+The interval arithmetic uses integer midpoints and radii at scale $10^{40}$, rounding outwards for product, positive-denominator division and square root. Machin's identity and the alternating series bound for arctangents enclose $\pi$; Taylor bounds on the reduced angles enclose sine and cosine. Real $LDL^T$ elimination with positive lower pivot bounds proves strict positive definiteness of each certificate. Every orbit size and its weighted normalization are checked. On the nine upper-bound rows, the script constructs a diagonal density matrix in the selected tensor eigenbasis ($85$) or a two-by-two Hermitian equal-character block and positive diagonal entries (split primes). Trace is exactly one, positive definiteness follows from the strict determinant test and positive diagonal entries, and the overlap bound is outward-rounded independently for each orbit. The exact integer certificate and algorithm, including all weights and density entries, are in \texttt{verify\_round425\_rev2.py}. The independent replay was byte-identical to the original log.
+\begin{center}
+\begin{tabular}{rr|rr}
+\toprule
+$M$ & certified lower $C_M$ & $M$ & certified upper $c_M$\\
+\midrule
+55&1.739693&7&1.321802\\
+115&1.742585&13&1.530794\\
+61&1.748114&19&1.607440\\
+79&1.739390&31&1.657788\\
+97&1.746829&37&1.674785\\
+103&1.757389&43&1.713279\\
+91&1.746458&67&1.728954\\
+&&73&1.723875\\
+&&85&1.727941\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Tensor-power scope}
+For each upper-bound row take the certified density $\rho$. For all integers $t\ge1$ its tensor power is permutation invariant, separable and PPT across every bipartition, and its maximum over nonidentity displacements in every factor is exactly $C_M(\rho)^t<3^{t/2}$ after scaling by $M^t$. Thus no relaxation with this objective whose feasible set includes these product density matrices can prove the opposite bound, at any finite copy order. The state is not supported on the bosonic symmetric subspace for $t\ge2$ because it has full rank. No conclusion is made for pure-state-only, equiangularity-enforced, or bosonic hierarchies. Earlier private signed-weight equiangular estimates are not used here. The original first-order dual barriers (R418, repository commit 7f27508b) concerned a distinct relaxation. Standard Weyl representation, Clifford covariance and torus character theory precede this work \cite{appleby,gh}; the finite certificates above are the new supplement, not a new general symmetry theorem.
+\paragraph{Verification and disclosure.} Unformalized; no Lean or external peer review. AI assistance was used in discovery, optimization, drafting and verification. The author line is separate from that disclosure. The numerical certificates and proof scope were independently audited in the repository workflow.
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107. \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+\bibitem{gh} S. Gurevich and R. Hadani, Bounds on certain higher-dimensional exponential sums via the self-reducibility of the Weil representation, \href{https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf}{author manuscript}.
+\end{thebibliography}
+\end{document}

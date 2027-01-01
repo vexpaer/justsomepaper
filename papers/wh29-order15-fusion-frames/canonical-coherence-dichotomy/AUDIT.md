@@ -1,0 +1,8 @@
+# Audit
+
+- Gemini1 G1-01 Round 425 revision 2; received exact ZIP SHA-256 caf364489058018e597150f14d735a1a1c7e89765ab92219502c4464abd78f9d. Original standalone verifier SHA-256 and run log are preserved here.
+- Independent full replay output matched the supplied run1.out byte for byte (SHA-256 b427277c5d9443ccbc695c752b8db8a643c53e8722d381e066fa839b7356a759). Seven positive dual matrix checks and nine full-rank mixed state certificates passed. Verified interval arithmetic operations, alternating-series tails, finite-order scalar isolation and integer projector traces. Coordinate-wise interval root isolation implies a Euclidean root separation bound by 2 sqrt(2) times the per-coordinate error, strictly below the stated 1/(3p) gap.
+- Corrected manuscript states the exact local character basis and CRT-product spaces, and uses Jensen twirl solely for nonnegative weights. At 91, paired torus orbit weights do not require covariance under the additional orbit pairing.
+- Retains only results proved by the included verifier and analytic reduction; no R423/R424 signed-weight claims. The tensor relaxation obstruction applies only to a relaxation containing the displayed mixed tensor powers with the stated product-overlap objective, not symmetric-subspace or pure-state relaxations.
+- Prior art: Appleby (2005), quant-ph/0412001; Gurevich--Hadani on Weil self-reducibility and torus characters; earlier repository R418 (7f27508b) concerns first-order dual barriers. Targeted public literature review did not locate these exact sixteen finite certificates; no universal priority claim.
+- E/89 parent rating unchanged. Unformalized; no full SIC solution, no external submission.

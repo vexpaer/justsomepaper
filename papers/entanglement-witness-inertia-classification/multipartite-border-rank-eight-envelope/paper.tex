@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The complete unrestricted inertia envelope at multipartite border rank eight}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete unrestricted inertia envelope at multipartite border rank eight}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+For witnesses nonnegative on tensors of complex border rank at most eight, the unrestricted maximum number of negative eigenvalues at $r=8(d+1)+s$ positive eigenvalues, $d\ge6$ and $0\le s\le7$, is $2^d-8(d+1)$; it is zero below 56 positives. Every smaller count is attained. In formats with at least $d$ active factors the ambient-truncated maximum is sharp, and attaining the unrestricted maximum requires at least $d$ active factors. A two-sided tangent/evaluation splitting lemma, a finite incidence reduction to four exceptional eight-vertex cases, and exhaustive exact rank certificates prove the initial band. An entropy induction establishes all later bands.
+\end{abstract}
+\section{Notation and main statement}
+Let $X_k$ be the closed complex cone of tensors of border rank at most $k$. By the Borel projection criterion \cite{hierarchy}, a Hermitian witness nonnegative on $X_k$ with $q>0$ negative and $r$ positive eigenvalues exists exactly when an order ideal $I$ of $m=r+q$ product-coordinate positions has projected dimension $D_k(I)\le r$. All counts must sum to the ambient dimension $N$. Represent the ideal by a downward family on $v$ non-base category vertices; no face uses two vertices in the same factor. Its chart
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}
+\]
+has generic Jacobian rank $D_k(I)$. The binary model preserves these polynomials.
+\begin{theorem}\label{thm}
+For $r<56$ there are no non-PSD level-eight witnesses. For $r=8(d+1)+s$, $d\ge6$ and $0\le s\le7$, the unrestricted sharp negative budget is
+\[
+ Q_8(r)=2^d-8(d+1).
+\]
+All $0\le q\le Q_8(r)$ occur. In any fixed format of dimension $N$ with at least $d$ active factors, the maximum is $\min(Q_8(r),N-r)$ for $r\le N$. Attaining the unrestricted maximum needs at least $d$ active factors.
+\end{theorem}
+The first-row results at $r=56$, including the necessity of six active factors, were established in \cite{minima}. We determine every subsequent row. For $k=2,5,6,7$ write $H_k(m)=\min\{r:r+Q_k(r)\ge m\}$, using the unrestricted envelopes in \cite{two,five,six,seven}. In particular $H_6(m)=\min(m,42)$ and $H_7(m)=\min(m,49)$ for $m\le64$. The Borel criterion gives $D_k(S)\ge H_k(|S|)$ even for arbitrary coordinate subsets. The greedy affine-basis deletion lemma of \cite{minima,six} removes a greedy independent basis of incidence rows $(1,\mathbf1_F)$ and adds its rank to the lower bound at the next smaller secant level. On a downward family the first basis uses the empty face and all singletons. Thus for $v$ vertices and $m$ faces, let
+\[
+ \begin{split}
+ G_1(m,v)&=v+1,\\
+ G_k(m,v)&=\max\{H_k(m),\min(m,v+1+H_{k-1}(m-v-1))\}
+ \quad(k=6,7),\\
+ G_2(m,v)&=\max\{H_2(m),\min(m,v+1+h(m-v-1))\},
+ \end{split}
+\]
+where $h(u)=1+\lceil\log_2 u\rceil$ for $u>0$ and $h(0)=0$. These are valid lower bounds, since an affine subspace of dimension $e$ contains at most $2^e$ Boolean points (project onto $e$ independent coordinates).
+\section{Two-sided splitting}
+Following the tangent-space degeneration principle of Abo--Ottaviani--Peterson \cite{aop}, we use a two-sided splitting inequality for these coordinate projections. For one vertex let $A$ and $B\subseteq A$ denote its deletion and link, with $|B|=t$. Ordinary deletion gives $D_k(I)\ge D_k(A)+\min(k,t)$.
+\begin{lemma}\label{split}
+For positive $p,l$ with $p+l=k$,
+\[
+ D_k(I)\ge\min(|A|,D_p(A)+l)+\min(t,D_l(B)+p).
+\]
+\end{lemma}
+\begin{proof}
+Use the binary factor chart, with homogeneous local vectors at the chosen vertex. Specialize the first $p$ product points to the first coordinate vector, and the remaining $l$ to the second. The tangents in the remaining factors and the weight directions give tangent spans $D_p(A)$ and $D_l(B)$ respectively on the two disjoint row sets. The derivatives in the chosen factor from the opposite groups yield $l$ simple evaluation vectors on $A$ and $p$ on $B$, again supported on the indicated row sets. For each row set its square-free monomials are independent functions, so generic opposite-group evaluations extend the tangent span independently up to the row-set dimension. Both open rank conditions hold simultaneously on the irreducible remaining-parameter space. The two ranks add. This uses ordinary local derivatives, including at the second coordinate vector; it does not assume invertible logarithmic derivatives at zero.
+\end{proof}
+For a downward family of size $m$ its total incidence is at most $m\log_2m/2$ (entropy or induction). For small $m$ we strengthen this with $L(1)=0$ and
+\[
+ L(m)=\max_{1\le b\le\lfloor m/2\rfloor}(L(m-b)+L(b)+b).
+\]
+This follows by splitting on any occupied vertex. If the minimum incidence is $t$, then $vt\le L(m-t)+L(t)+t$. If its link has $b$ occupied vertices, set $h=v-1-b$. The remaining $h$ vertices all have incidence at least $t$ in $A$ alone. Fibering $A$ over the other variables, each fiber is downward on $h$ vertices. The ratio of its total incidence to its number of nonempty faces is at most $h2^{h-1}/(2^h-1)$: this follows from the entropy bound since $u\log_2u/(u-1)$ is increasing for $u>1$. There are at most $m-2t$ faces in $A$ containing any of those $h$ vertices, since $B\subseteq A$ has none. Hence if $h>0$,
+\[
+ 2t(2^h-1)\le 2^h(m-2t).
+\]
+Finally if $t>v$, no component of the pair graph can be bipartite: its vertices would occur only in singletons and pairs and have incidence at most $v$. The pair incidence rows have rank $v$ by the odd-cycle alternating-sign argument, and a triple exists since $t>v$. It increases the augmented rank to $v+1$ beyond the pair rows. After the first greedy basis (empty face and singletons) the second greedy basis therefore also has rank $v+1$, giving $D_8\ge2(v+1)+H_6(m-2(v+1))$.
+\section{Initial band}
+We prove simultaneously, for $0\le s\le7$,
+\begin{enumerate}
+\item every family of size $65+s$ has $D_8\ge57+s$;
+\item every family of size $64+s$ in fewer than six active factors has $D_8\ge57+s$.
+\end{enumerate}
+The $s=0$ cases are \cite{minima}. Both families have at least seven vertices. If a minimum incidence $t\le s$, use the smaller-$s$ assertion on the deletion and add $t$. Otherwise, if $|A|\ge56$, ordinary deletion gives the target. If $|A|<56$ then it is dominant at level eight by $R_8=57$; ordinary deletion suffices unless $t\ge17$ in the first assertion or $t\ge16$ in the second.
+
+For seven vertices in the first assertion extend the binary family to size 72, without reducing incidence. The certificate below gives rank 64 for all such families with minimum incidence at least 17, hence rank at least $m-8$ on the original. In the second assertion there is an incompatible pair of category vertices. Extend the family within the 96 positions omitting all faces containing both to size 71. The incompatible-pair certificate gives rank 64 for all these size-71 families of minimum incidence at least 16. Restriction gives rank at least $m-7$.
+
+For $v\ge8$, apply the two greedy bounds, $v+1+H_7(m-v-1)$ and (when $t>v$) the two-basis bound above, and Lemma~\ref{split} with $l=1,2$ using $G$. The exact integer enumeration in \texttt{verify.py} ranges over every $s,t,v,b$ allowed by the incidence bounds and $2^b\ge t$. Only the following four tuples $(m,t,v,b,|A|)$ fail to reach the target:
+\[
+\begin{array}{c|l}
+\text{first assertion}&(72,23,8,6,49)\\
+\text{second assertion}&(71,16,8,4,55),(71,22,8,6,49),(71,23,8,6,48).
+\end{array}
+\]
+All their targets are 64. We close these cases next.
+
+In the three cases with $b=6$ there is one absent link vertex. Split $A$ at it into $A_0,A_1$ on six vertices, with $B,A_1\subseteq A_0$ and $|A_1|\ge t$. If $B$ has a triple, any bipartite component of its pair graph has size at most three. A vertex there would have incidence at most three in $B$, at most $|A_0|-t+3$ in $A_0$, and at most as much in $A_1$. This bounds its total incidence by $2(|A_0|-t+3)+3<t$, since $|A_0|\le |A|-t$. Thus every component is nonbipartite and the exact level-two graph formula \cite{two} gives $D_2(B)=14$. Lemma~\ref{split} with $p=6,l=2$ then gives at least $44+20=64$. The two $t=23$ cases necessarily contain a triple. In the $t=22$ case without a triple, $B$ is the complete 22-position two-skeleton on six vertices, with $D_2(B)=13$. The possible $(|A_0|,|A_1|)$ are $(25,24),(26,23),(27,22)$, and $A_0$ contains this skeleton. The size-49 exceptional certificate gives $D_6(A)\ge43$. The same splitting gives at least $45+19=64$.
+
+In the remaining tuple $(71,16,8,4,55)$, $A$ has seven vertices, each of incidence at least eight because its incidence is at least its incidence in $B$. We claim $D_7(A)\ge51$. If the minimum incidence $u$ is 8 through 11, ordinary deletion gives $\min(55-u,49)+7\ge51$. If 12 through 15, the two-sided split at level seven with $p=6,l=1$ gives at least
+\[
+ \min(55-u,\min(55-u,42)+1)+\min(u,7+\lceil\log_2u\rceil)\ge51.
+\]
+If $u\ge16$, the size-55 certificate below gives rank 51. This proves the claim. Now split the original family with $p=7,l=1$. Its link has four vertices, so the lower bound is $52+12=64$. The initial band is complete.
+\section{Exhaustive exact certificates}
+All rank assertions are lower bounds certified at integer product points modulo primes, so every independent minor lifts to characteristic zero. The rank tests never infer an upper dimension from a modular deficiency.
+\begin{itemize}
+\item \texttt{core72.cpp} and \texttt{core55.cpp}: choose a minimum-incidence vertex of a seven-vertex ideal; enumerate six-cube link orbits under coordinate permutation. Link sizes are 17--31 and 16--23, respectively, by entropy. Enumerate the containing bases with the required size by adding or excluding faces in a topological order. Excluding a face excludes its upset. Cardinality and maximum possible remaining incidences prune impossible branches. Cached modular link echelon spans and incremental projected-base spans certify a whole branch as soon as its present rows reach rank 64 or 51. The two prime and ordering choices certify respectively 2,764,253 and 553,115 branches in the first test; 3,176,646 and 2,160,372 in the second. There is no uncertified terminal.
+\item \texttt{conflictbranch.cpp}: on the five vertices outside the incompatible pair, enumerate base ideals of sizes 24--32 up to permutations, then one of the two links up to base stabilizer and the other link by topological recursion. Take the smaller link first, so swapping the incompatible vertices cannot lose an orbit. Their sizes are at least 16. The same pruning and incremental ranks certify 29,052 and 11,635 branches with no failure. An independent direct enumeration in \texttt{conflict-direct.cpp} tests 120,585 canonical full cores, all passing rank 64.
+\item \texttt{exception49.cpp}: enumerate size-25 through size-27 six-vertex base orbits containing the full two-skeleton, then all subideals of the complementary size using successive maximal-face deletions, quotient by the base stabilizer. In each prime 24,007 tests give rank at least 43.
+\end{itemize}
+These are finite exhaustive proofs, not random samples of the possible ideals. The supplied logs and scripts record all counts. The two runs use primes 1000003 and 1000033 with distinct seeds and, for branch tests, different valid topological orders.
+\section{All later bands}
+For $d\ge7$ prove simultaneously that all families of size $2^d+s+1$, and families of size $2^d+s$ in fewer than $d$ factors, have rank at least $8(d+1)+s+1$. Both require at least $d+1$ occupied vertices. At minimum incidence the deletion satisfies
+\[
+ |A|\ge m\left(1-\frac{\log_2m}{2(d+1)}\right)
+ \ge 2^{d-1}+\frac{2^{d-1}}{d+1}
+ \ge 2^{d-1}+8.
+\]
+The middle inequality follows by monotonicity on $2^d\le m\le2^d+8$ (differentiate); the last holds first at $d=7$ and increases. The previous band's first assertion at $s=7$ therefore gives base rank at least $8(d+1)$. If $t\ge s+1$, ordinary deletion adds at least $s+1$; otherwise use the appropriate smaller-$s$ assertion and add $t$. This completes the double induction.
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Below 56 positives impossibility is $R_8=57$. The rank bound at size $2^d+s+1$ excludes any larger negative count by restricting to a subideal. For attainment take a binary $d$-cube with dimension at most $8(d+1)$ and append $s$ faces along an additional category with a downward link of size $s$, adding at most $s$ dimensions. Its subideals realize all smaller counts. In a format of dimension $N>2^d$ with at least $d$ active factors an extra category compatible with at least $d-1$ binary vertices suffices to form every such link; when $N=2^d$ use only subideals of the cube. Hence ambient truncation is sharp. The second rank bound forbids attainment of the unrestricted maximum with fewer than $d$ active factors.
+\end{proof}
+The initial plateaux are 8 at $56\le r\le63$, 64 at $64\le r\le71$, and 184 at $72\le r\le79$. This is a coupled sign-count theorem, extending ambient-only maximal entangled-subspace dimension questions \cite{lj}. We do not claim an exact smaller-mode law at all budgets, a numerical eigenvalue classification, Lean formalization, or external peer review.
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, \emph{Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections}, \href{https://github.com/vexpaer/justsomepaper/tree/67dbeac96fae5198b79d5c92b1c6f9335a00b9af/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}, 2027.
+\bibitem{two} X. Wang, \emph{Multipartite border-rank-two witness inertia}, \href{https://github.com/vexpaer/justsomepaper/tree/67dbeac96fae5198b79d5c92b1c6f9335a00b9af/papers/entanglement-witness-inertia-classification/multipartite-border-rank-two-inertia}{pinned source}, 2027.
+\bibitem{five} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank five}, \href{https://github.com/vexpaer/justsomepaper/tree/67dbeac96fae5198b79d5c92b1c6f9335a00b9af/papers/entanglement-witness-inertia-classification/multipartite-border-rank-five-envelope}{pinned source}, 2027.
+\bibitem{six} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank six}, \href{https://github.com/vexpaer/justsomepaper/tree/473aabb7d91de491e63315f66eb4d73317472eb5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-envelope}{pinned source}, 2027.
+\bibitem{seven} X. Wang, \emph{The complete unrestricted inertia envelope at multipartite border rank seven}, \href{https://github.com/vexpaer/justsomepaper/tree/18f7406ad36bbf64978127ca237727cbdee7c29a/papers/entanglement-witness-inertia-classification/multipartite-border-rank-seven-envelope}{pinned source}, 2027.
+\bibitem{minima} X. Wang, \emph{Exact minimum ranks and first inertia rows at multipartite border ranks seven, eight and nine}, \href{https://github.com/vexpaer/justsomepaper/tree/a368a88b202be62f26df81875444fcbe143fb0b5/papers/entanglement-witness-inertia-classification/multipartite-border-rank-seven-nine-minima}{pinned source}, 2027.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, \emph{Induction for secant varieties of Segre varieties}, \href{https://arxiv.org/abs/math/0607191}{arXiv:math/0607191}, 2006.
+\bibitem{lj} B. Lovitz and N. Johnston, \emph{Entangled subspaces and generic local state discrimination with pre-shared entanglement}, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}, 2020.
+\end{thebibliography}
+\end{document}

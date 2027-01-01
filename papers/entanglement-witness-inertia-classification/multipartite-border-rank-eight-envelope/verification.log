@@ -1,0 +1,31 @@
+core72 1000003
+link orbits 7352 from 3579977 labeled links
+nodes=23076030 leaves=0 certified_branches=2764253 rankcalls=11728307 fail=0
+core55 1000003
+link orbits 1744 from 724496 labeled links
+nodes=23233310 leaves=0 certified_branches=3176646 rankcalls=11651557 fail=0
+exception49 1000003
+link orbits 72 from 21504 labeled links
+nodes=77052 leaves=47094 canonical_core=24007 rank_ge_43=24007 fail=0
+conflictbranch 1000003
+base orbits 21 from 383
+nodes=331158 B=2726 rankcalls=273332 certified=29052 fail=0
+core72 1000033
+link orbits 7352 from 3579977 labeled links
+nodes=4941036 leaves=0 certified_branches=553115 rankcalls=2660810 fail=0
+core55 1000033
+link orbits 1744 from 724496 labeled links
+nodes=13602502 leaves=0 certified_branches=2160372 rankcalls=6836153 fail=0
+exception49 1000033
+link orbits 72 from 21504 labeled links
+nodes=77052 leaves=47094 canonical_core=24007 rank_ge_43=24007 fail=0
+conflictbranch 1000033
+base orbits 21 from 383
+nodes=157646 B=2726 rankcalls=186576 certified=11635 fail=0
+independent direct census
+base orbits 21 from 383
+size=71 cores=120585
+nodes=2993338 leaves=2993338 canonical_core=120585 rank_ge_target=120585 fail=0
+Residual cases: [[(72, 23, 8, 6, 49, 64, 63)], [(71, 16, 8, 4, 55, 64, 63), (71, 22, 8, 6, 49, 64, 63), (71, 23, 8, 6, 48, 64, 63)]]
+55-face low-degree cases passed
+8000 plateau identities passed

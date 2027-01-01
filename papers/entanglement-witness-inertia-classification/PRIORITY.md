@@ -45,3 +45,7 @@ Targeted searches for general block-positive inertia classifications, positive-e
 ## January 1: exact minima and first inertia rows at border ranks seven through nine
 
 [Supplement PDF](multipartite-border-rank-seven-nine-minima/paper.pdf) · [Audit](multipartite-border-rank-seven-nine-minima/AUDIT.md). Exact unrestricted minimum ranks R7=50, R8=57, R9=64; exact minimum positive rows r=49,56,63 with maximal negative counts 15,8,1 respectively, all attainable iff at least six nontrivial factors. Level-ten minimum narrowed to 75≤R10≤81 via four greedy bases and Boolean hyperplane obstruction. Analytic proof using prior R6 certificate and CGG; no Lean or external review. Provisional O/92 retained after six-axis review.
+
+## January 1: complete unrestricted border-rank-eight inertia envelope
+
+[Supplement PDF](multipartite-border-rank-eight-envelope/paper.pdf) · [Audit](multipartite-border-rank-eight-envelope/AUDIT.md). January 1, 2027: Complete unrestricted border-rank-eight inertia envelope: Q8(r)=2^d−8(d+1) for r=8(d+1)+s, d≥6, 0≤s≤7, zero below r56; all intermediate counts, sharp ambient truncation with ≥d active factors and necessity for attaining the unrestricted maximum. Two-sided tangent/evaluation splitting (Abo–Ottaviani–Peterson credited), four exceptional eight-vertex tuples, 8,695,073 rank-certified branches and 168,599 direct rank tests with clean exact replay; entropy induction all rows. No exact all-budget smaller-factor law, numerical spectra, external review or Lean claim. Six axes reviewed, provisional O/92 retained.

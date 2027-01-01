@@ -1,0 +1,5 @@
+# Scope and priority
+
+The longstanding defective Segre variety P¹×P¹×P²×P² at secant order five and its dimension are credited to Abo–Ottaviani–Peterson, *Induction for secant varieties of Segre varieties*, [arXiv:math/0607191](https://arxiv.org/abs/math/0607191). The two-flattening proof is included solely as the independent algebraic upper certificate. Lovitz–Johnston [arXiv:2010.02876](https://arxiv.org/abs/2010.02876) treats entangled subspaces and ambient bounds; the current result couples both inertia counts and has a sharper format-specific exceptional classification. The prior repository first two level-five rows and Borel projection criterion are explicit dependencies.
+
+A targeted search for fifth secant defective Segre dimensions and border-rank witness inertia did not reveal an equivalent unrestricted positive-count envelope or the four-factor inertia exception classification. This is not exhaustive priority or peer-review certification. No claim to discovery of the defective variety itself.

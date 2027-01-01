@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={The complete unrestricted inertia envelope at multipartite border rank five}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete unrestricted inertia envelope\\ at multipartite border rank five}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+We determine every positive-count row of the unrestricted inertia tradeoff for Hermitian forms nonnegative on complex tensors of border rank at most five. For $r=5(d+1)+s$, $d\ge5$, $0\le s\le4$, the maximum negative count is $2^d-5(d+1)$; it is zero below $30$. In addition to the unrestricted envelope and ambient truncation, we establish the sharp mode-count requirement, including an exceptional four-factor attainment at $r=34$: it is precisely a format containing $3\times3\times2\times2$. A finite rank-pruned exhaustive certificate proves the first band, after which entropy and deletion give every remaining row.
+\end{abstract}
+
+\section{Projection dimensions and statement}
+Discard factors of dimension one, write $N$ for the ambient dimension, and let $X_k$ denote the complex affine cone of border rank at most $k$. A level-$k$ witness is nonnegative on $X_k$. Use the prior Borel projection criterion \cite{hierarchy}: an inertia with $q>0$ negatives and $r$ positives exists iff a product-coordinate order ideal $I$ of $m=r+q$ positions has $D_k(I)\le r$, where $D_k$ is the affine dimension of the projected cone. Represent $I$ by a downward family of subsets of category vertices, with no face containing two vertices from the same physical factor. The generic row rank of the Jacobian of
+\[
+ M_F=\sum_{j=1}^k w_j\prod_{a\in F}x_{ja}
+\]
+is $D_k(I)$. Treating the family as binary preserves the chart. We use the established unrestricted dominance thresholds $D_4(I)=|I|$ for $|I|\le24$, and $D_5(I)=|I|$ for $|I|\le30$ \cite{four,five}. We also use the ordinary deletion bound $D_k(I)\ge D_k(A)+\min(k,t)$ when a vertex has link size $t$ and deletion $A$, and the greedy affine-basis deletion bound with arbitrary terminal coordinate family \cite{six}. The latter removes the empty face and all $v$ singletons of a downward family on $v$ vertices, giving $D_5(I)\ge v+1+D_4(I\setminus\{\varnothing,\text{singletons}\})$.
+
+\begin{theorem}\label{thm}
+For $r<30$, all level-five witnesses are PSD. For $r=5(d+1)+s$ with $d\ge5$ and $0\le s\le4$, the unrestricted maximum negative count is
+\[
+ Q_5(r)=2^d-5(d+1).
+\]
+Every smaller nonnegative count is attained. In each fixed format with at least $d$ active factors the maximum is $\min(Q_5(r),N-r)$, for $r\le N$.
+For $d\ge6$, attaining the unrestricted maximum requires at least $d$ active factors. For $d=5$ and fewer than five active factors the maximum is zero at $30\le r\le33$; at $r=34$ it is two exactly in a format containing $3\times3\times2\times2$, and otherwise zero. Consequently the sole exception to the mode necessity is the row $r=34$ in these four-factor formats.
+\end{theorem}
+
+\section{The 36-face classification}
+\begin{lemma}\label{finite}
+If a downward family has 36 faces on at least six vertices, all of incidence at least seven, then $D_5\ge35$ except for the clique complex of the complete graph on six vertices minus two disjoint edges. This exceptional family is the product $3\times3\times2\times2$, has $D_5=34$, and each of its 35-face subideals has rank 34. Moreover every 35-face family on six or more vertices of minimum incidence six is dominant, except the 35-face subideals of this box. Every 34-face subideal of the box is dominant.
+\end{lemma}
+\begin{proof}
+For $v\ge10$, the greedy deletion bound above gives $D_5\ge v+1+\min(m-v-1,24)\ge35$ for either $m=35$ or $36$. Otherwise $6\le v\le9$. A five-vertex face would force 32 positions and any further vertex would have incidence at most four for either size, contrary to the hypotheses. Thus faces have size at most four.
+
+Generate every graph on $v$ vertices up to isomorphism by adjoining a vertex with every possible neighborhood to representatives at $v-1$ and minimizing adjacency encoding within degree-sorted classes. This is a canonical representative because ordered degree classes are invariant under graph isomorphism. For a fixed graph, include its empty face, vertices and edges. Its possible further faces are the triples and tetrahedra whose pairs are present. A valid family is a downward selection of these candidates. The supplied exact verifier traverses each such selection in a topological ordering of inclusion, excluding an entire upset on rejection. At a partial family of size $c$, with $u=m-c$ remaining slots, prune only if there are fewer than $u$ candidate faces, a vertex cannot meet the required incidence (seven or six) even by filling available slots, or the total incidence deficit exceeds $4u$. A graph is skipped if these elementary necessary conditions already fail before recursion (including that every vertex needs degree at least three). These restrictions cannot exclude a valid family. The two size and incidence choices are run separately.
+
+Maintain the echelon basis of the rows included so far at explicit nonzero integer product coordinates in a finite field, with weight and logarithmic derivative columns. Once its rank reaches 35, all descendants are certified and the branch is pruned. A terminal rank below 35 is rechecked at two alternate fixed point sets. Nonzero minors over either exact field lift to characteristic zero. No conclusion of dimension deficiency is made from a failed modular evaluation. Both fields independently certify the size-36 and size-35 families except the displayed box and its maximal-face deletions, for which they certify rank 34. Every 35-face subideal is one of the four maximal-face deletions. Independent prime-field checks of all fourteen 34-face subideals certify rank 34 as well (script \texttt{box.py}).
+
+For the analytic upper bound on the box, the two $6\times6$ flattening determinants corresponding to the bipartitions that pair each two-dimensional factor with a three-dimensional factor vanish at border rank five. These are distinct irreducible polynomials: they are generic matrix determinants after reindexing. For example, in the first flattening the identity permutation with columns $(0,0)$ and $(1,1)$ exchanged is invertible; in the second flattening its rows $(0,0)$ and $(1,1)$ are zero. Hence the hypersurfaces have no common irreducible component and dimension of their intersection is at most 34 in the 36-dimensional affine space. The exact lower minors give equality. This also agrees with the prior defective Segre calculation of Abo--Ottaviani--Peterson \cite{aop}. 
+\end{proof}
+
+The tables report the graph counts, and the number of rank-certified branches for the two independent fields. The finite ring $\mathbb F_2[x]/(x^8+x^4+x^3+x+1)$ is a field: the checker explicitly finds an inverse for every nonzero element. The other field is prime $251$, checked by trial division. Independent seeds and numeric versus degree-first inclusion orders give independent branch certificates.
+\[
+\begin{array}{c|r|r|r|r}
+v&\text{graphs}&\text{eligible}&\mathbb F_{256}&\mathbb F_{251}\\\hline
+6&156&4&197789&165574\\
+7&1044&40&5278295&5255918\\
+8&12346&647&1017795&1015796\\
+9&274668&18112&68932&68848
+\end{array}
+\]
+The table is for size 36. At size 35 the two runs respectively certify 13,706,502 and 13,706,826 branches, with 1,634 and 1,310 terminal tests. In each size-36 run the sole exceptional terminal was the box; in each size-35 run the four exceptional terminals are precisely its maximal-face deletions. All remaining terminal rank checks passed. The graph generation and complete output are reproducible with \texttt{sh reproduce.sh}.
+
+\section{First band and the exceptional row}
+For $0\le s\le4$ prove the following assertions:
+\begin{enumerate}
+\item At size $33+s$ every ideal has $D_5\ge31+s$.
+\item At size $32+s$ with fewer than five active factors, $D_5\ge31+s$, except that at $s=4$ the box from Lemma~\ref{finite} has rank 34.
+\end{enumerate}
+For $s=0,1$ these are the previous first two rows \cite{five}. Induct simultaneously on $s$. In either assertion the number of category vertices is at least six by cardinality (in the second, equality at five vertices would require the full five-cube with five distinct factors). Let $t$ be the minimum incidence and $A$ the deletion. If $t\le s$, invoke the same bound at smaller $s$ and add $t$. If $|A|\ge30$ and $t>s$, add $\min(5,t)\ge s+1$ to the rank bound 30. Otherwise $A$ is dominant, so the ordinary deletion bound suffices for the first assertion when $t\le7$, and the second when $t\le6$.
+
+For all other cases of size at most 36 extend the family as a binary downward family on the same vertices to size 36. The Boolean cube has enough positions, and a minimal missing face can always be added. Minimum incidence remains at least seven. A nonexceptional extension has dimension at least 35, yielding original rank at least $m-1$ by restricting rows. The exceptional extension has rank 34, yielding at least $m-2$ for the first assertion. For the second assertion and $m\le35$, extend within the box to size 35, use its rank 34 from Lemma~\ref{finite}, and restrict; at $m=36$ the only possible exception is the box itself.
+
+It remains to treat size 37 with minimum incidence at least eight. Delete a maximal face to obtain a 36-face high-incidence family. If that family is not the exception the desired rank follows. If it is the box, the deleted face could not have size at least three, since its pairs would all be present and the box contains every clique of its graph. It cannot be a singleton by the original minimum incidence. Thus it is an added edge, and removing instead a maximal four-face of the box (still maximal in the original) retains the added edge. This gives a nonexceptional 36-face family and the bound 35. This completes both first-band assertions.
+
+\section{All later bands}
+For $d\ge6$ prove the analogous double assertions with sizes $2^d+s+1$ and $2^d+s$ (the latter in fewer than $d$ active factors), both of rank at least $5(d+1)+s+1$. In both cases $v\ge d+1$. If $t$ is minimum incidence, the standard entropy bound $\sum_v t_v\le m\log_2(m)/2$ gives
+\[
+ |A|\ge m\left(1-\frac{\log_2 m}{2(d+1)}\right).
+\]
+The function on the right increases over $2^d\le m\le2^d+5$ since its derivative is positive there (use $\log_2 m\le d+1$ and $1/\ln 2<2$). At the lower endpoint it is $2^{d-1}+2^{d-1}/(d+1)>2^{d-1}+4$. Thus $|A|\ge2^{d-1}+5$. By the first assertion at the preceding band, $s=4$, the base has dimension at least $5(d+1)$. For $t\ge s+1$ add $\min(5,t)\ge s+1$; otherwise invoke the corresponding smaller-$s$ bound at the current band and add $t$. This is a valid double induction, including $d=6$ from the first band.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+A putative negative with $r<30$ contradicts dominance by choosing $r+1$ positions. The first assertion in each band bounds every ideal with rank at most $r$ by size $2^d+s$ via subideal restriction. For attainment take a binary $d$-cube (dimension at most $5(d+1)$) plus $s$ faces involving one additional category with a downward link of size $s$. This adds at most $s$ to dimension. For $N>2^d$ in a format with $d$ factors an additional category is compatible with at least $d-1$ binary vertices, enough for such a link; at $N=2^d$ use subideals of the cube. The projection criterion and PSD padding give every intermediate count. The second assertions prove the mode necessity and lower first rows. At $r=34$, the sole possible two-negative case in fewer than five factors is the box (size 36), by the second first-band assertion. Its incompatibilities require two pairs of non-base categories to be in the same respective modes in any realization with at most four modes: the graph is complete except the two disjoint pairs, so any four-coloring must identify exactly these pairs. Hence the format must contain $3\times3\times2\times2$, and such a format realizes the box. It remains to establish the one-negative exclusions.
+\end{proof}
+
+\paragraph{Exact smaller-mode first rows and the box law.}
+For any family of size at most 35, repeatedly peel vertices of incidence at most five. The ordinary deletion lower bound and the fact that at most the deleted number of rows can be added show that this preserves deficiency exactly. If the resulting core has at most five vertices, it contains at most 32 faces; the earlier classification \cite{five} identifies the only deficient types at these sizes as containing the five-vertex boundary. These need five physical modes and are excluded here. (An empty family or the empty face alone is dominant.) If the core has at least six vertices, extend on the same binary vertices to size 35 preserving incidence at least six. By Lemma~\ref{finite} either it is dominant, or it is a box deletion. Every subideal of the latter with at most 34 faces is dominant by restriction from a 34-face subideal of the box; thus deficiency in fewer than five modes occurs at size at most 35 only for size 35 itself, necessarily a box deletion. This proves zero negatives at $r\le33$ and the remaining exclusion at $r=34$. The box itself has the complete envelope zero for $r<34$ and $36-r$ for $34\le r\le36$, by the same lower minors and the rank-34 upper construction. No claim is made about the full smaller-mode envelope at larger positive counts, numerical spectra, Lean, or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{hierarchy} X. Wang, Complete inertia laws for the Schmidt-number hierarchy and Borel reductions of tensor projections, \href{https://github.com/vexpaer/justsomepaper/tree/44cfc8406dfeb95fff20f8f8b831a6a97953f3e8/papers/entanglement-witness-inertia-classification/schmidt-number-inertia-hierarchy}{pinned source}, 2027.
+\bibitem{four} X. Wang, Minimum inertia of multipartite border-rank-four witnesses, \href{https://github.com/vexpaer/justsomepaper/tree/18f7406ad36bbf64978127ca237727cbdee7c29a/papers/entanglement-witness-inertia-classification/multipartite-border-rank-four-inertia}{pinned source}, 2027.
+\bibitem{five} X. Wang, First nonzero inertia rows at multipartite border rank five, \href{https://github.com/vexpaer/justsomepaper/tree/18f7406ad36bbf64978127ca237727cbdee7c29a/papers/entanglement-witness-inertia-classification/multipartite-border-rank-five-inertia}{pinned source}, 2027.
+\bibitem{six} X. Wang, The exact minimum rank at border rank six, \href{https://github.com/vexpaer/justsomepaper/tree/6190936810e032848dec1e5197fc21b02e3abf91/papers/entanglement-witness-inertia-classification/multipartite-border-rank-six-minimum}{pinned source}, 2027.
+\bibitem{aop} H. Abo, G. Ottaviani and C. Peterson, Induction for secant varieties of Segre varieties, Trans. AMS 361 (2009), 767--792, \href{https://arxiv.org/abs/math/0607191}{arXiv:math/0607191}.
+\bibitem{lj} B. Lovitz and N. Johnston, Entangled subspaces and generic local state discrimination with pre-shared entanglement, Quantum 6 (2022), 760, \href{https://arxiv.org/abs/2010.02876}{arXiv:2010.02876}.
+\end{thebibliography}
+\end{document}

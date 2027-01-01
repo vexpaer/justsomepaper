@@ -1,0 +1,3 @@
+# Scope review — parent O/92 provisional retained
+
+The parent classification (not this supplement independently) is assessed 21 difficulty, 25 originality, 18 importance, 15 reach, 8 history/attention, 5 methodology. This exact all-positive-count theorem adds a distinct exceptional first-band classification and a sharp complete unrestricted envelope, using the previous Borel criterion, exact graph/face branching and entropy induction. The classical defective Segre dimension is credited, and no new independent O count is assigned. All six components reviewed against RATING_POLICY v1.3; the parent remains O/92 provisional pending independent validation and comprehensive priority. No Lean or external submission.

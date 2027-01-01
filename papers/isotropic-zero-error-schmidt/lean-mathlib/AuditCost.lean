@@ -69,6 +69,7 @@ import JointSlackParityRank23
 import ExactFiveSixCore
 import ExactFiveSixN5
 import ExactFiveSixN6
+import FourCopySharper
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -697,3 +698,5 @@ import ExactFiveSixN6
 #print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.f6_exact_pow
 #print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.thm_exact_five_six_n6
 #print axioms IsotropicZeroErrorSchmidt.ExactFiveSixN6.thm1_rank_five_exact_five_six
+#print axioms IsotropicZeroErrorSchmidt.FourCopySharper.f45_upper_pow
+#print axioms IsotropicZeroErrorSchmidt.FourCopySharper.thm1_rank_five_four_copy_sharper

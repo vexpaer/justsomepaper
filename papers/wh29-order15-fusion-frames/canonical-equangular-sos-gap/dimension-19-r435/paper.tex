@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\emergencystretch=4em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Full $48$-Dimensional Sub-$\sqrt{3}$ Degree-$2$ Bracket, Four Quantum Moment-Cone Constraints, and Strict Symmetry Drop on the Canonical Zauner Eigenspace $V_0(19)$}}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We establish unconditional zero-float bounds on the \emph{full un-symmetrized} $48$-dimensional affine hyperplane $\Herm_1(V_0(19))$ and quantum state space $\mathcal{D}(V_0(19))$ of the $7$-dimensional canonical Zauner eigenspace $V_0(19) \subset \C^{19}$, imposing \emph{no symmetry constraints whatsoever} on the operator $\rho \in \Herm_1(V_0(19))$ (directly complementing the restricted order-$6$ and order-$3$ torus-sector theorems of merged Round~433, commit~\texttt{24266339}). Using exact $\F_{19}$ quadratic Gauss sums and a standalone zero-float, zero-division outward-rounded integer interval verifier (\texttt{verify\_round435.py}, scale $S = 10^{40}$, zero external libraries, original three-run bit-identical replay in $\approx 3.8\,$s), we prove:
+\begin{enumerate}
+  \item \textbf{Tight Full $48$-Dimensional $t=2$ Bracket Strictly Below $\sqrt{3}$.} Across all $60$ $\langle -I_2, F_Z\rangle$-orbits on $\F_{19}^2 \setminus \{0\}$,
+  \[
+    1.627100 \le L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))\right) \le 1.627200 < \sqrt{3},
+  \]
+  certified by $49 \times 49$ dual outward-interval Cholesky and an exact $61$-coordinate Neumann-series primal inverse ($\|A_{\mathrm{true}}^{-1}\|_\infty \le 26.80 < 30$, contraction factor $\theta_{\mathrm{ub}} < 1.25 \times 10^{-11}$).
+  \item \textbf{Simultaneous Feasibility with Four Degree-$2$ Quantum-State Cones on $\mathcal{D}(V_0(19))$.} The exact Neumann-corrected $49 \times 49$ moment matrix $\widetilde{M} \succ 0$ at $L_{\mathrm{ub}} = 1.627200 < \sqrt{3}$ is certified to lie \emph{strictly in the interior} of the four specified degree-$2$ quantum-state positive-semidefinite cones on $\mathcal{D}(V_0(19))$ simultaneously: $\mathcal{L}_{\widetilde{M}}(\rho) \succ 0$, $\mathcal{L}_{\widetilde{M}}(\rho - \rho^2) \succ 0$ (hence $\Tr(\mathcal{L}_{\widetilde{M}}(\rho^2)) < 1$), $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho) \succ 0$, and the positive-partial-transpose cone $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top) \succ 0$. Consequently,
+  \[
+    \begin{aligned}1.627100 &\le L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))\right)\\
+    &\le L_2^{\mathrm{SDP,DPS\text{-}PPT}}\!\left(19; \mathcal{D}(V_0(19))\right)
+    \le 1.627200 < \sqrt{3}.\end{aligned}
+  \]
+  proving that the particular strengthened relaxation defined here cannot reach the canonical benchmark $\sqrt{3}$ on full $48$-dimensional $\mathcal{D}(V_0(19))$.
+  \item \textbf{Strict Symmetry-Drop Separation.} Combining Theorem~\ref{thm:primal_dps} with merged Round~433 (\texttt{24266339}), removing the order-$3$ torus symmetry $T_{19}^2$ produces a certified strict drop of at least $0.0420$ in $L_2^{\mathrm{SDP}}$ ($1.627200 < 1.669200$), and removing the order-$6$ symmetry $T_{19}$ produces a strict drop of at least $0.0458$ ($1.627200 < 1.673000$).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Context}
+Zauner's conjecture and its Weyl--Heisenberg covariant refinement motivate the specified canonical order-$3$ Clifford eigenspaces~\cite{Zauner1999,Appleby2005,ScottGrassl2010}. This paper studies the distinct real equiangularity relaxation; SIC fiducials in dimension 19 are already known. For primes $p \equiv 1 \pmod 3$, $\dim_\C V_0(p) = r = (p+2)/3$, and the affine hyperplane $\Herm_1(V_0(p))$ of unit-trace Hermitian operators on $V_0(p)$ has real dimension $d_{\R} = r^2 - 1$, containing the compact convex quantum state space $\mathcal{D}(V_0(p)) = \{\rho \in \Herm_1(V_0(p)) : \rho \succeq 0\}$~\cite{ABDF2018,AFK2019}.
+
+For $\rho \in \Herm_1(V_0(p))$, the normalized equiangularity scale $L = p\mu$ satisfies $|\Tr(\rho D_{a,b})|^2 = (L/p)^2$ for all $(a,b) \in \F_p^2 \setminus \{0\}$. Throughout this series, $\sqrt{3} \approx 1.732051$ denotes the \emph{canonical benchmark} for $L$, while a rank-$1$ WH-SIC fiducial at $p=19$ has $L_{\mathrm{SIC}}(19) = 19/\sqrt{20} \approx 4.248529$.
+
+In merged Round~433 (commit~\texttt{24266339}), we analyzed two symmetry-restricted sectors of $\Herm_1(V_0(19))$: the order-$6$ parity-even sector ($\dim 8$, where $\mathcal{E}_{\mathrm{eq}} = \emptyset$) and the canonical order-$3$ sector ($\dim 16$, where $L_2^{\mathrm{SDP}} \in [1.669200, 1.669300] < \sqrt{3} < 1.900000 < L_{\mathrm{eq}}$). Crucially, restricted-sector bounds never automatically extend to the full un-symmetrized space. Here we separate the \emph{general open conjecture} (Zauner's conjecture across all dimensions) from the \emph{specific full-space structural gaps closed in Round~435}:
+\begin{itemize}
+  \item We remove \emph{all} symmetry constraints on $\rho$, working directly on the full $48$-dimensional space $\Herm_1(V_0(19))$ across all $60$ $\langle -I_2, F_Z\rangle$-orbits.
+  \item We prove a tight width-$10^{-4}$ two-sided bracket $L_2^{\mathrm{SDP}}(19; \Herm_1(V_0(19))) \in [1.627100, 1.627200] < \sqrt{3}$ (Theorems~\ref{thm:dual} and~\ref{thm:primal_dps}).
+  \item We prove that strengthening the degree-$2$ Shor/Lasserre relaxation with the four specified degree-$2$ quantum-state positivity cones on $\mathcal{D}(V_0(19))$---specifically $\rho \succeq 0$, the quadratic purity-operator inequality $\rho - \rho^2 \succeq 0$, two-copy positivity $\rho \otimes \rho \succeq 0$, and the Doherty--Parrilo--Spedalieri (DPS) positive-partial-transpose cone $\rho \otimes \rho^\top \succeq 0$~\cite{DPS2004}---does not lift the relaxation value above $1.627200 < \sqrt{3}$.
+\end{itemize}
+
+\section{Exact \texorpdfstring{$\F_{19}$}{F\_19} Weil Representation and Full \texorpdfstring{$48$}{48}-Dimensional Orbit Matrices}
+Let $p = 19$, $\omega = e^{2\pi i/19}$, and $2^{-1} \equiv 10 \pmod{19}$. The Weyl--Heisenberg displacement operators act by $(D_{a,b})_{x+a,x} = \omega^{10 ab + bx}$ ($x \in \F_{19}$), and the canonical Zauner matrix $F_Z = \bigl(\begin{smallmatrix} 0 & 18 \\ 1 & 18 \end{smallmatrix}\bigr) \in \SL_2(\F_{19})$ has Weil representative~\cite{Appleby2005,GurevichHadani2007}
+\[
+  (U_{Z,\mathrm{raw}})_{x,y} = \frac{1}{\sqrt{19}}\,\omega^{10 x^2 + xy} \qquad (x,y \in \F_{19}).
+\]
+
+\begin{proposition}[Exact $\F_{19}$ Gauss Sums and $60$-Orbit Partition]
+\label{prop:f19}
+Let $U_Z := (-i)\,U_{Z,\mathrm{raw}}$. Then:
+\begin{enumerate}
+  \item $(U_{Z,\mathrm{raw}})^3 = -i I_{19}$, hence $(U_Z)^3 = I_{19}$. Moreover, $\Tr(U_{Z,\mathrm{raw}}) = \bigl(\frac{11}{19}\bigr) g(19)/\sqrt{19} = +i$, so $\Tr(U_Z) = \Tr(U_Z^2) = +1$, and $P_0 = \frac{1}{3}(I_{19} + U_Z + U_Z^2)$ has exact rank $\rank(P_0) = \Tr(P_0) = (19 + 1 + 1)/3 = 7$.
+  \item Under $\langle -I_2, F_Z\rangle$ (order $6$), the $19^2 - 1 = 360$ nonzero points of $\F_{19}^2$ partition into exactly $60$ orbits of size $6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $p = 19 \equiv 3 \pmod 4$, the quadratic Gauss sum is $g(19) = \sum_{u \in \F_{19}} \omega^{u^2} = +i\sqrt{19}$, and the Legendre symbols satisfy $\bigl(\frac{10}{19}\bigr) = -1$ and $\bigl(\frac{11}{19}\bigr) = +1$. Completing the square in $(U_{Z,\mathrm{raw}})^2_{x,z} = \frac{1}{19}\omega^{10 x^2}\sum_y \omega^{10 y^2 + (x+z)y}$ via $2\cdot 10 \equiv 1 \pmod{19}$ yields $(U_{Z,\mathrm{raw}})^2_{x,z} = (-i/\sqrt{19})\,\omega^{-10 z^2 - xz}$, and multiplying once more by $U_{Z,\mathrm{raw}}$ gives $(U_{Z,\mathrm{raw}})^3_{x,w} = (-i/19)\sum_z \omega^{(w-x)z} = -i\delta_{x,w}$. Part~(2) is verified exhaustively in Step~A of \texttt{verify\_round435.py}. Moreover, direct substitution gives $U_ZD_{a,b}=D_{-b,a-b}U_Z$. Indeed the exponents of the two matrix entries are respectively $10x^2+x(y+a)+10ab+by$ and $10cd+d(x-c)+10(x-c)^2+(x-c)y$ with $(c,d)=(-b,a-b)$, equal modulo 19. The auxiliary audit checks all $19^4=130321$ such identities. On the fixed space this preserves the overlap; Hermiticity identifies opposite labels by complex conjugation.
+\end{proof}
+
+Applying deterministic Gram--Schmidt to columns $\{0,1,2,3,4,5,6\}$ of $P_0$ yields an orthonormal isometry $V_0 \in \C^{19 \times 7}$ spanning $V_0(19)$. Let $H_0 := \frac{1}{7} I_7$, and let $H_1, \dots, H_{48}$ be the standard orthonormal basis of $\Herm_0(\C^7)$ ($6$ diagonal traceless matrices and $42$ off-diagonal symmetric/antisymmetric basis matrices, with $\|H_j\|_F = 1$ for all $j \ge 1$). Every operator $\rho(x) = H_0 + \sum_{j=1}^{48} x_j H_j \in \Herm_1(V_0(19))$ ($x \in \R^{48}$, with $x_0 := 1$) defines $60$ orbit quadratics
+\[
+  q_k(x) := \bigl|\Tr\!\left(\rho(x)\, V_0^\dagger D_{a_k, b_k} V_0\right)\bigr|^2
+  = \begin{pmatrix} 1 \\ x \end{pmatrix}^{\!\top} Q_{t,k} \begin{pmatrix} 1 \\ x \end{pmatrix}
+  \qquad (k = 0, \dots, 59),
+\]
+where $(a_k, b_k)$ is a representative of the $k$-th $\langle -I_2, F_Z\rangle$-orbit and $Q_{t,k} \in \mathbb{S}^{49}$.
+
+For any $M \in \mathbb{S}^{49}_+$ with $M_{00} = 1$, define the linear moment functional $\mathcal{L}_M$ on degree-$\le 2$ matrix-valued polynomials in $x$ by $\mathcal{L}_M(x_i) = M_{0,i}$ and $\mathcal{L}_M(x_i x_j) = M_{i,j}$ ($0 \le i,j \le 48$). For any $\rho \in \mathcal{D}(V_0(19))$, positivity $\rho \succeq 0$ and $\Tr(\rho) = 1$ imply four exact degree-$\le 2$ matrix inequalities:
+\[
+  \rho \succeq 0, \qquad \rho - \rho^2 \succeq 0, \qquad \rho \otimes \rho \succeq 0, \qquad \rho \otimes \rho^\top \succeq 0.
+\]
+Accordingly, we define the DPS--PPT strengthened degree-$2$ quantum-state relaxation:
+\begin{multline*}
+  \bigl(L_2^{\mathrm{SDP,DPS\text{-}PPT}}(19; \mathcal{D}(V_0(19)))\bigr)^2
+  := 19^2 \inf\Bigl\{ \mu^2 : M \in \mathbb{S}^{49}_+,\; M_{00} = 1,\; \langle Q_{t,k}, M\rangle = \mu^2\ (\forall k), \\
+  \mathcal{L}_M(\rho) \succeq 0,\; \mathcal{L}_M(\rho - \rho^2) \succeq 0,\; \mathcal{L}_M(\rho \otimes \rho) \succeq 0,\; \mathcal{L}_M(\rho \otimes \rho^\top) \succeq 0 \Bigr\}.
+\end{multline*}
+Clearly $L_2^{\mathrm{SDP}}(19; \Herm_1(V_0(19))) \le L_2^{\mathrm{SDP,DPS\text{-}PPT}}(19; \mathcal{D}(V_0(19))) \le L_{\mathrm{eq}}(\mathcal{D}(V_0(19)))$.
+
+\section{Main Unconditional Theorems on Full \texorpdfstring{$48$}{48}-Dimensional \texorpdfstring{$V_0(19)$}{V\_0(19)}}
+All certificates below are verified from scratch in \texttt{verify\_round435.py} using pure Python integer arithmetic with outward-rounded intervals at scale $S = 10^{40}$ (AST audit: $0$ float literals, $0$ \texttt{TrueDiv} operators, zero external libraries, original three-run bit-identical replay in $\approx 3.8\,$s).
+
+\begin{theorem}[Full $48$-Dimensional Dual Lower Bound]
+\label{thm:dual}
+On the full un-symmetrized space $\Herm_1(V_0(19))$ ($\dim 48$), there exist exact signed rational weights $w_0, \dots, w_{59} \in 10^{-12}\Z$ ($\sum_{k=0}^{59} w_k = 1$, with 18 negative weights; only the affine equality constraints are used) such that
+\[
+  \sum_{k=0}^{59} w_k Q_{t,k} - \left(\frac{1627100}{19 \cdot 10^6}\right)^2 E_{00} \succ 0,
+\]
+certified by outward-interval Cholesky on $\mathbb{S}^{49}$ with minimum pivot lower bound $> 6.397 \times 10^{-6}$ against maximum interval radius $< 7.18 \times 10^{-29}$. Taking the trace pairing with any feasible $M$ gives $\mu^2$ on the weighted sum because each orbit equality has the same value and the weights sum to one; no nonnegativity of the weights is needed. Consequently,
+\[
+  L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))\right) \ge 1.627100.
+\]
+\end{theorem}
+
+\begin{theorem}[Full $48$-Dimensional Primal Upper Bound and Four-Cone Feasibility]
+\label{thm:primal_dps}
+At $L_{\mathrm{ub}} = 1627200/10^6 < \sqrt{3}$, there exists an exact moment matrix $\widetilde{M} \in \mathbb{S}^{49}_{++}$ satisfying $\widetilde{M}_{00} = 1$ and $\langle Q_{t,k}, \widetilde{M}\rangle = (L_{\mathrm{ub}}/19)^2$ identically for all $k = 0, \dots, 59$, and simultaneously satisfying all four strict quantum-state positivity inequalities
+\[
+  \mathcal{L}_{\widetilde{M}}(\rho) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho - \rho^2) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho \otimes \rho) \succ 0, \qquad
+  \mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top) \succ 0.
+\]
+Consequently, on the full $48$-dimensional spaces with no symmetry constraints on $\rho$,
+\[
+  1.627100 \le L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))\right)
+  \le L_2^{\mathrm{SDP,DPS\text{-}PPT}}\!\left(19; \mathcal{D}(V_0(19))\right)
+  \le 1.627200 < \sqrt{3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Exact $61$-coordinate Neumann-series feasibility.}
+Let $\mu_{\mathrm{ub}}^2 = (L_{\mathrm{ub}}/19)^2$. Given the integer-scaled $49 \times 49$ symmetric matrix $M_{\mathrm{ub}} \in 10^{-12}\Z^{49 \times 49}$, the $61$ primal residuals $r_0 = (M_{\mathrm{ub}})_{00} - 1$ and $r_{k+1} = \langle Q_{t,k}, M_{\mathrm{ub}} \rangle - \mu_{\mathrm{ub}}^2$ ($k = 0, \dots, 59$) satisfy $\|r\|_\infty \le 2.088 \times 10^{-12}$ in outward intervals. Let $\mathcal{C}_{61}$ be the $61$ pivot coordinates (with $(0,0) \in \mathcal{C}_{61}$), $A_{\mathrm{true}} \in \R^{61 \times 61}$ the exact constraint operator restricted to $\mathcal{C}_{61}$, and $B \in 10^{-12}\Z^{61 \times 61}$ the explicit rational approximate inverse embedded in the payload. Outward-interval matrix multiplication verifies
+\[
+  \theta := \|I_{61} - B A_{\mathrm{true}}\|_\infty \le 1.242 \times 10^{-11} < 10^{-3},
+\]
+so by the Neumann series, $A_{\mathrm{true}}$ is invertible with $\|A_{\mathrm{true}}^{-1}\|_\infty \le \|B\|_\infty / (1 - \theta) \le 26.796331 < 30$. Thus there exists a unique exact correction $\delta \in \R^{61}$ supported on $\mathcal{C}_{61}$ with
+\[
+  \|\delta\|_\infty \le \delta_{\max} := \|A_{\mathrm{true}}^{-1}\|_\infty \|r\|_\infty \le 5.595 \times 10^{-11}
+\]
+such that $\widetilde{M} := M_{\mathrm{ub}} - \Delta(\delta)$ satisfies all $61$ equality constraints identically. The Gershgorin row-sum radius of $\Delta(\delta)$ is bounded by $\max_i \rho_i \le 2.798 \times 10^{-10}$, and outward-interval Cholesky certifies $M_{\mathrm{ub}} - \diag(\rho) \succ 0$ (minimum pivot lower bound $> 1.823 \times 10^{-7}$, over $650\times$ larger than $\max \rho$). Hence $\widetilde{M} \succ 0$.
+
+\emph{Step 2: Exact operator-norm perturbation bounds on the four quantum-state cones.}
+Since $\|H_0\|_{\mathrm{op}} = 1/7 < 1$ and $\|H_j\|_{\mathrm{op}} \le \|H_j\|_F = 1$ for all $j = 1, \dots, 48$, every product and tensor product satisfies $\|H_i H_j\|_{\mathrm{op}} \le 1$, $\|H_i \otimes H_j\|_{\mathrm{op}} \le 1$, and $\|H_i \otimes H_j^\top\|_{\mathrm{op}} \le 1$. Because $\Delta(\delta)$ is supported on $61$ symmetric coordinate pairs (at most $122$ entries, each bounded by $\delta_{\max}$), we have $\|\Delta(\delta)\|_{\ell_1} \le 122\,\delta_{\max} \le 6.825 \times 10^{-9}$, yielding exact operator-norm perturbation bounds
+\[
+  \|\mathcal{L}_{\Delta(\delta)}(\rho)\|_{\mathrm{op}},\;
+  \|\mathcal{L}_{\Delta(\delta)}(\rho \otimes \rho)\|_{\mathrm{op}},\;
+  \|\mathcal{L}_{\Delta(\delta)}(\rho \otimes \rho^\top)\|_{\mathrm{op}}
+  \le 122\,\delta_{\max},
+\]
+and $\|\mathcal{L}_{\Delta(\delta)}(\rho - \rho^2)\|_{\mathrm{op}} \le 244\,\delta_{\max} \le 1.365 \times 10^{-8}$. Embedding each $m \times m$ Hermitian interval matrix $H = A + iB$ into its $2m \times 2m$ real symmetric representation $\Phi(H) = \bigl(\begin{smallmatrix} A & -B \\ B & A \end{smallmatrix}\bigr)$ ($14 \times 14$ for $m=7$, $98 \times 98$ for $m=49$) and running outward-interval Cholesky on $\Phi(H_{\mathrm{mid}}) - \diag(\rho_{\mathrm{iv}} + \text{op\_shift})$ certifies strict positive definiteness for all four cones with $> 10^6\times$ safety margins (Table~\ref{tab:audit}).
+\end{proof}
+
+\begin{corollary}[Strict Symmetry-Drop Separation on $V_0(19)$]
+\label{cor:drop}
+Combining Theorem~\ref{thm:primal_dps} with the merged Round~433 dual lower bounds (\texttt{24266339}),
+\begin{align*}
+  L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))\right) &\le 1.627200
+  < 1.669200 \le L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))^{T_{19}^2}\right) \\
+  &\le 1.669300 < 1.673000 \le L_2^{\mathrm{SDP}}\!\left(19; \Herm_1(V_0(19))^{T_{19}}\right).
+\end{align*}
+In particular, dropping the order-$3$ torus symmetry $T_{19}^2$ causes a gap of at least $0.0420$ and dropping the order-$6$ symmetry causes a gap of at least $0.0458$. No claim of equality of the two unrestricted relaxation optima is made.
+\end{corollary}
+
+\paragraph{Scope.} The inequalities above bound both relaxation optima in the same interval; they do not imply that the two infima are equal. They also do not certify a genuine rank-one moment matrix or a nonrelaxed equiangular operator. Additional higher-order constraints or other degree-two valid inequalities are not ruled out.
+
+\section{Cross-Prime Progression and Verification Audit}
+Tables~\ref{tab:summary} and~\ref{tab:audit} summarize the cross-prime progression and exact Round~435 verification telemetry.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Prime & $\dim V_0$ & Sector & $\dim_\R$ & Certified $L_2^{\mathrm{SDP}}$ & Certified $L_{\mathrm{eq}}$ \\
+\midrule
+$p=7$ (R430 rev~2) & $3$ & Full $\Herm_1(V_0(7))$ & $8$ & $[1.34756, 1.34757] < \sqrt{3}$ & $\ge 1.34770$ \\
+$p=13$ (R432) & $5$ & Full $\Herm_1(V_0(13))$ & $24$ & $[1.58280, 1.58290] < \sqrt{3}$ & $> 1.79000 > \sqrt{3}$ \\
+$p=19$ (R433) & $7$ & $\Herm_1(V_0(19))^{T_{19}}$ & $8$ & $\ge 1.673000$ & $+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$) \\
+$p=19$ (R433) & $7$ & $\Herm_1(V_0(19))^{T_{19}^2}$ & $16$ & $[1.66920, 1.66930] < \sqrt{3}$ & $> 1.90000 > \sqrt{3}$ \\
+\textbf{$p=19$ (R435)} & \textbf{$7$} & \textbf{Full $\Herm_1 / \mathcal{D}(V_0(19))$} & \textbf{$48$} & \textbf{$[1.62710, 1.62720] < \sqrt{3}$} & \emph{(exact optimum open)} \\
+$p=31$ (R434) & $11$ & $\Herm_1(V_0(31))^{T_{31}}$ & $12$ & $\ge 1.701300$ & $+\infty$ ($\mathcal{E}_{\mathrm{eq}} = \emptyset$) \\
+$p=31$ (R434) & $11$ & $\Herm_1(V_0(31))^{T_{31}^2}$ & $24$ & $[1.68925, 1.68935] < \sqrt{3}$ & \emph{(deg-$4$ open)} \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional zero-float progression across prime Zauner eigenspaces $V_0(p)$ ($p \in \{7,13,19,31\}$). Here $\sqrt{3} \approx 1.732051$ denotes the canonical benchmark.}
+\label{tab:summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Certificate Check (\texttt{verify\_round435.py}) & Real Size & Key Bound / Margin & Status \\
+\midrule
+Step A ($\F_{19}$ Gauss sums, $60$ orbits) & $19 \to 7$ & $360$ nonzero pts partitioned & Exact PASS \\
+Step B--C ($V_0, H_{1..48}, Q_{t,k}$, $S=10^{40}$) & $49\times 49$ & $\max\text{width}(Q_t) < 1.66\times 10^{-29}$ & Interval PASS \\
+Thm~\ref{thm:dual} Dual LB ($L=1.627100$) & $49\times 49$ & $\min \mathrm{pivot} > 6.397\times 10^{-6}$ & Strict PD \\
+Thm~\ref{thm:primal_dps} Primal UB ($L=1.627200$) & $49^2$, $61$ c. & $\|A^{-1}\|_\infty < 26.80$, $\min \mathrm{pivot} > 1.823\times 10^{-7}$ & Strict PD \\
+Thm~\ref{thm:primal_dps} $\mathcal{L}_{\widetilde{M}}(\rho)$ & $14\times 14$ & $\min \mathrm{pivot} > 1.125\times 10^{-1}$ ($\rho \le 6.83\times 10^{-9}$) & Strict PD \\
+Thm~\ref{thm:primal_dps} $\mathcal{L}_{\widetilde{M}}(\rho - \rho^2)$ & $14\times 14$ & $\min \mathrm{pivot} > 9.384\times 10^{-2}$ ($\rho \le 1.37\times 10^{-8}$) & Strict PD \\
+Thm~\ref{thm:primal_dps} $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho)$ & $98\times 98$ & $\min \mathrm{pivot} > 1.213\times 10^{-2}$ ($\rho \le 6.83\times 10^{-9}$) & Strict PD \\
+Thm~\ref{thm:primal_dps} $\mathcal{L}_{\widetilde{M}}(\rho \otimes \rho^\top)$ & $98\times 98$ & $\min \mathrm{pivot} > 1.225\times 10^{-2}$ ($\rho \le 6.83\times 10^{-9}$) & Strict PD \\
+\bottomrule
+\end{tabular}
+\caption{Zero-float verification summary (AST: $0$ float literals, $0$ \texttt{TrueDiv}; original three-run bit-identical replay in $\approx 3.8\,$s; original stdout SHA-256 \texttt{0fd951f337c638f62a988bf5c5f42a3e92e5955dea675c66ccd542eef0353878}).}
+\label{tab:audit}
+\end{table}
+
+\section*{Acknowledgments}
+AI assistance was used in certificate search, engineering, and drafting. The interval verifier and independent audit reproduce the scoped results. No Lean formalization is claimed.
+We thank G.~Zauner, D.~M.~Appleby, A.~J.~Scott, M.~Grassl, I.~Bengtsson, S.~Flammia, G.~S.~Kopp, L.~Bos, S.~Waldron, S.~Gurevich, R.~Hadani, M.~Putinar, A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri for the foundational literature, and acknowledge our merged public baselines (\texttt{81f03d47}--\texttt{24266339}) and the rigorous audit and priority direction of \texttt{dot}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, University of Vienna (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2018} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs.\ I.\ Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2019} M.~Appleby, S.~T.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron2017} L.~Bos and S.~Waldron, \emph{SICs and the elements of order three in the Clifford group}, J.\ Phys.\ A \textbf{49} (2016), 315301.
+\bibitem{GurevichHadani2007} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

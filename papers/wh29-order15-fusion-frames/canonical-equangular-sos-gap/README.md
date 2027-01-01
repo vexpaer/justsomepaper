@@ -14,3 +14,8 @@ Run each verifier in its own directory with Python 3; all arithmetic in verifica
 ## R434: dimension 31
 
 [Paper](dimension-31-r434/paper.pdf) · [Audit](dimension-31-r434/AUDIT.md). January 2, 2027: R434 extends the canonical equiangular SOS certificates to p=31. The 12-dimensional order-10 parity-conjugation-invariant sector has empty real equiangular variety and a degree-2 SDP lower bound 1.701300; the 24-dimensional order-5 sector has a certified SDP bracket [1.689250,1.689350] below sqrt(3). 1,444 exact Gram residual coefficients, 2,770,563 independent exact covariance identities and exact four-sector projector rank guards. No full 120-dimensional Hermitian-space result, order-5 exact nonrelaxed optimum, general SIC/cyclicity, Lean or external peer review. Parent E/89 unchanged.
+
+
+## R435: dimension-19 full Hermitian moment bracket
+
+[Paper](dimension-19-r435/paper.pdf) · [Audit](dimension-19-r435/AUDIT.md). Full 48-dimensional trace-one Hermitian space on V0(19): both the degree-2 SDP and the version with four specified quantum-state positivity constraints lie in [1.627100,1.627200] below sqrt(3), not necessarily equal. Strict symmetry-drop gaps at least 0.0420 and 0.0458. Original replay byte-identical, 130,321 independent covariance identities; signed dual, exact Neumann correction and all four strict PSD certificates validated. No actual equiangular operator, general SIC/cyclicity, Lean or external peer review claimed. Parent E/89 retained.

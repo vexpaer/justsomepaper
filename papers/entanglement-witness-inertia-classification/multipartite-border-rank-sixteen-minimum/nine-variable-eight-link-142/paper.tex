@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\setlength{\emergencystretch}{3em}
+\title{Completion of the nine-variable size-142 dominance cases}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the two remaining nine-variable order-ideal tuples of size 142, with minimum incidence 44 and 45 and eight-variable minimum link. The missing-pair cases are resolved by two exact section-profile enumerations. In the complementary case, a new four-jet certificate for the quadratic skeleton proves that any three squarefree cubic rows are independent modulo that skeleton. The cumulative size-142 ledger is 106 of 111, leaving only five eight-variable tuples. The universal minimum remains $142\le R_{16}\le145$.
+\end{abstract}
+
+\section{The two tuples}
+For a downward family $I$ on nine active variables with $|I|=142$, choose a minimum-incidence coordinate $x$ of incidence $t\in\{44,45\}$. Write $I=A\sqcup xB$ with $B\subseteq A$ on the other eight variables. We consider the remaining case where $B$ uses all eight. Let $D_k$ denote generic rank of $k$ full first-order multiaffine jets, as in the pinned prior ledger. We prove $D_{16}(I)=142$.
+
+\section{The missing-pair case}
+If $B$ omits a pair $yz$, split $I$ into eight sections $I_S$ on the six remaining variables, indexed by $S\subseteq\{x,y,z\}$. Write $m_i$ for their sizes in binary order $i=x+2y+4z$. Then $m_7=0$, $m_1+m_3+m_5=t$, $m_1\ge7$, $m_3,m_5\ge1$; after swapping $y,z$, $m_3\ge m_5$. Other constraints are nesting, $m_i\le64$, total size 142, and incidence at least $t$ in both $y,z$. In particular both of the sections $i=0,1$ have all six singleton faces. We also require $\sum_i L(m_i)\ge6t$, where $L(s)$ is the maximal total incidence of a downward family of size $s$ (the established recursive bound in the prior ledger suffices).
+
+For any remaining variable, its section incidences $u_i$ obey
+\[
+ u_j\le \min(\lfloor m_j/2\rfloor,u_i+m_{i\mathbin{\&}j}-m_i),
+ \qquad \sum_j u_j\ge t.
+\]
+Indeed both section families are contained in their intersection-index section, and inclusion bounds the difference in incidence by the difference in sizes. For each $i$ take the smallest feasible $u_i$ using these inequalities. If positive it forces all six active base variables in that section; if zero we allow smaller support. The previously pinned exact two-field six-variable jet tables then give conservative section rank curves. For sections $0,1$ use only six-active-variable entries, irrespective of this floor.
+
+Apply the dimension-independent hierarchical split inequality from the prior supplements,
+\[
+ D_k\ge\max_{j=0}^k\{min(a,D_j^0+k-j)+\min(b,D_{k-j}^1+j)\},
+\]
+in all six orders of the split coordinates. If insufficient, apply the \href{https://github.com/vexpaer/justsomepaper/tree/127d067d5cbb6444688128ab415841ba156bb991/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum/high-incidence-corner-141}{previously proved opposite-corner tangent transfer}, with two coordinates as corners and the third as the distinguished derivative. In its notation, the target chart with $K$ full jets, $V$ values and $R\le V$ distinguished derivatives is bounded by
+\[
+ \max_{0\le j\le K}\left[
+ \min(a,D_j^0+K-j+R)+
+ \min(b,D_{K-j}^1+j+R)+V-R\right]
+\]
+capped at $a+b$. This bound and the transfer are independent of the number of other coordinates. Any source that is full after downgrading $U$ jets to simple values can freely prescribe their remaining base derivatives in its column kernel; perturbing one corner coordinate upgrades $U$ opposing values. Two opposite sources have disjoint correction columns. If the source omits the distinguished coordinate (the empty triple section here), its remaining corresponding zero derivative columns may also be transferred one at a time. The exact program tests only certified sufficient charts, including the nesting and incidence floors above.
+
+Two oppositely ordered enumerations of the integer profiles give precisely the same counts:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & Necessary profiles & Hierarchy & Corner transfer & Remaining\\
+\midrule
+44 & 141,907 & 141,856 & 51 & 0\\
+45 & 109,427 & 109,424 & 3 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+No actual family is discarded by an unsupported structural assumption.
+
+\section{The complete-pair case: a cubic quotient certificate}
+If $B$ contains all pairs, it contains the full quadratic skeleton
+$\mathcal{Q}=\{S\subseteq[8]:|S|\le2\}$ of size 37. It also contains at least three distinct triples: a higher face requires all of its triples, so with at most two triples there are at most 39 faces.
+
+\paragraph{Four-jet lemma.}
+At the supplied points over each prime field the quadratic skeleton has row rank 30 and any three distinct cubic monomial rows extend its span to rank 33. Consequently $D_4(B)\ge33$ at generic characteristic-zero points.
+
+For the proof, generate exact nonzero point coordinates by the explicitly supplied integer recurrence and form the $37\times36$ matrix of values and logarithmic derivatives. Elimination over each of the primes 1000003 and 1000033 (different seeds) leaves six free columns. Reduce all 56 cubic rows by the quadratic pivots. There are no zero rows. Each one-dimensional span contains at most one of these 56 indexed rows, and every two-row span contains at most two. In addition, eliminate all $\binom{56}{3}=27,720$ residual triples in reverse coordinate order independently in each field. All have rank three. These finite exact computations certify nonzero polynomial minors in characteristic zero; generic simultaneous rank is the intersection of the finitely many nonempty open minor conditions. No numerical tolerance or random inference is used.
+
+The deletion $A$ has all eight active coordinates and minimum incidence at least $\lceil t/2\rceil$ because $B\subseteq A$. The previously established twelve-jet bound in the \href{https://github.com/vexpaer/justsomepaper/commit/50c0a3766c134142f4b68a69b30d20c9b82b501c}{pinned deletion ledger} gives
+\[
+ D_{12}(A)\ge
+ \min\{|A|,18+H(10,|A|-18)\}=|A|,
+\]
+where $H$ is the lower inverse envelope from the prior border-rank-ten result and both of the ledger's two-point applicability inequalities hold. The replay checks both values $|A|=98,97$ directly. Allocate twelve zero and four infinity points in the $x$ direction. The deletion already has full rank; the link has four-jet rank at least 33 plus twelve generic additional values, hence full rank at both 44 and 45. The split is full at 142 rows.
+
+\section{Scope and reproducibility}
+The two cases exhaust each tuple. Together with the previous 104 full tuples the size-142 ledger has 106 of 111 closed; all nine-variable tuples are closed. The five residuals are on eight variables with seven-variable link at minimum incidence 44, 45, 46, 47, 48. The universal bound $142\le R_{16}\le145$ and parent provisional O/92 remain unchanged. No exact minimum, Lean verification or external peer review is claimed. The attached certificate archive reproduces the two field checks, all profile counts, and both ranks from the pinned prior ledger. AI assistance was used for mathematical exploration, coding and drafting.
+\end{document}

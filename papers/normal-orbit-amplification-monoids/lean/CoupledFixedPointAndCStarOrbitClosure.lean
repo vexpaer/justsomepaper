@@ -60,7 +60,7 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
-open NormalOrbitMonoids.WordConvolution (wordConv)
+open NormalOrbitMonoids.WordConvolution (wordConv wordConv_isWordSeries)
 open NormalOrbitMonoids.ConcreteDeformation
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
@@ -552,15 +552,16 @@ private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
     rw [← hLg_eq]
     have h3 : (PE - RF * (PF * Jstar * PE))ᴴ * Jt * (PE - RF * (PF * Jstar * PE)) =
         PE * Jt * PE - PE * Jstar * PF * RF * PF * Jstar * PE := hpull.2.2
-    rw [h3, hPE_Jt_PE]
-    congr 1
-    have hL : PE * Jstar * PF * RF * PF * Jstar * PE =
-        (PE * Jstar * PF) * RF * (PF * Jstar * PE) := by
-      simp only [Matrix.mul_assoc]
-    have hR : PE * ΔJ * PF * RF * PF * ΔJ * PE =
-        (PE * ΔJ * PF) * RF * (PF * ΔJ * PE) := by
-      simp only [Matrix.mul_assoc]
-    rw [hL, hR, hPE_Jstar_PF, hPF_Jstar_PE, hPF_Jt_PE]
+    have hsub : PE * Jstar * PF * RF * PF * Jstar * PE =
+        PE * ΔJ * PF * RF * PF * ΔJ * PE := by
+      have hL : PE * Jstar * PF * RF * PF * Jstar * PE =
+          (PE * Jstar * PF) * RF * (PF * Jstar * PE) := by
+        simp only [Matrix.mul_assoc]
+      have hR : PE * ΔJ * PF * RF * PF * ΔJ * PE =
+          (PE * ΔJ * PF) * RF * (PF * ΔJ * PE) := by
+        simp only [Matrix.mul_assoc]
+      rw [hL, hR, hPE_Jstar_PF, hPF_Jstar_PE, hPF_Jt_PE]
+    rw [h3, hPE_Jt_PE, hsub]
 
 /-- **Physical `paperDeformedD` Schur-Graph Exact Elimination**:
 wiring the unique reduced resolvent `R_F` into `paper_schur_graph_exact_pullback` yields the
@@ -789,6 +790,67 @@ theorem shifted_gram_unperturbed_on_E_vanishes {n : Type*} [Fintype n] [Decidabl
   · rw [Matrix.mul_smul, hPE_PF, smul_zero]
   · rw [Matrix.smul_mul, hPF_PE, smul_zero]
 
+private lemma lin_term_amgm_aux (t r a Dsq c_center c0 Cg : ℝ)
+    (hc_center : 0 < c_center) (hc0 : 0 < c0)
+    (hr : 0 ≤ r) (ha : 0 ≤ a) (hD_nn : 0 ≤ Dsq)
+    (hnear : r ≤ (3 / 2 : ℝ) * a)
+    (hCg_small : Cg ^ 2 * t ^ 2 ≤ (c_center / 2) * (c0 / 9)) :
+    |r| * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
+      (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 := by
+  rw [abs_of_nonneg hr]
+  have hsqrt_sq : (Real.sqrt Dsq) ^ 2 = Dsq := Real.sq_sqrt hD_nn
+  have hcomp : 0 ≤ (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq -
+      Real.sqrt (c0 / 4) * a) ^ 2 := sq_nonneg _
+  have hcs : r * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
+      (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) := by
+    have h1 : Cg * t ^ 3 ≤ |Cg| * |t| * t ^ 2 := by
+      have ht3 : Cg * t ^ 3 = (Cg * t) * t ^ 2 := by ring
+      rw [ht3]
+      have habs : Cg * t ≤ |Cg| * |t| := by
+        rw [← abs_mul]; exact le_abs_self _
+      exact mul_le_mul_of_nonneg_right habs (sq_nonneg t)
+    have h2 : Cg * t ^ 3 * Real.sqrt Dsq ≤ |Cg| * |t| * t ^ 2 * Real.sqrt Dsq :=
+      mul_le_mul_of_nonneg_right h1 (Real.sqrt_nonneg Dsq)
+    have h3 : r * (Cg * t ^ 3 * Real.sqrt Dsq) ≤ r * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) :=
+      mul_le_mul_of_nonneg_left h2 hr
+    have h4 : r * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) ≤
+        ((3 / 2 : ℝ) * a) * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) :=
+      mul_le_mul_of_nonneg_right hnear (by positivity)
+    linarith
+  have hprod_sq : ((3 / 2 : ℝ) * |Cg| * |t|) ^ 2 ≤ 4 * (c_center / 2) * (c0 / 4) := by
+    have hEq : ((3 / 2 : ℝ) * |Cg| * |t|) ^ 2 = (9 / 4 : ℝ) * (Cg ^ 2 * t ^ 2) := by
+      rw [mul_pow, mul_pow, sq_abs, sq_abs]; ring
+    rw [hEq]
+    nlinarith
+  have hprod_le : (3 / 2 : ℝ) * |Cg| * |t| ≤
+      2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4) := by
+    have hrhs_nn : 0 ≤ 2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4) := by positivity
+    have hrhs_sq : (2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4)) ^ 2 =
+        4 * (c_center / 2) * (c0 / 4) := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt (by linarith)]
+      ring
+    nlinarith [sq_nonneg ((3 / 2 : ℝ) * |Cg| * |t| -
+      2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4))]
+  have hmid : (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) ≤
+      2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) * (Real.sqrt (c0 / 4) * a) := by
+    have hrew : (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) =
+        ((3 / 2 : ℝ) * |Cg| * |t|) * (t ^ 2 * Real.sqrt Dsq * a) := by ring
+    have hrew2 : 2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) *
+        (Real.sqrt (c0 / 4) * a) =
+        (2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4)) *
+          (t ^ 2 * Real.sqrt Dsq * a) := by ring
+    rw [hrew, hrew2]
+    exact mul_le_mul_of_nonneg_right hprod_le (by positivity)
+  have hamgm : 2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) * (Real.sqrt (c0 / 4) * a) ≤
+      (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 := by
+    have hsq1 : (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) ^ 2 =
+        (c_center / 2) * t ^ 4 * Dsq := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith), hsqrt_sq]; ring
+    have hsq2 : (Real.sqrt (c0 / 4) * a) ^ 2 = (c0 / 4) * a ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt (by linarith)]
+    nlinarith
+  linarith
+
 /-- **Unconditional Shifted-Gram `eq:coerce` on Physical `paperDeformedD` (Zero `hshift`)**:
 working directly with the shifted Grams `J_t(K) = 𝔇_t(K)ᴴ 𝔇_t(K) - (27/13) I` and
 `J_0(K) = 𝔇_0(K)ᴴ 𝔇_0(K) - (27/13) I` eliminates the `hshift` hypothesis completely because
@@ -889,16 +951,19 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
     simpa using this
   have hC2_nn : 0 ≤ C2 := by
     dsimp only [C2]
-    have h1 := frobNorm_nonneg W
-    have h2 := frobNorm_nonneg (Btᴴ * Bt - B0ᴴ * B0)
-    have h3 := frobNorm_nonneg (W - W0)
-    have h4 := frobNorm_nonneg (B0ᴴ * B0)
-    have h5 := frobNorm_nonneg (W * Atᴴ)
-    have h6 := frobNorm_nonneg (Bt - B0)
-    have h7 := frobNorm_nonneg (W * Atᴴ - W0 * A0ᴴ)
-    have h8 := frobNorm_nonneg B0
-    nlinarith
-  have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith
+    have t1 : 0 ≤ 2 * frobNorm W * frobNorm (Btᴴ * Bt - B0ᴴ * B0) :=
+      mul_nonneg (mul_nonneg (by norm_num) (frobNorm_nonneg _)) (frobNorm_nonneg _)
+    have t2 : 0 ≤ 2 * frobNorm (W - W0) * frobNorm (B0ᴴ * B0) :=
+      mul_nonneg (mul_nonneg (by norm_num) (frobNorm_nonneg _)) (frobNorm_nonneg _)
+    have t3 : 0 ≤ 4 * frobNorm (W * Atᴴ) * frobNorm (Bt - B0) :=
+      mul_nonneg (mul_nonneg (by norm_num) (frobNorm_nonneg _)) (frobNorm_nonneg _)
+    have t4 : 0 ≤ 4 * frobNorm (W * Atᴴ - W0 * A0ᴴ) * frobNorm B0 :=
+      mul_nonneg (mul_nonneg (by norm_num) (frobNorm_nonneg _)) (frobNorm_nonneg _)
+    linarith only [t1, t2, t3, t4]
+  have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by
+    have h := pow_le_pow_left₀ hr hnear 2
+    have hrew : ((3 / 2 : ℝ) * a) ^ 2 = (9 / 4 : ℝ) * a ^ 2 := by ring
+    linarith only [h, hrew]
   have hquad_term : C2 * frobNorm Z ^ 2 * r ^ 2 ≤ (c0 / 4) * a ^ 2 := by
     have h1 : C2 * frobNorm Z ^ 2 ≤ c0 / 9 := by
       calc
@@ -906,64 +971,12 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
         _ = C2 := mul_one C2
         _ ≤ c0 / 9 := hC2_small
     have h2 : (C2 * frobNorm Z ^ 2) * r ^ 2 ≤ (c0 / 9) * ((9 / 4 : ℝ) * a ^ 2) :=
-      mul_le_mul h1 hr2 (sq_nonneg r) (by linarith)
-    linarith
+      mul_le_mul h1 hr2 (sq_nonneg r) (by linarith only [hc0])
+    linarith only [h2]
   have hlin_term :
       |r| * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
-        (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 := by
-    rw [abs_of_nonneg hr]
-    have hsqrt_sq : (Real.sqrt Dsq) ^ 2 = Dsq := Real.sq_sqrt hD_nn
-    have hcomp : 0 ≤ (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq -
-        Real.sqrt (c0 / 4) * a) ^ 2 := sq_nonneg _
-    have hcs : r * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
-        (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) := by
-      have h1 : Cg * t ^ 3 ≤ |Cg| * |t| * t ^ 2 := by
-        have ht3 : Cg * t ^ 3 = (Cg * t) * t ^ 2 := by ring
-        rw [ht3]
-        have habs : Cg * t ≤ |Cg| * |t| := by
-          rw [← abs_mul]; exact le_abs_self _
-        exact mul_le_mul_of_nonneg_right habs (sq_nonneg t)
-      have h2 : Cg * t ^ 3 * Real.sqrt Dsq ≤ |Cg| * |t| * t ^ 2 * Real.sqrt Dsq :=
-        mul_le_mul_of_nonneg_right h1 (Real.sqrt_nonneg Dsq)
-      have h3 : r * (Cg * t ^ 3 * Real.sqrt Dsq) ≤ r * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) :=
-        mul_le_mul_of_nonneg_left h2 hr
-      have h4 : r * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) ≤
-          ((3 / 2 : ℝ) * a) * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) :=
-        mul_le_mul_of_nonneg_right hnear (by positivity)
-      linarith
-    have hprod_sq : ((3 / 2 : ℝ) * |Cg| * |t|) ^ 2 ≤ 4 * (c_center / 2) * (c0 / 4) := by
-      have hEq : ((3 / 2 : ℝ) * |Cg| * |t|) ^ 2 = (9 / 4 : ℝ) * (Cg ^ 2 * t ^ 2) := by
-        rw [mul_pow, mul_pow, sq_abs, sq_abs]; ring
-      rw [hEq]
-      nlinarith
-    have hprod_le : (3 / 2 : ℝ) * |Cg| * |t| ≤
-        2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4) := by
-      have hrhs_nn : 0 ≤ 2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4) := by positivity
-      have hrhs_sq : (2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4)) ^ 2 =
-          4 * (c_center / 2) * (c0 / 4) := by
-        rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt (by linarith)]
-        ring
-      nlinarith [sq_nonneg ((3 / 2 : ℝ) * |Cg| * |t| -
-        2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4))]
-    have hmid : (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) ≤
-        2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) * (Real.sqrt (c0 / 4) * a) := by
-      have hrew : (3 / 2 : ℝ) * a * (|Cg| * |t| * t ^ 2 * Real.sqrt Dsq) =
-          ((3 / 2 : ℝ) * |Cg| * |t|) * (t ^ 2 * Real.sqrt Dsq * a) := by ring
-      have hrew2 : 2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) *
-          (Real.sqrt (c0 / 4) * a) =
-          (2 * Real.sqrt (c_center / 2) * Real.sqrt (c0 / 4)) *
-            (t ^ 2 * Real.sqrt Dsq * a) := by ring
-      rw [hrew, hrew2]
-      exact mul_le_mul_of_nonneg_right hprod_le (by positivity)
-    have hamgm : 2 * (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) * (Real.sqrt (c0 / 4) * a) ≤
-        (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 := by
-      have hsq1 : (Real.sqrt (c_center / 2) * t ^ 2 * Real.sqrt Dsq) ^ 2 =
-          (c_center / 2) * t ^ 4 * Dsq := by
-        rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith), hsqrt_sq]; ring
-      have hsq2 : (Real.sqrt (c0 / 4) * a) ^ 2 = (c0 / 4) * a ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt (by linarith)]
-      nlinarith
-    linarith
+        (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 :=
+    lin_term_amgm_aux t r a Dsq c_center c0 Cg hc_center hc0 hr ha hD_nn hnear hCg_small
   have hdiff_lo := (abs_le.mp htaylor).1
   have hlin_abs : |r * G1| ≤ |r| * (Cg * t ^ 3 * Real.sqrt Dsq) := by
     rw [abs_mul]
@@ -972,7 +985,7 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
   have hcenter' : c_center * t ^ 4 * Dsq ≤ trDt0 - trD00 := hcenter
   have hrigid' : c0 * a ^ 2 ≤ trD0K := hrigid
   change (c_center / 2) * t ^ 4 * Dsq + (c0 / 2) * a ^ 2 ≤ trDtK
-  linarith
+  linarith only [hdiff_lo, hlin_lo, hquad_term, hlin_term, hcenter', hrigid']
 
 /-- **Unconditional Physical `paperDeformedD` Nonmember `matOpNormSq` Gap (Zero `hshift`)**:
 directly combines `physical_paperDeformedD_shifted_eq_coerce_no_hshift` with

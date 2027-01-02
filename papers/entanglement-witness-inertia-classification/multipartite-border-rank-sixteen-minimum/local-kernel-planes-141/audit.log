@@ -1,0 +1,183 @@
+Local kernel planes exact audit: 79/90 closed, 12 additional.
+=== cert/large-summary.log
+planeA-5.log
+b=6 l=5 h=99 C=98 deletion=29 prime=1000003 graphs=1116 nodes=3626804 cert=710658 fails=0 lowrank=0 rankops=1837197 direct_checks=174
+planeA-isolate-5.log
+b=6 l=5 h=99 C=98 deletion=29 prime=1000003 graphs=1116 nodes=3626804 cert=797145 fails=0 lowrank=0 rankops=1837197 direct_checks=195
+lineA101.log
+b=7 l=3 h=108 C=107 deletion=20 prime=101 graphs=0 nodes=15543639 cert=4147755 fails=410 lowrank=410 rankops=7771820 direct_checks=1014
+planesA2-101.log
+b=7 l=3 h=109 C=107 deletion=19 prime=101 graphs=0 nodes=9393131 cert=2548999 fails=2 lowrank=2 rankops=4696566 direct_checks=623
+lineB101-sh0.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=279964 RANKFAIL=0 MATCH=11080 lines=2884469092 direct=69 shard=0/8
+lineB101-sh1.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=279217 RANKFAIL=0 MATCH=11360 lines=2876772751 direct=69 shard=1/8
+lineB101-sh2.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=280269 RANKFAIL=0 MATCH=10957 lines=2887611507 direct=69 shard=2/8
+lineB101-sh3.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=280289 RANKFAIL=0 MATCH=10821 lines=2887817567 direct=69 shard=3/8
+lineB101-sh4.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=280030 RANKFAIL=0 MATCH=11053 lines=2885149090 direct=69 shard=4/8
+lineB101-sh5.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=279165 RANKFAIL=0 MATCH=11222 lines=2876236995 direct=69 shard=5/8
+lineB101-sh6.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=280487 RANKFAIL=0 MATCH=11511 lines=2889857561 direct=69 shard=6/8
+lineB101-sh7.log
+l=3 t=33 min=3 prime=101 Arecords=4147755 Ahash=3707387 Bnodes=6792644 Bterms=280487 RANKFAIL=0 MATCH=11481 lines=2889857561 direct=69 shard=7/8
+planeB2-101.log
+l=3 t=32 min=2 prime=101 Bnodes=4012597 Bterms=1291646 RANKFAIL=11 MATCH=90592 lines=131746770 direct=316
+pointsB31-101.log
+l=3 t=31 min=1 prime=101 Arecords=0 Ahash=0 Bnodes=2647364 Bterms=839266 RANKFAIL=0 MATCH=0 lines=16288428 d1=687314 d2=151942 d3=10
+planesA3-correct101.log
+b=7 l=3 h=110 C=107 deletion=18 prime=101 graphs=0 nodes=5547853 cert=1531271 fails=0 lowrank=0 rankops=2773927 direct_checks=375
+=== cert/planeB-3.log
+l=3 t=30 min=3 selected=0 prime=1000003 Ahash=2520 Bnodes=2283039 Bterms=462375 RANKFAIL=0 MATCH=0 rankops=1141526 direct=113
+=== cert/planeB-4.log
+l=4 t=36 min=4 selected=0 prime=1000003 Ahash=50293 Bnodes=2286523 Bterms=390050 RANKFAIL=0 MATCH=0 rankops=1143268 direct=96
+=== cert/planeB-5.log
+l=5 t=42 min=10 selected=0 prime=1000003 Ahash=710658 Bnodes=979485 Bterms=144505 RANKFAIL=0 MATCH=0 rankops=489749 direct=36
+=== cert/pointsA31-sh0.err
+A 20000 candidates 2926 lines 206060000
+A 40000 candidates 5776 lines 412120000
+A 60000 candidates 8778 lines 618180000
+A 80000 candidates 11743 lines 824240000
+A 100000 candidates 14745 lines 1030300000
+A 120000 candidates 17590 lines 1236360000
+A 140000 candidates 20557 lines 1442420000
+A 160000 candidates 23506 lines 1648480000
+A 180000 candidates 26465 lines 1854540000
+Aplanes=191519 lines=1973220257 candidate=28107 shard=0/8
+=== cert/pointsA31-sh1.err
+A 20000 candidates 3010 lines 206060000
+A 40000 candidates 5890 lines 412120000
+A 60000 candidates 8744 lines 618180000
+A 80000 candidates 11664 lines 824240000
+A 100000 candidates 14575 lines 1030300000
+A 120000 candidates 17490 lines 1236360000
+A 140000 candidates 20396 lines 1442420000
+A 160000 candidates 23349 lines 1648480000
+A 180000 candidates 26286 lines 1854540000
+Aplanes=191379 lines=1971777837 candidate=27976 shard=1/8
+=== cert/pointsA31-sh2.err
+A 20000 candidates 2951 lines 206060000
+A 40000 candidates 5833 lines 412120000
+A 60000 candidates 8733 lines 618180000
+A 80000 candidates 11662 lines 824240000
+A 100000 candidates 14566 lines 1030300000
+A 120000 candidates 17527 lines 1236360000
+A 140000 candidates 20496 lines 1442420000
+A 160000 candidates 23415 lines 1648480000
+A 180000 candidates 26385 lines 1854540000
+Aplanes=191998 lines=1978155394 candidate=28090 shard=2/8
+=== cert/pointsA31-sh3.err
+A 20000 candidates 2916 lines 206060000
+A 40000 candidates 5815 lines 412120000
+A 60000 candidates 8773 lines 618180000
+A 80000 candidates 11578 lines 824240000
+A 100000 candidates 14513 lines 1030300000
+A 120000 candidates 17385 lines 1236360000
+A 140000 candidates 20292 lines 1442420000
+A 160000 candidates 23197 lines 1648480000
+A 180000 candidates 26066 lines 1854540000
+Aplanes=191076 lines=1968656028 candidate=27679 shard=3/8
+=== cert/pointsA31-sh4.err
+A 20000 candidates 2861 lines 206060000
+A 40000 candidates 5786 lines 412120000
+A 60000 candidates 8765 lines 618180000
+A 80000 candidates 11736 lines 824240000
+A 100000 candidates 14502 lines 1030300000
+A 120000 candidates 17377 lines 1236360000
+A 140000 candidates 20250 lines 1442420000
+A 160000 candidates 23123 lines 1648480000
+A 180000 candidates 26089 lines 1854540000
+Aplanes=191968 lines=1977846304 candidate=27808 shard=4/8
+=== cert/pointsA31-sh5.err
+A 20000 candidates 2916 lines 206060000
+A 40000 candidates 5816 lines 412120000
+A 60000 candidates 8804 lines 618180000
+A 80000 candidates 11682 lines 824240000
+A 100000 candidates 14671 lines 1030300000
+A 120000 candidates 17494 lines 1236360000
+A 140000 candidates 20429 lines 1442420000
+A 160000 candidates 23333 lines 1648480000
+A 180000 candidates 26380 lines 1854540000
+Aplanes=191317 lines=1971139051 candidate=28042 shard=5/8
+=== cert/pointsA31-sh6.err
+A 20000 candidates 3038 lines 206060000
+A 40000 candidates 5899 lines 412120000
+A 60000 candidates 8858 lines 618180000
+A 80000 candidates 11809 lines 824240000
+A 100000 candidates 14780 lines 1030300000
+A 120000 candidates 17705 lines 1236360000
+A 140000 candidates 20714 lines 1442420000
+A 160000 candidates 23648 lines 1648480000
+A 180000 candidates 26598 lines 1854540000
+Aplanes=190809 lines=1965905127 candidate=28248 shard=6/8
+=== cert/pointsA31-sh7.err
+A 20000 candidates 2989 lines 206060000
+A 40000 candidates 5880 lines 412120000
+A 60000 candidates 8880 lines 618180000
+A 80000 candidates 11867 lines 824240000
+A 100000 candidates 14876 lines 1030300000
+A 120000 candidates 17643 lines 1236360000
+A 140000 candidates 20652 lines 1442420000
+A 160000 candidates 23574 lines 1648480000
+A 180000 candidates 26498 lines 1854540000
+Aplanes=191205 lines=1969985115 candidate=28145 shard=7/8
+=== cert/planeB31-pairs.err
+candidate keys=199140
+Bpoints=16288428 matches=241210
+=== cert/rescue31.log
+rescue t=31 total=141 prime=1000003 masks=241210 cert=241210 fails=0 direct=241210
+=== cert/rescue32.log
+rescue t=32 total=141 prime=1000003 masks=32230 cert=32230 fails=0 direct=32230
+=== cert/rescue33-sh0.log
+rescue t=33 total=141 prime=1000003 masks=11080 cert=11080 fails=0 direct=11080
+=== cert/rescue33-sh1.log
+rescue t=33 total=141 prime=1000003 masks=11360 cert=11360 fails=0 direct=11360
+=== cert/rescue33-sh2.log
+rescue t=33 total=141 prime=1000003 masks=10957 cert=10957 fails=0 direct=10957
+=== cert/rescue33-sh3.log
+rescue t=33 total=141 prime=1000003 masks=10821 cert=10821 fails=0 direct=10821
+=== cert/rescue33-sh4.log
+rescue t=33 total=141 prime=1000003 masks=11053 cert=11053 fails=0 direct=11053
+=== cert/rescue33-sh5.log
+rescue t=33 total=141 prime=1000003 masks=11222 cert=11222 fails=0 direct=11222
+=== cert/rescue33-sh6.log
+rescue t=33 total=141 prime=1000003 masks=11511 cert=11511 fails=0 direct=11511
+=== cert/rescue33-sh7.log
+rescue t=33 total=141 prime=1000003 masks=11481 cert=11481 fails=0 direct=11481
+=== cert/rankfail32-masks.log
+RANKFAIL 96076792050570583 3 rank=32
+RANKFAIL 366292769692800343 3 rank=32
+RANKFAIL 1230983898147935575 3 rank=32
+RANKFAIL 384236799458104663 3 rank=32
+RANKFAIL 1248927927913239895 3 rank=32
+RANKFAIL 1519143905555469655 3 rank=32
+RANKFAIL 384307167128540503 3 rank=32
+RANKFAIL 1248998295583675735 3 rank=32
+RANKFAIL 1519214273225905495 3 rank=32
+RANKFAIL 1537158302991209815 3 rank=32
+RANKFAIL 300265460143999 1377079 rank=32
+# Exact audit — local kernel planes at 141
+
+The preceding ledger closed 67/90 residual tuples. This supplement closes twelve more (79/90):
+six-link t=29,30,35,36,41,42; seven-link t=30,31,32,33,36,42. The universal bound remains 141 ≤ R16 ≤ 145.
+
+All coefficient-plane and rank tests are exact modular elimination. Full rank over a finite field certifies generic full rank over characteristic zero. For the collision searches the modular failure list is conservative, not a declaration of characteristic-zero failure. The Bloom filters have no false negatives; all exact matched pairs were checked by independent direct rank tests at 1000003. For t31, 1,531,271 A profiles and all 839,266 canonical B profiles yielded 16,288,428 projective B points and 241,210 exact matches (all rescued). For t32, 32,230 exact matches were rescued; the two A rank exceptions were separately checked at 251, and eleven B rank exceptions were checked by full direct rank tests at 1000003. For t33, 89,485 exact matches were rescued and 410 A rank exceptions checked at 251. See the manuscript for the coverage reductions, certificate source and archive for reproducibility. Large intermediate files are represented by SHA-256 digests and summaries, regenerated using reproduce.sh; the raw lists are not included.
+
+Remaining tuples (t,v,b,a,deficit):
+```
+32 9 5 109 1
+38 8 7 103 3
+39 8 7 102 2
+40 8 7 101 1
+43 9 7 98 2
+45 8 7 96 3
+46 8 7 95 2
+47 8 7 94 1
+52 8 7 89 2
+53 8 7 88 2
+54 8 7 87 1
+```
+No Lean formalization or external review. The parent provisional O/92 remains unchanged.

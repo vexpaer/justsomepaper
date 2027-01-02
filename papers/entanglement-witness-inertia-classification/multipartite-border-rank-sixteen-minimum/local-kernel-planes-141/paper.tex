@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Local kernel planes in sixteen-jet projection dominance}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Local kernel planes in sixteen-jet projection dominance}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+
+
+\sloppy\maketitle
+\begin{abstract}
+We develop a local-gradient rank criterion and a projective subspace collision certificate for paired multiaffine interpolation. For a link missing one coordinate, the two coefficient-polynomial gradients at a selected sample can be varied independently of the link kernel; exact rank-four and rank-two plane tests close every remaining six-variable-link tuple at size 141. The same planes recover the isolated-variable exceptions of three seven-variable-link tuples. For unrestricted seven-variable links we establish further finite exact closures by intersecting residual gradient subspaces over small prime fields and independently resolving every exceptional pair. Of the ninety residual size-141 tuples, \textbf{79} are now closed, including twelve additional closures; eleven remain. The unrestricted minimum non-PSD witness rank remains $141\le R_{16}\le145$.
+\end{abstract}
+\section{Local gradient criterion}
+As in the Borel coordinate-projection reduction of \cite{prior,near}, write $I=A\sqcup zB$ for a downward multiaffine coordinate family with minimum-incidence variable $z$, link size $t=|B|$, total size $m=141$, and $a=m-t$. Denote by $v,b$ the active variable counts of $I,B$ respectively. Let $l$ of the sixteen generic samples be at infinity in $z$. The $A$ block receives $16-l$ full jets and $l$ values; $B$ receives $l$ full jets and $16-l$ values. We write $D_k$ for the rank of a coordinate family at $k$ generic jets.
+If $B$ is full at this split, modulo its value columns let $K$ be the kernel of its derivative map. At a selected infinity sample $i$, the annihilator of the projected kernel $K_i$ consists precisely of the derivatives at that sample of residual $B$ polynomials that vanish on all sixteen values and all other infinity derivatives. Let $W$ be the missing $A$ quotient after any genuine zero directions have been retained. If $E_i$ is the corresponding $A$ quotient derivative map, the independent-scale first-order map is $\sum_i w_i E_i k_i$ as in \cite{near}. Therefore $E_i(K_i)=W$ at just one selected sample suffices. Equivalently, the row space of $E_i:V\to W$ has dimension $\dim W$ and intersects $K_i^\perp\subset V^*$ trivially. This rank condition gives a nonzero leading minor under the perturbation, also in any prime field with validated unperturbed ranks.
+
+\subsection{An absent-variable plane lemma}
+Suppose $B$ has six active variables $y=(y_1,\ldots,y_6)$ and omits the seventh deletion variable $x$. Retain each genuine zero $x$-derivative at the infinity samples in the $A$ block. For any residual polynomial $f(y,x)=f_0(y)+x f_1(y)$, the conditions at an infinity point are $f_0(y_i)=f_1(y_i)=0$, independently of its nonzero coordinate $x_i$. Thus the residual space and the link derivative kernel are fixed when $x_i$ varies. The local row space corresponding to the missing $A$ rows is the gradient of $f_0+x_i f_1$ in base variables at the chosen sample. Logarithmic derivatives in the base coordinates are equivalent to ordinary derivatives at generic nonzero points.
+\begin{lemma}\label{plane}
+Let $d$ be the missing $A$ dimension after retaining the genuine zero derivatives.
+\begin{enumerate}
+\item If $d=2$, the four base-gradient rows of the two coefficient pairs of a basis of the residual space are independent at some sample, and $\operatorname{codim}K_i\le1$, then the split lifts.
+\item If $d=1$, the two coefficient-gradient rows at a selected sample span a two-plane $P_A$, and $\operatorname{codim}K_i\le2$ with $P_A\not\subset K_i^\perp$, then the split lifts.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case the row planes for distinct $x_i$ intersect trivially because the four underlying rows are independent. A fixed annihilator of dimension at most one can intersect at most one of these planes nontrivially, so a generic $x_i$ yields full recovery. In the second case the row $u_0+x_i u_1$ cannot lie in the fixed annihilator at every $x_i$ unless both $u_0,u_1$ lie there. The partial chart is invariant under such changes of $x_i$, so both arguments apply to the first-order local criterion.
+\end{proof}
+For six-link families the partial $A$ capacities at $l=3,4,5$ are respectively $110,104,98$ (retaining all absent-coordinate derivatives). The prior six-variable table establishes:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$t$&$a$&$l$&missing $A$ rows&local codimension upper bound\\
+\midrule
+29&112&3&2&1 if link incidence $c\ge2$\\
+30&111&3&1&2 if $c\ge3$\\
+35&106&4&2&1\\
+36&105&4&1&2\\
+41&100&5&2&1\\
+42&99&5&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example two, three, four full jets on the other link samples give respectively ranks 14,21,28 in the regular rows; adding the remaining 14,13,12 values gives ranks 28,34,40. The full $B$ block follows from the next jet bound. The missing low-incidence cases $t=29,c=1$ and $t=30,c\le2$ lift by the previous ordinary one-direction criterion: after the genuine zero quotient, the low-incidence coordinate has $l-c$ free sample directions, at least the missing dimension, and the prior cap 113 retaining both coordinate directions is sufficient.
+
+\subsection{Exact absent-variable certificates}
+For the finite tests, take a full seven-cube interpolation matrix at sixteen explicit integral generic points modulo $1000003$. Its rows are monomial coefficient coordinates and its columns are evaluation/derivative functionals (equivalently transpose the matrix convention). Constrain the partial chart by retaining all full jets and the infinity values and absent-direction derivatives. Compute a basis of its full-cube nullspace and check it by multiplication. The downward complement $D$ of $A$ is obtained by reversing the missing coordinate masks. Requiring zero coefficients on those missing coordinates restricts the nullspace to the actual perturbation residual. Incremental elimination and independent reverse comparisons validate the residual dimensions. For every residual vector compute the two coefficient-polynomial derivative rows at the selected sample; the code independently re-evaluates these rows from the polynomial coefficients on sampled masks.
+The colored enumeration quotients only by relabeling the six base variables while preserving the absent variable; it enumerates all dual missing downsets by their pair-graph orbit representatives and all compatible higher faces. The necessary absent-variable incidence floor is imposed. For $d=2$ all masks of a given $a$ have rank four at some sample, so Lemma~\ref{plane}(1) applies:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$a$&$l$&masks&independent direct checks\\
+\midrule
+112&3&1,492&1\\
+106&4&31,389&8\\
+100&5&495,893&122\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=1$, all the two-planes have dimension two at the first infinity sample. To separate them from the local link annihilator, compute the latter by enumerating every \emph{labeled} six-variable link (we already chose representatives for $A$). The exact row-reduced two-plane encoding is compared via a deterministic 64-bit hash; equality of planes necessarily gives equality of hashes, so zero matches is an exact disjointness certificate even if unequal planes could collide. All link ranks are full at the required caps and there are zero hash matches:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$a$&$t$&$l$&$A$ planes&labeled links&matches\\
+\midrule
+111&30&3&2,520&462,375&0\\
+105&36&4&50,293&390,050&0\\
+99&42&5&710,658&144,505&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with Lemma~\ref{plane}(2) these close every remaining six-link tuple at size 141.
+
+\section{Isolated-variable recovery for seven-variable links}
+We need a slightly different use of the same coefficient planes when the link has seven variables but one of them $x$ occurs only as a singleton. At the ordinary split the missing $A$ space has dimension $d=l+1$. The projected $x$-derivatives at the $l$ infinity samples span a hyperplane $S\subset W$, because retaining all these derivatives gives the previous partial chart of size $a-1$. The $x$ direction on $B$ has rank one, hence its kernel projects freely on any $l-1$ samples. At a selected sample, the other $l-1$ $B$ jets already impose the vanishing of the singleton coefficient of any residual link polynomial; its base-gradient annihilator is independent of $x_i$.
+\begin{lemma}
+Suppose $l-1\ge2$, each $E_i$ is onto $W$, and each local projected kernel has codimension at most one. If some local projected image has a nonzero component outside $S$, the split lifts.
+\end{lemma}
+\begin{proof}
+Assume every scale perturbation has deficient rank. For any $(l-1)$-sample support containing $i$, the image contains the span of the corresponding $x$-direction vectors. Augment the image by these fixed vectors and specialize the scales to only the $i$-th. The dimension of $H_i=E_i(K_i)$ is at least $d-1$, so deficient rank forces $H_i$ to contain those fixed vectors for every support. Their combined span is $S$, hence $H_i=S$, contradicting the assumed nonzero quotient component.
+\end{proof}
+After quotienting $S$, the remaining $A$ residual is one-dimensional; its two coefficient-gradient rows are exactly the dimension-two planes checked above. Varying $x_i$ changes neither the residual polynomial on the $A$ partial chart nor the residual gradient line of $B$, so Lemma~\ref{plane}(2) yields a component outside $S$ against a line (a two-plane cannot be contained in a line). This resolves:
+\begin{itemize}
+\item[$\bullet$] $t=30,a=111,l=3$: one isolate, the six-variable deletion has size 29 and two-jet rank 14 if there is no second isolate, hence 14+1+14=29 local rank. Two isolates use the earlier mixed 111-row chart; for incidence at least two the previously checked regular two-jet and fixed-mask certificates apply.
+\item[$\bullet$] $t=36,a=105,l=4$: isolated deletion size 35, three-jet rank 21, singleton and thirteen values give 35. The earlier three-jet/fixed-mask certificate handles incidence at least two.
+\item[$\bullet$] $t=42,a=99,l=5$: isolated deletion size 41, four-jet rank 28, singleton and twelve values give 41. The earlier four-jet certificate handles incidence at least two. We explicitly rerun the two-plane check with the weaker $A$ incidence floor 41 instead of 42: all 797,145 colored masks passed, with 195 independent checks.
+\end{itemize}
+In each low-incidence case the full $B$ block and $E_i$ surjectivity follow from the prior split bounds (or retaining a full selected jet); the rank of the $x$ direction is one modulo the values because the remaining base evaluations are generically independent. No cases with additional isolates of size 36 or 42 are possible in a seven-variable link, since the five-cube plus two singleton faces has at most 34 coordinates.
+
+\section{General projective subspace collision certificates}
+For other seven-variable links no base direction is genuinely absent. At $l=3$ the $A$ chart has capacity 107. The missing dimensions for $t=31,32,33$ are respectively $3,2,1$. At the first infinity sample take the local row space of the residual $A$ gradient map. The annihilator of the projected $B$ derivative kernel is obtained from the row-echelon form of the link monomial evaluations on all sixteen values, the other two full derivative sets, and finally the first infinity derivative columns. There are 30 earlier columns before the seven selected gradients. Rows with pivots in the last seven columns form a basis of the annihilator. Exact full $B$ rank and the rank of the $A$ gradient space give the local criterion.
+For $t=31,32,33$ we work first over $\mathbb{F}_{101}$ (and $\mathbb{F}_{251}$ for the exceptional $A$ ranks when needed). Enumerate every \emph{labeled} $A$ missing downset and every $B$ downset up to seven-variable permutation. This is exhaustive for the compatible pairs: fix a permutation taking $B$ to its representative, retaining the transformed $A$ in the labeled list. In fact the local subspace comparison intentionally covers all pairs, including incompatible ones. Full-rank direct rescues need only be claimed for actual compatible pairs; all listed rescues below also pass directly as tested. Projective subspace intersection is equivalent to a common normalized projective vector; represent that vector by its seven field coordinates with its first nonzero coordinate scaled to 1 (encoded as a base-$p$ integer). For row-reduced subspaces, enumerate the normalized coefficient tuples with first nonzero coefficient 1; the corresponding vector is already normalized. Thus no sampling of directions is used.
+\paragraph{Small-prime comparison.} For $t=32$ the two-dimensional $A$ and link annihilator spaces each have $p+1$ projective vectors when the earlier rank is full. Build a Bloom filter of all $A$ projective vectors, query every link vector, then compare exact encoded vectors in a separate pass to recover all genuine common-vector pairs. A Bloom filter is only a conservative candidate filter (no false negatives because insertion and query set/test the same bits from the same key); false positives are discarded by exact equality. Eleven rank-deficient link masks are checked by the full simultaneous interpolation certificate, not assumed generic. The two $A$ rank-deficient masks at prime101 receive exhaustive local subspace tests against every $B$ representative at prime251.
+For $t=33$ the $A$ space is a line and the local annihilator is three-dimensional. Enumerate its $p^2+p+1$ projective vectors and compare to the exact line keys. Divide the link masks deterministically into eight disjoint shards. Any rank-deficient $A$ at prime101 is recomputed at prime251 and compared by direct subspace membership against the entire link enumeration. No prime251 intersection occurs. At $t=33$ minimum link incidence one or two was disposed of by the ordinary low-direction lift ($d=1$, $l-c\ge1$); at $t=32$ it suffices to enumerate incidence at least two, as incidence one similarly lifts ($d=2$).
+For $t=31$ the $A$ gradient space has dimension three. Enumerate the local annihilator projective points for every link, including sizes one, two and three; each link has full $B$ rank. Build the Bloom filter of these points, query all $p^2+p+1$ vectors of each $A$ space (eight disjoint shards), and exact-match the resulting candidates against the original point keys. The direction of the hash join differs but the proof is identical.
+\paragraph{Rescues and support.} A true common projective vector at a particular prime does not show mathematical failure. For each such pair apply direct simultaneous interpolation in prime1000003: take the invertible full $128\times128$ seven-cube Jacobian $J$ with sixteen explicit sample scalars $Z$, verify the identity $JT=\operatorname{diag}(Z)J$ for $T=J^{-1}\operatorname{diag}(Z)J$. After eliminating the cube coordinates, verify the nullspace of the sixteen values on $B$, and the full rank $t-16$ of its image under $T$ restricted to the missing coordinates of $A$ (cf. \cite{near}). If an enumerated pair violates downset nesting, this still tests the stated algebraic matrix, and success certifies every compatible pair in the list. Unsupported smaller-prime failures are not discarded.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$t$&valid $A$ at 101&$B$ masks&small-field rank exceptions&matched pairs&rescued\\
+\midrule
+31&1,531,271&839,266&0&241,210&241,210\\
+32&2,548,999&1,291,646&2 A, 11 B&32,230&32,230\\
+33&4,147,755&2,239,908&410 A&89,485&89,485\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact digests, candidate counts, all small-field rank exception records and rescue summaries accompany the source. All low-prime pairs in this table receive a valid nonzero-minor certificate in the alternate prime. Cases disjoint at the first prime are certified by the local tangent criterion, which gives nonzero leading minors. Modular computation is not numerical extrapolation.
+\section{Scope and reproducibility}
+The earlier 67/90 closure is advanced to 79/90: six six-link, three isolated/regular seven-link, and three unrestricted-subspace seven-link tuples. All eight-variable six-link residual tuples of size 141 are now closed; eleven tuples remain. The exact universal border-rank-sixteen minimum and full inertia envelope remain open, with $141\le R_{16}\le145$. No Lean, external review, or global priority claim. Parent provisional O/92 unchanged. AI assistance supported exploration, certificate implementations and independent checking.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof and certificates}, 2027.
+\bibitem{near} X. Wang, Residual sixteen-jet dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof and certificates}, 2027.
+\end{thebibliography}
+\end{document}

@@ -13,3 +13,8 @@ Ximing Wang — South China University of Technology. Improves the unrestricted 
 
 
 **Latest scoped improvement:** [Residual dominance at 141 and near-balanced links through 144](residual-141-near-balanced/paper.pdf). 67/90 residual tuples closed, 23 open; low-incidence cutoff 26 and six-link minimum-incidence ≥47 through size144. Universal 141≤R16≤145 unchanged. [Audit](residual-141-near-balanced/AUDIT.md).
+
+
+## Rank sixteen: local kernel planes at 141 (January 2, 2027)
+
+[Supplement PDF](local-kernel-planes-141/paper.pdf) · [Audit](local-kernel-planes-141/AUDIT.md). January 2, 2027: Local kernel planes close twelve further size-141 tuples, for 79/90 (eleven unresolved). All six-active-variable links at 141 are closed. Three isolated-variable seven-link families and t=31,32,33 unrestricted local subspace cases are resolved by exact projective collision matching with 241,210, 32,230 and 89,485 direct second-field rescues, respectively. The universal bound 141≤R16≤145 remains unchanged. No exact rank-sixteen minimum, full envelope, Lean or external review; provisional O/92 retained.

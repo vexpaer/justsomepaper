@@ -61,26 +61,22 @@ This module directly instantiates the paper's actual objects and closes three fa
 -/
 
 /-- The paper's degree-4 matrix deformation polynomial (Sections 3 & 5.3):
-`f_j(Y) = t² η_j b_j Y² + (t³ / d_j) Y + (t⁴ e_j / d_j) Y⁴`. -/\nnoncomputable def paperMatF {n : Type*} [Fintype n] [DecidableEq n]
+`f_j(Y) = t² η_j b_j Y² + (t³ / d_j) Y + (t⁴ e_j / d_j) Y⁴`. -/
+noncomputable def paperMatF {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (η b d e : ℂ) (Y : Matrix n n ℂ) : Matrix n n ℂ :=
   (((t : ℂ) ^ 2) * η * b) • (Y * Y) +
     (((t : ℂ) ^ 3) / d) • Y +
     (((t : ℂ) ^ 4) * e / d) • (Y * Y * Y * Y)
 
-/-- At `t = 0`, the deformation polynomial `paperMatF` vanishes identically. -/\ntheorem paperMatF_zero_t {n : Type*} [Fintype n] [DecidableEq n]
+/-- At `t = 0`, the deformation polynomial `paperMatF` vanishes identically. -/
+theorem paperMatF_zero_t {n : Type*} [Fintype n] [DecidableEq n]
     (η b d e : ℂ) (Y : Matrix n n ℂ) :
     paperMatF 0 η b d e Y = 0 := by
   simp [paperMatF]
 
-private lemma comm_powers_hermitian {n : Type*} [Fintype n] [DecidableEq n]
-    {Y : Matrix n n ℂ} (hY : Yᴴ = Y) :
-    (Y * Y)ᴴ = Y * Y ∧ (Y * Y * Y * Y)ᴴ = Y * Y * Y * Y := by
-  constructor
-  · simp [Matrix.conjTranspose_mul, hY]
-  · simp [Matrix.conjTranspose_mul, hY, Matrix.mul_assoc]
-
 /-- Normality of `paperMatF t η b d e Y` for every Hermitian matrix `Y` (`Yᴴ = Y`):
-every polynomial in a Hermitian matrix is normal (`Mᴴ M = M Mᴴ`). -/\ntheorem paperMatF_normal_of_hermitian {n : Type*} [Fintype n] [DecidableEq n]
+every polynomial in a Hermitian matrix is normal (`Mᴴ M = M Mᴴ`). -/
+theorem paperMatF_normal_of_hermitian {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (η b d e : ℂ) {Y : Matrix n n ℂ} (hY : Yᴴ = Y) :
     (paperMatF t η b d e Y)ᴴ * paperMatF t η b d e Y =
       paperMatF t η b d e Y * (paperMatF t η b d e Y)ᴴ := by
@@ -109,7 +105,8 @@ every polynomial in a Hermitian matrix is normal (`Mᴴ M = M Mᴴ`). -/\ntheore
   simp only [mul_comm (star c2), mul_comm (star c1), mul_comm (star c4)]
   abel
 
-/-- Explicit `3 × 3`-block Kronecker product `M ⊗ B` on `Fin 3 × n`. -/\ndef kron3 {n : Type*} (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
+/-- Explicit `3 × 3`-block Kronecker product `M ⊗ B` on `Fin 3 × n`. -/
+def kron3 {n : Type*} (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   Matrix.of fun p q => M p.1 q.1 * B p.2 q.2
 
@@ -139,19 +136,8 @@ private lemma kron3_add_left {n : Type*}
   ext ⟨i, r⟩ ⟨j, s⟩
   simp [kron3, add_mul]
 
-private lemma kron3_neg_left {n : Type*}
-    (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
-    kron3 (-M) B = -(kron3 M B) := by
-  ext ⟨i, r⟩ ⟨j, s⟩
-  simp [kron3]
-
-private lemma kron3_smul_left {n : Type*} (c : ℂ)
-    (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
-    kron3 (c • M) B = c • kron3 M B := by
-  ext ⟨i, r⟩ ⟨j, s⟩
-  simp [kron3, mul_assoc]
-
-/-- Block-diagonal `3m × 3m` matrix `diag(M₁, M₂, M₃)` on `Fin 3 × n`. -/\ndef blockDiag3 {n : Type*} (M1 M2 M3 : Matrix n n ℂ) :
+/-- Block-diagonal `3m × 3m` matrix `diag(M₁, M₂, M₃)` on `Fin 3 × n`. -/
+def blockDiag3 {n : Type*} (M1 M2 M3 : Matrix n n ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   Matrix.of fun p q =>
     if p.1 = q.1 then
@@ -162,7 +148,8 @@ private lemma kron3_smul_left {n : Type*} (c : ℂ)
     else 0
 
 /-- The paper's physical deformed normal matrix `A(t) = diag(a₁ + f₁(Y₁), a₂ + f₂(Y₂), a₃ I)`
-with exact reference eigenvalues `A0Ref` and tangent directions `eta1Ref, eta2Ref` (Section 3). -/\nnoncomputable def paperBlockA {n : Type*} [Fintype n] [DecidableEq n]
+with exact reference eigenvalues `A0Ref` and tangent directions `eta1Ref, eta2Ref` (Section 3). -/
+noncomputable def paperBlockA {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 : ℂ) (Y1 Y2 : Matrix n n ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   blockDiag3
@@ -171,7 +158,8 @@ with exact reference eigenvalues `A0Ref` and tangent directions `eta1Ref, eta2Re
     (((-1 + 2 * zeta) / 13) • (1 : Matrix n n ℂ))
 
 /-- The paper's physical deformed normal matrix `B(t) = -diag(a₁ + f₃(Y₃), a₂ I, a₃ I)`
-with exact reference eigenvalues `A0Ref` and tangent direction `eta1Ref` (Section 3). -/\nnoncomputable def paperBlockB {n : Type*} [Fintype n] [DecidableEq n]
+with exact reference eigenvalues `A0Ref` and tangent direction `eta1Ref` (Section 3). -/
+noncomputable def paperBlockB {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b3 d3 e3 : ℂ) (Y3 : Matrix n n ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   -(blockDiag3
@@ -179,13 +167,15 @@ with exact reference eigenvalues `A0Ref` and tangent direction `eta1Ref` (Sectio
     (((4 + 5 * zeta) / 13) • (1 : Matrix n n ℂ))
     (((-1 + 2 * zeta) / 13) • (1 : Matrix n n ℂ)))
 
-/-- The paper's deformed sum operator `𝔇(K) = A(t) - K B(t) Kᴴ` (Sections 3 & 5.3). -/\nnoncomputable def paperDeformedD {n : Type*} [Fintype n] [DecidableEq n]
+/-- The paper's deformed sum operator `𝔇(K) = A(t) - K B(t) Kᴴ` (Sections 3 & 5.3). -/
+noncomputable def paperDeformedD {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ)
     (K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2 - K * paperBlockB t b3 d3 e3 Y3 * Kᴴ
 
-/-- At `t = 0`, `paperBlockA` equals the exact unperturbed reference model `A0Ref ⊗ I_n`. -/\ntheorem paperBlockA_at_zero_eq_kron {n : Type*} [Fintype n] [DecidableEq n]
+/-- At `t = 0`, `paperBlockA` equals the exact unperturbed reference model `A0Ref ⊗ I_n`. -/
+theorem paperBlockA_at_zero_eq_kron {n : Type*} [Fintype n] [DecidableEq n]
     (b1 d1 e1 b2 d2 e2 : ℂ) (Y1 Y2 : Matrix n n ℂ) :
     paperBlockA 0 b1 d1 e1 b2 d2 e2 Y1 Y2 = kron3 A0Ref (1 : Matrix n n ℂ) := by
   ext ⟨i, r⟩ ⟨j, s⟩
@@ -193,7 +183,8 @@ with exact reference eigenvalues `A0Ref` and tangent direction `eta1Ref` (Sectio
     simp [paperBlockA, blockDiag3, paperMatF_zero_t, kron3, A0Ref, Matrix.diagonal_apply,
       Matrix.one_apply]
 
-/-- At `t = 0`, `paperBlockB` equals `-(A0Ref ⊗ I_n)`. -/\ntheorem paperBlockB_at_zero_eq_neg_kron {n : Type*} [Fintype n] [DecidableEq n]
+/-- At `t = 0`, `paperBlockB` equals `-(A0Ref ⊗ I_n)`. -/
+theorem paperBlockB_at_zero_eq_neg_kron {n : Type*} [Fintype n] [DecidableEq n]
     (b3 d3 e3 : ℂ) (Y3 : Matrix n n ℂ) :
     paperBlockB 0 b3 d3 e3 Y3 = -(kron3 A0Ref (1 : Matrix n n ℂ)) := by
   ext ⟨i, r⟩ ⟨j, s⟩
@@ -203,7 +194,8 @@ with exact reference eigenvalues `A0Ref` and tangent direction `eta1Ref` (Sectio
 
 /-- At `t = 0` and `K = RRef ⊗ I_n`, the physical operator `𝔇(K)` equals `D0Ref ⊗ I_n` and
 satisfies the exact reference spectral identity
-`𝔇ᴴ 𝔇 = ((27/13) ERef + (4/13) FRef) ⊗ I_n` (Section 3.1). -/\ntheorem paperDeformedD_at_t0_RRef_spectral {n : Type*} [Fintype n] [DecidableEq n]
+`𝔇ᴴ 𝔇 = ((27/13) ERef + (4/13) FRef) ⊗ I_n` (Section 3.1). -/
+theorem paperDeformedD_at_t0_RRef_spectral {n : Type*} [Fintype n] [DecidableEq n]
     (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ) :
     let D := paperDeformedD 0 b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 (kron3 RRef (1 : Matrix n n ℂ))
     D = kron3 D0Ref (1 : Matrix n n ℂ) ∧
@@ -223,7 +215,8 @@ satisfies the exact reference spectral identity
 
 /-- **Paper's stationary `T`-equation** (Section 3.2):
 `(1/26)(T - T₀) + R_T(T) = 0` holds in `Word3 → ℂ` if and only if
-`T = T₀ - 26 R_T(T)`. -/\ntheorem paper_T_stationary_eq_iff_fixed_point
+`T = T₀ - 26 R_T(T)`. -/
+theorem paper_T_stationary_eq_iff_fixed_point
     (T0 T : Word3 → ℂ) (RT : (Word3 → ℂ) → (Word3 → ℂ)) :
     wsAdd (wsSmul ((1 : ℂ) / 26) (wsSub T T0)) (RT T) = 0 ↔
       T = wsSub T0 (wsSmul (26 : ℂ) (RT T)) := by
@@ -242,9 +235,10 @@ satisfies the exact reference spectral identity
 /-- **Unique solution of the paper's `(1/26)` stationary `T`-equation in `ℓ¹_R`** (Section 3.2):
 if `R_T` maps the closed ball `B(T₀, ρ)` into `ℓ¹_R` with `26 ‖R_T(T)‖_R ≤ ρ` and Lipschitz
 constant `L_T` satisfying `26 L_T < 1`, then `(1/26)(T - T₀) + R_T(T) = 0` has a unique solution
-`T* ∈ ℓ¹_R` in `B(T₀, ρ)`. -/\ntheorem paper_T_stationary_exists_unique {R ρ LT : ℝ}
+`T* ∈ ℓ¹_R` in `B(T₀, ρ)`. -/
+theorem paper_T_stationary_exists_unique {R ρ LT : ℝ}
     (hR : 0 < R) (hρ : 0 ≤ ρ) (hLT0 : 0 ≤ LT) (hLT : 26 * LT < 1)
-    {T0 : Word3 → ℂ} (hT0 : IsWordSeries R T0)
+    {T0 : Word3 → ℂ} (_hT0 : IsWordSeries R T0)
     (RT : (Word3 → ℂ) → (Word3 → ℂ))
     (hRT_self : ∀ d, IsWordSeries R d → wordSeriesNorm R d ≤ ρ →
       IsWordSeries R (RT (wsAdd T0 d)) ∧ 26 * wordSeriesNorm R (RT (wsAdd T0 d)) ≤ ρ)
@@ -309,7 +303,8 @@ constant `L_T` satisfying `26 L_T < 1`, then `(1/26)(T - T₀) + R_T(T) = 0` has
 /-- **Paper's Neumann `Λ`-equation `(I + Δ_Λ) Λ = r_Λ` in `ℓ¹_R`** (Section 3.2):
 for any `Δ_Λ, r_Λ ∈ ℓ¹_R` with `‖Δ_Λ‖_R < 1`, there exists a unique `Λ ∈ ℓ¹_R` satisfying
 `wordConv (wsAdd wordOne Δ_Λ) Λ = r_Λ`, with explicit bound
-`‖Λ‖_R ≤ ‖r_Λ‖_R / (1 - ‖Δ_Λ‖_R)`. -/\ntheorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
+`‖Λ‖_R ≤ ‖r_Λ‖_R / (1 - ‖Δ_Λ‖_R)`. -/
+theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
     {ΔΛ rΛ : Word3 → ℂ} (hΔ : IsWordSeries R ΔΛ) (hr : IsWordSeries R rΛ)
     (hsmall : wordSeriesNorm R ΔΛ < 1) :
     ∃ Λ : Word3 → ℂ,
@@ -414,13 +409,14 @@ for any `Δ_Λ, r_Λ ∈ ℓ¹_R` with `‖Δ_Λ‖_R < 1`, there exists a uniqu
 and reduced resolvent `R_F` on `F`, `L_g = E - R_F (F J_* E)` satisfies:
 1. `F (J_* - γ) L_g = 0`,
 2. `(J_* - γ) L_g = E (J_* - γ) L_g`, and
-3. `L_gᴴ (J_* - γ) L_g = E (J_* - γ) E - E J_* F R_F F J_* E`. -/\ntheorem paper_schur_graph_exact_pullback {n : Type*} [Fintype n] [DecidableEq n]
+3. `L_gᴴ (J_* - γ) L_g = E (J_* - γ) E - E J_* F R_F F J_* E`. -/
+theorem paper_schur_graph_exact_pullback {n : Type*} [Fintype n] [DecidableEq n]
     {E F Jstar RF : Matrix n n ℂ} {γ : ℂ}
     (hEh : Eᴴ = E) (hEi : E * E = E)
     (hFh : Fᴴ = F) (hFi : F * F = F)
     (hEF : E + F = 1) (hEF0 : E * F = 0) (hFE0 : F * E = 0)
     (hJh : Jstarᴴ = Jstar)
-    (hRF_left : F * RF = RF) (hRF_right : RF * F = RF)
+    (hRF_left : F * RF = RF) (_hRF_right : RF * F = RF)
     (hRF_inv : F * (Jstar - γ • (1 : Matrix n n ℂ)) * RF = F) :
     let Lg : Matrix n n ℂ := E - RF * (F * Jstar * E)
     F * (Jstar - γ • (1 : Matrix n n ℂ)) * Lg = 0 ∧
@@ -495,8 +491,9 @@ and reduced resolvent `R_F` on `F`, `L_g = E - R_F (F J_* E)` satisfies:
 /-- **Coupled paper three-operator system `(T_E, Λ_E, L_E)` in `(ℓ¹_R)³`** (Sections 3.2 & 5.2):
 directly combines the `(1/26)` stationary `T`-equation, the `(I + Δ_Λ) Λ = r_Λ` Neumann equation,
 and the Schur-graph `L_g` equation into a single coupled contraction on `(ℓ¹_R)³`, yielding a
-unique `O(t²)` fixed point `(ΔT, Λ, ΔL)` for explicit small `t`. -/\ntheorem paper_three_operator_system_exists_unique {R t B : ℝ}
-    (hR : 0 < R) (hB : 0 ≤ B) (ht : 0 ≤ t)
+unique `O(t²)` fixed point `(ΔT, Λ, ΔL)` for explicit small `t`. -/
+theorem paper_three_operator_system_exists_unique {R t B : ℝ}
+    (hR : 0 < R) (_hB : 0 ≤ B) (ht : 0 ≤ t)
     {sT sΛ sL ΔΛ : Word3 → ℂ}
     (hsT : IsWordSeries R sT) (hsΛ : IsWordSeries R sΛ)
     (hsL : IsWordSeries R sL) (hΔΛ : IsWordSeries R ΔΛ)
@@ -664,7 +661,8 @@ unique `O(t²)` fixed point `(ΔT, Λ, ΔL)` for explicit small `t`. -/\ntheorem
 Concrete `(eq:coerce)` → Theorem 1 Dichotomy
 -/
 
-/-- Concrete matrix operator norm squared `‖A‖_op² = sup_{‖v‖₂² = 1} ‖A v‖₂²`. -/\nnoncomputable def matOpNormSq {n : Type*} [Fintype n] (A : Matrix n n ℂ) : ℝ :=
+/-- Concrete matrix operator norm squared `‖A‖_op² = sup_{‖v‖₂² = 1} ‖A v‖₂²`. -/
+noncomputable def matOpNormSq {n : Type*} [Fintype n] (A : Matrix n n ℂ) : ℝ :=
   sSup { r : ℝ | ∃ v : n → ℂ, vecNormSq v = 1 ∧ r = vecNormSq (A.mulVec v) }
 
 private lemma matOpNormSq_set_nonempty {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
@@ -686,7 +684,8 @@ private lemma matOpNormSq_set_bddAbove {n : Type*} [Fintype n] (A : Matrix n n �
   have h := opNorm_quad_le_frobNormSq A v
   rwa [hv, mul_one] at h
 
-/-- Nonnegativity of `matOpNormSq A`. -/\ntheorem matOpNormSq_nonneg {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+/-- Nonnegativity of `matOpNormSq A`. -/
+theorem matOpNormSq_nonneg {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (A : Matrix n n ℂ) :
     0 ≤ matOpNormSq A := by
   obtain ⟨r, v, hv, rfl⟩ := matOpNormSq_set_nonempty A
@@ -694,7 +693,8 @@ private lemma matOpNormSq_set_bddAbove {n : Type*} [Fintype n] (A : Matrix n n �
     (le_csSup (matOpNormSq_set_bddAbove A) ⟨v, hv, rfl⟩)
 
 /-- Upper-bound characterization of `matOpNormSq A`:
-`matOpNormSq A ≤ M ↔ ∀ v, vecNormSq v = 1 → vecNormSq (A.mulVec v) ≤ M`. -/\ntheorem matOpNormSq_le_iff {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+`matOpNormSq A ≤ M ↔ ∀ v, vecNormSq v = 1 → vecNormSq (A.mulVec v) ≤ M`. -/
+theorem matOpNormSq_le_iff {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (A : Matrix n n ℂ) (M : ℝ) :
     matOpNormSq A ≤ M ↔ ∀ v : n → ℂ, vecNormSq v = 1 → vecNormSq (A.mulVec v) ≤ M := by
   unfold matOpNormSq
@@ -713,7 +713,8 @@ private lemma vecNormSq_smul {n : Type*} [Fintype n] (c : ℂ) (v : n → ℂ) :
   simp [Pi.smul_apply, Complex.normSq_mul]
 
 /-- Homogeneous operator-norm inequality:
-`vecNormSq (A.mulVec v) ≤ matOpNormSq A * vecNormSq v` for every `v : n → ℂ`. -/\ntheorem vecNormSq_mulVec_le_matOpNormSq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+`vecNormSq (A.mulVec v) ≤ matOpNormSq A * vecNormSq v` for every `v : n → ℂ`. -/
+theorem vecNormSq_mulVec_le_matOpNormSq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (A : Matrix n n ℂ) (v : n → ℂ) :
     vecNormSq (A.mulVec v) ≤ matOpNormSq A * vecNormSq v := by
   by_cases hv0 : vecNormSq v = 0
@@ -744,7 +745,8 @@ private lemma vecNormSq_smul {n : Type*} [Fintype n] (c : ℂ) (v : n → ℂ) :
     rw [hscale, ← hs_sq]
     nlinarith [sq_nonneg s]
 
-/-- `matOpNormSq A ≤ frobNormSq A`. -/\ntheorem matOpNormSq_le_frobNormSq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+/-- `matOpNormSq A ≤ frobNormSq A`. -/
+theorem matOpNormSq_le_frobNormSq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (A : Matrix n n ℂ) :
     matOpNormSq A ≤ frobNormSq A := by
   rw [matOpNormSq_le_iff]
@@ -756,7 +758,8 @@ private lemma vecNormSq_smul {n : Type*} [Fintype n] (c : ℂ) (v : n → ℂ) :
 for any weight matrix `G : Matrix n n ℂ` with `0 < frobNormSq G`,
 if `δ ≤ Re Tr(G Gᴴ (Aᴴ A - γ I))`, then `γ + δ / frobNormSq G ≤ matOpNormSq A`.
 In particular, `δ = 0` yields `γ ≤ matOpNormSq A` (turning `≤ 27/13` into exact `= 27/13`),
-and `δ > 0` yields a quantitative strict gap above `γ`. -/\ntheorem matOpNormSq_pos_weight_lower_bound {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+and `δ > 0` yields a quantitative strict gap above `γ`. -/
+theorem matOpNormSq_pos_weight_lower_bound {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (A G : Matrix n n ℂ) {γ δ : ℝ} (hG : 0 < frobNormSq G)
     (hcert : δ ≤ (Matrix.trace (G * Gᴴ * (Aᴴ * A - (γ : ℂ) • (1 : Matrix n n ℂ)))).re) :
     γ + δ / frobNormSq G ≤ matOpNormSq A := by
@@ -796,7 +799,8 @@ and `δ > 0` yields a quantitative strict gap above `γ`. -/\ntheorem matOpNormS
   linarith
 
 /-- **Exact operator norm squared of the paper's reference operator `D0Ref`**:
-`matOpNormSq D0Ref = 27 / 13` (Section 3.1). -/\ntheorem matOpNormSq_D0Ref_eq :
+`matOpNormSq D0Ref = 27 / 13` (Section 3.1). -/
+theorem matOpNormSq_D0Ref_eq :
     matOpNormSq D0Ref = (27 : ℝ) / 13 := by
   have hquad_eq : ∀ (M : Matrix (Fin 3) (Fin 3) ℂ) (v : Fin 3 → ℂ),
       (star v ⬝ᵥ (Mᴴ * M).mulVec v).re = vecNormSq (M.mulVec v) := by
@@ -812,10 +816,6 @@ and `δ > 0` yields a quantitative strict gap above `γ`. -/\ntheorem matOpNormS
   have hFi : FRef * FRef = FRef := by
     simp only [FRef, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, ERef_idem]
     abel
-  have hEF0 : ERef * FRef = 0 := by
-    simp only [FRef, Matrix.mul_sub, Matrix.mul_one, ERef_idem, sub_self]
-  have hFE0 : FRef * ERef = 0 := by
-    simp only [FRef, Matrix.sub_mul, Matrix.one_mul, ERef_idem, sub_self]
   have hD_quad : ∀ v : Fin 3 → ℂ,
       vecNormSq (D0Ref.mulVec v) =
         (27 : ℝ) / 13 * vecNormSq (ERef.mulVec v) + (4 : ℝ) / 13 * vecNormSq (FRef.mulVec v) := by
@@ -894,9 +894,10 @@ and `δ > 0` yields a quantitative strict gap above `γ`. -/\ntheorem matOpNormS
 from `G₀ ≥ c₀ a²`, `r ≤ a + C_r t² (r + a)` (`C_r t² ≤ 1/2`), and
 `G_t ≥ c t⁴ D² + G₀ - C₁ t³ D r - C₂ t r²`, under explicit small-`t` thresholds
 `C₂ t ≤ c₀ / 36` and `C₁² t² ≤ c c₀ / 18`, Young's inequality yields
-`(c / 2) t⁴ D² + (c₀ / 36) r² ≤ G_t`. -/\ntheorem concrete_eq_coerce_from_rigid_and_global
+`(c / 2) t⁴ D² + (c₀ / 36) r² ≤ G_t`. -/
+theorem concrete_eq_coerce_from_rigid_and_global
     {c0 Cr c C1 C2 t a r D G0 Gt : ℝ}
-    (hc0 : 0 < c0) (hc : 0 < c) (ht : 0 ≤ t) (ha : 0 ≤ a) (hr : 0 ≤ r)
+    (hc0 : 0 < c0) (hc : 0 < c) (_ht : 0 ≤ t) (ha : 0 ≤ a) (hr : 0 ≤ r)
     (hrigid : c0 * a ^ 2 ≤ G0)
     (halign : r ≤ a + Cr * t ^ 2 * (r + a))
     (hCr : Cr * t ^ 2 ≤ (1 : ℝ) / 2)
@@ -933,12 +934,13 @@ for `h ∈ S` (with member witness achieving `matOpNormSq (𝔇 U_mem) ≤ 27/13
 weight certificate `G_t ≥ 0`), the unitary-group minimum achieves **exact equality**
 `matOpNormSq (𝔇 U₀) = 27 / 13`; for `h ∉ S` (under `(eq:coerce)` and the nonmember defect lower
 bound `D² ≥ c₀² / (2 m₀ h)`), the unitary-group minimum satisfies the strict gap
-`27/13 + (c₁ c₀² / (2 W_max m₀)) t⁴ / h ≤ matOpNormSq (𝔇 U₀)`. -/\ntheorem theorem1_concrete_opNormSq_exact_dichotomy {m0 h : ℕ} (hm0 : 0 < m0) (hh : 0 < h)
+`27/13 + (c₁ c₀² / (2 W_max m₀)) t⁴ / h ≤ matOpNormSq (𝔇 U₀)`. -/
+theorem theorem1_concrete_opNormSq_exact_dichotomy {m0 h : ℕ} (hm0 : 0 < m0) (hh : 0 < h)
     (S : AddSubmonoid ℕ)
     (opD : Matrix (Fin (m0 * h)) (Fin (m0 * h)) ℂ → Matrix (Fin (m0 * h)) (Fin (m0 * h)) ℂ)
     (Gweight : Matrix (Fin (m0 * h)) (Fin (m0 * h)) ℂ → Matrix (Fin (m0 * h)) (Fin (m0 * h)) ℂ)
     (Ddef : Matrix (Fin (m0 * h)) (Fin (m0 * h)) ℂ → ℝ)
-    {c1 c0 Wmax t : ℝ} (hc1 : 0 < c1) (hc0 : 0 < c0) (hWmax : 0 < Wmax) (ht : t ≠ 0)
+    {c1 c0 Wmax t : ℝ} (hc1 : 0 < c1) (_hc0 : 0 < c0) (hWmax : 0 < Wmax) (ht : t ≠ 0)
     (hcont : Continuous (fun U => matOpNormSq (opD U)))
     (hW_pos : ∀ U ∈ unitarySet (Fin (m0 * h)),
       0 < frobNormSq (Gweight U) ∧ frobNormSq (Gweight U) ≤ Wmax)
@@ -999,7 +1001,8 @@ bound `D² ≥ c₀² / (2 m₀ h)`), the unitary-group minimum satisfies the st
 -/
 
 /-- **Stage isometry of `matOpNormSq` under `blockEmbed`**:
-`matOpNormSq (blockEmbed q A) = matOpNormSq A` for all `q > 0` and `n > 0` (Section 6). -/\ntheorem blockEmbed_matOpNormSq {n q : ℕ} (hn : 0 < n) (hq : 0 < q)
+`matOpNormSq (blockEmbed q A) = matOpNormSq A` for all `q > 0` and `n > 0` (Section 6). -/
+theorem blockEmbed_matOpNormSq {n q : ℕ} (hn : 0 < n) (hq : 0 < q)
     (A : Matrix (Fin n) (Fin n) ℂ) :
     matOpNormSq (blockEmbed q A) = matOpNormSq A := by
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -1066,7 +1069,8 @@ bound `D² ≥ c₀² / (2 m₀ h)`), the unitary-group minimum satisfies the st
     rw [← hv_img]
     exact le_csSup (matOpNormSq_set_bddAbove (blockEmbed q A)) ⟨v, hv_norm, rfl⟩
 
-/-- The `C*`-operator norm squared `‖x‖_op²` on `UHFElement T`. -/\nnoncomputable def uhfOpNormSq {T : UHFTower} (x : UHFElement T) : ℝ :=
+/-- The `C*`-operator norm squared `‖x‖_op²` on `UHFElement T`. -/
+noncomputable def uhfOpNormSq {T : UHFTower} (x : UHFElement T) : ℝ :=
   matOpNormSq x.mat
 
 private lemma matOpNormSq_reindex {m n : Type*} [Fintype m] [Fintype n]
@@ -1115,7 +1119,8 @@ private lemma uhfTower_stepFactor_pos_p13 (T : UHFTower) (j : ℕ) : 0 < T.stepF
   rw [hz, mul_zero] at h
   omega
 
-/-- Stage invariance of `uhfOpNormSq` under one-step connecting embeddings `uhfEmbedOneStep`. -/\ntheorem uhfOpNormSq_embedOneStep {T : UHFTower} (x : UHFElement T) :
+/-- Stage invariance of `uhfOpNormSq` under one-step connecting embeddings `uhfEmbedOneStep`. -/
+theorem uhfOpNormSq_embedOneStep {T : UHFTower} (x : UHFElement T) :
     uhfOpNormSq (uhfEmbedOneStep x) = uhfOpNormSq x := by
   haveI : Nonempty (Fin (T.d x.stage)) := ⟨⟨0, T.d_pos x.stage⟩⟩
   haveI : Nonempty (Fin (T.stepFactor x.stage)) := ⟨⟨0, uhfTower_stepFactor_pos_p13 T x.stage⟩⟩
@@ -1128,7 +1133,8 @@ private lemma uhfTower_stepFactor_pos_p13 (T : UHFTower) (j : ℕ) : 0 < T.stepF
   rw [matOpNormSq_reindex e,
     blockEmbed_matOpNormSq (T.d_pos x.stage) (uhfTower_stepFactor_pos_p13 T x.stage)]
 
-/-- Stage invariance of `uhfOpNormSq` under arbitrary-step connecting embeddings `uhfEmbedSteps`. -/\ntheorem uhfOpNormSq_embedSteps {T : UHFTower} (n : ℕ) (x : UHFElement T) :
+/-- Stage invariance of `uhfOpNormSq` under arbitrary-step connecting embeddings `uhfEmbedSteps`. -/
+theorem uhfOpNormSq_embedSteps {T : UHFTower} (n : ℕ) (x : UHFElement T) :
     uhfOpNormSq (uhfEmbedSteps n x) = uhfOpNormSq x := by
   induction n with
   | zero => rfl
@@ -1144,7 +1150,8 @@ private lemma uhfEmbedSteps_stage_p13 {T : UHFTower} (n : ℕ) (x : UHFElement T
       simp only [uhfEmbedSteps, uhfEmbedOneStep]
       omega
 
-/-- Common-stage `C*`-operator-norm distance `‖x - y‖_op` on `UHFElement T` (Section 6). -/\nnoncomputable def uhfOpDist {T : UHFTower} (x y : UHFElement T) : ℝ :=
+/-- Common-stage `C*`-operator-norm distance `‖x - y‖_op` on `UHFElement T` (Section 6). -/
+noncomputable def uhfOpDist {T : UHFTower} (x y : UHFElement T) : ℝ :=
   let k := max x.stage y.stage
   let x' := uhfEmbedSteps (k - x.stage) x
   let y' := uhfEmbedSteps (k - y.stage) y
@@ -1155,7 +1162,8 @@ private lemma uhfEmbedSteps_stage_p13 {T : UHFTower} (n : ℕ) (x : UHFElement T
   Real.sqrt (matOpNormSq (Matrix.reindex ex ex x'.mat - Matrix.reindex ey ey y'.mat))
 
 /-- The `C*`-operator-norm distance dominates the GNS `L²(τ)` distance:
-`uhfGNSDist x y ≤ uhfOpDist x y` for all `x, y : UHFElement T`. -/\ntheorem uhfGNSDist_le_uhfOpDist {T : UHFTower} (x y : UHFElement T) :
+`uhfGNSDist x y ≤ uhfOpDist x y` for all `x, y : UHFElement T`. -/
+theorem uhfGNSDist_le_uhfOpDist {T : UHFTower} (x y : UHFElement T) :
     uhfGNSDist x y ≤ uhfOpDist x y := by
   set k := max x.stage y.stage
   haveI : Nonempty (Fin (T.d k)) := ⟨⟨0, T.d_pos k⟩⟩
@@ -1179,7 +1187,8 @@ private lemma uhfEmbedSteps_stage_p13 {T : UHFTower} (n : ℕ) (x : UHFElement T
 /-- **Operator-norm close-projection trace equality** (Section 6):
 if two Hermitian projections `P, Q` satisfy `matOpNormSq (P - Q) < 1` (dimension-independent
 `C*`-operator norm `< 1`, NOT Frobenius norm), then `W = P Q + (1 - P)(1 - Q)` is invertible and
-`Matrix.trace P = Matrix.trace Q`. -/\ntheorem close_projections_same_trace_opNorm {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+`Matrix.trace P = Matrix.trace Q`. -/
+theorem close_projections_same_trace_opNorm {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     {P Q : Matrix n n ℂ}
     (hPh : Pᴴ = P) (hPi : P * P = P)
     (hQh : Qᴴ = Q) (hQi : Q * Q = Q)
@@ -1262,6 +1271,13 @@ if two Hermitian projections `P, Q` satisfy `matOpNormSq (P - Q) < 1` (dimension
           rw [hWinv_W]
     _ = Matrix.trace Q := by rw [Matrix.one_mul]
 
+private lemma reindex_mul_eq {m n : Type*} [Fintype m] [Fintype n]
+    (e : m ≃ n) (A B : Matrix m m ℂ) :
+    Matrix.reindex e e A * Matrix.reindex e e B = Matrix.reindex e e (A * B) := by
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.reindex_apply, Matrix.submatrix_apply]
+  exact Fintype.sum_equiv e.symm _ _ fun _ => rfl
+
 private lemma uhfEmbedOneStep_proj {T : UHFTower} {x : UHFElement T}
     (hh : x.matᴴ = x.mat) (hi : x.mat * x.mat = x.mat) :
     (uhfEmbedOneStep x).matᴴ = (uhfEmbedOneStep x).mat ∧
@@ -1277,7 +1293,7 @@ private lemma uhfEmbedOneStep_proj {T : UHFTower} {x : UHFElement T}
   · change Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat) *
         Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat) =
       Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat)
-    rw [Matrix.reindex_mul, blockEmbed_mul, hi]
+    rw [reindex_mul_eq, blockEmbed_mul, hi]
 
 private lemma uhfEmbedSteps_proj {T : UHFTower} (n : ℕ) {x : UHFElement T}
     (hh : x.matᴴ = x.mat) (hi : x.mat * x.mat = x.mat) :
@@ -1290,7 +1306,8 @@ private lemma uhfEmbedSteps_proj {T : UHFTower} (n : ℕ) {x : UHFElement T}
 /-- **Automatic trace stabilization for `uhfOpDist`-Cauchy projection sequences** (Section 6):
 eliminates the `hevent : ∃ N, ∀ k ≥ N, uhfTrace (p k) = uhfTrace (p N)` hypothesis completely!
 Any `uhfOpDist`-Cauchy sequence of finite-stage Hermitian projections automatically has eventually
-constant trace. -/\ntheorem uhf_opDist_cauchy_proj_trace_eventually_const {T : UHFTower}
+constant trace. -/
+theorem uhf_opDist_cauchy_proj_trace_eventually_const {T : UHFTower}
     (p : ℕ → UHFElement T)
     (hproj : ∀ k, (p k).matᴴ = (p k).mat ∧ (p k).mat * (p k).mat = (p k).mat)
     (hcauchy : ∀ ε > 0, ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N, uhfOpDist (p m) (p n) < ε) :
@@ -1313,11 +1330,11 @@ constant trace. -/\ntheorem uhf_opDist_cauchy_proj_trace_eventually_const {T : U
   have hPh : Pᴴ = P := by
     dsimp only [P]; rw [Matrix.conjTranspose_reindex, hx_proj.1]
   have hPi : P * P = P := by
-    dsimp only [P]; rw [Matrix.reindex_mul, hx_proj.2]
+    dsimp only [P]; rw [reindex_mul_eq, hx_proj.2]
   have hQh : Qᴴ = Q := by
     dsimp only [Q]; rw [Matrix.conjTranspose_reindex, hy_proj.1]
   have hQi : Q * Q = Q := by
-    dsimp only [Q]; rw [Matrix.reindex_mul, hy_proj.2]
+    dsimp only [Q]; rw [reindex_mul_eq, hy_proj.2]
   have hclose : matOpNormSq (P - Q) < 1 := by
     have hsqrt : Real.sqrt (matOpNormSq (P - Q)) < 1 := by
       simpa [uhfOpDist, m, x', y', ex, ey, P, Q] using hdist
@@ -1347,20 +1364,21 @@ constant trace. -/\ntheorem uhf_opDist_cauchy_proj_trace_eventually_const {T : U
   unfold normTrace
   rw [htr_eq]
 
-/-- Cubic Newton-polynomial projection retraction `g(X) = 3 X² - 2 X³` (Section 6). -/\ndef newtonProjPoly {n : Type*} [Fintype n] [DecidableEq n]
+/-- Cubic Newton-polynomial projection retraction `g(X) = 3 X² - 2 X³` (Section 6). -/
+def newtonProjPoly {n : Type*} [Fintype n] [DecidableEq n]
     (X : Matrix n n ℂ) : Matrix n n ℂ :=
   (3 : ℂ) • (X * X) - (2 : ℂ) • (X * X * X)
 
 /-- **Exact quadratic-squaring defect identity for `newtonProjPoly`**:
-`g(X)² - g(X) = (X² - X)² (4 X² - 4 X - 3 I)` and `Xᴴ = X → g(X)ᴴ = g(X)` (Section 6). -/\ntheorem newtonProjPoly_defect_identity {n : Type*} [Fintype n] [DecidableEq n]
+`g(X)² - g(X) = (X² - X)² (4 X² - 4 X - 3 I)` and `Xᴴ = X → g(X)ᴴ = g(X)` (Section 6). -/
+theorem newtonProjPoly_defect_identity {n : Type*} [Fintype n] [DecidableEq n]
     (X : Matrix n n ℂ) :
     newtonProjPoly X * newtonProjPoly X - newtonProjPoly X =
       (X * X - X) * (X * X - X) *
         ((4 : ℂ) • (X * X) - (4 : ℂ) • X - (3 : ℂ) • (1 : Matrix n n ℂ)) ∧
       (Xᴴ = X → (newtonProjPoly X)ᴴ = newtonProjPoly X) := by
   constructor
-  · have hpow : ∀ k : ℕ, X ^ k * X = X ^ (k + 1) := fun k => (pow_succ X k).symm
-    have h2 : X * X = X ^ 2 := by rw [sq]
+  · have h2 : X * X = X ^ 2 := by rw [sq]
     have h3 : X * X * X = X ^ 3 := by rw [pow_succ, sq]
     have h4 : X ^ 2 * X ^ 2 = X ^ 4 := by rw [← pow_add]
     have h5a : X ^ 2 * X ^ 3 = X ^ 5 := by rw [← pow_add]
@@ -1386,7 +1404,8 @@ trace` hypothesis!)**:
 for an unbounded UHF tower `T` with `T.d j = m₀ * h j`, finite-stage attainment
 `∃ J, h J ∈ S` is unconditionally equivalent to supernatural divisibility `g_S ∣ N_A`, and
 follows automatically from any `uhfOpDist`-Cauchy sequence of finite-stage Hermitian projections
-realizing rational cycle weights `∑ k_i c_i = 1`. -/\ntheorem theorem2_uhf_cstar_completion_unconditional {r m0 : ℕ} (hm0 : 0 < m0)
+realizing rational cycle weights `∑ k_i c_i = 1`. -/
+theorem theorem2_uhf_cstar_completion_unconditional {r m0 : ℕ} (hm0 : 0 < m0)
     (T : UHFTower) (h : ℕ → ℕ) (hd_eq : ∀ j, T.d j = m0 * h j)
     (hunb : ∀ M, ∃ j, M ≤ h j)
     (k : Fin r → ℕ) (hpos_k : ∃ i : Fin r, 0 < k i) :

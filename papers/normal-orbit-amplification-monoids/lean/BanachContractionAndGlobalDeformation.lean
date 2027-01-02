@@ -432,7 +432,7 @@ private lemma le_zero_of_hasDerivAt_nonpos {f f' : ℝ → ℝ}
   intro s hs
   suffices hε : ∀ ε : ℝ, 0 < ε → f s ≤ ε * s by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
     · linarith
     · have h1 := hε (f s / (2 * s)) (by positivity)
@@ -463,7 +463,7 @@ private lemma le_zero_of_hasDerivAt_nonpos {f f' : ℝ → ℝ}
     exact haA.2 u ⟨hu.1, le_of_lt hua⟩
   have hgc : g c ≤ 0 := by
     by_contra hpos
-    push_neg at hpos
+    push Not at hpos
     rcases eq_or_lt_of_le hc0 with hc_eq | hc_pos
     · rw [← hc_eq, hg0] at hpos; linarith
     · have hcont : ContinuousAt g c := (hgd c hc1).continuousAt
@@ -483,8 +483,8 @@ private lemma le_zero_of_hasDerivAt_nonpos {f f' : ℝ → ℝ}
         linarith
       have hgu_le : g u ≤ 0 := hlt_c u ⟨hu_ge, hu_lt⟩
       linarith
-  rcases eq_or_lt_of_le hcs with rfl | hcs_lt
-  · simp only [g] at hgc; linarith
+  rcases eq_or_lt_of_le hcs with hc_eq | hcs_lt
+  · rw [hc_eq] at hgc; simp only [g] at hgc; linarith
   · have hderiv_neg : f' c - ε < 0 := by linarith [hle c hc1]
     have htend := hasDerivAt_iff_tendsto.mp (hgd c hc1)
     have hev := (Metric.tendsto_nhds.mp htend) (-(f' c - ε) / 2) (by linarith)

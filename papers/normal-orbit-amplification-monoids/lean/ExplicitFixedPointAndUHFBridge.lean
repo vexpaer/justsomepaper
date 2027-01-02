@@ -1025,13 +1025,10 @@ theorem matExp_hasDerivAt {n : Type*} [Fintype n] [DecidableEq n]
       HasDerivAt (fun t : ℝ => matExp Z (t - s) i r * matExp Z s r j)
         (Z i r * matExp Z s r j) s := by
     intro r
-    have hsub : HasDerivAt (fun t : ℝ => t - s) 1 s := (hasDerivAt_id s).sub_const s
-    have h0' : HasDerivAt (fun t : ℝ => matExp Z t i r) (Z i r) (s - s) := by
-      simpa [sub_self] using matExp_hasDerivAt_zero Z i r
     have h0 : HasDerivAt (fun t : ℝ => matExp Z (t - s) i r) (Z i r) s := by
-      have hc : HasDerivAt ((fun t : ℝ => matExp Z t i r) ∘ (fun t : ℝ => t - s))
-          ((1 : ℝ) • Z i r) s := h0'.scomp s hsub
-      simpa [Function.comp] using hc
+      have h0z := hasDerivAt_iff_tendsto_slope_zero.mp (matExp_hasDerivAt_zero Z i r)
+      rw [hasDerivAt_iff_tendsto_slope_zero]
+      simpa [zero_add, add_sub_cancel_left, sub_self] using h0z
     exact h0.mul_const (matExp Z s r j)
   simpa [Matrix.mul_apply] using HasDerivAt.fun_sum fun r _ => hterm r
 

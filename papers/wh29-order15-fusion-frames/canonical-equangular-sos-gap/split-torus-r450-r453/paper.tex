@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\NQR}{\operatorname{NQR}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\title{Weyl--Heisenberg equiangular density operators in split-torus eigenspaces}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish exact obstructions to arbitrary-purity Weyl--Heisenberg equiangular density operators in twelve cubic-residue fixed spaces and ten quartic-residue fixed spaces, completely classify such operators in the quadratic-residue fixed spaces at primes 5 and 11, and treat the two-dimensional nontrivial quadratic-residue character spaces. In the latter spaces a simple Gauss-period argument completes the classification for every prime $p\equiv1\pmod4$; for $p\equiv3\pmod4$ a polar-cap and relative Gauss-sum obstruction, together with exact positive-definiteness certificates, excludes all 252 nontrivial characters at the twelve primes from 7 through 83. The fixed-space classifications at 5 and 11 contain seven and four mixed states respectively, no pure states. All claims concern specified subspaces, not general SIC existence. Integer interval certificates are provided for the finite obstructions.
+\end{abstract}
+
+\section{Conventions and scope}
+For odd prime $p$ let $\omega=e^{2\pi i/p}$ and $D_{a,b}=\omega^{ab/2} X^a Z^b$, with $1/2$ in $\F_p$. The trace-one Hermitian operator $H$ is WH-equiangular if $|\Tr(HD_{a,b})|^2=\gamma$ for every nonzero displacement, with a common $\gamma\ge0$. For a positive semidefinite density operator, WH Parseval gives
+\[
+\Tr(H^2)=\frac{1+(p^2-1)\gamma}{p}\le1,\qquad \gamma\le\frac1{p+1}.
+\]
+Equality corresponds to a rank-one SIC fiducial. A Hermitian operator without positivity can have larger $\gamma$; our weighted Hermitian obstruction below therefore expressly assumes $\gamma\le1/(p+1)$, while it transfers to every density operator. Let $H_j=(\F_p^\times)^j$ when $j\mid p-1$ and $W_p^{(j)}=(\C^p)^{H_j}$ for the action $U_g|k\rangle=|gk\rangle$. It has complex dimension $j+1$, with normalized coset indicators and $|0\rangle$ as basis. We use the previous fixed quadratic-residue obstruction for odd primes $p\ge13$, $p\ne19$ (pinned revision \texttt{c6826887}); the established dimension-3, 7 and 19 fiducials belong to the usual quadratic-residue fixed-space setting. This does not imply a parity-fixed fiducial in dimension 7.
+
+\section{Cubic and quartic fixed spaces}
+For $j=3$, the twelve certified primes are
+\[
+19,31,37,43,61,67,73,79,97,103,109,127.
+\]
+For $j=4$, they are
+\[
+41,53,61,73,89,97,101,109,113,137.
+\]
+In these cases no WH-equiangular density operator supported on $W_p^{(j)}$ exists, of any rank. The certificate also excludes any trace-one Hermitian $H$ with common squared overlaps $\gamma\le 1/(p+1)$.
+
+\paragraph{Weighted quadratic certificate.}
+Let $d=j+1$, choose a Frobenius-orthonormal Hermitian basis $(E_i)_{i=0}^{d^2-1}$ of the compressed space with $E_0=I_d/\sqrt d$, and write $H=\sum_i y_i E_i$. For each displacement let
+\[
+(Q_{a,b})_{ik}=\operatorname{Re}\bigl(\Tr(E_i D_{a,b})\overline{\Tr(E_k D_{a,b})}\bigr),\quad T=\operatorname{diag}(d,0,\ldots,0).
+\]
+The trace means the compression to this subspace. Then $Q$ is real PSD of rank at most two, and $y^TQy=|\Tr(HD)|^2$. For each listed prime the supplied integer representatives and signed weights $w_k$, positive sum $w=\sum_k w_k>0$ and integer $d_0>0$ verify
+\[
+ A=\sum_k w_kQ_k-\frac{w}{p+1}T-d_0I\succ0.
+\]
+In particular,
+\[
+ \sum_k w_k\bigl(|\Tr(HD_k)|^2-\gamma\bigr)>
+ d_0\|H\|_F^2+w\bigl((p+1)^{-1}-\gamma\bigr)>0
+\]
+for $\Tr H=1$ and $\gamma\le (p+1)^{-1}$. This contradicts all equal overlaps and is valid for mixed states, without relying on purity. At the SIC benchmark the max discrepancy is strictly greater than $d_0\|H\|_F^2/\|w\|_1$. The certificates use full Hermitian dimensions 16 and 25 and integer arithmetic rounded outwards at scale $10^{40}$. Each verifies strictly positive $LDL^T$ pivots; pivot lower bounds are not eigenvalue lower bounds. The weight files and standalone arithmetic are in the archive, with 670 and 2,025 nonzero displacement labels verified.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Space & Primes & Matrix size & Minimum defect for pure states\\
+\midrule
+Cubic fixed &12&16&$>0.000999$\\
+Quartic fixed &10&25&$>0.000790$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For arbitrary trace-one Hermitian operators the benchmark min-defect bounds are respectively $>0.000249$ and $>0.000158$, from $\|H\|_F^2\ge1/d$. Uncertified primes are not classified by these finite certificates.
+
+\paragraph{Parity and localization.}
+For odd $p$, $P|k\rangle=|-k\rangle$ satisfies $PD_{a,b}P=D_{a,b}^\dagger$. Since $-1\in H_3$, every compressed displacement on $W_p^{(3)}$ is Hermitian, so all its $Q$ have rank at most one. For $j=4$ this holds if $p\equiv1\pmod8$. Conversely, if $p\equiv5\pmod8$, then $1$ and $-1$ lie in different quartic cosets, so the projections of $X|0\rangle$ and $X^\dagger|0\rangle$ onto the fixed space are different. Hence not all compressed displacements are Hermitian. This is an all-prime converse, not just a single finite witness.
+
+No fixed vector of parity can be a pure SIC in odd prime dimension $p>3$: since all overlaps are real and $\sum_{a,b}D_{a,b}=pP$, equality forces an integer signed sum of the nonzero overlaps to equal $(\pm p-1)\sqrt{p+1}$, impossible as $p+1$ is not a square. Thus the cubic pure obstruction is elementary throughout its domain; the new weighted certificates address mixed states as well. In quartic dimensions $p\equiv1\pmod8$ this parity observation also applies. We do not claim it as a new result.
+
+Put $|+\rangle=(p-1)^{-1/2}\sum_{k\ne0}|k\rangle$, $|f_0\rangle=p^{-1/2}|0\rangle+\sqrt{(p-1)/p}|+\rangle$, and let $\Pi$ project onto the orthogonal complement of $|0\rangle,|+\rangle$ inside the fixed space. Axis sums $\sum_{b\ne0}Z^b=p|0\rangle\langle0|-I$ and similarly for $X$ show both expectation values at $|0\rangle,|f_0\rangle$ are at most
+$\alpha=p^{-1}+(p-1)/(p\sqrt{p+1})$. Minkowski applied to $\rho^{1/2}|+\rangle$ yields
+\[
+ \Tr((I-\Pi)\rho)\le\delta=\alpha\left(1+\frac{(\sqrt p+1)^2}{p-1}\right),\qquad
+ \|\rho-\Pi\rho\Pi\|_F^2\le2\delta .
+\]
+Indeed $\rho^2\preceq\rho$ and the squared block error is at most twice $\Tr((I-\Pi)\rho^2)$. This proof uses no rank-one assumption; automatic purity holds only at the SIC benchmark. For the cubic character basis $|e_\psi\rangle,|e_{\bar\psi}\rangle$ of the remaining two-space, the compressed off-diagonal entry at $a\ne0$ is
+\[
+\frac{\bar\psi(a^2/4)}{p-1}\sum_{v\in\F_p}\bar\psi(v^2-1)\omega^{abv/2}
+\]
+by $k=a(v-1)/2$ and extension of the character by zero at zero. When $a=0$ use the original Gauss sum, not this substitution.
+
+\section{Complete fixed-space classification at $p=5$}
+Let $W_5^+$ be the three-dimensional even parity space. A supported Hermitian trace-one operator has real displacement overlaps; $\gamma=0$ would give $I_5/5$, not supported. For each of the twelve pairs of opposite nonzero displacements write the overlap $r s_k$, $r=\sqrt\gamma>0$, $s_k=\pm1$. In the odd parity space of dimension two the necessary and sufficient support equation is
+\[
+ \sum_{k=1}^{12}s_k(D_k+D_{-k})\big|_{W_5^-}=-r^{-1}I_2.
+\]
+Enumerating all 4,096 signs in $\mathbb Z[\zeta_5]$ in the unnormalized parity bases gives exactly 22 trace-one Hermitian solutions. Exact characteristic polynomials and the independently reproduced $\mathrm{SL}(2,\F_5)$ action on sign pairs give:
+\begin{center}
+\begin{tabular}{rrll}
+\toprule Count & $\gamma$ & Eigenvalues on $W_5^+$ & PSD status\\
+\midrule
+1&$1/36$&$(1/3,1/3,1/3)$&rank 3\\
+6&$1/16$&$(0,1/2,1/2)$&rank 2\\
+15&$1/4$&$(-1/\sqrt5,1/\sqrt5,1)$&indefinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank-three parity projector is the normalized Wigner POVM seed already appearing in Appleby (2006), Sec.~7, Eqs.~(83)--(85); our contribution here is the exhaustive supporting-space classification, not its construction. The six rank-two cases are $\tfrac12(I_{W_5^+}-|v\rangle\langle v|)$ where $v$ is one of the six parity-invariant stabilizer vectors with trivial line character. The projector $I_{W_5^+}$ has nonzero displacement trace $1/2$; the stabilizer overlaps are 0 or 1. These are six distinct solutions and exhaust that class. The three sign classes are each a single projective symplectic orbit (all 120 matrices checked independently). There is no pure state in this fixed space.
+
+\section{Complete fixed-space classification at $p=11$}
+Set $m=5$, $W_{11}^{(2)}=\operatorname{span}(|0\rangle,|u_Q\rangle,|u_N\rangle)$ where the latter vectors are normalized indicators of quadratic residues and nonresidues. Write the density matrix
+\[
+ \rho=\begin{pmatrix}1-d_1-d_2&(a_1+ib_1)/\sqrt5&(a_2+ib_2)/\sqrt5\\
+ (a_1-ib_1)/\sqrt5&d_1&c+is\\ (a_2-ib_2)/\sqrt5&c-is&d_2\end{pmatrix}.
+\]
+Use sums and differences $S_d=d_1+d_2,D_d=d_1-d_2$, and $S_a,D_a,S_b,D_b$ analogously. Because $-1\notin\QR_{11}$ and magnitudes are conjugation invariant, the displacement representatives are $(0,1),(1,b)$ for $b\in\F_{11}$; the scaling acts on labels as $(a,b)\mapsto(ga,g^{-1}b)$.
+
+For $v_x=5\rho_{x,x+1}$ in the full computational basis, put $C_k=\sum_x v_x\bar v_{x-k}$. Its entries are
+\[
+(a_1+ib_1,c+is,c-is,d_1,d_1,c+is,d_2,d_2,c-is,c+is,a_2-ib_2).
+\]
+Fourier inversion gives the equiangular equations $C_1=\cdots=C_5=0$ and
+\[
+ Q=(10-11S_d)^2+11D_d^2-4C_0=0.
+\]
+In this normalization $\gamma=C_0/25$. Exact expansion, independently checked by symbolic arithmetic, gives
+\begin{align*}
+ \Im C_2&=-s(2D_a-D_d),&
+ \Im C_4&=-D_d(D_b+s),\\
+ \Im(C_3-C_5)&=-S_b(S_d-2c),&
+ \Re(C_3+C_5-2C_4)&=-(S_a-2c)(S_d-2c).
+\end{align*}
+If $S_d=2c$, PSD forces $s=D_d=0$ and $D_a=D_b=0$ (the bottom minor and its null vector). If $c=0$ PSD forces $\rho=|0\rangle\langle0|$, not equiangular. The remaining equations reduce to
+$2S_a+7c=0$, $S_b^2=121c^2/4$, and
+$(33c-10)(11c-10)=0$. At $c=10/33$ the $(0,+)$ principal minor is $-5/33$, and at $10/11$ the first diagonal is negative. Neither is PSD.
+
+Otherwise $S_a=2c,S_b=0$ and the first two factors above split into four cases. The choices $(s=0,D_d=0)$ and $(D_d=2D_a,D_b=-s)$ force $(S_d-2c)^2=0$ from the real difference $C_3-C_5$, contradictory. The remaining cases are
+\[
+ \mathcal B_3: D_a=D_d=0,\qquad
+ \mathcal B_2: s=D_b=0
+\]
+with $S_a=2c,S_b=0$ in each. Discrete Fourier conjugation bijects these two four-real-dimensional affine spaces; substitution of the exact matrix
+\[
+F=\begin{pmatrix}
+1/\sqrt{11}&\sqrt{5/11}&\sqrt{5/11}\\
+\sqrt{5/11}&(-1/\sqrt{11}+i)/2&(-1/\sqrt{11}-i)/2\\
+\sqrt{5/11}&(-1/\sqrt{11}-i)/2&(-1/\sqrt{11}+i)/2
+\end{pmatrix}
+\]
+shows $F\mathcal B_3F^\dagger=\mathcal B_2$ (unitary injection, equal affine dimensions), and $F^2$ preserves both. Fourier conjugation preserves all magnitudes and PSD.
+
+In $\mathcal B_3$, $c=0$ gives $S_d=0$ from $\Re C_2=0$ and is impossible by PSD; otherwise put $z=S_d/c$, $x=D_b/c$, $y=s/c$. Necessary exact equations are
+\[
+ z^2+12z+16=0,\quad y(x+y)=-4z-3,\quad x^2=12y^2+32z+24.
+\]
+With $A=4z+3\ne0$, elimination gives $11y^4+6Ay^2-A^2=0$. For $z=-6+2\sqrt5$ the positive $y^2=(18\sqrt5-17)/11$ gives negative bottom minor divided by $c^2$, $(160-84\sqrt5)/11<0$. For $z=-6-2\sqrt5$, the positive root $y^2=13+6\sqrt5$ gives $x/y=-4+2\sqrt5$ and zero bottom minor. The equation $Q=0$ becomes
+\[
+(1572+668\sqrt5)c^2+(330+110\sqrt5)c+25=0.
+\]
+Its two roots are $c_\pm=(-(165+55\sqrt5)\pm5\sqrt{122+58\sqrt5})/(1572+668\sqrt5)$.
+Exact signs and characteristic coefficients in the supplied number-field verifier reject $c_-$ (negative first diagonal) and show $c_+$ yields positive first diagonal and the two $0,1$ and $0,2$ minors, zero bottom minor, zero determinant, and every autocorrelation and scale equation. Thus both signs of $y$ give exact rank-two PSD states. These two complex states and their real Fourier images are all distinct: parity interchanges the two signs, and Fourier images are real, whereas $s\ne0$ in $\mathcal B_3$. Individual diagonal and minor identities above describe $\mathcal B_3$, not its Fourier images; rank is preserved.
+
+The common $\gamma$ is $(10-11zc_+)^2/100$, the unique root in $(0,1/12)$ of
+\[
+15376\gamma^4-512\gamma^3-212\gamma^2-12\gamma+1=0.
+\]
+A Sturm count independently gives one root there; exact interval bounds are $0.046638990414\le\gamma\le0.046638990415$. Purity is between $0.599698077249$ and $0.599698077250$. There are exactly four rank-two states in $W_{11}^{(2)}$, none pure or full rank. This and the preceding prime-5 result complete the two specific mixed-state classifications, without claiming full state classification at primes 3, 7, or 19.
+
+\section{Nontrivial quadratic-residue character spaces}
+Let $p$ be odd, $m=(p-1)/2$, and $\chi\ne1$ a multiplicative character of $\QR_p$. Its eigenspace is two-dimensional with orthonormal basis
+$m^{-1/2}\sum_{u\in\QR_p}\bar\chi(u)|u\rangle$ and
+$m^{-1/2}\sum_{u\in\QR_p}\bar\chi(u)|\nu u\rangle$ for a fixed nonresidue $\nu$. Every state therein has zero $|0\rangle$ component. Write its diagonal weights $d_1,d_2$ in this basis.
+
+For $p\equiv1\pmod4$, the two axis overlap values are
+\[
+ (-1\pm\sqrt p(d_1-d_2))/(p-1).
+\]
+Equal squares imply $d_1=d_2$, hence $\gamma=(p-1)^{-2}$ and purity $2/(p-1)$. This contradicts the dimension-two lower purity bound $1/2$ for all $p\ge13$. $I_{W_5^-}/2$ is also the normalized negative-parity analogue of the Wigner seed. At $p=5$ equality forces the unique state $I_{W_5^-}/2=(I-P)/4$; its 24 nonzero overlaps have squared modulus $1/16$ by direct parity trace. This completes every nontrivial character for primes $1\pmod4$.
+
+For $p\equiv3\pmod4$ choose $\nu=-1$ and pass to parity basis $e_\pm$ (the sum and difference). Let $\rho=(I+x\sigma_x+y\sigma_y+z\sigma_z)/2$ in that basis. The two parity basis vectors correspond to the unique even and odd extensions $\tilde\chi_\pm$ to $\F_p^\times$. Axis overlaps and Parseval give
+\[
+\gamma=\frac{1+px^2}{(p-1)^2},\quad
+ y^2+z^2=\frac{(p+3)x^2-(p-5)}{p-1},\quad
+ \frac{p-5}{p+3}\le x^2\le\frac{p-3}{p+1}.
+\]
+Moreover $y^2+z^2\le4/(p+1)$. Fourier transformation takes the two vectors to their conjugate-character counterparts with phases $G(\bar{\tilde\chi}_\pm)/\sqrt p$ via the ordinary Gauss sums. Let $\theta$ be their phase difference. The $X$ axis must agree with $Z$, so $(x\cos\theta+y\sin\theta)^2=x^2$ up to an irrelevant sign of $\theta$. Writing $(x,y)=r(\cos\phi,\sin\phi)$, the equality implies $\theta\equiv0$ or $2\phi\pmod\pi$ (with sign convention adjusted if necessary). Since $x^2+y^2\le1$,
+\[
+\sin^2\phi=1-\frac{x^2}{x^2+y^2}\le1-x^2\le\frac8{p+3}.
+\]
+Consequently for $p\ge13$, $\cos^2\theta\ge((p-13)/(p+3))^2$.
+The magnitude of the imaginary parity off-diagonal entry of the compressed $X$, divided by $\sqrt p/(p-1)$, is $|\cos\theta|$ by Fourier diagonalization; thus this angle inequality is directly testable using displacement entries.
+
+At primes $7,11,19,23,31,43,47,59,67,71,79,83$, exact interval tests of this necessary condition rule out 65 of the 126 conjugate character pairs. For each of the 61 remaining pairs write $v=(1,x,y,z)^T$, $B=\operatorname{diag}(-1,1,1,1)$, and let $Q_b,Q_0$ be the real quadratic matrices of squared overlaps at $(1,b)$ and $(0,1)$, respectively. Explicit integer weights and $t>0$ verify
+\[
+ tB+\sum_{b\in\F_p}w_b(Q_b-Q_0)\succ0.
+\]
+Any solution would have strictly positive quadratic form on $v$ but also equal $t(|\vec r|^2-1)\le0$, a contradiction. The finite verifier checks all 61 strict $LDL^T$ certificates (minimum pivot at least 19.785352 by directed flooring). Complex conjugation exchanges the two members of each character pair and preserves the equal-overlap property; thus all 252 nontrivial characters across those twelve primes are excluded. General primes $p\equiv3\pmod4$ above 83 are not classified by this calculation.
+
+\section{Evidence, relation to prior work, and boundaries}
+The archive supplies the four original standalone integer verifiers, their weights, exact replays, independent enumerated sign-orbit check, independent algebraic branch check and structural proof repairs. The earlier all-prime quadratic fixed-space exclusion plus the two new low-prime classifications shows existence versus exclusion in that fixed space, but does not classify all states at $3,7,19$. The basic symmetry and Gauss-period identities are established tools. General arbitrary-rank SIC measurements and the Wigner POVM are known (Appleby, \href{https://arxiv.org/abs/quant-ph/0611260}{arXiv:quant-ph/0611260}, Section~7; Kalev--Gour, \href{https://arxiv.org/abs/1305.6545}{arXiv:1305.6545}). Prior work on SIC symmetries and exact fiducials includes Zauner (1999), Appleby (2005), Scott--Grassl (2010), the dimension-tower constructions of Appleby et al. (2017), and Appleby--Flammia--Kopp (arXiv:2501.03970); the new certificates and finite mixed-state classifications target specified split-torus eigenspaces, not general SIC existence, nor general Clifford stabilizer classification. A targeted priority check found no exact equivalent of the scoped mixed-state certificates, not a certification of global priority. No Lean proof is claimed. AI tools assisted with proof exploration, verification scripts, and manuscript preparation; the stated scope and exact checks were independently reviewed.
+\end{document}

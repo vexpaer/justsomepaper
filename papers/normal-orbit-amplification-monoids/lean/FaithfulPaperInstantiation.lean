@@ -100,10 +100,11 @@ theorem paperMatF_normal_of_hermitian {n : Type*} [Fintype n] [DecidableEq n]
   have h12 : Y * Y ^ 2 = Y ^ 2 * Y := by simpa using hcomm 1 2
   have h14 : Y * Y ^ 4 = Y ^ 4 * Y := by simpa using hcomm 1 4
   have h24 : Y ^ 2 * Y ^ 4 = Y ^ 4 * Y ^ 2 := hcomm 2 4
-  simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul]
   rw [h12, h14, h24]
-  simp only [mul_comm (star c2), mul_comm (star c1), mul_comm (star c4)]
-  abel
+  ext i j
+  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  ring
 
 /-- Explicit `3 × 3`-block Kronecker product `M ⊗ B` on `Fin 3 × n`. -/
 def kron3 {n : Type*} (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :

@@ -83,7 +83,7 @@ private lemma frobNorm_evalWordSeriesMat_le {n : Type*} [Fintype n] [DecidableEq
   set A := evalWordSeriesMat Y f
   have hbound := wordSeries_high_order_tail_O_t5 hMR (1 : ℝ) Aᴴ Y hB f hf
   simp only [Complex.ofReal_one, one_pow, one_smul, abs_one, mul_one] at hbound
-  have htr : ((Aᴴ * A).trace).re = frobNormSq A := (frobNormSq_eq_re_trace A).symm
+  have htr : ((Aᴴ * A).trace).re = frobNormSq A := frobNormSq_eq_re_trace A
   rw [htr, abs_of_nonneg (frobNormSq_nonneg A)] at hbound
   have hAdj : frobNorm Aᴴ = frobNorm A := by
     unfold frobNorm
@@ -92,15 +92,7 @@ private lemma frobNorm_evalWordSeriesMat_le {n : Type*} [Fintype n] [DecidableEq
   have hA_nn : 0 ≤ frobNorm A := frobNorm_nonneg A
   by_cases h0 : frobNorm A = 0
   · rw [h0]
-    have hR_nn : 0 ≤ R := by
-      have hM_nn : 0 ≤ M := by
-        have h0 := hB.2.2 0
-        exact le_trans (frobNorm_nonneg _) (by
-          have : 0 ≤ M := by
-            have := hB.1
-            exact this
-          exact le_trans (by positivity) (le_refl M))
-      linarith
+    have hR_nn : 0 ≤ R := le_trans hB.1 hMR
     exact mul_nonneg (wordSeriesNorm_nonneg hR_nn f) (Real.sqrt_nonneg _)
   · have hpos : 0 < frobNorm A := lt_of_le_of_ne hA_nn (Ne.symm h0)
     have hsq : frobNormSq A = frobNorm A * frobNorm A := by
@@ -110,7 +102,8 @@ private lemma frobNorm_evalWordSeriesMat_le {n : Type*} [Fintype n] [DecidableEq
 
 /-- **Physical Coupled Three-Operator System `(T_E, Λ_E, L_E)` Matrix Evaluation**:
 the unique `(ℓ¹_R)³` fixed point `(ΔT, Λ, ΔL)` of `paper_three_operator_system_exists_unique`
-evaluates to concrete matrices with explicit `O(t²)` Frobenius norm bounds. -/\ntheorem physical_three_operator_system_matrix_eval {n : Type*} [Fintype n] [DecidableEq n]
+evaluates to concrete matrices with explicit `O(t²)` Frobenius norm bounds. -/
+theorem physical_three_operator_system_matrix_eval {n : Type*} [Fintype n] [DecidableEq n]
     {M R t B : ℝ} (hR : 0 < R) (hMR : M ≤ R) (hB : 0 ≤ B) (ht : 0 ≤ t)
     (Y : Fin 3 → Matrix n n ℂ) (hSpec : SpectralBoundedTriple Y M)
     {sT sΛ sL ΔΛ : Word3 → ℂ}
@@ -263,41 +256,21 @@ private lemma frobNorm_eq_zero_iff_mat {m : Type*} [Fintype m] [DecidableEq m]
     unfold frobNorm frobNormSq
     simp
 
-/-- **Physical `F`-Block Reduced Resolvent Inversion on `paperDeformedD`**:
-whenever `q := (13 / 23) * frobNorm (P_F * ΔJ_t * P_F) < 1`, there exists a unique reduced
-resolvent `R_F` on `P_F` satisfying `P_F * R_F = R_F`, `R_F * P_F = R_F`,
-`P_F * (J_t - (27/13) I) * R_F = P_F`, and the explicit Frobenius norm bound
-`frobNorm R_F ≤ (13 / 23) * (frobNorm P_F + q / (1 - q))`. -/
-theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [DecidableEq n]
-    (t : ℝ) (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ)
-    (hsmall :
-      let K0 := FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)
-      let D0 := FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)
-      let Δ := paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
-      let ΔJ := D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ
-      let PF := FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ)
-      ((13 : ℝ) / 23) * frobNorm (PF * ΔJ * PF) < 1) :
-    let K0 := FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)
-    let D0 := FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)
-    let Δ := paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
-    let ΔJ := D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ
-    let Jt := (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0)ᴴ *
-        paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0 -
-      ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
-    let PF := FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ)
+private lemma schur_F_block_resolvent_aux {m : Type*} [Fintype m] [DecidableEq m]
+    (PF Jt ΔJ : Matrix m m ℂ)
+    (hPF_idem : PF * PF = PF)
+    (hPF_Jt : PF * Jt * PF = -((23 : ℂ) / 13) • PF + PF * ΔJ * PF)
+    (hsmall : ((13 : ℝ) / 23) * frobNorm (PF * ΔJ * PF) < 1) :
     let q := ((13 : ℝ) / 23) * frobNorm (PF * ΔJ * PF)
-    ∃ RF : Matrix (Fin 3 × n) (Fin 3 × n) ℂ,
+    ∃ RF : Matrix m m ℂ,
       PF * RF = RF ∧
       RF * PF = RF ∧
       PF * Jt * RF = PF ∧
       frobNorm RF ≤ ((13 : ℝ) / 23) * (frobNorm PF + q / (1 - q)) ∧
-      (∀ RF' : Matrix (Fin 3 × n) (Fin 3 × n) ℂ,
+      (∀ RF' : Matrix m m ℂ,
         PF * RF' = RF' → RF' * PF = RF' → PF * Jt * RF' = PF → RF' = RF) := by
-  intro K0 D0 Δ ΔJ Jt PF q
-  obtain ⟨_, _, _, hPF_idem, _, _, _⟩ := kron3_ERef_FRef_orthogonal_and_complete (n := n)
-  have hPF_Jt := (paperDeformedD_physical_schur_block_expansion t b1 d1 e1 b2 d2 e2 b3 d3 e3
-    Y1 Y2 Y3).2.2
-  set T : Matrix (Fin 3 × n) (Fin 3 × n) ℂ := ((13 : ℂ) / 23) • (PF * ΔJ * PF)
+  intro q
+  set T : Matrix m m ℂ := ((13 : ℂ) / 23) • (PF * ΔJ * PF)
   have hPF_T : PF * T = T := by
     simp only [T, Matrix.mul_smul]
     congr 1
@@ -318,7 +291,7 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
         Complex.norm_real, Real.norm_eq_abs]
       norm_num
     rw [← Complex.norm_def, hc]
-  have hq_nn : 0 ≤ q := by dsimp only [q]; positivity
+  have hq_nn : 0 ≤ q := mul_nonneg (by norm_num) (frobNorm_nonneg _)
   have hq_lt : q < 1 := hsmall
   have hT_pow_left : ∀ k : ℕ, PF * T ^ (k + 1) = T ^ (k + 1) := by
     intro k
@@ -332,18 +305,18 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
   have hgeom : Summable (fun k : ℕ => q ^ (k + 1)) := by
     have h1 := summable_geometric_of_lt_one hq_nn hq_lt
     simpa [pow_succ'] using h1.mul_left q
-  have hentry_sum : ∀ i j : Fin 3 × n, Summable (fun k : ℕ => (T ^ (k + 1)) i j) := by
+  have hentry_sum : ∀ i j : m, Summable (fun k : ℕ => (T ^ (k + 1)) i j) := by
     intro i j
     refine Summable.of_norm_bounded hgeom fun k => ?_
     exact le_trans (entry_norm_le_frobNorm (T ^ (k + 1)) i j)
       (by rw [← hT_norm]; exact frobNorm_pow_succ_le T k)
-  let Mtail : Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
+  let Mtail : Matrix m m ℂ :=
     Matrix.of fun i j => ∑' k : ℕ, (T ^ (k + 1)) i j
-  let RF : Matrix (Fin 3 × n) (Fin 3 × n) ℂ := -((13 : ℂ) / 23) • (PF + Mtail)
+  let RF : Matrix m m ℂ := -((13 : ℂ) / 23) • (PF + Mtail)
   have hPF_Mtail : PF * Mtail = Mtail := by
     ext i j
     simp only [Mtail, Matrix.mul_apply, Matrix.of_apply]
-    have hmul_sum : ∀ r : Fin 3 × n,
+    have hmul_sum : ∀ r : m,
         PF i r * (∑' k : ℕ, (T ^ (k + 1)) r j) = ∑' k : ℕ, PF i r * (T ^ (k + 1)) r j :=
       fun r => (tsum_mul_left).symm
     simp_rw [hmul_sum]
@@ -354,7 +327,7 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
   have hMtail_PF : Mtail * PF = Mtail := by
     ext i j
     simp only [Mtail, Matrix.mul_apply, Matrix.of_apply]
-    have hmul_sum : ∀ r : Fin 3 × n,
+    have hmul_sum : ∀ r : m,
         (∑' k : ℕ, (T ^ (k + 1)) i r) * PF r j = ∑' k : ℕ, (T ^ (k + 1)) i r * PF r j :=
       fun r => (tsum_mul_right).symm
     simp_rw [hmul_sum]
@@ -366,12 +339,12 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
     ext i j
     rw [Matrix.mul_add, hT_PF]
     simp only [Matrix.add_apply, Mtail, Matrix.mul_apply, Matrix.of_apply]
-    have hmul_sum : ∀ r : Fin 3 × n,
+    have hmul_sum : ∀ r : m,
         T i r * (∑' k : ℕ, (T ^ (k + 1)) r j) = ∑' k : ℕ, T i r * (T ^ (k + 1)) r j :=
       fun r => (tsum_mul_left).symm
     simp_rw [hmul_sum]
     rw [← Summable.tsum_finsetSum (fun r _ => (hentry_sum r j).mul_left (T i r))]
-    have hshift : (∑' k : ℕ, ∑ r : Fin 3 × n, T i r * (T ^ (k + 1)) r j) =
+    have hshift : (∑' k : ℕ, ∑ r : m, T i r * (T ^ (k + 1)) r j) =
         ∑' k : ℕ, (T ^ (k + 2)) i j := by
       refine tsum_congr fun k => ?_
       have hpow : T * T ^ (k + 1) = T ^ (k + 2) := by rw [pow_succ']
@@ -405,7 +378,7 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
       _ = (PF + Mtail) - Mtail := by rw [Matrix.mul_add, hPF_idem, hPF_Mtail, hT_Mtail]
       _ = PF := by abel
   have hMtail_norm : frobNorm Mtail ≤ q / (1 - q) := by
-    let P : ℕ → Matrix (Fin 3 × n) (Fin 3 × n) ℂ := fun N => ∑ k ∈ Finset.range N, T ^ (k + 1)
+    let P : ℕ → Matrix m m ℂ := fun N => ∑ k ∈ Finset.range N, T ^ (k + 1)
     have hP_bd : ∀ N : ℕ, frobNorm (P N) ≤ q / (1 - q) := by
       intro N
       have h1 : frobNorm (P N) ≤ ∑ k ∈ Finset.range N, frobNorm (T ^ (k + 1)) :=
@@ -454,7 +427,7 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
     have hadd := frobNorm_add_le PF Mtail
     nlinarith
   refine ⟨RF, hPF_RF, hRF_PF, hinv, hRF_norm, ?_⟩
-  intro RF' hPF_RF' hRF'_PF hinv'
+  intro RF' hPF_RF' _ hinv'
   set D := RF' - RF
   have hPF_D : PF * D = D := by
     simp only [D, Matrix.mul_sub, hPF_RF', hPF_RF]
@@ -477,6 +450,91 @@ theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [
     have hnn := frobNorm_nonneg D
     nlinarith
   exact sub_eq_zero.mp ((frobNorm_eq_zero_iff_mat D).mp hD_zero)
+
+/-- **Physical `F`-Block Reduced Resolvent Inversion on `paperDeformedD`**:
+whenever `q := (13 / 23) * frobNorm (P_F * ΔJ_t * P_F) < 1`, there exists a unique reduced
+resolvent `R_F` on `P_F` satisfying `P_F * R_F = R_F`, `R_F * P_F = R_F`,
+`P_F * (J_t - (27/13) I) * R_F = P_F`, and the explicit Frobenius norm bound
+`frobNorm R_F ≤ (13 / 23) * (frobNorm P_F + q / (1 - q))`. -/
+theorem physical_schur_F_block_resolvent_exists_unique {n : Type*} [Fintype n] [DecidableEq n]
+    (t : ℝ) (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ)
+    (hsmall :
+      let K0 := FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)
+      let D0 := FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)
+      let Δ := paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
+      let ΔJ := D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ
+      let PF := FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ)
+      ((13 : ℝ) / 23) * frobNorm (PF * ΔJ * PF) < 1) :
+    let K0 := FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)
+    let D0 := FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)
+    let Δ := paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
+    let ΔJ := D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ
+    let Jt := (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0)ᴴ *
+        paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0 -
+      ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ)
+    let PF := FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ)
+    let q := ((13 : ℝ) / 23) * frobNorm (PF * ΔJ * PF)
+    ∃ RF : Matrix (Fin 3 × n) (Fin 3 × n) ℂ,
+      PF * RF = RF ∧
+      RF * PF = RF ∧
+      PF * Jt * RF = PF ∧
+      frobNorm RF ≤ ((13 : ℝ) / 23) * (frobNorm PF + q / (1 - q)) ∧
+      (∀ RF' : Matrix (Fin 3 × n) (Fin 3 × n) ℂ,
+        PF * RF' = RF' → RF' * PF = RF' → PF * Jt * RF' = PF → RF' = RF) := by
+  exact schur_F_block_resolvent_aux _ _ _
+    (kron3_ERef_FRef_orthogonal_and_complete (n := n)).2.2.2.1
+    (paperDeformedD_physical_schur_block_expansion t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3).2.2
+    hsmall
+
+private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
+    (PE PF Jstar ΔJ RF : Matrix m m ℂ)
+    (hPE_h : PEᴴ = PE) (hPE_i : PE * PE = PE)
+    (hPF_h : PFᴴ = PF) (hPF_i : PF * PF = PF)
+    (hPE_PF : PE * PF = 0) (hPF_PE : PF * PE = 0) (hsum : PE + PF = 1)
+    (hJstar_h : Jstarᴴ = Jstar)
+    (hPF_RF : PF * RF = RF) (hRF_PF : RF * PF = RF)
+    (hRF_inv : PF * (Jstar - ((27 : ℂ) / 13) • 1) * RF = PF)
+    (hJ : Jstar - ((27 : ℂ) / 13) • 1 = -((23 : ℂ) / 13) • PF + ΔJ) :
+    let Jt := Jstar - ((27 : ℂ) / 13) • (1 : Matrix m m ℂ)
+    let Lg := PE - RF * (PF * Jt * PE)
+    PF * Jt * Lg = 0 ∧
+    Jt * Lg = PE * (Jt * Lg) ∧
+    Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE := by
+  intro Jt Lg
+  have hpull := paper_schur_graph_exact_pullback
+    hPE_h hPE_i hPF_h hPF_i hsum hPE_PF hPF_PE hJstar_h hPF_RF hRF_PF hRF_inv
+  have hPF_Jstar_PE : PF * Jstar * PE = PF * Jt * PE := by
+    simp only [Jt, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+      Matrix.mul_one, hPF_PE, smul_zero, sub_zero]
+  have hPE_Jstar_PF : PE * Jstar * PF = PE * ΔJ * PF := by
+    have h1 : PE * Jstar * PF = PE * Jt * PF := by
+      simp only [Jt, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+        Matrix.mul_one, hPE_PF, smul_zero, sub_zero]
+    rw [h1, hJ, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, hPE_PF]
+    simp
+  have hPE_Jt_PE : PE * Jt * PE = PE * ΔJ * PE := by
+    rw [show Jt = -((23 : ℂ) / 13) • PF + ΔJ from hJ,
+      Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, hPE_PF]
+    simp
+  have hPF_Jt_PE : PF * Jt * PE = PF * ΔJ * PE := by
+    rw [show Jt = -((23 : ℂ) / 13) • PF + ΔJ from hJ,
+      Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, hPF_i, hPF_PE]
+    simp
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [Lg, Jt, hPF_Jstar_PE] using hpull.1
+  · simpa [Lg, Jt, hPF_Jstar_PE] using hpull.2.1
+  · have h3 := hpull.2.2
+    simp only [hPF_Jstar_PE] at h3
+    change Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE
+    rw [h3, hPE_Jt_PE]
+    congr 1
+    have hL : PE * Jstar * PF * RF * PF * Jstar * PE =
+        (PE * Jstar * PF) * RF * (PF * Jstar * PE) := by
+      simp only [Matrix.mul_assoc]
+    have hR : PE * ΔJ * PF * RF * PF * ΔJ * PE =
+        (PE * ΔJ * PF) * RF * (PF * ΔJ * PE) := by
+      simp only [Matrix.mul_assoc]
+    rw [hL, hR, hPE_Jstar_PF, hPF_Jstar_PE, hPF_Jt_PE]
 
 /-- **Physical `paperDeformedD` Schur-Graph Exact Elimination**:
 wiring the unique reduced resolvent `R_F` into `paper_schur_graph_exact_pullback` yields the
@@ -516,39 +574,15 @@ theorem physical_paperDeformedD_schur_graph_exact_elimination {n : Type*} [Finty
     physical_schur_F_block_resolvent_exists_unique t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 hsmall
   obtain ⟨hPE_h, hPE_i, hPF_h, hPF_i, hPE_PF, hPF_PE, hsum⟩ :=
     kron3_ERef_FRef_orthogonal_and_complete (n := n)
-  set Dphys := paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
-  set Jstar := Dphysᴴ * Dphys
-  have hJstar_h : Jstarᴴ = Jstar := by
-    simp [Jstar, Matrix.conjTranspose_mul]
-  have hpull := paper_schur_graph_exact_pullback
-    hPE_h hPE_i hPF_h hPF_i hsum hPE_PF hPF_PE hJstar_h hPF_RF hRF_PF hRF_inv
-  have hPF_Jstar_PE : PF * Jstar * PE = PF * Jt * PE := by
-    simp only [Jt, Jstar, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
-      Matrix.mul_one, hPF_PE, smul_zero, sub_zero]
-  have hPE_Jstar_PF : PE * Jstar * PF = PE * ΔJ * PF := by
-    have h1 : PE * Jstar * PF = PE * Jt * PF := by
-      simp only [Jt, Jstar, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
-        Matrix.mul_one, hPE_PF, smul_zero, sub_zero]
-    have hJ : Jt = -((23 : ℂ) / 13) • PF + ΔJ :=
-      (paperDeformedD_gram_sub_unperturbed_eq t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3).1
-    rw [h1, hJ, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, hPE_PF]
-    simp
-  have hblocks :=
-    paperDeformedD_physical_schur_block_expansion t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3
-  refine ⟨RF, hPF_RF, hRF_PF, hRF_norm, ?_, ?_, ?_⟩
-  · simpa [hPF_Jstar_PE] using hpull.1
-  · simpa [hPF_Jstar_PE] using hpull.2.1
-  · have h3 := hpull.2.2
-    simp only [hPF_Jstar_PE] at h3
-    rw [h3, hblocks.1]
-    congr 1
-    have hL : PE * Jstar * PF * RF * PF * Jstar * PE =
-        (PE * Jstar * PF) * RF * (PF * Jstar * PE) := by
-      simp only [Matrix.mul_assoc]
-    have hR : PE * ΔJ * PF * RF * PF * ΔJ * PE =
-        (PE * ΔJ * PF) * RF * (PF * ΔJ * PE) := by
-      simp only [Matrix.mul_assoc]
-    rw [hL, hR, hPE_Jstar_PF, hPF_Jstar_PE, hblocks.2.1]
+  have hJstar_h : ((paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0)ᴴ *
+      paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0)ᴴ =
+      (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0)ᴴ *
+      paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0 := by
+    simp [Matrix.conjTranspose_mul]
+  have hres := schur_graph_exact_elim_aux PE PF _ ΔJ RF
+    hPE_h hPE_i hPF_h hPF_i hPE_PF hPF_PE hsum hJstar_h hPF_RF hRF_PF hRF_inv
+    (paperDeformedD_gram_sub_unperturbed_eq t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3).1
+  exact ⟨RF, hPF_RF, hRF_PF, hRF_norm, hres.1, hres.2.1, hres.2.2⟩
 
 /-- **Explicit `O(t⁴)` Frobenius Bound on the Physical Schur-Complement Quadratic Correction**:
 `‖P_E ΔJ_t P_F R_F P_F ΔJ_t P_E‖_F ≤ ‖R_F‖_F * (2 ‖D₀‖_F ‖Δ‖_F + ‖Δ‖_F²)²`. -/
@@ -570,13 +604,19 @@ theorem physical_schur_complement_O_t4_quadratic_correction {n : Type*} [Fintype
       Matrix.conjTranspose_conjTranspose]
     abel
   have hAdj : (PF * ΔJ * PE)ᴴ = PE * ΔJ * PF := by
-    simp only [Matrix.conjTranspose_mul, hPE_h, hPF_h, hΔJ_h, Matrix.mul_assoc]
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hΔJ_h]
+    change PEᴴ * (ΔJ * PFᴴ) = PE * ΔJ * PF
+    rw [show PEᴴ = PE from hPE_h, show PFᴴ = PF from hPF_h, Matrix.mul_assoc]
   have hEF_bd := (paperDeformedD_physical_EF_frob_O_t2 t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3).2.1
   have hFE_bd : frobNorm (PE * ΔJ * PF) ≤ 2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2 := by
     rw [← hAdj]
     unfold frobNorm
     rw [frobNormSq_conjTranspose]
     exact hEF_bd
+  have hB_nn : 0 ≤ 2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2 := by
+    have h1 := frobNorm_nonneg D0
+    have h2 := frobNorm_nonneg Δ
+    nlinarith [sq_nonneg (frobNorm Δ)]
   have hsplit : PE * ΔJ * PF * RF * PF * ΔJ * PE =
       ((PE * ΔJ * PF) * RF) * (PF * ΔJ * PE) := by
     simp only [Matrix.mul_assoc]
@@ -591,7 +631,7 @@ theorem physical_schur_complement_O_t4_quadratic_correction {n : Type*} [Fintype
     _ ≤ frobNorm RF * ((2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2) *
           (2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2)) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul hFE_bd hEF_bd (frobNorm_nonneg _) (by positivity))
+            (mul_le_mul hFE_bd hEF_bd (frobNorm_nonneg _) hB_nn)
             (frobNorm_nonneg RF)
     _ = frobNorm RF * (2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2) ^ 2 := by ring
 
@@ -614,18 +654,23 @@ theorem physical_schur_graph_norm_pythagoras {n : Type*} [Fintype n] [DecidableE
     kron3_ERef_FRef_orthogonal_and_complete (n := n)
   set S := RF * (PF * Jt * PE) * G
   have hLgG : Lg * G = G - S := by
-    simp only [Lg, S, Matrix.sub_mul, hPE_G, Matrix.mul_assoc]
+    dsimp only [Lg, S]
+    rw [Matrix.sub_mul, show PE * G = G from hPE_G]
   have hG_S : Gᴴ * S = 0 := by
+    have h1 : PEᴴ = PE := hPE_h
+    have h2 : PE * PF = 0 := hPE_PF
     calc
-      Gᴴ * S = (PE * G)ᴴ * (PF * RF * (PF * Jt * PE) * G) := by rw [hPE_G, hPF_RF]
+      Gᴴ * S = (PE * G)ᴴ * (PF * RF * (PF * Jt * PE) * G) := by
+            rw [show PE * G = G from hPE_G, show PF * RF = RF from hPF_RF]
       _ = Gᴴ * (PE * PF) * (RF * (PF * Jt * PE) * G) := by
-            simp only [Matrix.conjTranspose_mul, hPE_h, Matrix.mul_assoc]
-      _ = 0 := by rw [hPE_PF, Matrix.mul_zero, Matrix.zero_mul]
+            rw [Matrix.conjTranspose_mul, h1]
+            simp only [Matrix.mul_assoc]
+      _ = 0 := by rw [h2, Matrix.mul_zero, Matrix.zero_mul]
   have hS_G : Sᴴ * G = 0 := by
     have := congrArg Matrix.conjTranspose hG_S
     simpa [Matrix.conjTranspose_mul] using this
   have hpyth : frobNormSq (Lg * G) = frobNormSq G + frobNormSq S := by
-    rw [hLgG, frobNormSq_eq_re_trace, frobNormSq_eq_re_trace, frobNormSq_eq_re_trace]
+    rw [hLgG, ← frobNormSq_eq_re_trace, ← frobNormSq_eq_re_trace, ← frobNormSq_eq_re_trace]
     have hmul : (G - S)ᴴ * (G - S) = Gᴴ * G + Sᴴ * S := by
       simp only [Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, hG_S, hS_G]
       abel
@@ -680,8 +725,8 @@ theorem physical_schur_graph_pos_weight_lower_bound {n : Type*} [Fintype n] [Dec
               simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
     rw [hcyc]
   rw [htr]
-  have hlb := matOpNormSq_pos_weight_lower_bound Dphys (Lg * G) ((27 : ℝ) / 13)
-    (((Lg * G) * (Lg * G)ᴴ * Jt).trace).re hLgG_pos
+  have hlb := matOpNormSq_pos_weight_lower_bound Dphys (Lg * G)
+    (γ := (27 : ℝ) / 13) (δ := (((Lg * G) * (Lg * G)ᴴ * Jt).trace).re) hLgG_pos
     (by
       have hcast : (((27 : ℝ) / 13 : ℝ) : ℂ) = ((27 : ℂ) / 13) := by norm_num
       simp only [Jt, hcast]
@@ -781,9 +826,10 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
       (((W * (Dt0ᴴ * Dt0)).trace).re - ((W0 * (D00ᴴ * D00)).trace).re) := by
     simp only [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re]
     ring
-  have hgeod := physical_diff_gram_taylor_and_grad_on_paperBlocks
-    t r b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 W W0 Z U₀ hW hW0 hZ hU₀1 hU₀2
-  have htaylor := hgeod.1
+  have htaylor := concrete_diff_gram_geodesic_taylor_explicit_C2
+    W (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2) (paperBlockB t b3 d3 e3 Y3)
+    W0 (FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))
+    (-(FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) Z U₀ r hW hW0 hZ hU₀1 hU₀2
   have hZ_sq : frobNorm Z ^ 2 ≤ 1 := by
     have := pow_le_pow_left₀ (frobNorm_nonneg Z) hZ_norm 2
     simpa using this
@@ -969,7 +1015,7 @@ theorem physical_paperDeformedD_unconditional_matOpNormSq_gap {n : Type*} [Finty
     nlinarith
   have hop := matOpNormSq_pos_weight_lower_bound
     (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 (matExp Z r * U₀))
-    G ((27 : ℝ) / 13) ((c_center / 2) * t ^ 4 * Dsq) hG_pos htr_lb
+    G (γ := (27 : ℝ) / 13) (δ := (c_center / 2) * t ^ 4 * Dsq) hG_pos htr_lb
   have hm0_pos : (0 : ℝ) < (m0 : ℝ) := Nat.cast_pos.mpr hm0
   have hh_pos : (0 : ℝ) < (h : ℝ) := Nat.cast_pos.mpr hh
   have hdiv : ((c_center / 2) * c_gap ^ 2 / (Wmax * (m0 : ℝ))) * t ^ 4 / (h : ℝ) ≤
@@ -1046,7 +1092,9 @@ private lemma sqrt_matOpNormSq_sub_le {m : Type*} [Fintype m] [DecidableEq m] [N
   have h3 : Real.sqrt (vecNormSq (A.mulVec v)) ≤
       Real.sqrt (matOpNormSq B) + Real.sqrt (matOpNormSq (A - B)) := by linarith
   have h4 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h3 2
-  rw [Real.sq_sqrt (Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _)] at h4
+  have hv_nn : 0 ≤ vecNormSq (A.mulVec v) :=
+    Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _
+  rw [Real.sq_sqrt hv_nn] at h4
   exact h4
 
 /-- **Explicit Frobenius Lipschitz Bound for `matOpNormSq`**:
@@ -1096,25 +1144,41 @@ theorem matOpNormSq_lipschitz_frobNorm {m : Type*} [Fintype m] [DecidableEq m] [
 /-- **Continuity of `matOpNormSq` on All Complex Square Matrices**. -/
 theorem matOpNormSq_continuous_on_matrices {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m] :
     Continuous (fun A : Matrix m m ℂ => matOpNormSq A) := by
+  have hsum_cont : ∀ {ι : Type*} (s : Finset ι) (f : ι → Matrix m m ℂ → ℝ),
+      (∀ i ∈ s, Continuous (f i)) → Continuous (fun A => ∑ i ∈ s, f i A) := by
+    classical
+    intro ι s
+    induction s using Finset.induction_on with
+    | empty => intro _ _; simpa using continuous_const
+    | insert a s ha ih =>
+        intro f hf
+        have hEq : (fun A => ∑ i ∈ insert a s, f i A) =
+            fun A => f a A + ∑ i ∈ s, f i A := by
+          funext A; exact Finset.sum_insert ha
+        rw [hEq]
+        exact (hf a (Finset.mem_insert_self a s)).add
+          (ih f fun i hi => hf i (Finset.mem_insert_of_mem hi))
   have hfrob_cont : Continuous (fun A : Matrix m m ℂ => frobNorm A) := by
     unfold frobNorm frobNormSq
     refine Real.continuous_sqrt.comp ?_
-    refine continuous_finset_sum _ fun i _ => continuous_finset_sum _ fun j _ => ?_
+    refine hsum_cont Finset.univ _ fun i _ => hsum_cont Finset.univ _ fun j _ => ?_
     exact Complex.continuous_normSq.comp ((continuous_apply j).comp (continuous_apply i))
   rw [continuous_iff_continuousAt]
   intro A
-  rw [Metric.continuousAt_iff]
+  rw [ContinuousAt, Metric.tendsto_nhds]
   intro ε hε
   set M := 2 * frobNorm A + 2
-  have hM_pos : 0 < M := by positivity
+  have hM_pos : 0 < M := by have := frobNorm_nonneg A; linarith
   have hcont_sub : ContinuousAt (fun B : Matrix m m ℂ => frobNorm (B - A)) A :=
     (hfrob_cont.comp (continuous_id.sub continuous_const)).continuousAt
-  have hzero : frobNorm (A - A) = 0 := by rw [sub_self]; exact (frobNorm_eq_zero_iff_mat 0).mpr rfl
-  obtain ⟨δ, hδ_pos, hδ⟩ := (Metric.continuousAt_iff.mp hcont_sub) (min 1 (ε / M))
+  have hzero : frobNorm (A - A) = 0 := by
+    rw [sub_self]; exact (frobNorm_eq_zero_iff_mat 0).mpr rfl
+  have htend : Filter.Tendsto (fun B : Matrix m m ℂ => frobNorm (B - A)) (nhds A) (nhds 0) := by
+    simpa [hzero] using hcont_sub.tendsto
+  have hev := (Metric.tendsto_nhds.mp htend) (min 1 (ε / M))
     (lt_min zero_lt_one (div_pos hε hM_pos))
-  refine ⟨δ, hδ_pos, fun B hB => ?_⟩
-  have hdist := hδ hB
-  rw [Real.dist_eq, hzero, sub_zero, abs_of_nonneg (frobNorm_nonneg _)] at hdist
+  refine hev.mono fun B hdist => ?_
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (frobNorm_nonneg _)] at hdist
   have hBA_lt1 : frobNorm (B - A) < 1 := lt_of_lt_of_le hdist (min_le_left _ _)
   have hBA_ltε : frobNorm (B - A) < ε / M := lt_of_lt_of_le hdist (min_le_right _ _)
   have hB_le : frobNorm B ≤ frobNorm A + frobNorm (B - A) := by
@@ -1158,7 +1222,7 @@ theorem physical_paperDeformedD_unitary_orbit_min_attained_and_gap
       matOpNormSq (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K)) :=
     matOpNormSq_continuous_on_matrices.comp hcont_D
   obtain ⟨K_min, hK_mem, hK_min⟩ :=
-    continuous_attains_min_on_unitarySet (m := Fin 3 × n) _ hcont
+    continuous_attains_min_on_unitarySet (n := Fin 3 × n) _ hcont
   exact ⟨K_min, hK_mem, hK_min, hgap K_min hK_mem⟩
 
 /-!
@@ -1181,11 +1245,13 @@ private lemma matOpNormSq_reindex_p18 {m p : Type*} [Fintype m] [DecidableEq m] 
       vecNormSq ((Matrix.reindex e e A).mulVec v) = vecNormSq (A.mulVec (v ∘ e)) := by
     intro v
     unfold vecNormSq
-    refine (Fintype.sum_equiv e _ _ fun i => ?_).symm
+    refine (Fintype.sum_equiv e (fun i => Complex.normSq ((A.mulVec (v ∘ e)) i))
+      (fun i => Complex.normSq (((Matrix.reindex e e A).mulVec v) i)) fun i => ?_).symm
     congr 1
     simp only [Matrix.mulVec, dotProduct, Matrix.reindex_apply, Matrix.submatrix_apply,
       Function.comp_apply]
-    refine (Fintype.sum_equiv e _ _ fun j => ?_).symm
+    refine (Fintype.sum_equiv e (fun j => A i j * v (e j))
+      (fun j => A (e.symm (e i)) (e.symm j) * v j) fun j => ?_).symm
     simp
   have hvnorm : ∀ v : p → ℂ, vecNormSq (v ∘ e) = vecNormSq v := by
     intro v

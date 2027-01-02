@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ESL}{\operatorname{ESL}}
+
+\title{\textbf{Complete Anti-Unitary Dichotomy on $V_0(19)^{C_3}$: Exact Cyclotomic Equiangular Witnesses and Certified Rank-1 Uniqueness for the Zauner-Commuting Involutions}}
+
+\author{Ximing Wang\thanks{South China University of Technology. Research development, algebraic discovery, and independent verification tooling were conducted with AI assistance; all mathematical claims are backed by the standalone pure-integer verifier \texttt{verify\_round445.py}. Verification status: \textbf{Unformalized} (no Lean~4 formalization or CI verification badge claimed).}}
+
+\date{January 2027 \quad (Round 445 --- Track 1 / G1-01)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the two remaining anti-unitary involutions in the extended symplectic normalizer $N_{\ESL_2(\F_{19})}(\langle F_Z \rangle)$ left open by Round~443 (commit \texttt{b0491ed3}), completing the $20/20$ anti-unitary classification on the $C_3$-invariant Zauner sector $V_0(19)^{C_3} \subset \C^{19}$. While Round~443 proved that all $18$ Zauner-inverting anti-unitary involutions have empty Hermitian equiangular varieties $\mathcal{E}(V_0(19)^{C_3})^\tau = \emptyset$, we prove here that the two Zauner-commuting anti-unitary involutions $M_0 = \bigl(\begin{smallmatrix}5 & 9\\ 10 & 14\end{smallmatrix}\bigr)$ and $-M_0 = \bigl(\begin{smallmatrix}14 & 10\\ 9 & 5\end{smallmatrix}\bigr)$ (which commute with $F_{C_3} = \bigl(\begin{smallmatrix}2 & 5\\ 14 & 7\end{smallmatrix}\bigr)$, satisfy $F_{C_3}^3 = F_Z^{-1}$, and are unitarily conjugate on $V_0(19)^{C_3}$ via $F_{\mathrm{conj}} = \bigl(\begin{smallmatrix}3 & 4\\ 7 & 16\end{smallmatrix}\bigr) \in \SL_2(\F_{19})$) exhibit sharp non-emptiness and rank-$1$ rigidity:
+\begin{enumerate}
+  \item \textbf{Two exact cyclotomic witnesses in $\mathcal{E}(V_0(19)^{C_3})^{\pm M_0}$ (Theorem~\ref{thm:cyclotomic}):} Certified unconditionally in exact cyclotomic arithmetic over $\Z[\zeta_{19}]^{19\times 19}$, the real equiangular varieties $\mathcal{E}(V_0(19)^{C_3})^{M_0}$ and $\mathcal{E}(V_0(19)^{C_3})^{-M_0}$ are non-empty, containing an explicit rank-$2$ witness $\rho_1 \in \frac{1}{19}\Z[\zeta_{19}]^{19\times 19}$ ($|\Tr(\rho_1 D_{a,b})|^2 = 1$, $\Tr(\rho_1^2) = 19$, $L(\rho_1) = 2\sqrt{15}$, $\rho_1^3 - \rho_1^2 - 9\rho_1 = 0$) and an explicit rank-$3$ witness $\rho_2 \in \frac{1}{57}\Z[\zeta_{19}]^{19\times 19}$ ($|\Tr(\rho_2 D_{a,b})|^2 = \frac{1}{9}$, $\Tr(\rho_2^2) = \frac{41}{19}$, $L(\rho_2) = \sqrt{20/3}$), together with their $U_{F_{\mathrm{conj}}}$-conjugates in $\mathcal{E}(V_0(19)^{C_3})^{-M_0}$.
+  \item \textbf{Complete rank-$1$ classification and uniqueness (Theorem~\ref{thm:uniqueness}):} Under $U_{C_3}$, $V_0(19)$ splits as $E_1 \oplus E_{\omega_3} \oplus E_{\omega_3^2}$ ($3 \oplus 2 \oplus 2$). Because $A_{M_0}$ is anti-linear and commutes with $U_{C_3}$, it swaps $E_{\omega_3} \leftrightarrow E_{\omega_3^2}$, immediately excluding any $A_{\pm M_0}$-fixed rank-$1$ vector in $E_{\omega_3} \cup E_{\omega_3^2}$. On the remaining $3$-dimensional real fixed subspace $E_1^{M_0} \cong \R^3$, a pure-integer interval-certified $2$-square degree-$4$ sum-of-squares identity (scale $S = 10^{40}$, polar-factor basis enclosure $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le 2.0 \times 10^{-35}$, residual $\|r\|_1 \le 2.045 \times 10^{-9}$) combined with $3 \times 3$ interval Jacobian nonsingularity ($|\det J| \ge 0.05159 > 0$ on $B_\infty(x_{\mathrm{sol}}, 2\times 10^{-4})$) proves unconditionally that $V_0(19)^{C_3, M_0}$ (and $V_0(19)^{C_3, -M_0}$) contains \emph{at most one} parity-orbit of projective rank-$1$ WH-SICs, localized to radius $\le 1.471 \times 10^{-4}$ around Scott--Grassl's known exact fiducial $19\text{e}$ (with parity-odd squared weight $x_0^2 \approx \frac{9(5-\sqrt{5})}{40}$).
+\end{enumerate}
+Together with Round~443 and Round~444 ($p=13$), this establishes a sharp prime-dimension contrast: whereas all $14/14$ anti-unitary involutions on $V_0(13)$ admit zero rank-$1$ WH-SICs, in $p=19$ the $18$ Zauner-inverting involutions on $V_0(19)^{C_3}$ are empty while the $2$ Zauner-commuting involutions isolate the unique Scott--Grassl $19\text{e}$ parity pair. This is a local stabilizer classification and does not settle general WH-SIC existence. All proofs are verified by a zero-float, zero-\texttt{TrueDiv}, standard-library-only Python verifier (\texttt{verify\_round445.py}) passing $3/3$ bit-identical standalone replays in $\approx 2.8$\,s.
+\end{abstract}
+
+\section{Introduction and Context}
+Zauner's conjecture~\cite{Zauner1999} predicts a Weyl--Heisenberg covariant SIC-POVM (WH-SIC) in every finite dimension $d \ge 2$ with a fiducial vector in the canonical Zauner eigenspace $V_0(d)$~\cite{Appleby2005,ScottGrassl2010}. Building on Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, Appleby--Flammia--Kopp (AFK)~\cite{AFK2025}, Bos--Waldron~\cite{BosWaldron}, Gurevich--Hadani~\cite{GurevichHadani}, Putinar~\cite{Putinar1993}, Doherty--Parrilo--Spedalieri (DPS)~\cite{DPS2004}, and the audited baselines merged into \texttt{vexpaer/justsomepaper} through commits \texttt{81f03d47}--\texttt{b0491ed3} (under \texttt{dot}'s governance), Round~443 (commit \texttt{b0491ed3}) proved that all $18$ Zauner-inverting anti-unitary involutions in $N_{\ESL_2(\F_{19})}(\langle F_Z \rangle)$ have empty Hermitian equiangular varieties on the $16$-dimensional $C_3$-invariant sector $\Herm_1(V_0(19))^{C_3}$. Round~444 resolved the two Zauner-commuting involutions on $V_0(13)$, proving exact cyclotomic non-emptiness at higher rank alongside degree-$6$ Positivstellensatz refutation of rank-$1$ WH-SICs.
+
+Following the normalization of Rounds~442--444, for $X \in \Herm_1(V_0(19))$ we set
+\[
+  L(X) := \sqrt{3(p+1)} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b})\bigr| = \sqrt{60} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b})\bigr|,
+\]
+so an equiangular operator $X$ satisfies $|\Tr(X D_{a,b})|^2 = \gamma$ for all $360$ non-zero displacements with $L(X)^2 = 60\gamma = \frac{19\Tr(X^2)-1}{6}$. Every equiangular quantum state $\rho \succeq 0$ satisfies the canonical benchmark $L(\rho) \le \sqrt{3}$, with $L(\rho) = \sqrt{3}$ ($\gamma = \frac{1}{20}$) characterizing rank-$1$ WH-SICs.
+
+\section{Exact Metaplectic Setup and Unitary Conjugacy}
+Let $p = 19$, $\zeta_{19} = e^{2\pi i / 19}$, and $2^{-1} \equiv 10 \pmod{19}$. The WH operators $D_{a,b}$ have entries $(D_{a,b})_{j,k} = \delta_{j, k+a \bmod 19}\,\zeta_{19}^{10ab + bk} \in \Z[\zeta_{19}]$. For $F = \bigl(\begin{smallmatrix}a & b\\ c & d\end{smallmatrix}\bigr) \in \SL_2(\F_{19})$ with $b \not\equiv 0 \pmod{19}$, we define $(W_F)_{j,k} := \zeta_{19}^{10 b^{-1}(a k^2 - 2jk + d j^2)} \in \Z[\zeta_{19}]$. Since $19 \equiv 3 \pmod 4$, the quadratic Gauss sum $g_{19} := \sum_{t=1}^{18} \bigl(\frac{t}{19}\bigr) \zeta_{19}^t \in \Z[\zeta_{19}]$ satisfies $g_{19}^2 = -19$ in $\Z[\zeta_{19}]$ and evaluates to $+i\sqrt{19}$.
+
+We explicitly distinguish unitary metaplectic factors $F^{\mathrm{unit}} \in \SL_2(\F_{19})$ ($\det = +1$) from induced anti-unitary matrices $M = F^{\mathrm{unit}} K \in \ESL_2(\F_{19})$ ($\det = -1$, $K = \mathrm{diag}(1,-1)$). Setting
+\[
+  F_Z = \begin{pmatrix}0 & 18\\ 1 & 18\end{pmatrix}, \quad
+  F_{C_3} = \begin{pmatrix}2 & 5\\ 14 & 7\end{pmatrix}, \quad
+  F_{M_0}^{\mathrm{unit}} = \begin{pmatrix}5 & 10\\ 10 & 5\end{pmatrix}, \quad
+  F_{-M_0}^{\mathrm{unit}} = \begin{pmatrix}14 & 9\\ 9 & 14\end{pmatrix}, \quad
+  F_{\mathrm{conj}} = \begin{pmatrix}3 & 4\\ 7 & 16\end{pmatrix},
+\]
+we define $U_Z := g_{19}^{-1} W_{F_Z}$, $U_{C_3} := -g_{19}^{-1} W_{F_{C_3}}$, $A_{\pm M_0} := \frac{1}{\sqrt{19}} W_{F_{\pm M_0}^{\mathrm{unit}}} C$, and $U_{F_{\mathrm{conj}}} := \frac{1}{\sqrt{19}} W_{F_{\mathrm{conj}}}$.
+
+\begin{theorem}[Exact Metaplectic Covariance and Unitary Conjugacy on $V_0(19)^{C_3}$]\label{thm:conjugacy}
+In exact cyclotomic arithmetic over $\Z[\zeta_{19}]$ (\texttt{verify\_round445.py}, Checks~1--2):
+\begin{enumerate}
+  \item $F_{C_3}^3 = F_Z^{-1}$, $U_Z^3 = I_{19}$, $\Tr(U_Z) = 1$ ($\dim_\C V_0(19) = 7$), and $U_{C_3}^3 = U_Z^2 = U_Z^{-1}$ (so $U_{C_3}$ has order $9$ and splits $V_0(19) = E_1 \oplus E_{\omega_3} \oplus E_{\omega_3^2}$ with dimensions $3, 2, 2$).
+  \item $A_{M_0}$ and $A_{-M_0}$ are anti-unitary involutions ($A_{\pm M_0}^2 = I_{19}$) satisfying exact WH generator covariance $A_{\pm M_0} D_v A_{\pm M_0}^{-1} = D_{\pm M_0 v}$ ($v \in \{(1,0),(0,1)\}$) and commuting with $U_{C_3}$ ($A_{M_0} U_{C_3} = U_{C_3} A_{M_0}$).
+  \item $U_{F_{\mathrm{conj}}}$ satisfies exact WH generator covariance, $F_{\mathrm{conj}} F_{C_3} F_{\mathrm{conj}}^{-1} = F_{C_3}^{-1}$, and $F_{\mathrm{conj}} M_0 F_{\mathrm{conj}}^{-1} = -M_0$, mapping $V_0(19)^{C_3, M_0}$ isometrically onto $V_0(19)^{C_3, -M_0}$ and $\mathcal{E}(V_0(19)^{C_3})^{M_0}$ bijectively onto $\mathcal{E}(V_0(19)^{C_3})^{-M_0}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Cyclotomic Witnesses in $\mathcal{E}(V_0(19)^{C_3})^{\pm M_0}$}
+Under $\langle -I, F_{C_3}, M_0 \rangle \subset \ESL_2(\F_{19})$, the $360$ non-zero displacements partition into $11$ orbits: nine of size $36$ and two of size $18$. Table~\ref{tab:witnesses} specifies two sets of exact $38$-th roots of unity on the $11$ orbit representatives, propagated uniquely to all $360$ non-zero displacements via $c(F_{C_3} v) = c(v)$, $c(-v) = \overline{c(v)}$, and $c(M_0 v) = \overline{c(v)}$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}cccccc|cccccc@{}}
+\toprule
+Rep & $|O|$ & $c_1(a,b)$ & $3c_2(a,b)$ & Rep & $|O|$ & $c_1(a,b)$ & $3c_2(a,b)$ & Rep & $|O|$ & $c_1(a,b)$ & $3c_2(a,b)$ \\
+\midrule
+$(0,1)$ & $36$ & $-\zeta_{19}^{12}$ & $-\zeta_{19}^{7}$  & $(0,5)$ & $36$ & $-\zeta_{19}^{15}$ & $-\zeta_{19}^{4}$  & $(0,9)$  & $36$ & $-\zeta_{19}^{3}$  & $-\zeta_{19}^{16}$ \\
+$(0,2)$ & $36$ & $-\zeta_{19}^{9}$  & $-\zeta_{19}^{10}$ & $(0,6)$ & $36$ & $-\zeta_{19}^{14}$ & $-\zeta_{19}^{5}$  & $(1,8)$  & $18$ & $-1$               & $+1$ \\
+$(0,3)$ & $36$ & $-\zeta_{19}^{6}$  & $-\zeta_{19}^{13}$ & $(0,7)$ & $36$ & $-\zeta_{19}^{18}$ & $-\zeta_{19}^{1}$  & $(1,12)$ & $18$ & $+1$               & $+1$ \\
+$(0,4)$ & $36$ & $-\zeta_{19}^{2}$  & $-\zeta_{19}^{17}$ & $(0,8)$ & $36$ & $-\zeta_{19}^{11}$ & $-\zeta_{19}^{8}$  &          &      &                    & \\
+\bottomrule
+\end{tabular}
+\caption{Exact $11$-orbit specifications of the cyclotomic witnesses $\rho_1 \in \frac{1}{19}\Z[\zeta_{19}]^{19\times 19}$ and $\rho_2 \in \frac{1}{57}\Z[\zeta_{19}]^{19\times 19}$.}
+\label{tab:witnesses}
+\end{table}
+
+\begin{theorem}[Two Exact Cyclotomic Witnesses in $\mathcal{E}(V_0(19)^{C_3})^{\pm M_0}$]\label{thm:cyclotomic}
+Define $\rho_1 := \frac{1}{19}\bigl(I_{19} + \sum_{(a,b)\neq (0,0)} c_1(a,b) D_{a,b}^\dagger\bigr)$ and $\rho_2 := \frac{1}{57}\bigl(3I_{19} + \sum_{(a,b)\neq (0,0)} (3c_2(a,b)) D_{a,b}^\dagger\bigr)$, together with their conjugates $\rho_j^{(-)} := U_{F_{\mathrm{conj}}} \rho_j U_{F_{\mathrm{conj}}}^\dagger$. In exact $\Z[\zeta_{19}]$ arithmetic (\texttt{verify\_round445.py}, Check~3):
+\begin{enumerate}
+  \item Both $\rho_1$ and $\rho_2$ are Hermitian, unit-trace, supported strictly on $V_0(19)$ ($U_Z \rho_j = \rho_j$), $C_3$-invariant ($U_{C_3} \rho_j U_{C_3}^\dagger = \rho_j$), and $M_0$-invariant ($A_{M_0} \rho_j A_{M_0}^{-1} = \rho_j$).
+  \item $|\Tr(\rho_1 D_{a,b})|^2 = 1$ for all $360$ non-zero $(a,b)$, with $\Tr(\rho_1^2) = 19$, $L(\rho_1) = 2\sqrt{15}$, and exact cubic identity $\rho_1^3 - \rho_1^2 - 9\rho_1 = 0$ (rank~$2$, eigenvalues $\frac{1\pm\sqrt{37}}{2}$).
+  \item $|\Tr(\rho_2 D_{a,b})|^2 = \frac{1}{9}$ for all $360$ non-zero $(a,b)$, with $\Tr(\rho_2^2) = \frac{41}{19}$ and $L(\rho_2) = \sqrt{20/3}$.
+  \item $\rho_1^{(-)}, \rho_2^{(-)} \in \mathcal{E}(V_0(19)^{C_3})^{-M_0}$ satisfy the identical properties under $A_{-M_0}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Certified Rank-1 Uniqueness on $V_0(19)^{C_3, \pm M_0}$}
+Any rank-$1$ WH-SIC fiducial $|\psi\rangle \in V_0(19)$ invariant under $U_{C_3}$ (up to phase) lies in one of $E_1$, $E_{\omega_3}$, or $E_{\omega_3^2}$. Because $A_{M_0}$ is anti-linear and commutes with $U_{C_3}$, for any $|\psi\rangle \in E_\lambda$ we have $U_{C_3}(A_{M_0}|\psi\rangle) = A_{M_0}(\lambda |\psi\rangle) = \overline{\lambda}(A_{M_0}|\psi\rangle)$, so $A_{M_0}$ swaps $E_{\omega_3} \leftrightarrow E_{\omega_3^2}$ and admits \emph{no} non-zero fixed vector in $E_{\omega_3} \cup E_{\omega_3^2}$. Thus every rank-$1$ WH-SIC in $V_0(19)^{C_3, M_0}$ lies in the $3$-dimensional real fixed subspace $E_1^{M_0} \cong \R^3$.
+
+Under parity $U_P$ ($U_P |k\rangle = |-k \bmod 19\rangle$), $E_1^{M_0}$ decomposes orthogonally as $1_- \oplus 2_+$ (standard linear algebra). Using a $65$-digit approximate parity-split orthonormal basis $\tilde{B} \in \C^{19\times 3}$, the exact projector $\Pi_{\mathrm{tot}} = P_{\mathrm{par}} \cdot \frac{1}{2}(I + A_{M_0}) \cdot \frac{1}{9}\sum_{k=0}^8 U_{C_3}^k$ satisfies $\|\Pi_{\mathrm{tot}}\tilde{B} - \tilde{B}\|_F \le 4\epsilon_2 + \frac{1}{2}\epsilon_3 + \frac{1}{2}\epsilon_4 =: \delta_\Pi$, yielding the polar-factor exact orthonormal basis $B_{\mathrm{exact}} = (\Pi_{\mathrm{tot}}\tilde{B})((\Pi_{\mathrm{tot}}\tilde{B})^\dagger (\Pi_{\mathrm{tot}}\tilde{B}))^{-1/2}$ with $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le \Delta_B := \delta_\Pi + (\epsilon_1 + 3\delta_\Pi)$.
+
+\begin{theorem}[Unconditional Global Localization and Local Uniqueness on $V_0(19)^{C_3, \pm M_0}$]\label{thm:uniqueness}
+In coordinates $x = (x_0, x_1, x_2) \in \R^3$ of the exact parity-split orthonormal basis $B_{\mathrm{exact}}$ of $E_1^{M_0}$, let $g_k(x) := |\langle \psi(x) | D_{a_k,b_k} | \psi(x) \rangle|^2 - \frac{1}{20}\|x\|_2^4$ ($k=1,\dots,4$) be the $4$ linearly independent quartic WH-SIC equations, and let $x_{\mathrm{sol}} = (a_0, b_0, c_0) = 10^{-12}(788596668179, -54906397952, 612454555376) \in \mathbb{Q}^3$ be an explicit rational center approximating Scott--Grassl's exact unit-norm fiducial $19\text{e}$ (with normalization defect $|\eta| := |\|x_{\mathrm{sol}}\|_2^2 - 1| < 10^{-11}$, explicitly propagated into the localization bound below). Set $q_1(x) := c_0 x_1 - b_0 x_2$ and $q_2(x) := (1-a_0^2)x_0^2 - a_0^2(x_1^2+x_2^2)$. Certified in pure outward-rounded integer interval arithmetic at scale $S = 10^{40}$ (\texttt{verify\_round445.py}, Checks~4--5):
+\begin{enumerate}
+  \item $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le 195468 \times 10^{-40} < 2.0 \times 10^{-35}$.
+  \item There exist explicit quadratic forms $p_1(x), p_2(x)$ and multipliers $\lambda_1,\dots,\lambda_4 \in \R$ such that the degree-$4$ polynomial remainder
+  \[
+    r(x) := p_1(x)^2 + p_2(x)^2 + \sum_{k=1}^4 \lambda_k g_k(x) - \Bigl(q_1(x)^2 \|x\|_2^2 + q_2(x)^2\Bigr)
+  \]
+  satisfies $\|r\|_1 \le 2.045 \times 10^{-9}$ across all $15$ quartic monomials. Hence every rank-$1$ WH-SIC $x \in S^2 \subset E_1^{M_0}$ satisfies $q_1(x)^2 + q_2(x)^2 \le \|r\|_1$, which forces (after choosing $x_0 \ge 0$ via $\pm 1$ and aligning the $2_+$ sign via $U_P$) $\|x - x_{\mathrm{sol}}\|_\infty \le 1.4707 \times 10^{-4} < R_{\mathrm{box}} := 2 \times 10^{-4}$.
+  \item On the entire convex coordinate box $B_\infty := B_\infty(x_{\mathrm{sol}}, R_{\mathrm{box}})$, the entrywise $3 \times 3$ interval Jacobian enclosure $\mathbf{J}(B_\infty)$ of $F(x) = (g_3(x), g_4(x), \|x\|_2^2 - 1)$ satisfies $|\det(M)| \ge 0.0515905640 > 0$ for \emph{every} matrix $M \in \mathbf{J}(B_\infty)$. For any $x, y \in B_\infty$, the integrated Jacobian $M_{x,y} := \int_0^1 J_F(x + t(y-x))\,dt$ lies entrywise inside the same interval matrix box $\mathbf{J}(B_\infty)$ by convexity of intervals, so $\det(M_{x,y}) \neq 0$; hence $F(y) - F(x) = M_{x,y}(y - x) = 0$ forces $y = x$, proving strict injectivity of $F$ on $B_\infty$.
+\end{enumerate}
+Consequently, $V_0(19)^{C_3, M_0}$ (and by Theorem~\ref{thm:conjugacy}, $V_0(19)^{C_3, -M_0}$) contains \emph{at most one} $U_P$-parity orbit of projective rank-$1$ WH-SICs (localized within $1.471 \times 10^{-4}$ of Scott--Grassl $19\text{e}$).
+\end{theorem}
+
+\begin{remark}[Scope and Uncertified Higher-Rank PSD States]
+We credit Scott--Grassl~\cite{ScottGrassl2010} and Appleby et al.~\cite{ABDF2017} for the known exact existence of fiducial $19\text{e}$; Theorem~\ref{thm:uniqueness} provides an independent pure-integer proof that no other rank-$1$ WH-SIC exists anywhere in $V_0(19)^{C_3, \pm M_0}$. Exploratory LM search on the $9$-dimensional fixed locus $\Herm_1(V_0(19))^{C_3, M_0}$ also finds a candidate rank-$5$ PSD equiangular state at $L \approx 0.7877$ ($< \sqrt{3}$), which we leave uncertified here.
+\end{remark}
+
+\section{Independent Reproducibility and Audit Trail}
+The standalone verifier \texttt{verify\_round445.py} uses only Python~3 standard-library modules, passes an AST audit with \texttt{0} issues (zero floating-point literals, zero \texttt{TrueDiv} operators, zero external libraries), and passes $3/3$ bit-identical standalone replays (including a standalone copy in \texttt{/tmp}) in $\approx 2.8$\,s per run with digest \texttt{R445\_SHA256 = 3c5fb037b8387cea367ff19ecf74ce877c8eeb26351c8a6cadfdea7411bb6c13}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns}, PhD thesis, Univ.\ Wien (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

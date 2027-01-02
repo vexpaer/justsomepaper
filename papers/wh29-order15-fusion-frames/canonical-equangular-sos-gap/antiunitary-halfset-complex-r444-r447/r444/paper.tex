@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ESL}{\operatorname{ESL}}
+
+\title{\textbf{Complete Anti-Unitary Dichotomy on $V_0(13)$: Exact Cyclotomic Equiangular Witnesses and Degree-6 Rank-1 Refutation for the Zauner-Commuting Involutions}}
+
+\author{Ximing Wang\thanks{South China University of Technology. Research development, algebraic discovery, and independent verification tooling were conducted with AI assistance; all mathematical claims are backed by the standalone pure-integer verifier \texttt{verify\_round444.py}. Verification status: \textbf{Unformalized} (no Lean~4 formalization or CI verification badge claimed).}}
+
+\date{January 2027 \quad (Round 444 rev 2 --- Track 1 / G1-01)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the two remaining anti-unitary involutions in the extended symplectic normalizer $N_{\ESL_2(\F_{13})}(\langle F_Z \rangle)$ left open by Round~442 (commit \texttt{3cf79a1c}), establishing a sharp structural dichotomy between Zauner-inverting and Zauner-commuting anti-unitary symmetries on the $5$-dimensional Zauner eigenspace $V_0(13) \subset \C^{13}$. While Round~442 proved that all $12$ Zauner-inverting anti-unitary involutions have empty Hermitian equiangular varieties $\mathcal{E}(V_0(13))^\tau = \emptyset$, we prove here that the two Zauner-commuting anti-unitary involutions $M_0 = \bigl(\begin{smallmatrix}2 & 9\\ 4 & 11\end{smallmatrix}\bigr)$ and $-M_0 = \bigl(\begin{smallmatrix}11 & 4\\ 9 & 2\end{smallmatrix}\bigr)$ (which are unitarily conjugate on $V_0(13)$ via $F_{\mathrm{conj}} = \bigl(\begin{smallmatrix}0 & 5\\ 5 & 0\end{smallmatrix}\bigr) \in N_{\SL_2(\F_{13})}(\langle F_Z \rangle)$) exhibit a strict rank separation:
+\begin{enumerate}
+  \item \textbf{Exact cyclotomic feasibility at higher rank (Theorem~\ref{thm:cyclotomic}):} The real equiangular varieties $\mathcal{E}(V_0(13))^{M_0}$ and $\mathcal{E}(V_0(13))^{-M_0}$ are \emph{non-empty}, certified unconditionally in exact cyclotomic integer arithmetic $\frac{1}{39}\Z[\zeta_{13}]^{13\times 13}$ by an explicit rank-$3$ witness $\rho_*$ (and its $U_{F_{\mathrm{conj}}}$-conjugate $\rho_*^{(-)}$) satisfying $|\Tr(\rho_* D_{a,b})|^2 = \frac{1}{9}$ for all $168$ non-trivial Weyl--Heisenberg displacements, $\Tr(\rho_*^2) = \frac{59}{39}$, $L(\rho_*) = \sqrt{14/3}$, and the exact quartic identity $39\rho_*^4 - 39\rho_*^3 - 10\rho_*^2 + 8\rho_* = 0$.
+  \item \textbf{Unconditional rank-$1$ refutation (Theorem~\ref{thm:deg6}):} No rank-$1$ Weyl--Heisenberg SIC-POVM (WH-SIC) fiducial vector $|\psi\rangle \in V_0(13)$ is fixed by $A_{M_0}$ or $A_{-M_0}$. Certified by a degree-$6$ Positivstellensatz sum-of-squares identity ($35\times 35$ strictly positive definite Gram matrix verified via pure-integer interval $LDL^T$ at scale $S = 10^{40}$ with polar-factor basis enclosure $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le 5.4 \times 10^{-36}$), every unit vector $|\psi\rangle \in V_0(13)^{M_0} \cup V_0(13)^{-M_0}$ violates the WH-SIC condition by at least $\delta_1 \ge 5.671074 \times 10^{-4}$.
+\end{enumerate}
+Combined with Round~442, this proves unconditionally that \emph{none} of the $14$ anti-unitary involutions in $N_{\ESL_2(\F_{13})}(\langle F_Z \rangle)$ stabilizes any rank-$1$ WH-SIC fiducial vector in $V_0(13)$. This is a local stabilizer obstruction on $V_0(13)$ (consistent with the known Scott--Grassl complex rank-$1$ fiducials $13\text{a}, 13\text{b} \in V_0(13)$, which break all $14$ involutory anti-unitary symmetries) and does not settle general WH-SIC existence. All proofs are verified by a zero-float, zero-\texttt{TrueDiv}, standard-library-only Python verifier (\texttt{verify\_round444.py}) passing $3/3$ bit-identical standalone replays in under $0.5$\,s.
+\end{abstract}
+
+\section{Introduction and Context}
+Zauner's conjecture~\cite{Zauner1999} asserts that in every finite dimension $d \ge 2$ there exists a Weyl--Heisenberg covariant symmetric informationally complete POVM (WH-SIC), i.e., a unit fiducial vector $|\psi\rangle \in \C^d$ satisfying $|\langle \psi | D_{a,b} | \psi \rangle|^2 = \frac{1}{d+1}$ for all $(a,b) \in (\Z/d\Z)^2 \setminus \{(0,0)\}$, together with a symmetry inside the canonical order-$3$ Zauner eigenspace $V_0(d)$~\cite{Appleby2005,ScottGrassl2010}. Building on the Clifford stabilizer framework of Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, Appleby--Flammia--Kopp (AFK)~\cite{AFK2025}, Bos--Waldron~\cite{BosWaldron}, Gurevich--Hadani~\cite{GurevichHadani}, Putinar's Positivstellensatz~\cite{Putinar1993}, Doherty--Parrilo--Spedalieri (DPS)~\cite{DPS2004}, and the audited baselines merged into \texttt{vexpaer/justsomepaper} through commits \texttt{81f03d47}--\texttt{b0491ed3} (under \texttt{dot}'s audit governance), Round~442 (commit \texttt{3cf79a1c}) classified all $14$ anti-unitary involutions in the extended symplectic normalizer $N_{\ESL_2(\F_{13})}(\langle F_Z \rangle)$ on $V_0(13)$:
+\begin{itemize}
+  \item $12$ \textbf{Zauner-inverting} involutions ($\tau F_Z \tau^{-1} = F_Z^{-1}$), falling into four conjugacy classes ($R_J, R_{PJ}, R_{TJ}, R_{PTJ}$), for which Round~442 proved unconditionally that the full Hermitian equiangular variety $\mathcal{E}(V_0(13))^\tau$ is \emph{empty} (no Hermitian equiangular solution of any rank, even indefinite).
+  \item $2$ \textbf{Zauner-commuting} involutions ($\tau F_Z \tau^{-1} = F_Z$), namely $M_0 = \bigl(\begin{smallmatrix}2 & 9\\ 4 & 11\end{smallmatrix}\bigr)$ and $-M_0 = \bigl(\begin{smallmatrix}11 & 4\\ 9 & 2\end{smallmatrix}\bigr)$, whose feasibility was left open by Round~442.
+\end{itemize}
+
+Following the normalization of Round~442, for any unit-trace Hermitian operator $X \in \Herm_1(V_0(13))$ we define
+\[
+  L(X) := \sqrt{3(p+1)} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b})\bigr| = \sqrt{42} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b})\bigr|,
+\]
+so that an equiangular operator $X \in \mathcal{E}(V_0(13))$ satisfies $|\Tr(X D_{a,b})|^2 = \gamma$ for all $(a,b) \neq (0,0)$ with $L(X)^2 = 42\gamma = \frac{13\Tr(X^2)-1}{4}$. Every positive semidefinite equiangular quantum state $\rho \in \Herm_1^+(V_0(13))$ satisfies the canonical benchmark $L(\rho) \le \sqrt{3}$, with equality $L(\rho) = \sqrt{3}$ ($\gamma = \frac{1}{14}$) if and only if $\rho = |\psi\rangle\langle\psi|$ is a rank-$1$ WH-SIC projector.
+
+In this paper we completely resolve the two Zauner-commuting sectors $M_0$ and $-M_0$ on $V_0(13)$, proving both exact cyclotomic feasibility of $\mathcal{E}(V_0(13))^{\pm M_0}$ (Theorem~\ref{thm:cyclotomic}) and unconditional non-existence of rank-$1$ WH-SICs in $V_0(13)^{\pm M_0}$ (Theorem~\ref{thm:deg6}).
+
+\section{Exact Metaplectic Setup and Unitary Conjugacy}
+Let $p = 13$, $\zeta_{13} = e^{2\pi i / 13}$, and $2^{-1} \equiv 7 \pmod{13}$. The Weyl--Heisenberg displacement operators $D_{a,b} = \zeta_{13}^{7ab} X^a Z^b$ ($a,b \in \F_{13}$) have matrix entries $(D_{a,b})_{j,k} = \delta_{j, k+a \bmod 13}\,\zeta_{13}^{7ab + bk} \in \Z[\zeta_{13}]$. For any $F = \bigl(\begin{smallmatrix}a & b\\ c & d\end{smallmatrix}\bigr) \in \SL_2(\F_{13})$ with $b \not\equiv 0 \pmod{13}$, the unnormalized metaplectic matrix $W_F \in \Z[\zeta_{13}]^{13\times 13}$ is defined by
+\[
+  (W_F)_{j,k} := \zeta_{13}^{7 b^{-1} (a k^2 - 2jk + d j^2)},
+\]
+so that $U_F = \frac{1}{\sqrt{13}} W_F$ is unitary and satisfies exact WH covariance $U_F D_v U_F^\dagger = D_{Fv}$. The quadratic Gauss sum $g_{13} := \sum_{t=1}^{12} \bigl(\frac{t}{13}\bigr) \zeta_{13}^t \in \Z[\zeta_{13}]$ satisfies $g_{13}^2 = 13$ in $\Z[\zeta_{13}]$ and evaluates to $+\sqrt{13}$ under the standard embedding.
+
+We distinguish explicitly between unitary metaplectic factors $F^{\mathrm{unit}} \in \SL_2(\F_{13})$ ($\det = +1$) and induced anti-unitary symplectic matrices $M = F^{\mathrm{unit}} K \in \ESL_2(\F_{13})$ ($\det = -1$), where $K = \mathrm{diag}(1,-1)$ represents entrywise complex conjugation $C$ ($C D_{a,b} C = D_{a,-b}$). Setting $F_Z = \bigl(\begin{smallmatrix}0 & 12\\ 1 & 12\end{smallmatrix}\bigr)$, $F_{M_0}^{\mathrm{unit}} = \bigl(\begin{smallmatrix}2 & 4\\ 4 & 2\end{smallmatrix}\bigr)$, $F_{-M_0}^{\mathrm{unit}} = \bigl(\begin{smallmatrix}11 & 9\\ 9 & 11\end{smallmatrix}\bigr)$, and $F_{\mathrm{conj}} = \bigl(\begin{smallmatrix}0 & 5\\ 5 & 0\end{smallmatrix}\bigr)$ in $\SL_2(\F_{13})$, we define
+\[
+  U_Z := -g_{13}^{-1} W_{F_Z}, \qquad A_{M_0} := U_{F_{M_0}^{\mathrm{unit}}} C, \qquad A_{-M_0} := U_{F_{-M_0}^{\mathrm{unit}}} C, \qquad U_{F_{\mathrm{conj}}} := g_{13}^{-1} W_{F_{\mathrm{conj}}}.
+\]
+
+\begin{theorem}[Exact Metaplectic Covariance and Unitary Conjugacy of $M_0$ and $-M_0$]\label{thm:conjugacy}
+In exact cyclotomic matrix arithmetic over $\Z[\zeta_{13}]$ (verified by \texttt{verify\_round444.py}, Checks~1--2):
+\begin{enumerate}
+  \item $U_Z^3 = I_{13}$, $\Tr(U_Z) = 1$ (hence $\dim_\C V_0(13) = 5$), and $U_Z D_v U_Z^\dagger = D_{F_Z v}$ for both WH generators $v \in \{(1,0),(0,1)\}$.
+  \item $A_{M_0}$ and $A_{-M_0}$ are anti-unitary involutions ($A_{\pm M_0}^2 = I_{13}$) satisfying exact WH generator covariance $A_{\pm M_0} D_v A_{\pm M_0}^{-1} = D_{\pm M_0 v}$ and commuting with $U_Z$ ($A_{M_0} U_Z = U_Z A_{M_0}$).
+  \item $U_{F_{\mathrm{conj}}}$ satisfies $U_{F_{\mathrm{conj}}} D_v U_{F_{\mathrm{conj}}}^\dagger = D_{F_{\mathrm{conj}} v}$, $U_{F_{\mathrm{conj}}} U_Z U_{F_{\mathrm{conj}}}^\dagger = U_Z^2 = U_Z^{-1}$ (hence $U_{F_{\mathrm{conj}}}$ preserves $V_0(13)$), and $F_{\mathrm{conj}} M_0 F_{\mathrm{conj}}^{-1} = -M_0$.
+\end{enumerate}
+Consequently, $U_{F_{\mathrm{conj}}}$ maps $V_0(13)^{M_0}$ isometrically onto $V_0(13)^{-M_0}$ and $\mathcal{E}(V_0(13))^{M_0}$ bijectively onto $\mathcal{E}(V_0(13))^{-M_0}$, preserving rank, spectrum, and $L(X)$.
+\end{theorem}
+
+\section{Exact Cyclotomic Non-Emptiness of $\mathcal{E}(V_0(13))^{\pm M_0}$}
+Under the subgroup $\langle -I, F_Z, M_0 \rangle \subset \ESL_2(\F_{13})$, the $168$ non-zero phase-space points $\F_{13}^2 \setminus \{(0,0)\}$ partition into $16$ orbits: four orbits of size $6$ and twelve orbits of size $12$. Table~\ref{tab:witness} specifies a sign $s \in \{\pm 1\}$ and exponent $m \in \Z/13\Z$ on each orbit representative, propagated uniquely to all $168$ non-zero displacements by $c(F_Z v) = c(v)$, $c(-v) = \overline{c(v)}$, and $c(M_0 v) = \overline{c(v)}$, where $c(a,b) = \frac{s}{3}\zeta_{13}^m$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}cccccc|cccccc@{}}
+\toprule
+Rep $(a,b)$ & $|O|$ & $3c(a,b)$ & Rep $(a,b)$ & $|O|$ & $3c(a,b)$ & Rep $(a,b)$ & $|O|$ & $3c(a,b)$ & Rep $(a,b)$ & $|O|$ & $3c(a,b)$ \\
+\midrule
+$(0,1)$ & $12$ & $-\zeta_{13}^{1}$  & $(0,5)$ & $12$ & $-\zeta_{13}^{1}$  & $(1,5)$  & $12$ & $-\zeta_{13}^{8}$ & $(2,6)$ & $12$ & $-\zeta_{13}^{2}$ \\
+$(0,2)$ & $12$ & $-\zeta_{13}^{9}$  & $(0,6)$ & $12$ & $-\zeta_{13}^{3}$  & $(1,6)$  & $12$ & $-\zeta_{13}^{8}$ & $(2,7)$ & $6$  & $+1$ \\
+$(0,3)$ & $12$ & $-\zeta_{13}^{9}$  & $(1,3)$ & $12$ & $-\zeta_{13}^{6}$  & $(1,10)$ & $6$  & $+1$              & $(2,8)$ & $6$  & $+1$ \\
+$(0,4)$ & $12$ & $-\zeta_{13}^{10}$ & $(1,4)$ & $6$  & $+1$               & $(1,11)$ & $12$ & $-\zeta_{13}^{7}$ & $(2,9)$ & $12$ & $-\zeta_{13}^{2}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $16$-orbit specification of the cyclotomic witness $\rho_* \in \mathcal{E}(V_0(13))^{M_0} \cap \frac{1}{39}\Z[\zeta_{13}]^{13\times 13}$, propagated to all $168$ non-zero displacements by $c(F_Z v) = c(v)$, $c(-v) = \overline{c(v)}$, and $c(M_0 v) = \overline{c(v)}$.}
+\label{tab:witness}
+\end{table}
+
+\begin{theorem}[Exact Cyclotomic Witness in $\mathcal{E}(V_0(13))^{M_0}$ and $\mathcal{E}(V_0(13))^{-M_0}$]\label{thm:cyclotomic}
+Define the $13 \times 13$ cyclotomic matrix
+\[
+  \rho_* := \frac{1}{39}\left(3 I_{13} + \sum_{(a,b) \neq (0,0)} (3 c(a,b))\, D_{a,b}^\dagger\right) \in \frac{1}{39}\Z[\zeta_{13}]^{13\times 13},
+\]
+and its conjugate $\rho_*^{(-)} := U_{F_{\mathrm{conj}}} \rho_* U_{F_{\mathrm{conj}}}^\dagger \in \frac{1}{39}\Z[\zeta_{13}]^{13\times 13}$. Then in exact $\Z[\zeta_{13}]$ arithmetic (\texttt{verify\_round444.py}, Check~3):
+\begin{enumerate}
+  \item $\rho_* = \rho_*^\dagger$, $\Tr(\rho_*) = 1$, $U_Z \rho_* = \rho_*$ (so $\rho_*$ is supported strictly on $V_0(13)$), and $A_{M_0} \rho_* A_{M_0}^{-1} = \rho_*$.
+  \item $|\Tr(\rho_* D_{a,b})|^2 = \frac{1}{9}$ for all $168$ non-zero $(a,b) \in \F_{13}^2 \setminus \{(0,0)\}$, with $\Tr(\rho_*^2) = \frac{59}{39}$ and $L(\rho_*) = \sqrt{14/3}$.
+  \item $\rho_*$ satisfies the exact quartic polynomial identity $39\rho_*^4 - 39\rho_*^3 - 10\rho_*^2 + 8\rho_* = 0$ (hence $\operatorname{rank}(\rho_*) = 3$, with three real non-zero eigenvalues, one negative and two positive).
+  \item $\rho_*^{(-)} \in \mathcal{E}(V_0(13))^{-M_0}$ satisfies the identical properties under $A_{-M_0}$ and $U_Z$.
+\end{enumerate}
+In particular, $\mathcal{E}(V_0(13))^{M_0} \neq \emptyset$ and $\mathcal{E}(V_0(13))^{-M_0} \neq \emptyset$, standing in sharp contrast to all $12$ Zauner-inverting anti-unitary involutions of Round~442.
+\end{theorem}
+
+\begin{remark}[Scope of Higher-Rank States and Relaxation Degree]\label{rem:psd}
+The exact witness $\rho_*$ of Theorem~\ref{thm:cyclotomic} is rank-$3$ and indefinite (not positive semidefinite). In this round we make no certified claim regarding the existence or non-existence of higher-rank positive semidefinite equiangular states in $\Herm_1^+(V_0(13))^{\pm M_0}$. Likewise, Theorem~\ref{thm:deg6} establishes rank-$1$ refutation via an explicit degree-$6$ Positivstellensatz certificate without claiming that degree~$6$ is the minimal possible refutation degree.
+\end{remark}
+
+\section{Unconditional Degree-6 Rank-1 WH-SIC Refutation}
+Let $V_0(13)^{M_0} := \{|\psi\rangle \in V_0(13) : A_{M_0} |\psi\rangle = |\psi\rangle\}$, a $5$-dimensional real inner-product space (since $\langle u, v\rangle = \langle A_{M_0} v, A_{M_0} u\rangle = \overline{\langle u, v\rangle} \in \R$). To avoid any gap between a numerical basis $\tilde{B} \in \C^{13\times 5}$ and an exact orthonormal basis $B_{\mathrm{exact}}$ of $V_0(13)^{M_0}$, we use an exact polar-factor enclosure.
+
+\begin{lemma}[Exact Polar-Factor Basis Enclosure]\label{lem:polar}
+Let $\Pi := \frac{1}{2}(I + A_{M_0}) P_{V_0(13)}$ be the exact real-linear orthogonal projector onto $V_0(13)^{M_0}$, and let $\tilde{B} \in \C^{13\times 5}$ satisfy $\|\tilde{B}^\dagger \tilde{B} - I_5\|_F \le \epsilon_1$, $\|U_Z \tilde{B} - \tilde{B}\|_F \le \epsilon_2$, and $\|A_{M_0}(\tilde{B}) - \tilde{B}\|_F = \|U_{F_{M_0}^{\mathrm{unit}}} \operatorname{conj}(\tilde{B}) - \tilde{B}\|_F \le \epsilon_3$ (where $\operatorname{conj}(\tilde{B}) = \overline{\tilde{B}}$ denotes entrywise complex conjugation) with $\delta_\Pi := \epsilon_2 + \frac{1}{2}\epsilon_3$, $\delta_G := \epsilon_1 + 3\delta_\Pi < 1$, and $\|\tilde{B}\|_2 \le 1.1$. Then $W := \Pi \tilde{B}$ has full column rank $5$, $W^\dagger W \in \R^{5\times 5}$ is strictly positive definite, $B_{\mathrm{exact}} := W (W^\dagger W)^{-1/2}$ is an exact orthonormal basis of $V_0(13)^{M_0}$, and
+\[
+  \|B_{\mathrm{exact}} - \tilde{B}\|_F \le \Delta_B := \delta_\Pi + \delta_G.
+\]
+\end{lemma}
+\begin{proof}
+Since $P_{V_0} = \frac{1}{3}(I + U_Z + U_Z^2)$, we have $\|(I - P_{V_0})\tilde{B}\|_F \le \frac{1}{3}(\|(I-U_Z)\tilde{B}\|_F + \|(I+U_Z)(I-U_Z)\tilde{B}\|_F) \le \epsilon_2$. Since $A_{M_0}$ commutes with $P_{V_0}$ and is isometric, $\|W - \tilde{B}\|_F \le \epsilon_2 + \frac{1}{2}\epsilon_3 = \delta_\Pi$. Hence $\|W^\dagger W - I_5\|_F \le \epsilon_1 + (2\|\tilde{B}\|_2 + \delta_\Pi)\delta_\Pi \le \delta_G < 1$. Because $W$ maps into $V_0(13)^{M_0}$, $W^\dagger W$ is real symmetric positive definite, so $(W^\dagger W)^{-1/2} \in \R^{5\times 5}$ preserves $V_0(13)^{M_0}$ and $B_{\mathrm{exact}}$ is an exact orthonormal basis of $V_0(13)^{M_0}$. For every singular value $\sigma_r > 0$ of $W$, $|\sigma_r - 1| \le |\sigma_r^2 - 1|$, giving $\|B_{\mathrm{exact}} - W\|_F \le \|W^\dagger W - I_5\|_F \le \delta_G$ and thus $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le \delta_\Pi + \delta_G$.
+\end{proof}
+
+In coordinates $x \in \R^5$ with $|\psi(x)\rangle = B_{\mathrm{exact}} x$, the WH-SIC condition on the $16$ orbits is given by the homogeneous quartic polynomials
+\[
+  g_k(x) := \bigl|\langle \psi(x) | D_{a_k, b_k} | \psi(x) \rangle\bigr|^2 - \frac{1}{14}\|x\|_2^4,
+\]
+of which $9$ are linearly independent over $\R[x]_4$.
+
+\begin{theorem}[Unconditional Degree-6 Rank-1 Refutation on $V_0(13)^{\pm M_0}$]\label{thm:deg6}
+On the exact real fixed subspaces $V_0(13)^{M_0}$ and $V_0(13)^{-M_0}$, there exist $9$ selected WH orbit representatives $\{(a_k,b_k)\}_{k=1}^9$, $9$ explicit quadratic polynomials $h_k(x) = x^T H_k x$ ($H_k = H_k^T \in \R^{5\times 5}$), and an explicit $35 \times 35$ symmetric matrix $Q$ (indexed by the $35$ degree-$3$ monomials $m_3(x)$ in $5$ variables) such that, certified in pure outward-rounded integer interval arithmetic at scale $S = 10^{40}$ (\texttt{verify\_round444.py}, Checks~4--5):
+\begin{enumerate}
+  \item $\|B_{\mathrm{exact}} - \tilde{B}\|_F \le 53919 \times 10^{-40} < 5.4 \times 10^{-36}$.
+  \item $Q$ is strictly positive definite, certified by pure-integer interval $LDL^T$ factorization with minimum diagonal pivot $d_{\min} \ge 0.9360577833 > 0$.
+  \item The degree-$6$ polynomial remainder
+  \[
+    r(x) := m_3(x)^T Q\, m_3(x) + \sum_{k=1}^9 h_k(x)\, g_k(x) + \|x\|_2^6
+  \]
+  has $\ell_1$ coefficient norm across all $210$ degree-$6$ monomials bounded by $\|r\|_1 \le 1.78 \times 10^{-10} \ll 1$.
+  \item $\sum_{k=1}^9 \|H_k\|_F \le 1763.33428770$.
+\end{enumerate}
+Consequently, for every unit vector $|\psi\rangle \in V_0(13)^{M_0} \cup V_0(13)^{-M_0}$,
+\[
+  \max_{(a,b) \neq (0,0)} \left|\,\bigl|\langle \psi | D_{a,b} | \psi \rangle\bigr|^2 - \frac{1}{14}\,\right| \ge \frac{1 - \|r\|_1}{\sum_{k=1}^9 \|H_k\|_F} \ge \delta_1 := 0.0005671074 > 0.
+\]
+In particular, no rank-$1$ WH-SIC fiducial vector exists in $V_0(13)^{M_0}$ or $V_0(13)^{-M_0}$.
+\end{theorem}
+\begin{proof}
+For any unit vector $x \in S^4 \subset \R^5$, $|x^m| \le 1$ for every degree-$6$ monomial $m$, so $|r(x)| \le \|r\|_1$. Since $Q \succ 0$, $m_3(x)^T Q m_3(x) \ge 0$, whence
+\[
+  1 - \|r\|_1 \le 1 + m_3(x)^T Q m_3(x) - r(x) = -\sum_{k=1}^9 h_k(x)\, g_k(x) \le \left(\sum_{k=1}^9 \|H_k\|_F\right) \max_{1 \le k \le 9} |g_k(x)|,
+\]
+using $|x^T H_k x| \le \|H_k\|_{\mathrm{op}} \le \|H_k\|_F$. Dividing by $\sum_{k=1}^9 \|H_k\|_F$ yields the bound on $V_0(13)^{M_0}$, and Theorem~\ref{thm:conjugacy} transfers the identical bound to $V_0(13)^{-M_0}$.
+\end{proof}
+
+\begin{corollary}[Complete $14/14$ Anti-Unitary Obstruction for Rank-1 WH-SICs in $V_0(13)$]\label{cor:all14}
+Combining Round~442 (commit \texttt{3cf79a1c}, all $12$ Zauner-inverting involutions) with Theorem~\ref{thm:deg6} (both Zauner-commuting involutions $M_0$ and $-M_0$), \emph{none} of the $14$ anti-unitary involutions in $N_{\ESL_2(\F_{13})}(\langle F_Z \rangle)$ stabilizes any rank-$1$ WH-SIC fiducial vector in $V_0(13)$.
+\end{corollary}
+
+\section{Independent Reproducibility and Audit Trail}
+The standalone verifier \texttt{verify\_round444.py} uses only Python~3 standard-library modules (\texttt{hashlib}, \texttt{json}, \texttt{math}, \texttt{sys}, \texttt{itertools}), passes an automated AST audit with \texttt{0} issues (zero floating-point literals, zero \texttt{TrueDiv} \texttt{/} operators, zero external libraries), and passes $3/3$ bit-identical standalone replays (including a standalone copy in \texttt{/tmp}) in $\approx 0.44$\,s per run with digest \texttt{R444\_SHA256 = 6a1b848ba80c7c191306f9501386dfdc20ecf5be3ed3dcba98a8d08474acb5bf}.
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, PhD thesis, Universit\"at Wien (1999); English trans.\ Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

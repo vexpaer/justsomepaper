@@ -366,7 +366,10 @@ private lemma frobNorm_tsum_mat_le {n : Type*} [Fintype n] [DecidableEq n]
           fun s => ∑ w ∈ s, g w i j := by
         funext s; simp [Matrix.sum_apply]
       rw [heq]; exact hentry i j
-    simpa [Matrix.of_apply] using (hcont.tendsto _).comp hsum_ij
+    change Filter.Tendsto
+      ((fun z : ℂ => Complex.normSq z) ∘ fun s : Finset Word3 => (∑ w ∈ s, g w) i j)
+      Filter.atTop (nhds (Complex.normSq (∑' w : Word3, g w i j)))
+    exact (hcont.tendsto _).comp hsum_ij
   have hlim_lhs : Filter.Tendsto
       (fun s : Finset Word3 => frobNorm (∑ w ∈ s, g w))
       Filter.atTop
@@ -403,9 +406,9 @@ theorem wordSeries_frobNorm_zeroSum_vanishing_bound
     (hM0 : ∀ a : α0, ‖lam0 a‖ ≤ M) (hM1' : ∀ b : α1, ‖lam1 b‖ ≤ M) (hM2 : ∀ c : α2, ‖lam2 c‖ ≤ M)
     (hE : ∀ a b : Fin 3, frobNorm (Y a * Y b - Y b * Y a) ≤ E_comm)
     (hEp_nn : 0 ≤ E_proj)
-    (hEp1 : ∀ a b c, frobNorm (P0 a * (Y 1 * P1 b - P1 b * Y 1) * P2 c) ≤ E_proj)
-    (hEp2 : ∀ a b c, frobNorm ((Y 0 * P0 a - P0 a * Y 0) * P1 b * P2 c) ≤ E_proj)
-    (hEp3 : ∀ a b c, frobNorm (P0 a * P1 b * (Y 2 * P2 c - P2 c * Y 2)) ≤ E_proj)
+    (_hEp1 : ∀ a b c, frobNorm (P0 a * (Y 1 * P1 b - P1 b * Y 1) * P2 c) ≤ E_proj)
+    (_hEp2 : ∀ a b c, frobNorm ((Y 0 * P0 a - P0 a * Y 0) * P1 b * P2 c) ≤ E_proj)
+    (_hEp3 : ∀ a b c, frobNorm (P0 a * P1 b * (Y 2 * P2 c - P2 c * Y 2)) ≤ E_proj)
     (hEp1_comm : ∀ a b c, frobNorm ((P0 a * Y 1 - Y 1 * P0 a) * P1 b * P2 c) ≤ E_proj)
     (hEp2_comm : ∀ a b c, frobNorm ((P0 a * P1 b * Y 2 - Y 2 * P0 a * P1 b) * P2 c) ≤ E_proj)
     (hs_min : ∀ a b c, lam0 a + lam1 b + lam2 c ≠ 0 → s_min ≤ ‖lam0 a + lam1 b + lam2 c‖)
@@ -1419,7 +1422,7 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
       simp only [P, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · simp [hQ_orth a a, smul_smul, Complex.ofReal_pow, sq]
+      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, Complex.ofReal_pow, sq]
       · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [h1, hP2]
@@ -1439,7 +1442,7 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
         hQ_herm]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · simp [hQ_orth a a, smul_smul, Complex.ofReal_pow, sq]
+      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, Complex.ofReal_pow, sq]
       · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [hprod, Matrix.trace_sum, Complex.re_sum]
@@ -1551,7 +1554,7 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
     (hCR_ge : (wordPolyCubicNorm M pR / δ) * max (16 * M ^ 2) 5 ≤ C_R)
     (ht_le : t ≤ min κ μ / (2 * C_R))
     (GtK G0K r a c0 Cg C2 : ℝ)
-    (hc0 : 0 < c0) (hCg : 0 ≤ Cg) (hC2 : 0 ≤ C2)
+    (hc0 : 0 < c0) (_hCg : 0 ≤ Cg) (_hC2 : 0 ≤ C2)
     (hr : 0 ≤ r) (ha : 0 ≤ a)
     (hrigid : c0 * a ^ 2 ≤ G0K)
     (hnear : r ≤ (3 / 2 : ℝ) * a)
@@ -1589,15 +1592,15 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
           4 * (c0 / 9) ^ 2 * r ^ 2 - 4 * (c0 / 9) * (Cg * t ^ 3 * Real.sqrt Dsq * r) +
             Cg ^ 2 * t ^ 6 * (Real.sqrt Dsq) ^ 2 := by ring
       rw [hD_sq] at hexp
-      have hpos4 : 0 < 4 * (c0 / 9) := by linarith
+      have hpos4 : 0 < 4 * (c0 / 9) := by linarith only [hc0]
       have hineq : 4 * (c0 / 9) * (Cg * t ^ 3 * Real.sqrt Dsq * r) ≤
           4 * (c0 / 9) * ((c0 / 9) * r ^ 2 + Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9))) := by
         have hcancel : 4 * (c0 / 9) * (Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9))) =
             Cg ^ 2 * t ^ 6 * Dsq := mul_div_cancel₀ _ hpos4.ne'
-        nlinarith
+        nlinarith only [hsq', hexp, hcancel]
       exact le_of_mul_le_mul_left hineq hpos4
     have h2 : Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9)) ≤ (min κ μ / 4) * t ^ 4 * Dsq := by
-      rw [div_le_iff₀ (by linarith : (0 : ℝ) < 4 * (c0 / 9))]
+      rw [div_le_iff₀ (by linarith only [hc0] : (0 : ℝ) < 4 * (c0 / 9))]
       have ht4_nn : 0 ≤ t ^ 4 := by positivity
       have hmul := mul_le_mul_of_nonneg_right ht_small2 (mul_nonneg ht4_nn hD_nn)
       have hmin_nn : 0 ≤ min κ μ := le_min hκ.le hμ.le
@@ -1605,12 +1608,12 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
       have hle4 : (min κ μ / 4) * (c0 / 9) * (t ^ 4 * Dsq) ≤
           (min κ μ / 4) * t ^ 4 * Dsq * (4 * (c0 / 9)) := by
         have hnn : 0 ≤ (min κ μ / 4) * (c0 / 9) * (t ^ 4 * Dsq) := by positivity
-        linarith
-      linarith
-    linarith
+        linarith only [hnn]
+      linarith only [hmul, hpow, hle4]
+    linarith only [h1, h2]
   have hC2r : C2 * t * r ^ 2 ≤ (c0 / 9) * r ^ 2 :=
     mul_le_mul_of_nonneg_right ht_small1 (sq_nonneg r)
-  linarith [hglob, ha_ge, hyoung, hC2r]
+  linarith only [hglob, ha_ge, hyoung, hC2r]
 
 /-- **End-to-End Section 5.3 Nonmember `c' t⁴ / h` Gap from `WordPoly` `eq:center` + `eq:rigid`**:
 wires `section5_3_unconditional_eq_coerce_from_wordPoly` directly into `nonmember_eps_ge_c_t4_div_h`,

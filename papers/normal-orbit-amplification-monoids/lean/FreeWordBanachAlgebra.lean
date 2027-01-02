@@ -27,7 +27,6 @@ private lemma re_trace_conjTranspose_mul_comm {n : Type*} [Fintype n] (A B : Mat
     (Matrix.trace (Bᴴ * A)).re = (Matrix.trace (Aᴴ * B)).re := by
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
     Complex.re_sum]
-  rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [Complex.mul_re]
   ring
@@ -58,7 +57,7 @@ theorem frobNorm_add_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
       mul_nonneg (frobNorm_nonneg A) (frobNorm_nonneg B)
     by_cases hpos : (Matrix.trace (Aᴴ * B)).re ≤ 0
     · linarith
-    · push_neg at hpos
+    · push Not at hpos
       nlinarith
   have hsq_le : frobNormSq (A + B) ≤ (frobNorm A + frobNorm B) ^ 2 := by
     rw [frobNormSq_add_expand]
@@ -142,7 +141,10 @@ theorem frobNorm_evalWord_mul_le {n : Type*} [Fintype n] [DecidableEq n]
         simp only [evalWord, List.length_cons, pow_succ', Matrix.mul_assoc]
         have h1 := hB.mul_left_le i (evalWord Y t * S)
         have h2 := mul_le_mul_of_nonneg_left ih (sq_nonneg M)
-        exact le_trans h1 (by linarith)
+        calc frobNormSq (Y i * (evalWord Y t * S))
+            ≤ M ^ 2 * frobNormSq (evalWord Y t * S) := h1
+          _ ≤ M ^ 2 * ((M ^ 2) ^ t.length * frobNormSq S) := h2
+          _ = M ^ 2 * (M ^ 2) ^ t.length * frobNormSq S := by ring
   have hrew : (M ^ 2) ^ w.length * frobNormSq S = (M ^ w.length * frobNorm S) ^ 2 := by
     rw [mul_pow, frobNorm_sq, ← pow_mul, ← pow_mul, mul_comm 2 w.length]
   rw [hrew] at hsq
@@ -163,8 +165,11 @@ theorem frobNorm_mul_evalWord_le {n : Type*} [Fintype n] [DecidableEq n]
         simp only [evalWord, List.length_cons, pow_succ']
         rw [← Matrix.mul_assoc]
         have h1 := ih (S * Y i)
-        have h2 := mul_le_mul_of_nonneg_left (hB.mul_right_le i S) (pow_nonneg (sq_nonneg M) _)
-        linarith
+        have h2 := mul_le_mul_of_nonneg_left (hB.mul_right_le i S) (pow_nonneg (sq_nonneg M) t.length)
+        calc frobNormSq (S * Y i * evalWord Y t)
+            ≤ (M ^ 2) ^ t.length * frobNormSq (S * Y i) := h1
+          _ ≤ (M ^ 2) ^ t.length * (M ^ 2 * frobNormSq S) := h2
+          _ = M ^ 2 * (M ^ 2) ^ t.length * frobNormSq S := by ring
   have hrew : (M ^ 2) ^ w.length * frobNormSq S = (M ^ w.length * frobNorm S) ^ 2 := by
     rw [mul_pow, frobNorm_sq, ← pow_mul, ← pow_mul, mul_comm 2 w.length]
   rw [hrew] at hsq
@@ -378,7 +383,7 @@ theorem wordWeightNorm_adjoint (R : ℝ) (p : WordPoly) :
 
 /-- Banach-algebra submultiplicativity (here exact multiplicativity on term lists)
 of the weighted free-word norm for `R ≥ 0`: `‖p * q‖_R = ‖p‖_R · ‖q‖_R` (Section 2). -/
-theorem wordWeightNorm_mul_le {R : ℝ} (hR : 0 ≤ R) (p q : WordPoly) :
+theorem wordWeightNorm_mul_le {R : ℝ} (_hR : 0 ≤ R) (p q : WordPoly) :
     wordWeightNorm R (mulPoly p q) ≤ wordWeightNorm R p * wordWeightNorm R q := by
   have hsingle : ∀ (c : ℂ) (u : Word3) (q : WordPoly),
       wordWeightNorm R (q.map fun dv => (c * dv.1, u ++ dv.2)) =

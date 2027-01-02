@@ -1,0 +1,15 @@
+=== Round 449 Standalone Replay & AST Audit Log ===
+AST_AUDIT_ISSUES: 0 (zero float literals, zero TrueDiv, zero external libraries)
+REPLAY_1_TIME_SEC: 1.918
+REPLAY_2_TIME_SEC: 1.929
+REPLAY_3_TMP_STANDALONE_TIME_SEC: 1.929
+BIT_IDENTICAL_3_OF_3: TRUE
+STDOUT_SHA256: f057d2f1b688e2de22c233d4614b6ad968f840f7af127a740f1a6ecd8d366cdc
+
+--- Verifier Output ---
+[PASS 1] Exact Z[zeta_p] Kloosterman identity verified for all 3044 bulk displacements across p in {5..31}.
+[PASS 2] Quartic positivity certified on [0, 2.01] (min_box>=0.000307, g(2.01)>=0.001934); monotone all-primes closure at p=1283: E_mon>=0.118156 > R_mon<=0.118088 (margin>=0.000069) => ALL ODD PRIMES p >= 1283 OBSTRUCTED.
+[PASS 3] All 156 intermediate primes p in {211,233} U [251,1279] certified via direct pure-integer Kloosterman L^2 bound E(p) > 2*delta_p (tightest margin at p=271: >=0.004610).
+[PASS 4] All 45 small/medium primes p in [13, 241] \ {19, 211, 233} certified via S=10^40 pure-integer LDL^T (min d_min(A)>=6.9341, min d_min(B)>=6.5689, min excl L<=1.8083 > sqrt(3)).
+[PASS 5] Complete gap-free partition verified: 45 (Regime C) + 156 (Regime B) = 201 exact match to all odd primes in [13, 1279] \ {19}, plus Regime A (all p >= 1283).
+[CERTIFIED] R449_SHA256=c651b0d702a8293b3cafcf4de4c02cc348c881cefc15244f1bcb7ef13bc82b59

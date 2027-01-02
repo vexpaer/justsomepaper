@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[expansion=false]{microtype}
+
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\NQR}{\mathrm{NQR}}
+\newcommand{\Kl}{\mathrm{Kl}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\diag}{\mathrm{diag}}
+
+\title{\textbf{Complete All-Primes Unconditional Arbitrary-Rank PSD and Complex Rank-1 WH-SIC Obstruction on the Maximal Quadratic-Residue Subspace $W_p = (\C^p)^{\QR_p}$ for Every Odd Prime $p \ge 13$, $p \neq 19$}\\[4pt]
+\large (Round 449, audited revision --- Status: Unformalized; Pure-Integer Certified, Zero Finite Gap)}
+
+\author{Ximing Wang\thanks{South China University of Technology. Formalization status: \textbf{Unformalized} (no Lean~4 proof; no CI badge claimed). AI-assisted research disclosure: AI tools assisted with proof structuring, pure-integer interval verification scripts, and manuscript preparation; all mathematical arguments and deterministic pure-integer verification outputs were audited for soundness and reproducibility.}}
+
+\date{January 2, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p$ be an odd prime and let $W_p = (\C^p)^{\QR_p}$ denote the full $3$-dimensional complex subspace of $\C^p$ fixed pointwise by the maximal quadratic-residue diagonal subgroup $\QR_p \le \F_p^\times$ of the Weyl--Heisenberg (WH) Clifford group. We prove a \emph{complete, gap-free} unconditional obstruction across all odd primes $p \ge 13$ with $p \neq 19$ (covering all four residue classes modulo $12$; in particular, every $p \equiv 1 \pmod 6$ with $p \ge 13$, $p \neq 19$, where $W_p = V_0(p)^{\QR_p}$ is the maximal odd-order split-torus Zauner subspace): $W_p$ contains \emph{no} positive semidefinite (PSD) WH-equiangular state $\rho \in \mathcal{D}(W_p)$ of \emph{any} rank ($1$, $2$, or $3$), and hence \emph{no} complex rank-$1$ WH-SIC fiducial vector $|\psi\rangle \in W_p$. No anti-unitary, reality, parity, or rank-$1$ restriction is assumed.
+
+Our proof partitions all odd primes $p \ge 13$, $p \neq 19$ into three exhaustive regimes:
+\begin{enumerate}
+    \item \textbf{Regime A (Purely Analytic Infinite Family, all odd primes $p \ge 1283$)}: Uniform $3\times 3$ axis/$U_{\mathrm{DFT}}$ localization forces any PSD WH-equiangular state $\rho \in \mathcal{D}(W_p)$ into an $O(p^{-1/4})$ Frobenius neighborhood of the Legendre state $|e_-\rangle$; the purity identity and concavity in the common overlap extend the direct $L^2$ Kloosterman obstruction criterion $\mathcal{E}(p) \le 2\delta_p$. Bounding $(u-1)^2$ from below by an explicit rational quartic $P(u) = \frac{1}{4} - \frac{428}{1000}u^2 + \frac{153}{1000}u^4$ on $[0, 2.01]$ and invoking the exact second moment, Sali\'e's fourth moment, and the Katz--Deligne / Fu--Wan rank-$2$ cohomological bound $|M(4,\chi)_p| \le 2p^{5/2}$ gives a strictly monotone contradiction for every odd prime $p \ge 1283$ (margin $\ge 0.000069$ at $p=1283$).
+    \item \textbf{Regime B (Direct Pure-Integer Kloosterman $L^2$ Certification, all $156$ primes $p \in \{211, 233\} \cup [251, 1279]$)}: Outward-rounded pure-integer interval arithmetic certifies $\mathcal{E}(p) > 2\delta_p$ directly for all $156$ primes, with tightest margin $\ge 0.004610$ at $p = 271$.
+    \item \textbf{Regime C (Pure-Integer $9\times 9$ $LDL^T$ Certificates, all $45$ primes $p \in [13, 241] \setminus \{19, 211, 233\}$)}: Outward-rounded pure-integer $LDL^T$ factorization at scale $S = 10^{40}$ certifies strictly positive definite quadratic witnesses $A_p, B_p \succ 0$ on $\Herm(W_p) \cong \R^9$ for all $45$ primes, excluding all PSD WH-equiangular states and all Hermitian WH-equiangular operators up to equiangularity thresholds $L \le 1.8083\text{--}2.1071$ strictly exceeding the canonical benchmark $\sqrt{3}$.
+\end{enumerate}
+This result strictly rules out WH-SIC existence inside the specific $3$-dimensional maximal quadratic-residue subspace $W_p$ for all $p \ge 13$, $p \neq 19$ (contrasting with $p \in \{7, 19\}$, where the classical rank-$1$ WH-SIC orbits \texttt{7a} and \texttt{19e} lie in $W_p$, while $p \in \{5, 11\}$ remain open for higher-rank PSD states); it does \emph{not} resolve Zauner's general WH-SIC existence conjecture in $\C^p$. All computational verifications are zero-float, zero-division-operator, standard-library-only, AST-audited ($0$ issues), and $3/3$ bit-identical in under $2$ seconds (\texttt{R449\_SHA256 = c651b0d702a8293b3cafcf4de4c02cc348c881cefc15244f1bcb7ef13bc82b59}).
+\end{abstract}
+
+\section{Introduction and Scope}
+Zauner's conjecture~\cite{Zauner1999} asserts that every finite-dimensional complex Hilbert space $\C^d$ admits a Weyl--Heisenberg covariant symmetric informationally complete positive operator-valued measure (WH-SIC): a unit vector $|\psi\rangle \in \C^d$ whose orbit under the Weyl--Heisenberg displacement operators $D_{a,b}$ satisfies $|\langle \psi | D_{a,b} | \psi \rangle|^2 = \frac{1}{d+1}$ for all $(a,b) \in (\Z/d\Z)^2 \setminus \{(0,0)\}$. In prime dimension $d = p \ge 5$, foundational structural work by Zauner~\cite{Zauner1999}, Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, and Appleby--Flammia--Kopp (AFK)~\cite{AFK2025} established that known fiducials lie in eigenspaces of order-$3$ Clifford symmetries, with special low-dimensional families (such as \texttt{7a} in $d=7$ and \texttt{19e} in $d=19$) exhibiting additional maximal quadratic-residue split-torus invariance $\QR_p \le \F_p^\times$.
+
+In our preceding series (merged baselines \texttt{81f03d47}--\texttt{b0491ed3}, together with the unmerged audit packages Rounds 444--448), we developed exact algebraic and pure-integer interval methods to obstruct WH-equiangular states on Clifford-invariant subspaces. In particular, Round 447 eliminated arbitrary-rank PSD and complex rank-$1$ WH-SICs on $W_p$ for $p \in \{31, 43, 67, 79\}$, and Round 448 established the first infinite-family analytic obstruction on $W_p$ for all odd primes $p \ge 1597$ alongside small-prime certificates for $p \in \{13, 17, 23, 29, 37, 41\}$, leaving a finite intermediate gap $47 \le p \le 1583$ ($p \notin \{67, 79\}$).
+
+\paragraph{Contribution of Round 449.}
+We completely close that finite gap and deliver a self-contained, gap-free classification for \emph{every} odd prime $p \ge 13$ with $p \neq 19$. Two key improvements make this possible:
+\begin{itemize}
+    \item Replacing the $L^\infty$-inflated variance bound of Round 448 by the direct $L^2$ Kloosterman criterion $\mathcal{E}(p) \le 2\delta_p$ (Lemma~\ref{lem:L2}) combined with an explicit rational quartic lower bound $P(u) \le (u-1)^2$ on $[0, 2.01]$ lowers the purely analytic, strictly monotone infinite-family threshold from $p \ge 1597$ to $p \ge 1283$ (Theorem~\ref{thm:main}, Regime~A).
+    \item The same criterion $\mathcal{E}(p) > 2\delta_p$ directly certifies all $156$ intermediate primes $p \in \{211, 233\} \cup [251, 1279]$ via deterministic pure-integer Kloosterman evaluation (Regime~B), while sparse $9\times 9$ $LDL^T$ certificates close all $45$ small/medium primes $p \in [13, 241] \setminus \{19, 211, 233\}$ (Regime~C).
+\end{itemize}
+We emphasize clearly what this paper does \emph{not} prove: it is a subspace-level structural obstruction on the $3$-dimensional maximal quadratic-residue subspace $W_p = (\C^p)^{\QR_p}$, and does not resolve Zauner's general WH-SIC existence conjecture in $\C^p$.
+
+\section{Preliminaries and Main Theorem}
+For an odd prime $p$, let $\omega = e^{2\pi i/p}$ and let $D_{a,b} = \omega^{2^{-1}ab} X^a Z^b$ ($a,b \in \F_p$) be the Weyl--Heisenberg displacement operators on $\C^p$, where $2^{-1} = \frac{p+1}{2} \in \F_p$, $X|k\rangle = |k+1\rangle$, and $Z|k\rangle = \omega^k|k\rangle$. Let $\QR_p = \{x^2 : x \in \F_p^\times\}$ denote the subgroup of quadratic residues of order $m = (p-1)/2$, and let $\NQR_p = \F_p^\times \setminus \QR_p$. The diagonal permutation action $|k\rangle \mapsto |c k\rangle$ ($c \in \QR_p$) fixes the $3$-dimensional complex subspace
+\[
+W_p := (\C^p)^{\QR_p} = \mathrm{span}_{\C}\{|0\rangle, |+\rangle, |e_-\rangle\},
+\]
+where the orthonormal basis vectors are
+\[
+|0\rangle, \qquad
+|+\rangle := \frac{1}{\sqrt{p-1}}\sum_{x \in \F_p^\times} |x\rangle, \qquad
+|e_-\rangle := \frac{1}{\sqrt{p-1}}\sum_{x \in \F_p^\times} \chi(x)\,|x\rangle,
+\]
+with $\chi(x) = \left(\frac{x}{p}\right)$ the Legendre symbol. Equivalently, $W_p$ has the indicator orthonormal basis $\mathcal{B}_p = \{|0\rangle, |u_1\rangle, |u_2\rangle\}$ with $|u_1\rangle = m^{-1/2}\sum_{x \in \QR_p}|x\rangle$ and $|u_2\rangle = m^{-1/2}\sum_{x \in \NQR_p}|x\rangle$. When $p \equiv 1 \pmod 6$, $3 \mid (p-1)/2$, so $W_p = V_0(p)^{\QR_p}$ is a subspace of the Zauner eigenspace $V_0(p)$ (cf.~\cite{Appleby2005,ABDF2017}).
+
+We call a density operator $\rho \in \mathcal{D}(W_p)$ (i.e., $\rho = \rho^\dagger \succeq 0$, $\Tr(\rho) = 1$, supported on $W_p$) a \emph{PSD WH-equiangular state} if
+\begin{equation}\label{eq:whequi}
+|\Tr(\rho D_{a,b})|^2 = \gamma \qquad \text{for all } (a,b) \in \F_p^2 \setminus \{(0,0)\}.
+\end{equation}
+Here $\gamma\ge0$ is independent of the nonzero displacement. For any unit-trace Hermitian equiangular operator $H$, Parseval yields $\Tr(H^2)=(1+(p^2-1)\gamma)/p$; define $L(H)=\sqrt{3(p+1)\gamma}$, not its Frobenius norm. For PSD states $\gamma\le1/(p+1)$, with equality exactly for rank one. In particular, every rank-$1$ WH-SIC fiducial $|\psi\rangle \in W_p$ defines a PSD WH-equiangular state $\rho = |\psi\rangle\langle\psi| \in \mathcal{D}(W_p)$.
+
+\begin{theorem}[Complete Gap-Free All-Primes Obstruction on $W_p$]\label{thm:main}
+For every odd prime $p \ge 13$ with $p \neq 19$, the full $3$-dimensional complex maximal quadratic-residue subspace $W_p = (\C^p)^{\QR_p}$ contains:
+\begin{enumerate}
+    \item no PSD WH-equiangular state $\rho \in \mathcal{D}(W_p)$ of any rank ($1$, $2$, or $3$), and
+    \item no complex rank-$1$ WH-SIC fiducial vector $|\psi\rangle \in W_p$.
+\end{enumerate}
+Furthermore, for every $p \in [13, 241] \setminus \{19, 211, 233\}$, the pure-integer $LDL^T$ certificates of Section~\ref{sec:regC} also exclude all Hermitian WH-equiangular operators $H \in \Herm(W_p)$ with $\Tr(H)=1$ and equiangularity ratio $L(H) \le L_p$, where $L_p \in [1.8083, 2.1071]$ strictly exceeds the canonical benchmark $\sqrt{3} \approx 1.7321$.
+\end{theorem}
+
+\begin{remark}[Low-Prime Boundary Behavior]
+The exceptional primes $p \in \{3, 5, 7, 11, 19\}$ in Theorem~\ref{thm:main} are sharp with respect to known WH-SIC orbits: for $p = 3$, $\QR_3 = \{1\}$ is trivial and $W_3 = \C^3$ contains the standard $3$-dimensional WH-SICs; for $p \in \{7, 19\}$, the classical rank-$1$ WH-SIC orbits \texttt{7a} and \texttt{19e}~\cite{ScottGrassl2010} lie in $W_p$. For $p \in \{5, 11\}$, the $9\times 9$ quadratic SDP certificates of Regime~C do not resolve higher-rank PSD WH-equiangular states in $W_5$ and $W_{11}$; we make no claim about their existence.
+\end{remark}
+
+\section{Localization and the Direct $L^2$ Criterion}
+We first establish the uniform localization bound and direct $L^2$ criterion that govern both Regimes~A and~B.
+
+\begin{lemma}[Uniform $3\times 3$ Localization on $W_p$]\label{lem:loc}
+Let $p \ge 5$ be any odd prime and let $\rho \in \mathcal{D}(W_p)$ satisfy~\eqref{eq:whequi}. Define
+\[
+\alpha_p := \frac{1}{p} + \frac{p-1}{p\sqrt{p+1}}, \qquad
+\delta_p := \alpha_p \left(1 + \frac{(\sqrt{p}+1)^2}{p-1}\right).
+\]
+Then $\langle e_- | \rho | e_- \rangle \ge 1 - \delta_p$, and the traceless Hermitian perturbation $\Delta := \rho - |e_-\rangle\langle e_-|$ satisfies
+\begin{equation}\label{eq:deltaF}
+\|\Delta\|_F^2 \le 2\delta_p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $x_0 = \langle 0|\rho|0\rangle$, $x_+ = \langle +|\rho|+\rangle$, and $x_- = \langle e_-|\rho|e_-\rangle$, so $x_0, x_+, x_- \ge 0$ and $x_0 + x_+ + x_- = 1$. Since $\sum_{b=1}^{p-1} D_{0,b} = p|0\rangle\langle 0| - I_p$, taking the trace against $\rho$ and applying the triangle inequality to~\eqref{eq:whequi} gives
+\[
+\left|\frac{p x_0 - 1}{p-1}\right| = \left|\frac{1}{p-1}\sum_{b=1}^{p-1} \Tr(\rho D_{0,b})\right| \le \frac{1}{\sqrt{p+1}} \implies x_0 \le \alpha_p.
+\]
+Similarly, $\sum_{a=1}^{p-1} D_{a,0} = p|\psi_0\rangle\langle\psi_0| - I_p$ where $|\psi_0\rangle = p^{-1/2}\sum_{k=0}^{p-1}|k\rangle = p^{-1/2}|0\rangle + \sqrt{(p-1)/p}\,|+\rangle \in W_p$, which yields $\langle \psi_0 | \rho | \psi_0 \rangle \le \alpha_p$. Expanding $\langle \psi_0|\rho|\psi_0\rangle$ in $\{|0\rangle, |+\rangle\}$ and using $|\mathrm{Re}\langle 0|\rho|+\rangle| \le \sqrt{x_0 x_+}$ (from $\rho \succeq 0$) gives
+\[
+\alpha_p \ge \langle \psi_0|\rho|\psi_0\rangle \ge \frac{1}{p}x_0 + \frac{p-1}{p}x_+ - \frac{2\sqrt{p-1}}{p}\sqrt{x_0 x_+} = \left(\sqrt{\frac{p-1}{p}}\sqrt{x_+} - \frac{1}{\sqrt{p}}\sqrt{x_0}\right)^2.
+\]
+Taking square roots yields $\sqrt{x_+} \le \frac{\sqrt{p\,\alpha_p} + \sqrt{x_0}}{\sqrt{p-1}} \le \frac{\sqrt{p}+1}{\sqrt{p-1}}\sqrt{\alpha_p}$, whence $x_+ \le \frac{(\sqrt{p}+1)^2}{p-1}\alpha_p$. Thus $1 - x_- = x_0 + x_+ \le \delta_p$. Finally, since $\rho \succeq 0$ and $\Tr(\rho) = 1$ imply $\Tr(\rho^2) \le 1$, we obtain $\|\Delta\|_F^2 = \Tr(\rho^2) - 2x_- + 1 \le 2(1 - x_-) \le 2\delta_p$.
+\end{proof}
+
+\begin{lemma}[Exact Kloosterman Identity and Direct $L^2$ Criterion]\label{lem:L2}
+For any odd prime $p$ and all bulk displacements $(a,b) \in (\F_p^\times)^2$,
+\begin{equation}\label{eq:kl_id}
+w_{a,b} := \langle e_- | D_{a,b} | e_- \rangle = \frac{1}{p-1}\,\Kl_p(4^{-1}ab,\, 4^{-1}ab),
+\end{equation}
+where $\Kl_p(t,t) := \sum_{u \in \F_p^\times} \omega^{t(u + u^{-1})} \in \R$. Define
+\begin{equation}\label{eq:Ep}
+\mathcal{E}(p) := \frac{p-1}{p}\sum_{t=1}^{p-1}\left(\frac{|\Kl_p(t,t)|}{p-1} - \frac{1}{\sqrt{p+1}}\right)^2.
+\end{equation}
+If $p\ge211$ and $\rho \in \mathcal{D}(W_p)$ satisfies~\eqref{eq:whequi}, then necessarily
+\begin{equation}\label{eq:L2_crit}
+\mathcal{E}(p) \le 2\delta_p.
+\end{equation}
+Consequently, for $p\ge211$, whenever $\mathcal{E}(p) > 2\delta_p$, $W_p$ contains no PSD WH-equiangular state of any rank.
+\end{lemma}
+
+\begin{proof}
+For $a,b \in \F_p^\times$, substituting $k = 2^{-1}a(v - 1)$ ($v \in \F_p \setminus \{\pm 1\}$) into $(p-1)\langle e_-|D_{a,b}|e_-\rangle = \sum_{k \neq 0,-a} \chi(k+a)\chi(k)\,\omega^{2^{-1}ab + bk}$ gives $\sum_{v \neq \pm 1} \chi(v^2 - 1)\,\omega^{2^{-1}ab v}$. Parametrizing the smooth conic $v^2 - 1 = y^2$ via $v = 2^{-1}(u + u^{-1})$ ($u \in \F_p^\times$) shows that for every $v \in \F_p$, $1 + \chi(v^2 - 1) = \#\{u \in \F_p^\times : 2^{-1}(u + u^{-1}) = v\}$. Since $\sum_{v \in \F_p} \omega^{2^{-1}ab v} = 0$, we obtain
+\[
+(p-1)\langle e_-|D_{a,b}|e_-\rangle = \sum_{v \in \F_p}(1 + \chi(v^2 - 1))\,\omega^{2^{-1}ab v} = \sum_{u \in \F_p^\times} \omega^{4^{-1}ab(u + u^{-1})} = \Kl_p(4^{-1}ab, 4^{-1}ab).
+\]
+(This identity is also independently checked in exact $\Z[\zeta_p]$ for all $3044$ bulk pairs across $p \in \{5,\dots,31\}$ in Check~1 of \texttt{verify\_round449.py}.)
+
+Now suppose $p\ge211$ and $\rho \in \mathcal{D}(W_p)$ satisfies~\eqref{eq:whequi} with common squared overlap $\gamma$. Put $r=\sqrt{(p+1)\gamma}\in[0,1]$, $B=(p-1)/p$, and
+\[
+ E_p(r)=\frac{p-1}{p}\sum_{t=1}^{p-1}\left(\frac{|\Kl_p(t,t)|}{p-1}-\frac{r}{\sqrt{p+1}}\right)^2 .
+\]
+The reverse triangle inequality and Weyl--Heisenberg Parseval identity give
+\[
+ E_p(r)\le\|\Delta\|_F^2
+ =\Tr(\rho^2)+1-2x_-\le2\delta_p-B(1-r^2).
+\]
+Indeed, $\Tr(\rho^2)=(1+(p^2-1)\gamma)/p=1-B(1-r^2)$. Thus the quadratic
+$F_p(r)=E_p(r)-2\delta_p+B(1-r^2)$ must be nonpositive.
+Its coefficient of $r^2$ is $(p-1)^2/(p(p+1))-B=-2(p-1)/(p(p+1))<0$, so $F_p$ is concave. At $r=0$, $F_p(0)\ge B-2\delta_p>0$: for $p\ge211>14^2$, $\alpha_p<15/196$ and the multiplier in $\delta_p$ is less than $28/13$, giving $2\delta_p<840/2548<210/211\le B$. Hence if $F_p(1)=\mathcal E(p)-2\delta_p>0$, concavity gives $F_p(r)>0$ for all $r\in[0,1]$, a contradiction. Every hypothetical PSD equiangular state must therefore satisfy~\eqref{eq:L2_crit}, including mixed states. This purity-refined bridge fixes the rank restriction of the benchmark-only criterion.
+\end{proof}
+
+\section{Regime A: Purely Analytic Infinite Family ($p \ge 1283$)}
+Let $u_t := \frac{\sqrt{p+1}}{p-1}|\Kl_p(t,t)|$ for $t \in \F_p^\times$, so that $\mathcal{E}(p) = \frac{p-1}{p(p+1)}\sum_{t=1}^{p-1}(u_t - 1)^2$. By Weil's bound~\cite{Weil1948}, $|\Kl_p(t,t)| \le 2\sqrt{p}$, so $0 \le u_t \le M_p := \frac{2\sqrt{p(p+1)}}{p-1}$. Since $M_p$ is strictly decreasing for $p \ge 5$ and $M_{307}^2 = \frac{4\cdot 307\cdot 308}{306^2} < \left(\frac{201}{100}\right)^2$, we have $u_t \in [0, 2.01]$ for every odd prime $p \ge 307$.
+
+\begin{lemma}[Elementary Quartic Lower Bound on {$[0, 2.01]$}]\label{lem:quartic}
+Let $a = \frac{250}{1000}$, $b = -\frac{428}{1000}$, and $c = \frac{153}{1000}$. Then for all $u \in [0, 2.01]$,
+\begin{equation}\label{eq:quartic}
+(u - 1)^2 \ge P(u) := a + b u^2 + c u^4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $g(u) := (u-1)^2 - P(u) = \frac{3}{4} - 2u + \frac{1428}{1000}u^2 - \frac{153}{1000}u^4$. Its second derivative $g''(u) = \frac{2856 - 1836 u^2}{1000}$ is strictly decreasing on $[0,\infty)$ with unique positive root $u_{\mathrm{inf}} = \sqrt{14/9} \in (1.24, 1.25)$. Thus $g$ is strictly convex on $[0, u_{\mathrm{inf}}]$ and strictly concave on $[u_{\mathrm{inf}}, 2.01]$.
+On $[u_{\mathrm{inf}}, 2.01]$, concavity gives $\min g = \min\{g(u_{\mathrm{inf}}), g(2.01)\}$; outward-rounded integer intervals at $S = 10^{40}$ (Check~2 of \texttt{verify\_round449.py}) certify $g(u_{\mathrm{inf}}) > 0$ and $g(2.01) \ge 0.001934 > 0$.
+On $[0, u_{\mathrm{inf}}]$, strict convexity implies $g'$ is strictly increasing; Check~2 certifies $g'(0.817) < 0 < g'(0.818)$, so the unique minimizer $u_*$ lies in $[0.817, 0.818]$, where interval evaluation certifies $g([0.817, 0.818]) \ge 0.000307 > 0$.
+\end{proof}
+
+\begin{proposition}[Analytic Closure for All Odd Primes $p \ge 1283$]\label{prop:regA}
+For every odd prime $p \ge 1283$, $\mathcal{E}(p) > 2\delta_p$, and hence $W_p$ contains no PSD WH-equiangular state of any rank.
+\end{proposition}
+
+\begin{proof}
+For every odd prime $p\ge5$, write $K(x)=\Kl_p(x,1)$. Since $\Kl_p(t,t)=K(t^2)$,
+\[
+\sum_{t\ne0}\Kl_p(t,t)^2=p^2-2p-1,
+\qquad \sum_{x\ne0}K(x)^2=p^2-p-1.
+\]
+For the first identity let $N(s)=1+\chi(s^2-4)$ count the preimages of $u+u^{-1}=s$. Then $\sum_s N(s)=p-1$, $\sum_s N(s)^2=2p-4$ (two singletons and all other nonzero counts equal to two), and additive Fourier orthogonality gives $p(2p-4)-(p-1)^2$. For the second identity, sum over all $x$ and expand the square; the orthogonality condition forces the two nonzero summation variables to be negatives of one another, giving $p(p-1)$ before subtracting $K(0)^2=1$. In particular $\sum_x\chi(x)K(x)^2=-p$.
+Sali\'e's exact fourth moment is $\sum_{x\ne0}K(x)^4=2p^3-3p^2-3p-1$~\cite{Salie1931}. Define
+\[
+ M(4,\chi)_p=\sum_{x\ne0}\chi(x)(K(x)^4-3pK(x)^2+p^2)
+ =\sum_{x\ne0}\chi(x)K(x)^4+3p^2 .
+\]
+The Katz--Deligne / Fu--Wan cohomological estimate is $|M(4,\chi)_p|\le2p^{5/2}$~\cite{Deligne1980,Katz1988,FuWan2005}: the quadratic Kummer twist of $\mathrm{Sym}^4\Kl_2$ is geometrically irreducible, tame at zero, and has Swan conductor two at infinity (four slope-$1/2$ characters and one tame character after descent from the quadratic cover). The compactly supported degree-one cohomology hence has dimension two by Grothendieck--Ogg--Shafarevich, the other compactly supported cohomology vanishes, and its Frobenius eigenvalues have weight at most five. This is the same cohomological argument as Round 448. Consequently
+\[
+\sum_{t\ne0}\Kl_p(t,t)^4=\sum_{x\ne0}(1+\chi(x))K(x)^4
+\ge2p^3-2p^{5/2}-6p^2-3p-1.
+\]
+The following lower estimate uses the slightly weaker upper bound $p^2-p-1$ on the second moment because $b<0$, so all previously certified numerical bounds remain valid.
+
+Applying Lemma~\ref{lem:quartic} to $u_t \in [0, 2.01]$ ($p \ge 307$) and summing over $t \in \F_p^\times$:
+\[
+\mathcal{E}(p) \ge \frac{(p-1)^2}{p(p+1)}\,a + \frac{p^2-p-1}{p(p-1)}\,b + \frac{p+1}{p(p-1)^3}\,c\left(2p^3 - 2p^{5/2} - 6p^2 - 3p - 1\right).
+\]
+Using $a > 0$ with $\frac{(p-1)^2}{p(p+1)} > 1 - \frac{3}{p}$, $b < 0$ with $\frac{p^2-p-1}{p(p-1)} < 1$, and $c > 0$ with $\frac{p+1}{p(p-1)^3} > \frac{1}{p^3}$ (valid for $p\ge307$, where the fourth-moment lower bound is positive), we obtain $\mathcal{E}(p) > \mathcal{E}_{\mathrm{mon}}(p)$, where
+\[
+\mathcal{E}_{\mathrm{mon}}(p) := a\!\left(1 - \frac{3}{p}\right) + b + c\!\left(2 - \frac{2}{\sqrt{p}} - \frac{6}{p} - \frac{3}{p^2} - \frac{1}{p^3}\right)
+\]
+is strictly increasing for all $p \ge 10$. Meanwhile, $\alpha_p < \frac{1}{\sqrt{p}} + \frac{1}{p}$ and $1 + \frac{(\sqrt{p}+1)^2}{p-1} = 2 + \frac{2}{\sqrt{p}-1}$ are both strictly decreasing for $p \ge 5$, so
+\[
+2\delta_p < R_{\mathrm{mon}}(p) := 2\left(2 + \frac{2}{\sqrt{p}-1}\right)\left(\frac{1}{\sqrt{p}} + \frac{1}{p}\right)
+\]
+is strictly decreasing for $p \ge 5$. At $p = 1283$, Check~2 of \texttt{verify\_round449.py} certifies in pure integer intervals ($S = 10^{40}$) that
+\[
+\mathcal{E}_{\mathrm{mon}}(1283) \ge 0.118156 > 0.118088 \ge R_{\mathrm{mon}}(1283),
+\]
+with strict positive margin $\ge 0.000069$. By monotonicity, $\mathcal{E}(p) > 2\delta_p$ for every odd prime $p \ge 1283$.
+\end{proof}
+
+\section{Regime B: Direct Pure-Integer Kloosterman Certification ($156$ Primes)}
+For every prime $p \in \{211, 233\} \cup [251, 1279]$ ($156$ primes in total), we certify Lemma~\ref{lem:L2}'s inequality $\mathcal{E}(p) > 2\delta_p$ directly in pure integer outward-rounded arithmetic at scale $S_K = 10^{18}$ (Check~3 of \texttt{verify\_round449.py}):
+\begin{enumerate}
+    \item Compute a certified midpoint cosine table $C_{\mathrm{mid}}[k]$ for $\cos(2\pi k/p)$ ($0 \le k \le p-1$) via alternating Taylor series on $[0,\pi/2]$ together with a rigorous uniform error bound $\varepsilon_C$ such that $|C_{\mathrm{mid}}[k]/S_K - \cos(2\pi k/p)| \le \varepsilon_C / S_K$.
+    \item Using the exact involution $x \mapsto -x$ and pairing $x \leftrightarrow x^{-1}$ on $\F_p^\times$, fold $s = (x + x^{-1}) \bmod p$ to $\min(s, p-s)$ with exact integer multiplicities summing to $p-1$, and evaluate $\Kl_p(t,t)$ for $1 \le t \le (p-1)/2$ with certified uniform error bound $(p-1)\varepsilon_C$.
+    \item Compute a strictly floor-rounded lower bound $\mathcal{E}_{\mathrm{lo}}(p)$ on $\mathcal{E}(p)$ and a strictly ceiling-rounded upper bound $(2\delta_p)_{\mathrm{hi}}$ on $2\delta_p$, and verify $\mathcal{E}_{\mathrm{lo}}(p) > (2\delta_p)_{\mathrm{hi}}$ for all $156$ primes.
+\end{enumerate}
+Every single one of the $156$ primes passes with substantial margin; the tightest certified margin across the entire regime occurs at $p = 271$, where $\mathcal{E}(271) - 2\delta_{271} \ge 0.004610 > 0$.
+
+\section{Regime C: Pure-Integer $9\times 9$ $LDL^T$ Certificates ($45$ Primes)}\label{sec:regC}
+For the remaining $45$ primes $p \in [13, 241] \setminus \{19, 211, 233\}$, we represent $\Herm(W_p) \cong \R^9$ in the Frobenius-orthonormal basis $\{E_0, E_1, \dots, E_8\}$ (with $E_0 = I_3/\sqrt{3}$) in the indicator basis $\mathcal{B}_p = \{|0\rangle, |u_1\rangle, |u_2\rangle\}$ of $W_p$. For each displacement $D_{a,b}$, the quadratic form $|\Tr(H D_{a,b})|^2 = y^\top Q_{a,b} y$ ($y \in \R^9$) is represented by a $9\times 9$ real symmetric positive semidefinite matrix $Q_{a,b}$, while $(\Tr\,H)^2 = y^\top T y$ with $T = \diag(3,0,\dots,0)$.
+
+Given a sparse list of displacement representatives $\{(a_k, b_k)\}_{k=1}^{K}$ ($8 \le K \le 22$) and integer weights $w_k \in \Z$ with $\sum_k w_k > 0$, define $S_Q := \sum_{k=1}^K w_k Q_{a_k, b_k}$. If the two $9\times 9$ symmetric matrices
+\[
+A_p := S_Q - \frac{\sum_k w_k}{p+1}\,T - d_0 I_9 \succ 0, \qquad
+B_p := S_Q - \frac{\gamma_{\mathrm{pct}}\sum_k w_k}{100(p+1)}\,T \succ 0
+\]
+($d_0 \in \Z_{>0}$, $\gamma_{\mathrm{pct}} \in \Z_{>100}$) are strictly positive definite, then for any $H \in \Herm(W_p)$ with $\Tr(H)=1$ satisfying $|\Tr(H D_{a,b})|^2 = \frac{1}{p+1}$ for all $(a,b) \neq (0,0)$, evaluating $y^\top A_p y$ yields the immediate contradiction $0 > d_0 \|H\|_F^2 > 0$, while $B_p \succ 0$ excludes every unit-trace Hermitian equiangular operator with $L(H)\le L_p := \sqrt{3\gamma_{\mathrm{pct}}/100} > \sqrt{3}$: its quadratic value is $(\sum_k w_k)(\gamma-\gamma_{\mathrm{pct}}/(100(p+1)))\le0$, contradicting positivity (cf.\ the Putinar/DPS positivity framework~\cite{Putinar1993,DPS2004} and Bos--Waldron / Gurevich--Hadani~\cite{BosWaldron2007,GurevichHadani2009}).
+
+Check~4 of \texttt{verify\_round449.py} certifies $A_p \succ 0$ and $B_p \succ 0$ for all $45$ primes via outward-rounded pure-integer $LDL^T$ factorization at $S = 10^{40}$. Table~\ref{tab:regC} records the exact certified parameters (all lower bounds floor-rounded). Across all $45$ primes, $\min d_{\min}(A_p) \ge 6.9341$, $\min d_{\min}(B_p) \ge 6.5689$, and every excluded equiangularity ratio threshold satisfies $L_p \ge 1.8083 > \sqrt{3}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Pure-integer $LDL^T$ certificates ($S = 10^{40}$) for all $45$ Regime~C primes $p \in [13, 241] \setminus \{19, 211, 233\}$. Here $K$ is the number of nonzero displacement representatives, $\sum w_k$ is the total weight, $d_0$ is the diagonal shift in $A_p$, $d_{\min}(A_p)$ is the floor-rounded minimum $LDL^T$ pivot of $A_p$, and $L_p$ is the floor-rounded excluded Hermitian equiangularity ratio threshold (all strictly exceeding the canonical benchmark $\sqrt{3}$).}\label{tab:regC}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrr|rrrrrr@{}}
+\toprule
+$p$ & $K$ & $\sum w_k$ & $d_0$ & $d_{\min}(A_p)\ge$ & $L_p\ge$ &
+$p$ & $K$ & $\sum w_k$ & $d_0$ & $d_{\min}(A_p)\ge$ & $L_p\ge$ \\
+\midrule
+13 & 20 & 2952 & 47 & 10.0988 & 1.8083 & 113 & 18 & 10002 & 65 & 13.7859 & 2.0273 \\
+17 & 20 & 3614 & 77 & 14.6665 & 1.8574 & 127 & 10 & 10001 & 60 & 12.5773 & 1.9974 \\
+23 & 11 & 5218 & 107 & 20.0749 & 1.8973 & 131 & 9 & 10001 & 46 & 9.1315 & 2.0124 \\
+29 & 20 & 5518 & 99 & 19.2340 & 1.9209 & 137 & 17 & 9092 & 22 & 8.0808 & 1.9595 \\
+31 & 10 & 9344 & 149 & 30.2013 & 1.9131 & 139 & 10 & 9999 & 50 & 11.3628 & 2.0639 \\
+37 & 22 & 7217 & 112 & 21.3293 & 1.9519 & 149 & 21 & 9998 & 52 & 10.7022 & 2.0049 \\
+41 & 20 & 8352 & 122 & 23.0074 & 1.9595 & 151 & 10 & 10000 & 51 & 10.6658 & 2.0049 \\
+43 & 11 & 7870 & 108 & 20.3667 & 1.9595 & 157 & 21 & 9998 & 50 & 9.7633 & 1.9974 \\
+47 & 10 & 8017 & 94 & 22.4812 & 1.9519 & 163 & 10 & 9999 & 38 & 10.5899 & 2.0639 \\
+53 & 19 & 10000 & 116 & 31.0219 & 1.9672 & 167 & 9 & 9999 & 47 & 9.4925 & 1.9824 \\
+59 & 10 & 9999 & 113 & 22.5274 & 1.9899 & 173 & 20 & 9999 & 45 & 9.4682 & 1.9974 \\
+61 & 21 & 8934 & 96 & 18.6060 & 2.0049 & 179 & 10 & 10000 & 44 & 8.9808 & 1.9824 \\
+67 & 8 & 10000 & 103 & 20.1601 & 1.9824 & 181 & 21 & 9997 & 43 & 9.5873 & 1.9974 \\
+71 & 11 & 9263 & 86 & 16.1947 & 2.0199 & 191 & 10 & 10001 & 40 & 8.2371 & 2.0566 \\
+73 & 21 & 10002 & 83 & 20.4727 & 2.0049 & 193 & 21 & 10000 & 41 & 8.2039 & 2.0049 \\
+79 & 8 & 10001 & 93 & 17.8301 & 1.9824 & 197 & 16 & 10002 & 37 & 7.6175 & 2.0199 \\
+83 & 11 & 8428 & 68 & 13.5316 & 2.0346 & 199 & 10 & 9999 & 40 & 7.8687 & 1.9824 \\
+89 & 20 & 9258 & 55 & 13.6329 & 1.9824 & 223 & 10 & 10000 & 35 & 7.8458 & 1.9974 \\
+97 & 21 & 10000 & 77 & 15.3552 & 1.9899 & 227 & 10 & 10000 & 31 & 8.2219 & 2.1071 \\
+101 & 19 & 9999 & 69 & 18.2025 & 2.0273 & 229 & 21 & 10000 & 34 & 7.6236 & 2.0199 \\
+103 & 10 & 10000 & 74 & 14.1626 & 1.9824 & 239 & 10 & 10000 & 33 & 6.9561 & 2.0049 \\
+107 & 10 & 10000 & 66 & 14.0401 & 2.0420 & 241 & 21 & 10000 & 33 & 6.9341 & 2.0049 \\
+109 & 19 & 9997 & 69 & 13.1069 & 2.0124 & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exhaustive Partition and Independent Reproducibility}
+Check~5 of \texttt{verify\_round449.py} verifies that the $45$ primes of Regime~C and the $156$ primes of Regime~B are pairwise disjoint and their union equals the exact set of all $201$ odd primes in $[13, 1279] \setminus \{19\}$. Together with Proposition~\ref{prop:regA} (all odd primes $p \ge 1283$), this completes the proof of Theorem~\ref{thm:main} with zero finite gap.
+
+The standalone verifier \texttt{verify\_round449.py} (with sparse integer weights embedded) uses only Python standard library modules (\texttt{hashlib}, \texttt{json}, \texttt{math}, \texttt{os}, \texttt{sys}), contains zero floating-point literals and zero \texttt{TrueDiv} (\texttt{/}) operators (AST audit: $0$ issues), and passes $3/3$ bit-identical standalone replays (including when copied alone to \texttt{/tmp}) in $1.92\text{--}1.93\text{ s}$ (the numerical certificate is unchanged by the audited revision) with certified digest
+\[
+\texttt{R449\_SHA256 = c651b0d702a8293b3cafcf4de4c02cc348c881cefc15244f1bcb7ef13bc82b59}.
+\]
+Formalization status: \textbf{Unformalized} (no Lean~4 proof; no CI badge claimed).
+
+\section*{Acknowledgments}
+We gratefully acknowledge the foundational contributions of G.~Zauner, D.~M.~Appleby, A.~J.~Scott, M.~Grassl, I.~Bengtsson, I.~Dumitru, S.~T.~Flammia, G.~S.~Kopp, L.~Bos, S.~Waldron, S.~Gurevich, R.~Hadani, M.~Putinar, A.~C.~Doherty, P.~A.~Parrilo, F.~M.~Spedalieri, H.~Sali\'e, A.~Weil, P.~Deligne, N.~M.~Katz, L.~Fu, and D.~Wan. We also acknowledge the merged repository baselines (\texttt{81f03d47}--\texttt{b0491ed3}) and thank \texttt{dot} for rigorous technical audits, rounding discipline, and governance oversight.
+
+\begin{thebibliography}{99}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, PhD thesis, Univ.\ Wien (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~T.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron2007} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani2009} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\bibitem{Salie1931} H.~Sali\'e, \emph{\"Uber die Kloostermanschen Summen $S(u,v;q)$}, Math.\ Z.\ \textbf{34} (1931), 91--109.
+\bibitem{Weil1948} A.~Weil, \emph{On some exponential sums}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), 204--207.
+\bibitem{Deligne1980} P.~Deligne, \emph{La conjecture de Weil. II}, Publ.\ Math.\ IH\'ES \textbf{52} (1980), 137--252.
+\bibitem{Katz1988} N.~M.~Katz, \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}, Ann.\ of Math.\ Stud.\ \textbf{116}, Princeton Univ.\ Press (1988).
+\bibitem{FuWan2005} L.~Fu and D.~Wan, \emph{$L$-functions for symmetric products of Kloosterman sums}, J.\ Reine Angew.\ Math.\ \textbf{589} (2005), 79--103.
+\end{thebibliography}
+
+\end{document}

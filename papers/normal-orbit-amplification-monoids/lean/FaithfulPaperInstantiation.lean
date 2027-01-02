@@ -263,6 +263,7 @@ theorem paper_T_stationary_exists_unique {R ρ LT : ℝ}
     obtain ⟨h1, h2⟩ := hRT_self d hd hdn
     refine ⟨wordSeries_summable_smul (-26 : ℂ) h1, ?_⟩
     change wordSeriesNorm R (wsSmul (-26 : ℂ) (RT (wsAdd T0 d))) ≤ ρ
+    unfold wsSmul
     rw [wordSeriesNorm_smul (-26 : ℂ), hnorm26]
     exact h2
   have hcontr : ∀ d1 d2, IsWordSeries R d1 → wordSeriesNorm R d1 ≤ ρ →
@@ -273,13 +274,15 @@ theorem paper_T_stationary_exists_unique {R ρ LT : ℝ}
     have hEq : (fun w => Φ d1 w - Φ d2 w) =
         wsSmul (-26 : ℂ) (wsSub (RT (wsAdd T0 d1)) (RT (wsAdd T0 d2))) := by
       funext w; simp [Φ, wsSmul, wsSub]; ring
-    rw [hEq, wordSeriesNorm_smul (-26 : ℂ), hnorm26]
+    rw [hEq]
+    unfold wsSmul
+    rw [wordSeriesNorm_smul (-26 : ℂ), hnorm26]
     have hlip := hRT_lip d1 d2 hd1 hdn1 hd2 hdn2
     calc
       26 * wordSeriesNorm R (wsSub (RT (wsAdd T0 d1)) (RT (wsAdd T0 d2)))
           ≤ 26 * (LT * wordSeriesNorm R (wsSub d1 d2)) := by nlinarith
       _ = (26 * LT) * wordSeriesNorm R (fun w => d1 w - d2 w) := by rfl
-  obtain ⟨dstar, hd_s, hd_rho, hd_fix, hd_uniq, _⟩ :=
+  obtain ⟨dstar, hd_s, hd_rho, hd_fix, _, hd_uniq⟩ :=
     wordSeries_contraction_exists_unique hR hρ (by positivity) hLT Φ hself hcontr
   have heq_iff : ∀ d : Word3 → ℂ,
       wsAdd (wsSmul ((1 : ℂ) / 26) (wsSub (wsAdd T0 d) T0)) (RT (wsAdd T0 d)) = 0 ↔ Φ d = d := by
@@ -328,9 +331,12 @@ theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
       funext w; simp [Φ, wsSub, wsAdd, wsSmul]; ring
     refine ⟨by rw [hEq]; exact wordSeries_summable_add hR.le hr hneg, ?_⟩
     rw [hEq]
-    have hadd := wordSeriesNorm_add_le hR.le hr hneg
+    have hadd : wordSeriesNorm R (wsAdd rΛ (wsSmul (-1 : ℂ) (wordConv ΔΛ Λ))) ≤
+        wordSeriesNorm R rΛ + wordSeriesNorm R (wsSmul (-1 : ℂ) (wordConv ΔΛ Λ)) :=
+      wordSeriesNorm_add_le hR.le hr hneg
     have hsm : wordSeriesNorm R (wsSmul (-1 : ℂ) (wordConv ΔΛ Λ)) =
         wordSeriesNorm R (wordConv ΔΛ Λ) := by
+      unfold wsSmul
       rw [wordSeriesNorm_smul (-1 : ℂ)]; simp
     have hconv := wordSeriesNorm_conv_le hR.le hΔ hΛ
     have hbound : wordSeriesNorm R rΛ + q * ρ = ρ := by
@@ -345,8 +351,10 @@ theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
     intro Λ1 Λ2 hΛ1 _ hΛ2 _
     have hEq : (fun w => Φ Λ1 w - Φ Λ2 w) =
         wsSmul (-1 : ℂ) (wsSub (wordConv ΔΛ Λ1) (wordConv ΔΛ Λ2)) := by
-      funext w; simp [Φ, wsSub, wsSmul]; ring
-    rw [hEq, wordSeriesNorm_smul (-1 : ℂ), norm_neg, norm_one, one_mul]
+      funext w; simp [Φ, wsSub, wsSmul]
+    rw [hEq]
+    unfold wsSmul
+    rw [wordSeriesNorm_smul (-1 : ℂ), norm_neg, norm_one, one_mul]
     have hdiff := wordConv_sub_norm_le hR.le hΔ hΔ hΛ1 hΛ2
     have h0 : wordSeriesNorm R (fun w => ΔΛ w - ΔΛ w) = 0 := by
       have : (fun w => ΔΛ w - ΔΛ w) = (0 : Word3 → ℂ) := by funext w; simp
@@ -359,7 +367,7 @@ theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
       wordConv (wsAdd wordOne ΔΛ) X = wsAdd X (wordConv ΔΛ X) := by
     intro X _
     funext w
-    have h1 := congrFun (wordConv_one_left X) w
+    have h1 := wordConv_one_left X w
     simp only [wsAdd, wordConv] at h1 ⊢
     rw [← h1, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -382,6 +390,7 @@ theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
     linear_combination hw1 - hw2
   have hnorm_le : wordSeriesNorm R (wsSub Λ' Λ) ≤ q * wordSeriesNorm R (wsSub Λ' Λ) := by
     conv_lhs => rw [hdiff_eq]
+    unfold wsSmul
     rw [wordSeriesNorm_smul (-1 : ℂ), norm_neg, norm_one, one_mul]
     have hdiff := wordConv_sub_norm_le hR.le hΔ hΔ hΛ's hΛs
     have h0 : wordSeriesNorm R (fun w => ΔΛ w - ΔΛ w) = 0 := by
@@ -395,8 +404,8 @@ theorem paper_Lambda_neumann_eq_exists_unique {R : ℝ} (hR : 0 < R)
   have hsub_s : IsWordSeries R (wsSub Λ' Λ) := by
     have hneg : IsWordSeries R (wsSmul (-1 : ℂ) Λ) := wordSeries_summable_smul (-1 : ℂ) hΛs
     have hadd := wordSeries_summable_add hR.le hΛ's hneg
-    have hEq : (fun w => Λ' w + (-1 : ℂ) * Λ w) = wsSub Λ' Λ := by
-      funext w; simp [wsSub]; ring
+    have hEq : (fun w => Λ' w + wsSmul (-1 : ℂ) Λ w) = wsSub Λ' Λ := by
+      funext w; simp [wsSub, wsSmul]; ring
     rwa [hEq] at hadd
   have hzero := (wordSeriesNorm_eq_zero_iff hR hsub_s).mp hnorm0
   funext w
@@ -463,7 +472,7 @@ theorem paper_schur_graph_exact_pullback {n : Type*} [Fintype n] [DecidableEq n]
       rw [h0, sub_zero]
     calc
       Lgᴴ * A * Lg = Lgᴴ * (A * Lg) := by rw [Matrix.mul_assoc]
-      _ = Lgᴴ * (E * (A * Lg)) := by rw [h2]
+      _ = Lgᴴ * (E * (A * Lg)) := by conv_lhs => rw [h2]
       _ = (Lgᴴ * E) * (A * Lg) := by rw [Matrix.mul_assoc]
       _ = E * (A * Lg) := by rw [hLgH_E]
       _ = E * A * (E - RF * (F * Jstar * E)) := by simp only [Lg, Matrix.mul_assoc]
@@ -551,11 +560,13 @@ theorem paper_three_operator_system_exists_unique {R t B : ℝ}
     refine ⟨⟨hf1, hf2, hf3⟩, ?_⟩
     have hn1 : wordSeriesNorm R (F x).1 ≤ 26 * t ^ 2 * (B + 1) := by
       change wordSeriesNorm R (wsSmul (-26 * (t : ℂ) ^ 2) (wsAdd sT (wordConv x.1 x.2.1))) ≤ _
+      unfold wsSmul
       rw [wordSeriesNorm_smul, hnorm_c1]
       have ha := wordSeriesNorm_add_le hR.le hsT hc12
       have hm := wordSeriesNorm_conv_le hR.le hx.1 hx.2.1
       have hprod : wordSeriesNorm R x.1 * wordSeriesNorm R x.2.1 ≤ 1 := by nlinarith
-      have hsum : wordSeriesNorm R (wsAdd sT (wordConv x.1 x.2.1)) ≤ B + 1 := by linarith
+      have hsum : wordSeriesNorm R (wsAdd sT (wordConv x.1 x.2.1)) ≤ B + 1 := by
+        unfold wsAdd; linarith
       exact mul_le_mul_of_nonneg_left hsum (by positivity)
     have hn2 : wordSeriesNorm R (F x).2.1 ≤ t ^ 2 * B + (1 : ℝ) / 4 := by
       have h1 := wordSeries_summable_smul ((t : ℂ) ^ 2) hsΛ
@@ -563,11 +574,16 @@ theorem paper_three_operator_system_exists_unique {R t B : ℝ}
       have hEq : (F x).2.1 = wsAdd (wsSmul ((t : ℂ) ^ 2) sΛ) (wsSmul (-1 : ℂ) (wordConv ΔΛ x.2.1)) := by
         funext w; simp [F, wsSub, wsAdd, wsSmul]; ring
       rw [hEq]
-      have ha := wordSeriesNorm_add_le hR.le h1 h2
+      have ha : wordSeriesNorm R (wsAdd (wsSmul ((t : ℂ) ^ 2) sΛ) (wsSmul (-1 : ℂ) (wordConv ΔΛ x.2.1))) ≤
+          wordSeriesNorm R (wsSmul ((t : ℂ) ^ 2) sΛ) +
+            wordSeriesNorm R (wsSmul (-1 : ℂ) (wordConv ΔΛ x.2.1)) :=
+        wordSeriesNorm_add_le hR.le h1 h2
       have hs1 : wordSeriesNorm R (wsSmul ((t : ℂ) ^ 2) sΛ) = t ^ 2 * wordSeriesNorm R sΛ := by
+        unfold wsSmul
         rw [wordSeriesNorm_smul, hnorm_t2]
       have hs2 : wordSeriesNorm R (wsSmul (-1 : ℂ) (wordConv ΔΛ x.2.1)) =
           wordSeriesNorm R (wordConv ΔΛ x.2.1) := by
+        unfold wsSmul
         rw [wordSeriesNorm_smul]; simp
       have hm := wordSeriesNorm_conv_le hR.le hΔΛ hx.2.1
       have hΔ_nn := wordSeriesNorm_nonneg hR.le ΔΛ
@@ -575,11 +591,13 @@ theorem paper_three_operator_system_exists_unique {R t B : ℝ}
       nlinarith
     have hn3 : wordSeriesNorm R (F x).2.2 ≤ t ^ 2 * (B + 1) := by
       change wordSeriesNorm R (wsSmul ((t : ℂ) ^ 2) (wsAdd sL (wordConv x.2.2 x.1))) ≤ _
+      unfold wsSmul
       rw [wordSeriesNorm_smul, hnorm_t2]
       have ha := wordSeriesNorm_add_le hR.le hsL hc31
       have hm := wordSeriesNorm_conv_le hR.le hx.2.2 hx.1
       have hprod : wordSeriesNorm R x.2.2 * wordSeriesNorm R x.1 ≤ 1 := by nlinarith
-      have hsum : wordSeriesNorm R (wsAdd sL (wordConv x.2.2 x.1)) ≤ B + 1 := by linarith
+      have hsum : wordSeriesNorm R (wsAdd sL (wordConv x.2.2 x.1)) ≤ B + 1 := by
+        unfold wsAdd; linarith
       exact mul_le_mul_of_nonneg_left hsum (by positivity)
     unfold tripleNorm
     nlinarith
@@ -600,22 +618,26 @@ theorem paper_three_operator_system_exists_unique {R t B : ℝ}
       have hEq : (fun w => (F x).1 w - (F y).1 w) =
           wsSmul (-26 * (t : ℂ) ^ 2) (wsSub (wordConv x.1 x.2.1) (wordConv y.1 y.2.1)) := by
         funext w; simp [F, wsAdd, wsSub, wsSmul]; ring
-      rw [hEq, wordSeriesNorm_smul, hnorm_c1]
+      rw [hEq]
+      unfold wsSmul
+      rw [wordSeriesNorm_smul, hnorm_c1]
       have hbil := wordConv_sub_norm_le hR.le hx.1 hy.1 hx.2.1 hy.2.1
       have hdx1_nn := wordSeriesNorm_nonneg hR.le (fun w => x.1 w - y.1 w)
       have hdx2_nn := wordSeriesNorm_nonneg hR.le (fun w => x.2.1 w - y.2.1 w)
       have hdx3_nn := wordSeriesNorm_nonneg hR.le (fun w => x.2.2 w - y.2.2 w)
       have hsub : wordSeriesNorm R (wsSub (wordConv x.1 x.2.1) (wordConv y.1 y.2.1)) ≤
           tripleNorm R (tripleSub x y) := by
-        unfold tripleNorm tripleSub
+        unfold tripleNorm tripleSub wsSub
         nlinarith
       exact mul_le_mul_of_nonneg_left hsub (by positivity)
     have hd2 : wordSeriesNorm R (fun w => (F x).2.1 w - (F y).2.1 w) ≤
         ((1 : ℝ) / 4) * tripleNorm R (tripleSub x y) := by
       have hEq : (fun w => (F x).2.1 w - (F y).2.1 w) =
           wsSmul (-1 : ℂ) (wsSub (wordConv ΔΛ x.2.1) (wordConv ΔΛ y.2.1)) := by
-        funext w; simp [F, wsSub, wsSmul]; ring
-      rw [hEq, wordSeriesNorm_smul, norm_neg, norm_one, one_mul]
+        funext w; simp [F, wsSub, wsSmul]
+      rw [hEq]
+      unfold wsSmul
+      rw [wordSeriesNorm_smul, norm_neg, norm_one, one_mul]
       have hbil := wordConv_sub_norm_le hR.le hΔΛ hΔΛ hx.2.1 hy.2.1
       have h0 : wordSeriesNorm R (fun w => ΔΛ w - ΔΛ w) = 0 := by
         have : (fun w => ΔΛ w - ΔΛ w) = (0 : Word3 → ℂ) := by funext w; simp
@@ -628,30 +650,37 @@ theorem paper_three_operator_system_exists_unique {R t B : ℝ}
       have hle : wordSeriesNorm R (fun w => x.2.1 w - y.2.1 w) ≤
           tripleNorm R (tripleSub x y) := by
         unfold tripleNorm tripleSub; linarith
+      unfold wsSub
       nlinarith
     have hd3 : wordSeriesNorm R (fun w => (F x).2.2 w - (F y).2.2 w) ≤
         t ^ 2 * tripleNorm R (tripleSub x y) := by
       have hEq : (fun w => (F x).2.2 w - (F y).2.2 w) =
           wsSmul ((t : ℂ) ^ 2) (wsSub (wordConv x.2.2 x.1) (wordConv y.2.2 y.1)) := by
         funext w; simp [F, wsAdd, wsSub, wsSmul]; ring
-      rw [hEq, wordSeriesNorm_smul, hnorm_t2]
+      rw [hEq]
+      unfold wsSmul
+      rw [wordSeriesNorm_smul, hnorm_t2]
       have hbil := wordConv_sub_norm_le hR.le hx.2.2 hy.2.2 hx.1 hy.1
       have hdx1_nn := wordSeriesNorm_nonneg hR.le (fun w => x.1 w - y.1 w)
       have hdx2_nn := wordSeriesNorm_nonneg hR.le (fun w => x.2.1 w - y.2.1 w)
       have hdx3_nn := wordSeriesNorm_nonneg hR.le (fun w => x.2.2 w - y.2.2 w)
       have hsub : wordSeriesNorm R (wsSub (wordConv x.2.2 x.1) (wordConv y.2.2 y.1)) ≤
           tripleNorm R (tripleSub x y) := by
-        unfold tripleNorm tripleSub
+        unfold tripleNorm tripleSub wsSub
         nlinarith
       exact mul_le_mul_of_nonneg_left hsub (by positivity)
-    have hdt_nn := tripleNorm_nonneg hR.le (tripleSub x y)
+    have hdt_nn : 0 ≤ tripleNorm R (tripleSub x y) := by
+      unfold tripleNorm
+      linarith [wordSeriesNorm_nonneg hR.le (tripleSub x y).1,
+        wordSeriesNorm_nonneg hR.le (tripleSub x y).2.1,
+        wordSeriesNorm_nonneg hR.le (tripleSub x y).2.2]
     unfold tripleNorm tripleSub
     change wordSeriesNorm R (fun w => (F x).1 w - (F y).1 w) +
         wordSeriesNorm R (fun w => (F x).2.1 w - (F y).2.1 w) +
         wordSeriesNorm R (fun w => (F x).2.2 w - (F y).2.2 w) ≤
       (3 : ℝ) / 4 * tripleNorm R (tripleSub x y)
     nlinarith
-  obtain ⟨sol, hsol_s, hsol_rho, hsol_fix, hsol_uniq, _⟩ :=
+  obtain ⟨sol, hsol_s, hsol_rho, hsol_fix, _, hsol_uniq⟩ :=
     wordSeriesTriple_contraction_exists_unique hR (by norm_num : (0 : ℝ) ≤ 1)
       (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (3 : ℝ) / 4 < 1) F hself hcontr
   exact ⟨sol, hsol_s, hsol_rho, hsol_fix, hsol_uniq⟩
@@ -847,9 +876,9 @@ theorem matOpNormSq_D0Ref_eq :
     have hF2 : FRef = FRefᴴ * FRef := by rw [hFh, hFi]
     rw [← hquad_eq ERef v, ← hquad_eq FRef v, ← hE2, ← hF2, ← Complex.add_re,
       ← dotProduct_add, ← Matrix.add_mulVec, hEF, Matrix.one_mulVec]
-    have hI : (1 : Matrix (Fin 3) (Fin 3) ℂ) = (1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * 1 := by simp
-    conv_lhs => rw [← Matrix.one_mulVec v, hI]
-    rw [hquad_eq 1 v, Matrix.one_mulVec]
+    simp only [dotProduct, vecNormSq, Pi.star_apply, Complex.star_def, Complex.re_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Complex.conj_mul', Complex.normSq_eq_norm_sq, ← Complex.ofReal_pow, Complex.ofReal_re]
   apply le_antisymm
   · rw [matOpNormSq_le_iff]
     intro v hv
@@ -922,6 +951,7 @@ theorem concrete_eq_coerce_from_rigid_and_global
       field_simp [hsc]
       rw [hsc2]
       ring
+    have hdiv2 : (C1 ^ 2 * t ^ 2 / c) * r ^ 2 = 2 * ((C1 ^ 2 * t ^ 2 / (2 * c)) * r ^ 2) := by ring
     linarith
   have hC1_div : C1 ^ 2 * t ^ 2 / (2 * c) ≤ c0 / 36 := by
     rw [div_le_iff₀ (by linarith : 0 < 2 * c)]
@@ -960,7 +990,7 @@ theorem theorem1_concrete_opNormSq_exact_dichotomy {m0 h : ℕ} (hm0 : 0 < m0) (
       (h ∈ S → matOpNormSq (opD U₀) = (27 : ℝ) / 13) ∧
       (h ∉ S → (27 : ℝ) / 13 + (c1 * c0 ^ 2 / (2 * Wmax * (m0 : ℝ))) * t ^ 4 / (h : ℝ) ≤
         matOpNormSq (opD U₀)) := by
-  haveI : Nonempty (Fin (m0 * h)) := ⟨⟨0, Nat.mul_pos hm0 hh⟩⟩
+  have : Nonempty (Fin (m0 * h)) := ⟨⟨0, Nat.mul_pos hm0 hh⟩⟩
   obtain ⟨U₀, hU₀, hmin⟩ := continuous_attains_min_on_unitarySet hcont
   refine ⟨U₀, hU₀, hmin, ?_, ?_⟩
   · intro hS
@@ -1005,8 +1035,8 @@ theorem theorem1_concrete_opNormSq_exact_dichotomy {m0 h : ℕ} (hm0 : 0 < m0) (
 theorem blockEmbed_matOpNormSq {n q : ℕ} (hn : 0 < n) (hq : 0 < q)
     (A : Matrix (Fin n) (Fin n) ℂ) :
     matOpNormSq (blockEmbed q A) = matOpNormSq A := by
-  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  haveI : Nonempty (Fin q) := ⟨⟨0, hq⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have : Nonempty (Fin q) := ⟨⟨0, hq⟩⟩
   have hmulVec_slice : ∀ (v : Fin n × Fin q → ℂ) (i : Fin n) (s : Fin q),
       (blockEmbed q A).mulVec v (i, s) = A.mulVec (fun j => v (j, s)) i := by
     intro v i s
@@ -1122,9 +1152,9 @@ private lemma uhfTower_stepFactor_pos_p13 (T : UHFTower) (j : ℕ) : 0 < T.stepF
 /-- Stage invariance of `uhfOpNormSq` under one-step connecting embeddings `uhfEmbedOneStep`. -/
 theorem uhfOpNormSq_embedOneStep {T : UHFTower} (x : UHFElement T) :
     uhfOpNormSq (uhfEmbedOneStep x) = uhfOpNormSq x := by
-  haveI : Nonempty (Fin (T.d x.stage)) := ⟨⟨0, T.d_pos x.stage⟩⟩
-  haveI : Nonempty (Fin (T.stepFactor x.stage)) := ⟨⟨0, uhfTower_stepFactor_pos_p13 T x.stage⟩⟩
-  haveI : Nonempty (Fin (T.d (x.stage + 1))) := ⟨⟨0, T.d_pos (x.stage + 1)⟩⟩
+  have : Nonempty (Fin (T.d x.stage)) := ⟨⟨0, T.d_pos x.stage⟩⟩
+  have : Nonempty (Fin (T.stepFactor x.stage)) := ⟨⟨0, uhfTower_stepFactor_pos_p13 T x.stage⟩⟩
+  have : Nonempty (Fin (T.d (x.stage + 1))) := ⟨⟨0, T.d_pos (x.stage + 1)⟩⟩
   unfold uhfOpNormSq uhfEmbedOneStep
   let e : Fin (T.d x.stage) × Fin (T.stepFactor x.stage) ≃ Fin (T.d (x.stage + 1)) :=
     finProdFinEquiv.trans (finCongr (uhfTower_mul_stepFactor_p13 T x.stage))
@@ -1161,28 +1191,25 @@ noncomputable def uhfOpDist {T : UHFTower} (x y : UHFElement T) : ℝ :=
   let ey : Fin (T.d y'.stage) ≃ Fin (T.d k) := finCongr (congrArg T.d hy)
   Real.sqrt (matOpNormSq (Matrix.reindex ex ex x'.mat - Matrix.reindex ey ey y'.mat))
 
-/-- The `C*`-operator-norm distance dominates the GNS `L²(τ)` distance:
-`uhfGNSDist x y ≤ uhfOpDist x y` for all `x, y : UHFElement T`. -/
-theorem uhfGNSDist_le_uhfOpDist {T : UHFTower} (x y : UHFElement T) :
-    uhfGNSDist x y ≤ uhfOpDist x y := by
-  set k := max x.stage y.stage
-  haveI : Nonempty (Fin (T.d k)) := ⟨⟨0, T.d_pos k⟩⟩
-  unfold uhfGNSDist uhfOpDist
-  dsimp only
-  apply Real.sqrt_le_sqrt
-  set M := Matrix.reindex (finCongr (congrArg T.d (by rw [uhfEmbedSteps_stage_p13]; omega)))
-      (finCongr (congrArg T.d (by rw [uhfEmbedSteps_stage_p13]; omega)))
-      (uhfEmbedSteps (k - x.stage) x).mat -
-    Matrix.reindex (finCongr (congrArg T.d (by rw [uhfEmbedSteps_stage_p13]; omega)))
-      (finCongr (congrArg T.d (by rw [uhfEmbedSteps_stage_p13]; omega)))
-      (uhfEmbedSteps (k - y.stage) y).mat
-  have hcard : 0 < Fintype.card (Fin (T.d k)) := by simpa using T.d_pos k
+private lemma normFrobNormSq_le_matOpNormSq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+    (hcard : 0 < Fintype.card n) (M : Matrix n n ℂ) :
+    normFrobNormSq M ≤ matOpNormSq M := by
   have hsq : (Real.sqrt (matOpNormSq M)) ^ 2 = matOpNormSq M :=
     Real.sq_sqrt (matOpNormSq_nonneg M)
   rw [← hsq]
   refine normFrobNormSq_le_opNorm_sq_bound hcard fun v => ?_
   rw [hsq]
   exact vecNormSq_mulVec_le_matOpNormSq M v
+
+/-- The `C*`-operator-norm distance dominates the GNS `L²(τ)` distance:
+`uhfGNSDist x y ≤ uhfOpDist x y` for all `x, y : UHFElement T`. -/
+theorem uhfGNSDist_le_uhfOpDist {T : UHFTower} (x y : UHFElement T) :
+    uhfGNSDist x y ≤ uhfOpDist x y := by
+  have : Nonempty (Fin (T.d (max x.stage y.stage))) := ⟨⟨0, T.d_pos (max x.stage y.stage)⟩⟩
+  unfold uhfGNSDist uhfOpDist
+  dsimp only
+  apply Real.sqrt_le_sqrt
+  exact normFrobNormSq_le_matOpNormSq (by simpa using T.d_pos (max x.stage y.stage)) _
 
 /-- **Operator-norm close-projection trace equality** (Section 6):
 if two Hermitian projections `P, Q` satisfy `matOpNormSq (P - Q) < 1` (dimension-independent
@@ -1247,9 +1274,10 @@ theorem close_projections_same_trace_opNorm {n : Type*} [Fintype n] [DecidableEq
   let Winv : Matrix n n ℂ := LinearMap.toMatrix' eW.symm.toLinearMap
   have hW_Winv : W * Winv = 1 := by
     apply Matrix.toLin'.injective
-    ext v
+    apply LinearMap.ext
+    intro v
     have h1 : Matrix.toLin' (W * Winv) v = W.mulVecLin (eW.symm v) := by
-      simp [Matrix.toLin'_mul, Winv, LinearMap.toMatrix'_symm]
+      simp [Matrix.toLin'_mul, Winv]
     simpa [eW] using h1
   have hP_eq : P = W * Q * Winv := by
     calc
@@ -1264,9 +1292,10 @@ theorem close_projections_same_trace_opNorm {n : Type*} [Fintype n] [DecidableEq
     _ = Matrix.trace (1 * Q) := by
           have hWinv_W : Winv * W = 1 := by
             apply Matrix.toLin'.injective
-            ext v
+            apply LinearMap.ext
+            intro v
             have h1 : Matrix.toLin' (Winv * W) v = eW.symm (W.mulVecLin v) := by
-              simp [Matrix.toLin'_mul, Winv, LinearMap.toMatrix'_symm]
+              simp [Matrix.toLin'_mul, Winv]
             simpa [eW] using h1
           rw [hWinv_W]
     _ = Matrix.trace Q := by rw [Matrix.one_mul]
@@ -1293,7 +1322,7 @@ private lemma uhfEmbedOneStep_proj {T : UHFTower} {x : UHFElement T}
   · change Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat) *
         Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat) =
       Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat)
-    rw [reindex_mul_eq, blockEmbed_mul, hi]
+    rw [reindex_mul_eq, ← blockEmbed_mul, hi]
 
 private lemma uhfEmbedSteps_proj {T : UHFTower} (n : ℕ) {x : UHFElement T}
     (hh : x.matᴴ = x.mat) (hi : x.mat * x.mat = x.mat) :
@@ -1316,7 +1345,7 @@ theorem uhf_opDist_cauchy_proj_trace_eventually_const {T : UHFTower}
   refine ⟨N, fun k hk => ?_⟩
   have hdist : uhfOpDist (p k) (p N) < 1 := hN k hk N le_rfl
   set m := max (p k).stage (p N).stage
-  haveI : Nonempty (Fin (T.d m)) := ⟨⟨0, T.d_pos m⟩⟩
+  have : Nonempty (Fin (T.d m)) := ⟨⟨0, T.d_pos m⟩⟩
   set x' := uhfEmbedSteps (m - (p k).stage) (p k)
   set y' := uhfEmbedSteps (m - (p N).stage) (p N)
   have hx : x'.stage = m := by rw [uhfEmbedSteps_stage_p13]; omega
@@ -1378,21 +1407,8 @@ theorem newtonProjPoly_defect_identity {n : Type*} [Fintype n] [DecidableEq n]
         ((4 : ℂ) • (X * X) - (4 : ℂ) • X - (3 : ℂ) • (1 : Matrix n n ℂ)) ∧
       (Xᴴ = X → (newtonProjPoly X)ᴴ = newtonProjPoly X) := by
   constructor
-  · have h2 : X * X = X ^ 2 := by rw [sq]
-    have h3 : X * X * X = X ^ 3 := by rw [pow_succ, sq]
-    have h4 : X ^ 2 * X ^ 2 = X ^ 4 := by rw [← pow_add]
-    have h5a : X ^ 2 * X ^ 3 = X ^ 5 := by rw [← pow_add]
-    have h5b : X ^ 3 * X ^ 2 = X ^ 5 := by rw [← pow_add]
-    have h6 : X ^ 3 * X ^ 3 = X ^ 6 := by rw [← pow_add]
-    have h3a : X ^ 2 * X = X ^ 3 := by rw [← pow_succ]
-    have h3b : X * X ^ 2 = X ^ 3 := by rw [← pow_succ']
-    have h4a : X ^ 3 * X = X ^ 4 := by rw [← pow_succ]
-    have h4b : X * X ^ 3 = X ^ 4 := by rw [← pow_succ']
-    have h5c : X ^ 4 * X = X ^ 5 := by rw [← pow_succ]
-    have h6a : X ^ 4 * X ^ 2 = X ^ 6 := by rw [← pow_add]
-    simp only [newtonProjPoly, h2, h3]
-    simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
-      Matrix.mul_one, smul_smul, h4, h5a, h5b, h6, h3a, h3b, h4a, h4b, h5c, h6a]
+  · simp only [newtonProjPoly, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
+      Matrix.mul_one, smul_smul, Matrix.mul_assoc]
     module
   · intro hX
     simp only [newtonProjPoly, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,

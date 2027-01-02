@@ -60,7 +60,7 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
-open NormalOrbitMonoids.WordConvolution
+open NormalOrbitMonoids.WordConvolution (wordConv)
 open NormalOrbitMonoids.ConcreteDeformation
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
@@ -169,7 +169,8 @@ theorem physical_three_operator_system_matrix_eval {n : Type*} [Fintype n] [Deci
   have hsol2_bd : wordSeriesNorm R sol.2.1 ≤ (4 / 3 : ℝ) * B * t ^ 2 := by
     have hEq : sol.2.1 =
         wsAdd (wsSmul ((t : ℂ) ^ 2) sΛ) (wsSmul (-1 : ℂ) (wordConv ΔΛ sol.2.1)) := by
-      rw [hfix2]; funext w; simp [wsSub, wsAdd, wsSmul]; ring
+      conv_lhs => rw [hfix2]
+      funext w; simp [wsSub, wsAdd, wsSmul]; ring
     have hs1 := wordSeries_summable_smul ((t : ℂ) ^ 2) hsΛ
     have hcΔ := wordConv_isWordSeries hR.le hΔΛ hsol_s.2.1
     have hs2 := wordSeries_summable_smul (-1 : ℂ) hcΔ
@@ -402,7 +403,7 @@ private lemma schur_F_block_resolvent_aux {m : Type*} [Fintype m] [DecidableEq m
       classical
       intro s
       induction s using Finset.induction_on with
-      | empty => intro _ _ _; simpa using tendsto_const_nhds
+      | empty => intro _ _ _; simp
       | insert a s ha ih =>
           intro f g hfg
           have hEq : (fun N => ∑ i ∈ insert a s, f i N) =
@@ -547,9 +548,10 @@ private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
   · change Jt * Lg = PE * (Jt * Lg)
     rw [← hLg_eq]
     exact hpull.2.1
-  · have h3 := hpull.2.2
-    simp only [hPF_Jstar_PE] at h3
-    change Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE
+  · change Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE
+    rw [← hLg_eq]
+    have h3 : (PE - RF * (PF * Jstar * PE))ᴴ * Jt * (PE - RF * (PF * Jstar * PE)) =
+        PE * Jt * PE - PE * Jstar * PF * RF * PF * Jstar * PE := hpull.2.2
     rw [h3, hPE_Jt_PE]
     congr 1
     have hL : PE * Jstar * PF * RF * PF * Jstar * PE =
@@ -898,10 +900,14 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
     nlinarith
   have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith
   have hquad_term : C2 * frobNorm Z ^ 2 * r ^ 2 ≤ (c0 / 4) * a ^ 2 := by
-    have h1 : C2 * frobNorm Z ^ 2 ≤ c0 / 9 := by nlinarith
+    have h1 : C2 * frobNorm Z ^ 2 ≤ c0 / 9 := by
+      calc
+        C2 * frobNorm Z ^ 2 ≤ C2 * 1 := mul_le_mul_of_nonneg_left hZ_sq hC2_nn
+        _ = C2 := mul_one C2
+        _ ≤ c0 / 9 := hC2_small
     have h2 : (C2 * frobNorm Z ^ 2) * r ^ 2 ≤ (c0 / 9) * ((9 / 4 : ℝ) * a ^ 2) :=
-      mul_le_mul h1 hr2 (sq_nonneg r) (by positivity)
-    nlinarith
+      mul_le_mul h1 hr2 (sq_nonneg r) (by linarith)
+    linarith
   have hlin_term :
       |r| * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
         (c_center / 2) * t ^ 4 * Dsq + (c0 / 4) * a ^ 2 := by

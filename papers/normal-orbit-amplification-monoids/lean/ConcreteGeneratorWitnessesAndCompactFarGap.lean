@@ -302,7 +302,7 @@ theorem compact_far_region_uniform_gap_exists
       ∀ K ∈ unitarySet (Fin 3 × n), K ∈ Far →
         (27 : ℝ) / 13 + δ_far ≤ matOpNormSq (paperUnperturbedD K) := by
   have hcomp : IsCompact (unitarySet (Fin 3 × n) ∩ Far) :=
-    (unitary_isCompact_set (m := Fin 3 × n)).inter_right hFar_closed
+    (unitary_isCompact_set (n := Fin 3 × n)).inter_right hFar_closed
   obtain ⟨K_min, hK_mem, hK_min⟩ :=
     hcomp.exists_isMinOn hne paperUnperturbedD_continuous_matOpNormSq.continuousOn
   have hlt : (27 : ℝ) / 13 < matOpNormSq (paperUnperturbedD K_min) :=
@@ -361,9 +361,6 @@ theorem global_near_far_from_open_near_pointwise_far
   obtain ⟨δ_far, hδ_pos, hfar_rigid⟩ :=
     closed_complement_of_open_near_uniform_gap NearSet hNear_open hpt_far
   have ht_pos : 0 < tWindowFar δ_far b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 := by
-    have h0 := (far_from_manifold_uniform_gap_window 0 δ_far hδ_pos
-      b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3
-      (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)) kron3_RRef_unitary).1
     unfold tWindowFar
     refine lt_min zero_lt_one ?_
     set A0 := FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)
@@ -484,7 +481,8 @@ theorem uhfEmbedSteps_add {T : UHFTower} (a b : ℕ) (x : UHFElement T) :
   | zero => simp [uhfEmbedSteps]
   | succ a ih =>
       simp only [uhfEmbedSteps]
-      rw [ih, ← Nat.add_assoc]
+      rw [ih]
+      rfl
 
 /-- **Exact Zero `C*`-Distance Between Any Two Stage Embeddings of the Same UHF Element**:
 `uhfOpDist (uhfEmbedSteps p x₀) (uhfEmbedSteps q x₀) = 0` for all `p, q : ℕ`. -/
@@ -702,7 +700,7 @@ theorem theorem1_and_theorem2_phase20_unconditional_generator_and_cstar_closure
     global_near_far_from_open_near_pointwise_far
       b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 NearSet hNear_open hpt_far
   refine ⟨δ_far, hδ_pos, ?_⟩
-  intro t ht hMAt hMBt hnear_geod
+  intro t_all t ht hMAt hMBt hnear_geod
   have ht_c : |t| ≤ tWindowCenter c_lead C_5 := le_trans ht (min_le_left _ _)
   have ht_jf : |t| ≤ min
       (tWindowJoint MW MA CW (c_lead / 2) c0 Cg b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3)

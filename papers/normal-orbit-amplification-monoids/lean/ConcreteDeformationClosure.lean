@@ -102,6 +102,18 @@ theorem wordSeries_scalar_summable {M R : ℝ} (hM : 0 ≤ M) (hMR : M ≤ R)
   have h2 : M ^ w.length ≤ R ^ w.length := pow_le_pow_left₀ hM hMR w.length
   exact mul_le_mul_of_nonneg_left (le_trans h1 h2) (norm_nonneg (f w))
 
+private lemma summable_finset_sum_complex {ι α : Type*} (s : Finset ι) (g : ι → α → ℂ)
+    (hg : ∀ i ∈ s, Summable (g i)) :
+    Summable (fun a => ∑ i ∈ s, g i a) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert x s hx ih =>
+      have hgx : Summable (g x) := hg x (Finset.mem_insert_self x s)
+      have hgs : Summable (fun a => ∑ i ∈ s, g i a) :=
+        ih (fun i hi => hg i (Finset.mem_insert_of_mem hi))
+      simpa [Finset.sum_insert hx] using hgx.add hgs
+
 private lemma tsum_finset_sum_complex {ι α : Type*} (s : Finset ι) (g : ι → α → ℂ)
     (hg : ∀ i ∈ s, Summable (g i)) :
     (∑ i ∈ s, ∑' a : α, g i a) = ∑' a : α, ∑ i ∈ s, g i a := by
@@ -111,15 +123,8 @@ private lemma tsum_finset_sum_complex {ι α : Type*} (s : Finset ι) (g : ι �
   | insert x s hx ih =>
       have hgx : Summable (g x) := hg x (Finset.mem_insert_self x s)
       have hgs : ∀ i ∈ s, Summable (g i) := fun i hi => hg i (Finset.mem_insert_of_mem hi)
-      have hsum_s : Summable (fun a => ∑ i ∈ s, g i a) := by
-        clear ih
-        induction s using Finset.induction_on with
-        | empty => simpa using summable_zero
-        | insert y t hy iht =>
-            have hgy : Summable (g y) := hgs y (Finset.mem_insert_self y t)
-            have hgt : Summable (fun a => ∑ i ∈ t, g i a) :=
-              iht (fun i hi => hgs i (Finset.mem_insert_of_mem hi))
-            simpa [Finset.sum_insert hy] using hgy.add hgt
+      have hsum_s : Summable (fun a => ∑ i ∈ s, g i a) :=
+        summable_finset_sum_complex s g hgs
       rw [Finset.sum_insert hx, ih hgs, ← Summable.tsum_add hgx hsum_s]
       congr 1; funext a; rw [Finset.sum_insert hx]
 
@@ -141,13 +146,10 @@ theorem wordSeries_mat_entry_summable {n : Type*} [Fintype n] [DecidableEq n]
   congr 1
   funext w
   simp only [Matrix.smul_apply, smul_eq_mul, ← Finset.mul_sum]
-  rfl
 
 private lemma norm_evalWord_sortWord_le_card {n : Type*} [Fintype n] [DecidableEq n]
     (Y : Fin 3 → Matrix n n ℂ) (M : ℝ) (hB : SpectralBoundedTriple Y M) (w : Word3) :
     frobNorm (evalWord Y (sortWord w)) ≤ M ^ w.length * Real.sqrt (Fintype.card n : ℝ) := by
-  have h := frobNorm_evalWord_mul_le Y M hB (sortWord w) (1 : Matrix n n ℂ)
-  rw [Matrix.mul_one] at h
   have hlen : (sortWord w).length = w.length := by
     induction w with
     | nil => simp [sortWord]
@@ -160,7 +162,8 @@ private lemma norm_evalWord_sortWord_le_card {n : Type*} [Fintype n] [DecidableE
               unfold insertSorted
               split_ifs <;> simp [ihs]
         simp [sortWord, hins, ih]
-  rw [hlen] at h
+  have h := frobNorm_evalWord_mul_le Y M hB (sortWord w) (1 : Matrix n n ℂ)
+  rw [Matrix.mul_one, hlen] at h
   have hone : frobNorm (1 : Matrix n n ℂ) = Real.sqrt (Fintype.card n : ℝ) := by
     unfold frobNorm frobNormSq
     have hrow : ∀ i : n, ∑ j : n, Complex.normSq ((1 : Matrix n n ℂ) i j) = 1 := by
@@ -245,6 +248,7 @@ theorem wordSeries_trace_vanishing_quad_comm_bound
       hG.hY0 hG.hP0_orth hG.hP0_sum hG.hY1 hG.hP1_orth hG.hP1_sum
       hG.hY2 hG.hP2_orth hG.hP2_sum w]
     simp only [Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, Finset.mul_sum, mul_assoc]
+    rfl
   have hsorted_sum_zero :
       (∑' w : Word3, f w * Matrix.trace (evalWord Y (sortWord w))) = 0 := by
     have h1 : ∀ w, f w * Matrix.trace (evalWord Y (sortWord w)) =
@@ -288,7 +292,7 @@ theorem wordSeries_trace_vanishing_quad_comm_bound
       intro t
       classical
       induction t using Finset.induction_on with
-      | empty => simpa using summable_zero
+      | empty => simp
       | insert p t hp iht =>
           simpa [Finset.sum_insert hp] using ((hsc_sum p.1 p.2.1 p.2.2).mul_right _).add iht
     exact hfin Finset.univ
@@ -329,6 +333,18 @@ private lemma frobNorm_finset_sum_le' {n ι : Type*} [Fintype n] [DecidableEq n]
       rw [Finset.sum_insert hx, Finset.sum_insert hx]
       exact le_trans (frobNorm_add_le _ _) (add_le_add (le_refl _) ih)
 
+private lemma tendsto_finset_sum_real {ι α : Type*} {l : Filter α}
+    (s : Finset ι) (f : ι → α → ℝ) (a : ι → ℝ)
+    (hf : ∀ i ∈ s, Filter.Tendsto (f i) l (nhds (a i))) :
+    Filter.Tendsto (fun x => ∑ i ∈ s, f i x) l (nhds (∑ i ∈ s, a i)) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [tendsto_const_nhds]
+  | insert x s hx ih =>
+      have h1 := hf x (Finset.mem_insert_self x s)
+      have h2 := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
+      simpa [Finset.sum_insert hx] using h1.add h2
+
 private lemma frobNorm_tsum_mat_le {n : Type*} [Fintype n] [DecidableEq n]
     (g : Word3 → Matrix n n ℂ) (hg : Summable (fun w : Word3 => frobNorm (g w))) :
     frobNorm (Matrix.of fun i j => ∑' w : Word3, g w i j) ≤ ∑' w : Word3, frobNorm (g w) := by
@@ -341,8 +357,8 @@ private lemma frobNorm_tsum_mat_le {n : Type*} [Fintype n] [DecidableEq n]
       Filter.atTop
       (nhds (frobNormSq (Matrix.of fun i j => ∑' w : Word3, g w i j))) := by
     unfold frobNormSq
-    refine tendsto_finset_sum Finset.univ fun i _ => ?_
-    refine tendsto_finset_sum Finset.univ fun j _ => ?_
+    refine tendsto_finset_sum_real Finset.univ _ _ fun i _ => ?_
+    refine tendsto_finset_sum_real Finset.univ _ _ fun j _ => ?_
     have hcont : Continuous (fun z : ℂ => Complex.normSq z) := Complex.continuous_normSq
     have hsum_ij : Filter.Tendsto (fun s : Finset Word3 => (∑ w ∈ s, g w) i j)
         Filter.atTop (nhds (∑' w : Word3, g w i j)) := by
@@ -447,7 +463,7 @@ theorem wordSeries_frobNorm_zeroSum_vanishing_bound
     have hpow : M ^ w.length ≤ R ^ w.length := pow_le_pow_left₀ hM_pos.le hMR.le w.length
     have h1 := mul_le_mul_of_nonneg_left hw (norm_nonneg (f w))
     have h2 := mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right hpow (Real.sqrt_nonneg _)) (norm_nonneg (f w))
+      (mul_le_mul_of_nonneg_right hpow (Real.sqrt_nonneg (Fintype.card n : ℝ))) (norm_nonneg (f w))
     unfold wordTermWeight
     linarith
   have hdiff_mat_eq : evalWordSeriesMat Y f - sortedMat =
@@ -494,6 +510,7 @@ theorem wordSeries_frobNorm_zeroSum_vanishing_bound
         hY0 hP0_orth hP0_sum hY1 hP1_orth hP1_sum hY2 hP2_orth hP2_sum w]
       simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum,
         Fintype.sum_prod_type, mul_assoc]
+      rfl
     rw [show (fun w => f w * evalWord Y (sortWord w) i j) = _ from funext hterm]
     rw [← tsum_finset_sum_complex Finset.univ _ fun p _ => (hsc_sum p.1 p.2.1 p.2.2).mul_right _]
     rw [Fintype.sum_prod_type]
@@ -532,19 +549,19 @@ theorem wordSeries_frobNorm_zeroSum_vanishing_bound
       rw [hY0, Matrix.sum_mul]
       rw [Finset.sum_eq_single a]
       · rw [Matrix.smul_mul, hP0_orth a a]; simp
-      · intro x _ hxa; simp [Matrix.smul_mul, hP0_orth x a, hxa]
+      · intro x _ hxa; simp [hP0_orth x a, hxa]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     have hY1P1 : Y 1 * P1 b = lam1 b • P1 b := by
       rw [hY1, Matrix.sum_mul]
       rw [Finset.sum_eq_single b]
       · rw [Matrix.smul_mul, hP1_orth b b]; simp
-      · intro x _ hxb; simp [Matrix.smul_mul, hP1_orth x b, hxb]
+      · intro x _ hxb; simp [hP1_orth x b, hxb]
       · intro hmem; exact absurd (Finset.mem_univ b) hmem
     have hY2P2 : Y 2 * P2 c = lam2 c • P2 c := by
       rw [hY2, Matrix.sum_mul]
       rw [Finset.sum_eq_single c]
       · rw [Matrix.smul_mul, hP2_orth c c]; simp
-      · intro x _ hxc; simp [Matrix.smul_mul, hP2_orth x c, hxc]
+      · intro x _ hxc; simp [hP2_orth x c, hxc]
       · intro hmem; exact absurd (Finset.mem_univ c) hmem
     have hS0_id : (lam0 a + lam1 b + lam2 c) • (P0 a * P1 b * P2 c) =
         (Y 0 + Y 1 + Y 2) * (P0 a * P1 b * P2 c) -
@@ -684,8 +701,10 @@ theorem evalWord_orbit_deriv_bound {n : Type*} [Fintype n] [DecidableEq n]
     add_nonneg (add_nonneg (frobNorm_nonneg _) (frobNorm_nonneg _)) (frobNorm_nonneg _)
   have hYi_le : ∀ i : Fin 3, frobNorm (Y' i) ≤ frobNorm (Y' 0) + frobNorm (Y' 1) + frobNorm (Y' 2) := by
     intro i
-    fin_cases i <;> dsimp only <;>
-      linarith [frobNorm_nonneg (Y' 0), frobNorm_nonneg (Y' 1), frobNorm_nonneg (Y' 2)]
+    match i with
+    | 0 => linarith [frobNorm_nonneg (Y' 1), frobNorm_nonneg (Y' 2)]
+    | 1 => linarith [frobNorm_nonneg (Y' 0), frobNorm_nonneg (Y' 2)]
+    | 2 => linarith [frobNorm_nonneg (Y' 0), frobNorm_nonneg (Y' 1)]
   induction w with
   | nil =>
       simp [derivEvalWord, frobNorm, frobNormSq]
@@ -772,7 +791,7 @@ theorem equalization_affine_ift_exists_unique
     (A : E →ₗ[ℝ] F) (R : F →ₗ[ℝ] E)
     (hAR : ∀ y : F, A (R y) = y)
     (C_R M_H L_H ρ t : ℝ)
-    (hCR : 0 ≤ C_R) (hMH : 0 ≤ M_H) (hLH : 0 ≤ L_H) (hρ : 0 ≤ ρ)
+    (hCR : 0 ≤ C_R) (_hMH : 0 ≤ M_H) (_hLH : 0 ≤ L_H) (hρ : 0 ≤ ρ)
     (hR_bound : ∀ y : F, ‖R y‖ ≤ C_R * ‖y‖)
     (b0 : F) (H : ℝ → E → F)
     (hH_bound : ∀ θ : E, ‖θ - (-R b0)‖ ≤ ρ → ‖H t θ‖ ≤ M_H)
@@ -876,7 +895,7 @@ private lemma dotProduct_star_mulVec_left {n : Type*} [Fintype n]
     dotProduct (star (A.mulVec x)) y = dotProduct (star x) (Aᴴ.mulVec y) := by
   simp only [dotProduct, Matrix.mulVec, Matrix.conjTranspose_apply, Pi.star_apply,
     star_sum, star_mul']
-  calc ∑ i : n, (∑ j : n, star (x j) * star (A i j)) * y i
+  calc ∑ i : n, (∑ j : n, star (A i j) * star (x j)) * y i
       = ∑ i : n, ∑ j : n, star (x j) * (star (A i j) * y i) := by
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [Finset.sum_mul]
@@ -953,7 +972,8 @@ theorem section5_2_graph_map_residual_eq {n : Type*} [Fintype n] [DecidableEq n]
       rw [← Matrix.mul_assoc, hE2]
     rw [hE_RF_tail, smul_zero, sub_zero, hE_E, hE_E, hE_E]
     have hJ_RF : E * (J * (R_F * (F * (J * E)))) = E * (J * (F * (R_F * (F * (J * E))))) := by
-      rw [← hRF_F, Matrix.mul_assoc]
+      conv_lhs => rw [← hRF_F]
+      simp only [Matrix.mul_assoc]
     rw [hJ_RF]
   -- F-component vanishes identically
   have hF_part : F * ((J - γ • 1) * L_g) = 0 := by
@@ -1041,17 +1061,16 @@ theorem schur_complement_le_gamma_of_pos_def {n : Type*} [Fintype n] [DecidableE
   -- Cross terms vanish because (J - γ I) L_g = E J_schur and F E = 0
   have hcross1 : dotProduct (star w) (((J - (γ : ℂ) • 1).mulVec u)) = 0 := by
     have hu : (J - (γ : ℂ) • 1).mulVec u = (E * J_schur).mulVec (E.mulVec v) := by
-      have := congrArg (fun M : Matrix n n ℂ => M.mulVec (E.mulVec v)) hres
-      simpa [u, Matrix.mulVec_mulVec] using this
+      dsimp only [u]
+      rw [Matrix.mulVec_mulVec, hres]
     rw [hu, ← hFw, dotProduct_star_mulVec_left, hFherm, Matrix.mulVec_mulVec,
       ← Matrix.mul_assoc, hFE, Matrix.zero_mul, Matrix.zero_mulVec, dotProduct_zero]
   have hcross2 : dotProduct (star u) (((J - (γ : ℂ) • 1).mulVec w)) = 0 := by
     have hHerm : (J - (γ : ℂ) • 1)ᴴ = J - (γ : ℂ) • 1 := by
-      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, hJherm, Complex.star_def]
+      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, hJherm]
     have hstar : dotProduct (star u) ((J - (γ : ℂ) • 1).mulVec w) =
         star (dotProduct (star w) ((J - (γ : ℂ) • 1).mulVec u)) := by
-      rw [dotProduct_star_comm, ← hHerm, ← dotProduct_star_mulVec_left,
-        dotProduct_star_comm, star_star]
+      rw [dotProduct_star_comm, dotProduct_star_mulVec_left, hHerm]
     rw [hstar, hcross1, star_zero]
   -- Expand matQuadForm (J - γ I) v = matQuadForm J_schur (E v) - matQuadForm (γ F - F J F) w
   have hexp : matQuadForm (J - (γ : ℂ) • 1) v =
@@ -1357,9 +1376,7 @@ theorem section5_1_block_unitary_dist_from_offdiag_and_polar {n : Type*} [Fintyp
       · intro j _ hji; simp [Ne.symm hji]
       · intro hmem; exact absurd (Finset.mem_univ i) hmem
     rw [Finset.sum_congr rfl fun i _ => hinner i, Finset.sum_add_distrib]
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    split_ifs <;> rfl
+    rfl
   rw [hdecomp]
   have hdiag_sum : (∑ i : Fin 3, frobNormSq (Matrix.of (fun r s => U (i, r) (i, s)) - W i)) ≤
       3 * C_diag * ε ^ 2 := by
@@ -1399,11 +1416,11 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
       rw [hB, Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Wᴴ W, hW,
         Matrix.one_mul, hPherm]
     have hP2 : P * P = ∑ a : α, (((σ a) ^ 2 : ℝ) : ℂ) • Q a := by
-      simp only [P, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+      simp only [P, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · rw [hQ_orth a a, if_pos rfl, Complex.ofReal_pow, sq]
-      · intro b _ hba; simp [hQ_orth a b, Ne.symm hba]
+      · simp [hQ_orth a a, smul_smul, Complex.ofReal_pow, sq]
+      · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [h1, hP2]
     have hone : (1 : Matrix n n ℂ) = ∑ a : α, (1 : ℂ) • Q a := by simp [hQ_sum]
@@ -1414,21 +1431,21 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
   have horth_frob : ∀ c : α → ℝ,
       frobNormSq (∑ a : α, (c a : ℂ) • Q a) = ∑ a : α, (c a) ^ 2 * frobNormSq (Q a) := by
     intro c
-    rw [frobNormSq_eq_re_trace]
+    rw [← frobNormSq_eq_re_trace]
     have hprod : (∑ a : α, (c a : ℂ) • Q a)ᴴ * (∑ a : α, (c a : ℂ) • Q a) =
         ∑ a : α, (((c a) ^ 2 : ℝ) : ℂ) • ((Q a)ᴴ * Q a) := by
       simp only [Matrix.conjTranspose_sum, Matrix.conjTranspose_smul, Complex.star_def,
         Complex.conj_ofReal, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul,
-        smul_smul, hQ_herm]
+        hQ_herm]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · rw [hQ_orth a a, if_pos rfl, Complex.ofReal_pow, sq]
-      · intro b _ hba; simp [hQ_orth a b, Ne.symm hba]
+      · simp [hQ_orth a a, smul_smul, Complex.ofReal_pow, sq]
+      · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [hprod, Matrix.trace_sum, Complex.re_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Matrix.trace_smul, smul_eq_mul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-      zero_mul, sub_zero, ← frobNormSq_eq_re_trace]
+      zero_mul, sub_zero, frobNormSq_eq_re_trace]
   rw [hBsubW, hP1, hBHB, horth_frob, horth_frob]
   refine Finset.sum_le_sum fun a _ => ?_
   have h1 : (σ a - 1) ^ 2 ≤ (1 - (σ a) ^ 2) ^ 2 := by
@@ -1552,32 +1569,33 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
   have hglob := section5_2_global_Gt_lower_bound_from_wordPoly μ κ M δ t hκ hμ hM1 ht0 Y hY hB
     lam0 P0 lam1 P1 lam2 P2 hG hM0 hM1' hM2 hS0_tr pR hvan C_R hCR_pos hCR_ge ht_le
     GtK G0K r Cg C2 hTaylor
-  set Dsq := normFrobNormSq (Y 0 + Y 1 + Y 2) + normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0)
-  have hD_nn : 0 ≤ Dsq := add_nonneg
-    (mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (frobNormSq_nonneg _))
-    (mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (frobNormSq_nonneg _))
+  have hD_nn : 0 ≤ normFrobNormSq (Y 0 + Y 1 + Y 2) + normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) :=
+    add_nonneg
+      (mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (frobNormSq_nonneg _))
+      (mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (frobNormSq_nonneg _))
+  dsimp only at hglob ⊢
+  generalize normFrobNormSq (Y 0 + Y 1 + Y 2) + normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) = Dsq at hglob hD_nn ⊢
   have ha_ge : (4 / 9 : ℝ) * c0 * r ^ 2 ≤ G0K := by
     have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith
     nlinarith
-  -- Young's inequality: Cg * t^3 * √Dsq * r ≤ (c0 / 9) * r^2 + (9 / (4 c0)) * Cg^2 * t^6 * Dsq
+  -- Young's inequality: Cg * t^3 * √Dsq * r ≤ (c0 / 9) * r^2 + (min κ μ / 4) * t^4 * Dsq
   have hyoung : Cg * t ^ 3 * Real.sqrt Dsq * r ≤
       (c0 / 9) * r ^ 2 + (min κ μ / 4) * t ^ 4 * Dsq := by
-    have hsq : 0 ≤ (Real.sqrt (c0 / 9) * r - Cg * t ^ 3 * Real.sqrt Dsq / (2 * Real.sqrt (c0 / 9))) ^ 2 :=
-      sq_nonneg _
-    have hsc_pos : 0 < Real.sqrt (c0 / 9) := Real.sqrt_pos.mpr (by linarith)
-    have hsc_sq : Real.sqrt (c0 / 9) ^ 2 = c0 / 9 := Real.sq_sqrt (by linarith)
     have hD_sq : Real.sqrt Dsq ^ 2 = Dsq := Real.sq_sqrt hD_nn
     have h1 : Cg * t ^ 3 * Real.sqrt Dsq * r ≤
         (c0 / 9) * r ^ 2 + Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9)) := by
-      have hexp : (Real.sqrt (c0 / 9) * r - Cg * t ^ 3 * Real.sqrt Dsq / (2 * Real.sqrt (c0 / 9))) ^ 2 =
-          (c0 / 9) * r ^ 2 - Cg * t ^ 3 * Real.sqrt Dsq * r +
-            Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9)) := by
-        have hne : Real.sqrt (c0 / 9) ≠ 0 := hsc_pos.ne'
-        field_simp
-        ring_nf
-        rw [hD_sq]
-        ring
-      linarith
+      have hsq' : 0 ≤ (2 * (c0 / 9) * r - Cg * t ^ 3 * Real.sqrt Dsq) ^ 2 := sq_nonneg _
+      have hexp : (2 * (c0 / 9) * r - Cg * t ^ 3 * Real.sqrt Dsq) ^ 2 =
+          4 * (c0 / 9) ^ 2 * r ^ 2 - 4 * (c0 / 9) * (Cg * t ^ 3 * Real.sqrt Dsq * r) +
+            Cg ^ 2 * t ^ 6 * (Real.sqrt Dsq) ^ 2 := by ring
+      rw [hD_sq] at hexp
+      have hpos4 : 0 < 4 * (c0 / 9) := by linarith
+      have hineq : 4 * (c0 / 9) * (Cg * t ^ 3 * Real.sqrt Dsq * r) ≤
+          4 * (c0 / 9) * ((c0 / 9) * r ^ 2 + Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9))) := by
+        have hcancel : 4 * (c0 / 9) * (Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9))) =
+            Cg ^ 2 * t ^ 6 * Dsq := mul_div_cancel₀ _ hpos4.ne'
+        nlinarith
+      exact le_of_mul_le_mul_left hineq hpos4
     have h2 : Cg ^ 2 * t ^ 6 * Dsq / (4 * (c0 / 9)) ≤ (min κ μ / 4) * t ^ 4 * Dsq := by
       rw [div_le_iff₀ (by linarith : (0 : ℝ) < 4 * (c0 / 9))]
       have ht4_nn : 0 ≤ t ^ 4 := by positivity
@@ -1592,9 +1610,7 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
     linarith
   have hC2r : C2 * t * r ^ 2 ≤ (c0 / 9) * r ^ 2 :=
     mul_le_mul_of_nonneg_right ht_small1 (sq_nonneg r)
-  have hglob' : GtK ≥ (min κ μ / 2) * t ^ 4 * Dsq + G0K - Cg * t ^ 3 * Real.sqrt Dsq * r - C2 * t * r ^ 2 :=
-    hglob
-  linarith [hglob', ha_ge, hyoung, hC2r]
+  linarith [hglob, ha_ge, hyoung, hC2r]
 
 /-- **End-to-End Section 5.3 Nonmember `c' t⁴ / h` Gap from `WordPoly` `eq:center` + `eq:rigid`**:
 wires `section5_3_unconditional_eq_coerce_from_wordPoly` directly into `nonmember_eps_ge_c_t4_div_h`,

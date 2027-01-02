@@ -1,5 +1,5 @@
 name = "NormalOrbitMonoids"
-defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF", "ExplicitFixedPointAndUHFBridge", "CoupledSystemGapAndUHFCompletion", "ExplicitPolynomialIFTAndCStarClosure", "FaithfulPaperInstantiation", "ExplicitAnalyticClosure"]
+defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF", "ExplicitFixedPointAndUHFBridge", "CoupledSystemGapAndUHFCompletion", "ExplicitPolynomialIFTAndCStarClosure", "FaithfulPaperInstantiation", "ExplicitAnalyticClosure", "ConcreteDeformationClosure", "ExplicitDeformationOperators", "PhysicalSpectralDeformationBridge", "CoupledFixedPointAndCStarOrbitClosure"]
 
 [[require]]
 name = "mathlib"
@@ -59,3 +59,15 @@ name = "FaithfulPaperInstantiation"
 
 [[lean_lib]]
 name = "ExplicitAnalyticClosure"
+
+[[lean_lib]]
+name = "ConcreteDeformationClosure"
+
+[[lean_lib]]
+name = "ExplicitDeformationOperators"
+
+[[lean_lib]]
+name = "PhysicalSpectralDeformationBridge"
+
+[[lean_lib]]
+name = "CoupledFixedPointAndCStarOrbitClosure"

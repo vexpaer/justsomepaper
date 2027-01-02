@@ -1422,7 +1422,7 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
       simp only [P, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, Complex.ofReal_pow, sq]
+      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, sq, Complex.ofReal_mul]
       · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [h1, hP2]
@@ -1442,7 +1442,7 @@ theorem section5_1_polar_block_frob_le_defect {n α : Type*} [Fintype n] [Decida
         hQ_herm]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Finset.sum_eq_single a]
-      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, Complex.ofReal_pow, sq]
+      · simp only [hQ_orth a a, ↓reduceIte, smul_smul, sq, Complex.ofReal_mul]
       · intro b _ hba; simp [hQ_orth b a, hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
     rw [hprod, Matrix.trace_sum, Complex.re_sum]
@@ -1658,9 +1658,7 @@ theorem section5_3_nonmember_gap_from_wordPoly_end_to_end
   have hcoerce := section5_3_unconditional_eq_coerce_from_wordPoly μ κ M δ t hκ hμ hM1 ht0 Y hY hB
     lam0 P0 lam1 P1 lam2 P2 hG hM0 hM1' hM2 hS0_tr pR hvan C_R hCR_pos hCR_ge ht_le
     GtK G0K r a c0 Cg C2 hc0 hCg hC2 hr ha hrigid hnear ht_small1 ht_small2 hTaylor
-  have hc1_pos : 0 < min κ μ / 4 := by
-    have : 0 < min κ μ := lt_min hκ hμ
-    linarith
+  have hc1_pos : 0 < min κ μ / 4 := div_pos (lt_min hκ hμ) (by norm_num)
   exact nonmember_eps_ge_c_t4_div_h (min κ μ / 4) (2 * c0 / 9) CW t
     (normFrobNormSq (Y 0 + Y 1 + Y 2) + normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0))
     (r ^ 2) GtK ε c_gap m0 h

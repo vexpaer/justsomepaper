@@ -225,6 +225,7 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
     rw [huN] at hN1
     have hq_le : q * wordSeriesNorm R (fun w => u N w - fstar w) ≤ ε := by
       nlinarith
+    dsimp only [ε] at hN1 hq_le
     linarith
   have hfix : F fstar = fstar := by
     have hsub := wordSeries_summable_sub hR.le hFf_s hfstar_s
@@ -763,6 +764,7 @@ theorem matExp_conjTranspose {n : Type*} [Fintype n] [DecidableEq n]
     ((t : ℂ) ^ k / (k.factorial : ℂ)) * (Zᴴ ^ k) i j
   rw [star_mul', star_div₀, star_pow, Complex.star_def, Complex.conj_ofReal,
     Complex.conj_natCast, hpow]
+  rfl
 
 private lemma complex_exp_antidiagonal (s t : ℝ) (m : ℕ) :
     ∑ p ∈ Finset.antidiagonal m,
@@ -837,12 +839,12 @@ theorem matExp_add {n : Type*} [Fintype n] [DecidableEq n]
       have h1 := le_trans (norm_entry_le_frobNorm (Z ^ p.1) i r) (frobNorm_pow_le Z p.1)
       have h2 := le_trans (norm_entry_le_frobNorm (Z ^ p.2) r j) (frobNorm_pow_le Z p.2)
       have h1m := mul_le_mul_of_nonneg_left h1
-        (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg _))
+        (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg p.1.factorial))
       have h2m := mul_le_mul_of_nonneg_left h2
-        (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg _))
+        (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg p.2.factorial))
       have hprod_le := mul_le_mul h1m h2m
-        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg _)) (norm_nonneg _))
-        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg _))
+        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg p.2.factorial)) (norm_nonneg _))
+        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg p.1.factorial))
           (mul_nonneg hC (pow_nonneg hM p.1)))
       have halg : (|s| ^ p.1 / (p.1.factorial : ℝ) * (C * M ^ p.1)) *
           (|t| ^ p.2 / (p.2.factorial : ℝ) * (C * M ^ p.2)) =
@@ -995,7 +997,7 @@ private lemma matExp_hasDerivAt_zero {n : Type*} [Fintype n] [DecidableEq n]
     rw [Complex.real_smul, Complex.ofReal_inv]
     have hc_ne : (h : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh_ne
     field_simp [hc_ne]
-  rw [dist_eq_norm, hsmul, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs]
+  rw [dist_eq_norm, zero_add, hsmul, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs]
   have h1 : |h|⁻¹ * ‖matExp Z h i j - (1 : Matrix n n ℂ) i j - (h : ℂ) * Z i j‖ ≤
       |h| * B := by
     have hmul := mul_le_mul_of_nonneg_left hrem_h (inv_nonneg.mpr (abs_nonneg h))
@@ -1027,7 +1029,7 @@ theorem matExp_hasDerivAt {n : Type*} [Fintype n] [DecidableEq n]
     have h0' : HasDerivAt (fun t : ℝ => matExp Z t i r) (Z i r) (s - s) := by
       simpa [sub_self] using matExp_hasDerivAt_zero Z i r
     have h0 : HasDerivAt (fun t : ℝ => matExp Z (t - s) i r) (Z i r) s := by
-      simpa using h0'.comp s hsub
+      simpa using h0'.scomp s hsub
     exact h0.mul_const (matExp Z s r j)
   simpa [Matrix.mul_apply] using HasDerivAt.fun_sum fun r _ => hterm r
 
@@ -1207,19 +1209,28 @@ theorem uhfGNS_cauchy_schwarz {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
       Complex.re_ofReal_mul]
   rw [hre]
   have hcs := hilbert_schmidt_cauchy_schwarz A B
+  have hre_le : ((Aᴴ * B).trace).re ^ 2 ≤ Complex.normSq (Aᴴ * B).trace := by
+    rw [Complex.normSq_apply]
+    nlinarith [sq_nonneg ((Aᴴ * B).trace).im]
   have hinv_sq : ((Fintype.card n : ℝ)⁻¹) ^ 2 * ((Aᴴ * B).trace).re ^ 2 ≤
       ((Fintype.card n : ℝ)⁻¹) ^ 2 * (frobNormSq A * frobNormSq B) :=
-    mul_le_mul_of_nonneg_left hcs (sq_nonneg _)
+    mul_le_mul_of_nonneg_left (le_trans hre_le hcs) (sq_nonneg _)
   nlinarith
 
 /-- Unitary invariance of the GNS `L²(τ)` norm at every UHF stage:
 `‖U A Uᴴ‖_{2,τ}² = ‖A‖_{2,τ}²`. -/
 theorem uhfGNS_unitary_conj {n : Type*} [Fintype n] [DecidableEq n]
-    {U A : Matrix n n ℂ} (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) :
+    {U A : Matrix n n ℂ} (hU1 : Uᴴ * U = 1) (_hU2 : U * Uᴴ = 1) :
     normFrobNormSq (U * A * Uᴴ) = normFrobNormSq A := by
   unfold normFrobNormSq
   congr 1
-  rw [frobNormSq_unitary_mul_right _ hU2, frobNormSq_unitary_mul_left A hU1]
+  rw [← frobNormSq_eq_re_trace, ← frobNormSq_eq_re_trace]
+  congr 1
+  have h1 : (U * A * Uᴴ)ᴴ * (U * A * Uᴴ) = U * (Aᴴ * A) * Uᴴ := by
+    simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, hU1, Matrix.one_mul,
+      ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+  rw [h1, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU1, Matrix.one_mul]
 
 /-- End-to-end inductive-limit UHF attainment theorem (Theorem 2):
 for any unbounded UHF tower `T` divisible by `m₀ > 0` (`T.d j = m₀ * h j`), if rational cycle

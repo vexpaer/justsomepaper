@@ -1,0 +1,25 @@
+three hierarchical profiles [(51, 45, 45, [15, 11, 11, 0], ('opposite', [13, 1, 1, 1])), (50, 45, 46, [15, 12, 13, 0], ('opposite', [13, 0, 1, 2])), (49, 46, 46, [15, 13, 13, 0], ('opposite', [13, 0, 0, 3]))]
+four exact direct profiles [(49, 45, 47, [15, 13, 14, 0], None), (48, 45, 48, [15, 13, 15, 0], None), (48, 46, 47, [15, 14, 15, 0], None), (47, 47, 47, [15, 15, 15, 0], None)]
+n=6 t=47 total=141 min=14 C=49 basefloor=45 prime=1000003 Bnodes=279586 B=40460 Dnodes=396625154 cert=396625154 fails=0 rankops=0 direct=6054
+n=6 t=47 total=141 min=15 C=48 basefloor=45 prime=1000003 Bnodes=279586 B=40460 Dnodes=10825228 cert=10825228 fails=0 rankops=0 direct=166
+n=6 t=47 total=141 min=15 C=47 basefloor=45 prime=1000003 Bnodes=279586 B=40460 Dnodes=40460 cert=40460 fails=0 rankops=0 direct=1
+n=6 t=48 total=141 min=15 C=48 basefloor=45 prime=1000003 Bnodes=211726 B=29552 Dnodes=4343951 cert=4343951 fails=0 rankops=0 direct=67
+t 54 total 3804 pass 3412 hold 392
+cases 392 win 392 hold 0 alloc 129672
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+t 54 profiles 84376 hier 66844 corner 17255 hold 277 alloc 11233811
+leaves 7785062 keys 9495
+cliques 2643 sum feasible 295
+row+fvector exact feasible 3 global CSP feasible 0 failed 3 search 3 momfail 1 row cache CacheInfo(hits=17, misses=5, maxsize=None, currsize=5)
+t 53 total 7703 pass 6094 hold 1609
+cases 1609 win 1608 hold 1 alloc 667192
+profile 1 cases 21239 hold 93 cumulative 21239 / 93
+profiles=1 bad=1 cases=21239 pass=21146 hold=93 alloc=6970107
+leaves 7580 keys 253
+profile 27 23 23 15 23 15 15 0 types 93 nodes 106242 solutions 0
+profiles 1 unresolved 0 nodes 106242 sol 0
+t 52 profiles 151646 hier 103799 corner 47371 hold 476 alloc 20920937
+cliques 2193 sum feasible 558
+row+fvector exact feasible 0 global CSP feasible 0 failed 0 search 0 momfail 0 row cache CacheInfo(hits=21, misses=16, maxsize=None, currsize=16)
+ALL CLAIMED SCOPES PASSED

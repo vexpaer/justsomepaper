@@ -1,0 +1,109 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={High-incidence sixteen-jet coordinate projections at size 141}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{High-incidence sixteen-jet coordinate projections at size 141}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We develop an opposite-corner tangent transfer for multiaffine interpolation, and couple exact section-rank tables with incidence multiset and shadow constraints. This proves dominance at sixteen generic jets for the eight-variable size-141 tuple of minimum incidence 54, raising the residual ledger to 82/90. Every size-141 eight-variable family of minimum incidence at least 45 with a missing two-face is also dominant, as are minimum-incidence-53 families with a missing three-face and minimum-incidence-52 families containing all three-faces. The universal border-rank-sixteen non-PSD witness minimum remains $141\le R_{16}\le145$.
+\end{abstract}
+\section{Notation and opposite-corner transfer}
+Use the downward multiaffine coordinate family $I$ and generic jet rank $D_k(I)$ of \cite{prior,near,hier}. The family has eight active variables and $|I|=141$. Incidence means the number of faces containing a specified variable. Splitting two variables gives four downward families $I_{ab}$, $ab\in\{00,01,10,11\}$, in six remaining variables. Place $k_c$ full samples at each corner $c$, with $\sum_c k_c=16$. Coordinates at infinity use the local reciprocal chart. Write $v_c=k_{c\oplus1}+k_{c\oplus2}$ for the number of adjacent samples. At zero scale the four blocks are independent: each receives $k_c$ full base jets and $v_c$ pure values from adjacent split-coordinate derivative columns. In a further split by a base coordinate $z$, write $I_c=J_0\sqcup zJ_1$. A chart with $K$ full base jets, $V$ additional values and a $z$ derivative retained at $R\le V$ of those values has rank at least
+\[
+ F_c(K,V,R)=\min\left(|I_c|,V-R+
+ \max_{0\le j\le K}\{\min(|J_0|,D_j(J_0)+K-j+R)
+ +\min(|J_1|,D_{K-j}(J_1)+j+R)\}\right).
+\]
+Indeed, split the $K$ full jets between the $z=0$ and $z=\infty$ charts. The $R$ chosen value/derivative pairs each give an independent generic value in both layers. The remaining $V-R$ unrelated values fill any remaining dimension up to capacity. This formula is a rank lower bound, not a claim of an exact generic rank.
+
+\begin{lemma}[Opposite-corner transfer]
+Suppose that a source corner $c$ is full even after downgrading $U_c$ chosen full jets to values, i.e. $F_c(k_c-U_c,v_c+U_c,0)=|I_c|$. At any of these $U_c$ points, its six base-derivative coefficients can be freely prescribed in the unperturbed column kernel. Each point may upgrade its existing value at either adjacent target corner to a full jet by perturbing the corresponding split coordinate. If $I_c$ omits a base variable $z$, each of the other $k_c-U_c$ samples also has an identically zero $z$-derivative column and can upgrade one adjacent target value to a value plus a $z$ derivative. The transfers can be made simultaneously from two opposite source corners, with any distribution among their adjacent targets, provided each of the target charts is full after the designated upgrades. With one source, the opposite corner must already be full.
+\end{lemma}
+\begin{proof}
+At a downgraded point the source chart without all six base derivatives is full, so any prescribed coefficients on those derivative columns can be canceled by the retained source columns. Prescriptions at all downgraded points are simultaneous. A perturbation in one split coordinate carries their first-order derivatives into the adjacent target block. Corrections in the source values at the perturbed points give the corresponding already present target values; all other source correction columns are unperturbed. The genuine zero $z$-derivative columns give the same first-order effect in that direction without any source correction. Opposite corners have no incident value columns at each other's selected points (only adjacent corners contribute such values), so cancellation at one opposite source cannot use any nonzero-order perturbed columns of the other source. The first-order quotient columns thus contain the mutually prescribed full and partial derivative sets in the target blocks. The target chart conditions say that they span the remaining quotient. Independent generic base coordinates make all source and target open-rank conditions simultaneous. Equivalently the relevant leading minor in the scale parameter is nonzero. All tests below use this implication only; if its hypotheses are not certified a profile remains unresolved.
+\end{proof}
+
+\section{Missing pairs at high incidence}
+If $xy\notin I$, write $I=C\sqcup xL\sqcup yM$ over the other six variables with $L,M\subseteq C$, $|L|\le |M|$. Minimum incidence $t\ge45$ forces $|C|\ge|M|\ge|L|\ge45$, so there are seven size profiles; for $t\ge48$ a missing pair is impossible. For each base variable with layer incidences $(p,q,r)$, we impose
+\[
+ 0\le p\le \lfloor|C|/2\rfloor,\quad
+ \max(0,p-|C|+|L|)\le q\le\min(p,\lfloor |L|/2\rfloor)
+\]
+and the analogous bounds for $r$ using $M$, together with $p+q+r\ge45$. The profile test minimizes each layer incidence over these necessary constraints, then uses the prior two-field six-variable rank tables. The opposite-corner test (with six-variable rank bounds directly, rather than the auxiliary $z$ split) fills $(|C|,|L|,|M|)=(51,45,45),(50,45,46),(49,46,46)$ with corner allocations $(13,1,1,1),(13,0,1,2),(13,0,0,3)$, respectively. The empty $11$ corner has genuine zero base derivatives, and the $00$ block can also transfer any certified free jets.
+
+The four unresolved profiles admit a direct finite certificate. Use $M$ as the original link $B$, with $A=C\sqcup yL$. The incidence floor on $B$ is at least $\lceil(45-2(|C|-|M|))/3\rceil$, by the same inclusion estimate as \cite{hier}. Enumerate $B$ on six variables up to relabeling its pair graph, all compatible higher faces, all extensions $C$ of prescribed size, and all $L\subseteq C$ of prescribed size. Validate all base incidences. For certification take the invertible $128\times128$ seven-cube Jacobian $J$ of sixteen samples at generic integral base points in prime field $1000003$. Check $JT=\operatorname{diag}(Z)J$, where the scalar sample weights $Z$ are repeated for each jet. If $f(x,z)=a(x)+zb(x)$ vanishes with its full jets, the $z$ derivatives give all sixteen values of $b$ zero, and the remaining equations yield $a=-Tb$. Consequently it is enough that the image under $T$ of the nullspace of the sixteen values on $B$ is injective on coordinates missing from $A$. This is checked exactly. To reduce cost, start with the two copies of the dual complement of $B$ and compute their full-rank relation space, then update by the deleted-coordinate rows and added-coordinate relations. If $d$ old rows are removed, the new span rank is the old rank minus $d$ plus the rank of the restrictions to those coordinates of the old relations and the new row representations. The code checks these representations and independently recomputes direct ranks at fixed intervals and on every exceptional result.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$|C|$&$|L|$&$|M|$&compatible rank tests&reverse checks\\
+\midrule
+49&45&47&396,625,154&6,054\\
+48&45&48&4,343,951&67\\
+48&46&47&10,825,228&166\\
+47&47&47&40,460&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every test passed. Thus every non-dominant eight-variable size-141 family at minimum incidence at least 45 has the complete pair graph.
+\section{Missing triples}
+Suppose $xyz\notin I$. The three-variable sections $J_S$ over five base variables, indexed by $S\subseteq\{x,y,z\}$, satisfy $m_S=|J_S|\le32$, $m_T\le m_S$ when $S\subseteq T$, $m_{xyz}=0$, $\sum m_S=141$, and each split-variable incidence is at least $t$. For a base variable let $u_S$ denote its layer incidences. In addition to $\sum_T u_T\ge t$ and $0\le u_T\le\lfloor m_T/2\rfloor$, nestedness gives
+\[
+ u_T\le u_{S\cap T}\le u_S+m_{S\cap T}-m_S.
+\]
+Thus the smallest admissible $u_S$ is bounded below using the sum of the right-hand caps over $T$. The code enumerates ordered singleton profiles (the three split variables may be permuted), rejects impossible sums and uses these floors. In each layer use the exact five-variable rank table. Hierarchical splitting is tested in all six orders of the three distinguished variables. When not full, use the preceding lemma with two corner coordinates, the third as $z$, all corner allocations of sixteen jets and all feasible source upgrades. The $11$ corner omits $z$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$t$&profiles&hierarchical&additional corner&remaining\\
+\midrule
+54&3,804&3,412&392&0\\
+53&7,703&6,094&1,608&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the single $t=53$ hold profile $(27,23,23,15,23,15,15,0)$, split any fourth (base) variable using layer sizes $c_S$ with $\max(0,m_S-16)\le c_S\le\lfloor m_S/2\rfloor$. Both $c_S$ and $m_S-c_S$ must be nonincreasing on inclusion, their sum-incidence is at least 53 and the remaining four base variables have minimum incidence at least 53. The same coupled floors and four-variable rank tables certify 21,146 of 21,239 refinements; 93 remain. If an actual non-dominant family exists, all five base variables must have a vector $(c_S)$ from the 93 holds. Enumerate all multisets of five such vectors. In each layer, their incidence multiset must be extendible to that of an actual five-variable downset. The exact enumeration of 7,580 nonempty downsets gives these tables (allow inactive variables). The resulting finite search visits 106,242 type nodes and has zero solutions. Therefore the entire $t=53$ missing-triple class is also dominant.
+
+\section{All triples present: minimum incidences 52 and 54}
+If all faces of size at most three are present, select a minimum-incidence coordinate $x$ of incidence $t$, and choose any two other coordinates $y,z$. A section $J_S$ on five variables contains every face of size at most $3-|S|$. In the profile calculation use the stronger rank table keyed by size, minimum incidence, and this mandatory skeleton. It is obtained from all 7,580 nonempty five-variable downsets in each of two prime fields (185 independent rank-prefix comparisons per field). The layered size enumeration fixes $m_x+m_{xy}+m_{xz}+m_{xyz}=t$ and the total 141. It considers all $y,z$ choices up to their swap, with the incident sizes at least $t$, and the coupled floors from the preceding section. The rank transfer lemma applies without any genuinely absent-coordinate columns. The numbers of profile closures are:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$t$&profiles&hierarchical&corner&holds\\
+\midrule
+52&151,646&103,799&47,371&476\\
+54&84,376&66,844&17,255&277\\
+\bottomrule
+\end{tabular}
+\end{center}
+We now exploit consistency of \emph{all} choices $y,z$. Write $I=A\sqcup xB$. Every variable other than $x$ has type $a=(|I_y|,|B_y|)$; every pair of such variables must occur in a held profile. For a held pair retain the permitted pair-incidences $(|A_{yz}|,|B_{yz}|)$ from the two triple-section sizes $m_{yz},m_{xyz}$. Enumerate all seven-element type multisets whose pairs are permitted, including repeated types only where a loop is permitted. The sums of the $A$ and $B$ incidences lie between the mandatory-skeleton lower bound (remaining faces have at least the next degree) and the standard entropy bound $L(m)$ from \cite{prior}. These conditions leave 558 of 2,193 multisets for $t=52$ and 295 of 2,643 for $t=54$.
+
+We impose exact additional necessary conditions. For a family on seven variables with $f_r$ faces of cardinality $r$, known size and total incidence determine $\sum f_r$ and $\sum r f_r$. Enumerate nonnegative integral face vectors satisfying these sums, mandatory skeleton and shadow inequalities (Kruskal--Katona, the binomial expansion computation of the lower shadow). For every variable, possible local face vectors of its six-variable link are constrained by the global upper bounds $g_j\le f_{j+1}$, link size, its required skeleton, and the same shadow inequalities. Its total incidence, i.e. the sum of its six pair-incidence entries, must belong to the resulting finite set. Also the sorted six pair incidence entries must be the degree multiset of an actual six-variable downset of the link size (full pair skeleton for $A_y$, full singleton skeleton for $B_y$). Enumerating exactly 7,785,062 six-variable ideals containing all singletons gives 9,495 distinct keyed degree multisets for these two skeleton constraints. This is an exact necessary condition; no sufficiency assertion is used.
+
+For each fixed type multiset and global face-vector pair, construct every allowable row of pair incidences, using these tables, the pair options and the local incidence sums. The same unordered pair must have identical entries in its two incident rows. Arc-consistency removes unsupported options; any remaining choices are exhaustively branched, using the exact global moment identities
+\[
+  \sum_y\sum_{z\ne y}|A_{yz}|=2\sum_r\binom r2 f_r(A),\qquad
+  \sum_y\sum_{z\ne y}|B_{yz}|=2\sum_r\binom r2 f_r(B).
+\]
+A finite sumset test is made at each branch (ignoring sharing only enlarges the necessary set). At $t=52$ no type/face-vector choice even has all rows feasible. At $t=54$ precisely three choices reach the global test, and all three fail. Thus no actual family can remain in these hold lists.
+
+\begin{theorem}
+Every eight-variable size-141 downward family with minimum incidence 54 is dominant at sixteen generic jets. Every such family with minimum incidence at least 45 and a missing pair is dominant. Every minimum-incidence-53 family with a missing triple and every minimum-incidence-52 family containing all triples is dominant.
+\end{theorem}
+\begin{proof}
+For $t=54$ and $t=53$ missing pairs are impossible by the size bound. The two possible triple cases at $t=54$ and the specified other cases were proved above. Each finite rank test is an exact field certificate of a nonzero characteristic-zero minor; each enumeration covers all compatible profiles by nesting and incidence inequalities, with over-inclusive sets safe for a universal proof.
+\end{proof}
+
+\section*{Scope and reproduction}
+The tuple $(54,8,7,87)$ is closed, yielding 82/90 closed residual tuples (eight remain). The other scoped closures refine, but do not close, their respective tuples. The exact universal minimum, complete inertia envelope, external review and Lean formalization are not claimed. Parent O/92 remains provisional. AI assistance supported research and exact verification. The certificate archive contains the source, pinned prior tables, full re-execution script and audit summary. All finite rank and consistency claims are exact; no numerical extrapolation is used.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof}, 2027.
+\bibitem{near} X. Wang, Residual dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof and certificate}, 2027.
+\bibitem{hier} X. Wang, Hierarchical partial jets and the final nine-variable residual, \href{https://github.com/vexpaer/justsomepaper/commit/aec477177e8f5ca1b4aa377baa73927c312ed207}{fixed proof}, 2027.
+\bibitem{kk} J. B. Kruskal, The number of simplices in a complex, 1963; G. O. H. Katona, A theorem of finite sets, 1968 (shadow theorem).
+\end{thebibliography}
+\end{document}

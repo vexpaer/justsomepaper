@@ -667,7 +667,8 @@ theorem evalWord_sortWord_spectral_expansion {n α0 α1 α2 : Type*} [Fintype n]
     spectral_pow_eq_sum (Y 2) lam2 P2 hY2 hP2_orth hP2_sum (countLetter 2 w)]
   rw [Matrix.sum_mul, Matrix.sum_mul]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Matrix.mul_sum (lam0 a ^ countLetter 0 w • P0 a), Matrix.sum_mul]
+  conv_lhs => arg 1; rw [Matrix.mul_sum]
+  rw [Matrix.sum_mul]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Matrix.mul_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
@@ -783,6 +784,7 @@ theorem wordPoly_trace_vanishing_quad_comm_bound {n α0 α1 α2 : Type*} [Fintyp
 if `p : WordPoly` vanishes on every zero-sum spectral triple (`λ₀ a + λ₁ b + λ₂ c = 0`),
 with nonzero spectral sums bounded below in modulus by `s_min > 0`, then
 `frobNorm (evalPoly Y p)` is bounded linearly by `frobNorm S₀ + E_comm + E_proj`. -/
+set_option maxHeartbeats 800000 in
 theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Fintype n] [DecidableEq n]
     [Fintype α0] [DecidableEq α0] [Fintype α1] [DecidableEq α1] [Fintype α2] [DecidableEq α2]
     (Y : Fin 3 → Matrix n n ℂ) (M E_comm E_proj s_min : ℝ) (hM1 : 1 ≤ M) (hs : 0 < s_min)
@@ -1048,7 +1050,8 @@ theorem dualWeightLinear_hermitian {n : Type*} [Fintype n] [DecidableEq n]
   simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_add, Matrix.conjTranspose_smul,
     Matrix.conjTranspose_conjTranspose, hY 0, hY 1, hY 2, Complex.star_def,
     Complex.conj_ofReal]
-  have h2 : (starRingEnd ℂ) (1 / 2 : ℂ) = (1 / 2 : ℂ) := by norm_num
+  have h2 : (starRingEnd ℂ) (1 / 2 : ℂ) = (1 / 2 : ℂ) := by
+    simp only [one_div, map_inv₀, map_ofNat]
   rw [h2, add_comm (quotientPolyRaw (Y 0) (Y 1) (Y 2))ᴴ]
 
 /-- **Exact order-`t⁴` trace identity of Section 4**:
@@ -1196,17 +1199,17 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
       have ha : a = 0 ∨ a = 1 ∨ a = 2 := by fin_cases a <;> simp
       have hb : b = 0 ∨ b = 1 ∨ b = 2 := by fin_cases b <;> simp
       rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num) (le_max_right _ _))
+      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
       · linarith [frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num) (le_max_right _ _))
+      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
       · linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0)]
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num) (le_max_right _ _))
+      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
     unfold frobNorm
     exact (Real.sqrt_le_iff).mpr ⟨Real.sqrt_nonneg _, hsq_ab⟩
@@ -1361,7 +1364,7 @@ private lemma vecNormSq_unitary_mulVec {n : Type*} [Fintype n] [DecidableEq n]
     unfold vecNormSq
     push_cast
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Complex.star_def, mul_comm, Complex.mul_conj']
+    rw [Complex.star_def, mul_comm, Complex.mul_conj]
   have hcomplex : (vecNormSq (U.mulVec v) : ℂ) = (vecNormSq v : ℂ) := by
     rw [hre (U.mulVec v), hre v]
     have hL : ∑ i : n, star ((U.mulVec v) i) * (U.mulVec v) i =

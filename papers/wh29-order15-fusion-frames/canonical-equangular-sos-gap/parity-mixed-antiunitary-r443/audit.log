@@ -1,0 +1,11 @@
+=== Round 443 Pure-Integer Interval Verifier (S = 10^40) ===
+Payload SHA-256: c5fb08a4d4ae9ffee7b92b8df48db13ec55f2f57081908cc6465a50f5a635949
+EXACT covariance labels: FJ*diag(1,-1), FC3^3=FZ^-1, 18=9+9, 60 small orbits, both 19 large orbit covers.
+[Check 1] ESL_2(F_19) anti-unitary involutions normalizing <F_Z>: total=20 (Zauner-inverting=18, Zauner-commuting=2); ord(FC3)=9
+Exact Hermitian invariant affine dimension 16 follows rank integrality and trace norm.
+[Check 2] Exact V0(19) (r=7) and order-3 centralizer action U_{C3} on V0(19) verified (<10^-20)
+EXACT scope audit R_J: 7+4 fixed, 1+4 anti-fixed.
+[Check R_J] ALL 725/725 parity-even deg<=4 monomials certified; max|Delta|<=[0.0000000000, 0.0000000051], min_LDLT(Qe~)>=[0.060743, 0.060744], min_LDLT(Qo~)>=[0.061585, 0.061586]; L<=2: RHS<=[0.000000, 0.995012]<1 => eta>359/10000000, eta^2>1288/10^12 | L<=3: RHS<=[0.000000, 0.987727]<1 => eta>133/10000000, eta^2>176/10^12
+EXACT scope audit R_PJ: 7+4 fixed, 1+4 anti-fixed.
+[Check R_PJ] ALL 725/725 parity-even deg<=4 monomials certified; max|Delta|<=[0.0000000000, 0.0000000045], min_LDLT(Qe~)>=[0.060963, 0.060964], min_LDLT(Qo~)>=[0.058004, 0.058005]; L<=2: RHS<=[0.000000, 0.996205]<1 => eta>359/10000000, eta^2>1288/10^12 | L<=3: RHS<=[0.000000, 0.988912]<1 => eta>133/10000000, eta^2>176/10^12
+ALL ROUND 443 CHECKS PASSED UNCONDITIONALLY (0 float, 0 TrueDiv, 0 external libs).

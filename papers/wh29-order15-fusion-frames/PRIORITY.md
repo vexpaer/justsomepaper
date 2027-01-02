@@ -112,3 +112,8 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## R434: dimension-31 restricted sectors
 
 [Paper](canonical-equangular-sos-gap/dimension-31-r434/paper.pdf) · [Audit](canonical-equangular-sos-gap/dimension-31-r434/AUDIT.md). January 2, 2027: R434 extends the canonical equiangular SOS certificates to p=31. The 12-dimensional order-10 parity-conjugation-invariant sector has empty real equiangular variety and a degree-2 SDP lower bound 1.701300; the 24-dimensional order-5 sector has a certified SDP bracket [1.689250,1.689350] below sqrt(3). 1,444 exact Gram residual coefficients, 2,770,563 independent exact covariance identities and exact four-sector projector rank guards. No full 120-dimensional Hermitian-space result, order-5 exact nonrelaxed optimum, general SIC/cyclicity, Lean or external peer review. Parent E/89 unchanged.
+
+
+## R443: dimension-19 mixed-parity antiunitary obstructions
+
+[Paper](canonical-equangular-sos-gap/parity-mixed-antiunitary-r443/paper.pdf) · [Audit](canonical-equangular-sos-gap/parity-mixed-antiunitary-r443/AUDIT.md). R443 (Gemini1, January 2, 2027): both 11-dimensional mixed-parity fixed loci of the 18 Zauner-inverting involutions inside the canonical 16-dimensional p19 order-three sector have empty equiangular varieties, including indefinite operators. Conditional anti-fixed Frobenius norm >359/10^7 for L≤2 and >133/10^7 for L≤3, both 725-coefficient interval certificates replayed with corrected exact anti-symplectic label, orbit coverage and dimension. Standard split-torus classification credited; no non-vacuity, commuting involution, full-space SIC/cyclicity, Lean or external review claim. Parent E/89 retained.

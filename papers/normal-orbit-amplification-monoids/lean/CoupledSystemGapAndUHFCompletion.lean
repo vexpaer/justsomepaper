@@ -124,7 +124,7 @@ private lemma tripleNorm_sub_comm (R : ℝ) (x y : WordSeriesTriple) :
     tripleNorm R (tripleSub x y) = tripleNorm R (tripleSub y x) := by
   unfold tripleNorm tripleSub
   dsimp only
-  rw [ws_norm_sub_comm, ws_norm_sub_comm, ws_norm_sub_comm]
+  rw [ws_norm_sub_comm R x.1 y.1, ws_norm_sub_comm R x.2.1 y.2.1, ws_norm_sub_comm R x.2.2 y.2.2]
 
 private lemma tripleNorm_sub_triangle {R : ℝ} (hR : 0 ≤ R) {x y z : WordSeriesTriple}
     (hx : IsWordSeriesTriple R x) (hy : IsWordSeriesTriple R y) (hz : IsWordSeriesTriple R z) :
@@ -641,6 +641,7 @@ theorem wordSeries_eval_coupled_norm_bound {n : Type*} [Fintype n] [DecidableEq 
 /-- Concrete Frobenius-norm bound for `matExp Z t - 1`:
 `‖matExp Z t - 1‖_F ≤ |t| ‖Z‖_F exp(|t| ‖Z‖_F)`, directly yielding `e^{X̂} - I = O(t²)`
 whenever `‖X̂‖_F = O(t²)` (Section 5.3). -/
+set_option maxHeartbeats 400000 in
 theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
     (Z : Matrix n n ℂ) (t : ℝ) :
     FreeWordAlgebra.frobNorm (matExp Z t - 1) ≤
@@ -653,7 +654,9 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
     | zero => simp [M]
     | succ k ih =>
         rw [pow_succ, pow_succ]
-        have hmul := WordConvolution.frobNorm_mul_le (Z ^ (k + 1)) Z
+        have hmul : FreeWordAlgebra.frobNorm (Z ^ (k + 1) * Z) ≤
+            FreeWordAlgebra.frobNorm (Z ^ (k + 1)) * FreeWordAlgebra.frobNorm Z :=
+          WordConvolution.frobNorm_mul_le (Z ^ (k + 1)) Z
         exact le_trans hmul (mul_le_mul_of_nonneg_right ih hM)
   let term : ℕ → Matrix n n ℂ := fun k =>
     (((t : ℂ) ^ (k + 1)) / (((k + 1).factorial : ℕ) : ℂ)) • (Z ^ (k + 1))
@@ -677,9 +680,14 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
     have hterm_le : ∀ k : ℕ,
         FreeWordAlgebra.frobNorm (term k) ≤ |t| * M * ((|t| * M) ^ k / (k.factorial : ℝ)) := by
       intro k
-      dsimp only [term]
-      rw [FreeWordAlgebra.frobNorm_smul, Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-      rw [norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs, Complex.norm_natCast]
+      set c : ℂ := ((t : ℂ) ^ (k + 1)) / (((k + 1).factorial : ℕ) : ℂ)
+      have hterm_eq : FreeWordAlgebra.frobNorm (term k) =
+          Real.sqrt (Complex.normSq c) * FreeWordAlgebra.frobNorm (Z ^ (k + 1)) :=
+        FreeWordAlgebra.frobNorm_smul c (Z ^ (k + 1))
+      have hcnorm : Real.sqrt (Complex.normSq c) = |t| ^ (k + 1) / ((k + 1).factorial : ℝ) := by
+        rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg c)]
+        simp only [c, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs, Complex.norm_natCast]
+      rw [hterm_eq, hcnorm]
       have hfac_pos : (0 : ℝ) < ((k + 1).factorial : ℝ) :=
         Nat.cast_pos.mpr (Nat.factorial_pos (k + 1))
       have h1 : |t| ^ (k + 1) / ((k + 1).factorial : ℝ) * FreeWordAlgebra.frobNorm (Z ^ (k + 1)) ≤
@@ -776,8 +784,12 @@ theorem frobNorm_comm_le_two_mul {n : Type*} [Fintype n] [DecidableEq n]
   have hadd := FreeWordAlgebra.frobNorm_add_le (A * B) ((-1 : ℂ) • (B * A))
   rw [FreeWordAlgebra.frobNorm_smul] at hadd
   simp only [Complex.normSq_neg, Complex.normSq_one, Real.sqrt_one, one_mul] at hadd
-  have hm1 := WordConvolution.frobNorm_mul_le A B
-  have hm2 := WordConvolution.frobNorm_mul_le B A
+  have hm1 : FreeWordAlgebra.frobNorm (A * B) ≤
+      FreeWordAlgebra.frobNorm A * FreeWordAlgebra.frobNorm B :=
+    WordConvolution.frobNorm_mul_le A B
+  have hm2 : FreeWordAlgebra.frobNorm (B * A) ≤
+      FreeWordAlgebra.frobNorm B * FreeWordAlgebra.frobNorm A :=
+    WordConvolution.frobNorm_mul_le B A
   linarith
 
 /-!
@@ -1132,14 +1144,14 @@ theorem close_projections_same_trace {n : Type*} [Fintype n] [DecidableEq n]
     rw [Matrix.toLin'_mul, Matrix.toLin'_one]
     apply LinearMap.ext
     intro v
-    change e (e.symm v) = v
+    simp only [LinearMap.comp_apply, LinearMap.id_apply, Winv, Matrix.toLin'_toMatrix']
     exact e.apply_symm_apply v
   have hWinv_left : Winv * W = 1 := by
     apply Matrix.toLin'.injective
     rw [Matrix.toLin'_mul, Matrix.toLin'_one]
     apply LinearMap.ext
     intro v
-    change e.symm (e v) = v
+    simp only [LinearMap.comp_apply, LinearMap.id_apply, Winv, Matrix.toLin'_toMatrix']
     exact e.symm_apply_apply v
   have hsim : P = W * Q * Winv := by
     have hint := (proj_intertwiner_sq_identity hPh hPi hQh hQi).1
@@ -1164,7 +1176,8 @@ theorem uhf_projection_trace_quantization_from_approx {m0 hj : ℕ}
     ∃ d : ℕ, d ≤ m0 * hj ∧ ((m0 * hj : ℕ) : ℂ) * normTrace P = (d : ℂ) := by
   have htr := (close_projections_same_trace hPh hPi hQh hQi hclose).2
   rw [htr]
-  exact uhf_projection_normTrace_quantized hm0 hhj Q hQi
+  rcases uhf_projection_normTrace_quantized hm0 hhj Q hQi with ⟨d, hd, hEq⟩
+  exact ⟨d, hd, by push_cast; exact hEq⟩
 
 /-- Supernatural prime valuation `v_p(N_A) = sup_j v_p(h_j) ∈ ℕ∞` of a UHF tower `h : ℕ → ℕ`
 (Theorem 2). -/
@@ -1214,7 +1227,7 @@ theorem supernatural_dvd_iff_stage_dvd {h : ℕ → ℕ}
     · have hleJ : jf p hp ≤ J := by
         dsimp only [J]
         have h1 := Finset.le_sup (f := fun q => if hq : q ∈ g.primeFactors then jf q hq else 0) hp
-        rw [dif_pos hp] at h1
+        simp only [hp, ↓reduceDIte] at h1
         exact h1
       have hfac_mono : (h (jf p hp)).factorization p ≤ (h J).factorization p :=
         (Nat.factorization_le_iff_dvd (hpos (jf p hp)).ne' (hpos J).ne').mpr (hdvd_le hleJ) p

@@ -585,6 +585,7 @@ theorem wordSeries_high_order_tail_O_t5 {n : Type*} [Fintype n] [DecidableEq n]
       |t| ^ 5 * ‖(W * evalWordSeriesMat Y fR).trace‖ := by
     have h1 := Complex.abs_re_le_norm (W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)).trace
     rw [hsmul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs] at h1
+    rw [hsmul]
     exact h1
   have hentry := (wordSeries_mat_entry_summable Y M R hB hMR hfR).1
   have hsum_frob := wordSeries_eval_summable Y M R hB hMR hfR

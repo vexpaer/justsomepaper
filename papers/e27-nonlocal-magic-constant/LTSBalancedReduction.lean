@@ -381,6 +381,100 @@ theorem left_transport (nA nB r : ℕ) (_hnA : 1 ≤ nA) (_hnB : 1 ≤ nB)
   · rw [← zeroPadLeft_cbState μ hrA, zeroPadLeft_localAction,
       stabilizerEntropy_zeroPadLeft]
 
+/-- Exchange the tensor factors without complex conjugation. -/
+def swapState {n m : ℕ} (ψ : State n m) : State m n :=
+  fun b a => ψ a b
+
+theorem swapState_cbState {n m r : ℕ} (μ : Fin r → ℝ) :
+    swapState (cbState (nA := n) (nB := m) μ) =
+      cbState (nA := m) (nB := n) μ := by
+  funext b a
+  by_cases h : a.val = b.val
+  · by_cases ha : a.val < r
+    · have hb : b.val < r := by omega
+      simp [swapState, cbState, ha, hb, h]
+    · have hb : ¬ b.val < r := by omega
+      simp [swapState, cbState, ha, hb]
+  · have h' : b.val ≠ a.val := Ne.symm h
+    simp [swapState, cbState, h, h']
+
+theorem swapState_localAction {n m : ℕ} (U : LocalMatrix n)
+    (V : LocalMatrix m) (ψ : State n m) :
+    swapState (localAction U V ψ) = localAction V U (swapState ψ) := by
+  classical
+  funext b a
+  simp only [swapState, localAction]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro d _
+  apply Finset.sum_congr rfl
+  intro c _
+  ring
+
+theorem pauliExpectation_swapState {n m : ℕ} (ψ : State n m)
+    (p : Fin m → Fin 4) (q : Fin n → Fin 4) :
+    pauliExpectation (swapState ψ) p q = pauliExpectation ψ q p := by
+  classical
+  unfold pauliExpectation
+  apply congrArg Complex.re
+  simp only [swapState]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b _
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro d _
+  apply Finset.sum_congr rfl
+  intro c _
+  ring
+
+theorem stabilizerPurity_swapState {n m : ℕ} (ψ : State n m) :
+    stabilizerPurity (swapState ψ) = stabilizerPurity ψ := by
+  classical
+  unfold stabilizerPurity
+  simp only [pauliExpectation_swapState]
+  rw [Finset.sum_comm, Nat.add_comm m n]
+
+theorem stabilizerEntropy_swapState {n m : ℕ} (ψ : State n m) :
+    stabilizerEntropy (swapState ψ) = stabilizerEntropy ψ := by
+  unfold stabilizerEntropy
+  rw [stabilizerPurity_swapState]
+
+theorem right_transport (nA nB r : ℕ) (hnA : 1 ≤ nA) (hnB : 1 ≤ nB)
+    (hrA : r ≤ 2 ^ nA) (hrB : r ≤ 2 ^ nB) (μ : Fin r → ℝ)
+    (U : LocalMatrix nA) (V : LocalMatrix nB)
+    (hU : IsLocalUnitary U) (hV : IsLocalUnitary V) :
+    ∃ Z : LocalMatrix (nB + 1), IsLocalUnitary Z ∧
+      stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
+        stabilizerEntropy (cbState (nA := nA) (nB := nB + 1) μ) ∧
+      stabilizerEntropy (localAction U V
+        (cbState (nA := nA) (nB := nB) μ)) =
+        stabilizerEntropy (localAction U Z (cbState μ)) := by
+  obtain ⟨Z, hZ, hc, ho⟩ := left_transport nB nA r hnB hnA hrB hrA μ V U hV hU
+  refine ⟨Z, hZ, ?_, ?_⟩
+  · calc
+      stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
+          stabilizerEntropy (swapState (cbState (nA := nA) (nB := nB) μ)) :=
+        (stabilizerEntropy_swapState _).symm
+      _ = stabilizerEntropy (cbState (nA := nB) (nB := nA) μ) := by rw [swapState_cbState]
+      _ = stabilizerEntropy (cbState (nA := nB + 1) (nB := nA) μ) := hc
+      _ = stabilizerEntropy (swapState (cbState (nA := nA) (nB := nB + 1) μ)) := by rw [swapState_cbState]
+      _ = stabilizerEntropy (cbState (nA := nA) (nB := nB + 1) μ) :=
+        stabilizerEntropy_swapState _
+  · calc
+      stabilizerEntropy (localAction U V (cbState (nA := nA) (nB := nB) μ)) =
+          stabilizerEntropy (swapState (localAction U V (cbState (nA := nA) (nB := nB) μ))) :=
+        (stabilizerEntropy_swapState _).symm
+      _ = stabilizerEntropy (localAction V U (cbState (nA := nB) (nB := nA) μ)) := by
+        rw [swapState_localAction, swapState_cbState]
+      _ = stabilizerEntropy (localAction Z U (cbState (nA := nB + 1) (nB := nA) μ)) := ho
+      _ = stabilizerEntropy (swapState (localAction U Z (cbState (nA := nA) (nB := nB + 1) μ))) := by
+        rw [swapState_localAction, swapState_cbState]
+      _ = stabilizerEntropy (localAction U Z (cbState (nA := nA) (nB := nB + 1) μ)) :=
+        stabilizerEntropy_swapState _
+
 /-- Single-qubit zero-ancilla transport on either register. No optimality
 hypothesis appears here. -/
 def H2 : Prop :=
@@ -404,6 +498,8 @@ def H2 : Prop :=
       stabilizerEntropy (localAction U V
         (cbState (nA := nA) (nB := nB) μ)) =
         stabilizerEntropy (localAction U Z (cbState μ)))
+
+theorem transport_proved : H2 := ⟨left_transport, right_transport⟩
 
 theorem oneStep_suffices (h1 : H1) (h2 : H2) :
     ∀ (d nA nB r : ℕ), (nA - nB) + (nB - nA) = d →
@@ -443,5 +539,10 @@ theorem main : H1 → H2 →
   exact oneStep_suffices h1 h2 _ nA nB r rfl hnA hnB hr hrA hrB μ
     hμpos hμanti hμnorm (localMul U A) (localMul V B)
     (localMul_unitary hU hA) (localMul_unitary hV hB)
+
+theorem balanced_suffices : H1 →
+    type_of% @OMA.S_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006.main := by
+  intro h1
+  exact main h1 transport_proved
 
 end OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2

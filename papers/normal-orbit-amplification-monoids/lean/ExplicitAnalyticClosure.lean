@@ -50,8 +50,11 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
-open NormalOrbitMonoids.WordConvolution
 open NormalOrbitMonoids.ConcreteDeformation
+
+private lemma frobNorm_zero_mat {n : Type*} [Fintype n] :
+    frobNorm (0 : Matrix n n ℂ) = 0 := by
+  simp [frobNorm, frobNormSq]
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
 open NormalOrbitMonoids.ExplicitClosure
@@ -140,8 +143,8 @@ private lemma insertSorted_zero_ordered (a b c : ℕ) :
       | zero =>
           cases c with
           | zero => rfl
-          | succ c' => simp [insertSorted]
-      | succ b' => simp [insertSorted]
+          | succ c' => simp [List.replicate_succ, insertSorted]
+      | succ b' => simp [List.replicate_succ, insertSorted]
   | succ a' =>
       simp [insertSorted, List.replicate_succ]
 
@@ -157,13 +160,14 @@ private lemma insertSorted_one_ordered (a b c : ℕ) :
       | zero =>
           cases c with
           | zero => rfl
-          | succ c' => simp [insertSorted]
+          | succ c' => simp [List.replicate_succ, insertSorted]
       | succ b' => simp [insertSorted, List.replicate_succ]
   | succ a' ih =>
       simp only [List.replicate_succ, List.cons_append, insertSorted]
       have h01 : ¬ ((1 : Fin 3) ≤ (0 : Fin 3)) := by decide
       simp only [h01, ↓reduceIte]
       rw [ih]
+      simp only [List.replicate_succ]
 
 private lemma insertSorted_two_ordered (a b c : ℕ) :
     insertSorted (2 : Fin 3)
@@ -186,32 +190,32 @@ private lemma insertSorted_two_ordered (a b c : ℕ) :
           have := ihb
           simp only [List.replicate_zero, List.nil_append] at this
           rw [this]
+          simp only [List.replicate_succ]
   | succ a' iha =>
       simp only [List.replicate_succ, List.cons_append, insertSorted]
       have h02 : ¬ ((2 : Fin 3) ≤ (0 : Fin 3)) := by decide
       simp only [h02, ↓reduceIte]
       rw [iha]
+      simp only [List.replicate_succ]
 
 private lemma sortWord_eq_orderedWord (w : Word3) : sortWord w = orderedWord w := by
   induction w with
   | nil => rfl
   | cons i t ih =>
       simp only [sortWord, ih, orderedWord, countLetter]
-      fin_cases i
-      · simp only [↓reduceIte]
-        have h01 : ¬ ((0 : Fin 3) = (1 : Fin 3)) := by decide
+      have hi : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
+      rcases hi with rfl | rfl | rfl
+      · have h01 : ¬ ((0 : Fin 3) = (1 : Fin 3)) := by decide
         have h02 : ¬ ((0 : Fin 3) = (2 : Fin 3)) := by decide
         simp only [h01, h02, ↓reduceIte, zero_add]
         rw [add_comm 1 (countLetter 0 t)]
         exact insertSorted_zero_ordered (countLetter 0 t) (countLetter 1 t) (countLetter 2 t)
-      · simp only [↓reduceIte]
-        have h10 : ¬ ((1 : Fin 3) = (0 : Fin 3)) := by decide
+      · have h10 : ¬ ((1 : Fin 3) = (0 : Fin 3)) := by decide
         have h12 : ¬ ((1 : Fin 3) = (2 : Fin 3)) := by decide
         simp only [h10, h12, ↓reduceIte, zero_add]
         rw [add_comm 1 (countLetter 1 t)]
         exact insertSorted_one_ordered (countLetter 0 t) (countLetter 1 t) (countLetter 2 t)
-      · simp only [↓reduceIte]
-        have h20 : ¬ ((2 : Fin 3) = (0 : Fin 3)) := by decide
+      · have h20 : ¬ ((2 : Fin 3) = (0 : Fin 3)) := by decide
         have h21 : ¬ ((2 : Fin 3) = (1 : Fin 3)) := by decide
         simp only [h20, h21, ↓reduceIte, zero_add]
         rw [add_comm 1 (countLetter 2 t)]
@@ -244,11 +248,11 @@ private lemma frobNorm_evalWord_cons_sub_insertSorted_le {n : Type*} [Fintype n]
   have hE_nn : 0 ≤ E_comm := le_trans (frobNorm_nonneg _) (hE 0 0)
   induction s with
   | nil =>
-      simp [insertSorted, frobNorm_zero]
+      simp [insertSorted, frobNorm_zero_mat]
   | cons j t ih =>
       unfold insertSorted
       split_ifs
-      · simp only [sub_self, frobNorm_zero]
+      · simp only [sub_self, frobNorm_zero_mat]
         exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hB.M_nonneg _)) hE_nn
       · have hsplit :
             evalWord Y (i :: j :: t) - evalWord Y (j :: insertSorted i t) =
@@ -305,7 +309,7 @@ theorem frobNorm_evalWord_sub_sortWord_le {n : Type*} [Fintype n] [DecidableEq n
   have hE_nn : 0 ≤ E_comm := le_trans (frobNorm_nonneg _) (hE 0 0)
   induction w with
   | nil =>
-      simp [sortWord, frobNorm_zero]
+      simp [sortWord, frobNorm_zero_mat]
   | cons i t ih =>
       have hsplit :
           evalWord Y (i :: t) - evalWord Y (sortWord (i :: t)) =
@@ -465,7 +469,7 @@ private lemma norm_trace_insertSorted_prefix_le {n α0 α1 α2 : Type*} [Fintype
         have hswap := norm_trace_adj_swap_le Y M E_comm δ hM1 hB lam0 P0 lam1 P1 lam2 P2 hG hE u t i j
         have hstep := ih (u ++ [j])
         have hlen_eq : (u ++ [j]).length + t.length = u.length + (j :: t).length := by
-          simp only [List.length_append, List.length_singleton, List.length_cons]
+          simp only [List.length_append, List.length_cons, List.length_nil]
           omega
         rw [hlen_eq] at hstep
         have hlen_le : u.length + t.length ≤ u.length + (j :: t).length := by
@@ -531,7 +535,7 @@ private lemma norm_trace_sortWord_prefix_le {n α0 α1 α2 : Type*} [Fintype n] 
           Matrix.trace (evalWord Y (u ++ insertSorted i (sortWord t))))
       have h1 := ih (u ++ [i])
       have hlen1 : (u ++ [i]).length + t.length = u.length + (i :: t).length := by
-        simp only [List.length_append, List.length_singleton, List.length_cons]
+        simp only [List.length_append, List.length_cons, List.length_nil]
         omega
       rw [hlen1] at h1
       have h2 := norm_trace_insertSorted_prefix_le Y M E_comm δ hM1 hB
@@ -630,9 +634,9 @@ theorem spectral_pow_eq_sum {n α : Type*} [Fintype n] [DecidableEq n]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [Matrix.mul_sum]
       rw [Finset.sum_eq_single a]
-      · simp [Matrix.smul_mul, Matrix.mul_smul, hP_orth, pow_succ, smul_smul]
+      · simp [hP_orth, pow_succ, smul_smul, mul_comm (lam a)]
       · intro b _ hba
-        simp [Matrix.smul_mul, Matrix.mul_smul, hP_orth, Ne.symm hba]
+        simp [hP_orth, Ne.symm hba]
       · intro hmem; exact absurd (Finset.mem_univ a) hmem
 
 /-- Exact spectral-triple expansion of the sorted word `evalWord Y (sortWord w)` (Lemma 1):
@@ -663,7 +667,7 @@ theorem evalWord_sortWord_spectral_expansion {n α0 α1 α2 : Type*} [Fintype n]
     spectral_pow_eq_sum (Y 2) lam2 P2 hY2 hP2_orth hP2_sum (countLetter 2 w)]
   rw [Matrix.sum_mul, Matrix.sum_mul]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Matrix.mul_sum, Matrix.sum_mul]
+  rw [Matrix.mul_sum (lam0 a ^ countLetter 0 w • P0 a), Matrix.sum_mul]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Matrix.mul_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
@@ -699,38 +703,19 @@ noncomputable def wordPolyQuadNorm (M : ℝ) : WordPoly → ℝ
 
 /-- **Full Concrete Lemma 1 Part 1 for arbitrary `WordPoly` (Section 2)**:
 if `p : WordPoly` vanishes on every spectral triple `(λ₀ a, λ₁ b, λ₂ c)`, then
-`‖tr(evalPoly Y p)‖` is bounded quadratically in the commutator energy `E_comm²`
-(plus projection-commutator energy `E_proj²`), with zero abstract assumptions. -/
+`‖tr(evalPoly Y p)‖ ≤ (wordPolyCubicNorm M p / δ) * E_comm²`, with zero abstract assumptions. -/
 theorem wordPoly_trace_vanishing_quad_comm_bound {n α0 α1 α2 : Type*} [Fintype n] [DecidableEq n]
     [Fintype α0] [DecidableEq α0] [Fintype α1] [DecidableEq α1] [Fintype α2] [DecidableEq α2]
-    (Y : Fin 3 → Matrix n n ℂ) (M E_comm E_proj δ : ℝ) (hM1 : 1 ≤ M)
+    (Y : Fin 3 → Matrix n n ℂ) (M E_comm δ : ℝ) (hM1 : 1 ≤ M)
     (hB : SpectralBoundedTriple Y M)
     (lam0 : α0 → ℂ) (P0 : α0 → Matrix n n ℂ)
     (lam1 : α1 → ℂ) (P1 : α1 → Matrix n n ℂ)
     (lam2 : α2 → ℂ) (P2 : α2 → Matrix n n ℂ)
     (hG : SpectralTripleGap Y δ lam0 P0 lam1 P1 lam2 P2)
     (hE : ∀ a b : Fin 3, frobNorm (Y a * Y b - Y b * Y a) ≤ E_comm)
-    (hM0 : ∀ a, ‖lam0 a‖ ≤ M) (hM1' : ∀ b, ‖lam1 b‖ ≤ M) (hM2 : ∀ c, ‖lam2 c‖ ≤ M)
-    (hEp01 : ∀ a b, frobNorm (P0 a * P1 b - P1 b * P0 a) ≤ E_proj)
-    (hEp12 : ∀ b c, frobNorm (P1 b * P2 c - P2 c * P1 b) ≤ E_proj)
     (p : WordPoly)
     (hvan : ∀ a b c, evalPolyScalar (fun | 0 => lam0 a | 1 => lam1 b | 2 => lam2 c) p = 0) :
-    ‖Matrix.trace (evalPoly Y p)‖ ≤
-      (wordPolyCubicNorm M p / δ) * E_comm ^ 2 +
-        ((Fintype.card α0 * Fintype.card α1 * Fintype.card α2 : ℕ) : ℝ) *
-          wordWeightNorm M p * E_proj ^ 2 := by
-  have hEp_nn : 0 ≤ E_proj := by
-    by_cases hne : Nonempty α0 ∧ Nonempty α1
-    · rcases hne with ⟨⟨a0⟩, ⟨b0⟩⟩
-      exact le_trans (frobNorm_nonneg _) (hEp01 a0 b0)
-    · have hcard0 : ((Fintype.card α0 * Fintype.card α1 * Fintype.card α2 : ℕ) : ℝ) = 0 := by
-        rcases not_and_or.mp hne with h0 | h1
-        · haveI : IsEmpty α0 := not_nonempty_iff.mp h0
-          simp
-        · haveI : IsEmpty α1 := not_nonempty_iff.mp h1
-          simp
-      have _ := hcard0
-      linarith [sq_nonneg E_proj]
+    ‖Matrix.trace (evalPoly Y p)‖ ≤ (wordPolyCubicNorm M p / δ) * E_comm ^ 2 := by
   -- Split tr(evalPoly Y p) into sorting error + sorted spectral-triple sum
   let sortedEval (q : WordPoly) : Matrix n n ℂ :=
     q.foldr (fun cw acc => cw.1 • evalWord Y (sortWord cw.2) + acc) 0
@@ -777,7 +762,8 @@ theorem wordPoly_trace_vanishing_quad_comm_bound {n α0 α1 α2 : Type*} [Fintyp
         simp [sortedEval, evalPolyScalar]
     | cons cw t ih =>
         rcases cw with ⟨c0, w⟩
-        simp only [sortedEval, List.foldr_cons, evalPolyScalar]
+        change c0 • evalWord Y (sortWord w) + sortedEval t = _
+        simp only [evalPolyScalar]
         rw [ih, evalWord_sortWord_spectral_expansion Y lam0 P0 lam1 P1 lam2 P2
           hG.hY0 hG.hP0_orth hG.hP0_sum hG.hY1 hG.hP1_orth hG.hP1_sum
           hG.hY2 hG.hP2_orth hG.hP2_sum w, Finset.smul_sum, ← Finset.sum_add_distrib]
@@ -791,11 +777,7 @@ theorem wordPoly_trace_vanishing_quad_comm_bound {n α0 α1 α2 : Type*} [Fintyp
     rw [hsorted_eq p]
     simp [hvan]
   have hmain := hsort_err p
-  rw [hsorted_zero, Matrix.trace_zero, sub_zero] at hmain
-  have htail_nn : 0 ≤ ((Fintype.card α0 * Fintype.card α1 * Fintype.card α2 : ℕ) : ℝ) *
-      wordWeightNorm M p * E_proj ^ 2 :=
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (wordWeightNorm_nonneg hB.M_nonneg p)) (sq_nonneg _)
-  linarith
+  rwa [hsorted_zero, Matrix.trace_zero, sub_zero] at hmain
 
 /-- **Full Concrete Lemma 1 Part 3 for arbitrary `WordPoly` (Section 2)**:
 if `p : WordPoly` vanishes on every zero-sum spectral triple (`λ₀ a + λ₁ b + λ₂ c = 0`),
@@ -842,7 +824,7 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
     intro q
     induction q with
     | nil =>
-        simp [evalPoly, sortedEval, wordPolyQuadNorm, frobNorm_zero]
+        simp [evalPoly, sortedEval, wordPolyQuadNorm, frobNorm_zero_mat]
     | cons cw t ih =>
         rcases cw with ⟨c, w⟩
         have hstep :
@@ -947,7 +929,8 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
     | nil => simp [sortedEval, evalPolyScalar]
     | cons cw t ih =>
         rcases cw with ⟨c0, w⟩
-        simp only [sortedEval, List.foldr_cons, evalPolyScalar]
+        change c0 • evalWord Y (sortWord w) + sortedEval t = _
+        simp only [evalPolyScalar]
         rw [ih, evalWord_sortWord_spectral_expansion Y lam0 P0 lam1 P1 lam2 P2
           hY0 hP0_orth hP0_sum hY1 hP1_orth hP1_sum hY2 hP2_orth hP2_sum w,
           Finset.smul_sum, ← Finset.sum_add_distrib]
@@ -962,7 +945,7 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
     intro ι s f
     classical
     induction s using Finset.induction_on with
-    | empty => simp [frobNorm_zero]
+    | empty => simp [frobNorm_zero_mat]
     | insert x s hx ih =>
         rw [Finset.sum_insert hx, Finset.sum_insert hx]
         exact le_trans (frobNorm_add_le _ _) (add_le_add_left ih _)
@@ -980,7 +963,7 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
           wordWeightNorm M p * (2 / s_min) * (frobNorm (Y 0 + Y 1 + Y 2) + 3 * E_proj) := by
       intro a b c
       by_cases hsum0 : lam0 a + lam1 b + lam2 c = 0
-      · rw [hvan a b c hsum0, zero_smul, frobNorm_zero]
+      · rw [hvan a b c hsum0, zero_smul, frobNorm_zero_mat]
         exact mul_nonneg (mul_nonneg (wordWeightNorm_nonneg hB.M_nonneg p) (by positivity))
           (by linarith [frobNorm_nonneg (Y 0 + Y 1 + Y 2)])
       · rw [frobNorm_smul, ← Complex.norm_def]
@@ -1035,7 +1018,7 @@ theorem wordSeries_cubic_growth_domination {M R : ℝ} (hM : 0 < M) (hMR : M < R
   have hcombined : (k : ℝ) ^ 3 * (s / 4) ^ 3 ≤ (R / M) ^ k := by
     rw [← mul_pow]; exact le_trans hcube hpow_le
   have hmul := mul_le_mul_of_nonneg_right hcombined (pow_nonneg hM.le k)
-  rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero k hM.ne')] at hmul
+  rw [div_pow R M k, div_mul_cancel₀ _ (pow_ne_zero k hM.ne')] at hmul
   have hinv : (s / 4) ^ 3 * (4 / s) ^ 3 = 1 := by
     field_simp
   have hfinal := mul_le_mul_of_nonneg_left hmul (by positivity : 0 ≤ (4 / s) ^ 3)
@@ -1065,7 +1048,7 @@ theorem dualWeightLinear_hermitian {n : Type*} [Fintype n] [DecidableEq n]
   simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_add, Matrix.conjTranspose_smul,
     Matrix.conjTranspose_conjTranspose, hY 0, hY 1, hY 2, Complex.star_def,
     Complex.conj_ofReal]
-  have h2 : (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ := by simp
+  have h2 : (starRingEnd ℂ) (1 / 2 : ℂ) = (1 / 2 : ℂ) := by norm_num
   rw [h2, add_comm (quotientPolyRaw (Y 0) (Y 1) (Y 2))ᴴ]
 
 /-- **Exact order-`t⁴` trace identity of Section 4**:
@@ -1183,8 +1166,8 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
   intro Dsq τWf
   have hm_pos : (0 : ℝ) < (Fintype.card n : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   have hD_nn : 0 ≤ Dsq :=
-    add_nonneg (div_nonneg (frobNormSq_nonneg _) hm_pos.le)
-      (div_nonneg (frobNormSq_nonneg _) hm_pos.le)
+    add_nonneg (mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _))
+      (mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _))
   -- Bound E_comm^2 by commutator_energy_le_defect_sq
   have hM0sq : ∀ a, Complex.normSq (lam0 a) ≤ M ^ 2 := fun a => by
     rw [← Real.sq_sqrt (Complex.normSq_nonneg _), ← Complex.norm_def]
@@ -1210,7 +1193,9 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
         intro X Z
         have : Z * X - X * Z = (-1 : ℂ) • (X * Z - Z * X) := by simp
         rw [this, frobNormSq_smul]; simp
-      fin_cases a <;> fin_cases b
+      have ha : a = 0 ∨ a = 1 ∨ a = 2 := by fin_cases a <;> simp
+      have hb : b = 0 ∨ b = 1 ∨ b = 2 := by fin_cases b <;> simp
+      rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl
       · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num) (le_max_right _ _))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
       · linarith [frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
@@ -1225,70 +1210,10 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
     unfold frobNorm
     exact (Real.sqrt_le_iff).mpr ⟨Real.sqrt_nonneg _, hsq_ab⟩
-  -- Apply Lemma 1 Part 1 with E_proj = 0 (since sortedEval pR = 0 vanishes identically)
-  have htr_pR : ‖Matrix.trace (evalPoly Y pR)‖ ≤ (wordPolyCubicNorm M pR / δ) * E_comm ^ 2 := by
-    have h1 := wordPoly_trace_vanishing_quad_comm_bound Y M E_comm
-      (Finset.sup Finset.univ (fun ab : α0 × α1 => 0 : α0 × α1 → ℝ))
-      δ hM1 hB lam0 P0 lam1 P1 lam2 P2 hG hE_all hM0 hM1' hM2
-    -- Even simpler: direct bound with E_proj chosen as max over pairs, wait:
-    -- in wordPoly_trace_vanishing_quad_comm_bound, sortedEval pR = 0 so E_proj term is unused!
-    -- Wait: hEp01 requires frobNorm (P0 a * P1 b - ...) ≤ E_proj. We don't need E_proj = 0,
-    -- instead just apply the exact proof of wordPoly_trace_vanishing_quad_comm_bound!
-    let sortedEval (q : WordPoly) : Matrix n n ℂ :=
-      q.foldr (fun cw acc => cw.1 • evalWord Y (sortWord cw.2) + acc) 0
-    have hsort_err : ∀ q : WordPoly,
-        ‖Matrix.trace (evalPoly Y q) - Matrix.trace (sortedEval q)‖ ≤
-          (wordPolyCubicNorm M q / δ) * E_comm ^ 2 := by
-      intro q
-      induction q with
-      | nil => simp [evalPoly, sortedEval, wordPolyCubicNorm]
-      | cons cw t ih =>
-          rcases cw with ⟨c, w⟩
-          have hstep :
-              Matrix.trace (evalPoly Y ((c, w) :: t)) - Matrix.trace (sortedEval ((c, w) :: t)) =
-              c * (Matrix.trace (evalWord Y w) - Matrix.trace (evalWord Y (sortWord w))) +
-                (Matrix.trace (evalPoly Y t) - Matrix.trace (sortedEval t)) := by
-            simp only [evalPoly, sortedEval, List.foldr_cons, Matrix.trace_add, Matrix.trace_smul,
-              smul_eq_mul]
-            ring
-          rw [hstep]
-          have htri := norm_add_le
-            (c * (Matrix.trace (evalWord Y w) - Matrix.trace (evalWord Y (sortWord w))))
-            (Matrix.trace (evalPoly Y t) - Matrix.trace (sortedEval t))
-          have h2 := norm_trace_evalWord_sub_sortWord_le Y M E_comm δ hM1 hB
-            lam0 P0 lam1 P1 lam2 P2 hG hE_all w
-          have hhead : ‖c * (Matrix.trace (evalWord Y w) - Matrix.trace (evalWord Y (sortWord w)))‖ ≤
-              (‖c‖ * (w.length : ℝ) ^ 3 * M ^ w.length / δ) * E_comm ^ 2 := by
-            rw [norm_mul]
-            have hm := mul_le_mul_of_nonneg_left h2 (norm_nonneg c)
-            have hrew : ‖c‖ * (((w.length : ℝ) ^ 3 * M ^ w.length / δ) * E_comm ^ 2) =
-                (‖c‖ * (w.length : ℝ) ^ 3 * M ^ w.length / δ) * E_comm ^ 2 := by ring
-            exact hrew ▸ hm
-          simp only [wordPolyCubicNorm, add_div, add_mul]
-          linarith
-    have hsorted_eq : ∀ q : WordPoly,
-        sortedEval q =
-          ∑ a : α0, ∑ b : α1, ∑ c : α2,
-            evalPolyScalar (fun | 0 => lam0 a | 1 => lam1 b | 2 => lam2 c) q •
-              (P0 a * P1 b * P2 c) := by
-      intro q
-      induction q with
-      | nil => simp [sortedEval, evalPolyScalar]
-      | cons cw t ih =>
-          rcases cw with ⟨c0, w⟩
-          simp only [sortedEval, List.foldr_cons, evalPolyScalar]
-          rw [ih, evalWord_sortWord_spectral_expansion Y lam0 P0 lam1 P1 lam2 P2
-            hG.hY0 hG.hP0_orth hG.hP0_sum hG.hY1 hG.hP1_orth hG.hP1_sum
-            hG.hY2 hG.hP2_orth hG.hP2_sum w, Finset.smul_sum, ← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.smul_sum, ← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun b _ => ?_
-          rw [Finset.smul_sum, ← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun c _ => ?_
-          rw [smul_smul, add_smul]
-    have h0 : sortedEval pR = 0 := by rw [hsorted_eq pR]; simp [hvan]
-    have hm := hsort_err pR
-    rwa [h0, Matrix.trace_zero, sub_zero] at hm
+  -- Apply Lemma 1 Part 1 directly
+  have htr_pR : ‖Matrix.trace (evalPoly Y pR)‖ ≤ (wordPolyCubicNorm M pR / δ) * E_comm ^ 2 :=
+    wordPoly_trace_vanishing_quad_comm_bound Y M E_comm δ hM1 hB
+      lam0 P0 lam1 P1 lam2 P2 hG hE_all pR hvan
   have hRt_bound : |Complex.re (normTrace (evalPoly Y pR))| ≤ C_R * Dsq := by
     have hre_le : |Complex.re (normTrace (evalPoly Y pR))| ≤ ‖normTrace (evalPoly Y pR)‖ :=
       Complex.abs_re_le_norm _
@@ -1306,22 +1231,24 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
             (frobNormSq (Y 0 + Y 1 + Y 2) + frobNormSq (Y 0 * Y 1 - Y 1 * Y 0))) /
           (Fintype.card n : ℝ) =
         ((wordPolyCubicNorm M pR / δ) * max (16 * M ^ 2) 5) * Dsq := by
-        dsimp [Dsq]; unfold normFrobNormSq; ring
+        dsimp only [Dsq]; unfold normFrobNormSq; ring
       exact hrew ▸ h1
     exact le_trans hre_le (le_trans hdiv (mul_le_mul_of_nonneg_right hCR_ge hD_nn))
   have hexp : τWf ≥ t ^ 3 * Complex.re (normTrace (Y 0 + Y 1 + Y 2)) +
       t ^ 4 * (min κ μ * Dsq) + t ^ 5 * Complex.re (normTrace (evalPoly Y pR)) := by
-    dsimp [τWf]
+    dsimp only [τWf]
     rw [normTrace_order4_dual_weight_exact μ κ Y hY]
     have h1 : min κ μ * normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) ≤
         κ * normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) :=
-      mul_le_mul_of_nonneg_right (min_le_left _ _) (div_nonneg (frobNormSq_nonneg _) hm_pos.le)
+      mul_le_mul_of_nonneg_right (min_le_left _ _)
+        (mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _))
     have h2 : min κ μ * normFrobNormSq (Y 0 + Y 1 + Y 2) ≤
         μ * normFrobNormSq (Y 0 + Y 1 + Y 2) :=
-      mul_le_mul_of_nonneg_right (min_le_right _ _) (div_nonneg (frobNormSq_nonneg _) hm_pos.le)
+      mul_le_mul_of_nonneg_right (min_le_right _ _)
+        (mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _))
     have h3 : min κ μ * Dsq ≤
         κ * normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) + μ * normFrobNormSq (Y 0 + Y 1 + Y 2) := by
-      dsimp [Dsq]; linarith
+      dsimp only [Dsq]; linarith
     have h4 := mul_le_mul_of_nonneg_left h3 (by positivity : 0 ≤ t ^ 4)
     linarith
   exact deformed_center_eq_center_lower_bound κ μ C_R t Dsq _ _ τWf
@@ -1350,26 +1277,28 @@ theorem commuting_zero_sum_of_defect_zero {n : Type*} [Fintype n] [DecidableEq n
     Y 0 + Y 1 + Y 2 = 0 ∧ ∀ i j : Fin 3, Y i * Y j = Y j * Y i := by
   have hm_pos : (0 : ℝ) < (Fintype.card n : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   have h1_nn : 0 ≤ normFrobNormSq (Y 0 + Y 1 + Y 2) :=
-    div_nonneg (frobNormSq_nonneg _) hm_pos.le
+    mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _)
   have h2_nn : 0 ≤ normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) :=
-    div_nonneg (frobNormSq_nonneg _) hm_pos.le
+    mul_nonneg (inv_nonneg.mpr hm_pos.le) (frobNormSq_nonneg _)
   have h1 : normFrobNormSq (Y 0 + Y 1 + Y 2) = 0 := by linarith
   have h2 : normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0) = 0 := by linarith
   have hS0 : Y 0 + Y 1 + Y 2 = 0 := by
     apply (frobNormSq_eq_zero_iff _).mp
     unfold normFrobNormSq at h1
-    exact (div_eq_zero_iff.mp h1).resolve_right hm_pos.ne'
+    exact (mul_eq_zero.mp h1).resolve_left (inv_ne_zero hm_pos.ne')
   have h01 : Y 0 * Y 1 = Y 1 * Y 0 := by
     have hsub : Y 0 * Y 1 - Y 1 * Y 0 = 0 := by
       apply (frobNormSq_eq_zero_iff _).mp
       unfold normFrobNormSq at h2
-      exact (div_eq_zero_iff.mp h2).resolve_right hm_pos.ne'
+      exact (mul_eq_zero.mp h2).resolve_left (inv_ne_zero hm_pos.ne')
     exact sub_eq_zero.mp hsub
   have hY2 : Y 2 = -(Y 0 + Y 1) := by
     calc Y 2 = (Y 0 + Y 1 + Y 2) - (Y 0 + Y 1) := by abel
       _ = -(Y 0 + Y 1) := by rw [hS0, zero_sub]
   refine ⟨hS0, fun i j => ?_⟩
-  fin_cases i <;> fin_cases j
+  have hi : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
+  have hj : j = 0 ∨ j = 1 ∨ j = 2 := by fin_cases j <;> simp
+  rcases hi with rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl
   · rfl
   · exact h01
   · rw [hY2, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_add, Matrix.add_mul, h01]
@@ -1407,7 +1336,7 @@ combining the uniform weight upper bound `G_t(K) ≤ C_W ε`, coercivity `(eq:co
 theorem nonmember_eps_ge_c_t4_div_h
     (Gt c1 c2 CW c_gap t Dsq rsq ε : ℝ) (m0 h : ℕ)
     (hc1 : 0 < c1) (hc2 : 0 ≤ c2) (hCW : 0 < CW) (hm0 : 0 < m0) (hh : 0 < h)
-    (hrsq : 0 ≤ rsq) (ht : 0 ≤ t)
+    (hrsq : 0 ≤ rsq)
     (hcoerce : c1 * t ^ 4 * Dsq + c2 * rsq ≤ Gt)
     (hupper : Gt ≤ CW * ε)
     (hD_lb : c_gap ^ 2 / ((m0 : ℝ) * (h : ℝ)) ≤ Dsq) :
@@ -1432,9 +1361,7 @@ private lemma vecNormSq_unitary_mulVec {n : Type*} [Fintype n] [DecidableEq n]
     unfold vecNormSq
     push_cast
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Complex.star_def, Complex.mul_conj', Complex.normSq_eq_norm_sq]
-    norm_cast
-    rw [Complex.norm_def, Real.sq_sqrt (Complex.normSq_nonneg _)]
+    rw [Complex.star_def, mul_comm, Complex.mul_conj']
   have hcomplex : (vecNormSq (U.mulVec v) : ℂ) = (vecNormSq v : ℂ) := by
     rw [hre (U.mulVec v), hre v]
     have hL : ∑ i : n, star ((U.mulVec v) i) * (U.mulVec v) i =
@@ -1446,7 +1373,6 @@ private lemma vecNormSq_unitary_mulVec {n : Type*} [Fintype n] [DecidableEq n]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun i _ => ?_
       ring
     rw [hL, hU, Matrix.one_mulVec]
@@ -1506,7 +1432,7 @@ theorem near_unitary_lower_bound_opNorm {n : Type*} [Fintype n] [DecidableEq n] 
   have hUv : vecNormSq (U.mulVec v) = vecNormSq v := vecNormSq_unitary_mulVec U hU v
   have hsplit : U.mulVec v = Z.mulVec v + (-(Z - U).mulVec v) := by
     ext i
-    simp [Matrix.sub_mulVec, Pi.add_apply, Pi.neg_apply]
+    simp [Matrix.sub_mulVec, Pi.add_apply]
   have hneg : vecNormSq (-(Z - U).mulVec v) = vecNormSq ((Z - U).mulVec v) := by
     unfold vecNormSq
     refine Finset.sum_congr rfl fun i _ => by simp [Pi.neg_apply]
@@ -1520,9 +1446,9 @@ theorem near_unitary_lower_bound_opNorm {n : Type*} [Fintype n] [DecidableEq n] 
     (Real.sqrt_le_iff).mpr ⟨mul_nonneg hδ0 (Real.sqrt_nonneg _), hdiff_sq⟩
   have hlin : (1 - δ) * Real.sqrt (vecNormSq v) ≤ Real.sqrt (vecNormSq (Z.mulVec v)) := by
     linarith
+  have hZv_nn : 0 ≤ vecNormSq (Z.mulVec v) := Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
   have hsq := pow_le_pow_left₀ (mul_nonneg (by linarith) (Real.sqrt_nonneg _)) hlin 2
-  rw [mul_pow, Real.sq_sqrt hv_nn,
-    Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _)] at hsq
+  rw [mul_pow, Real.sq_sqrt hv_nn, Real.sq_sqrt hZv_nn] at hsq
   exact hsq
 
 /-- **Section 6 uniform invertibility (injectivity on `ℂⁿ`) on a `matOpNormSq`-ball around unitaries**:

@@ -58,7 +58,7 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
-open NormalOrbitMonoids.WordConvolution
+open NormalOrbitMonoids.ConcreteDeformation
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
 open NormalOrbitMonoids.FaithfulInstantiation
@@ -69,7 +69,8 @@ open NormalOrbitMonoids.ConcreteDeformationClosure
 ## Part 1: Explicit Physical Deformation Algebra & `O(t²)` Bounds on `paperDeformedD`
 -/
 
-/-- Explicit perturbation block `ΔA(t) = diag(f₁(Y₁), f₂(Y₂), 0)` of `paperBlockA`. -/\nnoncomputable def paperDeltaA {n : Type*} [Fintype n] [DecidableEq n]
+/-- Explicit perturbation block `ΔA(t) = diag(f₁(Y₁), f₂(Y₂), 0)` of `paperBlockA`. -/
+noncomputable def paperDeltaA {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 : ℂ) (Y1 Y2 : Matrix n n ℂ) :
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   blockDiag3
@@ -147,7 +148,8 @@ theorem paperBlockB_eq_neg_kron_sub_delta {n : Type*} [Fintype n] [DecidableEq n
   ext ⟨i, r⟩ ⟨j, s⟩
   fin_cases i <;> fin_cases j <;>
     simp [paperBlockB, paperDeltaB, blockDiag3, kron3, A0Ref, Matrix.diagonal_apply,
-      Matrix.one_apply] <;> ring
+      Matrix.one_apply]
+  ring
 
 /-- Exact splitting `𝔇(R ⊗ I) = D₀ ⊗ I + Δ𝔇(R ⊗ I)` for all `t : ℝ`. -/
 theorem paperDeformedD_at_RRef_eq_add_delta {n : Type*} [Fintype n] [DecidableEq n]
@@ -186,7 +188,7 @@ theorem kron3_D0Ref_gram_sub_gamma_eq {n : Type*} [Fintype n] [DecidableEq n] :
     unfold FRef; abel
   rw [hEF, kron3_add_left_aux, smul_add]
   ext ⟨i, r⟩ ⟨j, s⟩
-  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.neg_apply, smul_eq_mul]
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   ring
 
 /-- Explicit `O(t²)` Frobenius norm bound for the physical degree-4 deformation polynomial
@@ -213,10 +215,10 @@ theorem frobNorm_paperMatF_le {n : Type*} [Fintype n] [DecidableEq n]
       sq_abs]
   have hY_nn : 0 ≤ frobNorm Y := frobNorm_nonneg Y
   have hY2 : frobNorm (Y * Y) ≤ frobNorm Y ^ 2 := by
-    simpa [sq] using frobNorm_mul_le Y Y
+    simpa [sq] using WordConvolution.frobNorm_mul_le Y Y
   have hY4 : frobNorm (Y * Y * Y * Y) ≤ frobNorm Y ^ 4 := by
-    have ha := frobNorm_mul_le (Y * Y * Y) Y
-    have hb := frobNorm_mul_le (Y * Y) Y
+    have ha := WordConvolution.frobNorm_mul_le (Y * Y * Y) Y
+    have hb := WordConvolution.frobNorm_mul_le (Y * Y) Y
     have hc : frobNorm (Y * Y * Y) ≤ frobNorm Y ^ 3 := by
       calc frobNorm (Y * Y * Y) ≤ frobNorm (Y * Y) * frobNorm Y := hb
         _ ≤ frobNorm Y ^ 2 * frobNorm Y := mul_le_mul_of_nonneg_right hY2 hY_nn
@@ -246,27 +248,24 @@ theorem frobNorm_paperMatF_le {n : Type*} [Fintype n] [DecidableEq n]
 private lemma frobNormSq_blockDiag3 {n : Type*} [Fintype n] [DecidableEq n]
     (M1 M2 M3 : Matrix n n ℂ) :
     frobNormSq (blockDiag3 M1 M2 M3) = frobNormSq M1 + frobNormSq M2 + frobNormSq M3 := by
-  unfold frobNormSq blockDiag3
-  rw [Fintype.sum_prod_type]
-  have hinner : ∀ i : Fin 3,
-      (∑ r : n, ∑ q : Fin 3 × n,
-        Complex.normSq ((Matrix.of fun p q : Fin 3 × n =>
-          if p.1 = q.1 then
-            match p.1 with
-            | 0 => M1 p.2 q.2
-            | 1 => M2 p.2 q.2
-            | 2 => M3 p.2 q.2
-          else 0) (i, r) q)) =
-      match i with
-      | 0 => ∑ r : n, ∑ s : n, Complex.normSq (M1 r s)
-      | 1 => ∑ r : n, ∑ s : n, Complex.normSq (M2 r s)
-      | 2 => ∑ r : n, ∑ s : n, Complex.normSq (M3 r s) := by
-    intro i
-    fin_cases i <;>
-    · refine Finset.sum_congr rfl fun r _ => ?_
-      rw [Fintype.sum_prod_type, Fin.sum_univ_three]
-      simp
-  rw [Fin.sum_univ_three, hinner 0, hinner 1, hinner 2]
+  unfold frobNormSq
+  rw [Fintype.sum_prod_type, Fin.sum_univ_three]
+  have h0 : (∑ r : n, ∑ q : Fin 3 × n, Complex.normSq (blockDiag3 M1 M2 M3 (0, r) q)) =
+      ∑ r : n, ∑ s : n, Complex.normSq (M1 r s) := by
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [Fintype.sum_prod_type, Fin.sum_univ_three]
+    simp [blockDiag3]
+  have h1 : (∑ r : n, ∑ q : Fin 3 × n, Complex.normSq (blockDiag3 M1 M2 M3 (1, r) q)) =
+      ∑ r : n, ∑ s : n, Complex.normSq (M2 r s) := by
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [Fintype.sum_prod_type, Fin.sum_univ_three]
+    simp [blockDiag3]
+  have h2 : (∑ r : n, ∑ q : Fin 3 × n, Complex.normSq (blockDiag3 M1 M2 M3 (2, r) q)) =
+      ∑ r : n, ∑ s : n, Complex.normSq (M3 r s) := by
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [Fintype.sum_prod_type, Fin.sum_univ_three]
+    simp [blockDiag3]
+  rw [h0, h1, h2]
 
 /-- Explicit Frobenius norm bounds on `paperDeltaA` and `paperDeltaB` in terms of `paperMatF`. -/
 theorem frobNorm_paperDeltaA_and_B_le {n : Type*} [Fintype n] [DecidableEq n]
@@ -329,9 +328,9 @@ theorem paperDeformedD_gram_sub_unperturbed_eq {n : Type*} [Fintype n] [Decidabl
     rw [hrew, hbase]
   · have h1 := frobNorm_add_le (D0ᴴ * Δ + Δᴴ * D0) (Δᴴ * Δ)
     have h2 := frobNorm_add_le (D0ᴴ * Δ) (Δᴴ * D0)
-    have h3 := frobNorm_mul_le D0ᴴ Δ
-    have h4 := frobNorm_mul_le Δᴴ D0
-    have h5 := frobNorm_mul_le Δᴴ Δ
+    have h3 := WordConvolution.frobNorm_mul_le D0ᴴ Δ
+    have h4 := WordConvolution.frobNorm_mul_le Δᴴ D0
+    have h5 := WordConvolution.frobNorm_mul_le Δᴴ Δ
     have hD0_adj : frobNorm D0ᴴ = frobNorm D0 := by
       unfold frobNorm; rw [frobNormSq_conjTranspose]
     have hΔ_adj : frobNorm Δᴴ = frobNorm Δ := by
@@ -363,8 +362,7 @@ theorem re_trace_mul_herm_gram_eq {m : Type*} [Fintype m] [DecidableEq m]
       _ = K * (Bᴴ * B) * Kᴴ := by rw [hK]; simp only [Matrix.mul_one, Matrix.mul_assoc]
   have hexp : W * ((A - C)ᴴ * (A - C)) =
       W * (Aᴴ * A) + W * (Cᴴ * C) - (W * Aᴴ) * C - W * (Cᴴ * A) := by
-    rw [Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub,
-      Matrix.mul_sub, Matrix.mul_sub, Matrix.mul_add, Matrix.mul_assoc]
+    simp only [Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc]
     abel
   have hcross : ((W * (Cᴴ * A)).trace).re = (((W * Aᴴ) * C).trace).re := by
     have hM : (((W * Aᴴ) * C)ᴴ).trace = (W * (Cᴴ * A)).trace := by
@@ -587,8 +585,8 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       simp only [Matrix.mul_sub, Matrix.sub_mul]; abel
     rw [hsplit]
     have h1 := frobNorm_add_le (Btᴴ * (Bt - B0)) ((Btᴴ - B0ᴴ) * B0)
-    have h2 := frobNorm_mul_le Btᴴ (Bt - B0)
-    have h3 := frobNorm_mul_le (Btᴴ - B0ᴴ) B0
+    have h2 := WordConvolution.frobNorm_mul_le Btᴴ (Bt - B0)
+    have h3 := WordConvolution.frobNorm_mul_le (Btᴴ - B0ᴴ) B0
     rw [hBt_adj] at h2
     rw [hdB_adj] at h3
     have h4 : frobNorm Bt * frobNorm (Bt - B0) ≤ MB * (CB * t ^ 2) :=
@@ -597,13 +595,13 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       mul_le_mul hCB hMB0 (frobNorm_nonneg _) (le_trans (frobNorm_nonneg _) hCB)
     linarith only [h1, h2, h3, h4, h5]
   have hB0sq : frobNorm (B0ᴴ * B0) ≤ MB ^ 2 := by
-    have h1 := frobNorm_mul_le B0ᴴ B0
+    have h1 := WordConvolution.frobNorm_mul_le B0ᴴ B0
     rw [hB0_adj] at h1
     have h2 : frobNorm B0 * frobNorm B0 ≤ MB * MB :=
       mul_le_mul hMB0 hMB0 (frobNorm_nonneg _) hMB_nn
     nlinarith only [h1, h2]
   have hWA : frobNorm (Wt * Atᴴ) ≤ MW * MA := by
-    have h1 := frobNorm_mul_le Wt Atᴴ
+    have h1 := WordConvolution.frobNorm_mul_le Wt Atᴴ
     rw [hAt_adj] at h1
     have h2 := mul_le_mul hMW hMAt (frobNorm_nonneg _) hMW_nn
     linarith only [h1, h2]
@@ -612,8 +610,8 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       simp only [Matrix.mul_sub, Matrix.sub_mul]; abel
     rw [hsplit]
     have h1 := frobNorm_add_le (Wt * (Atᴴ - A0ᴴ)) ((Wt - W0) * A0ᴴ)
-    have h2 := frobNorm_mul_le Wt (Atᴴ - A0ᴴ)
-    have h3 := frobNorm_mul_le (Wt - W0) A0ᴴ
+    have h2 := WordConvolution.frobNorm_mul_le Wt (Atᴴ - A0ᴴ)
+    have h3 := WordConvolution.frobNorm_mul_le (Wt - W0) A0ᴴ
     rw [hdA_adj] at h2
     rw [hA0_adj] at h3
     have h4 : frobNorm Wt * frobNorm (At - A0) ≤ MW * (CA * t ^ 2) :=

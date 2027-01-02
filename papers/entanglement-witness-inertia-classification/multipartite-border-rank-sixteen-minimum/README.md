@@ -33,3 +33,8 @@ Ximing Wang — South China University of Technology. Improves the unrestricted 
 ## Rank sixteen: high-incidence corner and shadow transfer (January 2, 2027)
 
 [Supplement PDF](high-incidence-corner-141/paper.pdf) · [Audit](high-incidence-corner-141/AUDIT.md). January 2, 2027: Opposite-corner tangent transfer and exact incidence/shadow consistency close the eight-variable size-141 tuple t=54. Ledger 82/90, eight remain. All missing-pair families at minimum incidence≥45 are dominant (411,834,793 compatible exact ranks and 6,288 reverse checks); all missing-triple families t=53 and all full-triple families t=52 are dominant, not complete tuple closures. Two-field mandatory-skeleton ranks, exact 7,785,062 six-variable degree enumerations and global moment consistency; fresh archive replay passed. Universal 141≤R16≤145, provisional O/92 unchanged, no Lean or external review.
+
+
+## Rank sixteen: complete t52 closure at 141 (January 2, 2027)
+
+[Supplement PDF](full-t52-141/paper.pdf) · [Audit](full-t52-141/AUDIT.md). January 2, 2027: Complete t52 eight-variable size-141 tuple; the prior full-triple closure plus new exact missing-triple reconstruction gives 83/90 residual tuples closed, seven remain (t38,39,40,45,46,47,53). 14 top profiles and 17,063 refined incidence holds, 21 canonical bottom masks, 658,055 exact mask nodes, 420,480 other-triple interval-certified subtrees, 41,417 actual representative rank tests and five independent direct rank comparisons, no failures. Full fresh archive replay passed. Universal 141≤R16≤145 and provisional O/92 unchanged; no Lean or external review.

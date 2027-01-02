@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={The complete minimum-incidence 52 tuple at size 141}}
+\newtheorem{theorem}{Theorem}
+\title{The complete minimum-incidence 52 tuple at size 141}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete the minimum-incidence 52 eight-variable residual of sixteen-jet dominance on 141 coordinates. The all-triple case was certified in the preceding high-incidence supplement. For a missing triple, opposite-corner tangent transfer and refined section bounds leave fourteen top-level profiles. A symmetry-reduced exact layer search with simultaneous consistency across every missing triple closes the remaining families. The ledger advances to 83/90; the universal minimum non-PSD witness rank remains $141\le R_{16}\le145$.
+\end{abstract}
+\begin{theorem}
+Every eight-variable downward multiaffine coordinate family of size 141 and minimum incidence 52 is dominant at sixteen generic jets.
+\end{theorem}
+\begin{proof}
+By \cite{high}, a missing pair is impossible (indeed $3\cdot52>141$), and the full-three-face case is already closed. Thus take a missing triple $xyz$, and write the eight sections $J_S$ on five remaining variables, with $S\subseteq\{x,y,z\}$. Write $m_S=|J_S|$, $m_{xyz}=0$. Section sizes are decreasing under inclusion; the total is 141 and each of the three original incidences is at least 52. For any further variable with layer incidences $c_S$, the inequalities
+\[
+0\le c_S\le m_S/2,\qquad c_T\le c_{S\cap T}\le c_S+m_{S\cap T}-m_S,\qquad\sum_S c_S\ge52
+\]
+give the same necessary coupled lower bounds as \cite{high}. Using the pinned two-field rank tables, all three-coordinate hierarchical orders and opposite-corner transfers from \cite{high}, exact profile enumeration gives:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+profiles&hierarchical closed&corner closed&hold\\
+\midrule
+14,178&9,758&4,406&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the fourteen holds choose any fourth coordinate. Its layer counts $c_S$ satisfy
+\[
+ \max(0,m_S-16)\le c_S\le\lfloor m_S/2\rfloor,\quad
+ c_T\le c_S,\quad m_T-c_T\le m_S-c_S\quad(S\subseteq T).
+\]
+The remaining four variables again have minimum incidence 52, so the coupled lower floors apply to the sixteen layers. Exact four-variable section rank tables improve the bounds for every five-variable layer. Using the same opposite-corner criterion under these refined bounds, 370,556 of 387,619 refinements are certified, leaving 17,063. Thus, for any non-dominant family, \emph{each of its five base variables} must have a layer incidence vector from the hold list for its fixed three-coordinate profile.
+
+\medskip\noindent
+\textbf{Exact simultaneous reconstruction.}
+Enumerate every nonempty five-variable downset by the include/exclude recursion on masks (7,580); include the empty family as a separate possibility. For each of the fourteen size profiles let $\mathcal T$ be its refined hold list. The candidate masks in each layer are all such downsets of its size, with incidence vectors
+\[
+ d(J)=(|J_1|,\ldots,|J_5|).
+\]
+Choose the bottom mask $J_\varnothing$ up to permutations of the five base variables. Every other layer is a subset of this bottom mask. At a partial assignment, for each base variable $j$ maintain exactly those $v\in\mathcal T$ whose entries agree with the incidence of $j$ in every already assigned layer. For any remaining layer, its candidate masks must have a permitted incidence in every base variable and must satisfy all inclusions with assigned layers. Choose the remaining layer with the smallest candidate set, breaking ties by its index. At each branch retain one mask per orbit under the stabilizer of all assigned masks; this does not omit a compatible family because the preserved type constraints and candidate sizes are equivariant under base relabeling. Refine each of the five type sets by the newly assigned layer, rejecting an empty set.
+
+\medskip\noindent
+\textbf{Consistency with all other missing triples.}
+For any other triple $T$ whose own mask is already confirmed absent, every completion must also have a retained missing-triple size profile at $T$ (up to permutation of the three coordinates). Otherwise the earlier charts already certify the completion. Given the bottom mask $C=J_\varnothing$, the contribution to any section of $T$ from an unassigned layer of size $m$ is between $\max(0,m-|C|+h)$ and $\min(m,h)$, where $h$ is the number of faces of $C$ with the requisite base-coordinate bits and fixed original bits. This follows simply from that layer being a subset of $C$. Assigned layers give exact contributions. Sum these bounds over layers and reject a partial assignment only if no permutation of any of the fourteen retained missing-triple profiles lies within every resulting interval. This is a necessary consistency condition; no independence of section choices is assumed. Such rejected subtrees are certified by the earlier missing-triple chart at some $T$.
+
+For all surviving complete assignments, the sixteen-jet matrix on 141 selected face coordinates is tested over the prime field $1000003$ using fixed nonzero integral samples, with an incremental row basis and exact rollback. The fixed ordering of original coordinates is $x,y,z$ followed by the five base variables. A full row rank proves a nonzero generic minor in characteristic zero. An independent reverse-column/row-order elimination recomputes selected ranks. The exact certificate is:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+quantity & count\\
+\midrule
+bottom-mask representatives & 21\\
+partial mask nodes & 658,055\\
+orbit redundancies skipped & 26,118\\
+other-triple interval-certified subtrees & 420,480\\
+actual complete representative rank tests & 41,417\\
+actual profiles with surviving assignments & 10 of 14\\
+rank failures & 0\\
+independent reverse rank recomputations & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the rank tests are on actual compatible families, whereas the pruned count is a count of subtrees and is not interpreted as a count of actual families. Every family falls into one of the already-certified shape profiles, an incompatible type/inclusion branch, an earlier-chart-certified other-triple branch, or one of these full-rank representatives. This completes the missing-triple class and hence the whole $t=52$ tuple.
+\end{proof}
+\section*{Scope and replay}
+The remaining rank-sixteen size-141 tuples have minimum incidences $38,39,40,45,46,47,53$. The ledger is now 83/90. The universal interval $141\le R_{16}\le145$ remains unchanged: no exact unrestricted minimum or full envelope, external review or Lean verification is claimed. The parent provisional O/92 is retained. AI assistance supported research and exact computational verification. The attached reproducible archive includes all source, pinned rank-table inputs, and an exact replay script.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof and rank tables}, 2027.
+\bibitem{high} X. Wang, High-incidence sixteen-jet coordinate projections at size 141, \href{https://github.com/vexpaer/justsomepaper/commit/7eb7660a4a7df364a7ea75e17101812a4990a894}{fixed proof and exact certificates}, 2027.
+\end{thebibliography}
+\end{document}

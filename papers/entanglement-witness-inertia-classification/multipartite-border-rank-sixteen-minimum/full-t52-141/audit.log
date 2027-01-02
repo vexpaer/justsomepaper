@@ -1,0 +1,39 @@
+t 52 total 14178 pass 9758 hold 4420
+cases 4420 win 4406 hold 14 alloc 1885946
+profile 1 cases 24844 hold 132 cumulative 24844 / 132
+profile 2 cases 34693 hold 1552 cumulative 59537 / 1684
+profile 3 cases 31202 hold 2912 cumulative 90739 / 4596
+profile 4 cases 28499 hold 160 cumulative 119238 / 4756
+profile 5 cases 31202 hold 2912 cumulative 150440 / 7668
+profile 6 cases 31202 hold 2912 cumulative 181642 / 10580
+profile 7 cases 38807 hold 3846 cumulative 220449 / 14426
+profile 8 cases 26918 hold 473 cumulative 247367 / 14899
+profile 9 cases 26918 hold 473 cumulative 274285 / 15372
+profile 10 cases 26918 hold 473 cumulative 301203 / 15845
+profile 11 cases 26554 hold 716 cumulative 327757 / 16561
+profile 12 cases 29322 hold 347 cumulative 357079 / 16908
+profile 13 cases 30087 hold 129 cumulative 387166 / 17037
+profile 14 cases 453 hold 26 cumulative 387619 / 17063
+profiles=14 bad=14 cases=387619 pass=370556 hold=17063 alloc=234487406
+profile 27 23 23 15 23 15 15 0 types 132 C reps 2 mask nodes 19 actual 1 fails 0
+profile 27 24 24 14 24 14 14 0 types 1552 C reps 2 mask nodes 2400 actual 363 fails 0
+nodes 100000 actual 459
+profile 28 23 23 14 23 15 15 0 types 2912 C reps 2 mask nodes 195972 actual 525 fails 0
+profile 28 23 23 15 22 15 15 0 types 160 C reps 2 mask nodes 30 actual 2 fails 0
+nodes 200000 actual 891
+nodes 300000 actual 987
+profile 28 23 23 15 23 14 15 0 types 2912 C reps 2 mask nodes 195971 actual 525 fails 0
+nodes 400000 actual 1416
+nodes 500000 actual 1514
+profile 28 23 23 15 23 15 14 0 types 2912 C reps 2 mask nodes 195971 actual 525 fails 0
+nodes 600000 actual 5820
+profile 28 24 23 14 23 14 15 0 types 3846 C reps 2 mask nodes 67456 actual 39463 fails 0
+profile 29 22 22 15 22 15 16 0 types 473 C reps 1 mask nodes 10 actual 0 fails 0
+profile 29 22 22 15 22 16 15 0 types 473 C reps 1 mask nodes 10 actual 0 fails 0
+profile 29 22 22 16 22 15 15 0 types 473 C reps 1 mask nodes 10 actual 0 fails 0
+profile 29 23 22 15 22 15 15 0 types 716 C reps 1 mask nodes 71 actual 1 fails 0
+profile 29 23 23 14 22 15 15 0 types 347 C reps 1 mask nodes 115 actual 11 fails 0
+profile 30 22 22 15 22 15 15 0 types 129 C reps 1 mask nodes 19 actual 1 fails 0
+profile 32 24 19 14 19 14 19 0 types 26 C reps 1 mask nodes 1 actual 0 fails 0
+profiles 14 actual profiles 10 C reps 21 mask nodes 658055 actual 41417 rankfails 0 reverse 5 orbitprune 26118 other-triple pruned 420480
+ALL T52 MISSING-TRIPLE SCOPES PASSED

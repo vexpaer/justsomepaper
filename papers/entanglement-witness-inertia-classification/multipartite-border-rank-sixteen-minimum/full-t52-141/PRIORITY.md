@@ -1,0 +1,3 @@
+# Priority
+
+This closes the remaining missing-triple class of the t=52 residual in our earlier published ledger; the full-triple class and tangent transfer were established in the immediately preceding pinned supplement. New exact simultaneous layer-incidence reconstruction and other-missing-triple consistency, not a claim of novelty for orbit enumeration or modular Gaussian elimination themselves. The parent's primary sources and the freshly reviewed standard multiaffine secant and shadow literature remain applicable. No equivalent scoped closure was found in the bounded review; mathematical priority provisional and no external endorsement.

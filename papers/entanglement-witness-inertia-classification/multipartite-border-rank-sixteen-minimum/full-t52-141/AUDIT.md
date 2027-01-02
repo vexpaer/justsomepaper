@@ -1,0 +1,7 @@
+# Proof and replay audit
+
+- Preceding fixed proof [7eb7660a4a7df364a7ea75e17101812a4990a894](https://github.com/vexpaer/justsomepaper/commit/7eb7660a4a7df364a7ea75e17101812a4990a894) already closes all t=52 full-triple families and gives the opposite-corner transfer.
+- Missing-triple profile coverage 14,178 = 9,758 hierarchical + 4,406 opposite-corner + 14 unresolved. Fourth-coordinate refinements 387,619 = 370,556 certified + 17,063 held.
+- Exact enumeration of 7,580 nonempty five-cube downsets and the empty family; bottom masks up to base-variable relabeling. At each layer choose the minimum candidate-domain size, filter all per-variable incidence vectors and nesting, quotient by the stabilizer of the already selected masks. The other-missing-triple interval bound uses each unassigned layer's containment in the bottom mask; failure of all 14 held profiles' permutations certifies the entire branch by an earlier chart.
+- 21 bottom representatives, 658,055 mask nodes, 26,118 orbit redundancies, 420,480 certified subtrees (not a count of actual families), 41,417 actual compatible rank-tested representatives of remaining families. Zero failures, five independent reverse elimination comparisons. Full fresh archive re-execution passed.
+- Full t=52 tuple closed. Remaining t38,39,40,45,46,47,53. Universal R16 [141,145], parent provisional O/92 unchanged; no Lean, external review or complete rank-sixteen envelope.

@@ -8,6 +8,7 @@ import PerturbationAndCoercivity
 import TraceEstimatesAndPinching
 import AnalyticBoundsAndRigidity
 import FreeWordBanachAlgebra
+import BanachContractionAndGlobalDeformation
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -137,3 +138,29 @@ import FreeWordBanachAlgebra
 #print axioms NormalOrbitMonoids.FreeWordAlgebra.neumann_series_mul_sub
 #print axioms NormalOrbitMonoids.FreeWordAlgebra.contraction_fixed_point_unique
 #print axioms NormalOrbitMonoids.FreeWordAlgebra.contraction_apriori_bound
+
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeries_summable_add
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeries_summable_smul
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeries_summable_adjoint
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeriesNorm_nonneg
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeriesNorm_add_le
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeriesNorm_smul
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeriesNorm_adjoint
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeries_eval_summable
+#print axioms NormalOrbitMonoids.BanachGlobal.wordSeries_eval_tsum_le
+#print axioms NormalOrbitMonoids.BanachGlobal.banach_contraction_ball_exists_unique
+#print axioms NormalOrbitMonoids.BanachGlobal.banach_contraction_iter_bound
+#print axioms NormalOrbitMonoids.BanachGlobal.neumann_series_summable
+#print axioms NormalOrbitMonoids.BanachGlobal.neumann_series_mul_left
+#print axioms NormalOrbitMonoids.BanachGlobal.neumann_series_mul_right
+#print axioms NormalOrbitMonoids.BanachGlobal.neumann_series_norm_le
+#print axioms NormalOrbitMonoids.BanachGlobal.ift_contraction_slice_exists
+#print axioms NormalOrbitMonoids.BanachGlobal.ift_contraction_slice_lipschitz
+#print axioms NormalOrbitMonoids.BanachGlobal.second_order_taylor_abs_le
+#print axioms NormalOrbitMonoids.BanachGlobal.global_deformed_objective_lower_bound
+#print axioms NormalOrbitMonoids.BanachGlobal.deformed_gram_sum_of_squares
+#print axioms NormalOrbitMonoids.BanachGlobal.polar_transport_trace_merge
+#print axioms NormalOrbitMonoids.BanachGlobal.proj_intertwiner_eq
+#print axioms NormalOrbitMonoids.BanachGlobal.proj_intertwiner_star_mul
+#print axioms NormalOrbitMonoids.BanachGlobal.proj_trace_eq_of_unitary_intertwiner
+#print axioms NormalOrbitMonoids.BanachGlobal.cauchySeq_of_lower_lipschitz

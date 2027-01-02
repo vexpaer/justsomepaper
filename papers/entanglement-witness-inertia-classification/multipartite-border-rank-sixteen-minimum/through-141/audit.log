@@ -1,0 +1,89 @@
+T 38 PASS
+T 39 PASS
+T 40 PASS
+T 45 PASS
+T 46 PASS
+T 47 PASS
+38 41 69 70
+39 41 69 70
+40 41 69 70
+45 62 63 64 69 70
+46 55 56 62 63 64 69 70
+47 55 56 57 62 63 64 69 70
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+leaves 7828353 keys 16412
+t 38 profiles 176881 hier 123747 corner 46944 hold 6190 alloc 86773649
+initial 5608
+iter 0 profiles 5608 survive 1545 tried 334210 valid 21220
+iter 1 profiles 1545 survive 1157 tried 130092 valid 9300
+iter 2 profiles 1157 survive 1143 tried 97819 valid 8325
+iter 3 profiles 1143 survive 1142 tried 95031 valid 8232
+iter 4 profiles 1142 survive 1142 tried 95023 valid 8229
+types 66 profiles 1142 sums 314 327 76 93
+nodes 735 sol 38
+types 38 pair compatible 38 row checks 38 nodes 826 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 39 profiles 208012 hier 144567 corner 54872 hold 8573 alloc 120184239
+initial 7779
+iter 0 profiles 7779 survive 2916 tried 902027 valid 44375
+iter 1 profiles 2916 survive 2455 tried 457732 valid 25702
+iter 2 profiles 2455 survive 2423 tried 417483 valid 24089
+iter 3 profiles 2423 survive 2421 tried 416093 valid 23982
+iter 4 profiles 2421 survive 2421 tried 416081 valid 23981
+types 83 profiles 2421 sums 309 323 79 96
+nodes 4623 sol 166
+types 166 pair compatible 166 row checks 166 nodes 1102 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 40 profiles 240315 hier 165148 corner 65096 hold 10071 alloc 142614610
+initial 9172
+iter 0 profiles 9172 survive 3814 tried 1479930 valid 63772
+iter 1 profiles 3814 survive 3326 tried 844922 valid 41027
+iter 2 profiles 3326 survive 3298 tried 786239 valid 39375
+iter 3 profiles 3298 survive 3296 tried 781789 valid 39299
+iter 4 profiles 3296 survive 3295 tried 781770 valid 39297
+iter 5 profiles 3295 survive 3295 tried 781764 valid 39296
+types 92 profiles 3295 sums 304 319 82 100
+nodes 14690 sol 1788
+types 1788 pair compatible 1788 row checks 1788 nodes 43823 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 45 profiles 370648 hier 224920 corner 116332 hold 29396 alloc 311092255
+initial 24220
+iter 0 profiles 24220 survive 9147 tried 13037665 valid 228619
+iter 1 profiles 9147 survive 7489 tried 5352387 valid 137757
+iter 2 profiles 7489 survive 7385 tried 4997916 valid 133378
+iter 3 profiles 7385 survive 7370 tried 4992055 valid 133134
+iter 4 profiles 7370 survive 7366 tried 4991520 valid 133099
+iter 5 profiles 7366 survive 7366 tried 4990944 valid 133086
+types 104 profiles 7366 sums 282 304 97 115
+nodes 159505 sol 55780
+types 55780 pair compatible 55780 row checks 55924 nodes 12228196 four-row feasible 8
+types 8 fv 72 local 56 rows 15 full 0 nodes 15
+t 46 profiles 371075 hier 224889 corner 110815 hold 35371 alloc 354063637
+initial 25779
+iter 0 profiles 25779 survive 10942 tried 22475423 valid 316069
+iter 1 profiles 10942 survive 9482 tried 8929630 valid 203682
+iter 2 profiles 9482 survive 9414 tried 8504721 valid 200231
+iter 3 profiles 9414 survive 9386 tried 8495414 valid 199977
+iter 4 profiles 9386 survive 9372 tried 8492727 valid 199881
+iter 5 profiles 9372 survive 9361 tried 8491941 valid 199817
+iter 6 profiles 9361 survive 9361 tried 8491941 valid 199817
+types 99 profiles 9361 sums 278 298 100 119
+nodes 534993 sol 221837
+types 221837 pair compatible 221837 row checks 221921 nodes 78239567 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 47 profiles 360745 hier 221984 corner 103565 hold 35196 alloc 334411253
+initial 22797
+iter 0 profiles 22797 survive 9482 tried 23912062 valid 267685
+iter 1 profiles 9482 survive 8476 tried 9491189 valid 178445
+iter 2 profiles 8476 survive 8397 tried 8992725 valid 175757
+iter 3 profiles 8397 survive 8378 tried 8955886 valid 175475
+iter 4 profiles 8378 survive 8378 tried 8951141 valid 175421
+types 89 profiles 8378 sums 274 293 103 123
+nodes 319929 sol 133312
+types 133312 pair compatible 133312 row checks 133473 nodes 117605466 four-row feasible 11
+types 11 fv 80 local 72 rows 28 full 0 nodes 28
+ALL SIX FINAL SIZE-141 TUPLES CLOSED
+fold nonempty 7828353 keys 16412
+5c2a8c1f812837b7cc9ea38df047691489deb32acf01d26fe23a6471d8ad04ce  ../deg6all.txt
+5c2a8c1f812837b7cc9ea38df047691489deb32acf01d26fe23a6471d8ad04ce  ../deg6-fold.txt

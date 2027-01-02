@@ -1,0 +1,3 @@
+# Parent O/92 provisional retained
+
+Six dimensions: difficulty 21; originality 25; importance 18; reach 15; history and attention 8; methodological innovation 5. Total 92. The full size-141 ledger closes and improves the universal lower bound by one. The new section and exact degree consistency method strengthens the existing broad coupled inertia/witness hierarchy, but does not justify a separate O entry or increased rating without further impact/evidence. The parent gate remains provisional: exact scoped proof and reproducible checks; priority and external peer review remain distinct. No Lean.

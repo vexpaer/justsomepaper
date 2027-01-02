@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Universal sixteen-jet dominance through 141 coordinates}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Universal sixteen-jet dominance through 141 coordinates}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We close the six remaining eight-variable size-141 downward multiaffine families in the sixteen-jet dominance ledger. The new argument combines exact corner rank bounds, consistency of overlapping four-coordinate sections, a seven-variable type constraint, and four simultaneous link/deletion degree multisets. All 90 residual tuples are now certified; every downward multiaffine coordinate projection of size at most 141 is dominant under sixteen generic jets. By the established Borel projection criterion, the unrestricted minimum rank of a non-positive-semidefinite multipartite Hermitian witness at border rank sixteen satisfies $142\le R_{16}\le145$, with at least 141 positive eigenvalues. The exact minimum and complete inertia envelope remain open.
+\end{abstract}
+\begin{theorem}
+Every downward multiaffine coordinate family $I$ with $|I|\le141$ has full generic sixteen-jet rank $D_{16}(I)=|I|$. Consequently $142\le R_{16}\le145$.
+\end{theorem}
+We use the previously established Borel projection criterion and dominance through 140 coordinates \cite{through140}. The finite size-141 residual ledger from \cite{near} has 90 tuples $(t,v,b,a)$, where $t$ is minimum variable incidence, $v$ is the number of active variables, $b$ the number of active variables of the minimum link, and $a=141-t$ the complementary size. Earlier certificates close 84 (Table~\ref{tab:ledger}); the only remaining tuples have $v=8,b=7$ and $t\in\{38,39,40,45,46,47\}$. Here we close all six, without assuming the three-face skeleton.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Cumulative evidence & Residual tuples certified\\
+\midrule
+Residual and near-balanced links \cite{near} &67\\
+Local kernel planes \cite{kernel} &79\\
+Hierarchical five-link \cite{hier} &80\\
+Last nine-variable link \cite{nine} &81\\
+High-incidence corner (54) \cite{corner} &82\\
+Complete 52 and 53 closures \cite{t52,t53} &84\\
+Six remaining complete-pair cases (this work)&90\\
+\bottomrule
+\end{tabular}
+\caption{Closure of the fixed size-141 residual ledger.}\label{tab:ledger}
+\end{table}
+
+\section{Mandatory pairs and rank-profile reduction}
+Choose a minimum-incidence coordinate $x$ and write $I=A\sqcup xB$ on seven other variables. Since $b=7$, every pair involving $x$ occurs. If $t=38,39,40$, then $|A|=141-t>96$, so no pair among the seven remaining variables can be missing: a missing pair removes its 32 supersets from the entire seven-cube of size 128. If $t=45,46,47$, the previously certified high-incidence missing-pair theorem \cite{corner} rules out a non-dominant missing-pair family. Thus all pairs occur in any non-dominant residual. In particular $A$ contains all faces of size at most two and $B$ all faces of size at most one.
+
+For two additional distinguished variables $y,z$, write $m_S=|J_S|$ for the eight sections on five remaining variables indexed by $S\subseteq\{x,y,z\}$. Sections are downward, nested, and each $m_S\le32$. The section at $S$ contains every face of size at most $2-|S|$, when that number is nonnegative. Impose $\sum m_S=141$, $\sum_{S\ni x}m_S=t$, and $y,z$ incidences at least $t$. For a base variable, its section incidences $u_S$ satisfy
+\[
+ 0\le u_S\le\lfloor m_S/2\rfloor,\qquad
+ u_T\le u_S+m_{S\cap T}-m_S,\qquad
+ \sum_Tu_T\ge t.
+\]
+Consequently each $u_S$ has the necessary floor obtained by increasing it until the sum of the right-hand caps reaches $t$, combined with the mandatory skeleton. Also $\sum_S L(m_S)\ge5t$ where $L$ is the prior cube incidence bound.
+
+In each section, use the exact five-variable jet table keyed by its size, skeleton, and minimum incidence. The tables replay all 7,580 nonempty five-variable ideals in each of two prime fields; 185 independent reverse rank-prefix comparisons per field agree. A lower bound at ten jets remains valid for additional jets. Test the hierarchical split in every order of $x,y,z$ and, where insufficient, all opposite-corner allocations and allowed tangent transfers from \cite{corner}. Nonzero minors over a prime field give characteristic-zero rank certificates. Table~\ref{tab:profiles} records the numbers of profiles. All remaining steps assume a non-dominant $I$, and hence every triple of the form $(x,y,z)$ must occur among the corresponding holds.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & profiles & hierarchical & corner & holds\\
+\midrule
+38&176,881&123,747&46,944&6,190\\
+39&208,012&144,567&54,872&8,573\\
+40&240,315&165,148&65,096&10,071\\
+45&370,648&224,920&116,332&29,396\\
+46&371,075&224,889&110,815&35,371\\
+47&360,745&221,984&103,565&35,196\\
+\bottomrule
+\end{tabular}
+\caption{Exact initial complete-pair rank-profile classification.}\label{tab:profiles}
+\end{table}
+
+A split at any coordinate of incidence $u$ (not necessarily minimum) gives a seven-active-variable link and deletion. If the actual minimum incidence is $t$, their incidence floors are respectively $\max(1,t-\lfloor(141-u)/2\rfloor)$ and $\lceil t/2\rceil$. Thus the previous lower-rank table and the ordinary split with $l$ infinity samples suffice for the following $u$ values; in a non-dominant family none can occur:
+\[
+\begin{array}{c|l}
+t&\text{forbidden incidences }u\\\hline
+38,39,40&41,69,70\\
+45&62,63,64,69,70\\
+46&55,56,62,63,64,69,70\\
+47&55,56,57,62,63,64,69,70
+\end{array}
+\]
+These are generated by checking all $t\le u\le70$ using the pinned prior table and the exact lower-bound recurrence. This is valid because downsets have each incidence at most half their size.
+
+\section{Four-coordinate consistency and global incidence types}
+Fix a held three-split profile $m$ and a fourth distinguished variable $w$. Let $c_S$ be its incidence in section $J_S$, so the four-coordinate section sizes are $v_S=m_S-c_S$ and $v_{S\cup\{w\}}=c_S$. The two additional held profiles $(x,y,w)$ and $(x,z,w)$ must have the same $(x,y)$ and $(x,z)$ margins as $m$, and coincide on the $(x,w)$ margin. For fixed profiles $p,q$ of these two projections, the two binary $2\times2$ tables of $w$-incidences (one for each value of $x$) have known row and column sums. Thus they are parameterized by two integers $c_\varnothing,c_{\{x\}}$; all other $c_S$ are determined by the margins. Enumerate both integers in their exact necessary intervals. Both $c_S$ and $m_S-c_S$ must be nested and at most 16, and must contain the mandatory skeleton of size $2-|S|$ for their actual split membership. The four base variables still have minimum incidence at least $t$: impose $\sum_U L(v_U)\ge4t$ and the section-incidence caps
+\[
+   \sum_V\min\{\lfloor v_V/2\rfloor,\lfloor v_U/2\rfloor+v_{U\cap V}-v_U\}\ge t
+\]
+for every nonempty section $U$. If any of $y,z,w$ has incidence exactly $t$, the corresponding triple not involving $x$ must also be in the held list, with that minimum coordinate first. These conditions are necessary, not claimed sufficient.
+
+For each profile, retain the set of possible types of $w$, where a type is $(|I_w|,|B_w|)$. A profile with an empty set is removed. Repeating to a fixed point is sound: every profile of a putative non-dominant family and every actual fourth coordinate survive each iteration. Normalize only by interchanging $y,z$. The resulting counts are shown in Table~\ref{tab:consistency}.
+
+Now assign types $a_i=(d_i,b_i)$ to all seven variables other than $x$. Every type pair must have a held profile whose fourth-coordinate type set contains the types of every other variable. Enumerate sorted seven-element multisets, not necessarily distinct, and impose this condition for every pair. Repeating types are allowed only when the pair is actually supported. The sums of $A$ and $B$ incidences must be in the elementary interval between the smallest total cardinality possible at their size and the cube bound $L$. Prefix pruning uses only the possible range of remaining types and the necessary pair/extension tests. These constraints produce the finite multiset counts in the table.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & initial normalized & stable profiles & type multisets & four-row holds\\
+\midrule
+38&5,608&1,142&38&0\\
+39&7,779&2,421&166&0\\
+40&9,172&3,295&1,788&0\\
+45&24,220&7,366&55,780&8\\
+46&25,779&9,361&221,837&0\\
+47&22,797&8,378&133,312&11\\
+\bottomrule
+\end{tabular}
+\caption{The four-section fixed point, type constraints, and exact local degree tests.}\label{tab:consistency}
+\end{table}
+
+\section{Four simultaneous six-variable degree multisets}
+For fixed types, each held pair profile consistent with all other types supplies a possible pair $(p_{ij},q_{ij})=(|A_{ij}|,|B_{ij}|)$. The next observation substantially tightens the test: we must check not only the two links, but also their two deletion sections. At vertex $i$ the four six-variable ideals have sizes
+\[
+  (d_i-b_i,\ b_i,\ |A|-d_i+b_i,\ |B|-b_i).
+\]
+Their required skeleton degrees are respectively $(1,0,2,1)$. A nonempty link of $B$ is guaranteed by the full pair skeleton of $I$. The incidence values at $j\ne i$ in these four ideals are exactly
+\[
+(p_{ij},\ q_{ij},\ d_j-b_j-p_{ij},\ b_j-q_{ij}).
+\]
+Thus the four sorted six-entry rows must simultaneously be degree multisets of actual six-variable ideals of the specified sizes and skeletons. This is strictly a necessary condition and does not assume that independently feasible ideals are compatible.
+
+Enumerate all 7,828,353 nonempty six-variable ideals by recursive inclusion of a face only after its immediate subsets, or exclusion of it and all supersets. Record its sorted degrees with size and each satisfied skeleton. Exactly 16,412 keyed multisets result. For each key, form all submultisets (including multiplicities). For a given type multiset, construct allowed pair lists by retaining only profiles whose fourth-type sets include the other five types. For each row, extend one pair at a time, rejecting any partial selection not extendible to a recorded degree multiset in all four lists. Exhaustive search across each row is necessary for a global solution, so a single failing row excludes the type multiset. This leaves precisely the eight and eleven holds in Table~\ref{tab:consistency}. In particular the four minimum incidences $38,39,40,46$ are fully closed at this step.
+
+\section{Simultaneous face vectors and moment consistency}
+For the remaining 19 type multisets, enumerate all possible global face vectors $f(A),f(B)$ of seven-variable ideals with the known sizes, skeletons, and total incidences. At each degree impose the Kruskal--Katona lower-shadow bound, calculated by its binomial expansion. The sizes and total incidences are exact:
+\[
+ \sum_r f_r(A)=141-t,\quad \sum_r r f_r(A)=\sum_i(d_i-b_i)
+\]
+and likewise for $B$ with $t,\sum_i b_i$.
+For a fixed global face vector $g$ and vertex $i$, a candidate link face vector $l$ of size equal to the vertex incidence determines its deletion vector by $h_j=g_j-l_{j-1}$, $l_{-1}=0$, with $g_7=l_6$. Impose each required skeleton, lower-shadow bounds on both vectors, $l_j\le h_j$ by nestedness, and six-variable binomial capacity. Then the permissible pair of row incidence sums is $(\sum j l_j,\sum j h_j)$. For every row of pair options, impose these possible pairs of link/deletion sums in addition to the four degree multiset tests above.
+
+Finally the two values for a given unordered pair must agree in its two incident rows. Arc consistency discards options without support. Remaining row choices are branched exhaustively. At each node require the exact global moment pair
+\[
+\left(2\sum_r\binom r2 f_r(A),\ 2\sum_r\binom r2 f_r(B)\right)
+\]
+to be obtainable as the sum of the seven row-incidence pairs. A finite two-dimensional sumset test that ignores the shared pair constraints only enlarges the admissible set and is safe for rejection. For $t=45$ the 8 type multisets give 72 global face-vector pairs, 56 locally feasible choices and 15 choices with all rows feasible; for $t=47$ the corresponding counts are 80, 72 and 28. The full search returns no consistent rows for either $t=45$ or $47$. The impossibility of a non-dominant family follows for all six final tuples. Together with the previous 84 tuple certificates and dominance through 140, this proves the theorem. The prior Borel criterion now forces $R_{16}\ge142$ and at least 141 positive eigenvalues for a non-PSD witness; the previous construction supplies $R_{16}\le145$.
+
+\section*{Audit and scope}
+The complete reproduction archive contains the exact earlier lower-rank tables, the fixed residual ledger, two-field skeleton rank generator, full section enumeration, overlapping-profile constraint program, type multiset search, four-row degree generator and global face-vector solver. Its fresh replay independently reproduces all counts. Every positive rank assertion comes from a nonzero modular minor or a proved rank-lower-bound chart; every subsequent exclusion is by exact integer necessary conditions. No assumption of typical rank, a numerical threshold, or sufficiency of the relaxed profiles is used. The parent project remains provisionally O/92: the minimum rank lower bound improves by one, but does not determine the exact minimum or general inertia envelope. No separate O-level claim, external peer review or Lean formalization. AI assistance supported mathematical exploration, implementation, drafting and verification.
+
+\begin{thebibliography}{9}
+\bibitem{through140} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof}, 2027.
+\bibitem{near} X. Wang, Residual dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof}, 2027.
+\bibitem{kernel} X. Wang, Local kernel planes at 141, prior supplement in the same project.
+\bibitem{hier} X. Wang, Hierarchical partial-jet interpolation, prior supplement in the same project.
+\bibitem{nine} X. Wang, Last nine-variable residual, \href{https://github.com/vexpaer/justsomepaper/commit/aec477177e8f5ca1b4aa377baa73927c312ed207}{fixed proof}, 2027.
+\bibitem{corner} X. Wang, High-incidence sixteen-jet coordinate projections, \href{https://github.com/vexpaer/justsomepaper/commit/7eb7660a4a7df364a7ea75e17101812a4990a894}{fixed proof}, 2027.
+\bibitem{t52} X. Wang, Complete $t=52$ closure at 141, \href{https://github.com/vexpaer/justsomepaper/commit/ee8f6e723c38f7e13a3ac54b1e5ae2c06f9c1f63}{fixed proof}, 2027.
+\bibitem{t53} X. Wang, Complete $t=53$ closure at 141, \href{https://github.com/vexpaer/justsomepaper/commit/4f9a4222a6bd3769ad864156993e991057682e52}{fixed proof}, 2027.
+\end{thebibliography}
+\end{document}

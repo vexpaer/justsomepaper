@@ -281,11 +281,15 @@ theorem coupledPolyMap_lipschitz_on_ball {R r : ℝ} (hR : 0 ≤ R)
   have hsum3 : e1 * wordSeriesNorm R x.2.2 + wordSeriesNorm R y.1 * e3 +
       e2 * wordSeriesNorm R x.1 + wordSeriesNorm R y.2.1 * e1 ≤ r * (2 * e1 + e2 + e3) := by
     nlinarith
+  have hd1' := le_trans hd1 (mul_le_mul_of_nonneg_left hsum1 (sq_nonneg t))
+  have hd2' := le_trans hd2 (mul_le_mul_of_nonneg_left hsum2 (sq_nonneg t))
+  have hd3' := le_trans hd3 (mul_le_mul_of_nonneg_left hsum3 (sq_nonneg t))
+  have hrt : 0 ≤ r * t ^ 2 := mul_nonneg hr0 (sq_nonneg t)
   have he_sum : tripleNorm R (tripleSub x y) = e1 + e2 + e3 := rfl
   rw [he_sum]
   unfold tripleNorm tripleSub coupledPolyMap
   dsimp only
-  nlinarith [sq_nonneg t]
+  nlinarith [mul_nonneg hrt he2, mul_nonneg hrt he3]
 
 /-- **Concrete numeric-threshold fixed-point theorem** for `coupledPolyMap` in `(ℓ¹_R)³`:
 for any `R > 0`, source triple `(a, b, c) ∈ (ℓ¹_R)³` with `‖(a, b, c)‖_R ≤ B ≤ 1`, and any
@@ -410,12 +414,10 @@ theorem unitary_entry_norm_le_one {n : Type*} [Fintype n] [DecidableEq n]
 theorem unitary_isCompact_set (n : Type*) [Fintype n] [DecidableEq n] :
     IsCompact (unitarySet n) := by
   have hclosed : IsClosed (unitarySet n) := by
-    have hcont : Continuous (fun U : Matrix n n ℂ => Uᴴ * U) := by
-      refine continuous_pi fun i => continuous_pi fun j => ?_
-      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
-      refine continuous_finset_sum _ fun k _ => ?_
-      exact (Complex.continuous_conj.comp ((continuous_apply i).comp (continuous_apply k))).mul
-        ((continuous_apply j).comp (continuous_apply k))
+    have hstar : Continuous (fun U : Matrix n n ℂ => Uᴴ) :=
+      continuous_pi fun i => continuous_pi fun j =>
+        Complex.continuous_conj.comp ((continuous_apply i).comp (continuous_apply j))
+    have hcont : Continuous (fun U : Matrix n n ℂ => Uᴴ * U) := hstar.mul continuous_id
     exact isClosed_singleton.preimage hcont
   have hbox_compact : IsCompact
       (Set.univ.pi fun _ : n => Set.univ.pi fun _ : n => Metric.closedBall (0 : ℂ) 1) :=

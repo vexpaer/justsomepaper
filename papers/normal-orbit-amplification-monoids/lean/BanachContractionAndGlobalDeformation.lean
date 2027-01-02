@@ -19,7 +19,8 @@ private lemma sqrt_normSq_eq_norm (c : ℂ) : Real.sqrt (Complex.normSq c) = ‖
 ## Part 1: Completed Weighted Free-Word Series Space (`ℓ¹_R`, Sections 2 & 3.2)
 -/
 
-/-- Weighted term magnitude `‖f w‖ · R^{|w|}` for a free-word series `f : Word3 → ℂ`. -/\noncomputable def wordTermWeight (R : ℝ) (f : Word3 → ℂ) (w : Word3) : ℝ :=
+/-- Weighted term magnitude `‖f w‖ · R^{|w|}` for a free-word series `f : Word3 → ℂ`. -/
+noncomputable def wordTermWeight (R : ℝ) (f : Word3 → ℂ) (w : Word3) : ℝ :=
   ‖f w‖ * R ^ w.length
 
 /-- Membership in the completed weighted free-word Banach space `ℓ¹_R`:
@@ -246,7 +247,6 @@ theorem banach_contraction_ball_exists_unique {α : Type*} [MetricSpace α] [Com
           have hfu2 : u (k + 2) = f (u (k + 1)) := Function.iterate_succ_apply' f (k + 1) x₀
           rw [hfu, hfu2]
           have hl := hlip (u k) hk_mem (u (k + 1)) hmem_succ
-          rw [← hfu] at hl
           have hqstep := mul_le_mul_of_nonneg_left hk_step hq0
           rw [pow_succ']
           nlinarith
@@ -276,7 +276,7 @@ theorem banach_contraction_ball_exists_unique {α : Type*} [MetricSpace α] [Com
       ext k
       exact (Function.iterate_succ_apply' f k x₀).symm
     rw [h1]
-    exact hx.comp (Filter.tendsto_add_atTop_nat 1)
+    exact Filter.Tendsto.comp hx (Filter.tendsto_add_atTop_nat 1)
   have hfx : f x = x := tendsto_nhds_unique hfx_lim hshift_lim
   refine ⟨x, ⟨hx_mem, hfx⟩, ?_⟩
   intro y ⟨hy_mem, hfy⟩
@@ -297,7 +297,8 @@ theorem banach_contraction_iter_bound {α : Type*} [MetricSpace α]
   induction k with
   | zero => simp
   | succ k ih =>
-      rw [Function.iterate_succ_apply', ← hfx]
+      rw [Function.iterate_succ_apply']
+      conv_lhs => rw [← hfx]
       have hl := hlip (f^[k] x₀) (hstay k) x hx_mem
       have hmul := mul_le_mul_of_nonneg_left ih hq0
       rw [pow_succ']
@@ -433,9 +434,9 @@ private lemma nonpos_at_one_of_second_deriv_le_zero
   have h'_cont : ContinuousOn h' (Set.Icc (0 : ℝ) 1) :=
     fun s hs => (hd2 s hs).continuousAt.continuousWithinAt
   have h'_anti : AntitoneOn h' (Set.Icc (0 : ℝ) 1) :=
-    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 1) h'_cont
-      (fun s hs => (hd2 s (interior_subset hs)).hasDerivWithinAt)
-      (fun s hs => h2le s (interior_subset hs))
+    antitoneOn_of_deriv_nonpos (convex_Icc 0 1) h'_cont
+      (fun s hs => (hd2 s (interior_subset hs)).differentiableAt.differentiableWithinAt)
+      (fun s hs => by rw [(hd2 s (interior_subset hs)).deriv]; exact h2le s (interior_subset hs))
   have h'_nonpos : ∀ s ∈ Set.Icc (0 : ℝ) 1, h' s ≤ 0 := by
     intro s hs
     have hle := h'_anti (Set.left_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1)) hs hs.1
@@ -443,9 +444,9 @@ private lemma nonpos_at_one_of_second_deriv_le_zero
   have h_cont : ContinuousOn h (Set.Icc (0 : ℝ) 1) :=
     fun s hs => (hd1 s hs).continuousAt.continuousWithinAt
   have h_anti : AntitoneOn h (Set.Icc (0 : ℝ) 1) :=
-    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 1) h_cont
-      (fun s hs => (hd1 s (interior_subset hs)).hasDerivWithinAt)
-      (fun s hs => h'_nonpos s (interior_subset hs))
+    antitoneOn_of_deriv_nonpos (convex_Icc 0 1) h_cont
+      (fun s hs => (hd1 s (interior_subset hs)).differentiableAt.differentiableWithinAt)
+      (fun s hs => by rw [(hd1 s (interior_subset hs)).deriv]; exact h'_nonpos s (interior_subset hs))
   have h1 := h_anti (Set.left_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1))
     (Set.right_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1)) (by norm_num)
   linarith
@@ -469,8 +470,13 @@ theorem second_order_taylor_abs_le {φ φ' φ'' : ℝ → ℝ} {M : ℝ}
         have d2 : HasDerivAt (fun x : ℝ => φ 0) 0 s := hasDerivAt_const s (φ 0)
         have d3 : HasDerivAt (fun x : ℝ => x * φ' 0) (1 * φ' 0) s :=
           (hasDerivAt_id s).mul_const (φ' 0)
-        have d4 : HasDerivAt (fun x : ℝ => (M / 2) * x ^ 2) ((M / 2) * (2 * s ^ 1)) s :=
-          (hasDerivAt_pow 2 s).const_mul (M / 2)
+        have d4 : HasDerivAt (fun x : ℝ => (M / 2) * x ^ 2) ((M / 2) * (1 * s + s * 1)) s := by
+          have dsq : HasDerivAt (fun x : ℝ => x * x) (1 * s + s * 1) s :=
+            (hasDerivAt_id s).mul (hasDerivAt_id s)
+          have hsq : (fun x : ℝ => (M / 2) * x ^ 2) = (fun x : ℝ => (M / 2) * (x * x)) := by
+            ext x; ring
+          rw [hsq]
+          exact dsq.const_mul (M / 2)
         have d := ((d1.sub d2).sub d3).sub d4
         convert d using 1
         simp [h']
@@ -500,8 +506,13 @@ theorem second_order_taylor_abs_le {φ φ' φ'' : ℝ → ℝ} {M : ℝ}
         have d2 : HasDerivAt (fun x : ℝ => φ 0) 0 s := hasDerivAt_const s (φ 0)
         have d3 : HasDerivAt (fun x : ℝ => x * φ' 0) (1 * φ' 0) s :=
           (hasDerivAt_id s).mul_const (φ' 0)
-        have d4 : HasDerivAt (fun x : ℝ => (M / 2) * x ^ 2) ((M / 2) * (2 * s ^ 1)) s :=
-          (hasDerivAt_pow 2 s).const_mul (M / 2)
+        have d4 : HasDerivAt (fun x : ℝ => (M / 2) * x ^ 2) ((M / 2) * (1 * s + s * 1)) s := by
+          have dsq : HasDerivAt (fun x : ℝ => x * x) (1 * s + s * 1) s :=
+            (hasDerivAt_id s).mul (hasDerivAt_id s)
+          have hsq : (fun x : ℝ => (M / 2) * x ^ 2) = (fun x : ℝ => (M / 2) * (x * x)) := by
+            ext x; ring
+          rw [hsq]
+          exact dsq.const_mul (M / 2)
         have d := (((d1.sub d2).sub d3).neg).sub d4
         convert d using 1
         simp [h']
@@ -561,7 +572,7 @@ theorem deformed_gram_sum_of_squares {n ι : Type*} [Fintype n] [DecidableEq n]
     G * (∑ k ∈ s, (S k)ᴴ * S k) * Gᴴ = ∑ k ∈ s, (S k * Gᴴ)ᴴ * (S k * Gᴴ) := by
   rw [Matrix.mul_sum, Matrix.sum_mul]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.mul_assoc]
+  simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.mul_assoc]
 
 /-- Polar-transport trace merger (Section 5.2):
 when `U_D` is unitary and transports `D * Dᴴ` to `Dᴴ * D` (`U_Dᴴ * (D * Dᴴ) * U_D = Dᴴ * D`),
@@ -599,9 +610,15 @@ theorem proj_intertwiner_eq {R : Type*} [Ring R] (P Q : R)
     (hP : P * P = P) (hQ : Q * Q = Q) :
     P * (P * Q + (1 - P) * (1 - Q)) = (P * Q + (1 - P) * (1 - Q)) * Q := by
   have hl : P * (P * Q + (1 - P) * (1 - Q)) = P * Q := by
-    rw [mul_add, ← mul_assoc, hP, ← mul_assoc, mul_sub, mul_one, hP, sub_self, zero_mul, add_zero]
+    have h1 : P * (P * Q) = P * Q := by rw [← mul_assoc, hP]
+    have h2 : P * ((1 - P) * (1 - Q)) = 0 := by
+      rw [← mul_assoc, mul_sub, mul_one, hP, sub_self, zero_mul]
+    rw [mul_add, h1, h2, add_zero]
   have hr : (P * Q + (1 - P) * (1 - Q)) * Q = P * Q := by
-    rw [add_mul, mul_assoc, hQ, mul_assoc, sub_mul, one_mul, hQ, sub_self, mul_zero, add_zero]
+    have h1 : (P * Q) * Q = P * Q := by rw [mul_assoc, hQ]
+    have h2 : ((1 - P) * (1 - Q)) * Q = 0 := by
+      rw [mul_assoc, sub_mul, one_mul, hQ, sub_self, mul_zero]
+    rw [add_mul, h1, h2, add_zero]
   rw [hl, hr]
 
 /-- Exact `star W * W = 1 - star (P - Q) * (P - Q)` identity for any pair of self-adjoint
@@ -631,22 +648,20 @@ theorem proj_intertwiner_star_mul {R : Type*} [Ring R] [StarRing R] (P Q : R)
         _ = Q * P * Q := by rw [hP_id]
     have hdiag2 : (1 - Q) * (1 - P) * ((1 - P) * (1 - Q)) = (1 - Q) * (1 - P) * (1 - Q) := by
       have h1P : (1 - P) * (1 - P) = 1 - P := by
-        rw [mul_sub, sub_mul, one_mul, mul_one, hP_id]
-        abel
+        calc (1 - P) * (1 - P) = 1 - P - P + P * P := by noncomm_ring
+          _ = 1 - P := by rw [hP_id]; abel
       calc (1 - Q) * (1 - P) * ((1 - P) * (1 - Q))
           = (1 - Q) * ((1 - P) * (1 - P)) * (1 - Q) := by simp only [mul_assoc]
         _ = (1 - Q) * (1 - P) * (1 - Q) := by rw [h1P]
     rw [add_mul, mul_add, mul_add, hdiag1, hcross1, hcross2, hdiag2, add_zero, zero_add]
   rw [h1]
   have hexp1 : (1 - Q) * (1 - P) * (1 - Q) = 1 - Q - P + Q * P + P * Q - Q * P * Q := by
-    have ha : (1 - Q) * (1 - P) = 1 - Q - P + Q * P := by
-      rw [sub_mul, mul_sub, one_mul, mul_one]
-      abel
-    rw [ha, mul_sub, mul_one, add_mul, sub_mul, sub_mul, one_mul, hQ_id]
-    abel
+    calc (1 - Q) * (1 - P) * (1 - Q)
+        = 1 - Q - P - Q + Q * Q + Q * P + P * Q - Q * P * Q := by noncomm_ring
+      _ = 1 - Q - P + Q * P + P * Q - Q * P * Q := by rw [hQ_id]; abel
   have hexp2 : (P - Q) * (P - Q) = P - P * Q - Q * P + Q := by
-    rw [sub_mul, mul_sub, mul_sub, hP_id, hQ_id]
-    abel
+    calc (P - Q) * (P - Q) = P * P - P * Q - Q * P + Q * Q := by noncomm_ring
+      _ = P - P * Q - Q * P + Q := by rw [hP_id, hQ_id]
   rw [hexp1, hexp2]
   abel
 
@@ -655,23 +670,14 @@ then `Tr(P) = Tr(Q)` (Section 6). -/
 theorem proj_trace_eq_of_unitary_intertwiner {n : Type*} [Fintype n] [DecidableEq n]
     (P Q U : Matrix n n ℂ) (hU : Uᴴ * U = 1) (hint : P * U = U * Q) :
     Matrix.trace P = Matrix.trace Q := by
+  have hU2 : U * Uᴴ = 1 := Matrix.mul_eq_one_comm.mp hU
   calc Matrix.trace P
-      = Matrix.trace (P * (U * Uᴴ)) := by
-          have h1 : Matrix.trace (P * (U * Uᴴ)) = Matrix.trace (Uᴴ * P * U) := by
-            calc Matrix.trace (P * (U * Uᴴ))
-                = Matrix.trace ((P * U) * Uᴴ) := by simp only [Matrix.mul_assoc]
-              _ = Matrix.trace (Uᴴ * (P * U)) := Matrix.trace_mul_comm (P * U) Uᴴ
-              _ = Matrix.trace (Uᴴ * P * U) := by simp only [Matrix.mul_assoc]
-          have h2 : Matrix.trace (Uᴴ * P * U) = Matrix.trace (Uᴴ * U * Q) := by
-            rw [Matrix.mul_assoc, hint, ← Matrix.mul_assoc]
-          rw [h1, h2, hU, Matrix.one_mul]
-          -- Wait: we need the reverse direction, let's compute directly via `Uᴴ * (P * U)`.
-          rfl
-    _ = Matrix.trace Q := by
-          have h1 : Matrix.trace (P * (U * Uᴴ)) = Matrix.trace (Uᴴ * (P * U)) := by
-            rw [← Matrix.mul_assoc]
-            exact Matrix.trace_mul_comm (P * U) Uᴴ
-          rw [h1, hint, ← Matrix.mul_assoc, hU, Matrix.one_mul]
+      = Matrix.trace (P * (U * Uᴴ)) := by rw [hU2, Matrix.mul_one]
+    _ = Matrix.trace ((P * U) * Uᴴ) := by simp only [Matrix.mul_assoc]
+    _ = Matrix.trace (Uᴴ * (P * U)) := Matrix.trace_mul_comm (P * U) Uᴴ
+    _ = Matrix.trace (Uᴴ * (U * Q)) := by rw [hint]
+    _ = Matrix.trace ((Uᴴ * U) * Q) := by simp only [Matrix.mul_assoc]
+    _ = Matrix.trace Q := by rw [hU, Matrix.one_mul]
 
 /-- Lower-Lipschitz Cauchy sequence transfer (Section 6):
 if `c > 0` and `c * dist x y ≤ dist (F x) (F y)` for all `x, y`, then any sequence `u` whose

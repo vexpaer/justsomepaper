@@ -147,7 +147,8 @@ theorem wordConv_assoc (f g h : Word3 → ℂ) (w : Word3) :
     simp only [Finset.mem_sigma, Finset.mem_range] at hp ⊢
     omega
   · intro p₁ hp₁ p₂ hp₂ hEq
-    simp only [Finset.mem_sigma, Finset.mem_range] at hp₁ hp₂
+    simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_range] at hp₁ hp₂
+    dsimp only at hEq
     cases p₁ with
     | mk i₁ j₁ =>
       cases p₂ with
@@ -161,9 +162,9 @@ theorem wordConv_assoc (f g h : Word3 → ℂ) (w : Word3) :
         subst hi
         rfl
   · intro q hq
-    simp only [Finset.mem_sigma, Finset.mem_range] at hq
+    simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_range] at hq
     refine ⟨⟨q.1 + q.2, q.1⟩, ?_, ?_⟩
-    · simp only [Finset.mem_sigma, Finset.mem_range]
+    · simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_range]
       omega
     · cases q with
       | mk j k =>
@@ -188,10 +189,13 @@ theorem wordConv_adjoint (f g : Word3 → ℂ) (w : Word3) :
   · intro i₁ hi₁ i₂ hi₂ hEq
     have h1 : i₁ < w.length + 1 := Finset.mem_range.mp hi₁
     have h2 : i₂ < w.length + 1 := Finset.mem_range.mp hi₂
+    dsimp only at hEq
     omega
   · intro j hj
     have hj' : j < w.length + 1 := Finset.mem_range.mp hj
-    refine ⟨w.length - j, Finset.mem_range.mpr (by omega), by omega⟩
+    refine ⟨w.length - j, Finset.mem_range.mpr (by omega), ?_⟩
+    dsimp only
+    omega
   · intro i hi
     dsimp only
     have hi_le : i ≤ w.length := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
@@ -329,7 +333,7 @@ private lemma tendsto_finset_sum_real {ι : Type*} [DecidableEq ι] (s : Finset 
     Filter.Tendsto (fun n => ∑ i ∈ s, u i n) Filter.atTop (nhds (∑ i ∈ s, a i)) := by
   induction s using Finset.induction_on with
   | empty =>
-      simpa using tendsto_const_nhds (x := (0 : ℝ)) (f := Filter.atTop)
+      simp
   | insert i t hi ih =>
       have h1 := hu i (Finset.mem_insert_self i t)
       have h2 := ih fun j hj => hu j (Finset.mem_insert_of_mem hj)
@@ -685,7 +689,7 @@ private lemma hasDerivAt_matrix_conj_geodesic {n : Type*} [Fintype n]
     rw [Finset.sum_add_distrib]
     have h1 : ∑ k : n, (Z * K s * B) i k * (K s)ᴴ k j = (Z * (K s * B * (K s)ᴴ)) i j := by
       change ((Z * K s * B) * (K s)ᴴ) i j = (Z * (K s * B * (K s)ᴴ)) i j
-      rw [Matrix.mul_assoc, Matrix.mul_assoc]
+      rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc (K s) B]
     have h2 : ∑ k : n, (K s * B) i k * (-((K s)ᴴ * Z) k j) = -((K s * B * (K s)ᴴ) * Z) i j := by
       have hneg : ∀ k : n, (K s * B) i k * (-((K s)ᴴ * Z) k j) = -((K s * B) i k * ((K s)ᴴ * Z) k j) :=
         fun k => mul_neg _ _
@@ -799,7 +803,8 @@ theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n] [DecidableEq n
   have h1 : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt ψ (ψ' s) s := fun s _ =>
     (conjugation_geodesic_first_deriv hZ (hK (t * s))).comp s (hlin s)
   have h2 : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt ψ' (ψ'' s) s := fun s _ => by
-    have hd := ((conjugation_geodesic_second_deriv hZ (hK (t * s))).comp s (hlin s)).mul_const t
+    have hd := ((conjugation_geodesic_second_deriv (A := A) (B := B) hZ (hK (t * s))).comp s
+      (hlin s)).mul_const t
     convert hd using 1
     dsimp [ψ'']; ring
   have hbd : ∀ s ∈ Set.Icc (0 : ℝ) 1, |ψ'' s| ≤ M := fun s _ => by
@@ -816,7 +821,8 @@ theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n] [DecidableEq n
       ((A * (K t * B * (K t)ᴴ)).trace).re -
         ((A * (K 0 * B * (K 0)ᴴ)).trace).re -
         t * ((A * (Z * (K 0 * B * (K 0)ᴴ) - (K 0 * B * (K 0)ᴴ) * Z)).trace).re := by
-    simp [ψ, ψ', φ, φ', mul_comm]
+    dsimp only [ψ, ψ', φ, φ']
+    rw [mul_one, mul_zero, mul_comm _ t]
   rw [hval, hcoeff] at htay
   exact htay
 

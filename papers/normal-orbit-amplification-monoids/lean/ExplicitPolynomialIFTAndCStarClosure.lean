@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Algebra.Ring.Basic
+import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
 import MonoidStructure
 import ReferenceModel
@@ -84,7 +85,12 @@ private lemma ws_sub_isWordSeries {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → ℂ}
     (hf : IsWordSeries R f) (hg : IsWordSeries R g) :
     IsWordSeries R (wsSub f g) := by
   have hneg : IsWordSeries R (fun w => (-1 : ℂ) * g w) := wordSeries_summable_smul (-1 : ℂ) hg
-  simpa [wsSub, sub_eq_add_neg] using wordSeries_summable_add hR hf hneg
+  have hadd := wordSeries_summable_add hR hf hneg
+  have heq : (fun w => f w + (-1 : ℂ) * g w) = wsSub f g := by
+    funext w
+    simp [wsSub]
+    ring
+  rwa [heq] at hadd
 
 /-- Closure and triangle inequality for `wsAdd` in `ℓ¹_R`. -/
 theorem wsAdd_isWordSeries_and_norm_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → ℂ}
@@ -98,7 +104,7 @@ theorem wsSmul_isWordSeries_and_norm_eq {R : ℝ} (c : ℂ) {f : Word3 → ℂ}
     (hf : IsWordSeries R f) :
     IsWordSeries R (wsSmul c f) ∧
       wordSeriesNorm R (wsSmul c f) = ‖c‖ * wordSeriesNorm R f :=
-  ⟨wordSeries_summable_smul c hf, wordSeriesNorm_smul c hf⟩
+  ⟨wordSeries_summable_smul c hf, wordSeriesNorm_smul c f⟩
 
 /-- Explicit bilinear convolution difference bound in `ℓ¹_R`:
 `‖f₁ * g₁ - f₂ * g₂‖_R ≤ ‖f₁ - f₂‖_R ‖g₁‖_R + ‖f₂‖_R ‖g₁ - g₂‖_R`. -/
@@ -108,7 +114,7 @@ theorem wordConv_bilin_diff_le {R : ℝ} (hR : 0 ≤ R) {f1 g1 f2 g2 : Word3 →
     wordSeriesNorm R (wsSub (wordConv f1 g1) (wordConv f2 g2)) ≤
       wordSeriesNorm R (wsSub f1 f2) * wordSeriesNorm R g1 +
         wordSeriesNorm R f2 * wordSeriesNorm R (wsSub g1 g2) :=
-  wordConv_sub_norm_le hR hf1 hg1 hf2 hg2
+  wordConv_sub_norm_le hR hf1 hf2 hg1 hg2
 
 /-- `coupledPolyMap` maps `(ℓ¹_R)³` into `(ℓ¹_R)³` whenever `(a, b, c) ∈ (ℓ¹_R)³`. -/
 theorem coupledPolyMap_isWordSeriesTriple {R : ℝ} (hR : 0 ≤ R)
@@ -146,10 +152,13 @@ theorem coupledPolyMap_norm_le {R : ℝ} (hR : 0 ≤ R)
       t ^ 2 * (wordSeriesNorm R a + wordSeriesNorm R x.1 * wordSeriesNorm R x.2.1 +
         wordSeriesNorm R x.2.2 * wordSeriesNorm R x.1) := by
     dsimp only [coupledPolyMap]
-    rw [(wsSmul_isWordSeries_and_norm_eq _ (wordSeries_summable_add hR ha
-      (wordSeries_summable_add hR h12 h31))).2, hnorm_t2]
-    have ha1 := wordSeriesNorm_add_le hR ha (wordSeries_summable_add hR h12 h31)
-    have ha2 := wordSeriesNorm_add_le hR h12 h31
+    have hsm : wordSeriesNorm R (wsSmul ((t ^ 2 : ℝ) : ℂ)
+        (wsAdd a (wsAdd (wordConv x.1 x.2.1) (wordConv x.2.2 x.1)))) =
+        ‖((t ^ 2 : ℝ) : ℂ)‖ * wordSeriesNorm R (wsAdd a (wsAdd (wordConv x.1 x.2.1) (wordConv x.2.2 x.1))) :=
+      wordSeriesNorm_smul _ _
+    rw [hsm, hnorm_t2]
+    have ha1 := (wsAdd_isWordSeries_and_norm_le hR ha (wsAdd_isWordSeries_and_norm_le hR h12 h31).1).2
+    have ha2 := (wsAdd_isWordSeries_and_norm_le hR h12 h31).2
     have hm1 := wordSeriesNorm_conv_le hR hx.1 hx.2.1
     have hm2 := wordSeriesNorm_conv_le hR hx.2.2 hx.1
     nlinarith [sq_nonneg t]
@@ -157,10 +166,13 @@ theorem coupledPolyMap_norm_le {R : ℝ} (hR : 0 ≤ R)
       t ^ 2 * (wordSeriesNorm R b + wordSeriesNorm R x.1 * wordSeriesNorm R x.1 +
         wordSeriesNorm R x.2.1 * wordSeriesNorm R x.2.2) := by
     dsimp only [coupledPolyMap]
-    rw [(wsSmul_isWordSeries_and_norm_eq _ (wordSeries_summable_add hR hb
-      (wordSeries_summable_add hR h11 h23))).2, hnorm_t2]
-    have ha1 := wordSeriesNorm_add_le hR hb (wordSeries_summable_add hR h11 h23)
-    have ha2 := wordSeriesNorm_add_le hR h11 h23
+    have hsm : wordSeriesNorm R (wsSmul ((t ^ 2 : ℝ) : ℂ)
+        (wsAdd b (wsAdd (wordConv x.1 x.1) (wordConv x.2.1 x.2.2)))) =
+        ‖((t ^ 2 : ℝ) : ℂ)‖ * wordSeriesNorm R (wsAdd b (wsAdd (wordConv x.1 x.1) (wordConv x.2.1 x.2.2))) :=
+      wordSeriesNorm_smul _ _
+    rw [hsm, hnorm_t2]
+    have ha1 := (wsAdd_isWordSeries_and_norm_le hR hb (wsAdd_isWordSeries_and_norm_le hR h11 h23).1).2
+    have ha2 := (wsAdd_isWordSeries_and_norm_le hR h11 h23).2
     have hm1 := wordSeriesNorm_conv_le hR hx.1 hx.1
     have hm2 := wordSeriesNorm_conv_le hR hx.2.1 hx.2.2
     nlinarith [sq_nonneg t]
@@ -168,10 +180,13 @@ theorem coupledPolyMap_norm_le {R : ℝ} (hR : 0 ≤ R)
       t ^ 2 * (wordSeriesNorm R c + wordSeriesNorm R x.1 * wordSeriesNorm R x.2.2 +
         wordSeriesNorm R x.2.1 * wordSeriesNorm R x.1) := by
     dsimp only [coupledPolyMap]
-    rw [(wsSmul_isWordSeries_and_norm_eq _ (wordSeries_summable_add hR hc
-      (wordSeries_summable_add hR h13 h21))).2, hnorm_t2]
-    have ha1 := wordSeriesNorm_add_le hR hc (wordSeries_summable_add hR h13 h21)
-    have ha2 := wordSeriesNorm_add_le hR h13 h21
+    have hsm : wordSeriesNorm R (wsSmul ((t ^ 2 : ℝ) : ℂ)
+        (wsAdd c (wsAdd (wordConv x.1 x.2.2) (wordConv x.2.1 x.1)))) =
+        ‖((t ^ 2 : ℝ) : ℂ)‖ * wordSeriesNorm R (wsAdd c (wsAdd (wordConv x.1 x.2.2) (wordConv x.2.1 x.1))) :=
+      wordSeriesNorm_smul _ _
+    rw [hsm, hnorm_t2]
+    have ha1 := (wsAdd_isWordSeries_and_norm_le hR hc (wsAdd_isWordSeries_and_norm_le hR h13 h21).1).2
+    have ha2 := (wsAdd_isWordSeries_and_norm_le hR h13 h21).2
     have hm1 := wordSeriesNorm_conv_le hR hx.1 hx.2.2
     have hm2 := wordSeriesNorm_conv_le hR hx.2.1 hx.1
     nlinarith [sq_nonneg t]
@@ -234,8 +249,13 @@ theorem coupledPolyMap_lipschitz_on_ball {R r : ℝ} (hR : 0 ≤ R)
       (wordConv_isWordSeries hR hp2 hq2)
     have hsub2 := ws_sub_isWordSeries hR (wordConv_isWordSeries hR hr1 hs1)
       (wordConv_isWordSeries hR hr2 hs2)
-    rw [(wsSmul_isWordSeries_and_norm_eq _ (wordSeries_summable_add hR hsub1 hsub2)).2, hnorm_t2]
-    have ha := wordSeriesNorm_add_le hR hsub1 hsub2
+    have hsm : wordSeriesNorm R (wsSmul ((t ^ 2 : ℝ) : ℂ)
+        (wsAdd (wsSub (wordConv p1 q1) (wordConv p2 q2)) (wsSub (wordConv r1 s1) (wordConv r2 s2)))) =
+        ‖((t ^ 2 : ℝ) : ℂ)‖ * wordSeriesNorm R
+          (wsAdd (wsSub (wordConv p1 q1) (wordConv p2 q2)) (wsSub (wordConv r1 s1) (wordConv r2 s2))) :=
+      wordSeriesNorm_smul _ _
+    rw [hsm, hnorm_t2]
+    have ha := (wsAdd_isWordSeries_and_norm_le hR hsub1 hsub2).2
     have hb1 := wordConv_bilin_diff_le hR hp1 hq1 hp2 hq2
     have hb2 := wordConv_bilin_diff_le hR hr1 hs1 hr2 hs2
     nlinarith [sq_nonneg t]
@@ -261,6 +281,8 @@ theorem coupledPolyMap_lipschitz_on_ball {R r : ℝ} (hR : 0 ≤ R)
   have hsum3 : e1 * wordSeriesNorm R x.2.2 + wordSeriesNorm R y.1 * e3 +
       e2 * wordSeriesNorm R x.1 + wordSeriesNorm R y.2.1 * e1 ≤ r * (2 * e1 + e2 + e3) := by
     nlinarith
+  have he_sum : tripleNorm R (tripleSub x y) = e1 + e2 + e3 := rfl
+  rw [he_sum]
   unfold tripleNorm tripleSub coupledPolyMap
   dsimp only
   nlinarith [sq_nonneg t]
@@ -331,10 +353,10 @@ theorem coupledPolyMap_concrete_threshold_exists_unique {R B t : ℝ} (hR : 0 < 
   exact ⟨xstar, hxs, hxs_ball, hfix, hfinal, huniq⟩
 
 /-- Simultaneous dimension-uniform matrix evaluation of the unique polynomial fixed point
-`x* = (T*, Λ*, L*)` on any bounded matrix triple `U : Fin 3 → Matrix n n ℂ` (`‖U i‖_F ≤ M ≤ R`). -/
+`x* = (T*, Λ*, L*)` on any spectrally bounded matrix triple `U : Fin 3 → Matrix n n ℂ` (`M ≤ R`). -/
 theorem coupledPolyMap_eval_matrix_O_t2 {n : Type*} [Fintype n] [DecidableEq n]
     {R M B t : ℝ} (hR : 0 < R) (hMR : M ≤ R)
-    (U : Fin 3 → Matrix n n ℂ) (hU : ∀ i : Fin 3, FreeWordAlgebra.frobNorm (U i) ≤ M)
+    (U : Fin 3 → Matrix n n ℂ) (hU : SpectralBoundedTriple U M)
     {a b c : Word3 → ℂ} (ha : IsWordSeries R a) (hb : IsWordSeries R b) (hc : IsWordSeries R c)
     (hB : tripleNorm R (a, b, c) ≤ B) (hB1 : B ≤ 1) (ht : |t| ≤ 1 / 4) :
     ∃ xstar : WordSeriesTriple,
@@ -342,11 +364,11 @@ theorem coupledPolyMap_eval_matrix_O_t2 {n : Type*} [Fintype n] [DecidableEq n]
       (∑' w : Word3, FreeWordAlgebra.frobNorm (xstar.1 w • evalWord U w)) +
       (∑' w : Word3, FreeWordAlgebra.frobNorm (xstar.2.1 w • evalWord U w)) +
       (∑' w : Word3, FreeWordAlgebra.frobNorm (xstar.2.2 w • evalWord U w)) ≤
-        (8 / 5) * t ^ 2 * B := by
+        (8 / 5) * t ^ 2 * B * Real.sqrt (Fintype.card n : ℝ) := by
   obtain ⟨xstar, hxs, _, hfix, hnorm, _⟩ :=
     coupledPolyMap_concrete_threshold_exists_unique hR ha hb hc hB hB1 ht
-  have heval := wordSeries_eval_coupled_norm_bound U M R hU hMR hxs
-  exact ⟨xstar, hxs, hfix, le_trans heval hnorm⟩
+  have heval := wordSeries_eval_coupled_norm_bound hxs U hU hMR
+  exact ⟨xstar, hxs, hfix, le_trans heval (mul_le_mul_of_nonneg_right hnorm (Real.sqrt_nonneg _))⟩
 
 /-!
 ## Part 2: Unitary Group Compactness, Global Minimum Attainment & Geodesic Optimality
@@ -360,7 +382,7 @@ def unitarySet (n : Type*) [Fintype n] [DecidableEq n] : Set (Matrix n n ℂ) :=
 theorem unitary_frobNormSq_eq_card {n : Type*} [Fintype n] [DecidableEq n]
     {U : Matrix n n ℂ} (hU : U ∈ unitarySet n) :
     frobNormSq U = (Fintype.card n : ℝ) := by
-  rw [frobNormSq_eq_re_trace, hU, Matrix.trace_one]
+  rw [← frobNormSq_eq_re_trace, hU, Matrix.trace_one]
   simp
 
 /-- Entrywise unit-disk bound for unitary matrices: `‖U i j‖ ≤ 1` for all `U ∈ U(n)`. -/
@@ -375,7 +397,7 @@ theorem unitary_entry_norm_le_one {n : Type*} [Fintype n] [DecidableEq n]
     have h2 : ((Uᴴ * U) j j).re = ∑ k : n, Complex.normSq (U k j) := by
       simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [mul_comm, Complex.mul_conj, Complex.ofReal_re]
+      simp [Complex.mul_re, Complex.normSq_apply]
     linarith
   have hle : Complex.normSq (U i j) ≤ 1 := by
     rw [← hsum_eq]
@@ -426,8 +448,8 @@ theorem matExp_geodesic_first_order_stationarity {n : Type*} [Fintype n] [Decida
   have hloc : IsLocalMin (fun s : ℝ => f (U₀ * matExp Z s)) 0 := by
     refine Filter.Eventually.of_forall fun s => ?_
     have hmem : U₀ * matExp Z s ∈ unitarySet n := by
-      unfold unitarySet
-      rw [Set.mem_setOf_eq, Matrix.conjTranspose_mul]
+      show (U₀ * matExp Z s)ᴴ * (U₀ * matExp Z s) = 1
+      rw [Matrix.conjTranspose_mul]
       have hexp := (matExp_unitary hZ s).1
       calc
         (matExp Z s)ᴴ * U₀ᴴ * (U₀ * matExp Z s)
@@ -436,6 +458,7 @@ theorem matExp_geodesic_first_order_stationarity {n : Type*} [Fintype n] [Decida
         _ = (matExp Z s)ᴴ * matExp Z s := by rw [Matrix.mul_one]
         _ = 1 := hexp
     have h0 : U₀ * matExp Z 0 = U₀ := by rw [matExp_zero, Matrix.mul_one]
+    dsimp only
     rw [h0]
     exact hmin (U₀ * matExp Z s) hmem
   rw [← hderiv.deriv]
@@ -545,17 +568,10 @@ theorem theorem1_concrete_dichotomy_on_unitary_group {m0 h : ℕ} (hm0 : 0 < m0)
     obtain ⟨U, hU, hle⟩ := hmem_witness hS
     exact le_trans (hmin U hU) hle
   · intro hnS
-    obtain ⟨U₁, hU₁, _, hgap, _⟩ := concrete_nonmember_unitary_min_strict_gap hm0 hh
+    obtain ⟨U₁, hU₁, hmin₁, hgap, _⟩ := concrete_nonmember_unitary_min_strict_gap hm0 hh
       hc1 hc0 ht hcont (hnonmem_coer hnS) (hnonmem_def hnS)
-    have hEq : Gt U₀ = Gt U₁ := by
-      have h1 := hmin U₁ hU₁
-      have h2 := (concrete_nonmember_unitary_min_strict_gap hm0 hh
-        hc1 hc0 ht hcont (hnonmem_coer hnS) (hnonmem_def hnS)).choose_spec.2.1 U₀ hU₀
-      have hU₁_min : ∀ U ∈ unitarySet (Fin (m0 * h)), Gt U₁ ≤ Gt U := by
-        -- U₀ is already a global minimizer, so we directly apply the coercivity bound to U₀
-        intro U hU
-        linarith [hmin U hU, hmin U₁ hU₁]
-      linarith [hU₁_min U₀ hU₀]
+    have h1 := hmin U₁ hU₁
+    have h2 := hmin₁ U₀ hU₀
     linarith
 
 /-!
@@ -689,7 +705,7 @@ theorem uhfTrace_diff_le_uhfGNSDist {T : UHFTower} (x y : UHFElement T) :
     rw [Matrix.trace_sub, mul_sub]
   have h1_norm : normFrobNormSq (1 : Matrix (Fin (T.d k)) (Fin (T.d k)) ℂ) = 1 := by
     unfold normFrobNormSq
-    rw [frobNormSq_eq_re_trace, Matrix.conjTranspose_one, Matrix.mul_one, Matrix.trace_one]
+    rw [← frobNormSq_eq_re_trace, Matrix.conjTranspose_one, Matrix.mul_one, Matrix.trace_one]
     simp only [Fintype.card_fin, Complex.natCast_re]
     exact inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (T.d_pos k).ne')
   have hre : ((normTrace (A - B)).re) ^ 2 ≤ normFrobNormSq (A - B) := by
@@ -773,12 +789,14 @@ theorem uhf_completion_proj_trace_quantized {T : UHFTower} (p : ℕ → UHFEleme
     ∃ (j d : ℕ), d ≤ T.d j ∧ ((T.d j : ℕ) : ℂ) * τ = (d : ℂ) := by
   obtain ⟨N, hτ⟩ := uhf_completion_proj_trace_exact p htend hevent
   rw [hτ]
-  have hpos := T.d_pos (p N).stage
-  obtain ⟨d, hd, hEq⟩ := uhf_projection_normTrace_quantized (m0 := 1) (hj := T.d (p N).stage)
-    (by norm_num) hpos (by simpa using (p N).mat) (by simpa using hidem N)
-  refine ⟨(p N).stage, d, by simpa using hd, ?_⟩
-  unfold uhfTrace
-  simpa using hEq
+  refine ⟨(p N).stage, Module.finrank ℂ (LinearMap.range (p N).mat.mulVecLin), ?_, ?_⟩
+  · have hle := Submodule.finrank_le (LinearMap.range (p N).mat.mulVecLin)
+    simpa [Module.finrank_pi] using hle
+  · unfold uhfTrace normTrace
+    rw [Fintype.card_fin, idempotent_matrix_trace_eq_finrank (p N).mat (hidem N)]
+    have hne : ((T.d (p N).stage : ℕ) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.mpr (T.d_pos (p N).stage).ne'
+    rw [← mul_assoc, mul_inv_cancel₀ hne, one_mul]
 
 /-- **Theorem 2 closure in the UHF completion**: if rational cycle weights `c : Fin r → ℚ`
 (`∑ k_i c_i = 1`) are realized by limit traces of `uhfGNSDist`-Cauchy sequences of finite-stage

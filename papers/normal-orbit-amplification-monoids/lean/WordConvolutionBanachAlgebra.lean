@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Tactic
 import TraceEstimatesAndPinching
@@ -26,7 +27,8 @@ to a complete normed unital convolution `*-`algebra with unit `wordOne`, associa
 -/
 
 /-- The multiplicative unit `1` in the free-word convolution algebra `ℓ¹_R`:
-`1` on the empty word `[]` and `0` elsewhere. -/\ndef wordOne : Word3 → ℂ :=
+`1` on the empty word `[]` and `0` elsewhere. -/
+def wordOne : Word3 → ℂ :=
   fun w => if w = [] then 1 else 0
 
 /-- Cauchy convolution product on free-word series:
@@ -38,11 +40,11 @@ private lemma list_drop_take {α : Type*} :
     ∀ (l : List α) (i j : ℕ), (l.take i).drop j = (l.drop j).take (i - j)
   | [], _, _ => by simp
   | _ :: _, 0, _ => by simp
-  | a :: l, i + 1, 0 => by simp
+  | _ :: _, _ + 1, 0 => by simp
   | _ :: l, i + 1, j + 1 => by
       simpa [Nat.succ_sub_succ_eq_sub] using list_drop_take l i j
 
-private lemma list_reverse_take_sub {α : Type*} (w : List α) {i : ℕ} (hi : i ≤ w.length) :
+private lemma list_reverse_take_sub {α : Type*} (w : List α) (i : ℕ) :
     w.reverse.take (w.length - i) = (w.drop i).reverse := by
   have hsplit : w.reverse = (w.drop i).reverse ++ (w.take i).reverse := by
     conv_lhs => rw [← List.take_append_drop i w]
@@ -52,7 +54,7 @@ private lemma list_reverse_take_sub {α : Type*} (w : List α) {i : ℕ} (hi : i
     simp [List.length_drop]
   rw [← hlen, List.take_left]
 
-private lemma list_reverse_drop_sub {α : Type*} (w : List α) {i : ℕ} (hi : i ≤ w.length) :
+private lemma list_reverse_drop_sub {α : Type*} (w : List α) (i : ℕ) :
     w.reverse.drop (w.length - i) = (w.take i).reverse := by
   have hsplit : w.reverse = (w.drop i).reverse ++ (w.take i).reverse := by
     conv_lhs => rw [← List.take_append_drop i w]
@@ -150,10 +152,14 @@ theorem wordConv_assoc (f g h : Word3 → ℂ) (w : Word3) :
     | mk i₁ j₁ =>
       cases p₂ with
       | mk i₂ j₂ =>
-        simp only [Sigma.mk.inj_iff, heq_eq_eq] at hEq
-        rcases hEq with ⟨rfl, hsub⟩
-        congr 1
-        omega
+        have h1 : j₁ = j₂ := congrArg Sigma.fst hEq
+        have h2 : i₁ - j₁ = i₂ - j₂ := by
+          have := congrArg Sigma.snd hEq
+          simpa using this
+        have hi : i₁ = i₂ := by omega
+        subst h1
+        subst hi
+        rfl
   · intro q hq
     simp only [Finset.mem_sigma, Finset.mem_range] at hq
     refine ⟨⟨q.1 + q.2, q.1⟩, ?_, ?_⟩
@@ -161,8 +167,9 @@ theorem wordConv_assoc (f g h : Word3 → ℂ) (w : Word3) :
       omega
     · cases q with
       | mk j k =>
-        simp only [Sigma.mk.inj_iff, heq_eq_eq]
-        exact ⟨rfl, by omega⟩
+        have hk : j + k - j = k := by omega
+        change (⟨j, j + k - j⟩ : Sigma fun _ => ℕ) = ⟨j, k⟩
+        rw [hk]
   · intro p hp
     simp only [Finset.mem_sigma, Finset.mem_range] at hp
     have hji : p.2 ≤ p.1 := Nat.lt_succ_iff.mp hp.2
@@ -176,22 +183,20 @@ theorem wordConv_adjoint (f g : Word3 → ℂ) (w : Word3) :
   rw [List.length_reverse, star_sum]
   refine Finset.sum_nbij (fun i => w.length - i) ?_ ?_ ?_ ?_
   · intro i hi
-    simp only [Finset.mem_range] at hi ⊢
-    omega
+    have hi' : i < w.length + 1 := Finset.mem_range.mp hi
+    exact Finset.mem_range.mpr (by omega)
   · intro i₁ hi₁ i₂ hi₂ hEq
-    simp only [Finset.mem_range] at hi₁ hi₂
+    have h1 : i₁ < w.length + 1 := Finset.mem_range.mp hi₁
+    have h2 : i₂ < w.length + 1 := Finset.mem_range.mp hi₂
     omega
   · intro j hj
-    simp only [Finset.mem_range] at hj
-    refine ⟨w.length - j, ?_, ?_⟩
-    · simp only [Finset.mem_range]; omega
-    · omega
+    have hj' : j < w.length + 1 := Finset.mem_range.mp hj
+    refine ⟨w.length - j, Finset.mem_range.mpr (by omega), by omega⟩
   · intro i hi
+    dsimp only
     have hi_le : i ≤ w.length := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    have hsub_le : w.length - i ≤ w.length := Nat.sub_le w.length i
-    rw [star_mul, ← list_reverse_drop_sub w hsub_le, ← list_reverse_take_sub w hsub_le]
-    have hcancel : w.length - (w.length - i) = i := Nat.sub_sub_self hi_le
-    rw [hcancel]
+    rw [star_mul, ← list_reverse_drop_sub w (w.length - i),
+      ← list_reverse_take_sub w (w.length - i), Nat.sub_sub_self hi_le]
 
 private lemma wordConv_finset_sum_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → ℂ}
     (hf : IsWordSeries R f) (hg : IsWordSeries R g) (s : Finset Word3) :
@@ -227,8 +232,15 @@ private lemma wordConv_finset_sum_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → �
       ∑ w ∈ s, ∑ i ∈ Finset.range (w.length + 1),
         wordTermWeight R f (w.take i) * wordTermWeight R g (w.drop i) ≤
       (∑ u ∈ F, wordTermWeight R f u) * (∑ v ∈ G, wordTermWeight R g v) := by
-    rw [← Finset.sum_sigma, Finset.sum_mul_sum, ← Finset.sum_product']
     let φ : (Sigma fun _ : Word3 => ℕ) → Word3 × Word3 := fun p => (p.1.take p.2, p.1.drop p.2)
+    have hsig :
+        ∑ w ∈ s, ∑ i ∈ Finset.range (w.length + 1),
+          wordTermWeight R f (w.take i) * wordTermWeight R g (w.drop i) =
+        ∑ p ∈ S, wordTermWeight R f (φ p).1 * wordTermWeight R g (φ p).2 := by
+      simpa [S, φ] using
+        (Finset.sum_sigma s (fun w => Finset.range (w.length + 1))
+          (fun p => wordTermWeight R f (p.1.take p.2) * wordTermWeight R g (p.1.drop p.2))).symm
+    rw [hsig, Finset.sum_mul_sum, ← Finset.sum_product']
     have hinj : Set.InjOn φ S := by
       intro p₁ hp₁ p₂ hp₂ hEq
       have hp₁' : p₁.1 ∈ s ∧ p₁.2 < p₁.1.length + 1 := by simpa [S] using hp₁
@@ -244,8 +256,9 @@ private lemma wordConv_finset_sum_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → �
           rw [List.length_take, Nat.min_eq_left (Nat.lt_succ_iff.mp hp₂'.2)]
         rw [← hl1, h1, hl2]
       cases p₁; cases p₂
-      simp only [Sigma.mk.inj_iff, heq_eq_eq]
-      exact ⟨hw, hi⟩
+      subst hw
+      subst hi
+      rfl
     have hsub : S.image φ ⊆ F ×ˢ G := by
       intro q hq
       rcases Finset.mem_image.mp hq with ⟨p, hp, rfl⟩
@@ -262,13 +275,13 @@ private lemma wordConv_finset_sum_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → �
               mul_nonneg (mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
                 (mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
   have hF : ∑ u ∈ F, wordTermWeight R f u ≤ wordSeriesNorm R f :=
-    hf.sum_le_tsum F fun u _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
+    hf.sum_le_tsum F fun _ _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
   have hG : ∑ v ∈ G, wordTermWeight R g v ≤ wordSeriesNorm R g :=
-    hg.sum_le_tsum G fun v _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
+    hg.sum_le_tsum G fun _ _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
   have hF_nonneg : 0 ≤ ∑ u ∈ F, wordTermWeight R f u :=
-    Finset.sum_nonneg fun u _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
+    Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
   exact le_trans hstep1 (le_trans hstep2
-    (mul_le_mul hF hG (Finset.sum_nonneg fun v _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
+    (mul_le_mul hF hG (Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
       (le_trans hF_nonneg hF)))
 
 /-- Closure of `ℓ¹_R` under free-word convolution. -/
@@ -276,7 +289,7 @@ theorem wordConv_isWordSeries {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → ℂ}
     (hf : IsWordSeries R f) (hg : IsWordSeries R g) :
     IsWordSeries R (wordConv f g) :=
   summable_of_sum_le
-    (fun w => mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
+    (fun _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _))
     (fun s => wordConv_finset_sum_le hR hf hg s)
 
 /-- Submultiplicativity of the `ℓ¹_R` Banach algebra norm: `‖f * g‖_R ≤ ‖f‖_R ‖g‖_R`. -/
@@ -289,7 +302,7 @@ theorem wordSeriesNorm_conv_le {R : ℝ} (hR : 0 ≤ R) {f g : Word3 → ℂ}
 theorem wordSeries_coeff_le {R : ℝ} (hR : 0 ≤ R) {f : Word3 → ℂ}
     (hf : IsWordSeries R f) (w : Word3) :
     ‖f w‖ * R ^ w.length ≤ wordSeriesNorm R f :=
-  hf.le_tsum w fun u _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
+  hf.le_tsum w fun _ _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR _)
 
 /-- Positive definiteness of the `ℓ¹_R` norm for `R > 0`: `‖f‖_R = 0 ↔ f = 0`. -/
 theorem wordSeriesNorm_eq_zero_iff {R : ℝ} (hR : 0 < R) {f : Word3 → ℂ}
@@ -309,6 +322,18 @@ theorem wordSeriesNorm_eq_zero_iff {R : ℝ} (hR : 0 < R) {f : Word3 → ℂ}
   · intro hf0
     subst hf0
     simp [wordSeriesNorm, wordTermWeight]
+
+private lemma tendsto_finset_sum_real {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    {u : ι → ℕ → ℝ} {a : ι → ℝ}
+    (hu : ∀ i ∈ s, Filter.Tendsto (u i) Filter.atTop (nhds (a i))) :
+    Filter.Tendsto (fun n => ∑ i ∈ s, u i n) Filter.atTop (nhds (∑ i ∈ s, a i)) := by
+  induction s using Finset.induction_on with
+  | empty =>
+      simpa using tendsto_const_nhds (x := (0 : ℝ)) (f := Filter.atTop)
+  | insert i t hi ih =>
+      have h1 := hu i (Finset.mem_insert_self i t)
+      have h2 := ih fun j hj => hu j (Finset.mem_insert_of_mem hj)
+      simpa [Finset.sum_insert hi] using h1.add h2
 
 /-- Completeness of the weighted free-word Banach `*-`algebra `ℓ¹_R` for `R > 0`:
 every `ℓ¹_R`-Cauchy sequence converges in `ℓ¹_R` to a unique limit in `ℓ¹_R`. -/
@@ -351,19 +376,19 @@ theorem wordSeries_complete {R : ℝ} (hR : 0 < R) (f : ℕ → Word3 → ℂ)
       intro w _
       unfold wordTermWeight
       exact ((tendsto_const_nhds.sub (hg_tend w)).norm).mul tendsto_const_nhds
-    have hsum_tend := tendsto_finset_sum s hterm_tend
+    have hsum_tend := tendsto_finset_sum_real s hterm_tend
     refine le_of_tendsto hsum_tend (Filter.eventually_atTop.mpr ⟨N, fun m hm => ?_⟩)
     have hdiff_summ : IsWordSeries R (fun u => f n u - f m u) := by
       have hneg : IsWordSeries R (fun u => (-1 : ℂ) * f m u) :=
         wordSeries_summable_smul (-1 : ℂ) (hf m)
       simpa [sub_eq_add_neg] using wordSeries_summable_add hR.le (hf n) hneg
-    have hle := hdiff_summ.sum_le_tsum s fun u _ =>
+    have hle := hdiff_summ.sum_le_tsum s fun _ _ =>
       mul_nonneg (norm_nonneg _) (pow_nonneg hR.le _)
     exact le_trans hle (hN n hn m hm).le
   rcases hfin_bound zero_lt_one with ⟨N₀, hN₀⟩
   have hdiffN₀ : IsWordSeries R (fun u => f N₀ u - g u) :=
     summable_of_sum_le
-      (fun u => mul_nonneg (norm_nonneg _) (pow_nonneg hR.le _))
+      (fun _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR.le _))
       (fun s => hN₀ N₀ le_rfl s)
   have hg_summ : IsWordSeries R g := by
     have hneg : IsWordSeries R (fun u => (-1 : ℂ) * (f N₀ u - g u)) :=
@@ -377,7 +402,7 @@ theorem wordSeries_complete {R : ℝ} (hR : 0 < R) (f : ℕ → Word3 → ℂ)
   refine ⟨N, fun n hn => ?_⟩
   have hdiff_n : IsWordSeries R (fun u => f n u - g u) :=
     summable_of_sum_le
-      (fun u => mul_nonneg (norm_nonneg _) (pow_nonneg hR.le _))
+      (fun _ => mul_nonneg (norm_nonneg _) (pow_nonneg hR.le _))
       (fun s => hN n hn s)
   exact hdiff_n.tsum_le_of_sum_le (fun s => hN n hn s)
 
@@ -496,7 +521,9 @@ private lemma frobNorm_add_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
       ∑ i : n, ∑ j : n, (star (A i j) * B i j).re ≤ frobNorm A * frobNorm B := by
     have hmul_sq : (frobNorm A * frobNorm B) ^ 2 = frobNormSq A * frobNormSq B := by
       rw [mul_pow, frobNorm_sq, frobNorm_sq]
-    nlinarith [frobNorm_nonneg A, frobNorm_nonneg B, hcross_sq, hmul_sq]
+    have hprod_nn : 0 ≤ frobNorm A * frobNorm B :=
+      mul_nonneg (frobNorm_nonneg A) (frobNorm_nonneg B)
+    nlinarith [hcross_sq, hmul_sq, hprod_nn]
   have hexp :
       frobNormSq (A + B) =
         frobNormSq A + frobNormSq B + 2 * ∑ i : n, ∑ j : n, (star (A i j) * B i j).re := by
@@ -537,9 +564,7 @@ theorem frobNorm_mul_le {n : Type*} [Fintype n] (A B : Matrix n n ℂ) :
             refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
             have hcs := complex_finset_cs (Finset.univ : Finset n)
               (fun k => star (A i k)) (fun k => B k j)
-            have hst : ∀ k : n, Complex.normSq (star (A i k)) = Complex.normSq (A i k) :=
-              fun k => by simp [Complex.normSq_apply]
-            simpa [Matrix.mul_apply, hst] using hcs
+            simpa [Matrix.mul_apply] using hcs
       _ = (∑ i : n, ∑ k : n, Complex.normSq (A i k)) *
             (∑ j : n, ∑ k : n, Complex.normSq (B k j)) := by
             simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
@@ -557,10 +582,8 @@ theorem abs_re_trace_mul_le_frobNorm {n : Type*} [Fintype n] (A B : Matrix n n �
     simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fintype.sum_prod_type]
   have hcs := complex_finset_cs (Finset.univ : Finset (n × n))
     (fun p => star (A p.1 p.2)) (fun p => B p.2 p.1)
-  have hA : ∑ p : n × n, Complex.normSq (star (A p.1 p.2)) = frobNormSq A := by
-    have hst : ∀ p : n × n, Complex.normSq (star (A p.1 p.2)) = Complex.normSq (A p.1 p.2) :=
-      fun p => by simp [Complex.normSq_apply]
-    simp [frobNormSq, Fintype.sum_prod_type, hst]
+  have hA : ∑ p : n × n, Complex.normSq (A p.1 p.2) = frobNormSq A := by
+    simp [frobNormSq, Fintype.sum_prod_type]
   have hB : ∑ p : n × n, Complex.normSq (B p.2 p.1) = frobNormSq B := by
     rw [Fintype.sum_prod_type, Finset.sum_comm]
     rfl
@@ -591,8 +614,8 @@ private lemma frobNormSq_conjTranspose {n : Type*} [Fintype n] (A : Matrix n n �
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [Matrix.conjTranspose_apply, Complex.normSq_apply]
 
-private lemma frobNorm_unitary_conj {n : Type*} [Fintype n] {U B : Matrix n n ℂ}
-    (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) :
+private lemma frobNorm_unitary_conj {n : Type*} [Fintype n] [DecidableEq n]
+    {U B : Matrix n n ℂ} (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) :
     frobNorm (U * B * Uᴴ) = frobNorm B := by
   have hleft : ∀ M : Matrix n n ℂ, frobNormSq (U * M) = frobNormSq M := by
     intro M
@@ -604,8 +627,7 @@ private lemma frobNorm_unitary_conj {n : Type*} [Fintype n] {U B : Matrix n n �
     calc
       frobNormSq (U * B * Uᴴ) = frobNormSq ((U * B * Uᴴ)ᴴ) := (frobNormSq_conjTranspose _).symm
       _ = frobNormSq (U * (Bᴴ * Uᴴ)) := by
-            rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
-              Matrix.mul_assoc]
+            rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
       _ = frobNormSq (Bᴴ * Uᴴ) := hleft _
       _ = frobNormSq ((Bᴴ * Uᴴ)ᴴ) := (frobNormSq_conjTranspose _).symm
       _ = frobNormSq (U * B) := by
@@ -645,13 +667,14 @@ private lemma hasDerivAt_matrix_conj_geodesic {n : Type*} [Fintype n]
   have hKh : ∀ i j, HasDerivAt (fun t => (K t)ᴴ i j) (-((K s)ᴴ * Z) i j) s := by
     intro i j
     have hconj : HasDerivAt (fun t => star (K t j i)) (star ((Z * K s) j i)) s := by
-      simpa using Complex.conjCLE.hasFDerivAt.comp_hasDerivAt s (hK j i)
+      have h0 := Complex.conjCLE.hasFDerivAt.comp_hasDerivAt s (hK j i)
+      exact h0
     have hval : star ((Z * K s) j i) = -((K s)ᴴ * Z) i j := by
       have h1 : star ((Z * K s) j i) = (Z * K s)ᴴ i j := rfl
       rw [h1, Matrix.conjTranspose_mul, hZ, Matrix.mul_neg, Matrix.neg_apply]
-    simpa [Matrix.conjTranspose_apply, hval] using hconj
+    rw [hval] at hconj
+    exact hconj
   intro i j
-  simp only [Matrix.mul_apply]
   have hsum :
       HasDerivAt (fun t => ∑ k : n, (K t * B) i k * (K t)ᴴ k j)
         (∑ k : n, ((Z * K s * B) i k * (K s)ᴴ k j + (K s * B) i k * (-((K s)ᴴ * Z) k j))) s :=
@@ -661,15 +684,18 @@ private lemma hasDerivAt_matrix_conj_geodesic {n : Type*} [Fintype n]
         (Z * (K s * B * (K s)ᴴ) - (K s * B * (K s)ᴴ) * Z) i j := by
     rw [Finset.sum_add_distrib]
     have h1 : ∑ k : n, (Z * K s * B) i k * (K s)ᴴ k j = (Z * (K s * B * (K s)ᴴ)) i j := by
-      simp [Matrix.mul_apply, Matrix.mul_assoc]
+      change ((Z * K s * B) * (K s)ᴴ) i j = (Z * (K s * B * (K s)ᴴ)) i j
+      rw [Matrix.mul_assoc, Matrix.mul_assoc]
     have h2 : ∑ k : n, (K s * B) i k * (-((K s)ᴴ * Z) k j) = -((K s * B * (K s)ᴴ) * Z) i j := by
-      have : ∀ k : n, (K s * B) i k * (-((K s)ᴴ * Z) k j) = -((K s * B) i k * ((K s)ᴴ * Z) k j) :=
+      have hneg : ∀ k : n, (K s * B) i k * (-((K s)ᴴ * Z) k j) = -((K s * B) i k * ((K s)ᴴ * Z) k j) :=
         fun k => mul_neg _ _
-      simp_rw [this, Finset.sum_neg_distrib]
+      simp_rw [hneg, Finset.sum_neg_distrib]
       congr 1
-      simp [Matrix.mul_apply, Matrix.mul_assoc]
+      change ((K s * B) * ((K s)ᴴ * Z)) i j = ((K s * B * (K s)ᴴ) * Z) i j
+      rw [← Matrix.mul_assoc]
     rw [h1, h2, Matrix.sub_apply, sub_eq_add_neg]
-  simpa [hval] using hsum
+  rw [hval] at hsum
+  exact hsum
 
 private lemma hasDerivAt_re_trace_mul_left {n : Type*} [Fintype n]
     {M M' : ℝ → Matrix n n ℂ} {s : ℝ} (A : Matrix n n ℂ)
@@ -677,9 +703,10 @@ private lemma hasDerivAt_re_trace_mul_left {n : Type*} [Fintype n]
     HasDerivAt (fun t => ((A * M t).trace).re) (((A * M' s).trace).re) s := by
   have hAM := hasDerivAt_matrix_const_left_mul (M := M) (M' := M') A hM
   have htr : HasDerivAt (fun t => (A * M t).trace) ((A * M' s).trace) s := by
-    simpa [Matrix.trace, Matrix.diag] using
-      HasDerivAt.fun_sum (s := (Finset.univ : Finset n)) fun i _ => hAM i i
-  simpa using Complex.reCLM.hasFDerivAt.comp_hasDerivAt s htr
+    change HasDerivAt (fun t => ∑ i ∈ (Finset.univ : Finset n), (A * M t) i i)
+      (∑ i ∈ (Finset.univ : Finset n), (A * M' s) i i) s
+    exact HasDerivAt.fun_sum fun i _ => hAM i i
+  exact Complex.reCLM.hasFDerivAt.comp_hasDerivAt s htr
 
 /-- First geodesic derivative along a skew-Hermitian unitary flow `K'(s) = Z K(s)` (`Zᴴ = -Z`):
 `d/ds Re Tr(A K(s) B K(s)ᴴ) = Re Tr(A [Z, K(s) B K(s)ᴴ])`. -/
@@ -721,7 +748,7 @@ theorem conjugation_geodesic_second_deriv {n : Type*} [Fintype n]
 
 /-- Uniform Frobenius bound on the second geodesic derivative at any unitary `U`:
 `|Re Tr(A [Z, [Z, U B Uᴴ]])| ≤ 4 ‖A‖_F ‖B‖_F ‖Z‖_F²`. -/
-theorem conjugation_geodesic_second_deriv_bound {n : Type*} [Fintype n]
+theorem conjugation_geodesic_second_deriv_bound {n : Type*} [Fintype n] [DecidableEq n]
     {U A B Z : Matrix n n ℂ} (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) :
     |((A * (Z * (Z * (U * B * Uᴴ) - (U * B * Uᴴ) * Z) -
       (Z * (U * B * Uᴴ) - (U * B * Uᴴ) * Z) * Z)).trace).re| ≤
@@ -747,10 +774,10 @@ theorem conjugation_geodesic_second_deriv_bound {n : Type*} [Fintype n]
   nlinarith
 
 /-- Concrete matrix second-order Taylor bound along a unitary conjugation geodesic (`eq:global`):
-`|φ(t) - φ(0) - t φ'(0)| ≤ 2 ‖A‖_F ‖B‖_F ‖Z‖_F² t²` for `t ≥ 0`. -/
-theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n]
-    {K : ℝ → Matrix n n ℂ} {A B Z : Matrix n n ℂ} {t : ℝ}
-    (ht : 0 ≤ t) (hZ : Zᴴ = -Z)
+`|φ(t) - φ(0) - t φ'(0)| ≤ 2 ‖A‖_F ‖B‖_F ‖Z‖_F² t²` for any `t : ℝ`. -/
+theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n] [DecidableEq n]
+    {K : ℝ → Matrix n n ℂ} {A B Z : Matrix n n ℂ} (t : ℝ)
+    (hZ : Zᴴ = -Z)
     (hU : ∀ s, (K s)ᴴ * K s = 1 ∧ K s * (K s)ᴴ = 1)
     (hK : ∀ s i j, HasDerivAt (fun r => K r i j) ((Z * K s) i j) s) :
     |((A * (K t * B * (K t)ᴴ)).trace).re -
@@ -763,19 +790,35 @@ theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n]
   let φ'' : ℝ → ℝ := fun s =>
     ((A * (Z * (Z * (K s * B * (K s)ᴴ) - (K s * B * (K s)ᴴ) * Z) -
       (Z * (K s * B * (K s)ᴴ) - (K s * B * (K s)ᴴ) * Z) * Z)).trace).re
-  let M : ℝ := 4 * frobNorm A * frobNorm B * frobNorm Z ^ 2
-  have hM0 : 0 ≤ M := by
-    positivity [frobNorm_nonneg A, frobNorm_nonneg B]
-  have h1 : ∀ s ∈ Set.Icc (0 : ℝ) t, HasDerivAt φ (φ' s) s :=
-    fun s _ => conjugation_geodesic_first_deriv hZ (hK s)
-  have h2 : ∀ s ∈ Set.Icc (0 : ℝ) t, HasDerivAt φ' (φ'' s) s :=
-    fun s _ => conjugation_geodesic_second_deriv hZ (hK s)
-  have hbd : ∀ s ∈ Set.Icc (0 : ℝ) t, |φ'' s| ≤ M :=
-    fun s _ => conjugation_geodesic_second_deriv_bound (hU s).1 (hU s).2
-  have htay := second_order_taylor_abs_le ht hM0 h1 h2 hbd
-  have hcoeff : M / 2 * t ^ 2 = 2 * frobNorm A * frobNorm B * frobNorm Z ^ 2 * t ^ 2 := by
+  let ψ : ℝ → ℝ := fun s => φ (t * s)
+  let ψ' : ℝ → ℝ := fun s => φ' (t * s) * t
+  let ψ'' : ℝ → ℝ := fun s => φ'' (t * s) * t ^ 2
+  let M : ℝ := 4 * frobNorm A * frobNorm B * frobNorm Z ^ 2 * t ^ 2
+  have hlin : ∀ s : ℝ, HasDerivAt (fun r : ℝ => t * r) t s := fun s => by
+    simpa using (hasDerivAt_id s).const_mul t
+  have h1 : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt ψ (ψ' s) s := fun s _ =>
+    (conjugation_geodesic_first_deriv hZ (hK (t * s))).comp s (hlin s)
+  have h2 : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt ψ' (ψ'' s) s := fun s _ => by
+    have hd := ((conjugation_geodesic_second_deriv hZ (hK (t * s))).comp s (hlin s)).mul_const t
+    convert hd using 1
+    dsimp [ψ'']; ring
+  have hbd : ∀ s ∈ Set.Icc (0 : ℝ) 1, |ψ'' s| ≤ M := fun s _ => by
+    have hb := conjugation_geodesic_second_deriv_bound (A := A) (B := B) (Z := Z)
+      (hU (t * s)).1 (hU (t * s)).2
+    have ht2 : 0 ≤ t ^ 2 := sq_nonneg t
+    dsimp [ψ'', M]
+    rw [abs_mul, abs_of_nonneg ht2]
+    exact mul_le_mul_of_nonneg_right hb ht2
+  have htay := second_order_taylor_abs_le h1 h2 hbd
+  have hcoeff : M / 2 = 2 * frobNorm A * frobNorm B * frobNorm Z ^ 2 * t ^ 2 := by
     dsimp [M]; ring
-  simpa [φ, φ', hcoeff] using htay
+  have hval : ψ 1 - ψ 0 - ψ' 0 =
+      ((A * (K t * B * (K t)ᴴ)).trace).re -
+        ((A * (K 0 * B * (K 0)ᴴ)).trace).re -
+        t * ((A * (Z * (K 0 * B * (K 0)ᴴ) - (K 0 * B * (K 0)ᴴ) * Z)).trace).re := by
+    simp [ψ, ψ', φ, φ', mul_comm]
+  rw [hval, hcoeff] at htay
+  exact htay
 
 /-!
 ## Part 3: Concrete Matrix Bi-Lipschitz Deformation & Polar-Block Retraction Contraction
@@ -783,7 +826,7 @@ theorem conjugation_geodesic_taylor_bound {n : Type*} [Fintype n]
 
 /-- Upper Frobenius Lipschitz bound for a concrete matrix deformation `F(X) = L(X) X`
 on the Frobenius ball `‖X‖_F ≤ R` when `‖L(X) - 1‖_F ≤ δ` and `L` is `cL`-Lipschitz. -/
-theorem deformed_ref_upper_lipschitz {n : Type*} [Fintype n]
+theorem deformed_ref_upper_lipschitz {n : Type*} [Fintype n] [DecidableEq n]
     {L : Matrix n n ℂ → Matrix n n ℂ} {cL δ R : ℝ}
     (hcL : 0 ≤ cL) (hδ : 0 ≤ δ) (hR : 0 ≤ R)
     (hLip : ∀ X Y, frobNorm (L X - L Y) ≤ cL * frobNorm (X - Y))
@@ -792,7 +835,8 @@ theorem deformed_ref_upper_lipschitz {n : Type*} [Fintype n]
     frobNorm (L X * X - L Y * Y) ≤ (1 + δ + cL * R) * frobNorm (X - Y) := by
   have hdecomp :
       L X * X - L Y * Y = (L X - L Y) * X + ((L Y - 1) * (X - Y) + (X - Y)) := by
-    noncomm_ring
+    rw [Matrix.sub_mul, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul]
+    abel
   rw [hdecomp]
   have h1 := frobNorm_add_le ((L X - L Y) * X) ((L Y - 1) * (X - Y) + (X - Y))
   have h2 := frobNorm_add_le ((L Y - 1) * (X - Y)) (X - Y)
@@ -808,7 +852,7 @@ theorem deformed_ref_upper_lipschitz {n : Type*} [Fintype n]
 
 /-- Lower Frobenius Lipschitz bound (coercivity / invertibility) for `F(X) = L(X) X`
 when `δ + cL * R < 1`. -/
-theorem deformed_ref_lower_lipschitz {n : Type*} [Fintype n]
+theorem deformed_ref_lower_lipschitz {n : Type*} [Fintype n] [DecidableEq n]
     {L : Matrix n n ℂ → Matrix n n ℂ} {cL δ R : ℝ}
     (hcL : 0 ≤ cL) (hδ : 0 ≤ δ) (hR : 0 ≤ R)
     (hLip : ∀ X Y, frobNorm (L X - L Y) ≤ cL * frobNorm (X - Y))
@@ -817,7 +861,8 @@ theorem deformed_ref_lower_lipschitz {n : Type*} [Fintype n]
     (1 - (δ + cL * R)) * frobNorm (X - Y) ≤ frobNorm (L X * X - L Y * Y) := by
   have hdecomp :
       X - Y = (L X * X - L Y * Y) - ((L X - L Y) * X + (L Y - 1) * (X - Y)) := by
-    noncomm_ring
+    rw [Matrix.sub_mul, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul]
+    abel
   have h1 : frobNorm (X - Y) ≤
       frobNorm (L X * X - L Y * Y) + frobNorm ((L X - L Y) * X + (L Y - 1) * (X - Y)) := by
     conv_lhs => rw [hdecomp]
@@ -835,7 +880,7 @@ theorem deformed_ref_lower_lipschitz {n : Type*} [Fintype n]
 
 /-- Concrete Frobenius-Cauchy transfer across `F(X) = L(X) X` when `δ + cL * R < 1`:
 if `F(X_k)` is Frobenius-Cauchy inside the `R`-ball, then `X_k` is Frobenius-Cauchy. -/
-theorem deformed_ref_cauchy_transfer {n : Type*} [Fintype n]
+theorem deformed_ref_cauchy_transfer {n : Type*} [Fintype n] [DecidableEq n]
     {L : Matrix n n ℂ → Matrix n n ℂ} {cL δ R : ℝ}
     (hcL : 0 ≤ cL) (hδ : 0 ≤ δ) (hR : 0 ≤ R) (hsmall : δ + cL * R < 1)
     (hLip : ∀ X Y, frobNorm (L X - L Y) ≤ cL * frobNorm (X - Y))
@@ -864,8 +909,9 @@ theorem retraction_contraction_fixed_point {E : Type*} [MetricSpace E] [Complete
       dist (step x) (step y) ≤ L_s * dist x y)
     (hR : ∀ u v : E, dist (R u) (R v) ≤ L_R * dist u v)
     (h0 : dist (R (step x₀)) x₀ ≤ (1 - L_R * L_s) * r) :
-    ∃! x ∈ Metric.closedBall x₀ r, R (step x) = x := by
-  refine banach_contraction_ball_exists_unique hr (mul_nonneg hLR hLs) hK ?_ h0
+    ∃! x, x ∈ Metric.closedBall x₀ r ∧ R (step x) = x := by
+  refine banach_contraction_ball_exists_unique (fun x => R (step x)) x₀ r (L_R * L_s)
+    (mul_nonneg hLR hLs) hK hr h0 ?_
   intro x hx y hy
   calc
     dist (R (step x)) (R (step y)) ≤ L_R * dist (step x) (step y) := hR _ _

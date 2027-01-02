@@ -1,0 +1,108 @@
+n=1 prime=1000003 graphs=1 nodes=1 leaves=1 ops=2 checks=1
+n=1 prime=1000033 graphs=1 nodes=1 leaves=1 ops=2 checks=1
+n=2 prime=1000003 graphs=2 nodes=2 leaves=2 ops=7 checks=1
+n=2 prime=1000033 graphs=2 nodes=2 leaves=2 ops=7 checks=1
+n=3 prime=1000003 graphs=6 nodes=8 leaves=7 ops=34 checks=1
+n=3 prime=1000033 graphs=6 nodes=8 leaves=7 ops=34 checks=1
+n=4 prime=1000003 graphs=20 nodes=74 leaves=47 ops=187 checks=1
+n=4 prime=1000033 graphs=20 nodes=74 leaves=47 ops=187 checks=1
+n=5 prime=1000003 graphs=90 nodes=4192 leaves=2141 ops=3041 checks=1
+n=5 prime=1000033 graphs=90 nodes=4192 leaves=2141 ops=3041 checks=1
+n=6 prime=1000003 graphs=544 nodes=8156520 leaves=4078532 ops=4085876 checks=997
+n=6 prime=1000033 graphs=544 nodes=8156520 leaves=4078532 ops=4085876 checks=997
+HOLD 101 105 32 8 15 8 15 8 15 8
+HOLD 101 105 32 8 15 8 16 8 14 8
+HOLD 101 105 32 8 16 8 16 8 13 8
+HOLD 101 105 32 9 15 8 15 8 14 8
+HOLD 101 105 32 9 15 8 16 8 13 8
+HOLD 101 105 32 9 16 8 16 8 12 8
+HOLD 101 105 32 9 16 8 16 8 13 7
+HOLD 101 105 32 10 14 8 15 8 14 8
+HOLD 102 105 32 10 14 8 16 8 13 8
+HOLD 101 105 32 10 15 8 15 8 13 8
+HOLD 101 105 32 10 15 8 15 8 14 7
+HOLD 102 105 32 10 15 8 16 8 12 8
+HOLD 102 105 32 10 15 8 16 8 13 7
+HOLD 102 105 32 10 16 7 16 8 13 7
+HOLD 102 105 32 10 16 8 16 8 11 8
+HOLD 102 105 32 10 16 8 16 8 12 7
+HOLD 102 105 32 10 16 8 16 8 13 6
+HOLD 102 105 32 11 11 11 11 11 11 11
+HOLD 102 105 32 11 14 8 14 8 14 8
+HOLD 102 105 32 11 14 8 15 8 13 8
+HOLD 102 105 32 11 14 8 15 8 14 7
+HOLD 102 105 32 11 15 7 15 8 14 7
+HOLD 102 105 32 11 15 8 15 8 12 8
+HOLD 102 105 32 11 15 8 15 8 13 7
+HOLD 102 105 32 11 15 8 15 8 14 6
+HOLD 102 105 32 11 15 8 16 7 13 7
+HOLD 102 105 32 11 16 7 16 7 13 7
+HOLD 101 105 32 15 15 8 15 8 8 8
+HOLD 102 105 32 15 16 14 16 14 2 0
+total 57191 pass 57162 hold 29 minrank 105
+profile 32 8 15 8 15 8 15 8 cases=30 fails=1 cumulative=30
+profile 32 8 15 8 16 8 14 8 cases=158 fails=3 cumulative=188
+profile 32 8 16 8 16 8 13 8 cases=356 fails=3 cumulative=544
+profile 32 9 15 8 15 8 14 8 cases=195 fails=2 cumulative=739
+profile 32 9 15 8 16 8 13 8 cases=498 fails=2 cumulative=1237
+profile 32 9 16 8 16 8 12 8 cases=882 fails=2 cumulative=2119
+profile 32 9 16 8 16 8 13 7 cases=1806 fails=4 cumulative=3925
+profile 32 10 14 8 15 8 14 8 cases=155 fails=2 cumulative=4080
+profile 32 10 14 8 16 8 13 8 cases=530 fails=0 cumulative=4610
+profile 32 10 15 8 15 8 13 8 cases=566 fails=2 cumulative=5176
+profile 32 10 15 8 15 8 14 7 cases=838 fails=2 cumulative=6014
+profile 32 10 15 8 16 8 12 8 cases=1060 fails=0 cumulative=7074
+profile 32 10 15 8 16 8 13 7 cases=2236 fails=0 cumulative=9310
+profile 32 10 16 7 16 8 13 7 cases=1843 fails=0 cumulative=11153
+profile 32 10 16 8 16 8 11 8 cases=1483 fails=0 cumulative=12636
+profile 32 10 16 8 16 8 12 7 cases=4156 fails=0 cumulative=16792
+profile 32 10 16 8 16 8 13 6 cases=4980 fails=0 cumulative=21772
+profile 32 11 11 11 11 11 11 11 cases=6 fails=2 cumulative=21778
+profile 32 11 14 8 14 8 14 8 cases=103 fails=1 cumulative=21881
+profile 32 11 14 8 15 8 13 8 cases=490 fails=1 cumulative=22371
+profile 32 11 14 8 15 8 14 7 cases=550 fails=1 cumulative=22921
+profile 32 11 15 7 15 8 14 7 cases=638 fails=1 cumulative=23559
+profile 32 11 15 8 15 8 12 8 cases=1049 fails=1 cumulative=24608
+profile 32 11 15 8 15 8 13 7 cases=2166 fails=2 cumulative=26774
+profile 32 11 15 8 15 8 14 6 cases=1809 fails=1 cumulative=28583
+profile 32 11 15 8 16 7 13 7 cases=1688 fails=0 cumulative=30271
+profile 32 11 16 7 16 7 13 7 cases=1433 fails=0 cumulative=31704
+profile 32 15 15 8 15 8 8 8 cases=1260 fails=0 cumulative=32964
+profile 32 15 16 14 16 14 2 0 cases=484 fails=0 cumulative=33448
+SUBHOLD 32 8 15 8 15 8 15 8 : 16 0 7 0 7 0 7 0
+SUBHOLD 32 8 15 8 16 8 14 8 : 16 0 6 0 8 0 6 0
+SUBHOLD 32 8 15 8 16 8 14 8 : 16 0 7 0 7 0 6 0
+SUBHOLD 32 8 15 8 16 8 14 8 : 16 0 7 0 8 0 6 0
+SUBHOLD 32 8 16 8 16 8 13 8 : 16 0 7 0 8 0 5 0
+SUBHOLD 32 8 16 8 16 8 13 8 : 16 0 8 0 7 0 5 0
+SUBHOLD 32 8 16 8 16 8 13 8 : 16 0 8 0 8 0 5 0
+SUBHOLD 32 9 15 8 15 8 14 8 : 16 0 7 0 7 0 6 0
+SUBHOLD 32 9 15 8 15 8 14 8 : 16 1 7 0 7 0 6 0
+SUBHOLD 32 9 15 8 16 8 13 8 : 16 0 7 0 8 0 5 0
+SUBHOLD 32 9 15 8 16 8 13 8 : 16 1 7 0 8 0 5 0
+SUBHOLD 32 9 16 8 16 8 12 8 : 16 0 8 0 8 0 4 0
+SUBHOLD 32 9 16 8 16 8 12 8 : 16 1 8 0 8 0 4 0
+SUBHOLD 32 9 16 8 16 8 13 7 : 16 0 8 0 8 0 5 0
+SUBHOLD 32 9 16 8 16 8 13 7 : 16 0 8 0 8 0 6 0
+SUBHOLD 32 9 16 8 16 8 13 7 : 16 1 8 0 8 0 5 0
+SUBHOLD 32 9 16 8 16 8 13 7 : 16 1 8 0 8 0 6 0
+SUBHOLD 32 10 14 8 15 8 14 8 : 16 0 6 0 7 0 6 0
+SUBHOLD 32 10 14 8 15 8 14 8 : 16 2 6 0 7 0 6 0
+SUBHOLD 32 10 15 8 15 8 13 8 : 16 0 7 0 7 0 5 0
+SUBHOLD 32 10 15 8 15 8 13 8 : 16 2 7 0 7 0 5 0
+SUBHOLD 32 10 15 8 15 8 14 7 : 16 0 7 0 7 0 6 0
+SUBHOLD 32 10 15 8 15 8 14 7 : 16 2 7 0 7 0 6 0
+SUBHOLD 32 11 11 11 11 11 11 11 : 16 3 3 3 3 3 3 3
+SUBHOLD 32 11 11 11 11 11 11 11 : 16 4 4 4 4 4 4 4
+SUBHOLD 32 11 14 8 14 8 14 8 : 16 0 6 0 6 0 6 0
+SUBHOLD 32 11 14 8 15 8 13 8 : 16 0 6 0 7 0 5 0
+SUBHOLD 32 11 14 8 15 8 14 7 : 16 0 6 0 7 0 6 0
+SUBHOLD 32 11 15 7 15 8 14 7 : 16 0 7 0 7 0 6 0
+SUBHOLD 32 11 15 8 15 8 12 8 : 16 0 7 0 7 0 4 0
+SUBHOLD 32 11 15 8 15 8 13 7 : 16 0 7 0 7 0 5 0
+SUBHOLD 32 11 15 8 15 8 13 7 : 16 0 7 0 7 0 6 0
+SUBHOLD 32 11 15 8 15 8 14 6 : 16 0 7 0 7 0 6 0
+total 33448 pass 33415 hold 33
+17 profiles contradicted by a base variable active in nonempty section7; uniform size-11 profile requires every base incidence 3 or 4.
+prime=1000003 base_masks=387 incidence_3_4=12 partial_rank109=12 direct_rank141=0 fails=0
+prime=1000033 base_masks=387 incidence_3_4=12 partial_rank109=12 direct_rank141=0 fails=0

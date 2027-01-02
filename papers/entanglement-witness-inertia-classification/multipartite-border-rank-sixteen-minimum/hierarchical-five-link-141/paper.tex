@@ -1,0 +1,70 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Hierarchical partial-jet closure of the nine-variable size-141 tuple}}
+\newtheorem{theorem}{Theorem}
+\title{Hierarchical partial-jet closure of the nine-variable size-141 tuple}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We close a nine-variable residual case of sixteen-jet dominance at size 141, when the minimum-incidence link has size 32 and precisely five active variables. The link is a full five-cube; its absence of three chart variables allows a hierarchical partial-jet recursion, with exact two-field rank tables for distinguished-coordinate sections of at most six variables. The recursion closes 57,162 of 57,191 size profiles directly. Further splitting a base coordinate closes 33,415 of 33,448 refinements of the 29 exceptional profiles. All but one of the surviving profiles are incompatible across all base variables. The final uniform profile reduces to twelve five-variable masks, all certified in both fields. Consequently 80 of the 90 size-141 residual tuples are now closed. The unrestricted witness minimum remains $141\le R_{16}\le145$.
+\end{abstract}
+\section{The partial-jet target}
+In the notation of the Borel coordinate-projection reduction \cite{prior,near,planes}, consider
+\[
+ I=A\sqcup zB,\qquad |I|=141,\quad |B|=32,\quad |A|=109,
+\]
+with nine active variables and minimum incidence $|B|=32$. The link $B$ has five active variables, so it is the full five-cube. Of the eight deletion variables, write $y_1,\ldots,y_5$ for the base variables and $x_1,x_2,x_3$ for those absent on $B$. Each $x_i$ occurs in at least 32 members of $A$. The section $A_0$ omitting all three $x_i$ is the full five-cube, since it contains $B$ and has at most 32 elements.
+
+\begin{theorem}
+Every such family is dominant at sixteen generic jets.
+\end{theorem}
+It suffices to verify the following partial interpolation on $A$: twelve full jets, three independent values, and one value together with its three $x$ derivatives, at sixteen distinct generic samples. Indeed, take the usual three-infinity split in the $z$ direction. At zero, the $A$ block receives thirteen full jets and three other values, hence is full if the stated partial chart is full. The $B$ block receives three full jets and thirteen values, has rank 31 (the full five-cube has three-jet rank 18), and becomes full when the selected zero value is upgraded to a full jet (four-jet rank at least 24 plus twelve other values). The derivative columns in the three absent directions on $B$ contribute zero there. Retaining just these directions and value at the selected zero sample makes the $A$ block already full. Consequently its interpolation kernel projects onto the entire five-dimensional vector of selected base-derivative coefficients: any prescribed five coefficients can be cancelled by the retained columns. Under the first-order $z$ perturbation those coefficients give the missing $B$ derivative directions, whose image spans the one-dimensional missing quotient. The $B$ block is thus recovered. Genericity of all rank certificates simultaneously follows from nonzero minors, as in \cite{near}. No assumption about numerical approximation is used.
+
+\section{A recursive partial interpolation inequality}
+For a downward family on $d$ variables let $D_k$ be generic rank of $k$ full jets. If a distinguished subset $J$ of coordinate variables is specified, let $S_k$ denote the rank of $k$ full jets and one independently generic value with all derivatives along directions in $J$. Thus $S_k$ includes a single special jet, not several selected points.
+Split a variable $u$ into deletion and link of sizes $a,b$, and write their ranks as $D_k^0,D_k^1,S_k^0,S_k^1$ with $J$ replaced by $J\setminus\{u\}$. For $k$ full jets, choose $i$ at zero and $k-i$ at infinity in $u$. The derivative across the split contributes one value to the opposite block. Therefore
+\[
+ D_k\ge\max_{0\le i\le k}\left(\min(a,D_i^0+k-i)+\min(b,D_{k-i}^1+i)\right).
+\]
+For the special sample at zero, put $e=1$ if $u\in J$, and $e=0$ otherwise. It gives the special jet on the zero side and $e$ additional values on the infinity side. The reversed assignment works as well:
+\begin{align*}
+S_k\ge\max_i\big\{&
+\min(a,S_i^0+k-i)+\min(b,D_{k-i}^1+i+e),\\
+&\min(a,D_i^0+k-i+e)+\min(b,S_{k-i}^1+i)\big\}.
+\end{align*}
+Also $S_k\ge\min(a+b,D_k+1)$. Additional simple values at independent samples increase rank up to the remaining row dimension: every nonzero polynomial is nonzero at a generic point. These inequalities may be composed recursively; each constituent nonzero minor is a polynomial in generic remaining-coordinate sample variables, hence the finitely many necessary minors can hold simultaneously. In particular the values donated by the opposite side can be generic, rather than forcing all coordinates to corners in a single simultaneous corner experiment.
+
+\section{Certified section tables and profile exhaustion}
+At the final split, for each downward family with at most six active variables distinguish one variable. Record the pair of deletion/link sizes $(a,b)$ and exact modular ranks at $k$ full jets, and $k$ full jets plus a value and the derivative in that variable, for $0\le k\le10$. We enumerate pair graphs up to permutations preserving this variable, then all higher faces of the downset. All canonical pair graphs are exhausted. Incremental exact elimination records the rank of each column prefix (value and distinguished derivative first in each jet). Independent reverse row comparisons verify all sampled prefix ranks. Compute minima within the active-variable count, maximize the two valid modular lower bounds, then minimize across possible active-variable counts. For an absent distinguished variable, the prior five-variable (or four-variable) rank table and one extra value suffice. Every ten-jet table entry is full, so the bounds extend to eleven and twelve jets. The two fields are $1000003$ and $1000033$, with independent sample seeds.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Six-variable graph representatives (distinguished direction)&544\\
+Six-variable downsets per field&4,078,532\\
+Independent full-prefix reverse checks per field&997\\
+Nonempty section-size keys, all active counts $\le6$&679\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $s_\sigma$ be the size of the section on the five base variables with extra-variable mask $\sigma\subseteq\{1,2,3\}$. Necessarily $s_\varnothing=32$, $s_\sigma\le s_\tau$ if $\tau\subseteq\sigma$, $\sum s_\sigma=109$, and $\sum_{\sigma\ni i}s_\sigma\ge32$ for each $i$. Exhaust all integer profiles, quotienting only by the six permutations of the extra variables. For each, split two extra variables hierarchically, using the distinguished-six-variable tables for the remaining direction. Test all six orders of the three directions (the third is in the table). Taking $k=12$ gives the required partial chart if $S_{12}\ge106$, with the other three values increasing rank to 109. There are 57,191 profiles; 57,162 pass this test, and the other 29 have certified rank 105 before the three values.
+
+For each of these 29 profiles, choose any one of the five base variables and split further. Let $c_\sigma$ be its incidence in the section of size $s_\sigma$. Necessarily $c_\varnothing=16$, $\max(0,s_\sigma-16)\le c_\sigma\le\lfloor s_\sigma/2\rfloor$, and both the $c_\sigma$ and the $s_\sigma-c_\sigma$ are monotone under deletion. Exhaust these integer refinements. Use all 24 hierarchical orders of the four distinguished variables, including the chosen base variable (which is \emph{not} in $J$). Use exact five-variable section tables at the last split; if that split is the base variable, add only a value to the full-jet lower bound. This produces 33,448 refinements and 33,415 rank certificates with $S_{12}\ge106$. 
+   
+The 33 remaining refinements belong to just 18 original profiles. For 17 of them, every remaining refinement has $c_{123}=0$, whereas $s_{123}>1$. An actual family has some base variable active in section $123$ (any downward family of size larger than one contains a singleton). Choosing that variable contradicts the remaining-list condition. The last profile has
+\[
+ (s_0,s_1,\ldots,s_7)=(32,11,11,11,11,11,11,11).
+\]
+All seven nonempty sections must be equal to a common five-variable downward family $L$ of size 11, by inclusion and equal sizes. The only remaining refinements have the selected base incidence equal to three or four in all seven sections. If any base variable has a different incidence, it closes by the preceding table, so all five incidences of $L$ are in $\{3,4\}$. Enumerate all 387 labelled downward five-cube families of size 11; exactly twelve satisfy that condition. Form the actual eight-variable family $A$ for each and verify the stated 109-row partial chart directly in both independent fields. All twelve give rank 109 in both, with no rescue needed. This exhausts the exceptional uniform profile and proves the theorem.
+
+\section{Scope}
+The residual tuple $(t,v,b,a)=(32,9,5,109)$ is now closed, advancing 79/90 to 80/90. Ten tuples remain; the universal rank-sixteen bound is unchanged. Exact rank-sixteen minimum, full inertia envelope, Lean formalization and external review are not claimed. All code, finite ranks and replay instructions accompany this manuscript. AI assistance supported exploration and validation.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof and certificates}, 2027.
+\bibitem{near} X. Wang, Residual dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof and certificates}, 2027.
+\bibitem{planes} X. Wang, Local kernel planes in sixteen-jet projection dominance, \href{https://github.com/vexpaer/justsomepaper/commit/b241798db03b0e08d00ce06c27a554c6688e4739}{fixed proof and certificates}, 2027.
+\end{thebibliography}
+\end{document}

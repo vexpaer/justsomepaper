@@ -1,0 +1,2 @@
+# Priority and scope
+This is a strict extension of the existing Borel projection and independent-scale methods of the pinned parent. Classical tangent interpolation and two-sided specialization are known (Abo–Ottaviani–Peterson); the new result is exact closure of the remaining nine-variable five-link case, using nested special-jet ranks and incompatibility of all possible base-coordinate profiles. No new general secant-variety classification or exact rank-sixteen minimum claimed. Priority and parent O/92 remain provisional, without external review.

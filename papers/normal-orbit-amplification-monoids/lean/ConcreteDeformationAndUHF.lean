@@ -52,32 +52,38 @@ theorem RRef_entry_nonzero (i j : Fin 3) : RRef i j ≠ 0 := by
   fin_cases i <;> fin_cases j <;>
     simp only [RRef, vvRef, vRef, Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply,
       Matrix.of_apply, smul_eq_mul, star_div₀, star_mul, star_one, star_ofNat,
-      hstar2, hstar5, Fin.isValue, ↓reduceIte, Fin.reduceEq]
+      hstar2, hstar5, ↓reduceIte]
   · have hval : (1 : ℂ) - 2 * (s2 * s5 / 4 * (s5 * s2 / 4)) = -1 / 4 := by
       have : s2 * s5 / 4 * (s5 * s2 / 4) = s2 ^ 2 * s5 ^ 2 / 16 := by ring
       rw [this, s2_sq_eq, s5_sq_eq]; norm_num
     rw [hval]; norm_num
-  · have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (1 / 2)) = -(s2 * s5) / 4 := by ring
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (1 / 2)) = -(s2 * s5) / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr (mul_ne_zero hs2 hs5)) (by norm_num)
-  · have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (s2 / 4)) = -s5 / 4 := by
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (s2 / 4)) = -s5 / 4 := by
       have : 2 * (s2 * s5 / 4 * (s2 / 4)) = s2 ^ 2 * s5 / 8 := by ring
       rw [this, s2_sq_eq]; ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs5) (by norm_num)
-  · have hval : (0 : ℂ) - 2 * (1 / 2 * (s5 * s2 / 4)) = -(s2 * s5) / 4 := by ring
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (1 / 2 * (s5 * s2 / 4)) = -(s2 * s5) / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr (mul_ne_zero hs2 hs5)) (by norm_num)
   · norm_num
-  · have hval : (0 : ℂ) - 2 * (1 / 2 * (s2 / 4)) = -s2 / 4 := by ring
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (1 / 2 * (s2 / 4)) = -s2 / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs2) (by norm_num)
-  · have hval : (0 : ℂ) - 2 * (s2 / 4 * (s5 * s2 / 4)) = -s5 / 4 := by
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (s2 / 4 * (s5 * s2 / 4)) = -s5 / 4 := by
       have : 2 * (s2 / 4 * (s5 * s2 / 4)) = s2 ^ 2 * s5 / 8 := by ring
       rw [this, s2_sq_eq]; ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs5) (by norm_num)
-  · have hval : (0 : ℂ) - 2 * (s2 / 4 * (1 / 2)) = -s2 / 4 := by ring
+  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+    have hval : (0 : ℂ) - 2 * (s2 / 4 * (1 / 2)) = -s2 / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs2) (by norm_num)
   · have hval : (1 : ℂ) - 2 * (s2 / 4 * (s2 / 4)) = 3 / 4 := by
@@ -167,63 +173,73 @@ private lemma quad_herm_idem_eq {n : Type*} [Fintype n]
   rw [hC, Complex.re_sum]
   refine Finset.sum_congr rfl fun k _ => star_mul_self_re _
 
+private lemma loewner_two_proj (E V R : Matrix (Fin 3) (Fin 3) ℂ)
+    (hEh : Eᴴ = E) (hEi : E * E = E)
+    (hVh : Vᴴ = V) (hVi : V * V = V)
+    (hEVh : (E - V)ᴴ = E - V) (hEVi : (E - V) * (E - V) = E - V)
+    (hR : R = ((5 : ℂ) / 28) • V + ((23 : ℂ) / 28) • (E - V))
+    (u : Fin 3 → ℂ) :
+    (5 / 28 : ℝ) * (∑ i : Fin 3, ‖(E *ᵥ u) i‖ ^ 2) ≤
+      (∑ i : Fin 3, star (u i) * (R *ᵥ u) i).re ∧
+    (∑ i : Fin 3, star (u i) * (R *ᵥ u) i).re ≤
+      (23 / 28 : ℝ) * (∑ i : Fin 3, ‖(E *ᵥ u) i‖ ^ 2) := by
+  have hE : (∑ i : Fin 3, star (u i) * (E *ᵥ u) i).re =
+      ∑ i : Fin 3, ‖(E *ᵥ u) i‖ ^ 2 :=
+    quad_herm_idem_eq E hEh hEi u
+  have hv : (∑ i : Fin 3, star (u i) * (V *ᵥ u) i).re =
+      ∑ i : Fin 3, ‖(V *ᵥ u) i‖ ^ 2 :=
+    quad_herm_idem_eq V hVh hVi u
+  have hEv : (∑ i : Fin 3, star (u i) * ((E - V) *ᵥ u) i).re =
+      ∑ i : Fin 3, ‖((E - V) *ᵥ u) i‖ ^ 2 :=
+    quad_herm_idem_eq (E - V) hEVh hEVi u
+  have hsplit : ∑ i : Fin 3, ‖(E *ᵥ u) i‖ ^ 2 =
+      (∑ i : Fin 3, ‖(V *ᵥ u) i‖ ^ 2) +
+      (∑ i : Fin 3, ‖((E - V) *ᵥ u) i‖ ^ 2) := by
+    rw [← hE, ← hv, ← hEv, ← Complex.add_re, ← Finset.sum_add_distrib]
+    congr 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hsub : ((E - V) *ᵥ u) i = (E *ᵥ u) i - (V *ᵥ u) i := by
+      rw [Matrix.sub_mulVec, Pi.sub_apply]
+    rw [hsub]
+    ring
+  have hrho : (∑ i : Fin 3, star (u i) * (R *ᵥ u) i).re =
+      (5 / 28 : ℝ) * (∑ i : Fin 3, ‖(V *ᵥ u) i‖ ^ 2) +
+      (23 / 28 : ℝ) * (∑ i : Fin 3, ‖((E - V) *ᵥ u) i‖ ^ 2) := by
+    have hsum : (∑ i : Fin 3, star (u i) * (R *ᵥ u) i) =
+        ((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (V *ᵥ u) i) +
+        ((23 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * ((E - V) *ᵥ u) i) := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hmv : (R *ᵥ u) i =
+          ((5 : ℂ) / 28) * (V *ᵥ u) i + ((23 : ℂ) / 28) * ((E - V) *ᵥ u) i := by
+        rw [hR, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Pi.add_apply,
+          Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
+      rw [hmv]
+      ring
+    rw [hsum, Complex.add_re]
+    have h5 : (((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (V *ᵥ u) i)).re =
+        (5 / 28 : ℝ) * (∑ i : Fin 3, star (u i) * (V *ᵥ u) i).re := by
+      rw [show ((5 : ℂ) / 28) = ((5 / 28 : ℝ) : ℂ) by push_cast; ring, Complex.re_ofReal_mul]
+    have h23 : (((23 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * ((E - V) *ᵥ u) i)).re =
+        (23 / 28 : ℝ) * (∑ i : Fin 3, star (u i) * ((E - V) *ᵥ u) i).re := by
+      rw [show ((23 : ℂ) / 28) = ((23 / 28 : ℝ) : ℂ) by push_cast; ring, Complex.re_ofReal_mul]
+    rw [h5, h23, hv, hEv]
+  have hv_nn : 0 ≤ ∑ i : Fin 3, ‖(V *ᵥ u) i‖ ^ 2 :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hEv_nn : 0 ≤ ∑ i : Fin 3, ‖((E - V) *ᵥ u) i‖ ^ 2 :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rw [hrho, hsplit]
+  constructor <;> linarith
+
 /-- Exact two-sided Loewner bounds `(5/28) ERef ≤ rhoRef ≤ (23/28) ERef` on the actual
 3×3 reference weight `rhoRef` (Section 3 & Section 5.2). -/
 theorem rhoRef_loewner_bounds (u : Fin 3 → ℂ) :
     (5 / 28 : ℝ) * (∑ i : Fin 3, ‖(ERef *ᵥ u) i‖ ^ 2) ≤
       (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i).re ∧
     (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i).re ≤
-      (23 / 28 : ℝ) * (∑ i : Fin 3, ‖(ERef *ᵥ u) i‖ ^ 2) := by
-  have hE : (∑ i : Fin 3, star (u i) * (ERef *ᵥ u) i).re =
-      ∑ i : Fin 3, ‖(ERef *ᵥ u) i‖ ^ 2 :=
-    quad_herm_idem_eq ERef ERef_hermitian ERef_idem u
-  have hv : (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i).re =
-      ∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2 :=
-    quad_herm_idem_eq vvRef vvRef_hermitian vvRef_idem u
-  have hEv : (∑ i : Fin 3, star (u i) * ((ERef - vvRef) *ᵥ u) i).re =
-      ∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2 :=
-    quad_herm_idem_eq (ERef - vvRef) ERef_sub_vvRef_hermitian ERef_sub_vvRef_idem u
-  have hsplit : ∑ i : Fin 3, ‖(ERef *ᵥ u) i‖ ^ 2 =
-      (∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2) +
-      (∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2) := by
-    rw [← hE, ← hv, ← hEv, ← Complex.add_re, ← Finset.sum_add_distrib]
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hsub : ((ERef - vvRef) *ᵥ u) i = (ERef *ᵥ u) i - (vvRef *ᵥ u) i := by
-      rw [Matrix.sub_mulVec, Pi.sub_apply]
-    rw [hsub]
-    ring
-  have hrho : (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i).re =
-      (5 / 28 : ℝ) * (∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2) +
-      (23 / 28 : ℝ) * (∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2) := by
-    have hrho_def : rhoRef = ((5 : ℂ) / 28) • vvRef + ((23 : ℂ) / 28) • (ERef - vvRef) := rfl
-    have hsum : (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i) =
-        ((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i) +
-        ((23 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * ((ERef - vvRef) *ᵥ u) i) := by
-      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      have hmv : (rhoRef *ᵥ u) i =
-          ((5 : ℂ) / 28) * (vvRef *ᵥ u) i + ((23 : ℂ) / 28) * ((ERef - vvRef) *ᵥ u) i := by
-        rw [hrho_def, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Pi.add_apply,
-          Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
-      rw [hmv]
-      ring
-    rw [hsum, Complex.add_re]
-    have h5 : (((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i)).re =
-        (5 / 28 : ℝ) * (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i).re := by
-      rw [show ((5 : ℂ) / 28) = ((5 / 28 : ℝ) : ℂ) by push_cast; ring, Complex.re_ofReal_mul]
-    have h23 : (((23 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * ((ERef - vvRef) *ᵥ u) i)).re =
-        (23 / 28 : ℝ) * (∑ i : Fin 3, star (u i) * ((ERef - vvRef) *ᵥ u) i).re := by
-      rw [show ((23 : ℂ) / 28) = ((23 / 28 : ℝ) : ℂ) by push_cast; ring, Complex.re_ofReal_mul]
-    rw [h5, h23, hv, hEv]
-  have hv_nn : 0 ≤ ∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2 :=
-    Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hEv_nn : 0 ≤ ∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2 :=
-    Finset.sum_nonneg fun _ _ => sq_nonneg _
-  set Sv : ℝ := ∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2
-  set SEv : ℝ := ∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2
-  rw [hrho, hsplit]
-  constructor <;> linarith
+      (23 / 28 : ℝ) * (∑ i : Fin 3, ‖(ERef *ᵥ u) i‖ ^ 2) :=
+  loewner_two_proj ERef vvRef rhoRef ERef_hermitian ERef_idem vvRef_hermitian vvRef_idem
+    ERef_sub_vvRef_hermitian ERef_sub_vvRef_idem rfl u
 
 /-- Block-diagonal reference model element `U₀ = diag(V) (RRef ⊗ I_m) diag(W)`
 in `M_{3m}(ℂ)` (Sections 3 & 5.3). -/
@@ -263,8 +279,10 @@ theorem canonical_gauge_V_frobNorm_eq {m : Type*} [Fintype m] [DecidableEq m]
     (V W V' W' : Fin 3 → Matrix m m ℂ) (hW0 : W 0 = 1) (hW'0 : W' 0 = 1) (i : Fin 3) :
     FreeWordAlgebra.frobNorm (V i - V' i) =
       ‖RRef i 0‖⁻¹ * FreeWordAlgebra.frobNorm (blockOf (blockModel V W) i 0 - blockOf (blockModel V' W') i 0) := by
+  have hc : Real.sqrt (Complex.normSq (RRef i 0)⁻¹) = ‖RRef i 0‖⁻¹ := by
+    rw [← Complex.norm_def, norm_inv]
   rw [← canonical_gauge_recovery_V V W hW0 i, ← canonical_gauge_recovery_V V' W' hW'0 i,
-    ← smul_sub, FreeWordAlgebra.frobNorm_smul, norm_inv]
+    ← smul_sub, FreeWordAlgebra.frobNorm_smul, hc]
 
 /-!
 ## Part 2: Concrete Dual Weight `W` & Positive-Weight Global Deformation `D_E = ρ ⊗ W + Λ`
@@ -345,7 +363,8 @@ private lemma kron3_idem_W_quad {m : Type*} [Fintype m] [DecidableEq m]
       ∑ k : Fin 3, P i k * (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a
           = ∑ k : Fin 3, ∑ b : m, ∑ r : Fin 3, P i k * (W a b * (P k r * u (r, b))) := by
               refine Finset.sum_congr rfl fun k _ => ?_
-              simp only [Matrix.mulVec, dotProduct, hP1, Finset.mul_sum]
+              simp_rw [hP1]
+              simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
       _ = ∑ k : Fin 3, ∑ r : Fin 3, ∑ b : m, (P i k * P k r) * (W a b * u (r, b)) := by
               refine Finset.sum_congr rfl fun k _ => ?_
               rw [Finset.sum_comm]
@@ -560,17 +579,14 @@ theorem deformed_Gt_at_identity_eq_trace_Wf {m : Type*} [Fintype m] [DecidableEq
     have hmul : kron3 rhoRef W * kron3 ERef fstar = kron3 (rhoRef * ERef) (W * fstar) := by
       ext ⟨i, a⟩ ⟨j, b⟩
       simp only [Matrix.mul_apply, kron3, Matrix.of_apply, Fintype.sum_prod_type]
-      calc
-        ∑ k : Fin 3, ∑ c : m, (rhoRef i k * W a c) * (ERef k j * fstar c b)
-            = (∑ k : Fin 3, rhoRef i k * ERef k j) * (∑ c : m, W a c * fstar c b) := by
-                rw [Finset.sum_mul]
-                refine Finset.sum_congr rfl fun k _ => ?_
-                rw [Finset.mul_sum]
-                refine Finset.sum_congr rfl fun c _ => by ring
+      symm
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun c _ => by ring
     have hrhoE : rhoRef * ERef = rhoRef := by
-      have h := congrArg Matrix.conjTranspose ERef_mul_rhoRef
-      rw [Matrix.conjTranspose_mul, rhoRef_hermitian, ERef_hermitian] at h
-      exact h
+      simpa [Matrix.conjTranspose_mul, rhoRef_hermitian, ERef_hermitian] using
+        congrArg Matrix.conjTranspose ERef_mul_rhoRef
     rw [hmul, hrhoE]
     simp only [Matrix.trace, Matrix.diag, kron3, Matrix.of_apply, Fintype.sum_prod_type]
     calc

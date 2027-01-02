@@ -86,6 +86,6 @@ jobs:
                   if bad:
                       print(f"ERROR: non-standard axioms {bad} in {m.group(1)}", file=sys.stderr)
                       sys.exit(1)
-          assert count >= 337, f"Expected >= 337 audited theorems, got {count}"
+          assert count >= 357, f"Expected >= 357 audited theorems, got {count}"
           print(f"OK: {count} audited theorems, 0 banned tokens, 0 warnings, standard axioms only.")
           EOF

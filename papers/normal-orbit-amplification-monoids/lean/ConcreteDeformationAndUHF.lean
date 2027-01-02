@@ -57,32 +57,32 @@ theorem RRef_entry_nonzero (i j : Fin 3) : RRef i j ≠ 0 := by
       have : s2 * s5 / 4 * (s5 * s2 / 4) = s2 ^ 2 * s5 ^ 2 / 16 := by ring
       rw [this, s2_sq_eq, s5_sq_eq]; norm_num
     rw [hval]; norm_num
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (1 / 2)) = -(s2 * s5) / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr (mul_ne_zero hs2 hs5)) (by norm_num)
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (s2 * s5 / 4 * (s2 / 4)) = -s5 / 4 := by
       have : 2 * (s2 * s5 / 4 * (s2 / 4)) = s2 ^ 2 * s5 / 8 := by ring
       rw [this, s2_sq_eq]; ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs5) (by norm_num)
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (1 / 2 * (s5 * s2 / 4)) = -(s2 * s5) / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr (mul_ne_zero hs2 hs5)) (by norm_num)
   · norm_num
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (1 / 2 * (s2 / 4)) = -s2 / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs2) (by norm_num)
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (s2 / 4 * (s5 * s2 / 4)) = -s5 / 4 := by
       have : 2 * (s2 / 4 * (s5 * s2 / 4)) = s2 ^ 2 * s5 / 8 := by ring
       rw [this, s2_sq_eq]; ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs5) (by norm_num)
-  · simp only [Fin.mk.injEq, Nat.reduceEq, ↓reduceIte]
+  · rw [if_neg (by decide)]
     have hval : (0 : ℂ) - 2 * (s2 / 4 * (1 / 2)) = -s2 / 4 := by ring
     rw [hval]
     exact div_ne_zero (neg_ne_zero.mpr hs2) (by norm_num)
@@ -604,7 +604,7 @@ theorem deformed_Gt_at_identity_eq_trace_Wf {m : Type*} [Fintype m] [DecidableEq
       rw [Finset.sum_eq_single j]
       · rw [Finset.sum_eq_single a]
         · simp
-        · intro c _ hca; simp [hca]
+        · intro c _ hca; simp [hca.symm]
         · intro ha; exact absurd (Finset.mem_univ a) ha
       · intro k _ hkj
         refine Finset.sum_eq_zero fun c _ => ?_

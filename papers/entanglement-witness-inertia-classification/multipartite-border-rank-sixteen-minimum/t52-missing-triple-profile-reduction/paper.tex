@@ -1,0 +1,42 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Missing-triple profile reduction at minimum incidence 52}}
+\newtheorem{theorem}{Theorem}
+\title{Missing-triple profile reduction at minimum incidence 52}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the rank-sixteen, size-142, eight-variable deletion case with minimum incidence 52 and seven active link variables to four explicit missing-triple section profiles, modulo permutations. Exact refinement leaves 105 ordered profiles; all but six (four permutation classes) are dominant by finite-field jet rank, including exact union and residual-space certificates. One further class cannot be the least remaining missing-triple class. The complete-three-face subcase was already resolved. The size-142 ledger count and the interval $142\le R_{16}\le145$ are unchanged.
+\end{abstract}
+Write $D_{16}(I)$ for the generic rank of the value-and-logarithmic-derivative map on the monomials of a downward multiaffine family $I$, at sixteen points. We use the deletion and specialization framework of \cite{residual,dual}. All pairs occur for $|I|=142$ and minimum incidence 52: if a pair of variables never occurs together, their links are disjoint as families of faces containing the respective variables, and deleting those variables gives at least another 52 faces, contradicting $3\cdot52>142$. The case in which all triples occur was already certified in \cite{dual}.
+\begin{theorem}
+Suppose $I$ has 142 faces on eight active variables, minimum incidence 52, seven active link variables, and $D_{16}(I)<142$. For every missing triple, split $I$ along its three axes and write $m_0,\ldots,m_7$ for the sizes of the resulting five-variable sections, in bit-mask order. After permuting the three axes, the sizes must be one of
+\[
+\begin{array}{c|rrrrrrrr}
+ &0&1&2&3&4&5&6&7\\\midrule
+ A&28&23&23&15&23&15&15&0\\
+ B&29&22&22&15&22&16&16&0\\
+ C&29&24&22&15&22&15&15&0\\
+ D&31&22&22&15&22&15&15&0.
+\end{array}
+\]
+Moreover, if no missing triple has class $A$, class $B$ is impossible. Consequently the least missing-triple class in the displayed order must be $A$, $C$, or $D$.
+\end{theorem}
+\section{Exact profile and refinement}
+Each section $I_\sigma$ is nested downward, and $m_7=0$. Since all pairs occur, the sections with $|\sigma|=0,1,2$ contain respectively the complete two-, one-, and zero-face skeletons of the five-cube; the elementary degree bound from nesting gives an incidence floor for each of five base variables. The sum of the section sizes is 142. Enumerate all admissible sizes and test the established hierarchy and opposite-corner jet allocations using the pinned exact five-cube rank tables. This gives 18,106 profiles before those tests and 105 held profiles.
+For each held size profile, split along a fourth coordinate (one of the five base variables), retaining its exact eight-entry incidence vector $c$. Both split halves are nested. Recompute the minimum base incidence floors of the sixteen sections and apply the same certified jet-rank allocations. The complete enumeration has 2,360,742 refinements, of which 279,858 are held. This stage retains an overapproximation of feasible families. Identical rank-curve decisions for a fixed size profile can be memoized; a fresh calculation of the refinement table agrees with the prior table.
+\section{Nested search and exact rank}
+Fix a surviving size profile. Generate the complete 7,581 downward five-cube ideals, including the empty ideal, and choose section masks of the prescribed sizes and skeletons. Each base coordinate's eight-section degree vector must belong to the surviving fourth-coordinate table. Require nesting for every pair of comparable sections. A partial mask search retains all possible degree choices and computes the union and intersection of each section's current domain. These imply lower and upper bounds for every cell of an alternate three-coordinate projection, and for the fourth-coordinate incidence counts. A family not already dominant must be compatible with at least one retained row for each missing triple (and each fourth variable), including the same size profile. This gives sound necessary pruning. Previously proved profiles may be removed from the table. The masks and their incidence tables are invariant under base-variable permutations; we use the stabilizer of the selected masks for canonical representatives. Exact equivalence of two three-axis profiles is checked by transforming \emph{every} retained degree vector, not only the section sizes.
+For rank, each row indexed by a face $f$ evaluates the monomial and its eight logarithmic derivatives at the sixteen explicit nonzero field points. Incremental elimination is in $\mathbb F_{256}$ with polynomial $x^8+x^4+x^3+x+1$. We check every nonzero field inverse and, for the vectorized implementation, every one of the 65,536 scalar products. A full-rank union of candidate rows proves independence of every subset. Once all but one section are assigned, quotient by the already selected row span. If this span is independent, checking row independence for every remaining section mask in the quotient suffices. In the optimized dual test, let $K$ be the space of relations on the union of its projected candidate rows. A subset of rows is independent exactly when the omitted-coordinate restriction on $K$ is injective. These elementary linear-algebra tests certify actual masks or supersets of all compatible masks; no failed numerical experiment is treated as a proof. Independent prime-field reverse elimination is used for sampled comparisons and rescue.
+\section{Verified coverage and scope}
+The earlier completed 62 profiles were verified by 209,843 mask-search nodes, 2,879 direct rank tests and 1,881 full-union certificates. The 22 additional completed representatives require 42,899,293 nodes, 31,963,859 direct rank tests and 846,222 union certificates, all with no unresolved rank failure. Exact permutation checks expand the covered profiles to 99 of 105. The six remaining ordered profiles are indices 53,73,75,76,87,97 (zero-based lexicographic order); 73,75,76 are one class. These give the four size rows in the theorem.
+Assume now that a counterexample has no class $A$ missing triple. Remove the proven profiles and class $A$ from the alternate-triple lookup, which is legitimate under this additional hypothesis. Class $B$ can then be eliminated in the same exact search. Two independent executions (including the split-axis canonical version) completed; the latter certified 260,735,548 candidate last-section masks in the residual field, which may include overapproximating candidates, and 2,608 sampled comparisons. Ten field-rank exceptions were all covered by direct prime-field rank, with no unresolved failure. Thus class $B$ cannot be the least residual class. This is a conditional result, not an unconditional closure of those three ordered profiles.
+The certificate bundle contains the complete filtering and exact-search programs, completed-profile logs, independent permutation/coverage audit and replay commands. The exact field-minor argument proves generic dominance in characteristic zero. The wider rank-sixteen case is not yet fully resolved: 88 of 111 size-142 ledger tuples are closed, 23 remain, and $142\le R_{16}\le145$ is unchanged. The parent provisional O/92 is retained without claiming a separate O item, Lean formalization, or external peer review. AI assistance supported research and verification.
+\begin{thebibliography}{9}
+\bibitem{residual} X. Wang, Residual rank-sixteen dominance at size 142, \href{https://github.com/vexpaer/justsomepaper/tree/ee93d1090b039aeb0e82f2cdb54580dd985ac766/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum/residual-142}{pinned paper and exact certificates}, 2027.
+\bibitem{dual} X. Wang, Dual-mask completion at size 142, \href{https://github.com/vexpaer/justsomepaper/tree/ee93d1090b039aeb0e82f2cdb54580dd985ac766/papers/entanglement-witness-inertia-classification/multipartite-border-rank-sixteen-minimum/dual-mask-142}{pinned proof and exact certificates}, 2027.
+\end{thebibliography}
+\end{document}

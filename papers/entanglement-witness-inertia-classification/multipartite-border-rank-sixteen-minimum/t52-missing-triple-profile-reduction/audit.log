@@ -1,0 +1,15 @@
+Fresh regeneration:
+t 52 missing-triple profiles 18106 hier 8501 corner 9500 hold 105 alloc 5938631
+profiles=105 bad=105 cases=2360742 pass=2080884 hold=279858 memoHits=2355862 alloc=5122733
+Independent coverage:
+initial prior 62 confirmed unconditional 99 residual [53, 73, 75, 76, 87, 97]
+53 (28, 23, 23, 15, 23, 15, 15, 0) [53]
+73 (29, 22, 22, 15, 22, 16, 16, 0) [73, 75, 76]
+87 (29, 24, 22, 15, 22, 15, 15, 0) [87]
+97 (31, 22, 22, 15, 22, 15, 15, 0) [97]
+conditional class 73 ruled out when no class 53 missing triple
+Fresh prior replay:
+profiles 47 actual profiles 1 C reps 94 mask nodes 59308 actual 1 rankfails 0 reverse 1 orbitprune 3357 lastNodes 2436 lastPass 13741 lastFail 0 lastChecks 1 partial4 1925 other-triple pruned 39647 gf 1 fallback 0 unionTry 2 unionPass 2 union142 1 union143 0 union144 1 unionReverse 1
+Conditional class 73, two completed runs:
+profiles 1 actual profiles 1 C reps 1 mask nodes 12317737 actual 7453 rankfails 0 reverse 5129 orbitprune 40814 lastNodes 12138816 lastPass 512827281 lastFail 23 lastChecks 5129 partial4 12842 other-triple pruned 183 gf 7430 fallback 23 unionTry 12 unionPass 12 union142 0 union143 0 union144 12 unionReverse 1
+profiles 1 actual profiles 1 C reps 1 mask nodes 7123999 actual 3490 rankfails 0 reverse 2608 orbitprune 26446 splitPrune 9001954 lastNodes 6965620 lastPass 260735548 lastFail 10 lastChecks 2608 partial4 9451 other-triple pruned 123 gf 3480 fallback 10 unionTry 187 unionPass 187 union142 0 union143 152 union144 35 unionReverse 1

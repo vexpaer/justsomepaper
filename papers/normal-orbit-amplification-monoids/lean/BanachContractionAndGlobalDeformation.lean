@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.MeanValue
@@ -424,6 +425,25 @@ theorem ift_contraction_slice_lipschitz {P α : Type*} [MetricSpace α]
 ## Part 3: Second-Order Taylor Remainder & Global Objective Lower Bound (Section 5.2, eq. `eq:global`)
 -/
 
+private lemma le_zero_of_hasDerivAt_nonpos {f f' : ℝ → ℝ}
+    (hf0 : f 0 = 0)
+    (hd : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt f (f' s) s)
+    (hle : ∀ s ∈ Set.Icc (0 : ℝ) 1, f' s ≤ 0) :
+    ∀ s ∈ Set.Icc (0 : ℝ) 1, f s ≤ 0 := by
+  intro s hs
+  rcases eq_or_lt_of_le hs.1 with rfl | hpos
+  · linarith
+  · have hcont : ContinuousOn f (Set.Icc 0 s) :=
+      fun x hx => (hd x ⟨hx.1, le_trans hx.2 hs.2⟩).continuousAt.continuousWithinAt
+    rcases exists_hasDerivAt_eq_slope f f' hpos hcont
+        (fun x hx => hd x ⟨le_of_lt hx.1, le_trans (le_of_lt hx.2) hs.2⟩) with ⟨c, hc, hslope⟩
+    have hc_le : f' c ≤ 0 := hle c ⟨le_of_lt hc.1, le_trans (le_of_lt hc.2) hs.2⟩
+    have hdiv : (f s - f 0) / (s - 0) ≤ 0 := by linarith
+    rw [sub_zero] at hdiv
+    have hmul := mul_nonpos_of_nonpos_of_nonneg hdiv (le_of_lt hpos)
+    rw [div_mul_cancel₀ _ (ne_of_gt hpos)] at hmul
+    linarith
+
 private lemma nonpos_at_one_of_second_deriv_le_zero
     {h h' h'' : ℝ → ℝ}
     (h0 : h 0 = 0) (hd0 : h' 0 = 0)
@@ -431,25 +451,9 @@ private lemma nonpos_at_one_of_second_deriv_le_zero
     (hd2 : ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt h' (h'' s) s)
     (h2le : ∀ s ∈ Set.Icc (0 : ℝ) 1, h'' s ≤ 0) :
     h 1 ≤ 0 := by
-  have h'_cont : ContinuousOn h' (Set.Icc (0 : ℝ) 1) :=
-    fun s hs => (hd2 s hs).continuousAt.continuousWithinAt
-  have h'_anti : AntitoneOn h' (Set.Icc (0 : ℝ) 1) :=
-    antitoneOn_of_deriv_nonpos (convex_Icc 0 1) h'_cont
-      (fun s hs => (hd2 s (interior_subset hs)).differentiableAt.differentiableWithinAt)
-      (fun s hs => by rw [(hd2 s (interior_subset hs)).deriv]; exact h2le s (interior_subset hs))
-  have h'_nonpos : ∀ s ∈ Set.Icc (0 : ℝ) 1, h' s ≤ 0 := by
-    intro s hs
-    have hle := h'_anti (Set.left_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1)) hs hs.1
-    linarith
-  have h_cont : ContinuousOn h (Set.Icc (0 : ℝ) 1) :=
-    fun s hs => (hd1 s hs).continuousAt.continuousWithinAt
-  have h_anti : AntitoneOn h (Set.Icc (0 : ℝ) 1) :=
-    antitoneOn_of_deriv_nonpos (convex_Icc 0 1) h_cont
-      (fun s hs => (hd1 s (interior_subset hs)).differentiableAt.differentiableWithinAt)
-      (fun s hs => by rw [(hd1 s (interior_subset hs)).deriv]; exact h'_nonpos s (interior_subset hs))
-  have h1 := h_anti (Set.left_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1))
-    (Set.right_mem_Icc.mpr (by norm_num : (0 : ℝ) ≤ 1)) (by norm_num)
-  linarith
+  have h'_nonpos : ∀ s ∈ Set.Icc (0 : ℝ) 1, h' s ≤ 0 :=
+    le_zero_of_hasDerivAt_nonpos hd0 hd2 h2le
+  exact le_zero_of_hasDerivAt_nonpos h0 hd1 h'_nonpos 1 (Set.right_mem_Icc.mpr (by norm_num))
 
 /-- Unconditional second-order Taylor remainder inequality on `[0, 1]` (Section 5.2):
 if `|φ''(s)| ≤ M` on `[0, 1]`, then `|φ(1) - φ(0) - φ'(0)| ≤ M / 2`. -/
@@ -609,15 +613,15 @@ theorem polar_transport_trace_merge {n : Type*} [Fintype n] [DecidableEq n]
 theorem proj_intertwiner_eq {R : Type*} [Ring R] (P Q : R)
     (hP : P * P = P) (hQ : Q * Q = Q) :
     P * (P * Q + (1 - P) * (1 - Q)) = (P * Q + (1 - P) * (1 - Q)) * Q := by
+  have hP0 : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hP, sub_self]
+  have hQ0 : (1 - Q) * Q = 0 := by rw [sub_mul, one_mul, hQ, sub_self]
   have hl : P * (P * Q + (1 - P) * (1 - Q)) = P * Q := by
     have h1 : P * (P * Q) = P * Q := by rw [← mul_assoc, hP]
-    have h2 : P * ((1 - P) * (1 - Q)) = 0 := by
-      rw [← mul_assoc, mul_sub, mul_one, hP, sub_self, zero_mul]
+    have h2 : P * ((1 - P) * (1 - Q)) = 0 := by rw [← mul_assoc, hP0, zero_mul]
     rw [mul_add, h1, h2, add_zero]
   have hr : (P * Q + (1 - P) * (1 - Q)) * Q = P * Q := by
     have h1 : (P * Q) * Q = P * Q := by rw [mul_assoc, hQ]
-    have h2 : ((1 - P) * (1 - Q)) * Q = 0 := by
-      rw [mul_assoc, sub_mul, one_mul, hQ, sub_self, mul_zero]
+    have h2 : ((1 - P) * (1 - Q)) * Q = 0 := by rw [mul_assoc, hQ0, mul_zero]
     rw [add_mul, h1, h2, add_zero]
   rw [hl, hr]
 
@@ -635,14 +639,16 @@ theorem proj_intertwiner_star_mul {R : Type*} [Ring R] [StarRing R] (P Q : R)
   rw [hstarW, hstarPQ]
   have h1 : (Q * P + (1 - Q) * (1 - P)) * (P * Q + (1 - P) * (1 - Q)) =
       Q * P * Q + (1 - Q) * (1 - P) * (1 - Q) := by
+    have hP0 : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hP_id, sub_self]
+    have hP0' : (1 - P) * P = 0 := by rw [sub_mul, one_mul, hP_id, sub_self]
     have hcross1 : Q * P * ((1 - P) * (1 - Q)) = 0 := by
       calc Q * P * ((1 - P) * (1 - Q))
           = Q * (P * (1 - P)) * (1 - Q) := by simp only [mul_assoc]
-        _ = 0 := by rw [mul_sub, mul_one, hP_id, sub_self, mul_zero, zero_mul]
+        _ = 0 := by rw [hP0, mul_zero, zero_mul]
     have hcross2 : (1 - Q) * (1 - P) * (P * Q) = 0 := by
       calc (1 - Q) * (1 - P) * (P * Q)
           = (1 - Q) * ((1 - P) * P) * Q := by simp only [mul_assoc]
-        _ = 0 := by rw [sub_mul, one_mul, hP_id, sub_self, mul_zero, zero_mul]
+        _ = 0 := by rw [hP0', mul_zero, zero_mul]
     have hdiag1 : Q * P * (P * Q) = Q * P * Q := by
       calc Q * P * (P * Q) = Q * (P * P) * Q := by simp only [mul_assoc]
         _ = Q * P * Q := by rw [hP_id]

@@ -691,6 +691,7 @@ theorem evalWord_sortWord_spectral_expansion {n α0 α1 α2 : Type*} [Fintype n]
     rw [happ, happ, hrep, hrep, hrep]
   rw [hsc]
   simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  congr 1; ring
 
 /-- Weighted cubic-length polynomial norm `∑ |c_w| |w|³ M^{|w|}` for Lemma 1 Part 1. -/
 noncomputable def wordPolyCubicNorm (M : ℝ) : WordPoly → ℝ
@@ -780,11 +781,20 @@ theorem wordPoly_trace_vanishing_quad_comm_bound {n α0 α1 α2 : Type*} [Fintyp
   have hmain := hsort_err p
   rwa [hsorted_zero, Matrix.trace_zero, sub_zero] at hmain
 
+private lemma frobNorm_finset_sum_le {n ι : Type*} [Fintype n] [DecidableEq n]
+    (s : Finset ι) (f : ι → Matrix n n ℂ) :
+    frobNorm (∑ i ∈ s, f i) ≤ ∑ i ∈ s, frobNorm (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [frobNorm_zero_mat]
+  | insert x s hx ih =>
+      rw [Finset.sum_insert hx, Finset.sum_insert hx]
+      exact le_trans (frobNorm_add_le _ _) (add_le_add (le_refl _) ih)
+
 /-- **Full Concrete Lemma 1 Part 3 for arbitrary `WordPoly` (Section 2)**:
 if `p : WordPoly` vanishes on every zero-sum spectral triple (`λ₀ a + λ₁ b + λ₂ c = 0`),
 with nonzero spectral sums bounded below in modulus by `s_min > 0`, then
 `frobNorm (evalPoly Y p)` is bounded linearly by `frobNorm S₀ + E_comm + E_proj`. -/
-set_option maxHeartbeats 800000 in
 theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Fintype n] [DecidableEq n]
     [Fintype α0] [DecidableEq α0] [Fintype α1] [DecidableEq α1] [Fintype α2] [DecidableEq α2]
     (Y : Fin 3 → Matrix n n ℂ) (M E_comm E_proj s_min : ℝ) (hM1 : 1 ≤ M) (hs : 0 < s_min)
@@ -942,20 +952,11 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
         rw [Finset.smul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun c _ => ?_
         rw [smul_smul, add_smul]
-  have hfrob_sum : ∀ {ι : Type*} (s : Finset ι) (f : ι → Matrix n n ℂ),
-      frobNorm (∑ i ∈ s, f i) ≤ ∑ i ∈ s, frobNorm (f i) := by
-    intro ι s f
-    classical
-    induction s using Finset.induction_on with
-    | empty => simp [frobNorm_zero_mat]
-    | insert x s hx ih =>
-        rw [Finset.sum_insert hx, Finset.sum_insert hx]
-        exact le_trans (frobNorm_add_le _ _) (add_le_add_left ih _)
   have hsorted_bound : frobNorm (sortedEval p) ≤
       ((Fintype.card α0 * Fintype.card α1 * Fintype.card α2 : ℕ) : ℝ) *
         wordWeightNorm M p * (2 / s_min) * (frobNorm (Y 0 + Y 1 + Y 2) + 3 * E_proj) := by
     rw [hsorted_eq p]
-    have h1 := hfrob_sum Finset.univ (fun a : α0 =>
+    have h1 := frobNorm_finset_sum_le Finset.univ (fun a : α0 =>
       ∑ b : α1, ∑ c : α2,
         evalPolyScalar (fun | 0 => lam0 a | 1 => lam1 b | 2 => lam2 c) p •
           (P0 a * P1 b * P2 c))
@@ -979,8 +980,8 @@ theorem wordPoly_frobNorm_zeroSum_vanishing_bound {n α0 α1 α2 : Type*} [Finty
         ∑ _a : α0, ∑ _b : α1, ∑ _c : α2,
           wordWeightNorm M p * (2 / s_min) * (frobNorm (Y 0 + Y 1 + Y 2) + 3 * E_proj) := by
       refine Finset.sum_le_sum fun a _ => ?_
-      refine le_trans (hfrob_sum Finset.univ _) (Finset.sum_le_sum fun b _ => ?_)
-      refine le_trans (hfrob_sum Finset.univ _) (Finset.sum_le_sum fun c _ => hterm_le a b c)
+      refine le_trans (frobNorm_finset_sum_le Finset.univ _) (Finset.sum_le_sum fun b _ => ?_)
+      refine le_trans (frobNorm_finset_sum_le Finset.univ _) (Finset.sum_le_sum fun c _ => hterm_le a b c)
     have hconst :
         (∑ _a : α0, ∑ _b : α1, ∑ _c : α2,
           wordWeightNorm M p * (2 / s_min) * (frobNorm (Y 0 + Y 1 + Y 2) + 3 * E_proj)) =
@@ -1198,18 +1199,19 @@ theorem deformed_center_eq_center_from_wordPoly {n α0 α1 α2 : Type*} [Fintype
         rw [this, frobNormSq_smul]; simp
       have ha : a = 0 ∨ a = 1 ∨ a = 2 := by fin_cases a <;> simp
       have hb : b = 0 ∨ b = 1 ∨ b = 2 := by fin_cases b <;> simp
+      have h0 : frobNormSq (0 : Matrix n n ℂ) = 0 := by simp [frobNormSq]
       rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
+      · rw [sub_self, h0]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
       · linarith [frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
+      · rw [sub_self, h0]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
       · linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 1 * Y 2 - Y 2 * Y 1)]
       · rw [hskew]; linarith [frobNormSq_nonneg (Y 0 * Y 1 - Y 1 * Y 0), frobNormSq_nonneg (Y 0 * Y 2 - Y 2 * Y 0)]
-      · simp [frobNormSq]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
+      · rw [sub_self, h0]; exact mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 5) (le_max_right (16 * M ^ 2) 5))
           (add_nonneg (frobNormSq_nonneg _) (frobNormSq_nonneg _))
     unfold frobNorm
     exact (Real.sqrt_le_iff).mpr ⟨Real.sqrt_nonneg _, hsq_ab⟩

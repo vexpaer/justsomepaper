@@ -47,7 +47,10 @@ This module closes three concrete end-to-end gaps in `papers/normal-orbit-amplif
 -/
 
 private lemma wordSeries_summable_zero (R : ℝ) : IsWordSeries R (0 : Word3 → ℂ) := by
-  simpa [IsWordSeries, wordTermWeight] using (summable_zero : Summable (fun _ : Word3 => (0 : ℝ)))
+  have h : wordTermWeight R (0 : Word3 → ℂ) = fun _ => (0 : ℝ) := by
+    funext w; simp [wordTermWeight]
+  rw [IsWordSeries, h]
+  exact summable_zero
 
 private lemma wordSeriesNorm_zero (R : ℝ) : wordSeriesNorm R (0 : Word3 → ℂ) = 0 := by
   simp [wordSeriesNorm, wordTermWeight]
@@ -104,7 +107,10 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
     intro n
     induction n with
     | zero =>
-        exact ⟨wordSeries_summable_zero R, by rw [wordSeriesNorm_zero]; exact hρ⟩
+        exact ⟨wordSeries_summable_zero R, by
+          change wordSeriesNorm R (0 : Word3 → ℂ) ≤ ρ
+          rw [wordSeriesNorm_zero]
+          exact hρ⟩
     | succ k ih =>
         exact hself (u k) ih.1 ih.2
   have hu_step : ∀ n, wordSeriesNorm R (fun w => u (n + 1) w - u n w) ≤
@@ -112,7 +118,7 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
     intro n
     induction n with
     | zero =>
-        have h0 : (fun w => u 1 w - u 0 w) = F 0 := by
+        have h0 : (fun w => u (0 + 1) w - u 0 w) = F 0 := by
           funext w; simp [u]
         rw [h0, pow_zero, one_mul]
     | succ k ih =>
@@ -142,16 +148,16 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
   have hF0_nn : 0 ≤ wordSeriesNorm R (F 0) := wordSeriesNorm_nonneg hR.le (F 0)
   have hgeom_le : ∀ m k, ∑ i ∈ Finset.range k, q ^ (m + i) ≤ q ^ m / (1 - q) := by
     intro m k
-    have hfac : ∑ i ∈ Finset.range k, q ^ (m + i) = q ^ m * ∑ i ∈ Finset.range k, q ^ i := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => pow_add q m i
-    rw [hfac]
     have hsum : (∑ i ∈ Finset.range k, q ^ i) * (1 - q) = 1 - q ^ k := by
       induction k with
       | zero => simp
       | succ d ih =>
           rw [Finset.sum_range_succ, add_mul, ih]
           ring
+    have hfac : ∑ i ∈ Finset.range k, q ^ (m + i) = q ^ m * ∑ i ∈ Finset.range k, q ^ i := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => pow_add q m i
+    rw [hfac]
     have hle1 : ∑ i ∈ Finset.range k, q ^ i ≤ 1 / (1 - q) := by
       rw [le_div_iff₀ h1q_pos, hsum]
       linarith [pow_nonneg hq0 k]
@@ -177,10 +183,12 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
       have h2 := mul_le_mul_of_nonneg_right (hgeom_le a k) hF0_nn
       have h3 : q ^ a / (1 - q) * wordSeriesNorm R (F 0) =
           q ^ a * (wordSeriesNorm R (F 0) / (1 - q)) := by ring
-      have h4 : |q ^ a * (wordSeriesNorm R (F 0) / (1 - q)) - 0| < ε := by
-        simpa [Real.dist_eq] using hN a ha
+      have h4 : |q ^ a * (wordSeriesNorm R (F 0) / (1 - q))| < ε := by
+        have hN' := hN a ha
+        rw [Real.dist_eq, sub_zero] at hN'
+        exact hN'
       have h5 : q ^ a * (wordSeriesNorm R (F 0) / (1 - q)) < ε :=
-        lt_of_le_of_lt (le_abs_self _) (by simpa using h4)
+        lt_of_le_of_lt (le_abs_self _) h4
       linarith
     rcases le_total m n with hmn | hnm
     · rw [wordSeriesNorm_sub_comm]
@@ -189,7 +197,7 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
   obtain ⟨fstar, hfstar_s, hfstar_lim⟩ := wordSeries_complete hR u (fun n => (hu_ball n).1) hcauchy
   have hfstar_rho : wordSeriesNorm R fstar ≤ ρ := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     set δ := wordSeriesNorm R fstar - ρ
     have hδ : 0 < δ := sub_pos.mpr hlt
     rcases hfstar_lim (δ / 2) (half_pos hδ) with ⟨N, hN⟩
@@ -208,10 +216,13 @@ theorem wordSeries_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (hρ : 
     have hε : 0 < ε := by positivity
     rcases hfstar_lim ε hε with ⟨N, hN⟩
     have htri := wordSeriesNorm_sub_triangle hR.le hFf_s (hu_ball (N + 1)).1 hfstar_s
+    have huN : u (N + 1) = F (u N) := rfl
+    rw [huN] at htri
     have hc1 := hcontr fstar (u N) hfstar_s hfstar_rho (hu_ball N).1 (hu_ball N).2
     rw [wordSeriesNorm_sub_comm R fstar (u N)] at hc1
     have hN0 := hN N le_rfl
     have hN1 := hN (N + 1) (Nat.le_succ N)
+    rw [huN] at hN1
     have hq_le : q * wordSeriesNorm R (fun w => u N w - fstar w) ≤ ε := by
       nlinarith
     linarith
@@ -325,10 +336,16 @@ theorem wordSeries_neumann_right_inverse {R : ℝ} (hR : 0 < R) {a b : Word3 →
     have hlin : wordConv (fun u => wordOne u - a u) c w =
         wordConv (fun u => wordOne u - a u) (wordConv b (fun u => wordOne u - a u)) w -
         wordConv (fun u => wordOne u - a u) wordOne w := by
-      unfold wordConv c
+      change ∑ i ∈ Finset.range (w.length + 1), (wordOne (w.take i) - a (w.take i)) *
+            (wordConv b (fun u => wordOne u - a u) (w.drop i) - wordOne (w.drop i)) =
+          ∑ i ∈ Finset.range (w.length + 1), (wordOne (w.take i) - a (w.take i)) *
+            wordConv b (fun u => wordOne u - a u) (w.drop i) -
+          ∑ i ∈ Finset.range (w.length + 1), (wordOne (w.take i) - a (w.take i)) *
+            wordOne (w.drop i)
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
     rw [hlin, ← wordConv_assoc, hleft, wordConv_one_left, wordConv_one_right, sub_self]
+    rfl
   have hceq : c = wordConv a c := by
     funext w
     have hw := congrFun hzero w
@@ -441,10 +458,13 @@ theorem wordSeries_riccati_lipschitz {R ρ : ℝ} (hR : 0 < R) {h₁ h₂ c₂ x
     rw [heq₁ w, heq₂ w]
     have hconv : wordConv c₂ (wordConv x₁ x₁) w - wordConv c₂ (wordConv x₂ x₂) w =
         wordConv c₂ (fun u => wordConv x₁ x₁ u - wordConv x₂ x₂ u) w := by
-      unfold wordConv
+      change ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv x₁ x₁ (w.drop i) -
+          ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv x₂ x₂ (w.drop i) =
+        ∑ i ∈ Finset.range (w.length + 1),
+          c₂ (w.take i) * (wordConv x₁ x₁ (w.drop i) - wordConv x₂ x₂ (w.drop i))
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
-    linarith
+    linear_combination hconv
   have hadd : wordSeriesNorm R (fun w => x₁ w - x₂ w) ≤
       wordSeriesNorm R (fun w => h₁ w - h₂ w) +
         wordSeriesNorm R (wordConv c₂ (fun u => wordConv x₁ x₁ u - wordConv x₂ x₂ u)) := by
@@ -518,6 +538,9 @@ theorem wordSeries_cubic_exists_unique {R : ℝ} (hR : 0 < R) {h c₂ c₃ : Wor
     have hsum_le : C₂ * (ρ * ρ) + C₃ * (ρ * (ρ * ρ)) ≤ H := by
       have h1 : C₂ * (ρ * ρ) + C₃ * (ρ * (ρ * ρ)) = (4 * H * C₂ + 8 * H ^ 2 * C₃) * H := by
         dsimp only [ρ]; ring
+      have hcoeff : 4 * H * C₂ + 8 * H ^ 2 * C₃ ≤ 1 := by
+        have hq_def : q = 4 * H * C₂ + 12 * H ^ 2 * C₃ := rfl
+        nlinarith [sq_nonneg H]
       rw [h1]
       nlinarith
     dsimp only [ρ] at hsum_le ⊢
@@ -536,18 +559,22 @@ theorem wordSeries_cubic_exists_unique {R : ℝ} (hR : 0 < R) {h c₂ c₃ : Wor
         fun w => wordConv c₂ (fun u => wordConv f f u - wordConv g g u) w +
           wordConv c₃ (fun u => wordConv f (wordConv f f) u - wordConv g (wordConv g g) u) w := by
       funext w
-      simp only [F, wordConv]
-      have h2 : ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv f f (w.drop i) -
-          ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv g g (w.drop i) =
+      dsimp only [F]
+      have h2 : wordConv c₂ (wordConv f f) w - wordConv c₂ (wordConv g g) w =
+          wordConv c₂ (fun u => wordConv f f u - wordConv g g u) w := by
+        change ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv f f (w.drop i) -
+            ∑ i ∈ Finset.range (w.length + 1), c₂ (w.take i) * wordConv g g (w.drop i) =
           ∑ i ∈ Finset.range (w.length + 1),
-            c₂ (w.take i) * (wordConv f f (w.drop i) - wordConv g g (w.drop i)) := by
+            c₂ (w.take i) * (wordConv f f (w.drop i) - wordConv g g (w.drop i))
         rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun i _ => by ring
-      have h3 : ∑ i ∈ Finset.range (w.length + 1), c₃ (w.take i) * wordConv f (wordConv f f) (w.drop i) -
-          ∑ i ∈ Finset.range (w.length + 1), c₃ (w.take i) * wordConv g (wordConv g g) (w.drop i) =
+      have h3 : wordConv c₃ (wordConv f (wordConv f f)) w - wordConv c₃ (wordConv g (wordConv g g)) w =
+          wordConv c₃ (fun u => wordConv f (wordConv f f) u - wordConv g (wordConv g g) u) w := by
+        change ∑ i ∈ Finset.range (w.length + 1), c₃ (w.take i) * wordConv f (wordConv f f) (w.drop i) -
+            ∑ i ∈ Finset.range (w.length + 1), c₃ (w.take i) * wordConv g (wordConv g g) (w.drop i) =
           ∑ i ∈ Finset.range (w.length + 1),
-            c₃ (w.take i) * (wordConv f (wordConv f f) (w.drop i) - wordConv g (wordConv g g) (w.drop i)) := by
+            c₃ (w.take i) * (wordConv f (wordConv f f) (w.drop i) - wordConv g (wordConv g g) (w.drop i))
         rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun i _ => by ring
-      linarith
+      linear_combination h2 + h3
     have hadd : wordSeriesNorm R (fun w => F f w - F g w) ≤
         wordSeriesNorm R (wordConv c₂ (fun u => wordConv f f u - wordConv g g u)) +
         wordSeriesNorm R (wordConv c₃ (fun u => wordConv f (wordConv f f) u - wordConv g (wordConv g g) u)) := by
@@ -565,8 +592,13 @@ theorem wordSeries_cubic_exists_unique {R : ℝ} (hR : 0 < R) {h c₂ c₃ : Wor
       nlinarith
     have hd3_le : wordSeriesNorm R (fun w => wordConv f (wordConv f f) w - wordConv g (wordConv g g) w) ≤
         3 * ρ ^ 2 * wordSeriesNorm R (fun w => f w - g w) := by
-      have hgn_nn := wordSeriesNorm_nonneg hR.le g
-      nlinarith
+      have hterm1 : wordSeriesNorm R (fun w => f w - g w) * wordSeriesNorm R (wordConv f f) ≤
+          wordSeriesNorm R (fun w => f w - g w) * ρ ^ 2 :=
+        mul_le_mul_of_nonneg_left hff_le hdx_nn
+      have hterm2 : wordSeriesNorm R g * wordSeriesNorm R (fun w => wordConv f f w - wordConv g g w) ≤
+          ρ * (2 * ρ * wordSeriesNorm R (fun w => f w - g w)) :=
+        mul_le_mul hgn hd2_le (wordSeriesNorm_nonneg hR.le _) hρ
+      linarith
     have hc2_le := le_trans (wordSeriesNorm_conv_le hR.le hc₂ hd2)
       (mul_le_mul_of_nonneg_left hd2_le hC₂)
     have hc3_le := le_trans (wordSeriesNorm_conv_le hR.le hc₃ hd3)
@@ -579,8 +611,8 @@ theorem wordSeries_cubic_exists_unique {R : ℝ} (hR : 0 < R) {h c₂ c₃ : Wor
 
 /-- Concrete matrix evaluation of the unit word series `wordOne` equals the identity matrix `1`. -/
 theorem wordSeries_eval_wordOne {n : Type*} [Fintype n] [DecidableEq n]
-    (U : Fin 3 → Matrix n n ℂ) :
-    (∑' w : Word3, wordOne w • evalWord U w) = (1 : Matrix n n ℂ) := by
+    (U : Fin 3 → Matrix n n ℂ) (i j : n) :
+    (∑' w : Word3, (wordOne w • evalWord U w) i j) = (1 : Matrix n n ℂ) i j := by
   rw [tsum_eq_single ([] : Word3)]
   · simp [wordOne, evalWord]
   · intro w hw
@@ -676,7 +708,9 @@ private lemma frobNorm_pow_le {n : Type*} [Fintype n] [DecidableEq n]
       simp [C]
   | succ d ih =>
       rw [pow_succ, pow_succ]
-      have h1 := WordConvolution.frobNorm_mul_le (Z ^ d) Z
+      have h1 : FreeWordAlgebra.frobNorm (Z ^ d * Z) ≤
+          FreeWordAlgebra.frobNorm (Z ^ d) * FreeWordAlgebra.frobNorm Z :=
+        WordConvolution.frobNorm_mul_le (Z ^ d) Z
       have hZ : FreeWordAlgebra.frobNorm Z ≤ M := le_max_right _ _
       have h2 := mul_le_mul ih hZ (FreeWordAlgebra.frobNorm_nonneg Z)
         (mul_nonneg hC (pow_nonneg hM d))
@@ -709,10 +743,7 @@ theorem matExp_zero {n : Type*} [Fintype n] [DecidableEq n] (Z : Matrix n n ℂ)
   rw [tsum_eq_single 0]
   · simp
   · intro k hk
-    have h0 : ((0 : ℝ) : ℂ) ^ k = 0 := by
-      rw [Complex.ofReal_zero]
-      exact zero_pow hk
-    simp [h0]
+    simp [hk]
 
 /-- Adjoint compatibility of the matrix exponential: `(matExp Z t)ᴴ = matExp (Zᴴ) t`. -/
 theorem matExp_conjTranspose {n : Type*} [Fintype n] [DecidableEq n]
@@ -720,11 +751,9 @@ theorem matExp_conjTranspose {n : Type*} [Fintype n] [DecidableEq n]
     (matExp Z t)ᴴ = matExp (Zᴴ) t := by
   ext i j
   simp only [Matrix.conjTranspose_apply, matExp, Matrix.of_apply]
-  have hs : Summable (fun k : ℕ => ((t : ℂ) ^ k / (k.factorial : ℂ)) * (Z ^ k) j i) :=
-    (matExp_term_summable Z t j i).of_norm
   rw [show star (∑' k : ℕ, ((t : ℂ) ^ k / (k.factorial : ℂ)) * (Z ^ k) j i) =
       Complex.conjCLE (∑' k : ℕ, ((t : ℂ) ^ k / (k.factorial : ℂ)) * (Z ^ k) j i) from rfl]
-  rw [Complex.conjCLE.map_tsum hs]
+  rw [Complex.conjCLE.map_tsum]
   congr 1
   funext k
   have hpow : (Zᴴ ^ k) i j = star ((Z ^ k) j i) := by
@@ -751,7 +780,7 @@ private lemma complex_exp_antidiagonal (s t : ℝ) (m : ℕ) :
   have hmkf : ((m - k).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (m - k))
   have hmf : (m.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero m)
   field_simp [hkf, hmkf, hmf]
-  linear_combination (s : ℂ) ^ k * (t : ℂ) ^ (m - k) * hchoose
+  linear_combination -((s : ℂ) ^ k * (t : ℂ) ^ (m - k) * hchoose)
 
 /-- One-parameter group homomorphism of the matrix exponential:
 `matExp Z (s + t) = matExp Z s * matExp Z t`. -/
@@ -771,9 +800,66 @@ theorem matExp_add {n : Type*} [Fintype n] [DecidableEq n]
   simp_rw [hprod]
   have hsumm_r : ∀ r : n, Summable (fun m : ℕ => ∑ p ∈ Finset.antidiagonal m,
       (((s : ℂ) ^ p.1 / (p.1.factorial : ℂ)) * (Z ^ p.1) i r) *
-        (((t : ℂ) ^ p.2 / (p.2.factorial : ℂ)) * (Z ^ p.2) r j)) := fun r =>
-    summable_sum_antidiagonal_of_summable_norm
-      (matExp_term_summable Z s i r) (matExp_term_summable Z t r j)
+        (((t : ℂ) ^ p.2 / (p.2.factorial : ℂ)) * (Z ^ p.2) r j)) := by
+    intro r
+    set C := max 1 (FreeWordAlgebra.frobNorm (1 : Matrix n n ℂ))
+    set M := max 1 (FreeWordAlgebra.frobNorm Z)
+    have hC : 0 ≤ C := le_trans zero_le_one (le_max_left _ _)
+    have hM : 0 ≤ M := le_trans zero_le_one (le_max_left _ _)
+    have hmaj : Summable (fun m : ℕ => C ^ 2 * ((((|s| + |t|) * M) ^ m) / (m.factorial : ℝ))) :=
+      (Real.summable_pow_div_factorial ((|s| + |t|) * M)).mul_left (C ^ 2)
+    refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => ?_) hmaj)
+    refine le_trans (norm_sum_le _ _) ?_
+    have hanti : ∑ p ∈ Finset.antidiagonal m,
+        ((|s| * M) ^ p.1 / (p.1.factorial : ℝ)) * ((|t| * M) ^ p.2 / (p.2.factorial : ℝ)) =
+        ((|s| * M + |t| * M) ^ m / (m.factorial : ℝ)) := by
+      rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b =>
+        ((|s| * M) ^ a / (a.factorial : ℝ)) * ((|t| * M) ^ b / (b.factorial : ℝ)))]
+      rw [add_pow, Finset.sum_div]
+      refine Finset.sum_congr rfl fun k hk => ?_
+      have hkm : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+      have hchoose : (m.choose k : ℝ) * (k.factorial : ℝ) * ((m - k).factorial : ℝ) =
+          (m.factorial : ℝ) := by
+        exact_mod_cast Nat.choose_mul_factorial_mul_factorial hkm
+      have hkf : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+      have hmkf : ((m - k).factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (m - k))
+      have hmf : (m.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero m)
+      field_simp [hkf, hmkf, hmf]
+      linear_combination -((|s| * M) ^ k * (|t| * M) ^ (m - k) * hchoose)
+    have hterm_le : ∀ p ∈ Finset.antidiagonal m,
+        ‖(((s : ℂ) ^ p.1 / (p.1.factorial : ℂ)) * (Z ^ p.1) i r) *
+          (((t : ℂ) ^ p.2 / (p.2.factorial : ℂ)) * (Z ^ p.2) r j)‖ ≤
+        C ^ 2 * (((|s| * M) ^ p.1 / (p.1.factorial : ℝ)) * ((|t| * M) ^ p.2 / (p.2.factorial : ℝ))) := by
+      intro p _
+      rw [norm_mul, norm_mul, norm_mul, norm_div, norm_div, norm_pow, norm_pow,
+        Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+        Complex.norm_natCast, Complex.norm_natCast]
+      have h1 := le_trans (norm_entry_le_frobNorm (Z ^ p.1) i r) (frobNorm_pow_le Z p.1)
+      have h2 := le_trans (norm_entry_le_frobNorm (Z ^ p.2) r j) (frobNorm_pow_le Z p.2)
+      have h1m := mul_le_mul_of_nonneg_left h1
+        (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg _))
+      have h2m := mul_le_mul_of_nonneg_left h2
+        (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg _))
+      have hprod_le := mul_le_mul h1m h2m
+        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg t) p.2) (Nat.cast_nonneg _)) (norm_nonneg _))
+        (mul_nonneg (div_nonneg (pow_nonneg (abs_nonneg s) p.1) (Nat.cast_nonneg _))
+          (mul_nonneg hC (pow_nonneg hM p.1)))
+      have halg : (|s| ^ p.1 / (p.1.factorial : ℝ) * (C * M ^ p.1)) *
+          (|t| ^ p.2 / (p.2.factorial : ℝ) * (C * M ^ p.2)) =
+          C ^ 2 * (((|s| * M) ^ p.1 / (p.1.factorial : ℝ)) * ((|t| * M) ^ p.2 / (p.2.factorial : ℝ))) := by
+        rw [mul_pow, mul_pow]; ring
+      linarith
+    calc
+      ∑ p ∈ Finset.antidiagonal m,
+          ‖(((s : ℂ) ^ p.1 / (p.1.factorial : ℂ)) * (Z ^ p.1) i r) *
+            (((t : ℂ) ^ p.2 / (p.2.factorial : ℂ)) * (Z ^ p.2) r j)‖
+          ≤ ∑ p ∈ Finset.antidiagonal m,
+              C ^ 2 * (((|s| * M) ^ p.1 / (p.1.factorial : ℝ)) * ((|t| * M) ^ p.2 / (p.2.factorial : ℝ))) :=
+            Finset.sum_le_sum hterm_le
+      _ = C ^ 2 * (((|s| * M + |t| * M) ^ m) / (m.factorial : ℝ)) := by
+            rw [← Finset.mul_sum, hanti]
+      _ = C ^ 2 * ((((|s| + |t|) * M) ^ m) / (m.factorial : ℝ)) := by
+            rw [add_mul]
   rw [← Summable.tsum_finsetSum (fun r _ => hsumm_r r)]
   congr 1
   funext m
@@ -810,8 +896,11 @@ theorem matExp_unitary {n : Type*} [Fintype n] [DecidableEq n]
     simp only [matExp, Matrix.of_apply]
     congr 1
     funext k
-    rw [neg_pow, neg_pow, Complex.ofReal_neg, neg_pow]
-    simp only [Matrix.smul_apply, smul_eq_mul, neg_mul, mul_neg]
+    have hpow_neg : ((-Z) ^ k) i j = (-1 : ℂ) ^ k * (Z ^ k) i j := by
+      have h1 : (-Z) ^ k = ((-1 : ℂ) ^ k) • (Z ^ k) := by
+        rw [show -Z = (-1 : ℂ) • Z by simp, smul_pow]
+      rw [h1, Matrix.smul_apply, smul_eq_mul]
+    rw [hpow_neg, Complex.ofReal_neg, neg_pow]
     ring
   have hadj : (matExp Z t)ᴴ = matExp Z (-t) := by
     rw [matExp_conjTranspose, hZ, hneg]
@@ -885,8 +974,8 @@ private lemma matExp_hasDerivAt_zero {n : Type*} [Fintype n] [DecidableEq n]
     have hmaj : Summable (fun k : ℕ => (|h| ^ 2 * (C * M ^ 2)) * (M ^ k / (k.factorial : ℝ))) :=
       (Real.summable_pow_div_factorial M).mul_left _
     have hle2 := hnorm_s.tsum_le_tsum hterm_le hmaj
-    rw [tsum_mul_left] at hle2
-    exact le_trans hle1 (by simpa [K₀] using hle2)
+    rw [tsum_mul_left, mul_assoc] at hle2
+    exact le_trans hle1 hle2
   rw [hasDerivAt_iff_tendsto_slope_zero]
   have hzero : matExp Z 0 i j = (1 : Matrix n n ℂ) i j := by rw [matExp_zero]
   simp_rw [hzero]
@@ -896,7 +985,7 @@ private lemma matExp_hasDerivAt_zero {n : Type*} [Fintype n] [DecidableEq n]
   have hB : 0 ≤ B := by positivity
   set δ := min 1 (ε / (B + 1))
   have hδ : 0 < δ := lt_min zero_lt_one (div_pos hε (by linarith))
-  filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hδ, self_mem_nhdsWithin] with h hh hne
+  filter_upwards [nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℝ) hδ), self_mem_nhdsWithin] with h hh hne
   have hh_lt : |h| < δ := by simpa [Metric.mem_ball, Real.dist_eq] using hh
   have hh_le1 : |h| ≤ 1 := le_trans hh_lt.le (min_le_left _ _)
   have hh_ne : h ≠ 0 := hne
@@ -935,9 +1024,10 @@ theorem matExp_hasDerivAt {n : Type*} [Fintype n] [DecidableEq n]
         (Z i r * matExp Z s r j) s := by
     intro r
     have hsub : HasDerivAt (fun t : ℝ => t - s) 1 s := (hasDerivAt_id s).sub_const s
+    have h0' : HasDerivAt (fun t : ℝ => matExp Z t i r) (Z i r) (s - s) := by
+      simpa [sub_self] using matExp_hasDerivAt_zero Z i r
     have h0 : HasDerivAt (fun t : ℝ => matExp Z (t - s) i r) (Z i r) s := by
-      have hc := (matExp_hasDerivAt_zero Z i r).comp s (by simpa using hsub)
-      simpa [sub_self] using hc
+      simpa using h0'.comp s hsub
     exact h0.mul_const (matExp Z s r j)
   simpa [Matrix.mul_apply] using HasDerivAt.fun_sum fun r _ => hterm r
 
@@ -973,8 +1063,10 @@ theorem concrete_matExp_geodesic_taylor {n : Type*} [Fintype n] [DecidableEq n]
       change ((Z * matExp Z s) * U₀) i j = (Z * (matExp Z s * U₀)) i j
       rw [Matrix.mul_assoc]
     rwa [hval] at h1
-  simpa [hK0] using
-    WordConvolution.conjugation_geodesic_taylor_bound (K := K) (A := A) (B := B) (Z := Z) t hZ hU hKderiv
+  have hres := WordConvolution.conjugation_geodesic_taylor_bound
+    (K := K) (A := A) (B := B) (Z := Z) t hZ hU hKderiv
+  rw [hK0] at hres
+  exact hres
 
 /-- Concrete deformed global lower bound along the actual matrix exponential geodesic
 `K(t) = matExp Z t * U₀`: instantiates `global_lower_bound_from_geodesic_taylor` with the
@@ -990,6 +1082,7 @@ theorem concrete_deformed_geodesic_coercivity {n : Type*} [Fintype n] [Decidable
       ((A * (K t * B * (K t)ᴴ)).trace).re := by
   intro K
   have htay := concrete_matExp_geodesic_taylor (A := A) (B := B) (Z := Z) (U₀ := U₀) t hZ hU₀1 hU₀2
+  dsimp only at htay
   rw [hgrad, mul_zero, sub_zero] at htay
   have hlow := (abs_le.mp htay).1
   linarith
@@ -1016,7 +1109,7 @@ private lemma uhfTower_stepFactor_pos (T : UHFTower) (j : ℕ) : 0 < T.stepFacto
   have h := uhfTower_mul_stepFactor T j
   have hpos := T.d_pos (j + 1)
   by_contra h0
-  push_neg at h0
+  push Not at h0
   have hz : T.stepFactor j = 0 := Nat.eq_zero_of_le_zero h0
   rw [hz, mul_zero] at h
   omega
@@ -1032,10 +1125,9 @@ def uhfOne (T : UHFTower) (k : ℕ) : UHFElement T :=
 
 /-- One-step connecting `*-`embedding `M_{d_k}(ℂ) ↪ M_{d_{k+1}}(ℂ)` via `blockEmbed`. -/
 def uhfEmbedOneStep {T : UHFTower} (x : UHFElement T) : UHFElement T :=
-  ⟨x.stage + 1,
-    Matrix.reindex (finCongr (uhfTower_mul_stepFactor T x.stage))
-      (finCongr (uhfTower_mul_stepFactor T x.stage))
-      (blockEmbed (k := T.stepFactor x.stage) x.mat)⟩
+  let e : Fin (T.d x.stage) × Fin (T.stepFactor x.stage) ≃ Fin (T.d (x.stage + 1)) :=
+    finProdFinEquiv.trans (finCongr (uhfTower_mul_stepFactor T x.stage))
+  ⟨x.stage + 1, Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat)⟩
 
 /-- The canonical normalized tracial state `τ_UHF` on the inductive-limit UHF `*-`algebra. -/
 noncomputable def uhfTrace {T : UHFTower} (x : UHFElement T) : ℂ :=
@@ -1046,18 +1138,20 @@ noncomputable def uhfTrace {T : UHFTower} (x : UHFElement T) : ℂ :=
 theorem uhfTrace_embedOneStep {T : UHFTower} (x : UHFElement T) :
     uhfTrace (uhfEmbedOneStep x) = uhfTrace x := by
   unfold uhfTrace uhfEmbedOneStep normTrace
+  let e : Fin (T.d x.stage) × Fin (T.stepFactor x.stage) ≃ Fin (T.d (x.stage + 1)) :=
+    finProdFinEquiv.trans (finCongr (uhfTower_mul_stepFactor T x.stage))
   have hcard : Fintype.card (Fin (T.d (x.stage + 1))) =
-      Fintype.card (Fin (T.d x.stage * T.stepFactor x.stage)) := by
-    simp [uhfTower_mul_stepFactor T x.stage]
-  have htr : Matrix.trace
-      (Matrix.reindex (finCongr (uhfTower_mul_stepFactor T x.stage))
-        (finCongr (uhfTower_mul_stepFactor T x.stage))
-        (blockEmbed (k := T.stepFactor x.stage) x.mat)) =
-      Matrix.trace (blockEmbed (k := T.stepFactor x.stage) x.mat) := by
+      Fintype.card (Fin (T.d x.stage) × Fin (T.stepFactor x.stage)) := by
+    simp [Fintype.card_prod, uhfTower_mul_stepFactor T x.stage]
+  have htr : Matrix.trace (Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat)) =
+      Matrix.trace (blockEmbed (T.stepFactor x.stage) x.mat) := by
     simp only [Matrix.trace, Matrix.diag, Matrix.reindex_apply, Matrix.submatrix_apply]
-    exact Fintype.sum_equiv (finCongr (uhfTower_mul_stepFactor T x.stage)).symm _ _ fun _ => rfl
+    exact Fintype.sum_equiv e.symm _ _ fun _ => rfl
+  change ((Fintype.card (Fin (T.d (x.stage + 1))) : ℂ)⁻¹) *
+      Matrix.trace (Matrix.reindex e e (blockEmbed (T.stepFactor x.stage) x.mat)) =
+    ((Fintype.card (Fin (T.d x.stage)) : ℂ)⁻¹) * Matrix.trace x.mat
   rw [htr, hcard]
-  exact blockEmbed_normTrace (T.d_pos x.stage) (uhfTower_stepFactor_pos T x.stage) x.mat
+  exact blockEmbed_normTrace (uhfTower_stepFactor_pos T x.stage) x.mat
 
 /-- Normalization of the UHF tracial state: `τ_UHF(1) = 1`. -/
 theorem uhfTrace_one (T : UHFTower) (k : ℕ) :
@@ -1081,7 +1175,7 @@ theorem uhfTrace_star_mul_nonneg {n : Type*} [Fintype n] (A : Matrix n n ℂ) :
       (Fintype.card n : ℝ)⁻¹ * ((Aᴴ * A).trace).re by
         rw [show ((Fintype.card n : ℂ)⁻¹) = (((Fintype.card n : ℝ)⁻¹ : ℝ) : ℂ) by push_cast; rfl,
           Complex.re_ofReal_mul]]
-  rw [← frobNormSq_eq_re_trace]
+  rw [frobNormSq_eq_re_trace]
   exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (frobNormSq_nonneg A)
 
 /-- Strict faithfulness of the UHF tracial state on every finite stage `M_m(ℂ)` (`m > 0`):
@@ -1092,19 +1186,15 @@ theorem uhfTrace_faithful {m : ℕ} (hm : 0 < m) (A : Matrix (Fin m) (Fin m) ℂ
   rw [Fintype.card_fin]
   have hre : (((m : ℂ)⁻¹) * (Aᴴ * A).trace).re = (m : ℝ)⁻¹ * frobNormSq A := by
     rw [show ((m : ℂ)⁻¹) = (((m : ℝ)⁻¹ : ℝ) : ℂ) by push_cast; rfl,
-      Complex.re_ofReal_mul, ← frobNormSq_eq_re_trace]
+      Complex.re_ofReal_mul, frobNormSq_eq_re_trace]
   rw [hre]
   have hm_ne : (m : ℝ)⁻¹ ≠ 0 := inv_ne_zero (Nat.cast_ne_zero.mpr hm.ne')
-  rw [mul_eq_zero, or_iff_right_iff_imp]
-  constructor
-  · intro h
-    have hf0 : frobNormSq A = 0 := by
-      by_contra hne
-      exact hm_ne (h hne)
-    exact (frobNormSq_eq_zero_iff A).mp hf0
-  · intro hA _
-    have hf0 : frobNormSq A = 0 := (frobNormSq_eq_zero_iff A).mpr hA
-    exact absurd hf0 (by assumption)
+  rw [mul_eq_zero, or_iff_right hm_ne]
+  exact frobNormSq_eq_zero_iff A
+
+/-- Normalized squared Frobenius (GNS `L²(τ)`) norm `‖A‖_{2,τ}² = (1 / |n|) ‖A‖_F²`. -/
+noncomputable def normFrobNormSq {n : Type*} [Fintype n] (A : Matrix n n ℂ) : ℝ :=
+  ((Fintype.card n : ℝ)⁻¹) * frobNormSq A
 
 /-- GNS Hilbert-space Cauchy–Schwarz inequality for the normalized UHF trace:
 `|Re τ(Aᴴ B)|² ≤ ‖A‖_{2,τ}² ‖B‖_{2,τ}²` (Section 6). -/
@@ -1162,10 +1252,20 @@ theorem uhf_inductive_limit_attainment_theorem {r m0 : ℕ} (hm0 : 0 < m0)
     rcases hproj i with ⟨p, hp_idem, hp_tr⟩
     refine ⟨p.stage,
       Matrix.reindex (finCongr (hd_eq p.stage)) (finCongr (hd_eq p.stage)) p.mat, ?_, ?_⟩
-    · rw [← Matrix.reindex_mul, hp_idem]
+    · ext a b
+      simp only [Matrix.mul_apply, Matrix.reindex_apply, Matrix.submatrix_apply]
+      have hmul := Fintype.sum_equiv (finCongr (hd_eq p.stage)).symm
+        (fun x => p.mat ((finCongr (hd_eq p.stage)).symm a) ((finCongr (hd_eq p.stage)).symm x) *
+          p.mat ((finCongr (hd_eq p.stage)).symm x) ((finCongr (hd_eq p.stage)).symm b))
+        (fun y => p.mat ((finCongr (hd_eq p.stage)).symm a) y *
+          p.mat y ((finCongr (hd_eq p.stage)).symm b))
+        (fun _ => rfl)
+      rw [hmul]
+      change (p.mat * p.mat) ((finCongr (hd_eq p.stage)).symm a) ((finCongr (hd_eq p.stage)).symm b) = _
+      rw [hp_idem]
     · have hnt : normTrace (Matrix.reindex (finCongr (hd_eq p.stage))
           (finCongr (hd_eq p.stage)) p.mat) = uhfTrace p := by
-        unfold normTrace uhfTrace
+        unfold uhfTrace normTrace
         have hcard : Fintype.card (Fin (m0 * h p.stage)) = Fintype.card (Fin (T.d p.stage)) := by
           simp [hd_eq p.stage]
         have htr : Matrix.trace (Matrix.reindex (finCongr (hd_eq p.stage))

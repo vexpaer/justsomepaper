@@ -9,6 +9,7 @@ import TraceEstimatesAndPinching
 import AnalyticBoundsAndRigidity
 import FreeWordBanachAlgebra
 import BanachContractionAndGlobalDeformation
+import WordConvolutionBanachAlgebra
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -164,3 +165,26 @@ import BanachContractionAndGlobalDeformation
 #print axioms NormalOrbitMonoids.BanachGlobal.proj_intertwiner_star_mul
 #print axioms NormalOrbitMonoids.BanachGlobal.proj_trace_eq_of_unitary_intertwiner
 #print axioms NormalOrbitMonoids.BanachGlobal.cauchySeq_of_lower_lipschitz
+
+#print axioms NormalOrbitMonoids.WordConvolution.wordOne_isWordSeries
+#print axioms NormalOrbitMonoids.WordConvolution.wordSeriesNorm_one
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_one_left
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_one_right
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_assoc
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_adjoint
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_isWordSeries
+#print axioms NormalOrbitMonoids.WordConvolution.wordSeriesNorm_conv_le
+#print axioms NormalOrbitMonoids.WordConvolution.wordSeries_coeff_le
+#print axioms NormalOrbitMonoids.WordConvolution.wordSeriesNorm_eq_zero_iff
+#print axioms NormalOrbitMonoids.WordConvolution.wordSeries_complete
+#print axioms NormalOrbitMonoids.WordConvolution.wordConv_sub_norm_le
+#print axioms NormalOrbitMonoids.WordConvolution.frobNorm_mul_le
+#print axioms NormalOrbitMonoids.WordConvolution.abs_re_trace_mul_le_frobNorm
+#print axioms NormalOrbitMonoids.WordConvolution.conjugation_geodesic_first_deriv
+#print axioms NormalOrbitMonoids.WordConvolution.conjugation_geodesic_second_deriv
+#print axioms NormalOrbitMonoids.WordConvolution.conjugation_geodesic_second_deriv_bound
+#print axioms NormalOrbitMonoids.WordConvolution.conjugation_geodesic_taylor_bound
+#print axioms NormalOrbitMonoids.WordConvolution.deformed_ref_upper_lipschitz
+#print axioms NormalOrbitMonoids.WordConvolution.deformed_ref_lower_lipschitz
+#print axioms NormalOrbitMonoids.WordConvolution.deformed_ref_cauchy_transfer
+#print axioms NormalOrbitMonoids.WordConvolution.retraction_contraction_fixed_point

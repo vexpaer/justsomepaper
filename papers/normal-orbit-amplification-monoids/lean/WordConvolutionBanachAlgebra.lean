@@ -153,6 +153,7 @@ theorem wordConv_assoc (f g h : Word3 → ℂ) (w : Word3) :
     | mk i₁ j₁ =>
       cases p₂ with
       | mk i₂ j₂ =>
+        dsimp only at hp₁ hp₂ hEq
         have h1 : j₁ = j₂ := congrArg Sigma.fst hEq
         have h2 : i₁ - j₁ = i₂ - j₂ := by
           have := congrArg Sigma.snd hEq

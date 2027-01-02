@@ -1,16 +1,99 @@
 import OMAStatements.S_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006
+import Mathlib.Tactic
 
--- Credit: @vexpaer
--- Source: https://arxiv.org/abs/2609.13106
--- Candidate reduction: balanced registers suffice by padding with |0>.
--- Not yet compiled or submitted.
+/-! Scoped reduction; the two displayed hypotheses are not established here.
+Source: https://arxiv.org/abs/2609.13106
+Credit: @vexpaer
+-/
 
 namespace OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2
 
 open OMA.S_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006
 open BigOperators
+open scoped ComplexConjugate
 
-/-- Only equal-size registers and computational-basis input are needed. -/
+noncomputable def localMul {n : ℕ} (U A : LocalMatrix n) : LocalMatrix n :=
+  fun i j => ∑ k : Register n, U i k * A k j
+
+theorem localMul_unitary {n : ℕ} {U A : LocalMatrix n}
+    (hU : IsLocalUnitary U) (hA : IsLocalUnitary A) :
+    IsLocalUnitary (localMul U A) := by
+  classical
+  intro j k
+  calc
+    (∑ i : Register n, conj (localMul U A i j) * localMul U A i k) =
+        ∑ i : Register n, ∑ l : Register n, ∑ m : Register n,
+          (conj (U i l) * conj (A l j)) * (U i m * A m k) := by
+      simp only [localMul, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+    _ = ∑ l : Register n, ∑ i : Register n, ∑ m : Register n,
+          (conj (U i l) * conj (A l j)) * (U i m * A m k) :=
+      Finset.sum_comm
+    _ = ∑ l : Register n, ∑ m : Register n, ∑ i : Register n,
+          (conj (U i l) * conj (A l j)) * (U i m * A m k) := by
+      apply Finset.sum_congr rfl
+      intro l _
+      exact Finset.sum_comm
+    _ = ∑ l : Register n, ∑ m : Register n,
+          (conj (A l j) * A m k) *
+            (∑ i : Register n, conj (U i l) * U i m) := by
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro l _
+      apply Finset.sum_congr rfl
+      intro m _
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = ∑ l : Register n, conj (A l j) * A l k := by
+      simp only [hU, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+        if_true]
+    _ = if j = k then 1 else 0 := hA j k
+
+theorem localAction_comp {nA nB : ℕ}
+    (U A : LocalMatrix nA) (V B : LocalMatrix nB) (ψ : State nA nB) :
+    localAction U V (localAction A B ψ) =
+      localAction (localMul U A) (localMul V B) ψ := by
+  classical
+  funext a b
+  calc
+    localAction U V (localAction A B ψ) a b =
+        ∑ c : Register nA, ∑ d : Register nB,
+          ∑ e : Register nA, ∑ f : Register nB,
+            U a c * V b d * (A c e * B d f * ψ e f) := by
+      simp only [localAction, Finset.mul_sum]
+    _ = ∑ c : Register nA, ∑ e : Register nA, ∑ d : Register nB,
+          ∑ f : Register nB, U a c * V b d * (A c e * B d f * ψ e f) := by
+      apply Finset.sum_congr rfl
+      intro c _
+      exact Finset.sum_comm
+    _ = ∑ e : Register nA, ∑ c : Register nA, ∑ d : Register nB,
+          ∑ f : Register nB, U a c * V b d * (A c e * B d f * ψ e f) :=
+      Finset.sum_comm
+    _ = ∑ e : Register nA, ∑ c : Register nA, ∑ f : Register nB,
+          ∑ d : Register nB, U a c * V b d * (A c e * B d f * ψ e f) := by
+      apply Finset.sum_congr rfl
+      intro e _
+      apply Finset.sum_congr rfl
+      intro c _
+      exact Finset.sum_comm
+    _ = ∑ e : Register nA, ∑ f : Register nB, ∑ c : Register nA,
+          ∑ d : Register nB, U a c * V b d * (A c e * B d f * ψ e f) := by
+      apply Finset.sum_congr rfl
+      intro e _
+      exact Finset.sum_comm
+    _ = localAction (localMul U A) (localMul V B) ψ a b := by
+      simp only [localAction, localMul, Finset.sum_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro e _
+      apply Finset.sum_congr rfl
+      intro f _
+      apply Finset.sum_congr rfl
+      intro c _
+      apply Finset.sum_congr rfl
+      intro d _
+      ring
+
+/-- Equal dimensions and only a single local action. -/
 def H1 : Prop :=
   ∀ (n r : ℕ), 1 ≤ n → 0 < r → r ≤ 2 ^ n →
     ∀ (μ : Fin r → ℝ), (∀ i, 0 < μ i) → Antitone μ →
@@ -19,25 +102,21 @@ def H1 : Prop :=
     stabilizerEntropy (cbState (nA := n) (nB := n) μ) ≤
       stabilizerEntropy (localAction W Z (cbState μ))
 
-/-- Padding with local zero ancillas preserves both entropies and combines
-the two successive local actions. This transport identity is independent of
-optimality and even of normalization of the Schmidt coefficients. -/
+/-- Purely the zero-ancilla padding identity (no optimality assumption). -/
 def H2 : Prop :=
   ∀ (nA nB r : ℕ), 1 ≤ nA → 1 ≤ nB →
     r ≤ 2 ^ nA → r ≤ 2 ^ nB →
     ∀ (μ : Fin r → ℝ),
-    ∀ (A U : LocalMatrix nA) (B V : LocalMatrix nB),
-    IsLocalUnitary A → IsLocalUnitary B →
+    ∀ (U : LocalMatrix nA) (V : LocalMatrix nB),
     IsLocalUnitary U → IsLocalUnitary V →
     ∃ n : ℕ, 1 ≤ n ∧ r ≤ 2 ^ n ∧
       ∃ W Z : LocalMatrix n,
       IsLocalUnitary W ∧ IsLocalUnitary Z ∧
       stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
         stabilizerEntropy (cbState (nA := n) (nB := n) μ) ∧
-      stabilizerEntropy (localAction U V (localAction A B
-        (cbState (nA := nA) (nB := nB) μ))) =
-        stabilizerEntropy (localAction W Z
-          (cbState (nA := n) (nB := n) μ))
+      stabilizerEntropy (localAction U V
+        (cbState (nA := nA) (nB := nB) μ)) =
+        stabilizerEntropy (localAction W Z (cbState μ))
 
 theorem main : H1 → H2 →
     type_of% @OMA.S_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006.main := by
@@ -45,9 +124,10 @@ theorem main : H1 → H2 →
   dsimp only [H1, H2] at h1 h2
   intro nA nB r hnA hnB hr hrA hrB μ hμpos hμanti hμnorm ψ _hψunit
     A B hA hB hψ U V hU hV
-  rcases h2 nA nB r hnA hnB hrA hrB μ A U B V hA hB hU hV with
+  rcases h2 nA nB r hnA hnB hrA hrB μ (localMul U A) (localMul V B)
+      (localMul_unitary hU hA) (localMul_unitary hV hB) with
     ⟨n, hn, hrn, W, Z, hW, hZ, hcb, hout⟩
-  rw [hψ, hcb, hout]
+  rw [hψ, localAction_comp, hcb, hout]
   exact h1 n r hn hr hrn μ hμpos hμanti hμnorm W Z hW hZ
 
 end OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2

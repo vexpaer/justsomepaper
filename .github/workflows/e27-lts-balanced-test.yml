@@ -34,14 +34,15 @@ jobs:
           if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit|native_decide)\b' LTSBalancedReduction.lean; then exit 1; fi
           cp LTSBalancedReduction.lean CheckBalancedReduction.lean
           printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.main\n' >> CheckBalancedReduction.lean
+          printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.stabilizerEntropy_zeroPadLeft\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.pauliExpectation_zeroPadLeft\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.sum_liftReg\n' >> CheckBalancedReduction.lean
           lake env lean CheckBalancedReduction.lean | tee audit.txt
           python3 - <<'PY'
           import re
           s = open("audit.txt").read()
           assert "sorryAx" not in s, s
-          m = re.search(r"depends on axioms: \[([^\]]*)\]", s)
-          if m:
-              assert set(m[1].replace(" ", "").replace("\n","").split(",")) <= {"propext","Classical.choice","Quot.sound"}
+          ms = re.findall(r"depends on axioms: \[([^\]]*)\]", s)
+          if ms:
+              assert all(set(m.replace(" ", "").replace("\n","").split(",")) <= {"propext","Classical.choice","Quot.sound"} for m in ms)
           else:
               assert "does not depend on any axioms" in s
           print("PASS: scoped reduction theorem; hypotheses are not proved.")

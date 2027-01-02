@@ -154,7 +154,7 @@ theorem sum_liftReg {n : ℕ} {α : Type*} [AddCommMonoid α]
         simp [liftReg, a.isLt]
       · intro a _ b _ e
         apply Fin.ext
-        exact congrArg Fin.val e
+        simpa [liftReg] using congrArg (fun x : Register (n + 1) => x.val) e
       · intro b hb
         have hb' : b.val < 2 ^ n := by simpa using hb
         exact ⟨⟨b.val, hb'⟩, Finset.mem_univ _, Fin.ext rfl⟩

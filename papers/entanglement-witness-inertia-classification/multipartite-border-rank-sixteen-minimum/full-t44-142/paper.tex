@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\title{Four-jet quotient certificates for the size-142 minimum-incidence-44 case}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the eight-variable size-142 residual with minimum incidence 44 and seven-variable link. A refined four-coordinate partial-jet hierarchy, exact face-vector moments and global compatibility restrict a putative failure to a link with at least eighteen pairs. An independent cubic-quotient hyperplane census proves full four-jet rank for every such link of size 44. This leaves four of the 111 size-142 residual tuples. The universal bound is still $142\le R_{16}\le145$.
+\end{abstract}
+\section{Reduction and stronger necessary conditions}
+Write $I=A\sqcup xB$ where $|I|=142$, $x$ has minimum incidence 44, $|A|=98$, $|B|=44$, and both deletion and link use seven variables. Since a missing pair on seven variables removes its 32 supersets, $A$ contains all pairs. The link contains all singletons. The prior \href{https://github.com/vexpaer/justsomepaper/commit/50c0a3766c134142f4b68a69b30d20c9b82b501c}{size-142 hierarchy} and overlapping four-coordinate marginal compatibility test produce 16,831 surviving three-split profiles.
+
+In the four-coordinate check, the sixteen sections now have just four base variables. Enumerate all 167 nonempty four-cube ideals independently in each of two prime fields, indexing rank curves by size, mandatory skeleton and minimum incidence. The same incidence floors and necessary four-coordinate marginal constraints apply. For each subcube of the distinguished coordinates, maximize the established generic split bound
+\[
+D_k\ge\max_{0\le j\le k}\left(\min(a,D_j^0+k-j)+\min(b,D_{k-j}^1+j)\right)
+\]
+over every possible choice of its root split direction. Different branches may use different orders because these are generic rank lower bounds, not a single fixed specialization. If any compatible refinement has not been certified full, retain it; remove a three-split profile only when no held refinement remains. Iterate to a fixed point, leaving 15,203 profiles.
+
+As in the preceding ledger, choose coordinated incidence types $(|A_i|+|B_i|,|B_i|)$ on the seven directions and require pair profiles compatible with all other types. This leaves 224,054 ordered type multisets. For a possible global face vector $g=(g_0,\ldots,g_7)$ with mandatory skeleton, enumerate each linked face vector $h$ and deletion vector $d_j=g_j-h_{j-1}$, respecting nesting and Kruskal--Katona shadows. Require their possible degree sums in the exact six-variable table (7,828,353 nonempty ideals, 16,412 keys, independently reproduced by nested five-cube folds). Each incidence type fixes its link size and global incidence total. In addition the sum over all seven links of their total incidences is
+\[
+\sum_i\sum_{S\ni i}(|S|-1)=2\sum_j\binom j2g_j.
+\]
+This exact moment condition is tested by a finite bitset sum of the permissible link totals for each candidate face vector, separately for $A$ and $B$. Only 36,491 type multisets survive. Exact four-row degree multisets leave 524.
+
+For every surviving type and candidate pair of global face vectors, form the six incident-pair row domains consistent with all other types, both linked/deleted degree vectors and their allowable sums. The two-ended pair entries must agree. Remove unsupported entries in either direction, enforce the two total pair-incidence moments by exact finite sumsets, and branch exhaustively on a remaining row until singleton domains or contradiction. The original Python global search and independently implemented C++ full row-domain search agree on precisely 79 type/face-vector cases. The C++ search includes total-degree-indexed partial degree multisets; 9,922 row enumerations, 64,764,756 row nodes and 64,487 global nodes. For the number of pair faces of $B$, the counts among those 79 cases are:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule Pairs &18&19&20&21\\\midrule Cases&11&26&30&12\\\bottomrule
+\end{tabular}
+\end{center}
+Thus every held configuration has at least eighteen pairs in $B$. No actual ideal is assumed to exist for a compatible degree profile.
+
+\section{Four-jet dominance from eighteen pairs}
+Use four points in the seven-cube nonzero chart and exact logarithmic derivatives (32 columns). The full quadratic skeleton has 29 rows and rank 26 at the supplied point choices. Keeping all singleton rows and any eighteen pair rows also gives rank 26: all 1,330 choices deleting exactly three pairs pass in each of two different prime fields; a larger pair set contains one of these. Consequently every such retained quadratic set spans the same space as the full quadratic skeleton.
+
+Reduce the 35 cubic rows modulo these quadratic pivots, obtaining a six-dimensional quotient, spanned by the cubic images. If a family has four-jet rank less than 32, its cubic rows must have quotient rank at most five. Extend a basis of those cubic rows to five independent cubic images using the full list (this is possible since the full list spans dimension six). Thus they lie in a hyperplane spanned by a five-element cubic set. Enumerate every independent five-element set, normalize a null vector of its span, and deduplicate. For every such hyperplane include the quadratic skeleton and every cubic row in the hyperplane. Include \emph{all} higher faces whose immediate subfaces are included, ignoring their own row evaluations; this is a conservative upper bound on the size of a downward family whose triples lie in the hyperplane. Every higher face in an actual downward family requires all its triples, so the bound does not assume that the higher residuals belong to the same span.
+
+In each field 321,461 independent five-element sets yield the following exact maximal ideal certificate:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule Prime & Distinct hyperplanes & Row--normal tests & Maximum size\\
+\midrule
+1000003&241,851&30,956,928&38\\
+1000033&241,866&30,958,848&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+Because $|B|=44>38$, the cubic images must span the full quotient; hence $D_4(B)=32$ generically in characteristic zero. The established deletion ledger gives $D_{12}(A)\ge96$ since the minimum incidence in $A$ is at least 22; four opposite values then give 98, and the four full jets plus twelve opposite values give 44 in $B$. The split has full size-142 rank.
+
+\section{Statement and evidence}
+This closes the entire tuple $(44,8,7)$, so 107 of 111 full size-142 tuples are closed. Remaining: $(t,8,7)$ for $t=45,46,47,48$. The universal $142\le R_{16}\le145$ and provisional O/92 remain unchanged, not an exact minimum or a new O result. The archive includes a full regeneration path and a replay of the exact final decisions from the derived profiles. No Lean or external peer review claim. AI assistance was used for exploration, code and drafting.
+\end{document}

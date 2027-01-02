@@ -755,7 +755,7 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
     intro s f L hL
     induction s using Finset.induction_on with
     | empty =>
-        simpa using tendsto_const_nhds (x := (0 : ℝ)) (f := Filter.atTop)
+        simp
     | @insert a s ha ih =>
         have h1 := hL a (Finset.mem_insert_self a s)
         have h2 := ih fun b hb => hL b (Finset.mem_insert_of_mem hb)

@@ -1,0 +1,9 @@
+link size43: D4 >= 29 , D5 >= 36
+C=55 L=43 minC=15 minL=7 D6(C)>=46 (c=15) D5(L)>=37 (c=14) partial-rank>=95 + 4 values -> full98
+C=54 L=44 minC=15 minL=8 D6(C)>=46 (c=15) D5(L)>=38 (c=11) partial-rank>=96 + 4 values -> full98
+C=53 L=45 minC=15 minL=9 D6(C)>=46 (c=15) D5(L)>=38 (c=12) partial-rank>=97 + 4 values -> full98
+C=52 L=46 minC=15 minL=11 D6(C)>=45 (c=16) D5(L)>=38 (c=13) partial-rank>=96 + 4 values -> full98
+C=51 L=47 minC=15 minL=12 D6(C)>=45 (c=15) D5(L)>=38 (c=14) partial-rank>=96 + 4 values -> full98
+C=50 L=48 minC=15 minL=13 D6(C)>=44 (c=16) D5(L)>=38 (c=15) partial-rank>=95 + 4 values -> full98
+C=49 L=49 minC=15 minL=15 D6(C)>=44 (c=15) D5(L)>=38 (c=16) partial-rank>=94 + 4 values -> full98
+ALL SEVEN SIZE PAIRS CLOSED

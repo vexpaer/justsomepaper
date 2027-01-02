@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={The last nine-variable residual at size 141}}
+\newtheorem{theorem}{Theorem}
+\title{The last nine-variable residual at size 141}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We close the final nine-variable residual tuple of sixteen-jet dominance at size 141: a seven-variable minimum-incidence link of size 43. The extra variable absent from the link forces a near-balanced two-layer deletion and, by inclusion of both links into the common lower layer, much stronger layer-incidence floors than a generic deletion estimate. Seven exact rank bounds on six-plus-five jets give the requisite partial interpolation. All nine-variable residuals are now resolved; the ledger reaches 81/90. The universal minimum non-PSD witness rank remains $141\le R_{16}\le145$.
+\end{abstract}
+\begin{theorem}
+Let $I=A\sqcup zB$ be a downward multiaffine coordinate family of size 141 with nine active variables, at minimum $z$-incidence $t=43$, where $B$ has seven active variables. Then $I$ is dominant at sixteen generic jets.
+\end{theorem}
+\begin{proof}
+Use the notation of \cite{prior,near,hier}. Thus $|A|=98$, and among its eight deletion variables, one variable $x$ is absent on $B$. Write $A=C\sqcup xL$ on the seven base variables, with $L,B\subseteq C$. Because the original $x$-incidence is $|L|\ge43$, we have
+\[
+ 43\le b:=|L|\le49,\qquad a:=|C|=98-b,\qquad q=a-b.
+\]
+For every base variable $y$, let $c_y,l_y,b_y$ denote its incidences in $C,L,B$. The minimum-incidence condition on the original family gives $c_y+l_y+b_y\ge43$. Both inclusions give $l_y,b_y\le c_y$, hence $c_y\ge\lceil43/3\rceil=15$. Also $c_y\le l_y+q$ since $L\subseteq C$ and the difference has $q$ faces. Hence $43\le 3l_y+2q$ and $l_y\ge\lceil(43-2q)/3\rceil$. In particular both layers have all seven variables active. These sharper floors are the crucial step.
+
+Write $D_k(M,c)$ for a generic full-jet rank lower bound for size $M$ downward families on seven active variables with minimum incidence at least $c$. Split the actual minimum-incidence variable of incidence $h$. Its deletion has size $M-h$, all six remaining variables active and each incidence at least $\lceil h/2\rceil$; its link has $h$ faces and each active incidence at least $\max(0,h-\lfloor(M-h)/2\rfloor)$, since the original incidence is at least $h$. Split the $k$ jets across zero and infinity. The exact six-variable rank tables of \cite{prior} give the lower bound
+\[
+ \max_{0\le j\le k} \left[\min(M-h,D^{(6)}_{k-j}+j)+\min(h,D^{(\le6)}_j+k-j)\right].
+\]
+Use the indicated size and incidence floors on each rank, and minimize over all possible $h$ (retaining the standard entropy upper bound on total incidence). The attached script verifies every needed lower bound, taking valid maximum minima from the two pinned fields before minimizing over active-variable counts and incidences.
+
+Now use eleven full jets on $A$, six at $x=0$ and five at $x=\infty$. A selected new sample contributes only its value and derivative in the $x$ direction, one value to each layer. Thus the two-layer partial rank is at least
+\[
+ \min(a,D_6(a,15)+6)+
+ \min(b,D_5(b,\lceil(43-2q)/3\rceil)+7).
+\]
+All seven bounds from the exact six-variable tables are:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$a$&$b$&$\min L$&$D_6(C)$&$D_5(L)$&partial rank\\
+\midrule
+55&43&7&46&37&95\\
+54&44&8&46&38&96\\
+53&45&9&46&38&97\\
+52&46&11&45&38&96\\
+51&47&12&45&38&96\\
+50&48&13&44&38&95\\
+49&49&15&44&38&94\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four independently generic values consequently make this specific partial chart full at rank 98. This is valid for every compatible $C,L,B$ without a mask search.
+
+Finally take four infinity samples in the original $z$ split. On $B$, the same certified seven-variable rank computation gives $D_4(B)\ge29$ and $D_5(B)\ge36$. The four jets plus twelve values give rank at least 41; upgrading the selected zero value to a full jet gives five jets plus eleven other values, hence full rank 43. On $A$, twelve zero points and four infinity values suffice because retaining only the value and absent-direction derivative at the selected zero point, together with the eleven other full jets and four other values, already gives rank 98 by the preceding proof. Its tangent interpolation kernel can thus prescribe all seven selected base-derivative coefficients, without affecting the $A$ block. Perturb just the selected zero coordinate in $z$. The first-order kernel lift of \cite{near,hier} supplies all missing $B$ rows; full rank at characteristic zero follows. The proof is generic, based on certified lower ranks and independent sample values.
+\end{proof}
+\section*{Scope}
+The last nine-variable tuple $(t,v,b,a)=(43,9,7,98)$ is closed. The residual ledger advances from 80/90 to 81/90; all higher-variable tuples at size 141 are now settled by the sequence of supplements. Nine eight-variable tuples remain. No full rank-sixteen envelope, exact minimum, Lean or external review is claimed. Parent provisional O/92 remains unchanged. AI assistance supported mathematical development and verification.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof and exact six-variable rank tables}, 2027.
+\bibitem{near} X. Wang, Residual dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof}, 2027.
+\bibitem{hier} X. Wang, Hierarchical partial-jet closure of the nine-variable size-141 tuple, \href{https://github.com/vexpaer/justsomepaper/commit/080ec130cd5c0a29d6d22a5c2d6f5f00dcf9901e}{fixed proof}, 2027.
+\end{thebibliography}
+\end{document}

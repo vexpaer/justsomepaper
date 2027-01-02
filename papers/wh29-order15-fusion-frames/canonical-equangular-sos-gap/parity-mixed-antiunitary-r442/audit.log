@@ -1,0 +1,10 @@
+Exact cyclotomic identities: Gauss square, 3 unitarities, UZ^3=I, rank P0=5, commutations, antiunitary square and conjugacy; 8 generator covariances, all 168 nonzero displacements, 14 involutions and 4 quotient representatives.
+28 exact parity-adjoint identities and exact cosine-weight sum 1; 20 quotient orbits for each antiunitary, eight/six/four/six Gram-Schmidt coordinate counts.
+Taylor remainder < 1 ulp at S=10^40.
+=== Round 442 Pure-Integer Interval Verifier (S = 10^40) ===
+Payload SHA-256: acb04f1437a5382173ed01559df7d9f66be9730b56cd43be9e6a2a170e5d11d0
+[Check 1] ESL_2(F_13) anti-unitary involutions normalizing <F_Z>: total=14 (Zauner-inverting=12, Zauner-commuting=2)
+[Check 2] Exact V0(13) & unitary conjugation U_T R_J U_T^dag = R_PJ, U_T R_TJ U_T^dag = R_PTJ verified (<10^-20)
+[Check R_J] ALL 1,566/1,566 parity-even deg<=4 monomials certified; max|Delta| <= [0.0000000000, 0.0000000055], min_LDLT(Qe~) >= [0.053880, 0.053881], min_LDLT(Qo~) >= [0.071800, 0.071801]; RHS(eta_lb) <= [0.000000, 0.999620] < 1 => ||X^(R_J,-)||_F > 3063/100000000, ||X^(R_J,-)||_F^2 > 937/1000000000000
+[Check R_TJ] ALL 1,566/1,566 parity-even deg<=4 monomials certified; max|Delta| <= [0.0000000000, 0.0000000046], min_LDLT(Qe~) >= [0.054528, 0.054529], min_LDLT(Qo~) >= [0.063796, 0.063797]; RHS(eta_lb) <= [0.000000, 0.998048] < 1 => ||X^(R_TJ,-)||_F > 836/100000000, ||X^(R_TJ,-)||_F^2 > 69/1000000000000
+ALL ROUND 442 CHECKS PASSED UNCONDITIONALLY (0 float, 0 TrueDiv, 0 external libs).

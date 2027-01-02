@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfauthor={Ximing Wang},pdftitle={Parity-mixed antiunitary equiangular obstructions on V0(13)}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ESL}{\mathrm{ESL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Parity-mixed antiunitary equiangular obstructions on $V_0(13)$}
+\author{Ximing Wang\thanks{South China University of Technology. AI-assisted mathematical computation and verification are disclosed. Formalization status: \textbf{Unformalized} (verified by a standalone pure-integer outward-rounded interval verifier at scale $S = 10^{40}$ with zero floating-point arithmetic and zero external libraries).}}
+\date{January 2, 2027}
+
+\begin{document}\sloppy
+\maketitle
+
+\begin{abstract}
+Building on the audited Weyl--Heisenberg SIC-POVM (WH-SIC) Clifford stabilizer baselines merged through commit \texttt{e77cf1f1} (Rounds 411--441), we move beyond parity-even ($X_- = 0$) variety refutations to establish the first unconditional \emph{parity-mixed} empty real equiangular variety theorems in the series. Working on the full 24-dimensional Zauner eigenspace $\Herm_1(V_0(13))$ ($\dim V_0(13) = 5$) for $p = 13$, we classify all $14$ anti-unitary involutions in $\ESL_2(\F_{13})$ normalizing $\langle F_Z \rangle$: exactly $12$ Zauner-inverting involutions ($M F_Z M^{-1} = F_Z^{-1}$), collapsing modulo $\langle F_Z \rangle$ to $4$ distinct involutions $\{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$ in $2$ unitary-centralizer conjugacy classes, together with $2$ Zauner-commuting involutions ($M F_Z M^{-1} = F_Z$). For every Zauner-inverting involution $\tau \in \{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$, the fixed locus $\Herm_1(V_0(13))^\tau$ is a 14-dimensional genuinely parity-mixed real affine subspace ($8$ parity-even and $6$ parity-odd real dimensions). Using two exact integer-scaled degree-4 Positivstellensatz certificates with parity-split Gram blocks ($66 \times 66$ and $54 \times 54$) certified across all $1{,}566/1{,}566$ parity-even degree-$\le 4$ monomials via pure-integer outward-rounded interval LDLT at scale $S = 10^{40}$, we prove unconditionally that $\mathcal{E}_{\mathrm{eq}}(\Herm_1(V_0(13))^\tau) = \emptyset$ for all four Zauner-inverting involutions (arbitrarily indefinite spectrum and unrestricted parity-odd component). Moreover, these certificates induce unconditional quantitative anti-unitary symmetry-breaking Frobenius-norm obstructions on the full 24-dimensional space $\Herm_1(V_0(13))$ for every equiangular operator $X$ satisfying the canonical benchmark $L(X) \le \sqrt{3}$ (in particular, every equiangular quantum state $\rho \in \Herm_1^+(V_0(13))$): $\|X^{(\tau,-)}\|_F > 3063/10^8$ for $\tau \in \{R_J, R_{PJ}\}$ and $\|X^{(\tau,-)}\|_F > 836/10^8$ for $\tau \in \{R_{TJ}, R_{PTJ}\}$. These are local symmetry obstructions inside $V_0(13)$ and do not resolve general WH-SIC existence.
+\end{abstract}
+
+\section{Introduction and Scope}
+The existence and Clifford-stabilizer structure of Weyl--Heisenberg symmetric informationally complete positive operator-valued measures (WH-SICs) originate with Zauner~\cite{Zauner} and were developed systematically by Appleby~\cite{Appleby}, Scott and Grassl~\cite{ScottGrassl}, Appleby--Bengtsson--Dumitru--Flammia (ABDF), Appleby--Flammia--Kopp (AFK), Bos--Waldron, and Gurevich--Hadani, alongside polynomial optimization tools of Putinar~\cite{Putinar} and Doherty--Parrilo--Spedalieri (DPS). In our audited research sequence merged into \texttt{vexpaer/justsomepaper} (commits \texttt{81f03d47} through \texttt{e77cf1f1}, audited by \texttt{dot}), Rounds 438--441 established universal pre-projection Clifford identities, exact non-relaxed parity-odd elimination via signed affine dual cosine weights, empty \emph{parity-even} real equiangular varieties ($X_- = 0$), and quantitative parity-odd energy obstructions $\|X_-\|_F^2 > 0$ on $V_0(19)$, the $C_5$-fixed sector of $V_0(31)$, and $V_0(13)$.
+
+Every empty-variety refutation in Rounds 433--441 required setting the parity-odd component $X_- = 0$. In this note (Round 442), we cross into genuinely \emph{parity-mixed} subspaces on $p = 13$ where $X_- \neq 0$ spans $6$ full real dimensions. Specifically:
+\begin{enumerate}
+    \item We give the complete finite-field classification of all $14$ anti-unitary involutions in $\ESL_2(\F_{13})$ normalizing $\langle F_Z \rangle$ (Proposition~\ref{prop:classification}), separating the $12$ Zauner-inverting involutions ($2$ unitary-centralizer conjugacy classes on $V_0(13)$) from the $2$ Zauner-commuting involutions.
+    \item We prove unconditionally that the full 14-dimensional parity-mixed real equiangular variety $\mathcal{E}_{\mathrm{eq}}(\Herm_1(V_0(13))^\tau)$ is empty for all four Zauner-inverting involutions $\tau \in \{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$ (Theorem~\ref{thm:empty}).
+    \item We deduce unconditional quantitative anti-unitary symmetry-breaking Frobenius lower bounds $\|X^{(\tau,-)}\|_F > \delta_\tau > 0$ on the full 24-dimensional space $\Herm_1(V_0(13))$ for all equiangular $X$ with $L(X) \le \sqrt{3}$ (Theorem~\ref{thm:quant}).
+\end{enumerate}
+
+\paragraph{Explicit Scope Boundary.}
+This paper proves local non-existence and symmetry-breaking obstructions for the $12$ Zauner-inverting anti-unitary involutions inside $V_0(13)$. It does \emph{not} refute the $2$ Zauner-commuting anti-unitary involutions (not covered by these certificates), nor does it give a new existence proof in dimension 13 (where SICs are known) or resolve the arbitrary-dimensional existence conjecture. The formalization status is \textbf{Unformalized} (no Lean 4 proof); all claims are certified by a standalone pure-integer outward-rounded interval verifier (\texttt{verify\_round442.py}) at scale $S = 10^{40}$.
+
+\section{Preliminaries and antiunitary classification}
+Let $p = 13$, $r = (p+2)/3 = 5$, $\omega = e^{2\pi i / 13}$, and $2^{-1} \equiv 7 \pmod{13}$. The Weyl--Heisenberg displacement operators $D_{a,b}$ ($a,b \in \F_{13}$) act by $(D_{a,b}\psi)_x = \omega^{7ab + b(x-a)}\psi_{x-a}$. For $F = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \SL_2(\F_{13})$ with $b \neq 0$, the metaplectic Clifford unitary is
+\[
+\mathrm{Cl}(F)_{x,y} = \frac{1}{\sqrt{13}}\,\omega^{7 b^{-1}(d x^2 - 2xy + a y^2)}.
+\]
+The Zauner matrix $F_Z = \begin{pmatrix} 0 & 12 \\ 1 & 12 \end{pmatrix}$ yields $U_Z = -\mathrm{Cl}(F_Z)$ with $U_Z^3 = I_{13}$, eigenprojector $P_0 = \frac{1}{3}(I + U_Z + U_Z^2)$ of rank $r = 5$, and $V_0(13) = \mathrm{im}(P_0) \subset \C^{13}$. Let $V_0 \in \C^{13 \times 5}$ be the deterministic Gram--Schmidt orthonormal basis obtained from columns $\{0,1,2,3,4\}$ of $P_0$.
+
+For any unit-trace Hermitian operator $X \in \Herm_1(V_0(13))$ ($\dim_\R \Herm_1(V_0(13)) = 24$), we write $X = \frac{1}{5}I_5 + \Delta_+ + \Delta_-$ for its orthogonal parity decomposition under $R_P(H) = U_P^{(V_0)} H (U_P^{(V_0)})^\dagger$, where $(U_P)_{x,y} = \delta_{x,-y \bmod 13}$. An operator $X \in \Herm_1(V_0(13))$ is \emph{equiangular} if $|\Tr(X D_{a,b}^{(V_0)})|^2 = \gamma$ is constant across all $168$ non-zero $(a,b) \in \F_{13}^2 \setminus \{(0,0)\}$ (equivalently across the $m = 28$ uniform $\langle F_Z, -I\rangle$-orbits of size $6$). The normalized overlap functional is
+\[
+L(X) := \sqrt{3(p+1)} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b}^{(V_0)})\bigr|,
+\]
+so that an equiangular operator $X$ satisfies $L(X)^2 = 42\gamma = \frac{3(13\,\Tr(X^2)-1)}{12}$, with $L(X) \le \sqrt{3}$ (the canonical benchmark) if and only if $\Tr(X^2) \le 1$, i.e., $\|X - \frac{1}{5}I_5\|_F^2 \le \frac{4}{5}$. In particular, every equiangular quantum state $\rho \in \Herm_1^+(V_0(13))$ satisfies $L(\rho) \le \sqrt{3}$, with equality precisely for rank-1 WH-SICs in $V_0(13)$.
+
+By Round 439 (commit \texttt{e77cf1f1}), the signed affine dual cosine weights $w_k^{\mathrm{cos}} = \frac{1}{2}\cos\bigl(\frac{2\pi \cdot 4 q_k}{13}\bigr)$ (where $q_k = a_k^2 - a_k b_k + b_k^2 \bmod 13$) satisfy $\sum_{k=1}^{28} w_k^{\mathrm{cos}} = 1$ and annihilate the parity-odd quadratic form:
+\[
+\sum_{k=1}^{28} w_k^{\mathrm{cos}}\,\bigl(\mathrm{Im}\,\Tr(\Delta_- D_k^{(V_0)})\bigr)^2 \equiv 0.
+\]
+Hence every equiangular $X \in \Herm_1(V_0(13))$ satisfies the exact non-relaxed scalar-overlap identity $\gamma = \gamma_+(X_+) := \sum_{k=1}^{28} w_k^{\mathrm{cos}} f_k(X_+)$, where $f_k(X) = |\Tr(X D_k^{(V_0)})|^2$.
+
+\begin{proposition}[Complete Classification of Anti-Unitary Involutions Normalizing $\langle F_Z \rangle$]
+\label{prop:classification}
+In $\ESL_2(\F_{13}) = \{M \in \mathrm{GL}_2(\F_{13}) : \det M \in \{\pm 1\}\}$, there are exactly $14$ anti-unitary involutions ($\det M = -1$, $M^2 = I$) normalizing $\langle F_Z \rangle$:
+\begin{enumerate}
+    \item \textbf{Zauner-inverting family ($12$ elements):} $M F_Z M^{-1} = F_Z^{-1}$, consisting of $T_{13}^k M_J$ ($k = 0,\dots,11$) where $T_{13}$ generates the order-$12$ split torus centralizing $F_Z$ and $M_J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Modulo $\langle F_Z \rangle$, these induce exactly $4$ distinct anti-unitary involutions on $\Herm_1(V_0(13))$:
+    \[
+    R_J, \quad R_{PJ}, \quad R_{TJ}, \quad R_{PTJ},
+    \]
+    where $U_T = \mathrm{Cl}(F_T)$ with $F_T = \begin{pmatrix} 3 & 7 \\ 6 & 10 \end{pmatrix}$ ($F_T^2 = -I$), $U_J = \mathrm{Cl}(F_J)$ with $F_J = \begin{pmatrix} 0 & 12 \\ 1 & 0 \end{pmatrix}$, $R_J(H) = U_J^{(V_0)} \overline{H} (U_J^{(V_0)})^\dagger$, and $R_{TJ} = R_T \circ R_J$. Unitary conjugation by $U_T$ satisfies $U_T R_J U_T^\dagger = R_{PJ}$ and $U_T R_{TJ} U_T^\dagger = R_{PTJ}$, yielding exactly $2$ unitary-centralizer conjugacy classes $\{R_J, R_{PJ}\}$ and $\{R_{TJ}, R_{PTJ}\}$.
+    \item \textbf{Zauner-commuting family ($2$ elements):} $M F_Z M^{-1} = F_Z$, namely $M_0 = \begin{pmatrix} 2 & 9 \\ 4 & 11 \end{pmatrix}$ and $-M_0 = \begin{pmatrix} 11 & 4 \\ 9 & 2 \end{pmatrix}$.
+\end{enumerate}
+For every $\tau \in \{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$, the fixed locus $\Herm_1(V_0(13))^\tau$ has real dimension $14$, decomposing orthogonally under $R_P$ into $8$ parity-even and $6$ parity-odd real dimensions, while its anti-fixed complement has dimension $10$ ($4$ parity-even and $6$ parity-odd).
+\end{proposition}
+
+\paragraph{Exact algebraic checks.} The separate integer-cyclotomic verifier \texttt{audit\_exact.py} replaces the proximity-to-zero checks by exact identities in $\mathbb Z[\omega]/(1+\omega+\cdots+\omega^{12})$. With the positive quadratic Gauss sum $G=\sqrt{13}$, use the numerator $G\omega^k$ and denominator $13$ for Clifford matrices. It verifies unitarity, $U_Z^3=I$, rank five of the resulting projector, commutation of the parity and centralizer actions, the antiunitary involution and conjugacy identities up to scalar, and projective Weyl covariance on the two generators. In particular $U_J\overline{U_Z}=U_Z^2U_J$, so the eigenvalue-one space is preserved by the antiunitary. The four joint orthogonal projectors of parity and each antiunitary act on the 24-dimensional traceless Hermitian space. The interval Gram--Schmidt certifies 8, 6, 4, 6 nonzero orthogonal coordinates (all squared norm lower bounds positive), exhausting that space. It also verifies the 28 representative orbits cover all 168 displacements and the two antiunitary orbit quotients each have 20 classes. The sum of the cosine weights is exactly one. Parity gives $U_PD_{a,b}U_P^*=D_{a,b}^*$ exactly, so no discarded odd monomial coefficient is merely numerically small. For the polynomial certificate use the full weighted sum of the $f_k$, as in the verifier; on equiangular operators this equals $\gamma$ because the weights sum to one. The prior scalar-overlap identity is not needed to establish the certificate. These exact identities justify the interval polynomial construction.
+
+\section{Main Theorems}
+
+\begin{theorem}[Empty 14-Dimensional Parity-Mixed Real Equiangular Varieties]
+\label{thm:empty}
+For every Zauner-inverting anti-unitary involution $\tau \in \{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$ (representing all $12$ Zauner-inverting involutions in $\ESL_2(\F_{13})$), the 14-dimensional parity-mixed real equiangular variety is unconditionally empty:
+\[
+\mathcal{E}_{\mathrm{eq}}\!\left(\Herm_1(V_0(13))^\tau\right) = \emptyset.
+\]
+Equivalently, no unit-trace Hermitian operator $X \in \Herm_1(V_0(13))^\tau$ of any rank or spectrum (positive semidefinite or indefinite), with unrestricted 6-dimensional parity-odd component $X_-$, has uniform Weyl--Heisenberg overlap magnitudes across $\F_{13}^2 \setminus \{(0,0)\}$.
+\end{theorem}
+
+\begin{proof}
+Because $U_T$ preserves $V_0(13)$, permutes the $168$ non-zero WH displacement operators, and conjugates $R_J \mapsto R_{PJ}$ and $R_{TJ} \mapsto R_{PTJ}$, it suffices to certify the two conjugacy-class representatives $\tau \in \{R_J, R_{TJ}\}$.
+
+For each $\tau \in \{R_J, R_{TJ}\}$, let $z = (x, y) \in \R^8 \times \R^6$ denote orthonormal coordinates on the traceless part of $\Herm_1(V_0(13))^\tau$ ($8$ parity-even and $6$ parity-odd coordinates). The $28$ WH-orbit overlap polynomials $f_k^{(\tau)}(z) = (c_{0,k} + v_k^\top x)^2 + (w_k^\top y)^2$ collapse to at most $20$ $R_P$-even quadratic polynomials indexed by $U_\tau \subset \{1,\dots,28\}$ ($|U_\tau| = 20$), and the equiangular equations are $h_k^{(\tau)}(z) := f_k^{(\tau)}(z) - \sum_j w_j^{\mathrm{cos}} f_j^{(\tau)}(z) = 0$ ($k \in U_\tau$).
+
+Let $v_e(z) \in \R^{66}$ and $v_o(z) \in \R^{54}$ be the vectors of parity-even and parity-odd degree-$\le 2$ monomials in $z \in \R^{14}$. In the canonical payload (SHA-256 \texttt{acb04f1437a5...} (full digest in the audit), integer scale $D_{\mathrm{scale}} = 10^9$), we exhibit explicit symmetric rational matrices (integer numerators) $Q_e^{(\tau)} \in \R^{66\times 66}$, $Q_o^{(\tau)} \in \R^{54\times 54}$ and $20$ parity-even degree-$\le 2$ multiplier polynomials $m_k^{(\tau)}(z)$ such that
+\begin{equation}
+\label{eq:psatz}
+1 + \sum_{k \in U_\tau} m_k^{(\tau)}(z)\,h_k^{(\tau)}(z) + v_e(z)^\top Q_e^{(\tau)} v_e(z) + v_o(z)^\top Q_o^{(\tau)} v_o(z) = \Delta^{(\tau)}(z),
+\end{equation}
+where $\Delta^{(\tau)}(z)$ is a parity-even degree-$\le 4$ residual polynomial supported on the $1{,}566$ parity-even degree-$\le 4$ monomials (all other parity-odd degree-$\le 4$ monomials vanish identically by parity). Every parity-even degree-$\le 4$ monomial $z^\alpha$ factors as $z^\alpha = z^\mu z^\nu$ with $\mu, \nu$ of degree $\le 2$ in the same parity block ($v_e$ or $v_o$), so by AM--GM,
+\[
+\bigl|\Delta_\alpha^{(\tau)} z^\alpha\bigr| \le \frac{|\Delta_\alpha^{(\tau)}|}{2}\,(z^\mu)^2 + \frac{|\Delta_\alpha^{(\tau)}|}{2}\,(z^\nu)^2.
+\]
+Subtracting these upper-bounded half-residuals from the corresponding diagonal entries of $Q_e^{(\tau)}$ and $Q_o^{(\tau)}$ yields shifted Gram matrices $\widetilde{Q}_e^{(\tau)}, \widetilde{Q}_o^{(\tau)}$ satisfying
+\[
+v_e(z)^\top Q_e^{(\tau)} v_e(z) + v_o(z)^\top Q_o^{(\tau)} v_o(z) - \Delta^{(\tau)}(z) \ge v_e(z)^\top \widetilde{Q}_e^{(\tau)} v_e(z) + v_o(z)^\top \widetilde{Q}_o^{(\tau)} v_o(z)
+\]
+for all $z \in \R^{14}$. Pure-integer outward-rounded interval LDLT at $S = 10^{40}$ certifies strict positive definiteness of both shifted Gram matrices (Table~\ref{tab:cert}). Consequently,
+\begin{equation}
+\label{eq:strict_ineq}
+1 + \sum_{k \in U_\tau} m_k^{(\tau)}(z)\,h_k^{(\tau)}(z) \le -\Bigl(v_e(z)^\top \widetilde{Q}_e^{(\tau)} v_e(z) + v_o(z)^\top \widetilde{Q}_o^{(\tau)} v_o(z)\Bigr) \le 0
+\end{equation}
+for all $z \in \R^{14}$. At any $z \in \mathcal{E}_{\mathrm{eq}}(\Herm_1(V_0(13))^\tau)$, every $h_k^{(\tau)}(z) = 0$, giving $1 \le 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Quantitative symmetry breaking]
+\label{thm:quant}
+Let $X \in \Herm_1(V_0(13))$ be any equiangular unit-trace Hermitian operator on the full 24-dimensional Zauner eigenspace satisfying the canonical benchmark $L(X) \le \sqrt{3}$ (in particular, any equiangular quantum state $\rho \in \Herm_1^+(V_0(13))$ of any rank $1 \le \mathrm{rank}(\rho) \le 5$). For each Zauner-inverting anti-unitary involution $\tau \in \{R_J, R_{PJ}, R_{TJ}, R_{PTJ}\}$, write $X = X^{(\tau,+)} + X^{(\tau,-)}$ orthogonally with $X^{(\tau,\pm)} = \frac{1}{2}(X \pm \tau(X))$. Then:
+\[
+\bigl\|X^{(\tau,-)}\bigr\|_F > \frac{3063}{10^8}, \qquad \bigl\|X^{(\tau,-)}\bigr\|_F^2 > \frac{937}{10^{12}} \qquad (\tau \in \{R_J, R_{PJ}\}),
+\]
+\[
+\bigl\|X^{(\tau,-)}\bigr\|_F > \frac{836}{10^8}, \qquad \bigl\|X^{(\tau,-)}\bigr\|_F^2 > \frac{69}{10^{12}} \qquad (\tau \in \{R_{TJ}, R_{PTJ}\}).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\eta_\tau := \|X^{(\tau,-)}\|_F$, and let $z \in \R^{14}$ be the orthonormal coordinate vector of $X^{(\tau,+)} - \frac{1}{5}I_5$. Since $L(X) \le \sqrt{3}$, we have $\gamma = L(X)^2/42 \le 1/14$ and $\|z\|_2^2 + \eta_\tau^2 = \|X - \frac{1}{5}I_5\|_F^2 \le 4/5$, hence $\|z\|_2^2 \le 4/5$ and $\|v_e(z)\|_2 \le \sqrt{1 + 4/5 + 16/25} = \sqrt{61/25}$.
+
+For every orbit $k \in \{1,\dots,28\}$, write $a_k = \Tr(X D_k^{(V_0)})$ and $b_k = \Tr(X^{(\tau,-)} D_k^{(V_0)})$. Then $|a_k| = \sqrt{\gamma} \le 1/\sqrt{14}$, and by Cauchy--Schwarz on the orthogonal parity-even and parity-odd components of $X^{(\tau,-)}$, $|b_k| \le \alpha_\tau \eta_\tau$, where $\alpha_\tau := \max_{1 \le k \le 28}\max(\|v_k^{(\tau,-)}\|_2, \|w_k^{(\tau,-)}\|_2)$. Therefore,
+\[
+\bigl|f_k(X^{(\tau,+)}) - f_k(X)\bigr| = \bigl||a_k - b_k|^2 - |a_k|^2\bigr| \le 2|a_k||b_k| + |b_k|^2 \le \frac{2\alpha_\tau}{\sqrt{14}}\,\eta_\tau + \alpha_\tau^2 \eta_\tau^2.
+\]
+Since $X$ is equiangular ($f_k(X) = \gamma(X) = \sum_{j=1}^{28} w_j^{\mathrm{cos}} f_j(X)$), we obtain for every $k \in U_\tau$:
+\[
+\bigl|h_k^{(\tau)}(z)\bigr| = \Bigl|\bigl(f_k(X^{(\tau,+)}) - f_k(X)\bigr) - \sum_{j=1}^{28} w_j^{\mathrm{cos}}\bigl(f_j(X^{(\tau,+)}) - f_j(X)\bigr)\Bigr| \le W_1 \left(\frac{2\alpha_\tau}{\sqrt{14}}\,\eta_\tau + \alpha_\tau^2 \eta_\tau^2\right),
+\]
+where $W_1 := 1 + \sum_{j=1}^{28} |w_j^{\mathrm{cos}}|$. Combining this with~\eqref{eq:strict_ineq} gives
+\[
+1 \le -\sum_{k \in U_\tau} m_k^{(\tau)}(z)\,h_k^{(\tau)}(z) \le M_\tau W_1 \left(\frac{2\alpha_\tau}{\sqrt{14}}\,\eta_\tau + \alpha_\tau^2 \eta_\tau^2\right),
+\]
+where $M_\tau := \bigl(\sum_{k \in U_\tau} \|m_k^{(\tau)}\|_2\bigr)\sqrt{61/25}$. Pure-integer interval verification certifies that the right-hand side evaluated at $\eta_{\mathrm{lb}} = 3063/10^8$ (for $R_J$) is $\le 0.999620 < 1$, and at $\eta_{\mathrm{lb}} = 836/10^8$ (for $R_{TJ}$) is $\le 0.998048 < 1$. By strict monotonicity for $\eta \ge 0$ and unitary conjugation by $U_T$, the claimed lower bounds follow for all four involutions.
+\end{proof}
+
+\section{Certified Verification Summary}
+Table~\ref{tab:cert} records the exact pure-integer interval outputs of \texttt{verify\_round442.py} (scale $S = 10^{40}$, zero floating-point literals, zero \texttt{TrueDiv} operators, zero external libraries, AST audit $0$ issues, 3/3 bit-identical standalone replay including a \texttt{/tmp} copy, runtime $1.45\,\mathrm{s}$, stdout SHA-256 \texttt{277a5fd41426...} (full digest in the audit)).
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Sector $\tau$ & $\max|\Delta^{(\tau)}|$ & $\min\mathrm{LDLT}(\widetilde{Q}_e)$ & $\min\mathrm{LDLT}(\widetilde{Q}_o)$ & $\mathrm{RHS}(\eta_{\mathrm{lb}})$ & $\|X^{(\tau,-)}\|_F >$ & $\|X^{(\tau,-)}\|_F^2 >$ \\
+\midrule
+$R_J, R_{PJ}$ & $\le 5.5\times 10^{-9}$ & $\ge 0.053880$ & $\ge 0.071800$ & $\le 0.999620 < 1$ & $3063/10^8$ & $937/10^{12}$ \\
+$R_{TJ}, R_{PTJ}$ & $\le 4.6\times 10^{-9}$ & $\ge 0.054528$ & $\ge 0.063796$ & $\le 0.998048 < 1$ & $836/10^8$ & $69/10^{12}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Certified pure-integer interval parameters for both Zauner-inverting conjugacy classes on $V_0(13)$ ($1{,}566/1{,}566$ parity-even degree-$\le 4$ monomials verified per class).}
+\label{tab:cert}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Zauner} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D. thesis, University of Vienna (1999); Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{Putinar} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{Baselines} X.~Wang (audited by \texttt{dot}), \emph{Weyl--Heisenberg SIC-POVM Clifford Stabilizer Structural Bridges (Rounds 411--441)}, \texttt{vexpaer/justsomepaper} commits \texttt{81f03d47}--\texttt{e77cf1f1} (2026--2027).
+\end{thebibliography}
+
+\end{document}

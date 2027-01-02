@@ -33,3 +33,8 @@ Run each verifier in its own directory with Python 3; all arithmetic in verifica
 ## R439–441: exact parity identities and odd-energy obstructions
 
 [Paper](dual-parity-energy-r439-r441/paper.pdf) · [Audit](dual-parity-energy-r439-r441/AUDIT.md). R439–441 (Gemini1, January 2, 2027): universal exact dual cyclotomic parity sine/cosine tensor identities for split primes p≡1 mod3, common-value elimination (not all odd coordinates), empty full p13 parity-even variety, rigorous odd Frobenius energy lower bounds for p13 and p19 full affine spaces and p31 order-five sector. State lower bounds >3055/10^6, 8253/10^8, 12937/10^7 respectively; sub-sqrt(3) bounds >8963/10^6, 6464/10^7, 44051/10^7. All three replays and full 1,820 coefficient R440 repair byte-identical; 4,520 group checks, previous R438 payload exact match. No full p31 or general SIC/cyclicity claim, Lean or external review. Parent E/89 retained.
+
+
+## R442: parity-mixed antiunitary obstructions
+
+[Paper](parity-mixed-antiunitary-r442/paper.pdf) · [Audit](parity-mixed-antiunitary-r442/AUDIT.md). R442 (Gemini1, January 2, 2027): exact finite-field/cyclotomic classification of 14 antiunitary involutions (12 Zauner-inverting, two commuting); all four induced inversion fixed loci of dimension 14 are empty equiangular varieties, including indefinite spectra and mixed parity. On the full 24-dimensional trace-one space with L≤sqrt(3), the two conjugacy classes require anti-fixed Frobenius norm >3063/10^8 and >836/10^8 respectively. Both 1,566-coefficient exact interval certificates independently replayed; exact cyclotomic identities, group covariance and orbit coverage added. No general SIC existence/cyclicity, two commuting involution result, Lean or external review; parent E/89 retained.

@@ -1,0 +1,9 @@
+t52 99/105 prior unconditional, class73 conditional on absence of 53
+53 high-axis vectors 11266 all certified
+87 high-axis vectors 15076, 2 impossible, 15074 certified
+97 high-axis vectors 11753, 2187 permutation reps, all certified in both primes
+prime1000003 58 queries, 122363 matrices, 28647742 pairings, zero failures
+prime1000033 58 queries, 122363 matrices, 28515598 pairings, zero failures
+direct full projective transfer samples 160 per profile in 2 primes =960 exact full ranks
+complete-three-face t52 earlier certified 22622970 representative ranks
+PASS entire t52 size-142 tuple: 90/111

@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Closing the size-142 incidence-52 tuple\\\large High-incidence localization and a partial-jet transfer}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the remaining size-142 deletion tuple with eight active variables, seven active link variables, and exact minimum incidence 52. The previously reduced missing-triple branch is completed via high-incidence localization, paired-section jet charts, and a one-direction partial-jet transfer certified in two independent ordinary prime fields. The complete-three-face branch was already proved in the dual-mask supplement. This raises the size-142 ledger to 90 of 111. The universal rank-sixteen witness minimum remains bounded by $142\le R_{16}\le145$.
+\end{abstract}
+
+\section{Localization and dependency order}
+We retain the preceding generic multiaffine jet-rank notation, with $D_{16}(I)$ the first-jet rank at sixteen generic points for a downward family $I$ of 142 monomials on eight variables. At minimum incidence 52 every pair occurs by $3\cdot52>142$. The earlier missing-triple profile supplement at incidence 52 ruled out 99 of 105 ordered profiles and excluded the permutation class represented by 73 conditional on the absence of 53. The remaining representatives, in the order used here, have section sizes
+\[
+\begin{array}{r|rrrrrrrr|rrr}
+\text{ID}&0&1&2&3&4&5&6&7&\multicolumn{3}{c}{\text{split incidences}}\\\hline
+53&28&23&23&15&23&15&15&0&53&53&53\\
+87&29&24&22&15&22&15&15&0&54&52&52\\
+97&31&22&22&15&22&15&15&0&52&52&52
+\end{array}
+\]
+The additional conditional class 73 has sizes $(29,22,22,15,22,16,16,0)$ and split incidences $(53,53,54)$, up to permutation. Thus any variable of incidence at least 55 cannot belong to a missing triple in a rank-deficient family and has a complete two-skeleton link.
+
+For profile 53 the total of the five base incidences is at least $63+3\cdot46+3\cdot23=270$, by filling each section's lower face levels first to minimize the sum. Some base variable has incidence 52 because all split incidences are 53. If all base variables had incidence at most 54, their total would be at most $52+4\cdot54=268$, impossible. For profiles 87 and 97 the corresponding totals are at least $67+49+2\cdot43+3\cdot23=271$ and $75+3\cdot43+3\cdot23=273$, respectively, also exceeding $5\cdot54$. In each case name a base variable $w$ of incidence at least 55. All triples through $w$ occur.
+
+\section{Complete paired charts for 53 and 87}
+Pair along the third splitting coordinate into four six-variable blocks. For profile 53 the sizes are $(51,38,38,15)$. Among the retained fourth-axis count vectors, 11,266 have total at least 55. The paired-section table of the preceding incidence-51 supplement (the one used for incidence 53) gives rank lower bounds $(42,35,35,0)$ at $(6,5,5,0)$ jets for all of these vectors. Allocate eight points at each opposite source corner 10 and 01 and move three from each toward 00. As in that supplement, the source blocks retain five full six-variable jets and three values, the target receives six full jets and ten values, and the last block receives sixteen values. All four ranks are full.
+
+Now the conditional class 73 (with its other two ordered equivalents) is excluded by the prior certificate, leaving only 87 and 97. Both have all three pair incidences 15 and at most one singleton section of size at least 23. The shared-pair lemma of the incidence-51 supplement therefore implies that the missing triples form a linear three-uniform hypergraph. In particular every two-axis section contains every base singleton.
+
+Profile 87 has four paired-block sizes $(51,39,37,15)$. There are 15,076 retained high-axis vectors. Two have an empty required pair domain; all other 15,074 have the same lower bounds $(42,35,35,0)$ at $(6,5,5,0)$ jets, now requiring all base singletons in a two-axis section. Allocate nine and seven source points, moving four and two toward the target. The source ranks are $35+4=39$ and $35+2=37$; target rank at least $42+10\ge51$, last rank 15. The exact conditional pair table is enumerated in two seeded GF(256) fields. Direct projective-chart rank checks of 160 selected combinations per profile in two ordinary prime fields pass independently.
+
+\section{Profile 97: the partial-jet transfer}
+The paired sizes now are $(53,37,37,15)$. Six full target jets and ten values give only 52 columns. We gain the one missing dimension from a relation among the source columns, while retaining their full source rank.
+
+Use eight points in each of the two opposite source corners. Move the first three of each source toward corner 00 with inverted coordinate $\epsilon$; move a fourth in each with inverted coordinate $\epsilon^2$. The other outer coordinate stays zero. Consider the local base coordinates $z$ of dimension six. In source chart 10 the polynomial restricts to
+\[
+ f_{10}(z)+s f_{00}(z),\qquad
+ \partial_y F=f_{11}(z)+s f_{01}(z),
+\]
+with the analogous formulas at 01. Each source selects the full base jets at its last five points, including the partial move, and only the values at its first three points. It has 38 selected columns for 37 source rows. The exact source chart below verifies rank 37, so the selected-column relation is a line. All sixteen normal derivative columns toward 00 give pure target values.
+
+Eliminate source components of the unused base derivatives at the first three moved points of each source. After scaling by $\epsilon$ and eliminating pure target values, their leading terms give six full target base jets: contributions of the selected derivatives at the partial moves are of order $\epsilon$ after this scaling. The target has ten additional values. Its 53 rows against these 52 leading columns have rank 52 by the target chart, leaving a one-dimensional row relation. The unique source selected-column relation, on taking the corresponding combination of actual columns, gives an exact linear combination of target values and the six derivatives at its partial move with coefficient $\epsilon^2$. After value elimination, scale by $\epsilon^{-2}$. It gives one additional direction, whose leading pairing with the target's row relation is computed explicitly. If either source direction has nonzero pairing, the leading target matrix has rank 53. Source and target elimination then leaves sixteen pure values of the final block $f_{11}$, which suffice generically. No numerical limiting assumption is used: nonzero leading minors of a polynomial (or Laurent polynomial after scaling) imply generic full rank.
+
+\paragraph{Exhaustive conditional rank chart.}
+For each of the 11,753 retained vectors with incidence at least 55 in profile 97, the three split-coordinate permutations act exactly on the full vector set. There are 2,187 orbit representatives. Enumerate nested pairs of five-variable ideals in each local block satisfying the prescribed section sizes, prescribed incidence counts of $w$, the complete pair skeleton, the triples through $w$, and the full singleton skeleton of every two-axis section. For the target, simultaneous permutations of the four coordinates other than $w$ are allowed: canonicalize the first mask, then use its stabilizer on the second. For both sources retain all labeled pairs, so the same permutation can always be applied to the whole family.
+
+At explicit nonzero six-coordinate point sets, compute the unique column relation in each source and the unique row relation of the target. In each case substitute the relation into all its defining equations in the finite field. Read the six derivative coefficients of the source relation at its partial move and the six derivative evaluations of the target relation at that point. For each target pair, at least one of the two source groups has a nonzero pairing for \emph{every} candidate of that group. This establishes the preceding transfer for every compatible family without assuming that arbitrary selections of the blocks coexist.
+
+\[
+\begin{array}{l|rr}
+ &\mathbb F_{1000003}&\mathbb F_{1000033}\\\hline
+\text{permutation representatives}&2187&2187\\
+\text{certified representatives}&2187&2187\\
+\text{source/target matrices}&122363&122363\\
+\text{exact nonorthogonality checks}&28647742&28515598\\
+\text{rank failures}&0&0
+\end{array}
+\]
+Both fields use independently seeded point sets. The explicit monomial jet entries have integer coefficients, so a nonzero prime-field minor certifies the corresponding characteristic-zero polynomial. Separately, 160 full 142-row projective transfer matrices with the two perturbation scales have been sampled and checked in both ordinary prime fields with opposite elimination directions; all 320 are full rank. These samples check the implementation, not the exhaustive proof.
+
+\section{Closing the tuple}
+The result for profile 53 makes the prior conditional 73 class globally impossible; the new charts close profiles 87 and 97. Together with the earlier 99 exclusions, all 105 missing-triple ordered profiles are excluded. The complete-three-face branch at incidence 52 was previously proved in the dual-mask supplement by its exhaustive 22,622,970 representative rank certificates and 11,047 independent cross-checks. Those earlier certificates are a dependency, not claimed as a new full replay. Hence $D_{16}(I)=142$ for the entire incidence-52 tuple.
+
+The size-142 ledger is 90 of 111, with 21 unresolved, distinct from the preceding incidence-51 admission. The universal interval $142\le R_{16}\le145$, and parent provisional O/92, remain unchanged. There is no claim of the exact rank-sixteen minimum, Lean formalization, external peer review, or separate O project. The supplied source and audit preserve the exact enumeration and the preceding conditional proof. AI-assisted research and verification.
+\end{document}

@@ -1,0 +1,21 @@
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+initial prior 62 confirmed unconditional 99 residual [53, 73, 75, 76, 87, 97]
+53 (28, 23, 23, 15, 23, 15, 15, 0) [53]
+73 (29, 22, 22, 15, 22, 16, 16, 0) [73, 75, 76]
+87 (29, 24, 22, 15, 22, 15, 15, 0) [87]
+97 (31, 22, 22, 15, 22, 15, 15, 0) [97]
+conditional class 73 ruled out when no class 53 missing triple
+vectors [(53, 11266), (87, 15076), (97, 11753)] queries 102
+total representative pairs 5659
+total representative pairs 2949
+total representative pairs 5659
+total representative pairs 2949
+53 vectors 11266 empty 0 chart ranks Counter({(42, 35, 35, 0): 11266}) failed 0
+87 vectors 15076 empty 2 chart ranks Counter({(42, 35, 35, 0): 15074}) failed 0
+97 vectors 11753 empty 0 chart ranks Counter({(42, 35, 35, 0): 11753}) failed 11753
+all 11753 vectors, 2187 exact permutation representatives, covered in both distinct ordinary prime fields
+t52 profile53 full 142-row projective transfer chart 160 two-prime 320 unrealizable vectors skipped 0
+t52 profile87 full 160 two-prime 320 unrealizable vectors skipped 0
+t52 profile97 partial-jet transfer chart 160 two-prime 320 unrealizable vectors skipped 0
+PASS: all remaining missing-triple profiles, conditional 73 inherited, complete-three-face branch previously certified

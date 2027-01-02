@@ -1,0 +1,28 @@
+Fresh regeneration of archived earlier tables; all expected checksums passed:
+queries 4945
+qp53.hold: OK
+quad53.hold: OK
+quad53-strong.hold: OK
+quad53-stronger.hold: OK
+quad53-sig.hold: OK
+rank6-quad-20270102.txt: OK
+rank6-quad-20270103.txt: OK
+rank6-floor-20270102.txt: OK
+rank6-floor-20270103.txt: OK
+rank6-signature-20270102.txt: OK
+rank6-signature-20270103.txt: OK
+Resume with: ./quadmask-exact-resume quad53-sig.hold 0 8 exact-completed.ids (start 0..7, separate logs)
+rank6-degree-signature-20270102.txt: OK
+rank6-degree-signature-20270103.txt: OK
+quad53-degree-sig.hold: OK
+degree-sig-oldids.txt: OK
+quad53-partial-plan.txt: OK
+Independent case regeneration:
+3027fd545b4ec17542ca965b9a3e618883273202c683fdff37f31107d0448061  ../cases-sum53.txt
+3027fd545b4ec17542ca965b9a3e618883273202c683fdff37f31107d0448061  ../case-regeneration/cases-sum53.txt
+Initial partial chart byte-identical:
+bb4a00b380bd270498329755e73d2966e4c86179009d1083425e2125d7cb8fdd  ../partial53-pattern1-pass.txt
+bb4a00b380bd270498329755e73d2966e4c86179009d1083425e2125d7cb8fdd  ../partial53-pattern1-fresh.pass
+All new chart runs and full projective sample runs completed; exact unique ledger:
+84041 initial profiles; every 25070 residual ID covered, 9379+13868+1490+317+16=25070; no overlaps counted and no missing IDs.
+A complete standalone archive replay is provided by cert/reproduce.sh; no claim that a separate full archive rerun completed before this commit.

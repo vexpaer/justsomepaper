@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Closing the size-142 incidence-53 tuple\\\large Four-axis rank and two-direction partial-jet transfer}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the last complete-three-face branch of the size-142 deletion tuple with eight active variables, seven active link variables and minimum incidence 53. Four-axis refinement and exact conditional six-variable rank charts reduce the branch to 25,070 vectors. A two-scale directional transfer with one or two target relations closes every vector. Combined with the previously established missing-triple branch, this closes the entire tuple and raises the size-142 ledger to 91 of 111. The universal rank-sixteen witness minimum remains bounded by $142\le R_{16}\le145$.
+\end{abstract}
+
+\section{Setting and finite reduction}
+Write $D_{16}(I)$ for the first-jet rank of a downward family $I$ at sixteen generic points, with $|I|=142$, eight active variables and minimum incidence 53. We work in the remaining complete-three-face branch, so all faces of size at most three occur in $I$. The missing-triple branch was already proved in the incidence-51 supplement, using high-incidence localization (12,554 certified vectors and three empty domains). Denote the deletion and link of a minimum-incidence variable by $A,B$; their sizes are 89 and 53, respectively. The seven-variable deletion $A$ contains the three-skeleton and the link $B\subseteq A$ contains the two-skeleton.
+
+We regenerate the earlier three-axis and type reduction. Its exact generic-rank curves and corner transfers produce 135,563 admissible initial profiles, 7,079 holds and 2,397 stable compatible profiles. The previous global-row constraints use all seven ordered incidence pairs, local six-variable linked face vectors, and necessary sums of row-pair incidences; they give 313 possible type/face-vector cases. All tests are necessary for a remaining deficient ideal and retain overapproximations, not conjectural probabilities.
+
+For clarity, the four-axis selection in $B$ is complete. A minimum-degree variable in $B$ has degree at most 17 for these case multisets. The sum of the six pair incidences in its link is bounded above by the cubic-family incidence bound $L(17)<36$ (the recursive bound $L(n)=\max_{1\le j\le n/2}(L(j)+L(n-j)+j)$, $L(0)=L(1)=0$). Thus some pair through that variable has incidence at most 5. If all triples through that pair were present in $B$, its link would contain the empty face and the five singleton faces, a contradiction. Choose a missing triple containing that minimum variable, and use its three variables together with the original minimum-incidence variable as the four axes. Each of the sixteen resulting sections is a four-variable downward family. Their sizes are monotone, satisfy all three-axis projections, local skeletons, lower incidence floors and possible global degree and face-vector sums; the section with all four axes is empty. Enumerate compatible size vectors, retaining all labeled possibilities except proven exact permutations. This gives 84,041 retained four-axis profiles (1,040,155 monotone joins); all rank and compatibility reduction tables are supplied.
+
+\section{Rank curves with additional necessary constraints}
+For every possible choice of two outer axes, the four corners contain six-variable downward families (four inner sections per corner). Enumerate the $7,828,353$ nonempty six-variable ideals in two independently seeded fields of order 256 using the AES irreducible polynomial. For each key take the minimum rank of each first-jet prefix over all matching ideals, then the maximum across the two fields. A nonempty generic rank certificate in either field certifies a nonzero integer-polynomial minor in characteristic zero. Adding $v$ general values to $k$ jets raises rank by at least $v$, up to the row dimension; the value evaluations span the full dual of any monomial space. The initial table uses section sizes and skeletons. The next table includes the four exact incidence floors. The next two tables separately enforce compatible graded face vectors and the total and link degree pairs of all four base variables. For every compatible local-signature choice, a full ordinary corner transfer closes that choice. If no signature choice is compatible, the profile is impossible. No trial with a capped search is used as an impossibility certificate.
+
+\[
+\begin{array}{lrr}
+\toprule
+\text{refinement}&\text{new certificates or exclusions}&\text{remaining}\\
+\midrule
+\text{initial size profiles}&-&84041\\
+\text{six-variable size/skeleton chart}&50181&33860\\
+\text{incidence floor chart}&813&33047\\
+\text{graded face-vector chart}&3514+610&28923\\
+\text{joint degree/face-vector chart}&3853&25070\\
+\bottomrule
+\end{array}
+\]
+The four refinements use exact enumeration, not independent random instances. The final degree chart has 305,503 keys per seed, with 1,346,818,267 integer compatibility operations.
+
+\section{General two-scale directional transfer}
+Let $s,o$ be opposite source corners and $x,y$ opposite target corners. Allocate $k_i$ points to each corner with $\sum_i k_i=16$. At a source $i$ move $u_i$ points toward either adjacent target at outer coordinate $\varepsilon$. Keep the other source points at the corner, except designated partial moves toward $x$ at coordinate $\varepsilon^2$. A point moved toward target $x$ has a restriction of the form
+\[
+  f_i(z)+\varepsilon^a f_x(z),\qquad
+  \partial_{\mathrm{other}}F=f_y(z)+\varepsilon^a f_{i\oplus3}(z),
+  \quad a=1\text{ or }2,
+\]
+where $z$ denotes the six local coordinates. After subtracting the appropriately scaled normal derivative, the value column at every moved point is exactly the source value. The source selects full local jets at the retained points, values at fully moved points, and normal derivative values from points originating at adjacent target corners. Thus source selected columns consist of $7(k_i-u_i)+v_i+u_i$ columns where $v_i=k_x+k_y$; their source components are exactly the corresponding six-variable evaluations. Only partial-move tangential derivatives have target components, of order $\varepsilon^2$.
+
+Eliminate the source components using a full-rank source submatrix. The unused tangential derivatives at fully moved points, divided by $\varepsilon$ after source elimination, have leading terms giving new target tangential derivatives; the normal derivative along the move supplies target values. Other normal derivatives have source contamination of order $\varepsilon$ (or $\varepsilon^2$), which is eliminated with target corrections of higher order. Points originating at a target retain their ordinary local jets. Thus if $p$ fully moved points go toward $x$ and $z$ toward $y$, the target chart leading columns consist of $k_x+p$ full jets and $v_x-p$ values, and analogously $k_y+z$ and $v_y-z$ for $y$, where $v_x=v_y=k_s+k_o$.
+
+Suppose $x$ lacks one rank and an overcomplete source chart has one excess column and unique column relation. Apply that relation to the corresponding actual columns. The exact source components cancel; after eliminating the available target values and dividing by $\varepsilon^2$, this supplies a local directional derivative at the partial-move point. A nonzero pairing with the target row relation proves full rank. For a fixed canonical target shape, the certificate requires one of the two eligible source groups to have a nonzero pairing for every candidate of that group. Target shape representatives are taken under simultaneous permutations of the four base variables; source candidates remain fully labeled. This loses no compatible shapes.
+
+All allocations are determined by the preceding rank bounds. For the one-dimensional target deficiency, 25,054 of the 25,070 remaining vectors admit the chart (including previously resolved exact-search vectors). At explicit six-coordinate point sets, compute the source column and target row relations by exact RREF with substitution checks. In the two-seed refinement, keep the paired relations from each seed for each shape; certify a given target/source pair if at least one corresponding nonorthogonality pairing is nonzero. The same shape, not independent choices of masks for different seeds, is used in each paired relation. Each successful pairing is a characteristic-zero generic minor certificate; the ordinary rank conditions for the other blocks are polynomial nonvanishing conditions, hence simultaneously attainable.
+
+The independently replayed initial pattern gives 9,379 certificates. A generalized one-seed pass produces 13,868 further disjoint certificates. The eight sharded two-seed runs check 13,512 profiles, all pass, including 1,490 not certified by the one-seed pass. The 317 formerly handled by direct exact search are separately replayed using the two-seed transfer, all pass.
+\[
+\begin{array}{lrr}
+\toprule
+\text{chart}&\text{local matrices}&\text{pairing tests}\\
+\midrule
+\text{initial one-seed pattern}&1760330&1400436355\\
+\text{general one-seed}&4261490&1245323163\\
+\text{general two-seed shards}&10315800&1336720087\\
+\text{previous exact-search profiles, new chart}&731118&38259891\\
+\bottomrule
+\end{array}
+\]
+The one-seed runs use $\mathbb F_{1000003}$, the generalized two-seed runs $\mathbb F_{1000033}$. All local ranks and defining relations in these runs were certified, with no rank failures or zero source directions. Counts overlap as indicated; unique certificates, not the number of tests, determine coverage.
+
+\section{Two deficient directions: the sixteen remaining profiles}
+The remaining sixteen vectors have the same four-corner row sizes $(53,36,36,17)$. Allocate $(8,0,3,5)$ points to corners $(00,10,01,11)$ respectively. Move one point of $00$ and the first three points of $11$ toward $10$ at outer scale $\varepsilon$. Move both retained points of $11$ toward $01$ at scale $\varepsilon^2$. The source $00$ has seven full local jets and four values, giving 53. Source $11$ has two full jets and six values, giving 20 columns on 17 rows. Target $10$ has four full jets and nine values, at least 36 independent columns by the rank chart. Target $01$ has three full jets and thirteen values, giving 34 columns on 36 rows.
+
+The source $11$ has a three-dimensional column relation space; the target $01$ has a two-dimensional row relation space. Restrict each source relation to the twelve derivative coefficients at its two partial points, and evaluate each target row relation at those twelve local derivative functionals. Their $2\times3$ pairing matrix has rank two, which supplies both missing independent directions after the prior elimination and $\varepsilon^{-2}$ scaling. All source and target candidate masks are enumerated as before; keep the paired relation bases in two independently chosen point sets and check at least one nonzero $2\times2$ minor for each same-shape candidate pair. This holds for all sixteen vectors: 17,296 source and 6,422 target matrices, 2,377,706 exact pair checks, zero local rank failures. Independent full projective-chart sample checks in two ordinary prime fields: 786 from the one-deficiency patterns and 96 from this two-deficiency pattern, all full rank. These are implementation cross-checks, not the exhaustive proof.
+
+\section{Conclusion}
+The exact unique-ID ledger verifies that all 25,070 residual four-axis profiles occur in the union of the rank certificates, with no missing IDs. Therefore all 84,041 retained four-axis size profiles have been excluded or proved full generic rank. The earlier missing-triple proof completes incidence 53, so $D_{16}(I)=142$ throughout the size-142 eight-variable, seven-active-link incidence-53 tuple. There are now 91 of 111 complete tuples and twenty remaining. The universal bound $142\le R_{16}\le145$ and parent provisional O/92 remain unchanged. No claim of exact $R_{16}$, Lean formalization, external peer review or separate O project. AI-assisted research and verification; earlier reductions and original problem sources are credited in the parent project.
+\end{document}

@@ -1,0 +1,54 @@
+=== fulltrip53.log
+t 53 profiles 135563 hier 74935 corner 53549 hold 7079 alloc 90128078
+=== qp53.log
+iter 4 profiles 2397 survive 2397 tried 2978741 valid 24937
+=== qt53.log
+nodes 19107 sol 4355
+=== row53.log
+types 4355 pair compatible 4355 row checks 6261 nodes 38924949 four-row feasible 313
+=== quad53.log
+TOTAL t 53 A 69805 B 18685 joins 1040155 mindrop 0 qpr 949742 typepr 6372 feasible 84041 pass 0 hold 84041
+=== quad53-strong.log
+TOTAL profiles 84041 pass 50181 impossible 0 hold 33860 trials 369568 keys 464 hits 348403
+=== quad53-stronger.log
+TOTAL profiles 33860 pass 813 impossible 0 hold 33047 trials 255804 keys 267 hits 201152
+=== quad53-sig.log
+TOTAL profiles 33047 pass 3514 impossible 610 hold 28923 orientation 187781 combos 338783 tests 299 memo 338484
+=== quad53-degree-sig.log
+TOTAL profiles 28923 pass 3853 impossible 0 hold 25070 orientation 165810 combos 849755 tests 243 memo 849512 degree 382930 rejected 220973 cap 0 ops 1346818267
+=== partial53-pattern1-fresh.log
+TOTAL 9926 pass 9379 queries 717 matrices 1760330 checks 1400436355 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-general.log
+TOTAL 15358 pass 13868 queries 2394 matrices 4261490 checks 1245323163 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-0.log
+TOTAL 2316 pass 2316 queries 437 matrices 2127236 checks 414515781 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-1.log
+TOTAL 2324 pass 2324 queries 316 matrices 1387804 checks 53676684 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-2.log
+TOTAL 2381 pass 2381 queries 236 matrices 1192614 checks 58952020 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-3.log
+TOTAL 1696 pass 1696 queries 481 matrices 2244830 checks 193735470 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-4.log
+TOTAL 1004 pass 1004 queries 202 matrices 923342 checks 18856701 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-5.log
+TOTAL 1368 pass 1368 queries 339 matrices 801856 checks 297161215 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-6.log
+TOTAL 1149 pass 1149 queries 282 matrices 166894 checks 68621666 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-shard-7.log
+TOTAL 1274 pass 1274 queries 332 matrices 1471224 checks 231200550 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-exactonly.log
+TOTAL 317 pass 317 queries 211 matrices 731118 checks 38259891 sourcebad 0 targetbad 0 sourcezero 0
+=== partial53-d2.log
+TOTAL 16 / 16 srcmat 17296 tgtmat 6422 pairchecks 2377706 rankbad 0
+=== fullchart-final1.log
+patterns 28 samples 393 short 0
+=== fullchart-final2.log
+patterns 28 samples 393 short 0
+=== fullchart-d2-1.log
+patterns 1 samples 48 short 0
+=== fullchart-d2-2.log
+patterns 1 samples 48 short 0
+=== global row and face vector cases
+types 313 fv 313 local 313 rows 313 full 313 nodes 0
+=== coverage
+84041 initial profiles; every 25070 residual ID covered, 9379+13868+1490+317+16=25070; no overlaps counted and no missing IDs.

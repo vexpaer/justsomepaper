@@ -138,7 +138,7 @@ theorem frobNorm_evalWord_mul_le {n : Type*} [Fintype n] [DecidableEq n]
     induction w with
     | nil => simp [evalWord]
     | cons i t ih =>
-        simp only [evalWord, List.length_cons, pow_succ', Matrix.mul_assoc]
+        rw [evalWord, List.length_cons, pow_succ', Matrix.mul_assoc]
         have h1 := hB.mul_left_le i (evalWord Y t * S)
         have h2 := mul_le_mul_of_nonneg_left ih (sq_nonneg M)
         calc frobNormSq (Y i * (evalWord Y t * S))
@@ -162,8 +162,7 @@ theorem frobNorm_mul_evalWord_le {n : Type*} [Fintype n] [DecidableEq n]
     induction w generalizing S with
     | nil => simp [evalWord]
     | cons i t ih =>
-        simp only [evalWord, List.length_cons, pow_succ']
-        rw [← Matrix.mul_assoc]
+        rw [evalWord, List.length_cons, pow_succ', ← Matrix.mul_assoc]
         have h1 := ih (S * Y i)
         have h2 := mul_le_mul_of_nonneg_left (hB.mul_right_le i S) (pow_nonneg (sq_nonneg M) t.length)
         calc frobNormSq (S * Y i * evalWord Y t)

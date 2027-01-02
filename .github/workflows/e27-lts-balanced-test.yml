@@ -5,6 +5,7 @@ on:
     paths:
       - "papers/e27-nonlocal-magic-constant/LTSBalancedReduction.lean"
       - "papers/e27-nonlocal-magic-constant/E27Transport.lean"
+      - "papers/e27-nonlocal-magic-constant/E27H2Submission.lean"
       - "papers/e27-nonlocal-magic-constant/OriginalReduction.lean"
       - ".github/workflows/e27-lts-balanced-test.yml"
 permissions:
@@ -45,6 +46,15 @@ jobs:
           cp E27Transport.lean CheckTransport.lean
           printf '\n#print axioms OMA.E27ZeroAncillaTransport.main\n#print axioms OMA.E27ZeroAncillaTransport.original_from_H1\n' >> CheckTransport.lean
           lake env lean CheckTransport.lean | tee -a audit.txt
+          mkdir -p OMAReductions .lake/build/lib/lean/OMAReductions
+          red=OMAReductions/R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2
+          curl -fsSL "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/9455d3e8855796dda4dcc82e1cb8cfdb4136d3bc/reductions/computational-basis-optimality-for-nonlocal-stabilizer-renyi-p-0006.R2.lean" -o "$red.lean"
+          test "$(git hash-object "$red.lean")" = "31be4587ec81e326fc141f0a6b70c7f0f7a10a97"
+          lake env lean -o ".lake/build/lib/lean/$red.olean" "$red.lean"
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit|native_decide)\b' E27H2Submission.lean; then exit 1; fi
+          cp E27H2Submission.lean CheckH2Submission.lean
+          printf '\n#print axioms OMA.solution\n' >> CheckH2Submission.lean
+          lake env lean CheckH2Submission.lean | tee -a audit.txt
           python3 - <<'PY'
           import re
           s = open("audit.txt").read()

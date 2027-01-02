@@ -545,4 +545,60 @@ theorem balanced_suffices : H1 →
   intro h1
   exact main h1 transport_proved
 
+theorem balanced_transport (h2 : H2) :
+    ∀ (d nA nB r : ℕ), (nA - nB) + (nB - nA) = d →
+    1 ≤ nA → 1 ≤ nB → r ≤ 2 ^ nA → r ≤ 2 ^ nB →
+    ∀ (μ : Fin r → ℝ) (U : LocalMatrix nA) (V : LocalMatrix nB),
+    IsLocalUnitary U → IsLocalUnitary V →
+    ∃ n : ℕ, 1 ≤ n ∧ r ≤ 2 ^ n ∧
+      ∃ W Z : LocalMatrix n, IsLocalUnitary W ∧ IsLocalUnitary Z ∧
+      stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
+        stabilizerEntropy (cbState (nA := n) (nB := n) μ) ∧
+      stabilizerEntropy (localAction U V
+        (cbState (nA := nA) (nB := nB) μ)) =
+        stabilizerEntropy (localAction W Z (cbState (nA := n) (nB := n) μ)) := by
+  intro d
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    intro nA nB r hd hnA hnB hrA hrB μ U V hU hV
+    rcases lt_trichotomy nA nB with hlt | heq | hgt
+    · rcases h2.1 nA nB r hnA hnB hrA hrB μ U V hU hV with
+        ⟨W, hW, hc, ho⟩
+      have hle : r ≤ 2 ^ (nA + 1) := by rw [pow_succ]; omega
+      obtain ⟨n, hn, hrn, Y, Z, hY, hZ, hc', ho'⟩ :=
+        ih ((nA + 1 - nB) + (nB - (nA + 1))) (by omega)
+          (nA + 1) nB r rfl (by omega) hnB hle hrB μ W V hW hV
+      exact ⟨n, hn, hrn, Y, Z, hY, hZ, hc.trans hc', ho.trans ho'⟩
+    · subst nB
+      exact ⟨nA, hnA, hrA, U, V, hU, hV, rfl, rfl⟩
+    · rcases h2.2 nA nB r hnA hnB hrA hrB μ U V hU hV with
+        ⟨Z, hZ, hc, ho⟩
+      have hle : r ≤ 2 ^ (nB + 1) := by rw [pow_succ]; omega
+      obtain ⟨n, hn, hrn, W, Y, hW, hY, hc', ho'⟩ :=
+        ih ((nA - (nB + 1)) + (nB + 1 - nA)) (by omega)
+          nA (nB + 1) r rfl hnA (by omega) hrA hle μ U Z hU hZ
+      exact ⟨n, hn, hrn, W, Y, hW, hY, hc.trans hc', ho.trans ho'⟩
+
+/-- The exact H2 statement of the submitted R2 reduction. -/
+theorem original_transport :
+    ∀ (nA nB r : ℕ), 1 ≤ nA → 1 ≤ nB →
+    r ≤ 2 ^ nA → r ≤ 2 ^ nB →
+    ∀ (μ : Fin r → ℝ),
+    ∀ (A U : LocalMatrix nA) (B V : LocalMatrix nB),
+    IsLocalUnitary A → IsLocalUnitary B →
+    IsLocalUnitary U → IsLocalUnitary V →
+    ∃ n : ℕ, 1 ≤ n ∧ r ≤ 2 ^ n ∧
+      ∃ W Z : LocalMatrix n,
+      IsLocalUnitary W ∧ IsLocalUnitary Z ∧
+      stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
+        stabilizerEntropy (cbState (nA := n) (nB := n) μ) ∧
+      stabilizerEntropy (localAction U V (localAction A B
+        (cbState (nA := nA) (nB := nB) μ))) =
+        stabilizerEntropy (localAction W Z
+          (cbState (nA := n) (nB := n) μ)) := by
+  intro nA nB r hnA hnB hrA hrB μ A U B V hA hB hU hV
+  rw [localAction_comp]
+  exact balanced_transport transport_proved _ nA nB r rfl hnA hnB hrA hrB μ
+    (localMul U A) (localMul V B) (localMul_unitary hU hA) (localMul_unitary hV hB)
+
 end OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2

@@ -60,6 +60,7 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
+open NormalOrbitMonoids.WordConvolution
 open NormalOrbitMonoids.ConcreteDeformation
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
@@ -242,7 +243,8 @@ private lemma frobNorm_finset_sum_le {m ι : Type*} [Fintype m] [DecidableEq m]
       simp
   | insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      exact le_trans (frobNorm_add_le (f a) (∑ i ∈ s, f i)) (add_le_add_left ih _)
+      have h1 := frobNorm_add_le (f a) (∑ i ∈ s, f i)
+      linarith
 
 private lemma frobNorm_eq_zero_iff_mat {m : Type*} [Fintype m] [DecidableEq m]
     (A : Matrix m m ℂ) : frobNorm A = 0 ↔ A = 0 := by
@@ -347,21 +349,20 @@ private lemma schur_F_block_resolvent_aux {m : Type*} [Fintype m] [DecidableEq m
     have hshift : (∑' k : ℕ, ∑ r : m, T i r * (T ^ (k + 1)) r j) =
         ∑' k : ℕ, (T ^ (k + 2)) i j := by
       refine tsum_congr fun k => ?_
-      have hpow : T * T ^ (k + 1) = T ^ (k + 2) := by rw [pow_succ']
+      have hpow : T * T ^ (k + 1) = T ^ (k + 2) := by rw [← pow_succ' T (k + 1)]
       have hEq := congrFun (congrFun hpow i) j
       simpa [Matrix.mul_apply] using hEq
     rw [hshift]
     have hsplit := (hentry_sum i j).tsum_eq_zero_add
     simpa [pow_one] using hsplit.symm
   have hPF_RF : PF * RF = RF := by
-    simp only [RF, Matrix.mul_neg, Matrix.mul_smul, Matrix.mul_add, hPF_idem, hPF_Mtail]
+    simp only [RF, Matrix.mul_smul, Matrix.mul_add, hPF_idem, hPF_Mtail]
   have hRF_PF : RF * PF = RF := by
-    simp only [RF, Matrix.neg_mul, Matrix.smul_mul, Matrix.add_mul, hPF_idem, hMtail_PF]
+    simp only [RF, Matrix.smul_mul, Matrix.add_mul, hPF_idem, hMtail_PF]
   have hPF_Jt_factor : PF * Jt * PF = -((23 : ℂ) / 13) • (PF - T) := by
     rw [hPF_Jt]
     ext i j
-    simp only [T, Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.neg_apply,
-      smul_eq_mul]
+    simp only [T, Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
     ring
   have hinv : PF * Jt * RF = PF := by
     calc
@@ -371,8 +372,7 @@ private lemma schur_F_block_resolvent_aux {m : Type*} [Fintype m] [DecidableEq m
             rw [hPF_Jt_factor]
       _ = (PF - T) * (PF + Mtail) := by
             ext i j
-            simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.neg_mul, Matrix.mul_neg,
-              neg_neg, Matrix.smul_apply, smul_eq_mul]
+            simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_apply, smul_eq_mul]
             ring
       _ = PF * (PF + Mtail) - T * (PF + Mtail) := by rw [Matrix.sub_mul]
       _ = (PF + Mtail) - Mtail := by rw [Matrix.mul_add, hPF_idem, hPF_Mtail, hT_Mtail]
@@ -396,10 +396,26 @@ private lemma schur_F_block_resolvent_aux {m : Type*} [Fintype m] [DecidableEq m
         rw [hts, tsum_geometric_of_lt_one hq_nn hq_lt]
         ring
       linarith
+    have hsum_tendsto : ∀ (s : Finset m) (f : m → ℕ → ℝ) (g : m → ℝ),
+        (∀ i ∈ s, Filter.Tendsto (f i) Filter.atTop (nhds (g i))) →
+        Filter.Tendsto (fun N => ∑ i ∈ s, f i N) Filter.atTop (nhds (∑ i ∈ s, g i)) := by
+      classical
+      intro s
+      induction s using Finset.induction_on with
+      | empty => intro _ _ _; simpa using tendsto_const_nhds
+      | insert a s ha ih =>
+          intro f g hfg
+          have hEq : (fun N => ∑ i ∈ insert a s, f i N) =
+              fun N => f a N + ∑ i ∈ s, f i N := by
+            funext N; exact Finset.sum_insert ha
+          rw [hEq, Finset.sum_insert ha]
+          exact (hfg a (Finset.mem_insert_self a s)).add
+            (ih f g fun i hi => hfg i (Finset.mem_insert_of_mem hi))
     have hP_tendsto : Filter.Tendsto (fun N => frobNormSq (P N)) Filter.atTop
         (nhds (frobNormSq Mtail)) := by
       unfold frobNormSq
-      refine tendsto_finset_sum _ fun i _ => tendsto_finset_sum _ fun j _ => ?_
+      refine hsum_tendsto (Finset.univ : Finset m) _ _ fun i _ =>
+        hsum_tendsto (Finset.univ : Finset m) _ _ fun j _ => ?_
       have hij : Filter.Tendsto (fun N => (P N) i j) Filter.atTop (nhds (Mtail i j)) := by
         have hsum := (hentry_sum i j).hasSum.tendsto_sum_nat
         simpa [P, Mtail, Matrix.sum_apply] using hsum
@@ -510,7 +526,8 @@ private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
     have h1 : PE * Jstar * PF = PE * Jt * PF := by
       simp only [Jt, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
         Matrix.mul_one, hPE_PF, smul_zero, sub_zero]
-    rw [h1, hJ, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, hPE_PF]
+    rw [h1, show Jt = -((23 : ℂ) / 13) • PF + ΔJ from hJ, Matrix.mul_add, Matrix.add_mul,
+      Matrix.mul_smul, hPE_PF]
     simp
   have hPE_Jt_PE : PE * Jt * PE = PE * ΔJ * PE := by
     rw [show Jt = -((23 : ℂ) / 13) • PF + ΔJ from hJ,
@@ -520,9 +537,16 @@ private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
     rw [show Jt = -((23 : ℂ) / 13) • PF + ΔJ from hJ,
       Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, hPF_i, hPF_PE]
     simp
+  have hLg_eq : PE - RF * (PF * Jstar * PE) = Lg := by
+    dsimp only [Lg]
+    rw [hPF_Jstar_PE]
   refine ⟨?_, ?_, ?_⟩
-  · simpa [Lg, Jt, hPF_Jstar_PE] using hpull.1
-  · simpa [Lg, Jt, hPF_Jstar_PE] using hpull.2.1
+  · change PF * Jt * Lg = 0
+    rw [← hLg_eq]
+    exact hpull.1
+  · change Jt * Lg = PE * (Jt * Lg)
+    rw [← hLg_eq]
+    exact hpull.2.1
   · have h3 := hpull.2.2
     simp only [hPF_Jstar_PE] at h3
     change Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE
@@ -819,50 +843,64 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
   set Dt0 := paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 U₀
   set D0K := paperUnperturbedD K
   set D00 := paperUnperturbedD U₀
+  set A0 := FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)
+  set B0 := -A0
+  set At := paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2
+  set Bt := paperBlockB t b3 d3 e3 Y3
+  set C2 : ℝ :=
+    2 * frobNorm W * frobNorm (Btᴴ * Bt - B0ᴴ * B0) +
+    2 * frobNorm (W - W0) * frobNorm (B0ᴴ * B0) +
+    4 * frobNorm (W * Atᴴ) * frobNorm (Bt - B0) +
+    4 * frobNorm (W * Atᴴ - W0 * A0ᴴ) * frobNorm B0
+  set G1 : ℝ :=
+    ((W * (Z * (U₀ * (Btᴴ * Bt - B0ᴴ * B0) * U₀ᴴ) -
+      (U₀ * (Btᴴ * Bt - B0ᴴ * B0) * U₀ᴴ) * Z)).trace).re +
+    (((W - W0) * (Z * (U₀ * (B0ᴴ * B0) * U₀ᴴ) - (U₀ * (B0ᴴ * B0) * U₀ᴴ) * Z)).trace).re -
+    2 * (((W * Atᴴ) * (Z * (U₀ * (Bt - B0) * U₀ᴴ) - (U₀ * (Bt - B0) * U₀ᴴ) * Z)).trace).re -
+    2 * (((W * Atᴴ - W0 * A0ᴴ) * (Z * (U₀ * B0 * U₀ᴴ) - (U₀ * B0 * U₀ᴴ) * Z)).trace).re
+  set trDtK : ℝ := ((W * (DtKᴴ * DtK - γ • 1)).trace).re
+  set trD0K : ℝ := ((W0 * (D0Kᴴ * D0K - γ • 1)).trace).re
+  set trDt0 : ℝ := ((W * (Dt0ᴴ * Dt0 - γ • 1)).trace).re
+  set trD00 : ℝ := ((W0 * (D00ᴴ * D00 - γ • 1)).trace).re
   have hshift_eq :
-      ((W * (DtKᴴ * DtK - γ • 1)).trace).re - ((W0 * (D0Kᴴ * D0K - γ • 1)).trace).re -
-      (((W * (Dt0ᴴ * Dt0 - γ • 1)).trace).re - ((W0 * (D00ᴴ * D00 - γ • 1)).trace).re) =
+      trDtK - trD0K - (trDt0 - trD00) =
       (((W * (DtKᴴ * DtK)).trace).re - ((W0 * (D0Kᴴ * D0K)).trace).re) -
       (((W * (Dt0ᴴ * Dt0)).trace).re - ((W0 * (D00ᴴ * D00)).trace).re) := by
+    dsimp only [trDtK, trD0K, trDt0, trD00]
     simp only [Matrix.mul_sub, Matrix.trace_sub, Complex.sub_re]
     ring
-  have htaylor := concrete_diff_gram_geodesic_taylor_explicit_C2
-    W (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2) (paperBlockB t b3 d3 e3 Y3)
-    W0 (FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))
-    (-(FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) Z U₀ r hW hW0 hZ hU₀1 hU₀2
+  have hD0_eq : ∀ U : Matrix (Fin 3 × n) (Fin 3 × n) ℂ,
+      paperUnperturbedD U = A0 - U * B0 * Uᴴ := by
+    intro U
+    simp only [paperUnperturbedD, A0, B0, Matrix.mul_neg, Matrix.neg_mul, sub_neg_eq_add]
+  have htaylor_raw := concrete_diff_gram_geodesic_taylor_explicit_C2
+    W At Bt W0 A0 B0 Z U₀ r hW hW0 hZ hU₀1 hU₀2
+  have htaylor : |(trDtK - trD0K - (trDt0 - trD00)) - r * G1| ≤
+      C2 * frobNorm Z ^ 2 * r ^ 2 := by
+    rw [hshift_eq]
+    have hD0K' : D0K = A0 - K * B0 * Kᴴ := hD0_eq K
+    have hD00' : D00 = A0 - U₀ * B0 * U₀ᴴ := hD0_eq U₀
+    rw [hD0K', hD00']
+    exact htaylor_raw
   have hZ_sq : frobNorm Z ^ 2 ≤ 1 := by
     have := pow_le_pow_left₀ (frobNorm_nonneg Z) hZ_norm 2
     simpa using this
-  have hC2_nn : 0 ≤
-      2 * frobNorm W * frobNorm ((paperBlockB t b3 d3 e3 Y3)ᴴ * paperBlockB t b3 d3 e3 Y3 -
-        (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-      2 * frobNorm (W - W0) * frobNorm ((-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-        (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-      4 * frobNorm (W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ) *
-        frobNorm (paperBlockB t b3 d3 e3 Y3 -
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-      4 * frobNorm (W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ -
-        W0 * (FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ) *
-        frobNorm (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)) := by
-    positivity
+  have hC2_nn : 0 ≤ C2 := by
+    dsimp only [C2]
+    have h1 := frobNorm_nonneg W
+    have h2 := frobNorm_nonneg (Btᴴ * Bt - B0ᴴ * B0)
+    have h3 := frobNorm_nonneg (W - W0)
+    have h4 := frobNorm_nonneg (B0ᴴ * B0)
+    have h5 := frobNorm_nonneg (W * Atᴴ)
+    have h6 := frobNorm_nonneg (Bt - B0)
+    have h7 := frobNorm_nonneg (W * Atᴴ - W0 * A0ᴴ)
+    have h8 := frobNorm_nonneg B0
+    nlinarith
   have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith
-  have hquad_term :
-      (2 * frobNorm W * frobNorm ((paperBlockB t b3 d3 e3 Y3)ᴴ * paperBlockB t b3 d3 e3 Y3 -
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-            (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-        2 * frobNorm (W - W0) * frobNorm ((-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-        4 * frobNorm (W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ) *
-          frobNorm (paperBlockB t b3 d3 e3 Y3 -
-            (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) +
-        4 * frobNorm (W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ -
-          W0 * (FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ) *
-          frobNorm (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) *
-        frobNorm Z ^ 2 * r ^ 2 ≤ (c0 / 4) * a ^ 2 := by
-    have h1 : _ * frobNorm Z ^ 2 ≤ c0 / 9 := by nlinarith
-    have h2 : (_ * frobNorm Z ^ 2) * r ^ 2 ≤ (c0 / 9) * ((9 / 4 : ℝ) * a ^ 2) := by
-      exact mul_le_mul h1 hr2 (sq_nonneg r) (by positivity)
+  have hquad_term : C2 * frobNorm Z ^ 2 * r ^ 2 ≤ (c0 / 4) * a ^ 2 := by
+    have h1 : C2 * frobNorm Z ^ 2 ≤ c0 / 9 := by nlinarith
+    have h2 : (C2 * frobNorm Z ^ 2) * r ^ 2 ≤ (c0 / 9) * ((9 / 4 : ℝ) * a ^ 2) :=
+      mul_le_mul h1 hr2 (sq_nonneg r) (by positivity)
     nlinarith
   have hlin_term :
       |r| * (Cg * t ^ 3 * Real.sqrt Dsq) ≤
@@ -920,31 +958,14 @@ theorem physical_paperDeformedD_shifted_eq_coerce_no_hshift {n : Type*} [Fintype
         rw [mul_pow, Real.sq_sqrt (by linarith)]
       nlinarith
     linarith
-  have hdiff_abs := abs_le.mp htaylor
-  have hlin_abs :
-      |r * (((W * (Z * (U₀ * ((paperBlockB t b3 d3 e3 Y3)ᴴ * paperBlockB t b3 d3 e3 Y3 -
-        (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) -
-        (U₀ * ((paperBlockB t b3 d3 e3 Y3)ᴴ * paperBlockB t b3 d3 e3 Y3 -
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-            (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) * Z)).trace).re +
-      (((W - W0) * (Z * (U₀ * ((-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-        (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) -
-        (U₀ * ((-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ *
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) * Z)).trace).re -
-      2 * (((W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ) *
-        (Z * (U₀ * (paperBlockB t b3 d3 e3 Y3 -
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) -
-        (U₀ * (paperBlockB t b3 d3 e3 Y3 -
-          (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * U₀ᴴ) * Z)).trace).re -
-      2 * (((W * (paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2)ᴴ -
-        W0 * (FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))ᴴ) *
-        (Z * (U₀ * (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)) * U₀ᴴ) -
-        (U₀ * (-FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)) * U₀ᴴ) * Z)).trace).re)| ≤
-      |r| * (Cg * t ^ 3 * Real.sqrt Dsq) := by
+  have hdiff_lo := (abs_le.mp htaylor).1
+  have hlin_abs : |r * G1| ≤ |r| * (Cg * t ^ 3 * Real.sqrt Dsq) := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hgrad (abs_nonneg r)
   have hlin_lo := (abs_le.mp hlin_abs).1
+  have hcenter' : c_center * t ^ 4 * Dsq ≤ trDt0 - trD00 := hcenter
+  have hrigid' : c0 * a ^ 2 ≤ trD0K := hrigid
+  change (c_center / 2) * t ^ 4 * Dsq + (c0 / 2) * a ^ 2 ≤ trDtK
   linarith
 
 /-- **Unconditional Physical `paperDeformedD` Nonmember `matOpNormSq` Gap (Zero `hshift`)**:
@@ -1144,10 +1165,10 @@ theorem matOpNormSq_lipschitz_frobNorm {m : Type*} [Fintype m] [DecidableEq m] [
 /-- **Continuity of `matOpNormSq` on All Complex Square Matrices**. -/
 theorem matOpNormSq_continuous_on_matrices {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m] :
     Continuous (fun A : Matrix m m ℂ => matOpNormSq A) := by
-  have hsum_cont : ∀ {ι : Type*} (s : Finset ι) (f : ι → Matrix m m ℂ → ℝ),
+  have hsum_cont : ∀ (s : Finset m) (f : m → Matrix m m ℂ → ℝ),
       (∀ i ∈ s, Continuous (f i)) → Continuous (fun A => ∑ i ∈ s, f i A) := by
     classical
-    intro ι s
+    intro s
     induction s using Finset.induction_on with
     | empty => intro _ _; simpa using continuous_const
     | insert a s ha ih =>
@@ -1161,7 +1182,8 @@ theorem matOpNormSq_continuous_on_matrices {m : Type*} [Fintype m] [DecidableEq 
   have hfrob_cont : Continuous (fun A : Matrix m m ℂ => frobNorm A) := by
     unfold frobNorm frobNormSq
     refine Real.continuous_sqrt.comp ?_
-    refine hsum_cont Finset.univ _ fun i _ => hsum_cont Finset.univ _ fun j _ => ?_
+    refine hsum_cont (Finset.univ : Finset m) _ fun i _ =>
+      hsum_cont (Finset.univ : Finset m) _ fun j _ => ?_
     exact Complex.continuous_normSq.comp ((continuous_apply j).comp (continuous_apply i))
   rw [continuous_iff_continuousAt]
   intro A
@@ -1171,10 +1193,9 @@ theorem matOpNormSq_continuous_on_matrices {m : Type*} [Fintype m] [DecidableEq 
   have hM_pos : 0 < M := by have := frobNorm_nonneg A; linarith
   have hcont_sub : ContinuousAt (fun B : Matrix m m ℂ => frobNorm (B - A)) A :=
     (hfrob_cont.comp (continuous_id.sub continuous_const)).continuousAt
-  have hzero : frobNorm (A - A) = 0 := by
-    rw [sub_self]; exact (frobNorm_eq_zero_iff_mat 0).mpr rfl
+  have hf0 : frobNorm (0 : Matrix m m ℂ) = 0 := (frobNorm_eq_zero_iff_mat 0).mpr rfl
   have htend : Filter.Tendsto (fun B : Matrix m m ℂ => frobNorm (B - A)) (nhds A) (nhds 0) := by
-    simpa [hzero] using hcont_sub.tendsto
+    simpa [hf0] using hcont_sub.tendsto
   have hev := (Metric.tendsto_nhds.mp htend) (min 1 (ε / M))
     (lt_min zero_lt_one (div_pos hε hM_pos))
   refine hev.mono fun B hdist => ?_
@@ -1222,7 +1243,7 @@ theorem physical_paperDeformedD_unitary_orbit_min_attained_and_gap
       matOpNormSq (paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K)) :=
     matOpNormSq_continuous_on_matrices.comp hcont_D
   obtain ⟨K_min, hK_mem, hK_min⟩ :=
-    continuous_attains_min_on_unitarySet (n := Fin 3 × n) _ hcont
+    continuous_attains_min_on_unitarySet hcont
   exact ⟨K_min, hK_mem, hK_min, hgap K_min hK_mem⟩
 
 /-!
@@ -1250,8 +1271,8 @@ private lemma matOpNormSq_reindex_p18 {m p : Type*} [Fintype m] [DecidableEq m] 
     congr 1
     simp only [Matrix.mulVec, dotProduct, Matrix.reindex_apply, Matrix.submatrix_apply,
       Function.comp_apply]
-    refine (Fintype.sum_equiv e (fun j => A i j * v (e j))
-      (fun j => A (e.symm (e i)) (e.symm j) * v j) fun j => ?_).symm
+    refine Fintype.sum_equiv e (fun j => A i j * v (e j))
+      (fun j => A (e.symm (e i)) (e.symm j) * v j) fun j => ?_
     simp
   have hvnorm : ∀ v : p → ℂ, vecNormSq (v ∘ e) = vecNormSq v := by
     intro v

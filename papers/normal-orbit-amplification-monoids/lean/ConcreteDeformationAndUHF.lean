@@ -43,7 +43,8 @@ private lemma s5_sq_eq : s5 ^ 2 = 5 := by
   unfold s5; exact_mod_cast Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
 
 /-- Every entry of the actual 3×3 reference reflection `RRef` is nonzero
-(Sections 5.3 & 6: `every R_{ij} ≠ 0`, enabling canonical gauge recovery). -/\ntheorem RRef_entry_nonzero (i j : Fin 3) : RRef i j ≠ 0 := by
+(Sections 5.3 & 6: `every R_{ij} ≠ 0`, enabling canonical gauge recovery). -/
+theorem RRef_entry_nonzero (i j : Fin 3) : RRef i j ≠ 0 := by
   have hs2 : s2 ≠ 0 := s2_ne_zero
   have hs5 : s5 ≠ 0 := s5_ne_zero
   have hstar2 : star s2 = s2 := by unfold s2; simp
@@ -121,7 +122,8 @@ theorem ERef_mul_vvRef : ERef * vvRef = vvRef := by
 
 private lemma vvRef_mul_ERef : vvRef * ERef = vvRef := by
   have h := congrArg Matrix.conjTranspose ERef_mul_vvRef
-  rwa [Matrix.conjTranspose_mul, ERef_hermitian, vvRef_hermitian] at h
+  rw [Matrix.conjTranspose_mul, ERef_hermitian, vvRef_hermitian] at h
+  exact h
 
 /-- The complementary subprojection `ERef - vvRef` on the `ERef` face is Hermitian. -/
 theorem ERef_sub_vvRef_hermitian : (ERef - vvRef)ᴴ = ERef - vvRef := by
@@ -136,7 +138,6 @@ theorem ERef_sub_vvRef_idem : (ERef - vvRef) * (ERef - vvRef) = ERef - vvRef := 
 private lemma star_mul_self_re (z : ℂ) : (star z * z).re = ‖z‖ ^ 2 := by
   rw [Complex.sq_norm, Complex.normSq_apply, Complex.star_def]
   simp [Complex.mul_re]
-  ring
 
 private lemma quad_herm_idem_eq {n : Type*} [Fintype n]
     (P : Matrix n n ℂ) (hPh : Pᴴ = P) (hPi : P * P = P) (u : n → ℂ) :
@@ -188,19 +189,24 @@ theorem rhoRef_loewner_bounds (u : Fin 3 → ℂ) :
     rw [← hE, ← hv, ← hEv, ← Complex.add_re, ← Finset.sum_add_distrib]
     congr 1
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Matrix.sub_mulVec, Pi.sub_apply]
+    have hsub : ((ERef - vvRef) *ᵥ u) i = (ERef *ᵥ u) i - (vvRef *ᵥ u) i := by
+      rw [Matrix.sub_mulVec, Pi.sub_apply]
+    rw [hsub]
     ring
   have hrho : (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i).re =
       (5 / 28 : ℝ) * (∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2) +
       (23 / 28 : ℝ) * (∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2) := by
+    have hrho_def : rhoRef = ((5 : ℂ) / 28) • vvRef + ((23 : ℂ) / 28) • (ERef - vvRef) := rfl
     have hsum : (∑ i : Fin 3, star (u i) * (rhoRef *ᵥ u) i) =
         ((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i) +
         ((23 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * ((ERef - vvRef) *ᵥ u) i) := by
-      unfold rhoRef
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Pi.add_apply,
-        Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
+      have hmv : (rhoRef *ᵥ u) i =
+          ((5 : ℂ) / 28) * (vvRef *ᵥ u) i + ((23 : ℂ) / 28) * ((ERef - vvRef) *ᵥ u) i := by
+        rw [hrho_def, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Pi.add_apply,
+          Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
+      rw [hmv]
       ring
     rw [hsum, Complex.add_re]
     have h5 : (((5 : ℂ) / 28) * (∑ i : Fin 3, star (u i) * (vvRef *ᵥ u) i)).re =
@@ -214,6 +220,8 @@ theorem rhoRef_loewner_bounds (u : Fin 3 → ℂ) :
     Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hEv_nn : 0 ≤ ∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2 :=
     Finset.sum_nonneg fun _ _ => sq_nonneg _
+  set Sv : ℝ := ∑ i : Fin 3, ‖(vvRef *ᵥ u) i‖ ^ 2
+  set SEv : ℝ := ∑ i : Fin 3, ‖((ERef - vvRef) *ᵥ u) i‖ ^ 2
   rw [hrho, hsplit]
   constructor <;> linarith
 
@@ -253,10 +261,10 @@ theorem canonical_gauge_recovery_W {m : Type*} [Fintype m] [DecidableEq m]
 (Sections 5.3 & 6). -/
 theorem canonical_gauge_V_frobNorm_eq {m : Type*} [Fintype m] [DecidableEq m]
     (V W V' W' : Fin 3 → Matrix m m ℂ) (hW0 : W 0 = 1) (hW'0 : W' 0 = 1) (i : Fin 3) :
-    frobNorm (V i - V' i) =
-      ‖RRef i 0‖⁻¹ * frobNorm (blockOf (blockModel V W) i 0 - blockOf (blockModel V' W') i 0) := by
+    FreeWordAlgebra.frobNorm (V i - V' i) =
+      ‖RRef i 0‖⁻¹ * FreeWordAlgebra.frobNorm (blockOf (blockModel V W) i 0 - blockOf (blockModel V' W') i 0) := by
   rw [← canonical_gauge_recovery_V V W hW0 i, ← canonical_gauge_recovery_V V' W' hW'0 i,
-    ← smul_sub, frobNorm_smul, norm_inv]
+    ← smul_sub, FreeWordAlgebra.frobNorm_smul, norm_inv]
 
 /-!
 ## Part 2: Concrete Dual Weight `W` & Positive-Weight Global Deformation `D_E = ρ ⊗ W + Λ`
@@ -332,20 +340,31 @@ private lemma kron3_idem_W_quad {m : Type*} [Fintype m] [DecidableEq m]
   have hmul : ∀ i a, (kron3 P W *ᵥ u) (i, a) =
       ∑ k : Fin 3, P i k * (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a := by
     intro i a
-    have h1 : (kron3 P W *ᵥ u) (i, a) =
-        ∑ r : Fin 3, ∑ b : m, (P * P) i r * W a b * u (r, b) := by
-      rw [hPi]
-      simp only [Matrix.mulVec, dotProduct, kron3, Matrix.of_apply, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun b _ => by ring
-    rw [h1]
-    simp_rw [Matrix.mul_apply, Finset.sum_mul, Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [Matrix.mulVec, dotProduct, hP1, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun r _ => by ring
+    symm
+    calc
+      ∑ k : Fin 3, P i k * (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a
+          = ∑ k : Fin 3, ∑ b : m, ∑ r : Fin 3, P i k * (W a b * (P k r * u (r, b))) := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              simp only [Matrix.mulVec, dotProduct, hP1, Finset.mul_sum]
+      _ = ∑ k : Fin 3, ∑ r : Fin 3, ∑ b : m, (P i k * P k r) * (W a b * u (r, b)) := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              rw [Finset.sum_comm]
+              refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun b _ => by ring
+      _ = ∑ r : Fin 3, ∑ b : m, (∑ k : Fin 3, P i k * P k r) * (W a b * u (r, b)) := by
+              rw [Finset.sum_comm]
+              refine Finset.sum_congr rfl fun r _ => ?_
+              rw [Finset.sum_comm]
+              refine Finset.sum_congr rfl fun b _ => by rw [← Finset.sum_mul]
+      _ = ∑ r : Fin 3, ∑ b : m, P i r * (W a b * u (r, b)) := by
+              refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun b _ => ?_
+              have hPir : ∑ k : Fin 3, P i k * P k r = P i r := by
+                have := congrArg (fun M => M i r) hPi
+                simpa [Matrix.mul_apply] using this
+              rw [hPir]
+      _ = (kron3 P W *ᵥ u) (i, a) := by
+              simp only [Matrix.mulVec, dotProduct, kron3, Matrix.of_apply,
+                Fintype.sum_prod_type]
+              refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun b _ => by ring
   rw [Fintype.sum_prod_type]
   calc
     ∑ i : Fin 3, ∑ a : m, star (u (i, a)) * (kron3 P W *ᵥ u) (i, a)
@@ -354,14 +373,16 @@ private lemma kron3_idem_W_quad {m : Type*} [Fintype m] [DecidableEq m]
               refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ => ?_
               rw [hmul i a, Finset.mul_sum]
               refine Finset.sum_congr rfl fun k _ => by ring
-    _ = ∑ k : Fin 3, ∑ a : m,
+    _ = ∑ a : m, ∑ k : Fin 3,
           (∑ i : Fin 3, star (u (i, a)) * P i k) *
             (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a := by
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun a _ => ?_
               rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun k _ => by rw [Finset.sum_mul]
-      |> (fun h => by rw [Finset.sum_comm]; exact h)
+              refine Finset.sum_congr rfl fun k _ => by rw [← Finset.sum_mul]
+    _ = ∑ k : Fin 3, ∑ a : m,
+          (∑ i : Fin 3, star (u (i, a)) * P i k) *
+            (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a := Finset.sum_comm
     _ = ∑ k : Fin 3, ∑ a : m,
           star ((kron3 P 1 *ᵥ u) (k, a)) *
             (W *ᵥ (fun b => (kron3 P 1 *ᵥ u) (k, b))) a := by
@@ -548,7 +569,8 @@ theorem deformed_Gt_at_identity_eq_trace_Wf {m : Type*} [Fintype m] [DecidableEq
                 refine Finset.sum_congr rfl fun c _ => by ring
     have hrhoE : rhoRef * ERef = rhoRef := by
       have h := congrArg Matrix.conjTranspose ERef_mul_rhoRef
-      rwa [Matrix.conjTranspose_mul, rhoRef_hermitian, ERef_hermitian] at h
+      rw [Matrix.conjTranspose_mul, rhoRef_hermitian, ERef_hermitian] at h
+      exact h
     rw [hmul, hrhoE]
     simp only [Matrix.trace, Matrix.diag, kron3, Matrix.of_apply, Fintype.sum_prod_type]
     calc
@@ -793,9 +815,8 @@ theorem blockEmbed_normTrace {h q : ℕ} (hq : 0 < q) (X : Matrix (Fin h) (Fin h
   unfold normTrace
   have htr : Matrix.trace (blockEmbed q X) = (q : ℂ) * Matrix.trace X := by
     simp only [Matrix.trace, Matrix.diag, blockEmbed, Matrix.of_apply, Fintype.sum_prod_type,
-      ↓reduceIte, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    rw [← Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => by ring
+      ↓reduceIte, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      ← Finset.mul_sum]
   rw [htr, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
   push_cast
   have hq0 : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hq.ne'
@@ -805,7 +826,7 @@ theorem blockEmbed_normTrace {h q : ℕ} (hq : 0 < q) (X : Matrix (Fin h) (Fin h
 theorem blockEmbed_normFrobNormSq {h q : ℕ} (hq : 0 < q) (X : Matrix (Fin h) (Fin h) ℂ) :
     ((Fintype.card (Fin h × Fin q) : ℝ)⁻¹) * frobNormSq (blockEmbed q X) =
       ((Fintype.card (Fin h) : ℝ)⁻¹) * frobNormSq X := by
-  rw [frobNormSq_eq_re_trace, frobNormSq_eq_re_trace,
+  rw [← frobNormSq_eq_re_trace, ← frobNormSq_eq_re_trace,
     blockEmbed_conjTranspose, ← blockEmbed_mul]
   have htr := congrArg Complex.re (blockEmbed_normTrace hq (Xᴴ * X))
   unfold normTrace at htr
@@ -838,7 +859,7 @@ theorem idempotent_matrix_trace_eq_finrank {n : Type*} [Fintype n] [DecidableEq 
       rintro x ⟨y, rfl⟩ hx
       have hfx : f (f y) = 0 := hx
       rwa [hff y] at hfx
-    · rw [Submodule.codisjoint_iff]
+    · rw [codisjoint_iff]
       ext x
       simp only [Submodule.mem_top, iff_true]
       have hmem : f x + (x - f x) ∈ LinearMap.range f ⊔ LinearMap.ker f := by
@@ -853,15 +874,15 @@ theorem idempotent_matrix_trace_eq_finrank {n : Type*} [Fintype n] [DecidableEq 
     rw [LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ n) f]
     congr 1
     ext i j
-    simp [f, LinearMap.toMatrix_apply, Matrix.mulVec, dotProduct]
+    simp [f, Matrix.mulVec, dotProduct, Pi.single_apply]
   rw [htr1, LinearMap.trace_eq_matrix_trace ℂ b f]
   simp only [Matrix.trace, Matrix.diag, Fintype.sum_sum_type]
   have hleft : ∀ i, LinearMap.toMatrix b b f (Sum.inl i) (Sum.inl i) = 1 := fun i => by
     rw [LinearMap.toMatrix_apply]
     have hbi : f (b (Sum.inl i)) = b (Sum.inl i) := by
       have hmem : b (Sum.inl i) ∈ LinearMap.range f := by
-        dsimp [b, e]
-        exact (b1 i).2
+        change ((b1.prod b2) (Sum.inl i)).1.1 + ((b1.prod b2) (Sum.inl i)).2.1 ∈ LinearMap.range f
+        simp [Module.Basis.prod_apply]
       rcases hmem with ⟨y, hy⟩
       rw [← hy, hff y]
     rw [hbi, b.repr_self]
@@ -870,12 +891,12 @@ theorem idempotent_matrix_trace_eq_finrank {n : Type*} [Fintype n] [DecidableEq 
     rw [LinearMap.toMatrix_apply]
     have hbj : f (b (Sum.inr j)) = 0 := by
       have hmem : b (Sum.inr j) ∈ LinearMap.ker f := by
-        dsimp [b, e]
-        exact (b2 j).2
+        change ((b1.prod b2) (Sum.inr j)).1.1 + ((b1.prod b2) (Sum.inr j)).2.1 ∈ LinearMap.ker f
+        simp [Module.Basis.prod_apply]
       exact hmem
     rw [hbj, map_zero]
     simp
-  simp [hleft, hright]
+  simp [hleft, hright, f]
 
 /-- Quantization of the normalized trace of any idempotent projection in `M_{m₀ h}(ℂ)`:
 `m₀ * h * τ(P) ∈ {0, 1, ..., m₀ * h}` (Section 6). -/
@@ -911,9 +932,8 @@ theorem uhf_exact_attainment_from_quantized_projections {r m0 : ℕ} (hm0 : 0 < 
     rcases hproj i with ⟨j, P, hP, htr⟩
     obtain ⟨m, _, hm⟩ := uhf_projection_normTrace_quantized hm0 (hpos_h j) P hP
     refine ⟨j, m, ?_⟩
-    have hC : ((h j : ℚ) * c i : ℂ) = ((m : ℚ) : ℂ) := by
-      push_cast
-      rw [← htr, hm]
+    have hC : (((h j : ℚ) * c i : ℚ) : ℂ) = ((m : ℚ) : ℂ) := by
+      rw [Rat.cast_mul, Rat.cast_natCast, ← htr, hm, Rat.cast_natCast]
     exact Rat.cast_injective hC
   obtain ⟨J, m, hJ⟩ := uhf_common_stage_in_monoid h htower k c hsum hquant
   have hJS : h J ∈ S := by

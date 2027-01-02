@@ -1,0 +1,12 @@
+t51 prior 282/285 profiles; regenerated 425153 held fourth-axis rows
+108 all 64 root shards 115453/115453, zero unresolved ranks
+108 mask nodes 4152206 actual 39862 reverse 39719 twopass 57872955
+universal audit 20000 synthetic cases 15983 certified 358351 exact combinations 311582 equal-key checks
+181 minimum-axis vectors 974, empty pair query 84, 890 chart-certified, 81 queries, 5196 representatives in each field
+181 exact direct chart rank 42 35 35 0, full projective transfer checks 160*2
+diamond exhaustive 7581 ideals, 3025 pair-shadow checks, 9820 shared-pair possibilities, 1280 exact size-23 splits
+232 all 64 root shards 97907/97907, zero unresolved ranks
+232 mask nodes 5731953 actual 87304 reverse 86523 twopass 356051980
+complete-three-face 205189 initial, 1852 hold, 53 stable, 7 individual types, 13 nodes, 0 full multisets
+t53 missing-triple entire subcase: 12557 high-axis vectors, 3 empty domains, 12554 rank-certified, 53 queries, 2949 representative pairs per field, 320 independent full-chart ranks
+PASS entire t51 tuple, 89/111; 142<=R16<=145 unchanged

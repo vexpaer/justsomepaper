@@ -1,0 +1,41 @@
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+new51-0.completed 47 [5279655, 3902911, 364708]
+new51-1.completed 47 [428803, 175324, 69]
+s51-0.completed 26 [1106423, 106, 1]
+s51-1.completed 24 [3966, 1, 0]
+s51-2.completed 23 [3113, 1, 0]
+s51-3.completed 25 [1770012, 636, 0]
+min51-23.log 1 [54041, 517, 0]
+min51-116.log 1 [485123, 1751, 0]
+min51-149.log 1 [386020, 1323, 7]
+t51 residual 108 (28, 23, 23, 15, 23, 15, 15, 0)
+t51 residual 181 (29, 24, 22, 15, 22, 15, 15, 0)
+t51 residual 232 (31, 22, 22, 15, 22, 15, 15, 0)
+prefix53.completed 7 [179, 0, 0]
+order53.completed 10 [581463, 304308, 73387]
+is20.log 1 [1372, 0, 0]
+simd53-7.log 1 [5372191, 4498565, 8673]
+new53-17.log 1 [6365399, 1104, 651]
+t53 residual 16 (28, 23, 23, 15, 23, 15, 15, 0)
+PASS: t51 282/285; t53 22/23
+total representative pairs 5196
+total representative pairs 5196
+min vectors 974 empty pair query 84 certified 890 ranks Counter({(42, 35, 35, 0): 890}) queries 81 representatives 5196
+total representative pairs 2949
+total representative pairs 2949
+t53 vectors 12557 empty pair query 3 certified 12554 ranks Counter({(42, 35, 35, 0): 12554}) queries 53 representatives 2949
+t53 full 142-row projective transfer chart 160 two-prime 320 unrealizable vectors skipped 0
+ideals 7581 pair-shadow checks 3025 shared-pair possibilities 9820 size23 exact splits 1280
+cases 20000 certified 15983 exhaustive combinations 358351 key-equivalence audits 311582
+full 142-row projective transfer chart 160 two-prime 320 unrealizable vectors skipped 17
+t 51 profiles 205189 hier 179337 corner 24000 hold 1852 alloc 26892451
+initial 1687
+iter 0 profiles 1687 survive 74 tried 90128 valid 525
+iter 1 profiles 74 survive 53 tried 6775 valid 215
+iter 2 profiles 53 survive 53 tried 2434 valid 205
+types 7 profiles 53 sums 262 279 115 136
+nodes 13 sol 0
+univ51-108 complete 64 / 64 roots 115453 / 115453 counts {'mask nodes': 4152206, 'actual': 39862, 'reverse': 39719, 'c3pass': 1388014093, 'corPass': 80105142, 'twopass': 57872955, 'corCacheHit': 249647545, 'fallback': 6, 'candidate combinations': 5554289469, 'group combinations': 6995757007, 'individual checks': 242411291, 'subspaces': 62337, 'group pass': 3051525}
+shardD51-232 complete 64 / 64 roots 97907 / 97907 counts {'mask nodes': 5731953, 'actual': 87304, 'reverse': 86523, 'c3pass': 1358130957, 'corPass': 6927317812, 'twopass': 356051980, 'corCacheHit': 869454839, 'fallback': 20}
+PASS: t51 missing and complete-triple closure; 89/111 size-142 ledger

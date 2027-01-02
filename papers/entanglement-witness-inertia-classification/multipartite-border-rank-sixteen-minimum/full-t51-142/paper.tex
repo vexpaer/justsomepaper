@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{A complete size-142 tuple at minimum incidence 51\\\large Conditional pair geometry and four-corner jet transfer}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the entire rank-sixteen deletion tuple with 142 monomials, eight active variables, seven active link variables, and exact minimum incidence 51. The last three missing-triple profiles are eliminated in dependency order. Two use exhaustive, disjoint root-shard certificates; the intermediate one follows from a linearity constraint on missing triples and a six-variable paired-section rank chart with a single opposite-corner transfer. The complete-three-face branch has no admissible full incidence-type multiset. We also close the entire missing-triple subcase at incidence 53 by a high-incidence localization and the same transfer chart. The cumulative size-142 ledger is now 89 of 111; the universal witness-rank interval $142\le R_{16}\le145$ is unchanged.
+\end{abstract}
+
+\section{Scope and structural constraint}
+Let $I\subseteq 2^{[8]}$ be a downward monomial family of size 142, with generic sixteen-point full first-jet rank $D_{16}(I)$. We use the deletion ledger and rank certificates of the preceding supplements. Suppose that $I$ has minimum incidence 51 and seven active link variables. Every pair occurs: two disjoint incidence links with each size at least 51 force at least $3\cdot51>142$ total faces.
+
+If a triple is missing, split along its three axes. The preceding incidence-51 and incidence-53 supplement eliminated 282 of the 285 held size profiles, leaving
+\[
+\begin{array}{r|rrrrrrrr}
+\text{ID}&0&1&2&3&4&5&6&7\\\hline
+108&28&23&23&15&23&15&15&0\\
+181&29&24&22&15&22&15&15&0\\
+232&31&22&22&15&22&15&15&0 .
+\end{array}
+\]
+Every missing triple in a hypothetical rank-deficient family at incidence 51 has all its vertex incidences above 51; its three pair incidences equal 15. In particular an exact-minimum variable $w$ lies in no missing triple, so its link contains the entire two-skeleton (faces of size at most two).
+
+\paragraph{Shared-pair lemma.}
+Suppose two missing triples $abc$ and $abd$ share the pair $ab$. Its link, of size 15, is contained in the four-cube on the remaining four coordinates. It is therefore the cube with only its top face deleted. In the split along $a,b,c$, the singleton section of $a$ has at least 15 faces not containing $d$ (the shadow of the $ab$ section). The incidence of $ad$ is 15 and can receive at most seven faces from the $ac$ section, since a size-15 ideal has a link of size at most $\lfloor15/2\rfloor$. The $ab$ and $abc$ sections contribute none. Thus the $a$ singleton section contains at least eight faces containing $d$, and has size at least 23. The same holds for the $b$ singleton. After profile 108 is eliminated, neither remaining profile has two singleton sections of size at least 23. Consequently the missing triples in a rank-deficient family would form a linear three-uniform hypergraph: no two share a pair. Every pair section of the split therefore contains every base singleton.
+
+\section{Exact shard and subspace certificates}
+The profile-108 search excludes only the already certified 282 profile IDs. Canonicalize the five base variables by the minimum-incidence variable, apply monotonicity and exact fourth-axis compatibility, and use the established local generic rank and dual-mask certificates. At six assigned layers, the two unassigned layers can be certified by a relation-kernel restriction. We also use a four-corner specialization of 15 points, with allocations $(6,4,4,1)$, and one generic interior point. At the corners, a given coordinate block receives full six-variable jets at its own corner and single evaluations at the neighboring corners. The remaining row relations in the four blocks map to their nine-dimensional jets at the last point.
+
+A new shortcut is to eliminate the fixed-block span and group the possible local residual relation images by their reduced row-echelon subspace in the quotient. Every individual relation image must first be injective modulo the fixed span. If the span of each group's union is in direct sum with the other group spans, all choices certify rank at once. Otherwise it suffices to test one representative of each equal quotient-subspace combination; equal subspaces have the same direct-sum property. A failure returns to the existing compatible-mask and direct-rank search. Hence neither an infeasible mask choice nor a failed certificate proves a rank defect.
+
+Each exhaustive search is partitioned by a deterministic hash of its 11-integer depth-four root key. Every completed root is recorded, and 64 complete shard logs contain disjoint root keys in their correct hash buckets; the sum of each shard's completed and other-bucket roots agrees with the common total. For 108 the total is 115,453 roots, with 39,719 independent reverse prime comparisons. For 232, conditional on the absence of both 108 and 181, the total is 97,907 roots, with 86,523 independent reverse prime comparisons. Both searches have zero unresolved rank failure. We do not use the conditional search for 232 until both preceding profiles have been closed. Earlier certified profiles are not assumed to have been replayed a second time in this supplement.
+
+\section{A single chart closes profile 181}
+After 108 is excluded, the shared-pair lemma implies linearity. Name $w$ as the first base variable. Its section incidence vector is one of the 974 exact retained vectors with total 51. For each such vector, pair sections along the third splitting coordinate, producing four six-variable blocks of sizes
+\[
+ (m_0+m_4,m_1+m_5,m_2+m_6,m_3+m_7)=(51,39,37,15).
+\]
+For each block, enumerate all nested pairs of five-cube ideals of the specified sizes and specified incidences of $w$. Require the pair skeleton, the triples containing $w$, and all base singletons in every two-axis section. Canonicalization fixes $w$ and then uses the stabilizer of the first mask. The 81 distinct queries have 5,196 representative nested pairs, independently enumerated under two explicit GF(256) jet point sets. No extra minimum-degree restriction is needed. At 84 vectors some required pair domain is empty. All 890 others have the following lower bounds for generic full jets:
+\[
+\begin{array}{c|rrrr}
+\text{block}&00&10&01&11\\\hline
+\text{size}&51&39&37&15\\
+\text{full-jet count}&6&5&5&0\\
+\text{rank lower bound}&42&35&35&0 .
+\end{array}
+\]
+A nonzero finite-field minor certifies the corresponding characteristic-zero generic rank. Generic values at further distinct points raise the rank by one until the row dimension is reached, because independent polynomials have independent generic evaluation functionals.
+
+Allocate nine points to corner 10 and seven to corner 01 of the other two splitting coordinates. Move four of the former and two of the latter toward corner 00, leaving the other ten at their original corners. We describe the transfer explicitly. In the local chart at corner 10, write $s=1/x$, so at $y=0$ the polynomial is $f_{10}(z)+s f_{00}(z)$, and the normal $y$ derivative is $f_{11}(z)+s f_{01}(z)$. Here $z$ denotes the six variables of a block. In the chart at corner 01 the analogous expressions interchange the source corners. At moved points put the inverted coordinate at a nonzero small parameter, and elsewhere put it at zero.
+
+The source-10 block has full rank from five full $z$ jets and four values, since $35+4=39$; source 01 has full rank from five jets and two values, since $35+2=37$. These selected columns have no $f_{11}$ contribution. The normal derivatives toward 00 give sixteen pure $f_{00}$ values. At the six moved points the six base derivatives, after eliminating the source-block components, give a nonzero scalar times the $f_{00}$ derivatives modulo the already available $f_{00}$ values. Thus the target receives six full jets and ten extra values, giving rank at least $42+10\ge51$. Finally the other normal derivatives at all sixteen source points give sixteen $f_{11}$ values, modulo already eliminated blocks, and hence rank 15. The conditions on the generic $z$ points can be imposed simultaneously: each is the nonvanishing of a minor, and a finite product of nonzero polynomials is not zero. This establishes full rank 142 for every feasible retained vector in profile 181.
+
+Independent direct checks of the full projective-chart matrix for 160 selected combinations in the conservative pair domain, in two distinct ordinary prime fields and opposite elimination directions, confirm all 320 ranks. The analytic transfer and exhaustive pair tables, not those samples, establish the result.
+
+\section{Incidence 53: missing-triple subcase}
+The prior incidence-53 reduction leaves only profile 16, of sizes $(28,23,23,15,23,15,15,0)$. All three split variables have incidence 53, and every missing triple has all three vertex incidences exactly 53. The sum of incidences of the five base variables is at least
+\[
+ (5+20+30+8)+3(5+20+21)+3(5+18)=270>5\cdot53 .
+\]
+Indeed these are the least possible face-degree sums for the respective five-cube section sizes, found by filling lower cardinality layers first. Thus at least one base variable has incidence at least 54; name it $w$. It cannot belong to any missing triple, hence has the complete two-skeleton link. No linearity assumption on the missing-triple hypergraph is needed.
+
+The retained fourth-axis table has 12,557 vectors of total at least 54. Use the same paired-section rank procedure, but do not require the complete base singleton skeleton of a two-axis section beyond the required faces containing $w$ and the pair skeleton. The 53 distinct queries account for 2,949 nested representative pairs at each of two independent point sets. Three vectors have an empty required pair domain; the other 12,554 have the rank lower bounds $(42,35,35,0)$ at $(6,5,5,0)$ full jets for the four blocks of sizes $(51,38,38,15)$. Allocate eight points to each of the opposite source corners, move three points from each toward corner 00, and repeat the preceding transfer: the source ranks are $35+3=38$, the target rank at least $42+10\ge51$, and the last corner receives sixteen values. This rules out profile 16, hence all 23 missing-triple profiles at incidence 53. A separate 160-combination direct projective-chart audit confirms 320 independent prime-field ranks. The complete-three-face branch of incidence 53 still remains open.
+
+\section{Complete ledger tuple and reproducibility}
+If every three-face occurs, the complementary complete-three-face procedure gives 205,189 initial profiles. Hierarchy and corner certificates leave 1,852. Overlapping projections leave 53 stable profiles, determining seven admissible individual incidence types. Exact type-multiset search (13 nodes) yields zero full multisets. This branch is ruled out independently of the missing-triple case.
+
+Combining the prior 282 exclusions, unconditional 108, conditional 181 via the shared-pair lemma and transfer, then the completed conditional 232, excludes all 285 missing-triple profiles. Together with the complete-three-face replay, this proves $D_{16}(I)=142$ for the entire incidence-51 tuple. It adds exactly one full tuple: the ledger is 89 of 111, with 22 unresolved. The universal interval $142\le R_{16}\le145$ and provisional parent O/92 remain unchanged. Incidence 53 still has an unresolved complete-three-face branch, and the other unresolved tuples are not closed here. No Lean formalization or external peer review is claimed.
+
+The archive includes the two antecedent certificates, full replay sources, exact rank tables, independent audit programs, and all compact root logs in separately compressed files. AI-assisted research and verification.
+\end{document}

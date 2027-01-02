@@ -1,0 +1,17 @@
+# Exact certificate audit
+
+The previous missing-triple table was freshly regenerated: 285 held size profiles, 425,153 held fourth-axis vectors (SHA256 33849abaf89b19ddfcaa98c989b5e217232ed5938c4462cbd9f272da7ea452b9). The earlier 282 closed ordered profiles and their permutation coverage were preserved, not counted as new full runs. The sole residual IDs are 108, 181, 232.
+
+**108:** all 64 exact root shards, 115,453 distinct roots, 4,152,206 mask nodes, 39,862 direct ranks, 39,719 reverse prime comparisons, 57,872,955 last-two-layer certificates, no unresolved ranks. Additional local corner/group certificates are reported in the logs; these counts are compatible-domain and overapproximation checks, not distinct ideals. The synthetic quotient-subspace audit tested 20,000 group instances, 15,983 certified, 358,351 direct combinations and 311,582 equal-key checks.
+
+**181:** conditional only on the already excluded 108 and prior 282. The missing-triple shared-pair lemma implies linearity; all pair sections contain all base singletons. The 974 minimum-axis count vectors give 81 nested-pair queries, 5,196 canonical pairs in each of two independently seeded GF(256) tables. 84 vectors have an empty required pair domain; the remaining 890 have generic rank curves 42/35/35/0 at 6/5/5/0 jets, respectively. Opposite-corner transfer certifies rank 142. Separate exhaustive five-cube ideal audit checks 3,025 pair-shadow instances, 9,820 shared-pair possibilities and 1,280 exact size-23 splits. Full 142-row projective transfer matrices for 160 sampled conservative combinations pass 320 independent ordinary-prime rank comparisons. No minimum-degree floor used in the pair chart.
+
+**232:** conditional on both preceding closures and the earlier 282. All 64 shards, 97,907 distinct roots, 5,731,953 mask nodes, 87,304 direct ranks, 86,523 reverse comparisons, 356,051,980 last-two-layer certificates and no unresolved ranks. Both sets of shard keys were independently parsed, checked for exact hash buckets, disjointness, zero failures and common complete root count. Full logs retain all terminal root certificates and run summaries; progress-only lines omitted in the public compact copies. The ordinary prime comparisons are independent point choices, not complete end-to-end second executions.
+
+**Complete-three-face:** freshly replayed 205,189 initial profiles, 1,852 holds, 53 stable projections, seven individual types, 13 type search nodes, zero full multisets. Correct per-incidence exclusions are 56,57,63,64,70,71. The two branches exhaust the incidence-51 tuple.
+
+**Incidence 53 missing-triple subcase:** the base-incidence sum is at least 270, so a coordinate of incidence at least 54 lies in no missing triple. Exact high-axis profile enumeration, 12,557 vectors, 53 queries, 2,949 canonical pairs per field; three vectors have an empty domain and 12,554 achieve the 42/35/35/0 jet chart. Eight points at each source corner, three moved each, certify the final profile. A separate 160-combination full-chart audit passes 320 prime-field ranks. Hence all 23 missing-triple size profiles are excluded; the full incidence-53 tuple remains open.
+
+All listed new exact sources, prior certificate archives, queries, rank tables and audit scripts are in certificates.zip. No Lean or external review. Parent O/92 retained.
+
+Fresh extraction and audit-mode replay passed, including table regeneration, both transfer audits, complete-triple proof, and independent root partition checks. See replay.log.

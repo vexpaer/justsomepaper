@@ -1,0 +1,70 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{3em}
+\title{Five size-142 six-link tuples via independent two-target partial jets}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove full generic sixteen-point first-jet rank for all size-142 downward families in eight variables whose minimum incidence is $t\in\{28,29,30,33,34\}$ and whose corresponding link has six active variables. Independent partial scales remove the cancellation caused by nesting of the link and deletion. Twenty-three size profiles are handled by a single deficient target and the remaining 23 by a simultaneous two-target chart. Exact finite-field certificates cover every compatible shape, raising the complete size-142 ledger to 96 of 111. The universal rank-sixteen witness minimum remains bounded by $142\le R_{16}\le145$.
+\end{abstract}
+
+\section{Reduction to three sections}
+Let $I\subseteq 2^{[8]}$ be a downward family of size 142, with all eight variables active. Write $D_{16}(I)$ for the rank of value and first derivative evaluations of the monomials indexed by $I$ at sixteen generic points. Choose a minimum-incidence variable $x$ of degree $t$, whose link has six active variables. Among the other seven variables choose $y$ absent from that link. No face contains both $x$ and $y$. In the six remaining coordinates,
+\[
+ I=C\ \dot\cup\ xB\ \dot\cup\ yL,\qquad B,L\subseteq C,
+ \quad |B|=t,\quad |C|+|L|=142-t.
+\]
+Write $c=|C|$ and $l=|L|$. Minimality of $t$, and $L\subseteq C$, imply
+\[
+ \max(t,142-t-64)\le l\le\left\lfloor\frac{142-t}{2}\right\rfloor.
+\]
+For each base variable its incidences $(a,b,d)$ in $(C,B,L)$ satisfy
+$0\le a\le c/2$, $\max(0,a-c+t)\le b\le\min(a,t/2)$,
+$\max(0,a-c+l)\le d\le\min(a,l/2)$ and $a+b+d\ge t$.
+The lower bound on $b$ follows from the nesting of deletions, and the upper bound from nesting of links. These necessary conditions give the three incidence floors used in the exact enumeration. All six variables are active in $B$ by hypothesis and in $C,L$ by size. There are respectively 8, 8, 9, 10 and 11 local size profiles for the five values of $t$, totaling 46.
+
+\section{Two-target weighted partial-jet chart}
+Use the three projective corners $00,10,01$ in the $(x,y)$ coordinates; the fourth row section is empty. Write an arbitrary polynomial in the section as
+\[
+ F(z,x,y)=f_C(z)+x f_B(z)+y f_L(z)
+\]
+near $00$, where $z$ denotes six base variables. Allocate $(k_0,k_1,k_2)$ points with sum 16 to the three corners. Move $p$ of the original $k_0$ points toward $10$ and $q$ toward $01$ at outer coordinate $\varepsilon$; set $u=p+q<k_0$. Move each retained source point to $(\lambda_i\varepsilon^2,\mu_i\varepsilon^2)$, with independent outer scale coefficients. At every source point the two normal derivatives are exactly $f_B$ and $f_L$ evaluated at its base point. Subtract their scaled values from the value column to get the exact $C$ value. At a point originating at $10$ (local coordinate $x'=1/x$), the polynomial is $f_B+x'f_C+x'y f_L$; its normal $x'$ derivative supplies the exact $C$ value. The $01$ formula is analogous.
+
+Choose all seven local jet columns at retained source points, exact $C$ values at the $u$ fully moved points and at the $k_1+k_2$ target-origin points. The leading source matrix $S_C$ has $c$ rows and $7(k_0-u)+k_1+k_2+u$ columns. When it has full row rank, eliminate source components using a full minor. The target chart at $B$ has $k_1+p$ full jets and $k_0-p$ independent value columns; the chart at $L$ has $k_2+q$ full jets and $k_0-q$ values. For the fully moved source derivatives, subtract the source leading term by the chosen full source block and divide by $\varepsilon$. This leaves the target tangential derivative at leading order: the source block has only $O(\varepsilon^2)$ contamination, so the divided correction is $O(\varepsilon)$. The exact target normal values and target-origin jets need no such correction.
+
+Let $K_C$ be the column relation space of the source leading matrix and let $K_B,K_L$ be the row relation spaces of the two target matrices, of dimensions $d_B,d_L$. For a source relation $v$, the exact source leading columns cancel; the $\varepsilon^2$ residual comes only from the retained tangential source derivatives. It is the functional
+\[
+  \sum_{i\,\mathrm{retained}}\sum_{j=1}^6 v_{ij}
+  \bigl(\lambda_i \partial_j f_B(z_i)+
+         \mu_i \partial_j f_L(z_i)\bigr).
+\]
+Thus its pairing with the two target row relation spaces is a linear map
+$K_C\to (K_B\oplus K_L)^*$. Full rank $d_B+d_L$ supplies both missing target ranks after elimination and division by $\varepsilon^2$, proving a nonzero leading minor of the full 142-row first-jet matrix. This uses the actual paired shapes and point set, not independently selected shapes for two different seeds. Constant outer scales need not work because $B,L\subseteq C$: a source relation can annihilate the corresponding global inner derivative. Independent scales break that unwanted cancellation. We use two independently chosen explicit sets of base points in $\mathbb F_{1000033}$ with scale choices $\lambda_i=i^2+(s+1)(i+2)$ and $\mu_i=i^3+(s+2)(i+3)^2$ (indices $i\ge1$, seed index $s=0,1$). Each shape triple must pass in at least one corresponding seed. Nonzero polynomial minors modulo this prime imply nonzero characteristic-zero generic minors.
+
+\section{Exhaustive exact certificates}
+We enumerate all 7,828,353 nonempty six-variable downward families, by branching on the least remaining face: include it only if its immediate subsets are present, or exclude it together with every superset. For the $B$ section we keep a representative of each orbit under all 720 base-variable permutations; $C,L$ remain fully labeled. The action permutes the three sections simultaneously, so this retains every compatible shape up to an exact coordinate permutation. Test containment, size and incidence floors; when two projected relation spaces fail, use actual total incidence to discard only incompatible triples. Row and column kernels are computed by exact arithmetic with substitution checks. We use the true target nullity, not a prescribed rank inferred solely from column counts.
+
+The initial single-target chart chooses $d_L=0$ and moves the retained points only in the $x$ direction. The full leading target rank for $L$ is separately certified by exact six-variable rank curves. For each of the 16,412 degree/skeleton keys, enumerate all shapes in two independently seeded fields of order 256, take the minimum rank at each jet prefix within a key, and the maximum between independent fields and previously certified tables. The additional general values increase rank up to the row dimension since evaluations span the entire dual monomial space. These polynomial nonvanishing conditions can be imposed simultaneously with the paired source/$B$ minor, even if their finite-field witnesses use different points or characteristics. The rank-curve programs reproduce the previous plan byte-for-byte. Exactly 23 of the 46 size profiles have such a single-target plan. The other 23 use the two-target exact test above. The following counts concern complete profile certificates, not sampled shapes:
+\[
+\begin{array}{rrrr}
+\toprule
+t&\text{single target}&\text{two targets}&\text{total}\\
+\midrule
+28&5&3&8\\
+29&4&4&8\\
+30&4&5&9\\
+33&4&6&10\\
+34&6&5&11\\
+\midrule
+\text{total}&23&23&46\\
+\bottomrule
+\end{array}
+\]
+The single-target proof uses 2,609,181 exact source/target pairing checks. The joint chart uses 3,956,603,238 candidate triples; all compatible triples pass. An independent implementation of the joint local row relations uses incremental row-space evaluation with rollback, and an indexed alternative excludes pairs by distinct projective lines or by an exact projection to the annihilator of one target relation space. On the three incidence-28 joint profiles, the alternative versions reproduce the complete pair counts and zero failures. In an independent ordinary prime field $\mathbb F_{1000037}$, 522 direct full-chart checks of the single-target profiles all have full rank; 276 sampled joint profile shapes each attain full rank in at least one of six explicitly checked charts (1,656 checks). These direct ranks are corroboration, not a substitute for the exhaustive proof. The archive includes source, exact input tables, coverage and replay scripts, run logs and role-specific evidence.
+
+\section{Conclusion}
+Every size profile for each of the five stated tuples is either proved full by the single-target chart or by its two-target extension. Hence $D_{16}(I)=142$ throughout these five tuples. Combining with the previously independently certified 91 tuples gives 96 of 111; fifteen remain. The universal bound $142\le R_{16}\le145$ and provisional parent O/92 remain unchanged. No claim of exact minimum, full Lean verification, external peer review or separate O-level result. AI-assisted research and independent computational audit; earlier reductions and original sources are credited in the parent project.
+\end{document}

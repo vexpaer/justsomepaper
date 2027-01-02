@@ -134,6 +134,119 @@ theorem pauliEntry_zero_zero (p : Fin 4) :
     pauliEntry p false false = if p.val = 0 ∨ p.val = 3 then 1 else 0 := by
   fin_cases p <;> norm_num [pauliEntry]
 
+theorem sum_liftReg {n : ℕ} {α : Type*} [AddCommMonoid α]
+    (f : Register (n + 1) → α)
+    (hz : ∀ a, 2 ^ n ≤ a.val → f a = 0) :
+    (∑ a : Register (n + 1), f a) = ∑ a : Register n, f (liftReg a) := by
+  classical
+  calc
+    (∑ a : Register (n + 1), f a) =
+        ∑ a ∈ Finset.univ.filter (fun a : Register (n + 1) => a.val < 2 ^ n), f a := by
+      symm
+      apply Finset.sum_subset (Finset.filter_subset _ _)
+      intro a _ ha
+      apply hz
+      simpa using ha
+    _ = ∑ a : Register n, f (liftReg a) := by
+      symm
+      apply Finset.sum_bij (fun a _ => liftReg a)
+      · intro a _
+        simp [liftReg, a.isLt]
+      · intro a _ b _ e
+        apply Fin.ext
+        exact congrArg Fin.val e
+      · intro b hb
+        have hb' : b.val < 2 ^ n := by simpa using hb
+        exact ⟨⟨b.val, hb'⟩, Finset.mem_univ _, Fin.ext rfl⟩
+      · intro a _
+        rfl
+
+noncomputable def zeroPadLeft {n m : ℕ} (ψ : State n m) : State (n + 1) m :=
+  fun a b => if ha : a.val < 2 ^ n then ψ ⟨a.val, ha⟩ b else 0
+
+theorem zeroPadLeft_low {n m : ℕ} (ψ : State n m) (a : Register n)
+    (b : Register m) : zeroPadLeft ψ (liftReg a) b = ψ a b := by
+  simp [zeroPadLeft, liftReg, a.isLt]
+
+theorem zeroPadLeft_high {n m : ℕ} (ψ : State n m) (a : Register (n + 1))
+    (b : Register m) (ha : 2 ^ n ≤ a.val) : zeroPadLeft ψ a b = 0 := by
+  simp [zeroPadLeft, not_lt_of_ge ha]
+
+theorem pauliExpectation_zeroPadLeft {n m : ℕ} (ψ : State n m)
+    (p : Fin (n + 1) → Fin 4) (q : Fin m → Fin 4) :
+    pauliExpectation (zeroPadLeft ψ) p q =
+      if (p (Fin.last n)).val = 0 ∨ (p (Fin.last n)).val = 3 then
+        pauliExpectation ψ (fun i => p i.castSucc) q else 0 := by
+  classical
+  unfold pauliExpectation
+  have ha := sum_liftReg (n := n) (fun a : Register (n + 1) =>
+    ∑ b : Register m, ∑ c : Register (n + 1), ∑ d : Register m,
+      conj (zeroPadLeft ψ a b) * pauliStringEntry p a c *
+        pauliStringEntry q b d * zeroPadLeft ψ c d)
+    (by
+      intro a hz
+      have hh : ∀ b : Register m, zeroPadLeft ψ a b = 0 :=
+        fun b => zeroPadLeft_high ψ a b hz
+      simp [hh])
+  rw [ha]
+  have hc :
+      (∑ a : Register n, ∑ b : Register m, ∑ c : Register (n + 1), ∑ d : Register m,
+        conj (zeroPadLeft ψ (liftReg a) b) * pauliStringEntry p (liftReg a) c *
+          pauliStringEntry q b d * zeroPadLeft ψ c d) =
+      (∑ a : Register n, ∑ b : Register m, ∑ c : Register n, ∑ d : Register m,
+        conj (zeroPadLeft ψ (liftReg a) b) * pauliStringEntry p (liftReg a) (liftReg c) *
+          pauliStringEntry q b d * zeroPadLeft ψ (liftReg c) d) := by
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    apply sum_liftReg
+    intro c hz
+    have hh : ∀ d : Register m, zeroPadLeft ψ c d = 0 :=
+      fun d => zeroPadLeft_high ψ c d hz
+    simp [hh]
+  rw [hc]
+  simp only [zeroPadLeft_low, pauliStringEntry_low, pauliEntry_zero_zero]
+  split_ifs with h <;> simp
+
+noncomputable def pauliSnocEquiv (n : ℕ) :
+    ((Fin n → Fin 4) × Fin 4) ≃ (Fin (n + 1) → Fin 4) where
+  toFun x := Fin.snoc x.1 x.2
+  invFun p := (Fin.init p, p (Fin.last n))
+  left_inv := by rintro ⟨p, z⟩; simp
+  right_inv := by intro p; exact Fin.snoc_init_self p
+
+theorem stabilizerPurity_zeroPadLeft {n m : ℕ} (ψ : State n m) :
+    stabilizerPurity (zeroPadLeft ψ) = stabilizerPurity ψ := by
+  classical
+  unfold stabilizerPurity
+  have hs :
+      (∑ p : Fin (n + 1) → Fin 4, ∑ q : Fin m → Fin 4,
+          (pauliExpectation (zeroPadLeft ψ) p q) ^ 4) =
+      ∑ p : Fin n → Fin 4, ∑ z : Fin 4, ∑ q : Fin m → Fin 4,
+          (pauliExpectation (zeroPadLeft ψ) (Fin.snoc p z) q) ^ 4 := by
+    rw [← Equiv.sum_comp (pauliSnocEquiv n)
+      (fun p => ∑ q : Fin m → Fin 4,
+        (pauliExpectation (zeroPadLeft ψ) p q) ^ 4),
+      Fintype.sum_prod_type] <;> rfl
+  rw [hs]
+  have hd : (∑ p : Fin n → Fin 4, ∑ z : Fin 4, ∑ q : Fin m → Fin 4,
+          (pauliExpectation (zeroPadLeft ψ) (Fin.snoc p z) q) ^ 4) =
+      ∑ p : Fin n → Fin 4, 2 * ∑ q : Fin m → Fin 4,
+          (pauliExpectation ψ p q) ^ 4 := by
+    apply Finset.sum_congr rfl
+    intro p _
+    rw [Fin.sum_univ_four]
+    norm_num [pauliExpectation_zeroPadLeft] <;> ring
+  rw [hd, ← Finset.mul_sum, show n + 1 + m = n + m + 1 by omega, pow_succ]
+  have hn : (2 : ℝ) ^ (n + m) ≠ 0 := by positivity
+  field_simp [hn] <;> ring
+
+theorem stabilizerEntropy_zeroPadLeft {n m : ℕ} (ψ : State n m) :
+    stabilizerEntropy (zeroPadLeft ψ) = stabilizerEntropy ψ := by
+  unfold stabilizerEntropy
+  rw [stabilizerPurity_zeroPadLeft]
+
 /-- Single-qubit zero-ancilla transport on either register. No optimality
 hypothesis appears here. -/
 def H2 : Prop :=

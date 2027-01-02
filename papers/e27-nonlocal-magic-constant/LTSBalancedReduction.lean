@@ -25,6 +25,9 @@ theorem localMul_unitary {n : ℕ} {U A : LocalMatrix n}
         ∑ i : Register n, ∑ l : Register n, ∑ m : Register n,
           (conj (U i l) * conj (A l j)) * (U i m * A m k) := by
       simp only [localMul, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      exact Finset.sum_comm
     _ = ∑ l : Register n, ∑ i : Register n, ∑ m : Register n,
           (conj (U i l) * conj (A l j)) * (U i m * A m k) :=
       Finset.sum_comm
@@ -45,8 +48,18 @@ theorem localMul_unitary {n : ℕ} {U A : LocalMatrix n}
       intro i _
       ring
     _ = ∑ l : Register n, conj (A l j) * A l k := by
-      simp only [hU, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true]
+      apply Finset.sum_congr rfl
+      intro l _
+      calc
+        (∑ m : Register n, (conj (A l j) * A m k) *
+          (∑ i : Register n, conj (U i l) * U i m)) =
+            ∑ m : Register n, (conj (A l j) * A m k) *
+              (if l = m then 1 else 0) := by
+          apply Finset.sum_congr rfl
+          intro m _
+          rw [hU l m]
+        _ = conj (A l j) * A l k := by
+          simp [mul_ite]
     _ = if j = k then 1 else 0 := hA j k
 
 theorem localAction_comp {nA nB : ℕ}
@@ -87,10 +100,11 @@ theorem localAction_comp {nA nB : ℕ}
       intro e _
       apply Finset.sum_congr rfl
       intro f _
-      apply Finset.sum_congr rfl
-      intro c _
+      rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro d _
+      apply Finset.sum_congr rfl
+      intro c _
       ring
 
 /-- Equal dimensions and only a single local action. -/

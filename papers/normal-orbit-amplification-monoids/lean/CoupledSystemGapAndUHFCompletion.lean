@@ -638,10 +638,26 @@ theorem wordSeries_eval_coupled_norm_bound {n : Type*} [Fintype n] [DecidableEq 
   unfold tripleNorm
   linarith
 
+private lemma frobNorm_finset_sum_le {n : Type*} [Fintype n]
+    (f : ℕ → Matrix n n ℂ) :
+    ∀ m : ℕ, FreeWordAlgebra.frobNorm (∑ k ∈ Finset.range m, f k) ≤
+      ∑ k ∈ Finset.range m, FreeWordAlgebra.frobNorm (f k) := by
+  intro m
+  induction m with
+  | zero =>
+      simp only [Finset.range_zero, Finset.sum_empty]
+      have h0 : FreeWordAlgebra.frobNorm (0 : Matrix n n ℂ) = 0 := by
+        unfold FreeWordAlgebra.frobNorm frobNormSq
+        simp
+      linarith
+  | succ m ih =>
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      have hadd := FreeWordAlgebra.frobNorm_add_le (∑ k ∈ Finset.range m, f k) (f m)
+      linarith
+
 /-- Concrete Frobenius-norm bound for `matExp Z t - 1`:
 `‖matExp Z t - 1‖_F ≤ |t| ‖Z‖_F exp(|t| ‖Z‖_F)`, directly yielding `e^{X̂} - I = O(t²)`
 whenever `‖X̂‖_F = O(t²)` (Section 5.3). -/
-set_option maxHeartbeats 400000 in
 theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
     (Z : Matrix n n ℂ) (t : ℝ) :
     FreeWordAlgebra.frobNorm (matExp Z t - 1) ≤
@@ -664,19 +680,9 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
   have hpart_le : ∀ N : ℕ,
       FreeWordAlgebra.frobNorm (partSum N) ≤ |t| * M * Real.exp (|t| * M) := by
     intro N
-    have htri : ∀ m : ℕ, FreeWordAlgebra.frobNorm (∑ k ∈ Finset.range m, term k) ≤
-        ∑ k ∈ Finset.range m, FreeWordAlgebra.frobNorm (term k) := by
-      intro m
-      induction m with
-      | zero =>
-          simp only [Finset.range_zero, Finset.sum_empty]
-          have h0 : FreeWordAlgebra.frobNorm (0 : Matrix n n ℂ) = 0 := by
-            unfold FreeWordAlgebra.frobNorm frobNormSq
-            simp
-          linarith
-      | succ m ih =>
-          rw [Finset.sum_range_succ, Finset.sum_range_succ]
-          exact le_trans (FreeWordAlgebra.frobNorm_add_le _ _) (add_le_add_right ih _)
+    have htri : FreeWordAlgebra.frobNorm (partSum N) ≤
+        ∑ k ∈ Finset.range N, FreeWordAlgebra.frobNorm (term k) :=
+      frobNorm_finset_sum_le term N
     have hterm_le : ∀ k : ℕ,
         FreeWordAlgebra.frobNorm (term k) ≤ |t| * M * ((|t| * M) ^ k / (k.factorial : ℝ)) := by
       intro k
@@ -711,7 +717,7 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
       Real.sum_le_exp_of_nonneg (mul_nonneg (abs_nonneg t) hM) N
     calc
       FreeWordAlgebra.frobNorm (partSum N)
-          ≤ ∑ k ∈ Finset.range N, FreeWordAlgebra.frobNorm (term k) := htri N
+          ≤ ∑ k ∈ Finset.range N, FreeWordAlgebra.frobNorm (term k) := htri
       _ ≤ ∑ k ∈ Finset.range N, |t| * M * ((|t| * M) ^ k / (k.factorial : ℝ)) :=
           Finset.sum_le_sum fun k _ => hterm_le k
       _ = |t| * M * ∑ k ∈ Finset.range N, (|t| * M) ^ k / (k.factorial : ℝ) := by

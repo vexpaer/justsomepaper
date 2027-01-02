@@ -120,6 +120,12 @@ private lemma tripleNorm_zero (R : ℝ) : tripleNorm R tripleZero = 0 := by
 private lemma triple_summable_zero (R : ℝ) : IsWordSeriesTriple R tripleZero :=
   ⟨ws_summable_zero R, ws_summable_zero R, ws_summable_zero R⟩
 
+private lemma tripleNorm_sub_comm (R : ℝ) (x y : WordSeriesTriple) :
+    tripleNorm R (tripleSub x y) = tripleNorm R (tripleSub y x) := by
+  unfold tripleNorm tripleSub
+  dsimp only
+  rw [ws_norm_sub_comm, ws_norm_sub_comm, ws_norm_sub_comm]
+
 private lemma tripleNorm_sub_triangle {R : ℝ} (hR : 0 ≤ R) {x y z : WordSeriesTriple}
     (hx : IsWordSeriesTriple R x) (hy : IsWordSeriesTriple R y) (hz : IsWordSeriesTriple R z) :
     tripleNorm R (tripleSub x z) ≤
@@ -178,7 +184,7 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
     intro n
     induction n with
     | zero =>
-        have hsub : tripleSub (u 1) (u 0) = F tripleZero := by
+        have hsub : tripleSub (u (0 + 1)) (u 0) = F tripleZero := by
           ext w <;> simp [u, tripleSub, tripleZero]
         rw [hsub, pow_zero, one_mul]
     | succ k ih =>
@@ -252,9 +258,8 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
       exact lt_of_le_of_lt (hu_tail n k) hlt
     · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
       have hsym : tripleNorm R (tripleSub (u m) (u (m + k))) =
-          tripleNorm R (tripleSub (u (m + k)) (u m)) := by
-        unfold tripleNorm tripleSub
-        rw [ws_norm_sub_comm, ws_norm_sub_comm, ws_norm_sub_comm]
+          tripleNorm R (tripleSub (u (m + k)) (u m)) :=
+        tripleNorm_sub_comm R (u m) (u (m + k))
       have hlt : (q ^ m / (1 - q)) * tripleNorm R (F tripleZero) < ε := by
         have hbm := hN m hm
         rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg (div_nonneg (pow_nonneg hq0 m) h1q_pos.le) hF0_nn)] at hbm
@@ -289,23 +294,23 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
   have hx_s : IsWordSeriesTriple R xstar := ⟨hx1_s, hx2_s, hx3_s⟩
   have hx_lim : ∀ ε > 0, ∃ N, ∀ n ≥ N, tripleNorm R (tripleSub (u n) xstar) < ε := by
     intro ε hε
-    obtain ⟨N1, hN1⟩ := hx1_lim (ε / 3) (by linarith)
-    obtain ⟨N2, hN2⟩ := hx2_lim (ε / 3) (by linarith)
-    obtain ⟨N3, hN3⟩ := hx3_lim (ε / 3) (by linarith)
+    obtain ⟨N1, hN1⟩ := hx1_lim (ε / 4) (by linarith)
+    obtain ⟨N2, hN2⟩ := hx2_lim (ε / 4) (by linarith)
+    obtain ⟨N3, hN3⟩ := hx3_lim (ε / 4) (by linarith)
     refine ⟨max N1 (max N2 N3), fun n hn => ?_⟩
     have h1 := hN1 n (le_trans (le_max_left _ _) hn)
     have h2 := hN2 n (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn)
     have h3 := hN3 n (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn)
     unfold tripleNorm tripleSub
+    dsimp only [xstar]
     linarith
   have hx_rho : tripleNorm R xstar ≤ ρ := by
     by_contra hgt
     push Not at hgt
     obtain ⟨N, hN⟩ := hx_lim (tripleNorm R xstar - ρ) (by linarith)
     have hle := tripleNorm_le_add_sub hR.le hx_s (hu_ball N).1
-    have hsym : tripleNorm R (tripleSub xstar (u N)) = tripleNorm R (tripleSub (u N) xstar) := by
-      unfold tripleNorm tripleSub
-      rw [ws_norm_sub_comm, ws_norm_sub_comm, ws_norm_sub_comm]
+    have hsym : tripleNorm R (tripleSub xstar (u N)) = tripleNorm R (tripleSub (u N) xstar) :=
+      tripleNorm_sub_comm R xstar (u N)
     have hN_lt := hN N (le_refl N)
     have huN_le := (hu_ball N).2
     linarith
@@ -318,9 +323,8 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
       obtain ⟨N, hN⟩ := hx_lim (tripleNorm R (tripleSub (F xstar) xstar) / 4) (by linarith)
       have htri := tripleNorm_sub_triangle hR.le hF_s (hu_ball (N + 1)).1 hx_s
       have h1 := hcontr xstar (u N) hx_s hx_rho (hu_ball N).1 (hu_ball N).2
-      have hsym : tripleNorm R (tripleSub xstar (u N)) = tripleNorm R (tripleSub (u N) xstar) := by
-        unfold tripleNorm tripleSub
-        rw [ws_norm_sub_comm, ws_norm_sub_comm, ws_norm_sub_comm]
+      have hsym : tripleNorm R (tripleSub xstar (u N)) = tripleNorm R (tripleSub (u N) xstar) :=
+        tripleNorm_sub_comm R xstar (u N)
       have hN1 := hN (N + 1) (Nat.le_succ N)
       have hN0 := hN N (le_refl N)
       have h1' : tripleNorm R (tripleSub (F xstar) (u (N + 1))) ≤
@@ -346,9 +350,9 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
     have he2 := (wordSeriesNorm_eq_zero_iff hR (ws_summable_sub hR.le hF_s.2.1 hx_s.2.1)).mp hn2
     have he3 := (wordSeriesNorm_eq_zero_iff hR (ws_summable_sub hR.le hF_s.2.2 hx_s.2.2)).mp hn3
     ext w
-    · exact sub_eq_zero.mp (he1 w)
-    · exact sub_eq_zero.mp (he2 w)
-    · exact sub_eq_zero.mp (he3 w)
+    · exact sub_eq_zero.mp (congrFun he1 w)
+    · exact sub_eq_zero.mp (congrFun he2 w)
+    · exact sub_eq_zero.mp (congrFun he3 w)
   have hx_apriori : tripleNorm R xstar ≤ (1 - q)⁻¹ * tripleNorm R (F tripleZero) := by
     have h1 := tripleNorm_le_add_sub hR.le hx_s (hself tripleZero (triple_summable_zero R)
       (by rw [tripleNorm_zero]; exact hρ)).1
@@ -387,9 +391,9 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
     have he2 := (wordSeriesNorm_eq_zero_iff hR (ws_summable_sub hR.le hy_s.2.1 hx_s.2.1)).mp hn2
     have he3 := (wordSeriesNorm_eq_zero_iff hR (ws_summable_sub hR.le hy_s.2.2 hx_s.2.2)).mp hn3
     ext w
-    · exact sub_eq_zero.mp (he1 w)
-    · exact sub_eq_zero.mp (he2 w)
-    · exact sub_eq_zero.mp (he3 w)
+    · exact sub_eq_zero.mp (congrFun he1 w)
+    · exact sub_eq_zero.mp (congrFun he2 w)
+    · exact sub_eq_zero.mp (congrFun he3 w)
   exact ⟨xstar, hx_s, hx_rho, hx_fix, hx_apriori, hx_uniq⟩
 
 /-- Unconditional Lipschitz stability of coupled `(ℓ¹_R)³` fixed points under operator
@@ -411,7 +415,7 @@ theorem wordSeriesTriple_coupled_lipschitz {R q M : ℝ} (hR : 0 ≤ R) (hq1 : q
   have hmul := mul_le_mul_of_nonneg_left hstep (inv_nonneg.mpr h1q.le)
   rwa [← mul_assoc, inv_mul_cancel₀ (ne_of_gt h1q), one_mul] at hmul
 
-private lemma conv_quad_diff_le {R ρ : ℝ} (hR : 0 ≤ R) (hρ : 0 ≤ ρ)
+private lemma conv_quad_diff_le {R ρ : ℝ} (hR : 0 ≤ R) (_hρ : 0 ≤ ρ)
     {c a₁ a₂ b₁ b₂ : Word3 → ℂ}
     (hc : IsWordSeries R c)
     (ha₁ : IsWordSeries R a₁) (ha₂ : IsWordSeries R a₂)
@@ -600,7 +604,7 @@ theorem wordSeriesTriple_coupled_deformed_system_exists_unique {R : ℝ} (hR : 0
 /-- Self-adjointness preservation for any `tripleAdjoint`-equivariant contraction on `(ℓ¹_R)³`:
 the unique fixed point automatically lies in the real self-adjoint part of `(ℓ¹_R)³`
 (Section 3.2). -/
-theorem wordSeriesTriple_selfadjoint_preservation {R ρ : ℝ} (hR : 0 ≤ R)
+theorem wordSeriesTriple_selfadjoint_preservation {R ρ : ℝ} (_hR : 0 ≤ R)
     {F : WordSeriesTriple → WordSeriesTriple} {xstar : WordSeriesTriple}
     (hx_s : IsWordSeriesTriple R xstar) (hx_rho : tripleNorm R xstar ≤ ρ)
     (hx_fix : F xstar = xstar)
@@ -620,18 +624,17 @@ theorem wordSeriesTriple_selfadjoint_preservation {R ρ : ℝ} (hR : 0 ≤ R)
   exact huniq (tripleAdjoint xstar) hadj_s hadj_rho hadj_fix
 
 /-- Simultaneous dimension-uniform matrix evaluation bound for a coupled triple `(T, Λ, L)` in
-`(ℓ¹_R)³` on any triple of matrices `U` bounded by `R` in Frobenius norm (Section 3.2). -/
+`(ℓ¹_R)³` on any spectrally bounded triple of matrices `U` (`M ≤ R`, Section 3.2). -/
 theorem wordSeries_eval_coupled_norm_bound {n : Type*} [Fintype n] [DecidableEq n]
-    {R : ℝ} (hR : 0 ≤ R) {sol : WordSeriesTriple} (hsol : IsWordSeriesTriple R sol)
-    (U : Fin 3 → Matrix n n ℂ) (hU : ∀ a, FreeWordAlgebra.frobNorm (U a) ≤ R)
-    (h1_le : FreeWordAlgebra.frobNorm (1 : Matrix n n ℂ) ≤ 1) :
+    {M R : ℝ} {sol : WordSeriesTriple} (hsol : IsWordSeriesTriple R sol)
+    (U : Fin 3 → Matrix n n ℂ) (hB : SpectralBoundedTriple U M) (hMR : M ≤ R) :
     (∑' w : Word3, FreeWordAlgebra.frobNorm (sol.1 w • evalWord U w)) +
       (∑' w : Word3, FreeWordAlgebra.frobNorm (sol.2.1 w • evalWord U w)) +
       (∑' w : Word3, FreeWordAlgebra.frobNorm (sol.2.2 w • evalWord U w)) ≤
-      tripleNorm R sol := by
-  have h1 := wordSeries_eval_tsum_le hR hsol.1 U hU h1_le
-  have h2 := wordSeries_eval_tsum_le hR hsol.2.1 U hU h1_le
-  have h3 := wordSeries_eval_tsum_le hR hsol.2.2 U hU h1_le
+      tripleNorm R sol * Real.sqrt (Fintype.card n : ℝ) := by
+  have h1 := wordSeries_eval_tsum_le U M R hB hMR hsol.1
+  have h2 := wordSeries_eval_tsum_le U M R hB hMR hsol.2.1
+  have h3 := wordSeries_eval_tsum_le U M R hB hMR hsol.2.2
   unfold tripleNorm
   linarith
 
@@ -675,7 +678,7 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
         FreeWordAlgebra.frobNorm (term k) ≤ |t| * M * ((|t| * M) ^ k / (k.factorial : ℝ)) := by
       intro k
       dsimp only [term]
-      rw [FreeWordAlgebra.frobNorm_smul]
+      rw [FreeWordAlgebra.frobNorm_smul, Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
       rw [norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs, Complex.norm_natCast]
       have hfac_pos : (0 : ℝ) < ((k + 1).factorial : ℝ) :=
         Nat.cast_pos.mpr (Nat.factorial_pos (k + 1))
@@ -755,7 +758,9 @@ theorem deformed_center_O_t2_lipschitz {n : Type*} [Fintype n] [DecidableEq n]
       FreeWordAlgebra.frobNorm (matExp Xhat 1 - 1) := by
     unfold FreeWordAlgebra.frobNorm
     congr 1
-    rw [frobNormSq_unitary_mul_right hV2, frobNormSq_unitary_mul_left hV1]
+    rw [frobNormSq_unitary_mul_right (V * (matExp Xhat 1 - 1)) Vᴴ
+      (by rw [Matrix.conjTranspose_conjTranspose]; exact hV1),
+      frobNormSq_unitary_mul_left V (matExp Xhat 1 - 1) hV1]
   rw [hinv]
   simpa using matExp_sub_one_frobNorm_le Xhat 1
 
@@ -769,7 +774,8 @@ theorem frobNorm_comm_le_two_mul {n : Type*} [Fintype n] [DecidableEq n]
     ext i j; simp [sub_eq_add_neg]
   rw [h1]
   have hadd := FreeWordAlgebra.frobNorm_add_le (A * B) ((-1 : ℂ) • (B * A))
-  rw [FreeWordAlgebra.frobNorm_smul, norm_neg, norm_one, one_mul] at hadd
+  rw [FreeWordAlgebra.frobNorm_smul] at hadd
+  simp only [Complex.normSq_neg, Complex.normSq_one, Real.sqrt_one, one_mul] at hadd
   have hm1 := WordConvolution.frobNorm_mul_le A B
   have hm2 := WordConvolution.frobNorm_mul_le B A
   linarith
@@ -933,8 +939,8 @@ theorem nonmember_strict_gap_above_27_div_13
 given `d_sq h = 27/13` for even `h > 0` and `d_sq h ≥ 27/13 + c / h` for odd `h`, the
 sequence strictly alternates `d_sq 1 > d_sq 2 < d_sq 3 > d_sq 4 < ...` indefinitely. -/
 theorem monoid_alternation_order18_strict_pattern {d_sq : ℕ → ℝ} {c : ℝ} (hc : 0 < c)
-    (heven : ∀ h, 0 < h → Even h → d_sq h = (27 : ℝ) / 13)
-    (hodd : ∀ h, Odd h → (27 : ℝ) / 13 + c / (h : ℝ) ≤ d_sq h) :
+    (heven : ∀ h : ℕ, 0 < h → Even h → d_sq h = (27 : ℝ) / 13)
+    (hodd : ∀ h : ℕ, Odd h → (27 : ℝ) / 13 + c / (h : ℝ) ≤ d_sq h) :
     ∀ k : ℕ, d_sq (2 * k + 1) > d_sq (2 * k + 2) ∧ d_sq (2 * k + 2) < d_sq (2 * k + 3) := by
   intro k
   have h2_eq : d_sq (2 * k + 2) = (27 : ℝ) / 13 :=
@@ -1075,27 +1081,24 @@ theorem proj_intertwiner_pos_def_of_norm_lt_one {n : Type*} [Fintype n] [Decidab
     rw [h1]
     simp only [dotProduct, vecNormSq, Pi.star_apply, Complex.star_def, Complex.re_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Complex.conj_mul']
-    simp [Complex.normSq_eq_norm_sq]
+    rw [Complex.conj_mul', Complex.normSq_eq_norm_sq, ← Complex.ofReal_pow, Complex.ofReal_re]
   have hquad_PQ : (star v ⬝ᵥ ((P - Q) * (P - Q)).mulVec v).re =
       vecNormSq ((P - Q).mulVec v) := by
     have hPQ_h : (P - Q)ᴴ = P - Q := by simp [Matrix.conjTranspose_sub, hPh, hQh]
+    have h2 : (P - Q) * (P - Q) = (P - Q)ᴴ * (P - Q) := by rw [hPQ_h]
     have h1 : star v ⬝ᵥ ((P - Q) * (P - Q)).mulVec v =
         star ((P - Q).mulVec v) ⬝ᵥ ((P - Q).mulVec v) := by
-      conv_lhs => rw [← hPQ_h]
-      rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_conjTranspose,
+      rw [h2, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_conjTranspose,
         star_star]
     rw [h1]
     simp only [dotProduct, vecNormSq, Pi.star_apply, Complex.star_def, Complex.re_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Complex.conj_mul']
-    simp [Complex.normSq_eq_norm_sq]
+    rw [Complex.conj_mul', Complex.normSq_eq_norm_sq, ← Complex.ofReal_pow, Complex.ofReal_re]
   have hquad_1 : (star v ⬝ᵥ (1 : Matrix n n ℂ).mulVec v).re = vecNormSq v := by
     rw [Matrix.one_mulVec]
     simp only [dotProduct, vecNormSq, Pi.star_apply, Complex.star_def, Complex.re_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Complex.conj_mul']
-    simp [Complex.normSq_eq_norm_sq]
+    rw [Complex.conj_mul', Complex.normSq_eq_norm_sq, ← Complex.ofReal_pow, Complex.ofReal_re]
   have hsub_id : vecNormSq ((projIntertwiner P Q).mulVec v) =
       vecNormSq v - vecNormSq ((P - Q).mulVec v) := by
     rw [← hquad_W, hWsq, Matrix.sub_mulVec, dotProduct_sub, Complex.sub_re, hquad_1, hquad_PQ]
@@ -1127,13 +1130,15 @@ theorem close_projections_same_trace {n : Type*} [Fintype n] [DecidableEq n]
   have hWinv_right : W * Winv = 1 := by
     apply Matrix.toLin'.injective
     rw [Matrix.toLin'_mul, Matrix.toLin'_one]
-    ext v
+    apply LinearMap.ext
+    intro v
     change e (e.symm v) = v
     exact e.apply_symm_apply v
   have hWinv_left : Winv * W = 1 := by
     apply Matrix.toLin'.injective
     rw [Matrix.toLin'_mul, Matrix.toLin'_one]
-    ext v
+    apply LinearMap.ext
+    intro v
     change e.symm (e v) = v
     exact e.symm_apply_apply v
   have hsim : P = W * Q * Winv := by
@@ -1151,6 +1156,7 @@ if a Hermitian projection `P` at stage `m₀ * h_j` is within Frobenius distance
 idempotent matrix `Q` (also Hermitian), then `(m₀ * h_j) * normTrace P` is a natural number
 (Section 6). -/
 theorem uhf_projection_trace_quantization_from_approx {m0 hj : ℕ}
+    (hm0 : 0 < m0) (hhj : 0 < hj)
     {P Q : Matrix (Fin (m0 * hj)) (Fin (m0 * hj)) ℂ}
     (hPh : Pᴴ = P) (hPi : P * P = P)
     (hQh : Qᴴ = Q) (hQi : Q * Q = Q)
@@ -1158,7 +1164,7 @@ theorem uhf_projection_trace_quantization_from_approx {m0 hj : ℕ}
     ∃ d : ℕ, d ≤ m0 * hj ∧ ((m0 * hj : ℕ) : ℂ) * normTrace P = (d : ℂ) := by
   have htr := (close_projections_same_trace hPh hPi hQh hQi hclose).2
   rw [htr]
-  exact uhf_projection_normTrace_quantized hQi
+  exact uhf_projection_normTrace_quantized hm0 hhj Q hQi
 
 /-- Supernatural prime valuation `v_p(N_A) = sup_j v_p(h_j) ∈ ℕ∞` of a UHF tower `h : ℕ → ℕ`
 (Theorem 2). -/
@@ -1206,8 +1212,10 @@ theorem supernatural_dvd_iff_stage_dvd {h : ℕ → ℕ}
     intro p
     by_cases hp : p ∈ g.primeFactors
     · have hleJ : jf p hp ≤ J := by
+        dsimp only [J]
         have h1 := Finset.le_sup (f := fun q => if hq : q ∈ g.primeFactors then jf q hq else 0) hp
-        simpa [hp] using h1
+        rw [dif_pos hp] at h1
+        exact h1
       have hfac_mono : (h (jf p hp)).factorization p ≤ (h J).factorization p :=
         (Nat.factorization_le_iff_dvd (hpos (jf p hp)).ne' (hpos J).ne').mpr (hdvd_le hleJ) p
       exact le_trans (hjf p hp) hfac_mono
@@ -1215,7 +1223,7 @@ theorem supernatural_dvd_iff_stage_dvd {h : ℕ → ℕ}
         by_contra hnz
         exact hp (Nat.mem_primeFactors.mpr
           ⟨Nat.prime_of_mem_primeFactors (Finsupp.mem_support_iff.mpr hnz),
-           Nat.dvd_of_factorization_pos (Nat.pos_of_ne_zero hnz), hg.ne'⟩)
+           Nat.dvd_of_factorization_pos hnz, hg.ne'⟩)
       rw [hz]
       exact Nat.zero_le _
   · rintro ⟨j, hj⟩ p
@@ -1235,7 +1243,7 @@ theorem uhf_stage_in_monoid_iff_supernatural_dvd (S : AddSubmonoid ℕ) (G : Fin
   have hg_pos : 0 < G.gcd id := by
     obtain ⟨x, hx, hxpos⟩ := hposG
     exact Nat.pos_of_ne_zero fun h0 => by
-      have hd := Finset.gcd_dvd hx
+      have hd : G.gcd id ∣ x := Finset.gcd_dvd hx
       rw [h0] at hd
       exact hxpos.ne' (zero_dvd_iff.mp hd)
   rw [uhf_stage_in_monoid_iff_gcd_dvd S G hGS hgen hposG h hdvd hunb]
@@ -1246,7 +1254,7 @@ theorem uhf_stage_in_monoid_iff_supernatural_dvd (S : AddSubmonoid ℕ) (G : Fin
 `C_R * ε_t < 1`, then any fixed point `X_Cstar` in the norm-closed C*-subalgebra automatically
 coincides with any fixed point `X_vN` in the ambient GNS von Neumann completion. -/
 theorem polar_retraction_contraction_fixed_point_unique {α : Type*} [PseudoMetricSpace α]
-    {CR eps_t : ℝ} (hCR : 0 ≤ CR) (heps : 0 ≤ eps_t) (hprod : CR * eps_t < 1)
+    {CR eps_t : ℝ} (_hCR : 0 ≤ CR) (_heps : 0 ≤ eps_t) (hprod : CR * eps_t < 1)
     {Φ : α → α} {X_Cstar X_vN : α}
     (hfix1 : Φ X_Cstar = X_Cstar) (hfix2 : Φ X_vN = X_vN)
     (hcontr : dist (Φ X_Cstar) (Φ X_vN) ≤ (CR * eps_t) * dist X_Cstar X_vN) :

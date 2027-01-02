@@ -1,5 +1,5 @@
 name = "NormalOrbitMonoids"
-defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity"]
+defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra"]
 
 [[require]]
 name = "mathlib"
@@ -32,3 +32,6 @@ name = "TraceEstimatesAndPinching"
 
 [[lean_lib]]
 name = "AnalyticBoundsAndRigidity"
+
+[[lean_lib]]
+name = "FreeWordBanachAlgebra"

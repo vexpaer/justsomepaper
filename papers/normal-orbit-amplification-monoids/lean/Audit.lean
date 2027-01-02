@@ -7,6 +7,7 @@ import ReferenceModel
 import PerturbationAndCoercivity
 import TraceEstimatesAndPinching
 import AnalyticBoundsAndRigidity
+import FreeWordBanachAlgebra
 
 #print axioms NormalOrbitMonoids.mem_thresholdSubmonoid_iff
 #print axioms NormalOrbitMonoids.addSubmonoid_nat_finitely_generated
@@ -114,3 +115,25 @@ import AnalyticBoundsAndRigidity
 #print axioms NormalOrbitMonoids.AnalyticBounds.unitary_offdiag_frobNormSq_eq_half_partition_dist
 #print axioms NormalOrbitMonoids.AnalyticBounds.pos_weight_trace_le_of_loewner_bound
 #print axioms NormalOrbitMonoids.AnalyticBounds.pos_weight_trace_lt_zero_of_strict_loewner_bound
+
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_nonneg
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_sq
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_add_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_smul
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.evalWord_append
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.evalWord_reverse_conjTranspose
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_evalWord_mul_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_mul_evalWord_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.evalWord_adj_transposition
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_adj_transposition_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.trace_evalWord_adj_transposition
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_comm_evalWord_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.trace_adj_transposition_quadratic_comm_bound
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.wordWeightNorm_nonneg
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.wordWeightNorm_add_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.wordWeightNorm_adjoint
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.wordWeightNorm_mul_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.frobNorm_evalPoly_le
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.neumann_series_mul_sub
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.contraction_fixed_point_unique
+#print axioms NormalOrbitMonoids.FreeWordAlgebra.contraction_apriori_bound

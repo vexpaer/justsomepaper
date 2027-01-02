@@ -1618,7 +1618,6 @@ theorem section5_3_unconditional_eq_coerce_from_wordPoly
 /-- **End-to-End Section 5.3 Nonmember `c' t⁴ / h` Gap from `WordPoly` `eq:center` + `eq:rigid`**:
 wires `section5_3_unconditional_eq_coerce_from_wordPoly` directly into `nonmember_eps_ge_c_t4_div_h`,
 yielding `ε ≥ ((min κ μ / 4) * c_gap² / (CW * m₀)) * t⁴ / h`. -/
-set_option maxHeartbeats 400000 in
 theorem section5_3_nonmember_gap_from_wordPoly_end_to_end
     {n α0 α1 α2 : Type*} [Fintype n] [DecidableEq n]
     [Fintype α0] [DecidableEq α0] [Fintype α1] [DecidableEq α1] [Fintype α2] [DecidableEq α2]
@@ -1662,9 +1661,9 @@ theorem section5_3_nonmember_gap_from_wordPoly_end_to_end
   dsimp only at hcoerce
   have hc1_pos : 0 < min κ μ / 4 := div_pos (lt_min hκ hμ) (by norm_num)
   have hc2_pos : 0 < 2 * c0 / 9 := div_pos (mul_pos (by norm_num) hc0) (by norm_num)
-  exact nonmember_eps_ge_c_t4_div_h (min κ μ / 4) (2 * c0 / 9) CW t
+  exact nonmember_eps_ge_c_t4_div_h GtK (min κ μ / 4) (2 * c0 / 9) CW c_gap t
     (normFrobNormSq (Y 0 + Y 1 + Y 2) + normFrobNormSq (Y 0 * Y 1 - Y 1 * Y 0))
-    (r ^ 2) GtK ε c_gap m0 h
-    hc1_pos hc2_pos.le hCW hm0 hh (sq_nonneg r) hcoerce hD_lb hGt_ub
+    (r ^ 2) ε m0 h
+    hc1_pos hc2_pos.le hCW hm0 hh (sq_nonneg r) hcoerce hGt_ub hD_lb
 
 end NormalOrbitMonoids.ConcreteDeformationClosure

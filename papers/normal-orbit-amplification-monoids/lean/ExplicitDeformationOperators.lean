@@ -91,11 +91,16 @@ noncomputable def paperDeltaD {n : Type*} [Fintype n] [DecidableEq n]
     Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2 - K * paperDeltaB t b3 d3 e3 Y3 * Kᴴ
 
+private lemma frobNorm_mul_le_aux {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℂ) : frobNorm (A * B) ≤ frobNorm A * frobNorm B :=
+  WordConvolution.frobNorm_mul_le A B
+
 private lemma kron3_mul_aux {n : Type*} [Fintype n]
     (M N : Matrix (Fin 3) (Fin 3) ℂ) (B C : Matrix n n ℂ) :
-    kron3 M B * kron3 N C = kron3 (M * N) (B * C) := by
+    FaithfulInstantiation.kron3 M B * FaithfulInstantiation.kron3 N C =
+      FaithfulInstantiation.kron3 (M * N) (B * C) := by
   ext ⟨i, r⟩ ⟨j, s⟩
-  simp only [kron3, Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
+  simp only [FaithfulInstantiation.kron3, Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
   calc
     ∑ x : Fin 3, ∑ y : n, M i x * B r y * (N x j * C y s)
         = ∑ x : Fin 3, ∑ y : n, (M i x * N x j) * (B r y * C y s) := by
@@ -107,68 +112,75 @@ private lemma kron3_mul_aux {n : Type*} [Fintype n]
 
 private lemma kron3_conjTranspose_aux {n : Type*}
     (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
-    (kron3 M B)ᴴ = kron3 Mᴴ Bᴴ := by
+    (FaithfulInstantiation.kron3 M B)ᴴ = FaithfulInstantiation.kron3 Mᴴ Bᴴ := by
   ext ⟨i, r⟩ ⟨j, s⟩
-  simp [kron3, Matrix.conjTranspose_apply, star_mul']
+  simp [FaithfulInstantiation.kron3, Matrix.conjTranspose_apply, star_mul']
 
 private lemma kron3_add_left_aux {n : Type*}
     (M N : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
-    kron3 (M + N) B = kron3 M B + kron3 N B := by
+    FaithfulInstantiation.kron3 (M + N) B =
+      FaithfulInstantiation.kron3 M B + FaithfulInstantiation.kron3 N B := by
   ext ⟨i, r⟩ ⟨j, s⟩
-  simp [kron3, add_mul]
+  simp [FaithfulInstantiation.kron3, add_mul]
 
 private lemma kron3_smul_left_aux {n : Type*}
     (c : ℂ) (M : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix n n ℂ) :
-    kron3 (c • M) B = c • kron3 M B := by
+    FaithfulInstantiation.kron3 (c • M) B = c • FaithfulInstantiation.kron3 M B := by
   ext ⟨i, r⟩ ⟨j, s⟩
-  simp [kron3, mul_assoc]
+  simp [FaithfulInstantiation.kron3, mul_assoc]
 
 private lemma kron3_one_one {n : Type*} [DecidableEq n] :
-    kron3 (1 : Matrix (Fin 3) (Fin 3) ℂ) (1 : Matrix n n ℂ) =
+    FaithfulInstantiation.kron3 (1 : Matrix (Fin 3) (Fin 3) ℂ) (1 : Matrix n n ℂ) =
       (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) := by
   ext ⟨i, r⟩ ⟨j, s⟩
   by_cases h1 : i = j <;> by_cases h2 : r = s <;>
-    simp [kron3, Matrix.one_apply, h1, h2]
+    simp [FaithfulInstantiation.kron3, Matrix.one_apply, h1, h2]
 
 /-- Exact splitting `A(t) = A₀ ⊗ I + ΔA(t)` for all `t : ℝ`. -/
 theorem paperBlockA_eq_kron_add_delta {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 : ℂ) (Y1 Y2 : Matrix n n ℂ) :
     paperBlockA t b1 d1 e1 b2 d2 e2 Y1 Y2 =
-      kron3 A0Ref (1 : Matrix n n ℂ) + paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2 := by
+      FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ) +
+        paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2 := by
   ext ⟨i, r⟩ ⟨j, s⟩
   fin_cases i <;> fin_cases j <;>
-    simp [paperBlockA, paperDeltaA, blockDiag3, kron3, A0Ref, Matrix.diagonal_apply,
-      Matrix.one_apply]
+    simp [paperBlockA, paperDeltaA, blockDiag3, FaithfulInstantiation.kron3, A0Ref,
+      Matrix.diagonal_apply, Matrix.one_apply]
 
 /-- Exact splitting `B(t) = -(A₀ ⊗ I) + ΔB(t)` for all `t : ℝ`. -/
 theorem paperBlockB_eq_neg_kron_sub_delta {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b3 d3 e3 : ℂ) (Y3 : Matrix n n ℂ) :
     paperBlockB t b3 d3 e3 Y3 =
-      -(kron3 A0Ref (1 : Matrix n n ℂ)) + paperDeltaB t b3 d3 e3 Y3 := by
+      -(FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ)) + paperDeltaB t b3 d3 e3 Y3 := by
   ext ⟨i, r⟩ ⟨j, s⟩
   fin_cases i <;> fin_cases j <;>
-    simp [paperBlockB, paperDeltaB, blockDiag3, kron3, A0Ref, Matrix.diagonal_apply,
-      Matrix.one_apply]
+    simp [paperBlockB, paperDeltaB, blockDiag3, FaithfulInstantiation.kron3, A0Ref,
+      Matrix.diagonal_apply, Matrix.one_apply]
   ring
 
 /-- Exact splitting `𝔇(R ⊗ I) = D₀ ⊗ I + Δ𝔇(R ⊗ I)` for all `t : ℝ`. -/
 theorem paperDeformedD_at_RRef_eq_add_delta {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ) :
-    paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 (kron3 RRef (1 : Matrix n n ℂ)) =
-      kron3 D0Ref (1 : Matrix n n ℂ) +
-        paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 (kron3 RRef (1 : Matrix n n ℂ)) := by
+    paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3
+      (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)) =
+      FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ) +
+        paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3
+          (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)) := by
   unfold paperDeformedD paperDeltaD
   rw [paperBlockA_eq_kron_add_delta, paperBlockB_eq_neg_kron_sub_delta]
-  have hK_adj : (kron3 RRef (1 : Matrix n n ℂ))ᴴ = kron3 RRef (1 : Matrix n n ℂ) := by
+  have hK_adj : (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ))ᴴ =
+      FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ) := by
     rw [kron3_conjTranspose_aux, RRef_hermitian, Matrix.conjTranspose_one]
   have hR_conj :
-      kron3 RRef (1 : Matrix n n ℂ) * kron3 A0Ref (1 : Matrix n n ℂ) *
-        (kron3 RRef (1 : Matrix n n ℂ))ᴴ =
-      kron3 C0Ref (1 : Matrix n n ℂ) := by
+      FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ) *
+        FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ) *
+        (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ))ᴴ =
+      FaithfulInstantiation.kron3 C0Ref (1 : Matrix n n ℂ) := by
     rw [hK_adj, kron3_mul_aux, kron3_mul_aux, Matrix.mul_one, Matrix.mul_one]
     rfl
-  have hD0 : kron3 D0Ref (1 : Matrix n n ℂ) =
-      kron3 A0Ref (1 : Matrix n n ℂ) + kron3 C0Ref (1 : Matrix n n ℂ) := by
+  have hD0 : FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ) =
+      FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ) +
+        FaithfulInstantiation.kron3 C0Ref (1 : Matrix n n ℂ) := by
     unfold D0Ref
     exact kron3_add_left_aux A0Ref C0Ref 1
   rw [hD0, ← hR_conj]
@@ -178,9 +190,10 @@ theorem paperDeformedD_at_RRef_eq_add_delta {n : Type*} [Fintype n] [DecidableEq
 /-- Exact unperturbed Gram spectral gap identity on `Fin 3 × n`:
 `(D₀ ⊗ I)ᴴ (D₀ ⊗ I) - (27/13) I = -(23/13) (FRef ⊗ I)`. -/
 theorem kron3_D0Ref_gram_sub_gamma_eq {n : Type*} [Fintype n] [DecidableEq n] :
-    (kron3 D0Ref (1 : Matrix n n ℂ))ᴴ * kron3 D0Ref (1 : Matrix n n ℂ) -
+    (FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ))ᴴ *
+      FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ) -
       ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) =
-      -((23 : ℂ) / 13) • kron3 FRef (1 : Matrix n n ℂ) := by
+      -((23 : ℂ) / 13) • FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ) := by
   rw [kron3_conjTranspose_aux, Matrix.conjTranspose_one, kron3_mul_aux, Matrix.mul_one,
     D0Ref_spectral_decomp, ← kron3_one_one, kron3_add_left_aux,
     kron3_smul_left_aux, kron3_smul_left_aux]
@@ -215,10 +228,10 @@ theorem frobNorm_paperMatF_le {n : Type*} [Fintype n] [DecidableEq n]
       sq_abs]
   have hY_nn : 0 ≤ frobNorm Y := frobNorm_nonneg Y
   have hY2 : frobNorm (Y * Y) ≤ frobNorm Y ^ 2 := by
-    simpa [sq] using WordConvolution.frobNorm_mul_le Y Y
+    simpa [sq] using frobNorm_mul_le_aux Y Y
   have hY4 : frobNorm (Y * Y * Y * Y) ≤ frobNorm Y ^ 4 := by
-    have ha := WordConvolution.frobNorm_mul_le (Y * Y * Y) Y
-    have hb := WordConvolution.frobNorm_mul_le (Y * Y) Y
+    have ha := frobNorm_mul_le_aux (Y * Y * Y) Y
+    have hb := frobNorm_mul_le_aux (Y * Y) Y
     have hc : frobNorm (Y * Y * Y) ≤ frobNorm Y ^ 3 := by
       calc frobNorm (Y * Y * Y) ≤ frobNorm (Y * Y) * frobNorm Y := hb
         _ ≤ frobNorm Y ^ 2 * frobNorm Y := mul_le_mul_of_nonneg_right hY2 hY_nn
@@ -228,16 +241,16 @@ theorem frobNorm_paperMatF_le {n : Type*} [Fintype n] [DecidableEq n]
       _ = frobNorm Y ^ 4 := by ring
   have hterm1 : frobNorm ((((t : ℂ) ^ 2) * η * b) • (Y * Y)) ≤
       (‖η‖ * ‖b‖ * frobNorm Y ^ 2) * t ^ 2 := by
-    rw [frobNorm_smul, norm_mul, norm_mul, ht2]
+    rw [frobNorm_smul, ← Complex.norm_def, norm_mul, norm_mul, ht2]
     have hmul := mul_le_mul_of_nonneg_left hY2 (by positivity : 0 ≤ t ^ 2 * ‖η‖ * ‖b‖)
     linarith only [hmul]
   have hterm2 : frobNorm ((((t : ℂ) ^ 3) / d) • Y) ≤ ((|t| / ‖d‖) * frobNorm Y) * t ^ 2 := by
-    rw [frobNorm_smul, norm_div, ht3]
+    rw [frobNorm_smul, ← Complex.norm_def, norm_div, ht3]
     have hrew : |t| * t ^ 2 / ‖d‖ * frobNorm Y = |t| / ‖d‖ * frobNorm Y * t ^ 2 := by ring
     linarith only [hrew]
   have hterm3 : frobNorm ((((t : ℂ) ^ 4) * e / d) • (Y * Y * Y * Y)) ≤
       ((t ^ 2 * ‖e‖ / ‖d‖) * frobNorm Y ^ 4) * t ^ 2 := by
-    rw [frobNorm_smul, norm_div, norm_mul, ht4]
+    rw [frobNorm_smul, ← Complex.norm_def, norm_div, norm_mul, ht4]
     have hnn : 0 ≤ t ^ 2 * t ^ 2 * ‖e‖ / ‖d‖ := by positivity
     have hmul := mul_le_mul_of_nonneg_left hY4 hnn
     have hrew : t ^ 2 * t ^ 2 * ‖e‖ / ‖d‖ * frobNorm Y ^ 4 =
@@ -292,7 +305,7 @@ theorem frobNorm_paperDeltaA_and_B_le {n : Type*} [Fintype n] [DecidableEq n]
         (0 : Matrix n n ℂ)) =
         (-1 : ℂ) • blockDiag3 (paperMatF t eta1Ref b3 d3 e3 Y3) (0 : Matrix n n ℂ)
         (0 : Matrix n n ℂ) := by simp
-    rw [hneg, frobNorm_smul]
+    rw [hneg, frobNorm_smul, ← Complex.norm_def]
     simp only [norm_neg, norm_one, one_mul]
     unfold frobNorm
     rw [frobNormSq_blockDiag3]
@@ -304,12 +317,12 @@ theorem frobNorm_paperDeltaA_and_B_le {n : Type*} [Fintype n] [DecidableEq n]
 with `frobNorm ((D₀⊗I)ᴴ Δ𝔇 + Δ𝔇ᴴ (D₀⊗I) + Δ𝔇ᴴ Δ𝔇) ≤ 2 ‖D₀⊗I‖_F ‖Δ𝔇‖_F + ‖Δ𝔇‖_F²`. -/
 theorem paperDeformedD_gram_sub_unperturbed_eq {n : Type*} [Fintype n] [DecidableEq n]
     (t : ℝ) (b1 d1 e1 b2 d2 e2 b3 d3 e3 : ℂ) (Y1 Y2 Y3 : Matrix n n ℂ) :
-    let K0 := kron3 RRef (1 : Matrix n n ℂ)
-    let D0 := kron3 D0Ref (1 : Matrix n n ℂ)
+    let K0 := FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ)
+    let D0 := FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)
     let Δ := paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
     let Dt := paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0
     Dtᴴ * Dt - ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) =
-      -((23 : ℂ) / 13) • kron3 FRef (1 : Matrix n n ℂ) +
+      -((23 : ℂ) / 13) • FaithfulInstantiation.kron3 FRef (1 : Matrix n n ℂ) +
         (D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ) ∧
     frobNorm (D0ᴴ * Δ + Δᴴ * D0 + Δᴴ * Δ) ≤
       2 * frobNorm D0 * frobNorm Δ + frobNorm Δ ^ 2 := by
@@ -328,9 +341,9 @@ theorem paperDeformedD_gram_sub_unperturbed_eq {n : Type*} [Fintype n] [Decidabl
     rw [hrew, hbase]
   · have h1 := frobNorm_add_le (D0ᴴ * Δ + Δᴴ * D0) (Δᴴ * Δ)
     have h2 := frobNorm_add_le (D0ᴴ * Δ) (Δᴴ * D0)
-    have h3 := WordConvolution.frobNorm_mul_le D0ᴴ Δ
-    have h4 := WordConvolution.frobNorm_mul_le Δᴴ D0
-    have h5 := WordConvolution.frobNorm_mul_le Δᴴ Δ
+    have h3 := frobNorm_mul_le_aux D0ᴴ Δ
+    have h4 := frobNorm_mul_le_aux Δᴴ D0
+    have h5 := frobNorm_mul_le_aux Δᴴ Δ
     have hD0_adj : frobNorm D0ᴴ = frobNorm D0 := by
       unfold frobNorm; rw [frobNormSq_conjTranspose]
     have hΔ_adj : frobNorm Δᴴ = frobNorm Δ := by
@@ -424,8 +437,8 @@ theorem concrete_gram_geodesic_second_order_taylor {m : Type*} [Fintype m] [Deci
     calc |x - 2 * y| = |x + -(2 * y)| := by ring_nf
       _ ≤ |x| + |-(2 * y)| := abs_add_le _ _
       _ = |x| + 2 * |y| := by rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-  have hcomb := htri _ _
-  linarith only [hcomb, hT1, hT2]
+  refine le_trans (htri _ _) ?_
+  linarith only [hT1, hT2]
 
 /-- Exact difference decomposition of `G_t(K) - G_0(K)` isolating `W_t - W_0`, `B_t - B_0`,
 `B_tᴴ B_t - B_0ᴴ B_0`, and `W_t A_tᴴ - W_0 A_0ᴴ` in every `K`-dependent term. -/
@@ -585,8 +598,8 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       simp only [Matrix.mul_sub, Matrix.sub_mul]; abel
     rw [hsplit]
     have h1 := frobNorm_add_le (Btᴴ * (Bt - B0)) ((Btᴴ - B0ᴴ) * B0)
-    have h2 := WordConvolution.frobNorm_mul_le Btᴴ (Bt - B0)
-    have h3 := WordConvolution.frobNorm_mul_le (Btᴴ - B0ᴴ) B0
+    have h2 := frobNorm_mul_le_aux Btᴴ (Bt - B0)
+    have h3 := frobNorm_mul_le_aux (Btᴴ - B0ᴴ) B0
     rw [hBt_adj] at h2
     rw [hdB_adj] at h3
     have h4 : frobNorm Bt * frobNorm (Bt - B0) ≤ MB * (CB * t ^ 2) :=
@@ -595,13 +608,13 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       mul_le_mul hCB hMB0 (frobNorm_nonneg _) (le_trans (frobNorm_nonneg _) hCB)
     linarith only [h1, h2, h3, h4, h5]
   have hB0sq : frobNorm (B0ᴴ * B0) ≤ MB ^ 2 := by
-    have h1 := WordConvolution.frobNorm_mul_le B0ᴴ B0
+    have h1 := frobNorm_mul_le_aux B0ᴴ B0
     rw [hB0_adj] at h1
     have h2 : frobNorm B0 * frobNorm B0 ≤ MB * MB :=
       mul_le_mul hMB0 hMB0 (frobNorm_nonneg _) hMB_nn
     nlinarith only [h1, h2]
   have hWA : frobNorm (Wt * Atᴴ) ≤ MW * MA := by
-    have h1 := WordConvolution.frobNorm_mul_le Wt Atᴴ
+    have h1 := frobNorm_mul_le_aux Wt Atᴴ
     rw [hAt_adj] at h1
     have h2 := mul_le_mul hMW hMAt (frobNorm_nonneg _) hMW_nn
     linarith only [h1, h2]
@@ -610,8 +623,8 @@ theorem concrete_diff_gram_geodesic_taylor_O_t2 {m : Type*} [Fintype m] [Decidab
       simp only [Matrix.mul_sub, Matrix.sub_mul]; abel
     rw [hsplit]
     have h1 := frobNorm_add_le (Wt * (Atᴴ - A0ᴴ)) ((Wt - W0) * A0ᴴ)
-    have h2 := WordConvolution.frobNorm_mul_le Wt (Atᴴ - A0ᴴ)
-    have h3 := WordConvolution.frobNorm_mul_le (Wt - W0) A0ᴴ
+    have h2 := frobNorm_mul_le_aux Wt (Atᴴ - A0ᴴ)
+    have h3 := frobNorm_mul_le_aux (Wt - W0) A0ᴴ
     rw [hdA_adj] at h2
     rw [hA0_adj] at h3
     have h4 : frobNorm Wt * frobNorm (At - A0) ≤ MW * (CA * t ^ 2) :=
@@ -646,7 +659,7 @@ theorem section5_3_eq_coerce_from_concrete_geodesic_taylor {m : Type*} [Fintype 
     (hZ : Zᴴ = -Z) (hZ_norm : frobNorm Z ≤ 1)
     (hU₀1 : U₀ᴴ * U₀ = 1) (hU₀2 : U₀ * U₀ᴴ = 1)
     (hc_center : 0 < c_center) (hc0 : 0 < c0)
-    (hr : 0 ≤ r) (ha : 0 ≤ a) (hD_nn : 0 ≤ Dsq)
+    (hr : 0 ≤ r) (_ha : 0 ≤ a) (hD_nn : 0 ≤ Dsq)
     (hcenter : c_center * t ^ 4 * Dsq ≤
       ((Wt * ((At - U₀ * Bt * U₀ᴴ)ᴴ * (At - U₀ * Bt * U₀ᴴ))).trace).re -
         ((W0 * ((A0 - U₀ * B0 * U₀ᴴ)ᴴ * (A0 - U₀ * B0 * U₀ᴴ))).trace).re)
@@ -716,7 +729,7 @@ theorem section5_3_eq_coerce_from_concrete_geodesic_taylor {m : Type*} [Fintype 
     have h2 := neg_abs_le (r * Ddiff)
     linarith only [htay, h1, h2, hgrad_r, hC2_bound]
   have ha_ge : (4 / 9 : ℝ) * c0 * r ^ 2 ≤ G0K := by
-    have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith only [hnear, hr, ha]
+    have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith only [hnear, hr]
     nlinarith only [hrigid, hr2, hc0]
   -- Young's inequality: Cg * t^3 * √Dsq * r ≤ (c0 / 9) * r^2 + (c_center / 2) * t^4 * Dsq
   have hyoung : Cg * t ^ 3 * Real.sqrt Dsq * r ≤
@@ -847,7 +860,7 @@ analytic free-word series `fR : Word3 → ℂ` with `IsWordSeries R fR`, using
 theorem deformed_center_eq_center_from_wordSeries {n α0 α1 α2 : Type*} [Fintype n] [DecidableEq n]
     [Fintype α0] [DecidableEq α0] [Fintype α1] [DecidableEq α1] [Fintype α2] [DecidableEq α2]
     [Nonempty n]
-    (μ κ M R δ t : ℝ) (hκ : 0 < κ) (hμ : 0 < μ) (hM1 : 1 ≤ M) (hMR : M < R) (ht0 : 0 < t)
+    (μ κ M R δ t : ℝ) (_hκ : 0 < κ) (_hμ : 0 < μ) (hM1 : 1 ≤ M) (hMR : M < R) (ht0 : 0 < t)
     (Y : Fin 3 → Matrix n n ℂ)
     (hY : ∀ i : Fin 3, (Y i)ᴴ = Y i)
     (hB : SpectralBoundedTriple Y M)
@@ -1004,7 +1017,7 @@ theorem section5_3_unconditional_eq_coerce_from_wordSeries
       ((4 / s) ^ 3 * wordSeriesNorm R fR / δ) * max (16 * M ^ 2) 5 ≤ C_R)
     (ht_le : t ≤ min κ μ / (2 * C_R))
     (GtK G0K r a c0 Cg C2 CW ε c_gap : ℝ) (m0 h : ℕ)
-    (hc0 : 0 < c0) (hr : 0 ≤ r) (ha : 0 ≤ a)
+    (hc0 : 0 < c0) (hr : 0 ≤ r) (_ha : 0 ≤ a)
     (hCW : 0 < CW) (hm0 : 0 < m0) (hh : 0 < h)
     (hrigid : c0 * a ^ 2 ≤ G0K)
     (hnear : r ≤ (3 / 2 : ℝ) * a)
@@ -1039,7 +1052,7 @@ theorem section5_3_unconditional_eq_coerce_from_wordSeries
         Cg * t ^ 3 * Real.sqrt Dsq * r - C2 * t * r ^ 2 := by
       linarith only [hcenter, hTaylor]
     have ha_ge : (4 / 9 : ℝ) * c0 * r ^ 2 ≤ G0K := by
-      have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith only [hnear, hr, ha]
+      have hr2 : r ^ 2 ≤ (9 / 4 : ℝ) * a ^ 2 := by nlinarith only [hnear, hr]
       nlinarith only [hrigid, hr2, hc0]
     have hyoung : Cg * t ^ 3 * Real.sqrt Dsq * r ≤
         (c0 / 9) * r ^ 2 + (min κ μ / 4) * t ^ 4 * Dsq := by
@@ -1135,8 +1148,8 @@ theorem theorem1_and_theorem2_wordSeries_cstar_bridge
       if p.1 = q.1 then blockD p.1 p.2 q.2 else 0) = (27 : ℝ) / 13 ∧
     ((min κ μ / 4) * c_gap ^ 2 / (CW * (m0 : ℝ))) * t ^ 4 / (h : ℝ) ≤ ε ∧
     ((∃ J : ℕ, hseq J ∈ S) ↔ SupernaturalDvd hseq (G.gcd id)) := by
-  haveI : Nonempty (Fin q_dim) := ⟨⟨0, hq_pos⟩⟩
-  have hmem := blockDiag_matOpNormSq_eq blockD ((27 : ℝ) / 13) hblock_le ⟨i0, hi0_eq⟩
+  have : Nonempty (Fin q_dim) := ⟨⟨0, hq_pos⟩⟩
+  have hmem := blockDiag_matOpNormSq_eq blockD ((27 : ℝ) / 13) hblock_le i0 hi0_eq
   have hnonmem := (section5_3_unconditional_eq_coerce_from_wordSeries
     μ κ M R δ t hκ hμ hM1 hMR ht0 Y hY hB
     lam0 P0 lam1 P1 lam2 P2 hG hM0 hM1' hM2 hS0_tr fR hfR hvan C_R hCR_pos hCR_ge ht_le

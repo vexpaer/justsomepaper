@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Five-link dominance at 142 coordinates}}
+\title{Five-link dominance at 142 coordinates}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the nine-variable, minimum-incidence 32, five-variable link tuple at size 142 in the rank-sixteen deletion ledger. A hierarchical partial-jet recursion over three absent directions and one distinguished base direction, followed by a compatible degree-profile enumeration, reduces the entire outstanding tuple to six explicit 142-row Jacobians. Both finite-field evaluations have full row rank. The cumulative size-142 closure is 88 of 111 residual tuples (previous ledger in \cite{ledger}); the universal interval $142\le R_{16}\le145$ is unchanged.
+\end{abstract}
+\begin{theorem}
+Let $I$ be a downward multiaffine coordinate family on nine variables with $|I|=142$, minimum variable incidence 32, and a minimum-incidence variable whose link has five active variables. Then the sixteen-generic-jet evaluation restricted to $I$ has row rank 142.
+\end{theorem}
+
+\section{Exact reduction to eight sections}
+Write $I=A\sqcup zB$, where $z$ is the specified minimum-incidence variable, $|B|=32$, $|A|=110$ and $B\subseteq A$. Because $B$ has exactly five active variables, it is the entire five-cube. Write the eight sections of $A$ along the three base-absent variables as $A_\sigma\subseteq\{0,1\}^5$, $\sigma\subseteq[3]$. Then $A_\varnothing$ is the full five-cube. Put $m_\sigma=|A_\sigma|$. Necessary conditions are
+\[
+ m_\varnothing=32,\quad \sum_\sigma m_\sigma=110,\quad
+ m_\tau\le m_\sigma\ (\sigma\subseteq\tau),\quad
+ \sum_{\sigma\ni j}m_\sigma\ge32\quad(j=1,2,3).
+\]
+These are only necessary conditions, so exhaustively covering them suffices. Enumerating them lexicographically modulo the three absent-coordinate permutations gives 71,513 profiles. An independent enumeration with the three singleton sizes sorted (ties retained) gives 86,419 profiles, whose canonical images have the same cardinality.
+
+\section{Partial-jet certificate}
+We use $D_k$ for rank at $k$ generic full jets and $S_k(J)$ for rank at those jets together with the value and derivatives indexed by $J$ at one additional generic point. The hierarchical split lemma was proved in \cite{five141}. In a split with section sizes $a,b$, for $j$ jets on the first side and $k-j$ on the second, the degeneration gives
+\[
+ D_k\ge\min(a,D_j^0+k-j)+\min(b,D_{k-j}^1+j).
+\]
+For the special partial point on the first side, replace $D_j^0$ by $S_j^0$ and the added $j$ in the second term by $j+e$, where $e=1$ if the split direction is in $J$ and $0$ otherwise. The symmetric placement is also valid. Maximize over $j$ and the two placements; the additional generic value alone gives $S_k\ge\min(a+b,D_k+1)$. The construction uses actual zero/infinity jet degenerations and independent generic opposing values, not a count of arbitrary derivative columns. The exact tables on at most six active variables, including the one distinguished partial derivative, are those certified in \cite{five141}; their original two-prime proof is not changed.
+
+Take $k=12$ and $J$ the three absent directions. The rank threshold is $S_{12}(J)\ge107$, followed by three generic values to fill $|A|=110$. By the tangent-kernel transfer in \cite{five141,residual141}, this is sufficient for the full sixteen-jet chart on $I$: use three infinity points in $z$ and thirteen zero points, one of which carries the selected partial jet. On $B$, three full five-variable jets and thirteen values have rank at least 31; upgrading the selected value to a full jet has rank 32. On $A$ the chart with all five selected base-variable derivatives removed has rank 110, so those five coefficients are freely prescribable in the kernel of the $A$ columns. Perturb the selected zero point to supply the missing $B$ row, using the same independent-scale argument. All asserted ranks are generic lower bounds; they therefore hold simultaneously at generic points.
+
+Applying the hierarchy in all six absent-direction orders closes 63,999 profiles, leaving 7,514. Now choose a base variable $u$. In each section write $c_\sigma$ for its incidence, with $c_\varnothing=16$. Both the upper and lower section sizes are monotone under inclusion; thus
+\[
+ \max(0,m_\sigma-16)\le c_\sigma\le\lfloor m_\sigma/2\rfloor,
+\quad c_\tau\le c_\sigma,\quad
+ m_\tau-c_\tau\le m_\sigma-c_\sigma.
+\]
+Split along $u$ and the three absent directions. Evaluate all 24 orders of these four independent splits using the exact five-variable section table. The special flag is set only for the original three absent directions, not $u$. Of 30,646,547 refinements, 30,617,758 satisfy the rank threshold. The remaining 28,789 incidence types are associated with 2,370 section-size profiles. This is a complete necessary enumeration for any still-unresolved family.
+
+\section{Compatible types and direct rank proof}
+Any actual unresolved family must have each of its five base variables among the retained incidence types of its section-size profile, since any successful distinguished-variable refinement proves dominance. Permute the five base labels to sort these five types lexicographically. Enumerate their multisets with repetitions, requiring every section's full ordered degree vector to be realizable by an actual five-cube ideal. For early pruning use only sorted degree submultisets occurring in such ideals, which cannot omit a possible extension. The independent ideal enumeration contains all 7,581 ideals of the five-cube, including the empty ideal. Across 2,370 profiles there are 1,809,163 search nodes and exactly one compatible type multiset. Its section sizes in bit-mask order are
+\[
+ (32,11,11,11,12,11,11,11).
+\]
+For this multiset, retain the labeled five-cube ideals in every section with the prescribed size and ordered five-degree vector. Require $A_\tau\subseteq A_\sigma$ for all nested section indices. There are exactly six compatible labeled tuples after the permitted base-type order reduction. No further equivalence or filtering is used. For each tuple form all 142 rows of the sixteen-point, nine-variable value-and-logarithmic-derivative matrix. Test over $\mathbb F_{256}$ with polynomial $x^8+x^4+x^3+x+1$ and independently over $\mathbb F_{1000003}$ with reversed column elimination and independently generated points. Every matrix has rank 142 in both fields. A nonzero finite-field minor of this integer polynomial matrix implies a nonzero polynomial minor in characteristic zero, so proves generic dominance; it is not a numerical experiment. The field construction also checks every nonzero element has an inverse.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Exact certificate stage & Count\\
+\midrule
+Canonical initial profiles & 71,513\\
+Closed by three-direction hierarchy &63,999\\
+Distinguished base refinements &30,646,547\\
+Remaining incidence types &28,789\\
+Remaining size profiles &2,370\\
+Degree-type search nodes &1,809,163\\
+Compatible type multisets &1\\
+Direct full-rank Jacobians (each field) &6\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the tuple. The supplementary archive contains the enumerations, the pinned prior exact rank tables, logs, and replay instructions. It is not an independent proof of the remaining 23 tuples or of exact $R_{16}$. Cumulative 88 of 111 size-142 residual cases are closed. Parent provisional O/92 remains unchanged. No Lean formalization or external peer review is claimed. AI assistance supported exploration, computation and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{five141} X. Wang, Hierarchical five-link rank-sixteen dominance at size 141,
+\href{https://github.com/vexpaer/justsomepaper/commit/080ec130cd5c0a29d6d22a5c2d6f5f00dcf9901e}{pinned mathematical and computational certificates}, 2027.
+\bibitem{residual141} X. Wang, Universal sixteen-jet dominance through 141 coordinates,
+\href{https://github.com/vexpaer/justsomepaper/commit/15a27779b738a09d4fe8d57c9c0c40a38cc4a7dc}{pinned proof and certificates}, 2027.
+\bibitem{ledger} X. Wang, Residual rank-sixteen dominance at 142 coordinates and dual-mask completion,
+\href{https://github.com/vexpaer/justsomepaper/commit/ee93d1090b039aeb0e82f2cdb54580dd985ac766}{pinned 87-case ledger}, 2027.
+\end{thebibliography}
+\end{document}

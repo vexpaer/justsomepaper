@@ -1,0 +1,3 @@
+# Priority and scope
+
+This supplement extends the same publicly pinned witness-inertia project. The exact parent provenance and closest prior results are in the project priority record; the hierarchical lemma and tables are credited to the January 2 size-141 supplement (commit 080ec130cd5c0a29d6d22a5c2d6f5f00dcf9901e). The previous size-142 ledger ends at 87/111 (ee93d1090b039aeb0e82f2cdb54580dd985ac766). New scope is the full size-142 nine-variable five-link residual at t=32, via exhaustive additional section/refinement/type certificates. No additional original resolution of the parent conjecture, global priority certification, or external acceptance is asserted.

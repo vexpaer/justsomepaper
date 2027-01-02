@@ -1,0 +1,9 @@
+Canonical profiles: 71513, pass 63999, hold 7514, minimum partial rank 105
+Independent sorted-singleton shapes: 86419, canonical images 71513
+Base refinements: 30646547, pass 30617758, hold 28789
+Remaining size profiles: 2370
+Independent five-cube ideals 7581; degree search nodes 1809163; compatible multisets 1
+Direct labelled Jacobians: 6, reverse prime rank checks 6, failures 0
+B full jet ranks 18/24; jet plus value ranks 31/32
+Complete tuple (142,32,9,5,110); cumulative 88/111; 23 remain.
+Universal 142 <= R16 <= 145 unchanged; parent provisional O/92.

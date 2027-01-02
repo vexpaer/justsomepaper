@@ -53,7 +53,8 @@ This module closes three concrete end-to-end gaps in `papers/normal-orbit-amplif
 ## Part 1: Coupled 3-Component Fixed-Point System `(T_E, Λ_E, L_E)` in `(ℓ¹_R)³`
 -/
 
-/-- A 3-tuple of free-word series `(T, Λ, L)` in `(Word3 → ℂ)³`. -/\nabbrev WordSeriesTriple := (Word3 → ℂ) × (Word3 → ℂ) × (Word3 → ℂ)
+/-- A 3-tuple of free-word series `(T, Λ, L)` in `(Word3 → ℂ)³`. -/
+abbrev WordSeriesTriple := (Word3 → ℂ) × (Word3 → ℂ) × (Word3 → ℂ)
 
 /-- Membership of a 3-tuple `(T, Λ, L)` in the product Banach space `(ℓ¹_R)³`. -/
 def IsWordSeriesTriple (R : ℝ) (x : WordSeriesTriple) : Prop :=
@@ -72,7 +73,7 @@ def tripleSub (x y : WordSeriesTriple) : WordSeriesTriple :=
 
 /-- Coordinatewise adjoint on `(ℓ¹_R)³`. -/
 def tripleAdjoint (x : WordSeriesTriple) : WordSeriesTriple :=
-  (wordSeriesAdjoint x.1, wordSeriesAdjoint x.2.1, wordSeriesAdjoint x.2.2)
+  (adjointSeries x.1, adjointSeries x.2.1, adjointSeries x.2.2)
 
 private lemma ws_summable_zero (R : ℝ) : IsWordSeries R (0 : Word3 → ℂ) := by
   have h : wordTermWeight R (0 : Word3 → ℂ) = fun _ => (0 : ℝ) := by
@@ -207,7 +208,9 @@ theorem wordSeriesTriple_contraction_exists_unique {R ρ q : ℝ} (hR : 0 < R) (
       | succ j ih =>
           have htri := tripleNorm_sub_triangle hR.le (hu_ball (n + (j + 1))).1
             (hu_ball (n + j)).1 (hu_ball n).1
-          have hstep := hu_step (n + j)
+          have hstep : tripleNorm R (tripleSub (u (n + (j + 1))) (u (n + j))) ≤
+              q ^ (n + j) * tripleNorm R (F tripleZero) := by
+            simpa [Nat.add_assoc] using hu_step (n + j)
           rw [Finset.sum_range_succ, add_mul]
           linarith
     have hgeom : (∑ j ∈ Finset.range k, q ^ (n + j)) ≤ q ^ n / (1 - q) := by
@@ -400,10 +403,10 @@ theorem wordSeriesTriple_coupled_lipschitz {R q M : ℝ} (hR : 0 ≤ R) (hq1 : q
     tripleNorm R (tripleSub xstar ystar) ≤ (1 - q)⁻¹ * M := by
   have h1q : 0 < 1 - q := by linarith
   have htri := tripleNorm_sub_triangle hR hx_s hFy_s hy_s
-  rw [← hFx] at htri
   have htri' : tripleNorm R (tripleSub xstar ystar) ≤
       tripleNorm R (tripleSub (F xstar) (F ystar)) + tripleNorm R (tripleSub (F ystar) (G ystar)) := by
-    rwa [hFx, hGy] at htri ⊢
+    rw [hFx, hGy]
+    exact htri
   have hstep : (1 - q) * tripleNorm R (tripleSub xstar ystar) ≤ M := by linarith
   have hmul := mul_le_mul_of_nonneg_left hstep (inv_nonneg.mpr h1q.le)
   rwa [← mul_assoc, inv_mul_cancel₀ (ne_of_gt h1q), one_mul] at hmul
@@ -413,7 +416,7 @@ private lemma conv_quad_diff_le {R ρ : ℝ} (hR : 0 ≤ R) (hρ : 0 ≤ ρ)
     (hc : IsWordSeries R c)
     (ha₁ : IsWordSeries R a₁) (ha₂ : IsWordSeries R a₂)
     (hb₁ : IsWordSeries R b₁) (hb₂ : IsWordSeries R b₂)
-    (ha₁_n : wordSeriesNorm R a₁ ≤ ρ) (hb₂_n : wordSeriesNorm R b₂ ≤ ρ) :
+    (hb₁_n : wordSeriesNorm R b₁ ≤ ρ) (ha₂_n : wordSeriesNorm R a₂ ≤ ρ) :
     wordSeriesNorm R (fun w => wordConv c (wordConv a₁ b₁) w - wordConv c (wordConv a₂ b₂) w) ≤
       wordSeriesNorm R c * ρ *
         (wordSeriesNorm R (fun w => a₁ w - a₂ w) + wordSeriesNorm R (fun w => b₁ w - b₂ w)) := by
@@ -551,7 +554,7 @@ theorem wordSeriesTriple_coupled_deformed_system_exists_unique {R : ℝ} (hR : 0
           fun w => wordConv cT (wordConv x.1 x.2.1) w - wordConv cT (wordConv y.1 y.2.1) w := by
         funext w; dsimp only [F]; ring
       rw [heq]
-      have hq := conv_quad_diff_le hR.le hρ hcT hx.1 hy.1 hx.2.1 hy.2.1 hx1n hy2n
+      have hq := conv_quad_diff_le hR.le hρ hcT hx.1 hy.1 hx.2.1 hy.2.1 hx2n hy1n
       have hle : wordSeriesNorm R (fun w => x.1 w - y.1 w) +
           wordSeriesNorm R (fun w => x.2.1 w - y.2.1 w) ≤ tripleNorm R (tripleSub x y) := by
         unfold tripleNorm tripleSub; linarith [wordSeriesNorm_nonneg hR.le (fun w => x.2.2 w - y.2.2 w)]
@@ -562,7 +565,7 @@ theorem wordSeriesTriple_coupled_deformed_system_exists_unique {R : ℝ} (hR : 0
           fun w => wordConv cΛ (wordConv x.2.1 x.2.2) w - wordConv cΛ (wordConv y.2.1 y.2.2) w := by
         funext w; dsimp only [F]; ring
       rw [heq]
-      have hq := conv_quad_diff_le hR.le hρ hcΛ hx.2.1 hy.2.1 hx.2.2 hy.2.2 hx2n hy3n
+      have hq := conv_quad_diff_le hR.le hρ hcΛ hx.2.1 hy.2.1 hx.2.2 hy.2.2 hx3n hy2n
       have hle : wordSeriesNorm R (fun w => x.2.1 w - y.2.1 w) +
           wordSeriesNorm R (fun w => x.2.2 w - y.2.2 w) ≤ tripleNorm R (tripleSub x y) := by
         unfold tripleNorm tripleSub; linarith [wordSeriesNorm_nonneg hR.le (fun w => x.1 w - y.1 w)]
@@ -573,7 +576,7 @@ theorem wordSeriesTriple_coupled_deformed_system_exists_unique {R : ℝ} (hR : 0
           fun w => wordConv cL (wordConv x.2.2 x.1) w - wordConv cL (wordConv y.2.2 y.1) w := by
         funext w; dsimp only [F]; ring
       rw [heq]
-      have hq := conv_quad_diff_le hR.le hρ hcL hx.2.2 hy.2.2 hx.1 hy.1 hx3n hy1n
+      have hq := conv_quad_diff_le hR.le hρ hcL hx.2.2 hy.2.2 hx.1 hy.1 hx1n hy3n
       have hle : wordSeriesNorm R (fun w => x.2.2 w - y.2.2 w) +
           wordSeriesNorm R (fun w => x.1 w - y.1 w) ≤ tripleNorm R (tripleSub x y) := by
         unfold tripleNorm tripleSub; linarith [wordSeriesNorm_nonneg hR.le (fun w => x.2.1 w - y.2.1 w)]

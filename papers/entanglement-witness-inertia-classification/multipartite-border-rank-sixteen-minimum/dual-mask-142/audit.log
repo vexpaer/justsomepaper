@@ -1,0 +1,69 @@
+T 43 PASS
+T 41 PASS
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+leaves 7828353 keys 16412
+fold nonempty 7828353 keys 16412
+t 41 profiles 251483 hier 126858 corner 87899 hold 36726 alloc 354319149
+initial 33700
+iter 0 profiles 33700 survive 15377 tried 20397616 valid 516945
+iter 1 profiles 15377 survive 13681 tried 9775151 valid 311895
+iter 2 profiles 13681 survive 13566 tried 9320723 valid 303845
+iter 3 profiles 13566 survive 13540 tried 9277086 valid 303140
+iter 4 profiles 13540 survive 13537 tried 9272440 valid 303073
+iter 5 profiles 13537 survive 13537 tried 9272291 valid 303064
+types 135 profiles 13537 sums 304 319 85 102
+nodes 442697 sol 80064
+types 80064 pair compatible 80064 row checks 81889 nodes 29766537 four-row feasible 206
+types 206 fv 901 local 753 rows 500 full 37 nodes 405562
+TOTAL cases 37 joins 0 ranks 0 second 0 reverse 0 fails 0
+t 43 profiles 314776 hier 223907 corner 45604 hold 45265 alloc 361729578
+initial 42212
+iter 0 profiles 42212 survive 16226 tried 34026191 valid 541920
+iter 1 profiles 16226 survive 12585 tried 13573985 valid 278919
+iter 2 profiles 12585 survive 12383 tried 10979569 valid 254034
+iter 3 profiles 12383 survive 12342 tried 10929261 valid 253114
+iter 4 profiles 12342 survive 12290 tried 10919577 valid 252812
+iter 5 profiles 12290 survive 12284 tried 10916811 valid 252765
+iter 6 profiles 12284 survive 12280 tried 10915781 valid 252751
+iter 7 profiles 12280 survive 12280 tried 10914510 valid 252724
+types 118 profiles 12280 sums 294 312 91 108
+nodes 433148 sol 115372
+types 115372 pair compatible 115372 row checks 115464 nodes 70349382 four-row feasible 9
+types 9 fv 34 local 28 rows 24 full 3 nodes 54
+TOTAL cases 3 joins 120 ranks 120 second 0 reverse 1 fails 0
+ALL TWO ADDITIONAL SIZE-142 TUPLES CLOSED
+--- complete-three-face t54 ---
+t 54 profiles 102033 hier 60979 corner 34280 hold 6774 alloc 78202484
+initial 6001
+iter 0 profiles 6001 survive 2741 tried 8290450 valid 33673
+iter 1 profiles 2741 survive 2357 tried 5687481 valid 20801
+iter 2 profiles 2357 survive 2256 tried 4479269 valid 19296
+iter 3 profiles 2256 survive 2238 tried 3584974 valid 18863
+iter 4 profiles 2238 survive 2237 tried 3440003 valid 18846
+iter 5 profiles 2237 survive 2237 tried 3437628 valid 18845
+types 40 profiles 2237 sums 250 268 124 147
+nodes 19576 sol 8362
+types 8362 pair compatible 8362 row checks 9889 nodes 45301353 four-row feasible 238
+types 238 fv 238 local 238 rows 238 full 238 nodes 0
+TOTAL cases 238 joins 74935 ranks 74935 second 0 reverse 37 fails 0 gf 74935 prime 0
+top/down independent exact sets 200 shapes 2310
+--- complete-three-face t52 scoped ---
+t 52 profiles 172119 hier 89224 corner 78610 hold 4285 alloc 71370154
+initial 3820
+iter 0 profiles 3820 survive 1061 tried 846635 valid 10155
+iter 1 profiles 1061 survive 852 tried 378212 valid 5624
+iter 2 profiles 852 survive 831 tried 302509 valid 5358
+iter 3 profiles 831 survive 831 tried 298341 valid 5345
+types 33 profiles 831 sums 258 275 118 140
+nodes 3026 sol 440
+types 440 pair compatible 440 row checks 692 nodes 830378 four-row feasible 40
+types 40 fv 40 local 40 rows 40 full 40 nodes 0
+TOTAL cases 40 joins 22622970 ranks 22622970 second 0 reverse 11047 fails 0 gf 22622970 prime 0 orbitSkip 3285042 dualU 1144 small 1080
+--- missing-three-face t54 ---
+t 54 missing-triple profiles 5174 hier 3452 corner 1720 hold 2 alloc 844261
+profile 1 cases 3128 hold 3128 cumulative 3128 / 3128
+profile 2 cases 1109 hold 1109 cumulative 4237 / 4237
+profiles=2 bad=2 cases=4237 pass=0 hold=4237 alloc=24633918
+profiles 2 actual profiles 2 C reps 4 mask nodes 683852 actual 199790 rankfails 0 reverse 20 orbitprune 10422 other-triple pruned 287763
+ALL THREE ADDITIONAL SIZE-142 TUPLES CLOSED; 87/111 TOTAL; COMPLETE-TRIPLE t52 SUBCASE ALSO CERTIFIED

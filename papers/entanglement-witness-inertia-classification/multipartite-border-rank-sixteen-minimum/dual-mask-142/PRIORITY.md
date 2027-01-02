@@ -1,0 +1,3 @@
+# Priority and scope
+
+Additional results of the existing rank-sixteen entanglement-witness project, using the previous size-141 and size-142 projection and generic jet-rank reductions, not a separate O entry. The new certified claims are precisely the three deletion tuples in the paper. A targeted current literature check found no equivalent exact triple of residual closures or dense complementary top-down finite-field certificate; it is not a comprehensive novelty guarantee. Entanglement-witness and tensor secant literature remains as cited in the parent project. No claim of solving general tensor rank, APPT–AS, full size-142 dominance, or the exact minimum R16.

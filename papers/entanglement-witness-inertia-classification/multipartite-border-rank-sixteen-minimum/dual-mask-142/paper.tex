@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Dual-mask dominance at three further size-142 residual tuples}}
+\title{Dual-mask dominance at three further size-142 residual tuples}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We close three further rank-sixteen deletion tuples at size 142, namely eight active variables with seven active link variables and minimum incidences 41, 43 and 54. Overlapping section constraints, exact degree-multiset and face-vector tables, and dual-mask enumeration exhaust the first two. In the last tuple a missing triple is handled by four-coordinate refinement and incremental modular rank, while a complete three-face skeleton is handled by a complementary top-down ideal enumeration and finite-field elimination. We additionally close the complete-three-face subcase at incidence 52 by a dual-nullspace certificate. The cumulative certified ledger is 87 of 111 tuples; 24 remain. The universal witness-rank interval stays $142\le R_{16}\le145$.
+\end{abstract}
+\begin{theorem}
+For the size-142 residual deletion ledger of \cite{residual142}, the tuples with $(v,b)=(8,7)$ and $t\in\{41,43,54\}$ satisfy $D_{16}(I)=142$ for every admissible family $I$. These three tuples add to, and are disjoint from, the 84 previously certified tuples. The complete-three-face subcase of the tuple at $t=52$ is also dominant.
+\end{theorem}
+We retain the generic jet-rank notation $D_k$ and projection criterion of \cite{through141,residual142}. Write $I=A\sqcup xB$ where $x$ has minimum incidence $t$, $|A|=142-t$, and $B\subseteq A$ on the other seven variables. In these three tuples every pair occurs: for $t=41,43$, $|A|>96$ excludes any omitted pair in $A$, while $t=54$ gives $3t>142$ so two minimum-incidence links cannot be disjoint. The earlier seven-active-link assumption ensures every pair involving $x$ occurs.
+
+\section{Complete-pair tuples at 41 and 43}
+We apply the established complete-pair section algorithm to 142 coordinates. For each three-coordinate projection every layer is a five-cube ideal, and its minimum incidence floor is deduced from the total minimum incidence. Two modular five-cube rank tables, hierarchy and opposite-corner allocation tests, absence of forbidden alternate minimum splits, and overlapping four-coordinate consistency filter the section profiles. Each surviving profile determines compatible variable-incidence types $(|A_i|+|B_i|,|B_i|)$ and pair counts. Four simultaneous six-cube degree-multiset constraints apply to the links and deletions in both $A$ and $B$.
+The six-cube table is generated from all 7,828,353 nonempty ideals and independently from their nested five-cube decompositions; the two tables agree byte for byte. The final global face-vector, Kruskal-shadow, four-row, pair-moment and pair-row arc-consistency tests retain the cases in Table~\ref{tab:cases}.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$t$ & Type multisets & Four-row & Face-vector & Global & Actual joins\\
+\midrule
+41 & 80,064 & 206 & 901 & 37 & 0\\
+43 &115,372 & 9 & 34 & 3 & 120\\
+54 (all triples) &8,362 &238 &238 &238$^*$ &74,935\\
+\bottomrule
+\end{tabular}
+\caption{Exact filters and final joins. The starred column uses a conservative row-sum overapproximation rather than global pair-row satisfiability; the subsequent exhaustive mask join is decisive.}\label{tab:cases}
+\end{table}
+
+Let $U$ be the reversing complement of $A$ in the seven-cube. For its face vector and its one- and two-link incidences,
+\[
+ f_r(U)=\binom7r-f_{7-r}(A),\quad
+ |U_i|=|A_i|-64+|U|,\quad
+ |A_{ij}|=32-|U|+|U_i|+|U_j|-|U_{ij}|.
+\]
+We enumerate $U$ and $B$ via cardinality layers, choosing only faces whose immediate subfaces occur, with exact residual degree bounds. The allowable pair counts are derived from the full surviving four-coordinate section profiles. Canonicalize $U$ only under permutations preserving the labeled incidence types. Every labeled $B$ with allowable pair counts and $B\subseteq A$ is kept. At $t=41$ there are no actual compatible pairs, and at $43$ all 120 pairs have rank 142 at the explicit prime-field points; one independent reverse elimination is also full. This closes both tuples.
+
+\section{The missing-triple subcase at 54}
+Suppose the family omits a three-face. By permutation, use those three coordinates as the splitting axes; its 111 layer is empty. All three-coordinate size and incidence profiles are bounded by monotonicity, the complete pair skeleton, minimum incidence, and the established hierarchical and opposite-corner rank allocations. Among 5,174 profiles, 3,452 pass the hierarchy test and 1,720 pass the corner test. The only two unclosed profiles (using binary layer order) are
+\[
+ (26,25,25,12,20,17,17,0),\qquad(31,20,20,17,20,17,17,0).
+\]
+Split along a fourth coordinate; the integer four-axis size refinements with necessary incidence floors leave 4,237 profiles, all accounted for. These refinements encode the permissible five-variable layer incidences. For each original three-axis profile, take every five-cube bottom-layer ideal of the required size and pair skeleton, up to permutation. Then select compatible labeled ideals in the other layers, preserving down-closure and the necessary skeleton and degree restrictions. Maintaining admissible type lists for the remaining variables excludes inconsistent choices. For any other triple that is absent, the eight section sizes must, up to the split-coordinate permutations, belong to the same two unresolved profiles; bounding its possible section sizes from each selected layer is therefore safe pruning, independently of the original splitting triple. At each step, only the stabilizer of already selected masks is used for canonicalization.
+
+There are four canonical bottom-layer ideals in this search; the 683,852 search nodes include 287,763 branches pruned by the other-triple condition and 10,422 redundant orbit branches. The 199,790 actual representative ideals each achieve rank 142 by incremental exact modular elimination. A further 20 reverse-pivot comparisons pass. Thus all missing-triple cases at 54 are closed, without presuming that arbitrary three-coordinate profiles are realizable.
+
+\section{Complete-three-face subcase at 54}
+If every triple occurs, $A$ contains the complete degree-three skeleton and $B$ the complete degree-two skeleton. Of 102,033 initial projection profiles, 6,774 remain after the hierarchy and corner tests and 2,237 after all overlapping section constraints. Exact type enumeration produces 8,362 multisets, of which 238 meet the four simultaneous six-variable row-degree conditions. For each of these, enumerate the compatible global face vectors and linked local face-vector degrees. Row-sum compatibility requires that, for each variable, the sum of its pair counts and the complementary deletion sum agree with the local face-vector degrees. We deliberately retain any case satisfying these necessary conditions, even if its hypothetical rows cannot all coexist. There are 238 retained type/face-vector cases. No completeness assumption about row realizability is needed because the final mask search is exhaustive.
+
+For a denser layer family $B$, generate ideals top down. At layer $r$, all subfaces required by already selected higher faces are mandatory. The remaining $f_r(B)$ faces are chosen among all free faces, or equivalently by specifying the omitted free faces if that is the smaller number. For each variable, lower-layer remaining incidence is bounded below by its mandatory subfaces and by $f_l(B)$ minus the number of $l$-faces not containing the variable; it is bounded above by the number of available $l$-faces containing the variable and by mandatory incidence plus the number of free slots. These are necessary bounds. Subtract the incidence of selected faces and pass their downward closure to the next layer. At the bottom test all degrees exactly. This enumerates every admissible ideal once. A separate test compares the generated ideal sets against the original bottom-up enumeration for 200 exact instances (2,310 ideals), with equality.
+
+For each canonical $U$, form the allowed pair-count sets from the surviving section profiles. Precompute bitsets of $B$ masks having each pair count, take unions over allowed counts, intersect the constraints, and remove $B$ masks containing any face outside $A$. This implements precisely $B\subseteq A$ and all local pair constraints. No claim is made that the necessary constraints alone force dominance. The resulting 74,935 pairs are actual ideals and are all independently rank-certified.
+
+The new primary rank computation uses the finite field
+\[
+ \mathbb F_{256}=\mathbb F_2[z]/(z^8+z^4+z^3+z+1).
+\]
+The multiplication table is produced explicitly by binary polynomial reduction and the inverse check confirms that every nonzero element has exactly one inverse. At sixteen fixed sets of eight nonzero coordinates, form the value and logarithmic derivative rows of the squarefree monomials. Eliminate the rows in $A$ once for each $U$; project each possible $B$ row to the remaining nonpivot columns. Rank of those projected rows plus the base rank is the full rank in the chosen field. A full-rank minor specializes a polynomial with integer coefficients to a nonzero element of a finite field, hence that polynomial is nonzero over characteristic zero; the complex generic jet rank is full. If this specialization were deficient, the code would use either of two prime fields. In the actual search all 74,935 ranks are 142 in $\mathbb F_{256}$ without fallback, and 37 independently selected reverse prime-field eliminations agree. Hence this final subcase, and therefore the whole $t=54$ tuple, is closed.
+
+\section{Additional complete-three-face subcase at 52}
+The same complete-three-face starting skeleton at incidence 52 gives 172,119 initial profiles, 4,285 holds, 831 stable overlapping profiles and 440 type multisets. Four-row filtering and the conservative exact face-vector/row-sum necessary conditions retain 40 cases. Here the larger number of actual joins makes direct forward elimination costly.
+
+For each canonical reversing-complement ideal $U$ and resulting deletion $A$, the pair-count and subset constraints give a finite family of possible link masks $B$. Build the union $C$ of all these masks, and let $M_C$ have as rows the $C$-rows projected to the nonpivot columns after elimination of $A$. Let $K$ be the linear relation space among the rows of $M_C$. If $k_0=\dim K$, then the exact rank identity
+\[
+ \operatorname{rank}(M_B)=|B|-k_0+\operatorname{rank}(K_{C\setminus B})
+\]
+holds, where the last matrix contains the coordinate rows of a basis of $K$. Indeed, relations supported inside $B$ are precisely the kernel of the restriction to $C\setminus B$. To construct the basis, eliminate the full list of rows of $M_C$ while tracking each row's initial coordinate vector. Each dependent row contributes a relation with newest coordinate one and all later coordinates zero, so these relations are independent and their number is the nullity. The complement-rank test therefore certifies independence of $B$ exactly. When its dimension exceeds 32, direct forward elimination is used instead.
+
+We also canonicalize $B$ under just the incidence-type-preserving permutations fixing the already selected $U$; this stabilizes $A$, its pair-count constraints, and the generic rank of the entire family. It follows that an omitted orbit member is dominated whenever its representative is dominated.
+
+At 52 with every triple present, the 40 type/face-vector cases yield 22,622,970 representative pairs (3,285,042 further orbit-equivalent pairs excluded). All ranks are 142 over the field of order 256, including 1,144 distinct outer masks with a nonempty admissible family (1,080 using the smaller dual relation test). Every 2,048th representative has also undergone both complete forward field-of-order-256 validation and independent reverse prime-field elimination: 11,047 comparisons, all full. No fallback was needed. This gives the full complete-three-face subcase, but the missing-triple case of $t=52$ is not certified here; the residual ledger count does not increase for this subcase.
+
+\section*{Reproduction and mathematical scope}
+The independent incremental supplement includes all rank-table and section-profile generators, the exact layer filter and both face-vector solvers, the finite-field multiplication/inverse checks, the replay script, and the relevant audit logs. The prior 84/111 coverage is unchanged except for the three full new tuples; cumulative 87/111 leaves 24. No result is claimed for those remaining tuples, higher size, the exact value of $R_{16}$, or the complete rank-sixteen inertia envelope. The existing parent rating is unchanged: provisional O/92, not a new O project. No Lean or external peer review. AI assistance supported discovery, proof checking and computation.
+\begin{thebibliography}{9}
+\bibitem{through141} X. Wang, Universal sixteen-jet dominance through 141 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/15a27779b738a09d4fe8d57c9c0c40a38cc4a7dc}{fixed proof and certificates}, 2027.
+\bibitem{residual142} X. Wang, Residual rank-sixteen dominance at 142 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/50c0a3766c134142f4b68a69b30d20c9b82b501c}{fixed proof and certificates}, 2027.
+\end{thebibliography}
+\end{document}

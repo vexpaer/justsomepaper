@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.MeanValue
@@ -431,17 +430,92 @@ private lemma le_zero_of_hasDerivAt_nonpos {f f' : ℝ → ℝ}
     (hle : ∀ s ∈ Set.Icc (0 : ℝ) 1, f' s ≤ 0) :
     ∀ s ∈ Set.Icc (0 : ℝ) 1, f s ≤ 0 := by
   intro s hs
-  rcases eq_or_lt_of_le hs.1 with rfl | hpos
-  · linarith
-  · have hcont : ContinuousOn f (Set.Icc 0 s) :=
-      fun x hx => (hd x ⟨hx.1, le_trans hx.2 hs.2⟩).continuousAt.continuousWithinAt
-    rcases exists_hasDerivAt_eq_slope f f' hpos hcont
-        (fun x hx => hd x ⟨le_of_lt hx.1, le_trans (le_of_lt hx.2) hs.2⟩) with ⟨c, hc, hslope⟩
-    have hc_le : f' c ≤ 0 := hle c ⟨le_of_lt hc.1, le_trans (le_of_lt hc.2) hs.2⟩
-    have hdiv : (f s - f 0) / (s - 0) ≤ 0 := by linarith
-    rw [sub_zero] at hdiv
-    have hmul := mul_nonpos_of_nonpos_of_nonneg hdiv (le_of_lt hpos)
-    rw [div_mul_cancel₀ _ (ne_of_gt hpos)] at hmul
+  suffices hε : ∀ ε : ℝ, 0 < ε → f s ≤ ε * s by
+    by_contra hlt
+    push_neg at hlt
+    rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
+    · linarith
+    · have h1 := hε (f s / (2 * s)) (by positivity)
+      have h2 : f s / (2 * s) * s = f s / 2 := by field_simp
+      linarith
+  intro ε hε
+  let g : ℝ → ℝ := fun t => f t - ε * t
+  have hg0 : g 0 = 0 := by simp [g, hf0]
+  have hgd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt g (f' t - ε) t := by
+    intro t ht
+    have d1 := hd t ht
+    have d2 : HasDerivAt (fun x : ℝ => ε * x) (ε * 1) t := (hasDerivAt_id t).const_mul ε
+    convert d1.sub d2 using 1
+    ring
+  let A : Set ℝ := {t ∈ Set.Icc (0 : ℝ) s | ∀ u ∈ Set.Icc (0 : ℝ) t, g u ≤ 0}
+  have h0A : (0 : ℝ) ∈ A := by
+    refine ⟨⟨le_refl 0, hs.1⟩, fun u hu => ?_⟩
+    have : u = 0 := le_antisymm hu.2 hu.1
+    rw [this, hg0]
+  have hAbdd : BddAbove A := ⟨s, fun t ht => ht.1.2⟩
+  let c : ℝ := sSup A
+  have hc0 : 0 ≤ c := le_csSup hAbdd h0A
+  have hcs : c ≤ s := csSup_le ⟨0, h0A⟩ (fun t ht => ht.1.2)
+  have hc1 : c ∈ Set.Icc (0 : ℝ) 1 := ⟨hc0, le_trans hcs hs.2⟩
+  have hlt_c : ∀ u ∈ Set.Ico (0 : ℝ) c, g u ≤ 0 := by
+    intro u hu
+    rcases exists_lt_of_lt_csSup ⟨0, h0A⟩ hu.2 with ⟨a, haA, hua⟩
+    exact haA.2 u ⟨hu.1, le_of_lt hua⟩
+  have hgc : g c ≤ 0 := by
+    by_contra hpos
+    push_neg at hpos
+    rcases eq_or_lt_of_le hc0 with hc_eq | hc_pos
+    · rw [← hc_eq, hg0] at hpos; linarith
+    · have hcont : ContinuousAt g c := (hgd c hc1).continuousAt
+      have hnhds := (Metric.tendsto_nhds.mp hcont.tendsto) (g c) hpos
+      rw [Metric.eventually_nhds_iff] at hnhds
+      rcases hnhds with ⟨δ, hδ, hball⟩
+      let u := max 0 (c - δ / 2)
+      have hu_lt : u < c := max_lt hc_pos (by linarith)
+      have hu_ge : 0 ≤ u := le_max_left _ _
+      have hu_dist : dist u c < δ := by
+        rw [Real.dist_eq, abs_lt]
+        have : c - δ / 2 ≤ u := le_max_right _ _
+        constructor <;> linarith
+      have hgu_pos : 0 < g u := by
+        have hb := hball hu_dist
+        rw [Real.dist_eq, abs_lt] at hb
+        linarith
+      have hgu_le : g u ≤ 0 := hlt_c u ⟨hu_ge, hu_lt⟩
+      linarith
+  rcases eq_or_lt_of_le hcs with rfl | hcs_lt
+  · simp only [g] at hgc; linarith
+  · have hderiv_neg : f' c - ε < 0 := by linarith [hle c hc1]
+    have htend := hasDerivAt_iff_tendsto.mp (hgd c hc1)
+    have hev := (Metric.tendsto_nhds.mp htend) (-(f' c - ε) / 2) (by linarith)
+    rw [Metric.eventually_nhds_iff] at hev
+    rcases hev with ⟨δ, hδ, hball⟩
+    let c' := min s (c + δ / 2)
+    have hc_lt_c' : c < c' := lt_min hcs_lt (by linarith)
+    have hc'_le_s : c' ≤ s := min_le_left _ _
+    have hc'_mem : c' ∈ A := by
+      refine ⟨⟨le_trans hc0 (le_of_lt hc_lt_c'), hc'_le_s⟩, fun u hu => ?_⟩
+      rcases lt_trichotomy u c with huc | rfl | hcu
+      · exact hlt_c u ⟨hu.1, huc⟩
+      · exact hgc
+      · have hu_dist : dist u c < δ := by
+          rw [Real.dist_eq, abs_lt]
+          have : c' ≤ c + δ / 2 := min_le_right _ _
+          constructor <;> linarith [hu.2]
+        have hb := hball hu_dist
+        have huc_pos : 0 < u - c := sub_pos.mpr hcu
+        have hnn : 0 ≤ ‖u - c‖⁻¹ * ‖g u - g c - (u - c) • (f' c - ε)‖ := by positivity
+        rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn] at hb
+        rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos huc_pos, smul_eq_mul] at hb
+        have hmul := mul_lt_mul_of_pos_left hb huc_pos
+        have hcancel : (u - c) * ((u - c)⁻¹ * |g u - g c - (u - c) * (f' c - ε)|) =
+            |g u - g c - (u - c) * (f' c - ε)| := by
+          rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt huc_pos), one_mul]
+        rw [hcancel] at hmul
+        have hle_abs : g u - g c - (u - c) * (f' c - ε) ≤ |g u - g c - (u - c) * (f' c - ε)| :=
+          le_abs_self _
+        nlinarith
+    have hle_sup : c' ≤ c := le_csSup hAbdd hc'_mem
     linarith
 
 private lemma nonpos_at_one_of_second_deriv_le_zero
@@ -674,9 +748,8 @@ theorem proj_intertwiner_star_mul {R : Type*} [Ring R] [StarRing R] (P Q : R)
 /-- Trace invariance of unitarily intertwined projections: if `U` is unitary and `P U = U Q`,
 then `Tr(P) = Tr(Q)` (Section 6). -/
 theorem proj_trace_eq_of_unitary_intertwiner {n : Type*} [Fintype n] [DecidableEq n]
-    (P Q U : Matrix n n ℂ) (hU : Uᴴ * U = 1) (hint : P * U = U * Q) :
+    (P Q U : Matrix n n ℂ) (hU : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) (hint : P * U = U * Q) :
     Matrix.trace P = Matrix.trace Q := by
-  have hU2 : U * Uᴴ = 1 := Matrix.mul_eq_one_comm.mp hU
   calc Matrix.trace P
       = Matrix.trace (P * (U * Uᴴ)) := by rw [hU2, Matrix.mul_one]
     _ = Matrix.trace ((P * U) * Uᴴ) := by simp only [Matrix.mul_assoc]

@@ -1,0 +1,3 @@
+# Scoped contribution and prior work
+
+The earlier universal 141-coordinate dominance and 142≤R16≤145 bound are inputs, as are the established Borel criterion, independent-scale tangent and separated-pencil/net methods, low-incidence and near-balanced results, and the classical Kruskal–Katona theorem. New work rigorously extends coverage to 53 of the size-142 residual tuples plus two missing-pair subcases, using stronger local nested-layer floor and degree-multiset consistency, direct dual-mask enumeration, and a fixed deletion Jacobian reduction. This is not global dominance at size142. The parent literature review remains provisional; no external review, formalization or claim of exact R16.

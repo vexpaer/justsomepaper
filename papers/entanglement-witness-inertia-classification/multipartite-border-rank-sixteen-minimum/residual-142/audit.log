@@ -1,0 +1,343 @@
+T 29 fullpair PASS
+T 27 fullpair PASS
+T 30 fullpair PASS
+T 31 fullpair PASS
+T 32 fullpair PASS
+T 33 fullpair PASS
+T 35 fullpair PASS
+T 36 fullpair PASS
+T 34 fullpair PASS
+T 37 fullpair PASS
+T 38 fullpair PASS
+T 39 fullpair PASS
+T 42 fullpair PASS
+T 40 fullpair PASS
+T 55 fulltrip PASS
+T 58 fulltrip PASS
+T 59 fulltrip PASS
+t 55 profiles 71839 hier 47149 corner 21997 hold 2693 alloc 34778917
+initial 2185
+iter 0 profiles 2185 survive 473 tried 1590176 valid 1821
+iter 1 profiles 473 survive 367 tried 388458 valid 1157
+iter 2 profiles 367 survive 326 tried 247395 valid 1009
+iter 3 profiles 326 survive 290 tried 200293 valid 939
+iter 4 profiles 290 survive 264 tried 166946 valid 853
+iter 5 profiles 264 survive 260 tried 156987 valid 848
+iter 6 profiles 260 survive 260 tried 156014 valid 848
+types 16 profiles 260 sums 246 263 127 151
+nodes 403 sol 42
+types 42 pair compatible 42 row checks 42 nodes 306453 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 58 profiles 38 hier 7 corner 25 hold 6 alloc 61994
+initial 6
+iter 0 profiles 6 survive 0 tried 0 valid 0
+iter 1 profiles 0 survive 0 tried 0 valid 0
+types 0 profiles 0 sums 234 252 136 163
+nodes 1 sol 0
+types 0 pair compatible 0 row checks 0 nodes 0 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 59 profiles 0 hier 0 corner 0 hold 0 alloc 0
+initial 0
+iter 0 profiles 0 survive 0 tried 0 valid 0
+types 0 profiles 0 sums 230 248 139 167
+nodes 1 sol 0
+types 0 pair compatible 0 row checks 0 nodes 0 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+direct-six 27 2 115 13
+direct-six 32 3 110 19
+direct-six 38 4 104 28
+direct-six 39 4 103 28
+direct-six 40 4 102 28
+direct-six 44 5 98 35
+direct-six 45 5 97 35
+direct-six 46 5 96 35
+closed 81 ledger 111 remaining 30
+HOLD 142 28 8 6 114 1
+HOLD 142 29 8 6 113 2
+HOLD 142 30 8 6 112 3
+HOLD 142 31 8 6 111 4
+HOLD 142 32 9 5 110 1
+HOLD 142 33 8 6 109 3
+HOLD 142 33 9 6 109 1
+HOLD 142 34 8 6 108 2
+HOLD 142 35 8 6 107 1
+HOLD 142 36 8 6 106 2
+HOLD 142 37 8 6 105 3
+HOLD 142 41 8 6 101 2
+HOLD 142 41 8 7 101 1
+HOLD 142 42 8 6 100 2
+HOLD 142 42 9 7 100 1
+HOLD 142 43 8 6 99 3
+HOLD 142 43 8 7 99 2
+HOLD 142 43 9 7 99 2
+HOLD 142 44 8 7 98 3
+HOLD 142 44 9 7 98 2
+HOLD 142 44 9 8 98 2
+HOLD 142 45 8 7 97 4
+HOLD 142 45 9 8 97 1
+HOLD 142 46 8 7 96 3
+HOLD 142 47 8 7 95 2
+HOLD 142 48 8 7 94 2
+HOLD 142 51 8 7 91 1
+HOLD 142 52 8 7 90 2
+HOLD 142 53 8 7 89 3
+HOLD 142 54 8 7 88 2
+zero 22 9 5 120 1 178080
+zero 23 9 5 119 1 174240
+zero 23 9 6 119 1 219120
+zero 27 9 5 115 2 224910
+zero 28 9 5 114 2 224280
+zero 28 9 6 114 2 281925
+zero 29 9 5 113 2 222705
+zero 29 9 6 113 2 279720
+zero 29 9 7 113 2 323190
+zero 30 9 5 112 2 222705
+zero 30 9 6 112 2 279720
+zero 30 9 7 112 2 322560
+HOLD 32 9 5 110
+HOLD 32 10 5 110
+HOLD 33 9 6 109
+zero 33 10 6 109 3 381108
+HOLD 34 9 6 108
+HOLD 34 9 7 108
+zero 35 9 6 107 3 306124
+zero 35 9 7 107 3 354536
+zero 36 9 6 106 3 305032
+zero 36 9 7 106 3 353808
+HOLD 42 9 7 100
+HOLD 43 9 7 99
+HOLD 44 9 7 98
+zero 45 9 7 97 4 340470
+net-pencil 30 9 8 112 2 2 2 327285
+HOLD 32 9 5 110
+net-pencil 32 10 5 110 3 3 2 929656
+HOLD 33 9 6 109
+net-pencil 34 9 6 108 3 3 2 656656
+net-pencil 34 9 7 108 3 3 2 656656
+net-pencil 35 9 8 107 3 2 2 360724
+net-pencil 36 9 8 106 3 2 2 360360
+HOLD 42 9 7 100
+HOLD 43 9 7 99
+net-pencil 43 9 8 99 4 3 2 653640
+HOLD 44 9 7 98
+HOLD 44 9 8 98
+HOLD 45 9 8 97
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+leaves 7828353 keys 16412
+fold nonempty 7828353 keys 16412
+t 27 profiles 14937 hier 7740 corner 5220 hold 1977 alloc 18715855
+initial 1678
+iter 0 profiles 1678 survive 1080 tried 54642 valid 10393
+iter 1 profiles 1080 survive 1005 tried 32197 valid 7390
+iter 2 profiles 1005 survive 1002 tried 30611 valid 7288
+iter 3 profiles 1002 survive 997 tried 30431 valid 7244
+iter 4 profiles 997 survive 996 tried 30391 valid 7230
+iter 5 profiles 996 survive 996 tried 30384 valid 7228
+types 40 profiles 996 sums 374 379 45 60
+nodes 2463 sol 394
+types 394 pair compatible 394 row checks 397 nodes 2874 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 29 profiles 25164 hier 21850 corner 2094 hold 1220 alloc 11420461
+initial 880
+iter 0 profiles 880 survive 569 tried 24435 valid 3667
+iter 1 profiles 569 survive 548 tried 13361 valid 3216
+iter 2 profiles 548 survive 543 tried 12763 valid 3159
+iter 3 profiles 543 survive 543 tried 12761 valid 3159
+types 34 profiles 543 sums 364 371 49 67
+nodes 942 sol 194
+types 194 pair compatible 194 row checks 194 nodes 4250 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 30 profiles 32960 hier 22488 corner 8988 hold 1484 alloc 17528228
+initial 1210
+iter 0 profiles 1210 survive 396 tried 8842 valid 2067
+iter 1 profiles 396 survive 306 tried 3984 valid 1038
+iter 2 profiles 306 survive 300 tried 3305 valid 970
+iter 3 profiles 300 survive 300 tried 3285 valid 969
+types 46 profiles 300 sums 359 368 52 71
+nodes 119 sol 0
+types 0 pair compatible 0 row checks 0 nodes 0 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 31 profiles 40319 hier 21699 corner 15448 hold 3172 alloc 35129414
+initial 2786
+iter 0 profiles 2786 survive 856 tried 31626 valid 5338
+iter 1 profiles 856 survive 556 tried 7483 valid 1947
+iter 2 profiles 556 survive 515 tried 4312 valid 1658
+iter 3 profiles 515 survive 508 tried 4151 valid 1626
+iter 4 profiles 508 survive 506 tried 4112 valid 1619
+iter 5 profiles 506 survive 504 tried 4100 valid 1615
+iter 6 profiles 504 survive 503 tried 4092 valid 1614
+iter 7 profiles 503 survive 501 tried 4072 valid 1611
+iter 8 profiles 501 survive 498 tried 4062 valid 1603
+iter 9 profiles 498 survive 497 tried 4037 valid 1600
+iter 10 profiles 497 survive 497 tried 4036 valid 1600
+types 55 profiles 497 sums 354 362 55 75
+nodes 291 sol 0
+types 0 pair compatible 0 row checks 0 nodes 0 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 32 profiles 51645 hier 28322 corner 18741 hold 4582 alloc 50219901
+initial 3999
+iter 0 profiles 3999 survive 1224 tried 76524 valid 12024
+iter 1 profiles 1224 survive 983 tried 21949 valid 5275
+iter 2 profiles 983 survive 955 tried 19527 valid 4867
+iter 3 profiles 955 survive 953 tried 19124 valid 4822
+iter 4 profiles 953 survive 953 tried 19124 valid 4822
+types 73 profiles 953 sums 349 357 58 80
+nodes 1731 sol 308
+types 308 pair compatible 308 row checks 308 nodes 36471 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 33 profiles 62529 hier 34228 corner 22038 hold 6263 alloc 67516017
+initial 5476
+iter 0 profiles 5476 survive 2102 tried 216740 valid 26574
+iter 1 profiles 2102 survive 1901 tried 78640 valid 13793
+iter 2 profiles 1901 survive 1878 tried 73129 valid 13281
+iter 3 profiles 1878 survive 1878 tried 72755 valid 13265
+types 85 profiles 1878 sums 344 352 61 81
+nodes 12903 sol 4550
+types 4550 pair compatible 4550 row checks 4844 nodes 521090 four-row feasible 46
+types 46 fv 160 local 134 rows 95 full 23 nodes 8299
+TOTAL cases 23 joins 2462 ranks 2462 second 0 reverse 2 fails 0
+t 34 profiles 78230 hier 43265 corner 28496 hold 6469 alloc 75253797
+initial 5714
+iter 0 profiles 5714 survive 2212 tried 276849 valid 31620
+iter 1 profiles 2212 survive 1910 tried 111360 valid 17461
+iter 2 profiles 1910 survive 1863 tried 103837 valid 16964
+iter 3 profiles 1863 survive 1857 tried 103245 valid 16880
+iter 4 profiles 1857 survive 1846 tried 103038 valid 16840
+iter 5 profiles 1846 survive 1846 tried 102999 valid 16836
+types 83 profiles 1846 sums 339 348 64 83
+nodes 28183 sol 11109
+types 11109 pair compatible 11109 row checks 11109 nodes 1358922 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 35 profiles 93350 hier 82500 corner 6643 hold 4207 alloc 41174307
+initial 3604
+iter 0 profiles 3604 survive 1140 tried 96704 valid 12106
+iter 1 profiles 1140 survive 933 tried 33976 valid 6173
+iter 2 profiles 933 survive 922 tried 31728 valid 6048
+iter 3 profiles 922 survive 921 tried 31681 valid 6044
+iter 4 profiles 921 survive 920 tried 31659 valid 6042
+iter 5 profiles 920 survive 919 tried 31645 valid 6038
+iter 6 profiles 919 survive 919 tried 31641 valid 6038
+types 68 profiles 919 sums 334 343 67 85
+nodes 2522 sol 521
+types 521 pair compatible 521 row checks 533 nodes 41150 four-row feasible 2
+types 2 fv 12 local 6 rows 6 full 0 nodes 1342
+t 36 profiles 114200 hier 85620 corner 21532 hold 7048 alloc 73073384
+initial 6269
+iter 0 profiles 6269 survive 2008 tried 301851 valid 26652
+iter 1 profiles 2008 survive 1384 tried 119271 valid 12076
+iter 2 profiles 1384 survive 1331 tried 87492 valid 10484
+iter 3 profiles 1331 survive 1329 tried 84365 valid 10378
+iter 4 profiles 1329 survive 1329 tried 84363 valid 10378
+types 90 profiles 1329 sums 329 339 70 88
+nodes 5189 sol 1274
+types 1274 pair compatible 1274 row checks 1274 nodes 108352 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 37 profiles 134115 hier 87831 corner 34090 hold 12194 alloc 119268228
+initial 11024
+iter 0 profiles 11024 survive 3586 tried 841315 valid 58572
+iter 1 profiles 3586 survive 2626 tried 314061 valid 24657
+iter 2 profiles 2626 survive 2461 tried 253426 valid 22089
+iter 3 profiles 2461 survive 2442 tried 241144 valid 21639
+iter 4 profiles 2442 survive 2426 tried 240163 valid 21598
+iter 5 profiles 2426 survive 2422 tried 239622 valid 21585
+iter 6 profiles 2422 survive 2422 tried 239606 valid 21582
+types 106 profiles 2422 sums 324 335 73 90
+nodes 5626 sol 829
+types 829 pair compatible 829 row checks 829 nodes 112186 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 38 profiles 161699 hier 85883 corner 57740 hold 18076 alloc 182876236
+initial 16258
+iter 0 profiles 16258 survive 6026 tried 2335397 valid 125205
+iter 1 profiles 6026 survive 4946 tried 976657 valid 62364
+iter 2 profiles 4946 survive 4836 tried 897288 valid 59037
+iter 3 profiles 4836 survive 4814 tried 882207 valid 58600
+iter 4 profiles 4814 survive 4814 tried 881558 valid 58570
+types 134 profiles 4814 sums 319 332 76 93
+nodes 17368 sol 3661
+types 3661 pair compatible 3661 row checks 3661 nodes 678550 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 39 profiles 187144 hier 97479 corner 64351 hold 25314 alloc 250749342
+initial 22992
+iter 0 profiles 22992 survive 9624 tried 5951634 valid 245178
+iter 1 profiles 9624 survive 8131 tried 2658259 valid 133097
+iter 2 profiles 8131 survive 8000 tried 2511630 valid 127550
+iter 3 profiles 8000 survive 7955 tried 2484642 valid 126550
+iter 4 profiles 7955 survive 7950 tried 2468664 valid 126316
+iter 5 profiles 7950 survive 7950 tried 2466443 valid 126284
+types 138 profiles 7950 sums 314 327 79 96
+nodes 53211 sol 5996
+types 5996 pair compatible 5996 row checks 6005 nodes 1185616 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 40 profiles 220924 hier 113496 corner 75356 hold 32072 alloc 314018463
+initial 29326
+iter 0 profiles 29326 survive 12848 tried 12160874 valid 391034
+iter 1 profiles 12848 survive 11359 tried 5671765 valid 224125
+iter 2 profiles 11359 survive 11224 tried 5419446 valid 217753
+iter 3 profiles 11224 survive 11203 tried 5396742 valid 217005
+iter 4 profiles 11203 survive 11200 tried 5391278 valid 216676
+iter 5 profiles 11200 survive 11199 tried 5391133 valid 216666
+iter 6 profiles 11199 survive 11199 tried 5391028 valid 216663
+types 146 profiles 11199 sums 309 323 82 100
+nodes 167321 sol 25113
+types 25113 pair compatible 25113 row checks 25862 nodes 5942510 four-row feasible 82
+types 82 fv 262 local 228 rows 178 full 1 nodes 23243
+TOTAL cases 1 joins 0 ranks 0 second 0 reverse 0 fails 0
+t 42 profiles 287914 hier 218417 corner 33126 hold 36371 alloc 295809991
+initial 33296
+iter 0 profiles 33296 survive 15279 tried 20270660 valid 462456
+iter 1 profiles 15279 survive 13364 tried 11299670 valid 307012
+iter 2 profiles 13364 survive 13207 tried 10711674 valid 299042
+iter 3 profiles 13207 survive 13197 tried 10676311 valid 298401
+iter 4 profiles 13197 survive 13197 tried 10676042 valid 298398
+types 134 profiles 13197 sums 299 316 88 105
+nodes 749914 sol 217494
+types 217494 pair compatible 217494 row checks 217599 nodes 30580423 four-row feasible 0
+types 0 fv 0 local 0 rows 0 full 0 nodes 0
+t 46 b0rep 41 combos 74906 ranks 74906 reverse 8 fails 0
+t 47 b0rep 15 combos 76 ranks 76 reverse 1 fails 0
+t 55 missing-triple profiles 2301 hier 1836 corner 465 hold 0 alloc 170816
+t 58 missing-triple profiles 0 hier 0 corner 0 hold 0 alloc 0
+t 59 missing-triple profiles 0 hier 0 corner 0 hold 0 alloc 0
+SIZE-142 SCOPED LEDGER 81/111 VERIFIED
+ADDITIONAL INDEPENDENT NESTED SEVEN-VARIABLE LINK REPLAY
+42 wins [(58, 42, 14, 4, 4, ('zero', 3, 7, 53, 38, 103)), (57, 43, 14, 5, 4, ('zero', 3, 6, 47, 42, 100)), (56, 44, 14, 6, 5, ('zero', 3, 6, 46, 42, 100)), (55, 45, 14, 8, 6, ('zero', 3, 6, 46, 43, 101)), (54, 46, 14, 9, 6, ('zero', 3, 6, 46, 43, 102)), (53, 47, 14, 10, 7, ('zero', 3, 6, 46, 44, 103)), (52, 48, 14, 12, 8, ('zero', 3, 6, 46, 45, 103)), (51, 49, 14, 13, 8, ('zero', 3, 6, 45, 45, 103)), (50, 50, 14, 14, 9, ('zero', 3, 5, 39, 50, 100))] holds []
+43 wins [(56, 43, 15, 6, 6, ('zero', 3, 6, 46, 42, 99)), (55, 44, 15, 7, 7, ('zero', 3, 6, 46, 42, 100)), (54, 45, 15, 9, 7, ('zero', 3, 6, 46, 43, 101)), (53, 46, 15, 10, 8, ('zero', 3, 6, 46, 43, 102)), (52, 47, 15, 11, 9, ('zero', 3, 6, 46, 44, 102)), (51, 48, 15, 13, 9, ('zero', 3, 6, 45, 45, 102)), (50, 49, 15, 14, 10, ('zero', 3, 5, 39, 49, 99))] holds []
+44 wins [(54, 44, 15, 8, 8, ('zero', 3, 6, 46, 42, 100)), (53, 45, 15, 10, 9, ('zero', 3, 6, 46, 43, 101)), (52, 46, 15, 11, 10, ('zero', 3, 6, 46, 43, 101)), (51, 47, 15, 12, 10, ('zero', 3, 6, 45, 44, 101)), (50, 48, 15, 14, 11, ('zero', 3, 5, 39, 48, 98)), (49, 49, 15, 15, 12, ('zero', 3, 5, 39, 49, 99))] holds []
+direct-six 27 2 115 13
+direct-six 32 3 110 19
+direct-six 38 4 104 28
+direct-six 39 4 103 28
+direct-six 40 4 102 28
+direct-six 44 5 98 35
+direct-six 45 5 97 35
+direct-six 46 5 96 35
+closed 84 ledger 111 remaining 27
+HOLD 142 28 8 6 114 1
+HOLD 142 29 8 6 113 2
+HOLD 142 30 8 6 112 3
+HOLD 142 31 8 6 111 4
+HOLD 142 32 9 5 110 1
+HOLD 142 33 8 6 109 3
+HOLD 142 33 9 6 109 1
+HOLD 142 34 8 6 108 2
+HOLD 142 35 8 6 107 1
+HOLD 142 36 8 6 106 2
+HOLD 142 37 8 6 105 3
+HOLD 142 41 8 6 101 2
+HOLD 142 41 8 7 101 1
+HOLD 142 42 8 6 100 2
+HOLD 142 43 8 6 99 3
+HOLD 142 43 8 7 99 2
+HOLD 142 44 8 7 98 3
+HOLD 142 44 9 8 98 2
+HOLD 142 45 8 7 97 4
+HOLD 142 45 9 8 97 1
+HOLD 142 46 8 7 96 3
+HOLD 142 47 8 7 95 2
+HOLD 142 48 8 7 94 2
+HOLD 142 51 8 7 91 1
+HOLD 142 52 8 7 90 2
+HOLD 142 53 8 7 89 3
+HOLD 142 54 8 7 88 2
+SIZE-142 SCOPED LEDGER 84/111 VERIFIED (81 core + 3 independent nested-link closures)

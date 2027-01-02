@@ -1,0 +1,95 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Residual rank-sixteen dominance at 142 coordinates}}
+\title{Residual rank-sixteen dominance at 142 coordinates}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+Building on universal sixteen-jet dominance through 141 coordinates, we generate the 111-tuple residual deletion ledger for size 142. Exact projection-profile rank certificates, overlapping section and link/deletion degree constraints, a dual-mask reconstruction, and strengthened higher-variable tangent-kernel tests close 84 of those 111 tuples, including 31 inherited through the earlier low-incidence and near-balanced results. We additionally close the missing-pair subcases at minimum link sizes 46 and 47 with seven active link variables. The universal minimum non-PSD witness rank remains $142\le R_{16}\le145$; the 27 remaining tuples and complete inertia envelope are not claimed.
+\end{abstract}
+\begin{theorem}
+Of the 111 size-142 residual tuples $(142,t,v,b,142-t,d)$ defined by the certified deletion recurrence, the 84 explicitly selected in the reproducible ledger are dominant at sixteen generic jets. For $(v,b)=(8,7)$, every missing-pair family at minimum incidence 46 or 47 is also dominant.
+\end{theorem}
+We use the established generic rank notation $D_k(I)$, Borel projection criterion and full size-141 dominance \cite{through141}. The new deletion ledger applies the same exact recursive lower bounds from \cite{residual141} to size 142. The residual set has 111 tuples, after the direct hierarchy and entropy tests. Table~\ref{tab:closure} distinguishes inherited coverage, separate new closure mechanisms, and remaining cases.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Closure mechanism & Count\\
+\midrule
+Inherited low-incidence and near-balanced bounds &31\\
+Six-variable link partial interpolation &8\\
+Higher-variable absent-direction transfer &18\\
+Higher-variable net/pencil transfer &7\\
+Nested seven-variable near-balanced partial chart &3\\
+New complete-pair / complete-triple tuple certificates &17\\
+\midrule
+Total certified &84\\
+Remaining &27\\
+\bottomrule
+\end{tabular}
+\caption{Disjoint classification of the size-142 residual ledger.}\label{tab:closure}
+\end{table}
+
+\section{Direct and higher-variable recoveries}
+Write $I=A\sqcup xB$, where $x$ attains the minimum incidence $t=|B|$ and $a=142-t$. In the split with $l$ infinity samples, $A$ receives $16-l$ full jets and $l$ values, $B$ receives $l$ full jets and $16-l$ values. All ranks below are certified lower bounds, with $v-1$ active deletion variables and $b$ active link variables. Their incidence floors are $\lceil t/2\rceil$ and $\max(1,t-\lfloor a/2\rfloor)$.
+
+The previous low-incidence size-144 theorem covers all residual $(v=8)$ tuples with $t\le26$ or $b\le5$; the near-balanced six-link theorem covers $v=8,b=6,t\ge47$. Together these give the 31 inherited cases. For $v=8,b=6$, the one absent chart direction on $B$ gives $A$ partial-jet capacities $128-6l$ for $l=2,3,4,5$ from the established chart. If $a\le128-6l$ and $D_l(B)+16-l\ge t$, the genuine zero-column lifts fill $A$. The direct table confirms $t=27,32,38,39,40,44,45,46$ with respective $l=2,3,4,4,4,5,5,5$.
+
+For $v>8$, the original independent-scale tangent argument also yields new exact certificates. On the selected zero point, let $A_0$ be the residual after the $15-l$ other full jets and $l$ infinity values, and let $B_0$ be the residual after $l$ full jets and $15-l$ values. If $A$ is full, $\dim A_0\le2$, $D_{l+1}(B)+15-l\ge t$, and some direction absent from $B$ recovers the local $A$ pencil, then all relevant base derivatives are freely prescribable from the kernel of the $A$ columns. Perturbing the zero point transfers them to $B$. To verify the local pencil condition, use the separated-factor support test from \cite{residual141}: any ratio omitting the $h=v-1-b$ absent variables would give disjoint-variable factors of union sizes $u,w$ satisfying
+\[
+ uw\le a,\quad u\lceil w/2^h\rceil\le a-\lceil t(2-2^{1-h})\rceil.
+\]
+At $F$ full jets and $V$ additional values, independent polynomial constraints imply the exact rank inequalities
+\[
+ D_i(u,s)+k+p\le u-2,\qquad
+ D_j(w,v-1-s)+k+V-p\le w-1,
+\]
+for $i+j+k=F$, $0\le p\le V$. Enumerate every possible assignment; no compatible ratio is found in the 18 cases in the audit. The $B$ upgrade test ensures full local target rank even if its residual is larger than a pencil.
+
+For seven further higher-variable tuples, $\dim A_0\le3$, $\dim B_0\le2$, and $A$ is full. Use the same factor test with one omitted variable of incidence at least $\lceil t/2\rceil$ to exclude every non-full-variable ratio of the $A$ residual, and for a possible net exclude the two-independent-pencil product by replacing the second support bound $w-1$ with $w-2$. The established low-bidegree net/pencil separation argument \cite{residual141} then excludes the fixed-point and product alternatives. A shared linear projection is impossible when $B$ omits a variable; otherwise its support is already dominated by the fixed $15-l$ full $A$ jets, verified by the lower bound $D_{15-l}(B)\ge t$. Thus the free derivative direction supplies the missing $B$ row. The exact scripts list every successful tuple, its rank assumptions and number of integer factor assignments.
+
+Three remaining higher-variable tuples with $(v,b)=(9,7)$, $t=42,43,44$, admit a stronger partial chart. Split $A=C\sqcup yL$ at the direction absent from $B$. With $c=|C|\ge s=|L|\ge t$, $c+s=a$ and $B,L\subseteq C$, the incidences satisfy
+\[
+ c_i\ge\lceil t/3\rceil,\qquad
+ l_i\ge\lceil (t-2(c-s))/3\rceil,\qquad
+ b_i\ge\lceil(t-2(c-t))/3\rceil.
+\]
+All floors are positive. For $K=15-l$ full samples choose $j$ at $y=0$, $K-j$ at $y=\infty$. A selected sample retaining its value and $y$ derivative gives one value in each layer. Including the other $l$ values, the rank lower bound is
+\[
+ \min(c,D_j(C)+K-j+1)+\min(s,D_{K-j}(L)+j+1)+l.
+\]
+The independent exact recurrence fills every size profile: nine at $t=42$, seven at $43$, six at $44$, each with $l=3$. The same floor for $B$ verifies the four-jet-plus-twelve-value target upgrade. Thus the absent-direction tangent transfer closes all three tuples.
+
+\section{Complete-pair and complete-three-face cases}
+For $v=8,b=7$ every pair involving $x$ occurs. For $t\le45$, $|A|>96$ so every pair among the seven other variables occurs as well. Apply the complete-pair argument of \cite{through141} with the new total 142: exact two-field five-cube jet tables; all hierarchical and opposite-corner charts over three distinguished variables; forbidden alternative split incidences; overlapping four-axis section fixed point; global type multisets; and four simultaneous degree-multiset constraints from each of $A_i,B_i,A\setminus i,B\setminus i$. The six-cube degree table is independently regenerated by nested five-cube folding. Link/deletion face vectors and global pair moments then test the last type choices. This closes the tuples at
+\[
+ t=27,29,30,31,32,34,35,36,37,38,39,42
+\]
+without selecting actual masks.
+
+At $t=33$ exact constraints leave 23 global type/face-vector cases; at $40$ leave one. These are exhausted by a new dual-mask enumeration on seven variables. Let $U$ be the reversing complement of $A$, so $A=2^{[7]}\setminus\{[7]\setminus u:u\in U\}$. The exact global face vectors determine that of $U$ by $f_r(U)=\binom7r-f_{7-r}(A)$, and the type fixes
+\[
+ |U_i|=|A_i|-(64-|U|),\qquad
+ |A_{ij}|=32-|U|+|U_i|+|U_j|-|U_{ij}|.
+\]
+Generate every downward $U$ and $B$ with these sizes, degrees and face vectors by choosing each cardinality layer among the faces whose immediate subsets already occur, enforcing exact remaining degree bounds. Canonicalize $U$ only under permutations preserving types; for each such $U$ keep all labeled $B$ matching the allowed pair counts and $B\subseteq A$. Each joint mask is tested directly in a prime field, using a second field for any deficient candidate and reverse rank comparisons. At $t=33$, all 2,462 compatible pairs have rank 142, with two reverse checks and no rescues; at $t=40$ no actual compatible pair exists. These are full tuple closures, not counts of arbitrary unrestricted ideals.
+
+For $t=55,58,59$ a missing pair is impossible since $142<3t$. With a missing three-face, enumerate section profiles using the complete pair skeleton but the triple cell zero, and test all hierarchical and opposite-corner charts. At $55$ all 2,301 profiles pass; at $58,59$ no such profile satisfies the size/incidence constraints. If all triples occur, the stronger mandatory skeleton reduces the complete-profile enumeration at $55,58,59$ to 71,839, 38 and 0. The four-coordinate fixed point, type constraints and exact link/deletion degree multisets of six-variable ideals (including full-three-face deletions) exclude every hold. These three full tuple closures and the fourteen low complete-pair cases give 17 new eight-variable closures.
+
+\section{Missing pairs at minimum incidences 46 and 47}
+For $t=46,47$, missing pairs cannot involve the minimum coordinate $x$. If a pair $y,z$ among the other seven coordinates is absent, then $A$ is contained in the 96-element family avoiding $yz$. At $t=46$, $|A|=96$, so $A$ is exactly that family. At $47$, $|A|=95$ and its only possible deletion is one maximal face of that family; up to swapping $y,z$ take the one containing $y$ and all five remaining directions. Write $B=C\sqcup yL\sqcup zM$, $L,M\subseteq C$ on the five-cube. The original incidence conditions give $|L|,|M|\ge14$ at $46$, and $|L|\ge16,|M|\ge15$ at $47$. Enumerate five-cube downsets, choose $C$ canonically under the five-variable permutations, then every labeled compatible $L,M$ of these sizes. Keeping only the necessary lower bounds suffices.
+
+Fix the seven-cube Jacobian $J$ at sixteen explicit points, invert it exactly and check $JT=\operatorname{diag}(z_i)J$ as in \cite{residual141}. After eliminating $A$, the row vectors on $B$ comprised of the sixteen value coefficients and the coordinates of $T$ missing from $A$ must have full rank $t$. For $46,47$, the tests cover 74,906 and 76 compatible representative triples, respectively. Every rank is full with eight and one independent reverse checks. Hence the missing-pair cases of these two tuples are closed. Their all-pair cases are not counted in Table~\ref{tab:closure}.
+
+\section*{Scope and reproduction}
+The ledger and complete reproduction archive list all 84 closed size-142 tuples and the 27 not closed here. The 31 inherited cases, 53 new full-tuple closures and two additional missing-pair subcases are distinguished. The exact rank-sixteen minimum and complete unrestricted inertia envelope remain open; universal $142\le R_{16}\le145$ is unchanged. Parent O/92 retained after evidence review, no additional O entry, Lean or external peer review. AI assistance supported exploration, computation and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{through141} X. Wang, Universal sixteen-jet dominance through 141 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/15a27779b738a09d4fe8d57c9c0c40a38cc4a7dc}{fixed proof and complete certificates}, 2027.
+\bibitem{residual141} X. Wang, Residual dominance at 141 and near-balanced links through 144, \href{https://github.com/vexpaer/justsomepaper/commit/a1eedc9b1eb52a5ea53cdbdd22808f613767a7e6}{fixed proof and certificates}, 2027.
+\end{thebibliography}
+\end{document}

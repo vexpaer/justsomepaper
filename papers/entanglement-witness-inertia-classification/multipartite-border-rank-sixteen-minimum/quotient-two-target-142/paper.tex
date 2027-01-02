@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{3em}
+\title{Two further size-142 six-link tuples with exact quotient-rank certificates}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The size-142 first-jet rank classification for eight active variables acquires two additional complete tuples, minimum incidence $31$ and $35$ with six active link variables. The preceding weighted two-target partial-jet transfer is combined with incremental row-relation evaluation and exact quotient-rank testing. All twenty size profiles are certified, raising the cumulative ledger to 98 of 111. The universal minimum remains $142\le R_{16}\le145$.
+\end{abstract}
+
+\section{Reduction and certificate}
+As in the preceding supplement \emph{Five size-142 six-link tuples via independent two-target partial jets}, a minimum-incidence variable $x$ has degree $t=31$ or $35$ and some other variable $y$ is absent in its link. Thus the characteristic-zero polynomial space on a downward family $I$ is represented by $f_C(z)+xf_B(z)+yf_L(z)$ in six base variables, with $B,L\subseteq C$, $|B|=t$, $|C|+|L|=142-t$. The section sizes satisfy
+\[
+ \max(t,142-t-64)\le |L|\le \lfloor(142-t)/2\rfloor.
+\]
+There are 9 size profiles for $t=31$ and 11 for $t=35$. Use the preceding incidence floors and complete six-variable family enumeration, keeping one $B$ representative under simultaneous permutations of the base coordinates and fully labeled $C,L$.
+
+Use a three-corner chart with $\varepsilon$ full moves and independently weighted $\varepsilon^2$ partial moves toward the two target directions. The exact source value is stripped of its two normal derivatives. The source leading column relation space $K_C$ gives a weighted pair of derivative functionals at the retained points on $B,L$. Pair against actual row relation spaces $K_B,K_L$ of the two target leading matrices after the full-move derivatives have been supplied. Full joint pairing rank $\dim K_B+\dim K_L$ yields a nonzero characteristic-zero minor of the 142-row sixteen-point first-jet matrix. The proof of this implication and the independent scale construction are given in the immediately preceding supplement. Here the relevant additional optimization is an exact reformulation of its finite linear algebra.
+
+\section{Incremental target relation spaces}
+At a fixed explicit point set, augment each target monomial row by its gradient evaluations at the retained source points. The leading coordinates are the value and first-jet functionals of the target chart. Enumerate the downward families by adding a face only if all its immediate subsets occur, or excluding that face and all its supersets. When adding a row, eliminate its leading part against the current normalized pivot rows, performing identical operations on the augmented coordinates. If a new pivot appears, store the augmented pivot row. Otherwise the leading block is zero and the augmented coordinates are precisely the gradient of a row relation. The relation basis is correct by induction: each added dependent row has its own coefficient one, so the resulting independent relations span the kernel, whose dimension is the number of added rows minus the leading rank. Roll back the new pivot or relation on returning from that branch. No leading-column information is lost. The exact enumeration and a separately computed target-kernel row-space comparison on selected masks verify the implementation.
+
+\section{Joint rank through annihilators}
+For a fixed source with full leading rank, let $r=\dim K_C$. The weighted pairings give row matrices $A$ and $B'$ with $r$ columns, one row per row relation of each target, respectively. Require that each block independently have full row rank. Let $N$ have columns forming a basis of the kernel of $B'$. Then
+\[
+ \operatorname{rank}\begin{pmatrix}A\\B'\end{pmatrix}
+ =\operatorname{rank}(B')+\operatorname{rank}(AN).
+\]
+Indeed, restriction to $\ker B'$ on the row space of $A$ has kernel precisely its intersection with the row space of $B'$. Thus the missing target ranks are supplied exactly when $AN$ has full row rank. The annihilator is cached per source, target and seed. Smaller square projections can certify full rank; if not, the full quotient matrix is tested. For one-dimensional row spaces with full individual ranks, distinct normalized projective lines also give exact joint independence. The indexed variant checks all potentially coincident lines and all unclassified cases in the full quotient. Omitting a pair only when an exact full-rank certificate is already known cannot conceal a deficiency. Check that every candidate shape pair either passes in one common seed or violates necessary incidence constraints; the independent roles of the two seeds are never mixed.
+
+\section{Exhaustive scope}
+\[
+\begin{array}{rrrr}
+\toprule
+t&\text{single target}&\text{joint target}&\text{total}\\
+\midrule
+31&2&7&9\\
+35&6&5&11\\
+\midrule
+\text{total}&8&12&20\\
+\bottomrule
+\end{array}
+\]
+The single-target plans use the independently regenerated six-variable rank curves with 16,412 degree/skeleton keys, and 1,801,196 exact source/target pairing tests. The joint-target proofs, including the incremental and quotient tests, cover 3,463,906,425 candidate triples, zero unresolved compatible shapes. Each arithmetic certificate is exact over the prime field 1000033; nonzero minors lift to characteristic zero. An independent prime 1000037 with a different seed verifies 216 direct single-target full charts and 144 joint sample shapes, each admitting full rank in at least one of the six explicitly tested charts (864 checks). These are corroboration, not the exhaustive proof. The archive identifies the exact profile IDs, source implementations, optimized versus direct logs, and verification/replay steps.
+
+Combining with the previously certified 96 size-142 tuples gives 98 of 111, thirteen remaining. The universal rank-sixteen minimum in the parent entanglement-witness classification remains bounded by $142\le R_{16}\le145$. No claim of exact minimum, whole-table resolution, Lean formality, independent human peer review or separate O-rated project. Parent provisional O/92 unchanged. AI-assisted research and independent computational audit.
+\end{document}

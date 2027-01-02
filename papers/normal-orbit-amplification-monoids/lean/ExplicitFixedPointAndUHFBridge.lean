@@ -1029,7 +1029,9 @@ theorem matExp_hasDerivAt {n : Type*} [Fintype n] [DecidableEq n]
     have h0' : HasDerivAt (fun t : ℝ => matExp Z t i r) (Z i r) (s - s) := by
       simpa [sub_self] using matExp_hasDerivAt_zero Z i r
     have h0 : HasDerivAt (fun t : ℝ => matExp Z (t - s) i r) (Z i r) s := by
-      simpa using h0'.scomp s hsub
+      have hc : HasDerivAt ((fun t : ℝ => matExp Z t i r) ∘ (fun t : ℝ => t - s))
+          ((1 : ℝ) • Z i r) s := h0'.scomp s hsub
+      simpa [Function.comp] using hc
     exact h0.mul_const (matExp Z s r j)
   simpa [Matrix.mul_apply] using HasDerivAt.fun_sum fun r _ => hterm r
 
@@ -1228,8 +1230,11 @@ theorem uhfGNS_unitary_conj {n : Type*} [Fintype n] [DecidableEq n]
   congr 1
   have h1 : (U * A * Uᴴ)ᴴ * (U * A * Uᴴ) = U * (Aᴴ * A) * Uᴴ := by
     simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
-    rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U, hU1, Matrix.one_mul,
-      ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+    calc
+      U * (Aᴴ * Uᴴ) * (U * A * Uᴴ)
+          = U * Aᴴ * (Uᴴ * U) * A * Uᴴ := by simp only [Matrix.mul_assoc]
+      _ = U * Aᴴ * 1 * A * Uᴴ := by rw [hU1]
+      _ = U * (Aᴴ * A) * Uᴴ := by simp only [Matrix.mul_one, Matrix.mul_assoc]
   rw [h1, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU1, Matrix.one_mul]
 
 /-- End-to-end inductive-limit UHF attainment theorem (Theorem 2):

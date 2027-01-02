@@ -727,13 +727,13 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
   have hentry_tend : ∀ i j : n,
       Filter.Tendsto (fun N => partSum N i j) Filter.atTop (nhds ((matExp Z t - 1) i j)) := by
     intro i j
-    have hsum := matExp_term_summable Z t i j
+    have hsum := (matExp_term_summable Z t i j).of_norm
     have hshift : ((matExp Z t - 1) i j) =
         ∑' k : ℕ, (((t : ℂ) ^ (k + 1)) / (((k + 1).factorial : ℕ) : ℂ)) * (Z ^ (k + 1)) i j := by
       have h0 : matExp Z t i j =
           ((1 : Matrix n n ℂ) i j) +
             ∑' k : ℕ, (((t : ℂ) ^ (k + 1)) / (((k + 1).factorial : ℕ) : ℂ)) * (Z ^ (k + 1)) i j := by
-        unfold matExp
+        change (∑' k : ℕ, (((t : ℂ) ^ k) / ((k.factorial : ℕ) : ℂ)) * (Z ^ k) i j) = _
         rw [hsum.tsum_eq_zero_add]
         simp
       simp only [Matrix.sub_apply]
@@ -749,11 +749,22 @@ theorem matExp_sub_one_frobNorm_le {n : Type*} [Fintype n] [DecidableEq n]
       simp only [partSum, term, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
     rw [hEq, hshift]
     exact hsum_shift.hasSum.tendsto_sum_nat
+  have hsum_tend : ∀ (s : Finset n) (f : n → ℕ → ℝ) (L : n → ℝ),
+      (∀ a ∈ s, Filter.Tendsto (f a) Filter.atTop (nhds (L a))) →
+      Filter.Tendsto (fun N => ∑ a ∈ s, f a N) Filter.atTop (nhds (∑ a ∈ s, L a)) := by
+    intro s f L hL
+    induction s using Finset.induction_on with
+    | empty =>
+        simpa using tendsto_const_nhds (x := (0 : ℝ)) (f := Filter.atTop)
+    | @insert a s ha ih =>
+        have h1 := hL a (Finset.mem_insert_self a s)
+        have h2 := ih fun b hb => hL b (Finset.mem_insert_of_mem hb)
+        simpa [Finset.sum_insert ha] using h1.add h2
   have hnorm_tend : Filter.Tendsto (fun N => FreeWordAlgebra.frobNorm (partSum N))
       Filter.atTop (nhds (FreeWordAlgebra.frobNorm (matExp Z t - 1))) := by
     unfold FreeWordAlgebra.frobNorm frobNormSq
     apply Filter.Tendsto.sqrt
-    refine tendsto_finset_sum _ fun i _ => tendsto_finset_sum _ fun j _ => ?_
+    refine hsum_tend Finset.univ _ _ fun i _ => hsum_tend Finset.univ _ _ fun j _ => ?_
     have h1 := (hentry_tend i j).norm
     simpa [Complex.normSq_eq_norm_sq] using h1.pow 2
   exact le_of_tendsto hnorm_tend (Filter.Eventually.of_forall hpart_le)

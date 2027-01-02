@@ -94,7 +94,7 @@ theorem paperMatF_normal_of_hermitian {n : Type*} [Fintype n] [DecidableEq n]
       have : Y ^ 4 = (Y ^ 2) * (Y ^ 2) := by rw [← pow_add]
       rw [this, Matrix.conjTranspose_mul, h2]
     simp only [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, hY, h2, h4]
-  rw [hM, hAdj]
+  rw [hAdj, hM]
   have hcomm : ∀ a b : ℕ, Y ^ a * Y ^ b = Y ^ b * Y ^ a := by
     intro a b; rw [← pow_add, ← pow_add, add_comm]
   have h12 : Y * Y ^ 2 = Y ^ 2 * Y := by simpa using hcomm 1 2
@@ -281,7 +281,9 @@ theorem paper_T_stationary_exists_unique {R ρ LT : ℝ}
     calc
       26 * wordSeriesNorm R (wsSub (RT (wsAdd T0 d1)) (RT (wsAdd T0 d2)))
           ≤ 26 * (LT * wordSeriesNorm R (wsSub d1 d2)) := by nlinarith
-      _ = (26 * LT) * wordSeriesNorm R (fun w => d1 w - d2 w) := by rfl
+      _ = (26 * LT) * wordSeriesNorm R (fun w => d1 w - d2 w) := by
+            change 26 * (LT * wordSeriesNorm R (fun w => d1 w - d2 w)) = _
+            ring
   obtain ⟨dstar, hd_s, hd_rho, hd_fix, _, hd_uniq⟩ :=
     wordSeries_contraction_exists_unique hR hρ (by positivity) hLT Φ hself hcontr
   have heq_iff : ∀ d : Word3 → ℂ,
@@ -1294,9 +1296,9 @@ theorem close_projections_same_trace_opNorm {n : Type*} [Fintype n] [DecidableEq
             apply Matrix.toLin'.injective
             apply LinearMap.ext
             intro v
-            have h1 : Matrix.toLin' (Winv * W) v = eW.symm (W.mulVecLin v) := by
-              simp [Matrix.toLin'_mul, Winv]
-            simpa [eW] using h1
+            have h1 : Matrix.toLin' (Winv * W) v = eW.symm (eW v) := by
+              simp [Matrix.toLin'_mul, Winv, eW]
+            simpa [Matrix.toLin'_one] using h1.trans (eW.symm_apply_apply v)
           rw [hWinv_W]
     _ = Matrix.trace Q := by rw [Matrix.one_mul]
 
@@ -1408,7 +1410,7 @@ theorem newtonProjPoly_defect_identity {n : Type*} [Fintype n] [DecidableEq n]
       (Xᴴ = X → (newtonProjPoly X)ᴴ = newtonProjPoly X) := by
   constructor
   · simp only [newtonProjPoly, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
-      Matrix.mul_one, smul_smul, Matrix.mul_assoc]
+      Matrix.mul_one, Matrix.mul_assoc]
     module
   · intro hX
     simp only [newtonProjPoly, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,

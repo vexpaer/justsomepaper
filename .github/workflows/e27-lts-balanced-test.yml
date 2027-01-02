@@ -1,0 +1,48 @@
+name: E27 LTS balanced reduction draft — verify scoped theorem
+on:
+  push:
+    branches: ["dot/e27-lts-balanced-reduction"]
+    paths:
+      - "papers/e27-nonlocal-magic-constant/LTSBalancedReduction.lean"
+      - ".github/workflows/e27-lts-balanced-test.yml"
+permissions:
+  contents: read
+jobs:
+  check-reduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: papers/e27-nonlocal-magic-constant
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up pinned Lean and Mathlib
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve existing pinned dependencies
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Obtain exact upstream statement and check the reduction
+        run: |
+          set -euo pipefail
+          mkdir -p OMAStatements .lake/build/lib/lean/OMAStatements
+          src=OMAStatements/S_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006
+          curl -fsSL "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/958aa2d0e88db554dd2a20cb28971f63db565596/statements/computational-basis-optimality-for-nonlocal-stabilizer-renyi-p-0006.lean" -o "$src.lean"
+          lake env lean -o ".lake/build/lib/lean/$src.olean" "$src.lean"
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit|native_decide)\b' LTSBalancedReduction.lean; then exit 1; fi
+          cp LTSBalancedReduction.lean CheckBalancedReduction.lean
+          printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.main\n' >> CheckBalancedReduction.lean
+          lake env lean CheckBalancedReduction.lean | tee audit.txt
+          python3 - <<'PY'
+          import re
+          s = open("audit.txt").read()
+          assert "sorryAx" not in s, s
+          m = re.search(r"depends on axioms: \[([^\]]*)\]", s)
+          if m:
+              assert set(m[1].replace(" ", "").replace("\n","").split(",")) <= {"propext","Classical.choice","Quot.sound"}
+          else:
+              assert "does not depend on any axioms" in s
+          print("PASS: scoped reduction theorem; hypotheses are not proved.")
+          PY

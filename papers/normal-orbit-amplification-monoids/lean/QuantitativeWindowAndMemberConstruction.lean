@@ -79,7 +79,8 @@ open NormalOrbitMonoids.CoupledFixedPointAndCStarOrbitClosure
 -/
 
 /-- Explicit `t`-independent Frobenius amplitude coefficient for `paperMatF t η b d e Y`
-valid for all `|t| ≤ 1`. -/\nnoncomputable def paperMatFAmp {n : Type*} [Fintype n] [DecidableEq n]
+valid for all `|t| ≤ 1`. -/
+noncomputable def paperMatFAmp {n : Type*} [Fintype n] [DecidableEq n]
     (η b d e : ℂ) (Y : Matrix n n ℂ) : ℝ :=
   ‖η‖ * ‖b‖ * frobNorm Y ^ 2 + (1 / ‖d‖) * frobNorm Y + (‖e‖ / ‖d‖) * frobNorm Y ^ 4
 
@@ -166,7 +167,8 @@ theorem paperDeltaD_window_coef_bound {n : Type*} [Fintype n] [DecidableEq n]
     linarith only [hAB.2, hf3]
   refine ⟨hKA_nn, hKB_nn, hA, hB, ?_⟩
   intro K hK
-  have hD := frobNorm_paperDeltaD_unitary_le t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K hK.1 hK.2
+  have hD := frobNorm_paperDeltaD_unitary_le t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K
+    hK (Matrix.mul_eq_one_comm.mp hK)
   linarith only [hD, hA, hB]
 
 /-- Explicit positive Schur-resolvent parameter window `t_schur > 0`. -/
@@ -210,9 +212,9 @@ private lemma kron3_RRef_unitary_aux {n : Type*} [Fintype n] [DecidableEq n] :
     ext ⟨i, r⟩ ⟨j, s⟩
     by_cases h1 : i = j <;> by_cases h2 : r = s <;>
       simp [FaithfulInstantiation.kron3, Matrix.one_apply, h1, h2]
-  constructor
-  · rw [hadj, hmul, RRef_sq, hone]
-  · rw [hadj, hmul, RRef_sq, hone]
+  change (FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ))ᴴ *
+      FaithfulInstantiation.kron3 RRef (1 : Matrix n n ℂ) = 1
+  rw [hadj, hmul, RRef_sq, hone]
 
 /-- **Explicit Quantitative Schur-Resolvent Smallness Window (Eliminating `hschur_small`)**:
 `0 < tWindowSchur` and for every `|t| ≤ tWindowSchur`, the physical Schur-block contraction
@@ -505,10 +507,14 @@ theorem paperUnperturbedD_at_RRef_matOpNormSq_eq
       FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ) := by
     have hR := paperDeformedD_at_RRef_eq_add_delta 0 b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3
     have hΔ0 : paperDeltaD 0 b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K0 = 0 := by
-      unfold paperDeltaD paperDeltaA paperDeltaB
-      simp [paperMatF_zero_t, blockDiag3]
-      ext ⟨i, r⟩ ⟨j, s⟩
-      fin_cases i <;> fin_cases j <;> simp
+      have hA0 : paperDeltaA 0 b1 d1 e1 b2 d2 e2 Y1 Y2 = 0 := by
+        ext ⟨i, r⟩ ⟨j, s⟩
+        fin_cases i <;> fin_cases j <;> simp [paperDeltaA, blockDiag3, paperMatF_zero_t]
+      have hB0 : paperDeltaB 0 b3 d3 e3 Y3 = 0 := by
+        ext ⟨i, r⟩ ⟨j, s⟩
+        fin_cases i <;> fin_cases j <;> simp [paperDeltaB, blockDiag3, paperMatF_zero_t]
+      unfold paperDeltaD
+      rw [hA0, hB0, Matrix.mul_zero, Matrix.zero_mul, sub_self]
     rw [hR, hΔ0, add_zero]
   have hnorm_kron : matOpNormSq (FaithfulInstantiation.kron3 D0Ref (1 : Matrix n n ℂ)) =
       matOpNormSq D0Ref := by
@@ -577,11 +583,12 @@ theorem fromBlocks_unitary_mem {n₁ n₂ : Type*} [Fintype n₁] [Fintype n₂]
     (K₁ : Matrix n₁ n₁ ℂ) (K₂ : Matrix n₂ n₂ ℂ)
     (hK₁ : K₁ ∈ unitarySet n₁) (hK₂ : K₂ ∈ unitarySet n₂) :
     Matrix.fromBlocks K₁ (0 : Matrix n₁ n₂ ℂ) (0 : Matrix n₂ n₁ ℂ) K₂ ∈ unitarySet (n₁ ⊕ n₂) := by
-  constructor
-  · rw [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
-    simp [hK₁.1, hK₂.1, Matrix.fromBlocks_one]
-  · rw [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
-    simp [hK₁.2, hK₂.2, Matrix.fromBlocks_one]
+  change (Matrix.fromBlocks K₁ (0 : Matrix n₁ n₂ ℂ) (0 : Matrix n₂ n₁ ℂ) K₂)ᴴ *
+      Matrix.fromBlocks K₁ (0 : Matrix n₁ n₂ ℂ) (0 : Matrix n₂ n₁ ℂ) K₂ = 1
+  rw [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
+  have h1 : K₁ᴴ * K₁ = 1 := hK₁
+  have h2 : K₂ᴴ * K₂ = 1 := hK₂
+  simp [h1, h2, Matrix.fromBlocks_one]
 
 /-- **Heterogeneous Block-Direct-Sum `matOpNormSq` Exact Attainment**:
 for any two square matrices `A` (on `n₁`) and `B` (on `n₂`) with `matOpNormSq A ≤ γ` and
@@ -627,7 +634,9 @@ theorem fromBlocks_matOpNormSq_eq {n₁ n₂ : Type*} [Fintype n₁] [Fintype n�
       mul_le_mul_of_nonneg_right hB h2_nn
     have hv' := hv_split v
     rw [hv] at hv'
-    nlinarith only [h1, h2, h1', h2', hv']
+    have hsum : γ * vecNormSq (v ∘ Sum.inl) + γ * vecNormSq (v ∘ Sum.inr) = γ := by
+      rw [← mul_add, ← hv', mul_one]
+    linarith only [h1, h2, h1', h2', hsum]
   · rcases hatt with hAeq | hBeq
     · rw [← hAeq, matOpNormSq_le_iff]
       intro u hu
@@ -714,9 +723,9 @@ private lemma reindex_unitary_mem {m p : Type*} [Fintype m] [DecidableEq m]
     ext i j; simp [Matrix.conjTranspose_apply]
   have hone : Matrix.reindex e e (1 : Matrix m m ℂ) = (1 : Matrix p p ℂ) := by
     ext i j; simp [Matrix.one_apply]
-  constructor
-  · rw [hadj, hmul, hK.1, hone]
-  · rw [hadj, hmul, hK.2, hone]
+  change (Matrix.reindex e e K)ᴴ * Matrix.reindex e e K = 1
+  have h1 : Kᴴ * K = 1 := hK
+  rw [hadj, hmul, h1, hone]
 
 /-- **Constructive Direct-Sum Member Witness Composition (`h₁ + h₂`)**:
 given constructive unitary witnesses `(A₁, B₁, K₁)` at multiplicity `h₁ > 0` and `(A₂, B₂, K₂)`
@@ -737,9 +746,9 @@ theorem member_witness_direct_sum_add {m0 h₁ h₂ : ℕ}
     ∃ A B K : Matrix (Fin (m0 * (h₁ + h₂))) (Fin (m0 * (h₁ + h₂))) ℂ,
       K ∈ unitarySet (Fin (m0 * (h₁ + h₂))) ∧
       matOpNormSq (A - K * B * Kᴴ) = (27 : ℝ) / 13 := by
-  haveI : Nonempty (Fin (m0 * h₁)) := ⟨⟨0, Nat.mul_pos hm0 hh₁⟩⟩
-  haveI : Nonempty (Fin (m0 * h₂)) := ⟨⟨0, Nat.mul_pos hm0 hh₂⟩⟩
-  haveI : Nonempty (Fin (m0 * (h₁ + h₂))) := ⟨⟨0, Nat.mul_pos hm0 (by omega)⟩⟩
+  have : Nonempty (Fin (m0 * h₁)) := ⟨⟨0, Nat.mul_pos hm0 hh₁⟩⟩
+  have : Nonempty (Fin (m0 * h₂)) := ⟨⟨0, Nat.mul_pos hm0 hh₂⟩⟩
+  have : Nonempty (Fin (m0 * (h₁ + h₂))) := ⟨⟨0, Nat.mul_pos hm0 (by omega)⟩⟩
   let e : Fin (m0 * h₁) ⊕ Fin (m0 * h₂) ≃ Fin (m0 * (h₁ + h₂)) :=
     finSumFinEquiv.trans (finCongr (by ring : m0 * h₁ + m0 * h₂ = m0 * (h₁ + h₂)))
   let A := Matrix.reindex e e (Matrix.fromBlocks A₁ 0 0 A₂)
@@ -759,8 +768,9 @@ theorem member_witness_direct_sum_add {m0 h₁ h₂ : ℕ}
         Matrix.reindex e e X - Matrix.reindex e e Y = Matrix.reindex e e (X - Y) := by
       intro X Y; ext i j; simp
     have hadj : Kᴴ = Matrix.reindex e e (Matrix.fromBlocks K₁ᴴ 0 0 K₂ᴴ) := by
-      ext i j
-      simp [K, Matrix.conjTranspose_apply, Matrix.fromBlocks_conjTranspose]
+      have h1 : Kᴴ = Matrix.reindex e e (Matrix.fromBlocks K₁ 0 0 K₂)ᴴ := by
+        ext i j; simp [K, Matrix.conjTranspose_apply]
+      rw [h1, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero]
     have hblk :
         A - K * B * Kᴴ =
           Matrix.reindex e e
@@ -768,8 +778,8 @@ theorem member_witness_direct_sum_add {m0 h₁ h₂ : ℕ}
       dsimp only [A, B, K]
       rw [hadj, hmul, hmul, hsub]
       congr 1
-      rw [Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply, Matrix.fromBlocks_sub]
-      simp
+      rw [Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
+      ext (i | i) (j | j) <;> simp [Matrix.fromBlocks]
     rw [hblk, matOpNormSq_reindex_p19 e]
     exact fromBlocks_matOpNormSq_eq (A₁ - K₁ * B₁ * K₁ᴴ) (A₂ - K₂ * B₂ * K₂ᴴ) ((27 : ℝ) / 13)
       (le_of_eq hD₁) (le_of_eq hD₂) (Or.inl hD₁)
@@ -806,10 +816,12 @@ theorem constructive_monoid_member_witness_realization {m0 : ℕ} (hm0 : 0 < m0)
     · intro x y _ _ hx hy hxy
       by_cases hx0 : x = 0
       · subst hx0
-        simpa using hy (by omega)
+        rw [zero_add] at hxy ⊢
+        exact hy hxy
       · by_cases hy0 : y = 0
         · subst hy0
-          simpa using hx (by omega)
+          rw [add_zero] at hxy ⊢
+          exact hx hxy
         · have hxpos : 0 < x := Nat.pos_of_ne_zero hx0
           have hypos : 0 < y := Nat.pos_of_ne_zero hy0
           obtain ⟨A₁, B₁, K₁, hK₁, hD₁⟩ := hx hxpos
@@ -834,9 +846,9 @@ private lemma frobNorm_paperUnperturbedD_unitary_le {n : Type*} [Fintype n] [Dec
   have hconj : frobNorm (K * A0 * Kᴴ) = frobNorm A0 := by
     unfold frobNorm
     have hKadj : Kᴴ * (Kᴴ)ᴴ = 1 := by
-      rw [Matrix.conjTranspose_conjTranspose]; exact hK.1
+      rw [Matrix.conjTranspose_conjTranspose]; exact hK
     rw [frobNormSq_unitary_mul_right (K * A0) Kᴴ hKadj,
-      frobNormSq_unitary_mul_left K A0 hK.1]
+      frobNormSq_unitary_mul_left K A0 hK]
   linarith only [hadd, hconj]
 
 /-- **Uniform `U(3n)` Perturbation Bound on `matOpNormSq (paperDeformedD t ... K)`**:
@@ -1079,8 +1091,8 @@ theorem uhf_constructive_member_and_global_nonmember_orbit_bridge
   · intro J hJ_mem hJ_pos
     obtain ⟨A, B, K, _, hD⟩ :=
       constructive_monoid_member_witness_realization hm0 Gset hgen hJ_mem hJ_pos
-    haveI : Nonempty (Fin (m0 * hseq J)) := ⟨⟨0, Nat.mul_pos hm0 hJ_pos⟩⟩
-    haveI : Nonempty (Fin (T.d J)) := ⟨⟨0, T.d_pos J⟩⟩
+    have : Nonempty (Fin (m0 * hseq J)) := ⟨⟨0, Nat.mul_pos hm0 hJ_pos⟩⟩
+    have : Nonempty (Fin (T.d J)) := ⟨⟨0, T.d_pos J⟩⟩
     let e : Fin (m0 * hseq J) ≃ Fin (T.d J) := finCongr (hd_eq J).symm
     let x_mem : UHFElement T := ⟨J, Matrix.reindex e e (A - K * B * Kᴴ)⟩
     have hx_eq : uhfOpNormSq x_mem = (27 : ℝ) / 13 := by
@@ -1189,7 +1201,7 @@ theorem theorem1_and_theorem2_phase19_quantitative_closure
       (∃ L : ℝ,
         Filter.Tendsto (fun j => uhfOpNormSq (x_non j)) Filter.atTop (nhds L) ∧
         (27 : ℝ) / 13 + min ε_near (δ_far / 2) ≤ L)) := by
-  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   have ht_joint : |t| ≤ tWindowJoint MW MA CW c_center c0 Cg b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 :=
     le_trans ht (min_le_left _ _)
   have ht_far : |t| ≤ tWindowFar δ_far b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 :=

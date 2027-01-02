@@ -167,8 +167,27 @@ theorem paperDeltaD_window_coef_bound {n : Type*} [Fintype n] [DecidableEq n]
     linarith only [hAB.2, hf3]
   refine ⟨hKA_nn, hKB_nn, hA, hB, ?_⟩
   intro K hK
-  have hD := frobNorm_paperDeltaD_unitary_le t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K
-    hK (Matrix.mul_eq_one_comm.mp hK)
+  have hD : frobNorm (paperDeltaD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 K) ≤
+      frobNorm (paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2) +
+        frobNorm (paperDeltaB t b3 d3 e3 Y3) := by
+    unfold paperDeltaD
+    have hsub : paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2 - K * paperDeltaB t b3 d3 e3 Y3 * Kᴴ =
+        paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2 + (-1 : ℂ) • (K * paperDeltaB t b3 d3 e3 Y3 * Kᴴ) := by
+      ext i j; simp [sub_eq_add_neg]
+    rw [hsub]
+    have hadd := frobNorm_add_le (paperDeltaA t b1 d1 e1 b2 d2 e2 Y1 Y2)
+      ((-1 : ℂ) • (K * paperDeltaB t b3 d3 e3 Y3 * Kᴴ))
+    rw [frobNorm_smul, ← Complex.norm_def] at hadd
+    simp only [norm_neg, norm_one, one_mul] at hadd
+    have hconj : frobNorm (K * paperDeltaB t b3 d3 e3 Y3 * Kᴴ) =
+        frobNorm (paperDeltaB t b3 d3 e3 Y3) := by
+      unfold frobNorm
+      have hKadj : Kᴴ * (Kᴴ)ᴴ = 1 := by
+        rw [Matrix.conjTranspose_conjTranspose]; exact hK
+      rw [frobNormSq_unitary_mul_right (K * paperDeltaB t b3 d3 e3 Y3) Kᴴ hKadj,
+        frobNormSq_unitary_mul_left K (paperDeltaB t b3 d3 e3 Y3) hK]
+    rw [hconj] at hadd
+    exact hadd
   linarith only [hD, hA, hB]
 
 /-- Explicit positive Schur-resolvent parameter window `t_schur > 0`. -/
@@ -770,7 +789,7 @@ theorem member_witness_direct_sum_add {m0 h₁ h₂ : ℕ}
     have hadj : Kᴴ = Matrix.reindex e e (Matrix.fromBlocks K₁ᴴ 0 0 K₂ᴴ) := by
       have h1 : Kᴴ = Matrix.reindex e e (Matrix.fromBlocks K₁ 0 0 K₂)ᴴ := by
         ext i j; simp [K, Matrix.conjTranspose_apply]
-      rw [h1, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero]
+      rw [h1, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.conjTranspose_zero]
     have hblk :
         A - K * B * Kᴴ =
           Matrix.reindex e e

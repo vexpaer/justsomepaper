@@ -1,0 +1,2 @@
+# Priority and relation to prior results
+This is a finite structural supplement to the existing parent entanglement-witness inertia classification, using the preceding Borel deletion and dominance certificates. It does not claim an exact rank-sixteen minimum, completion of the entire size-142 ledger, or certified worldwide priority. The parent project and earlier supplements credit the underlying secant and order-ideal methods.

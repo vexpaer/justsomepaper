@@ -1,0 +1,25 @@
+new51-0.completed 47 [5279655, 3902911, 364708]
+new51-1.completed 47 [428803, 175324, 69]
+s51-0.completed 26 [1106423, 106, 1]
+s51-1.completed 24 [3966, 1, 0]
+s51-2.completed 23 [3113, 1, 0]
+s51-3.completed 25 [1770012, 636, 0]
+min51-23.log 1 [54041, 517, 0]
+min51-116.log 1 [485123, 1751, 0]
+min51-149.log 1 [386020, 1323, 7]
+t51 residual 108 (28, 23, 23, 15, 23, 15, 15, 0)
+t51 residual 181 (29, 24, 22, 15, 22, 15, 15, 0)
+t51 residual 232 (31, 22, 22, 15, 22, 15, 15, 0)
+prefix53.completed 7 [179, 0, 0]
+order53.completed 10 [581463, 304308, 73387]
+is20.log 1 [1372, 0, 0]
+simd53-7.log 1 [5372191, 4498565, 8673]
+new53-17.log 1 [6365399, 1104, 651]
+t53 residual 16 (28, 23, 23, 15, 23, 15, 15, 0)
+PASS: t51 282/285; t53 22/23
+Fresh initial rows
+t 51 missing-triple profiles 30522 hier 15299 corner 14938 hold 285 alloc 10453002
+t 53 missing-triple profiles 10063 hier 5598 corner 4442 hold 23 alloc 2552149
+Fresh fourth-axis rows
+profiles=285 bad=285 cases=7141172 pass=6716019 hold=425153 memoHits=7127502 alloc=11666054
+profiles=23 bad=23 cases=413913 pass=349016 hold=64897 memoHits=412559 alloc=1186217

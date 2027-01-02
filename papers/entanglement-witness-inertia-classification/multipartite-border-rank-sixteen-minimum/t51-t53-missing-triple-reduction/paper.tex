@@ -1,0 +1,55 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Missing-triple sections at incidences 51 and 53\\\large A rank-sixteen dominance supplement}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For size-142 downward multiaffine families with eight active variables and seven active link variables, we reduce the missing-triple case at exact minimum incidence 51 to three ordered section profiles, and the case at incidence 53 to one. The reduction uses exact four-axis specialization, permutation equivalences, minimum-incidence localization, and a two-layer dual-nullspace certificate. The results do not yet close either full size-142 tuple; the universal bound $142\le R_{16}\le145$ remains unchanged.
+\end{abstract}
+
+We use the notation of the preceding rank-sixteen supplements. For a downward family $I\subseteq 2^{[8]}$, $D_{16}(I)$ denotes the generic rank of the monomial value-and-first-derivative matrix at sixteen points. Every pair occurs when $|I|=142$ and the minimum incidence $t\ge51$: if two variables never occur together, their two links are disjoint, and their deletion must contain at least as many faces as either link, forcing $|I|\ge3t>142$.
+
+\paragraph{Theorem.} Suppose $|I|=142$, $D_{16}(I)<142$, and there is a missing triple. Split along its three axes, and let $(m_0,\ldots,m_7)$ be the cardinalities of the eight sections in bit-mask order. Assume the minimum incidence is exactly $t$ and there are seven active link variables in the deletion reduction. Up to permutation of the three axes, the only remaining profiles are the following.
+\[
+\begin{array}{c|r|rrrrrrrr}
+t&\text{ID}&0&1&2&3&4&5&6&7\\\hline
+51&108&28&23&23&15&23&15&15&0\\
+51&181&29&24&22&15&22&15&15&0\\
+51&232&31&22&22&15&22&15&15&0\\
+53&16&28&23&23&15&23&15&15&0
+\end{array}
+\]
+In particular, when $t=51$, every minimum-incidence variable lies in no missing triple. Its link contains the complete two-skeleton on the other seven variables. At $t=53$, every missing triple consists of three variables of incidence 53, and each of its pair incidences is 15.
+
+\section*{Refinement and certificates}
+A missing triple gives eight downward sections on five variables; each section with split mask $i$ contains all faces of dimension at most $2-|i|$ because every pair occurs. The empty triple section has size zero. Enumerate section sizes satisfying monotonicity, incidence floors, and the total size. For every fourth axis, enumerate its eight incidence counts. Split each section again and use the exact five- and four-variable jet-rank tables to test the established hierarchical and corner specialization formulas. If any such specialization gives 142 independent rows, the family is dominant. Otherwise retain its eight-vector of fourth-axis counts. The fresh regeneration gives
+\[
+\begin{array}{c|rrr}
+t&\text{size profiles held}&\text{fourth-axis tests}&\text{held vectors}\\\hline
+51&285&7,141,172&425,153\\
+53&23&413,913&64,897
+\end{array}
+\]
+The memoization changes no retained vector: for each fixed size profile it keys the established rank allocations by the complete array of rank curves. Section permutations are accepted only when the entire retained fourth-axis vector set transforms exactly. There are 198 and 16 permutation classes, respectively.
+
+For each representative, enumerate the 7,581 five-variable downward ideals (including the empty ideal). Nesting of sections enforces all inclusions for comparable split masks. The five remaining coordinate degree vectors must each come from the exact held set. A branch retains only compatible masks and degree vectors; union and intersection cardinalities bound the section counts for every other guaranteed missing triple. If none of the not-yet-excluded profiles and compatible fourth-axis vectors can fit these bounds, that branch is impossible. This is a necessary-condition test, not an inference of existence from interval compatibility.
+
+We sharpen the last-pair certificate. Fix six of the eight section ideals, with independent rows. Let $U$ be the union of all possible remaining row sets after eliminating the fixed rows. Let $A$ be the matrix of these residual rows over $\mathbb F_{256}$ and let $K=\ker A^{\mathsf T}$ be its relation space. A set of retained rows $S\subseteq U$ is independent exactly when the coordinate restriction
+\[
+ K\longrightarrow \mathbb F_{256}^{U\setminus S}
+\]
+is injective: its kernel consists precisely of the relations supported on $S$. Thus rank of the omitted-row restriction, not a fresh full matrix elimination, certifies every compatible pair of final masks. We use an explicit irreducible polynomial $x^8+x^4+x^3+x+1$; the vectorized multiplication is verified against scalar multiplication on all $65,536$ input pairs. A nonzero minor modulo this field certifies a nonzero integer-coefficient minor over characteristic zero. Failure in the finite-field test returns to ordinary direct rank checks (with independent prime-field rescue); no failed finite-field test is used to infer a defect.
+
+For exact minimum incidence $t$, when all three split incidence counts exceed $t$, one may choose a remaining coordinate of incidence $t$ and label it the first base variable. The outer ideal and subsequent section masks are then canonicalized only under permutations fixing this coordinate. The first fourth-axis count vector must have total $t$. This is exhaustive by the permutation invariance of generic jet rank; no family with exact minimum $t$ is excluded by enforcing a named minimum coordinate.
+
+\section*{Coverage and scope}
+At $t=51$, 94 earlier completed representative searches cover 124 of the 285 ordered profiles. Subsequent exact searches cover another 152 profiles by permutation closure, then the three exact-minimum representatives 23, 116, 149 raise coverage to 282. The last-two-layer method in those three completed searches certifies 343,380,014 candidate final-mask pairs, with independent direct checks and zero unresolved ranks. At $t=53$, previous 19 ordered profiles are augmented by representative 17 and its two permutation equivalents, leaving just representative 16. The representative-17 search has 6,365,399 mask-search nodes and 99,457,221 last-domain rank certificates, with two prime-field rescues and zero unresolved ranks. The supplied audit independently reconstructs the exact permutation classes and profile IDs from regenerated fourth-axis tables and completed log lines. The earlier exhaustive computations are preserved as logs and replay commands; they are not claimed to have been rerun end-to-end in this round.
+
+For $t=51$ the remaining three profiles have split incidences $(53,53,53)$, $(54,52,52)$ and $(52,52,52)$, respectively. Hence no minimum-incidence variable can lie in a missing triple, proving the link assertion. At $t=53$ the remaining profile has all singleton incidences 53 and all pair incidences 15. These are structural restrictions, not claims that the listed families exist.
+
+The size-142 ledger remains 88 of 111 full tuples, with 23 unresolved including these two. The complete-three-face branch at $t=51$ was already eliminated; the full $t=53$ tuple is not settled here. No exact $R_{16}$, Lean formalization or external peer review is claimed. The parent provisional O/92 is unchanged. AI assisted research and verification.
+
+\end{document}

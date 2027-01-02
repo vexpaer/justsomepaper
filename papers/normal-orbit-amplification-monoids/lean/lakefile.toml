@@ -1,5 +1,5 @@
 name = "NormalOrbitMonoids"
-defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF", "ExplicitFixedPointAndUHFBridge", "CoupledSystemGapAndUHFCompletion", "ExplicitPolynomialIFTAndCStarClosure", "FaithfulPaperInstantiation", "ExplicitAnalyticClosure", "ConcreteDeformationClosure", "ExplicitDeformationOperators", "PhysicalSpectralDeformationBridge", "CoupledFixedPointAndCStarOrbitClosure", "QuantitativeWindowAndMemberConstruction"]
+defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF", "ExplicitFixedPointAndUHFBridge", "CoupledSystemGapAndUHFCompletion", "ExplicitPolynomialIFTAndCStarClosure", "FaithfulPaperInstantiation", "ExplicitAnalyticClosure", "ConcreteDeformationClosure", "ExplicitDeformationOperators", "PhysicalSpectralDeformationBridge", "CoupledFixedPointAndCStarOrbitClosure", "QuantitativeWindowAndMemberConstruction", "ConcreteGeneratorWitnessesAndCompactFarGap"]
 
 [[require]]
 name = "mathlib"
@@ -74,3 +74,6 @@ name = "CoupledFixedPointAndCStarOrbitClosure"
 
 [[lean_lib]]
 name = "QuantitativeWindowAndMemberConstruction"
+
+[[lean_lib]]
+name = "ConcreteGeneratorWitnessesAndCompactFarGap"

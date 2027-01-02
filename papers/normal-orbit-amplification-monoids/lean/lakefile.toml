@@ -1,5 +1,5 @@
 name = "NormalOrbitMonoids"
-defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF"]
+defaultTargets = ["MonoidStructure", "CyclicQuotient", "OrderTwelveMatching", "OrderNineColorCert", "MainMatchingData", "ReferenceModel", "PerturbationAndCoercivity", "TraceEstimatesAndPinching", "AnalyticBoundsAndRigidity", "FreeWordBanachAlgebra", "BanachContractionAndGlobalDeformation", "WordConvolutionBanachAlgebra", "ConcreteDeformationAndUHF", "ExplicitFixedPointAndUHFBridge", "CoupledSystemGapAndUHFCompletion", "ExplicitPolynomialIFTAndCStarClosure"]
 
 [[require]]
 name = "mathlib"
@@ -44,3 +44,12 @@ name = "WordConvolutionBanachAlgebra"
 
 [[lean_lib]]
 name = "ConcreteDeformationAndUHF"
+
+[[lean_lib]]
+name = "ExplicitFixedPointAndUHFBridge"
+
+[[lean_lib]]
+name = "CoupledSystemGapAndUHFCompletion"
+
+[[lean_lib]]
+name = "ExplicitPolynomialIFTAndCStarClosure"

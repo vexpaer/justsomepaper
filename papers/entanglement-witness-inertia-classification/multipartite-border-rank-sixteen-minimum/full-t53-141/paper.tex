@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={The complete minimum-incidence 53 tuple via dual triple systems}}
+\newtheorem{theorem}{Theorem}
+\title{The complete minimum-incidence 53 tuple via dual triple systems}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy\maketitle
+\begin{abstract}
+We close the minimum-incidence 53 eight-variable residual in the sixteen-jet coordinate-projection problem at size 141. Consistency of overlapping four-coordinate sections reduces the full-three-face case to five possible incidence-type multisets. The exact face-vector and local shadow constraints leave one type and one pair of face vectors. Its residual family is parametrized by two degree-constrained three-uniform hypergraphs on seven vertices; exact bitset matching and modular ranks close this final stratum. Together with the earlier missing-triple proof, the ledger advances to 84/90. The universal minimum non-PSD witness rank remains $141\le R_{16}\le145$.
+\end{abstract}
+
+\begin{theorem}
+Every eight-variable downward multiaffine family of size 141 and minimum incidence 53 is dominant at sixteen generic jets.
+\end{theorem}
+
+\begin{proof}
+The missing-triple class is already closed by \cite{high}, and a missing pair is impossible at minimum incidence 53. Thus all subsets of the eight variables of cardinality at most three belong to the family $I$. Fix a minimum-incidence variable $x$ and write $I=A\sqcup xB$, $|A|=88$, $|B|=53$. For any two remaining variables $y,z$, let $m_S$ be the section sizes on the other five variables indexed by $S\subseteq\{x,y,z\}$. The mandatory lower skeleton of each section is the full skeleton of order $3-|S|$. Using the exact two-field five-variable skeleton ranks and coupled incidence floors of \cite{high}, the hierarchical and opposite-corner tests classify
+\[
+ 116,038=85,025+30,192+821
+\]
+feasible size profiles, with 821 holds (the first two numbers are certified profiles). Any non-dominant $I$ must therefore have a held profile for \emph{every} $y,z$.
+
+\section*{Consistency of overlapping four-coordinate profiles}
+For each held profile normalize the interchangeable $y,z$ labels; this merges equivalent profiles to 791. Consider any fourth variable $w$ among the other five. Its section counts $c_S$ obey
+\[
+\max(0,m_S-16)\le c_S\le \lfloor m_S/2\rfloor,
+\quad c_T\le c_S,\quad m_T-c_T\le m_S-c_S\ (S\subseteq T).
+\]
+The sixteen resulting sections have sizes $v_{S}=m_S-c_S$, $v_{S\cup\{w\}}=c_S$. Their projections onto $(x,y,w)$ and $(x,z,w)$ must both be in the current hold list. For exact enumeration group prospective profiles by their common two-variable marginals. A candidate profile for $(x,y,w)$ determines the row sums of the $2\times2$ table of counts $c(x,y,z)$ at fixed $x$; a candidate for $(x,z,w)$ determines its column sums. Check equality of the common $(x,w)$ marginals, then enumerate the one remaining integer entry in each of these two $2\times2$ tables. The other entries are forced by the margins. Require the preceding nestedness and size bounds, the four split-coordinate incidences at least 53, and the necessary entropy and incidence caps for the four base variables. Explicitly,
+\[
+ \sum_{S}L(v_S)\ge4\cdot 53,\qquad
+ \sum_T\min\{\lfloor v_T/2\rfloor,\lfloor v_S/2\rfloor+v_{S\cap T}-v_S\}\ge53
+\]
+for each section $S$; here $L$ is the standard total-incidence upper bound calculated by splitting downsets. If any of $y,z,w$ also has minimum incidence 53, the projection onto $(y,z,w)$ with that variable first must be retained as well.
+Delete a profile if no extension survives; iterate on the reduced list. These are necessary conditions, not sufficient realizability tests. The exact profile counts are
+\[
+ 791\longrightarrow247\longrightarrow168\longrightarrow160\longrightarrow159
+ \longrightarrow159.
+\]
+For each surviving profile retain the set of possible fourth-variable types $\tau_w=(|I_w|,|B_w|)$ from its admissible extensions. The seven variables other than $x$ form a type multiset: each of its unordered pairs must occur in some surviving profile, and every other type in the multiset must appear among the possible fourth-variable types for that chosen pair profile. We require this for every pair. We also require the mandatory-skeleton lower and entropy upper incidence sums for $A$ and $B$. The exact search retains five type multisets.
+
+\section*{Face vectors and dual triple systems}
+Use the face-vector and six-variable degree-multiset necessary conditions of \cite{high} (mandatory skeleton, size and incidence sums, binomial shadow inequality, local link degree counts and global pair-incidence moments). The search may even relax global pair compatibility to arc consistency and the finite moment sumset check. Among the five type multisets, just one type/face-vector choice survives:
+\[
+\begin{array}{rl}
+\tau:&(53,17)^5,(53,18)^2,\\
+f(A):&(1,7,21,35,24,0,0,0),\\
+f(B):&(1,7,21,24,0,0,0,0).
+\end{array}
+\]
+In particular every original variable of $I$ has incidence 53. The family $I$ consists of every subset of size at most three and 48 four-faces, with no larger faces.
+
+Let $U$ be the seven-variable triple system obtained by taking complements of the 11 missing four-faces of $A$, and let $V$ be the 11 missing three-faces of $B$. Both triple systems have degree sequence $(5,5,5,5,5,4,4)$ in the common labels. Indeed the full four-skeleton on seven variables has vertex incidence 42; the full three-skeleton has incidence 22. If $d_i=22-|B_i|$, then $|A_i|=53-|B_i|$, so the missing four-face degree is $42-|A_i|=11-d_i$ and its complementary triple degree is $d_i$.
+
+For a vertex pair $ij$, let $u_{ij}$, $v_{ij}$ be its triple codegrees in $U,V$. The actual pair-section sizes are
+\[
+ |A_{ij}|=16-(11-d_i-d_j+u_{ij})=5+d_i+d_j-u_{ij},
+ \qquad |B_{ij}|=6-v_{ij}.
+\]
+These equations restrict each pair of codegrees to a finite set obtained from the 159 retained profiles and the two incidence types. They can be used independently as necessary restrictions even though neighboring pairs may not be independently realizable.
+
+\section*{Exact final enumeration}
+Enumerate all triple systems of size 11 with the stated labeled degree sequence by an include/exclude recursion over the 35 triples. Prune only if a degree exceeds its target or cannot reach the target with the remaining triples; the recursion also enforces the total size. This yields exactly 231,840 systems (22,990,681 recursion nodes). The group of base relabelings preserving the five degree-5 and two degree-4 classes has order $5!\,2!=240$. Choose $U$ up to this group. For each possible $V$ store its index in the bitsets keyed by each pair and its codegree. For a fixed $U$, intersect the 21 unions of permissible-codegree bitsets. This enumerates all possible $V$ with the required degrees and pair options, not samples from them. Equal codegree records retain all distinct triple masks. Before rank testing, optionally impose the remaining base-triple consistency by exact section sizes: the incidence of a pair in $I$ is $22-(11-d_i-d_j+u_{ij}+v_{ij})$, and the incidence of a triple $T$ not containing $x$ is
+\[
+ 6-|\{e\in U:e\cap T=\emptyset\}|-\mathbf 1_{T\in V}.
+\]
+Together with all single incidences equal to 53 these determine the eight section sizes by inclusion--exclusion; require the profile to lie among retained profiles up to permutation. No valid candidate is lost (in this run every pair match passes the final consistency filter).
+
+Reconstruct $I$ as the full eight-variable skeleton through degree four, excluding the four-faces $\overline e$ in the seven-base cube for $e\in U$ and $x\cup e$ for $e\in V$. Test the sixteen-jet row rank exactly over $\mathbb F_{1000003}$ at fixed nonzero integral samples; all candidates have exactly 141 rows. The following computations include independent reverse-order comparisons:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+labeled triple systems&231,840\\
+canonical $U$ representatives tested&1,046\\
+compatible $(U,V)$ pairs&115,137\\
+full-rank certificates&115,137\\
+failed ranks&0\\
+independent reverse comparisons&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+All pair matching uses exact bitsets, and all field ranks certify a nonzero characteristic-zero minor. Since a degenerate family would have had to survive every preceding necessary test and then fail the final rank, no such family remains. Combining with the missing-triple theorem concludes the proof.
+\end{proof}
+\section*{Scope}
+The remaining size-141 tuples have minimum incidences $38,39,40,45,46,47$. The ledger is 84/90 and the universal interval is still $141\le R_{16}\le145$. No claim of a complete unrestricted rank-sixteen envelope, exact minimum, Lean formalization or external peer review. Parent provisional O/92 retained. AI assistance supported mathematical development and exact verification. Full replay is supplied in the certificate archive.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Universal sixteen-jet dominance through 140 coordinates, \href{https://github.com/vexpaer/justsomepaper/commit/a26f05ee8bb9b21846632f2d3bfd5ed3951b9b85}{fixed proof}, 2027.
+\bibitem{high} X. Wang, High-incidence sixteen-jet coordinate projections at size 141, \href{https://github.com/vexpaer/justsomepaper/commit/7eb7660a4a7df364a7ea75e17101812a4990a894}{fixed proof and certificates}, 2027.
+\bibitem{t52} X. Wang, The complete minimum-incidence 52 tuple at size 141, \href{https://github.com/vexpaer/justsomepaper/commit/ee8f6e723c38f7e13a3ac54b1e5ae2c06f9c1f63}{fixed proof}, 2027.
+\end{thebibliography}
+\end{document}

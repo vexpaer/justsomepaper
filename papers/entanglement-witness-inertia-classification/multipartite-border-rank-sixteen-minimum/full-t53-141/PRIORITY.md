@@ -1,0 +1,3 @@
+# Priority
+
+Continuation of the pinned high-incidence sixteen-jet results. New contribution: exact consistency across overlapping four-coordinate profiles and reduction of the final size-141 minimum-53 stratum to two degree-constrained triple systems. Standard face-vector/shadow inequalities, incidence graphs, bitsets, group relabeling and polynomial minors are credited techniques, not themselves novelty claims. Targeted primary and nearby secant literature screening from the immediately preceding supplement still applies. No equivalent scoped closure identified; provisional priority, independent external validation pending.

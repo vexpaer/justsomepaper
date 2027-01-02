@@ -180,3 +180,8 @@ At border rank three, exact universal first two positive-count rows and all-ambi
 ## Rank sixteen: complete t52 closure at 141 (January 2, 2027)
 
 [Supplement PDF](multipartite-border-rank-sixteen-minimum/full-t52-141/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/full-t52-141/AUDIT.md). January 2, 2027: Complete t52 eight-variable size-141 tuple; the prior full-triple closure plus new exact missing-triple reconstruction gives 83/90 residual tuples closed, seven remain (t38,39,40,45,46,47,53). 14 top profiles and 17,063 refined incidence holds, 21 canonical bottom masks, 658,055 exact mask nodes, 420,480 other-triple interval-certified subtrees, 41,417 actual representative rank tests and five independent direct rank comparisons, no failures. Full fresh archive replay passed. Universal 141≤R16≤145 and provisional O/92 unchanged; no Lean or external review.
+
+
+## Rank sixteen: complete t53 closure at 141 (January 2, 2027)
+
+[Supplement PDF](multipartite-border-rank-sixteen-minimum/full-t53-141/paper.pdf) · [Audit](multipartite-border-rank-sixteen-minimum/full-t53-141/AUDIT.md). January 2, 2027: Complete t53 eight-variable size-141 tuple; 84/90 residual tuples closed, six remain (t38,39,40,45,46,47). Full-three-face 116,038 profiles, overlapping four-section consistency 791→159 and five type multisets, unique surviving face-vector/type choice. Dual degree-constrained triple systems on seven vertices: 231,840 labeled systems, 1,046 canonical U choices, 115,137 compatible pairs and ranks, twelve reverse comparisons, zero failures. Prior missing-triple case combined. Fresh archive replay passed. Universal 141≤R16≤145, O/92 unchanged, no Lean or external review.

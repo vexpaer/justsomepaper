@@ -1,0 +1,23 @@
+p 1000003 leaves 7580 checks 185
+p 1000033 leaves 7580 checks 185
+t 53 profiles 116038 hier 85025 corner 30192 hold 821 alloc 23724460
+iteration 0 profiles 791 survive 247
+iteration 1 profiles 247 survive 168
+iteration 2 profiles 168 survive 160
+iteration 3 profiles 160 survive 159
+iteration 4 profiles 159 survive 159
+type solutions 5
+((53, 17), (53, 17), (53, 17), (53, 17), (53, 17), (53, 18), (53, 18))
+((53, 17), (53, 17), (53, 17), (53, 17), (53, 18), (53, 18), (54, 17))
+((53, 17), (53, 17), (53, 17), (53, 18), (53, 18), (53, 18), (54, 17))
+((54, 17), (54, 17), (54, 17), (54, 17), (54, 17), (54, 17), (60, 23))
+((54, 17), (54, 17), (54, 17), (54, 17), (54, 17), (54, 17), (61, 23))
+leaves 7785062 keys 9495
+cliques 25350 sum feasible 8867
+quad type candidates 5
+FEASIBLE ((53, 17), (53, 17), (53, 17), (53, 17), (53, 17), (53, 18), (53, 18)) (1, 7, 21, 35, 24, 0, 0, 0) (1, 7, 21, 24, 0, 0, 0, 0) [10130, 10130, 10130, 10130, 10130, 2450, 2450]
+row+fvector exact feasible 1 global CSP feasible 1 failed 0 search 1 momfail 0 row cache CacheInfo(hits=13, misses=8, maxsize=None, currsize=8)
+nodes 22990681 leaves 231840 graphs 231840 perms 240
+U 1000 joins 111556 ranks 111556
+U 1046 joins 115137 alltriple 115137 ranks 115137 fails 0 reverse 12
+ALL T53 FULL-TRIPLE SCOPES PASSED

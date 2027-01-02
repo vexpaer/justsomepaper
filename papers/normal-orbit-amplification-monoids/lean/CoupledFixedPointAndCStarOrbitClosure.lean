@@ -60,7 +60,7 @@ open NormalOrbitMonoids.TraceEstimates
 open NormalOrbitMonoids.AnalyticBounds
 open NormalOrbitMonoids.FreeWordAlgebra
 open NormalOrbitMonoids.BanachGlobal
-open NormalOrbitMonoids.WordConvolution (wordConv wordConv_isWordSeries)
+open NormalOrbitMonoids.WordConvolution (wordConv wordConv_isWordSeries wordSeriesNorm_conv_le)
 open NormalOrbitMonoids.ConcreteDeformation
 open NormalOrbitMonoids.ExplicitFixedPoint
 open NormalOrbitMonoids.CoupledCompletion
@@ -542,14 +542,11 @@ private lemma schur_graph_exact_elim_aux {m : Type*} [Fintype m] [DecidableEq m]
     dsimp only [Lg]
     rw [hPF_Jstar_PE]
   refine ⟨?_, ?_, ?_⟩
-  · change PF * Jt * Lg = 0
-    rw [← hLg_eq]
+  · rw [← hLg_eq]
     exact hpull.1
-  · change Jt * Lg = PE * (Jt * Lg)
-    rw [← hLg_eq]
+  · rw [← hLg_eq]
     exact hpull.2.1
-  · change Lgᴴ * Jt * Lg = PE * ΔJ * PE - PE * ΔJ * PF * RF * PF * ΔJ * PE
-    rw [← hLg_eq]
+  · rw [← hLg_eq]
     have h3 : (PE - RF * (PF * Jstar * PE))ᴴ * Jt * (PE - RF * (PF * Jstar * PE)) =
         PE * Jt * PE - PE * Jstar * PF * RF * PF * Jstar * PE := hpull.2.2
     have hsub : PE * Jstar * PF * RF * PF * Jstar * PE =

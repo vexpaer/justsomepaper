@@ -319,3 +319,8 @@ R437: sharper genuine p=7 full-rank mixed witness, L in (1.347793,1.347795), lam
 
 ### [Round 438](canonical-equangular-sos-gap/dimension-19-parity-r438/README.md)
 R438: full parity-commuting p=19 (24-dimensional) trace-one sector, common relaxed interval [1.637700,1.637800] and degree-four SOS refutation of equiangularity at every L; exact parity syzygy repaired by 325 cyclotomic equalities. Full unsymmetrized problem open. E/89 parent unchanged; unformalized.
+
+
+## R439–441: exact parity identities and odd-energy obstructions
+
+[Paper](canonical-equangular-sos-gap/dual-parity-energy-r439-r441/paper.pdf) · [Audit](canonical-equangular-sos-gap/dual-parity-energy-r439-r441/AUDIT.md). R439–441 (Gemini1, January 2, 2027): universal exact dual cyclotomic parity sine/cosine tensor identities for split primes p≡1 mod3, common-value elimination (not all odd coordinates), empty full p13 parity-even variety, rigorous odd Frobenius energy lower bounds for p13 and p19 full affine spaces and p31 order-five sector. State lower bounds >3055/10^6, 8253/10^8, 12937/10^7 respectively; sub-sqrt(3) bounds >8963/10^6, 6464/10^7, 44051/10^7. All three replays and full 1,820 coefficient R440 repair byte-identical; 4,520 group checks, previous R438 payload exact match. No full p31 or general SIC/cyclicity claim, Lean or external review. Parent E/89 retained.

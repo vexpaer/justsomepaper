@@ -214,3 +214,8 @@ G1-01 R416 + Dot: uniform strict >√3 canonical fixed-space shell witnesses for
 ## R434: dimension-31 restricted sectors
 
 [Paper](canonical-equangular-sos-gap/dimension-31-r434/paper.pdf) · [Audit](canonical-equangular-sos-gap/dimension-31-r434/AUDIT.md). January 2, 2027: R434 extends the canonical equiangular SOS certificates to p=31. The 12-dimensional order-10 parity-conjugation-invariant sector has empty real equiangular variety and a degree-2 SDP lower bound 1.701300; the 24-dimensional order-5 sector has a certified SDP bracket [1.689250,1.689350] below sqrt(3). 1,444 exact Gram residual coefficients, 2,770,563 independent exact covariance identities and exact four-sector projector rank guards. No full 120-dimensional Hermitian-space result, order-5 exact nonrelaxed optimum, general SIC/cyclicity, Lean or external peer review. Parent E/89 unchanged.
+
+
+## R439–441: exact parity identities and odd-energy obstructions
+
+[Paper](canonical-equangular-sos-gap/dual-parity-energy-r439-r441/paper.pdf) · [Audit](canonical-equangular-sos-gap/dual-parity-energy-r439-r441/AUDIT.md). R439–441 (Gemini1, January 2, 2027): universal exact dual cyclotomic parity sine/cosine tensor identities for split primes p≡1 mod3, common-value elimination (not all odd coordinates), empty full p13 parity-even variety, rigorous odd Frobenius energy lower bounds for p13 and p19 full affine spaces and p31 order-five sector. State lower bounds >3055/10^6, 8253/10^8, 12937/10^7 respectively; sub-sqrt(3) bounds >8963/10^6, 6464/10^7, 44051/10^7. All three replays and full 1,820 coefficient R440 repair byte-identical; 4,520 group checks, previous R438 payload exact match. No full p31 or general SIC/cyclicity claim, Lean or external review. Parent E/89 retained.

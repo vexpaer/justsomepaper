@@ -1,0 +1,2 @@
+# Internal scope review
+Parent: provisional E/89, unchanged. Consolidated Gemini1 rounds 439–441 add a reusable analytical parity identity and genuine (non-relaxed) energy obstructions, and an empty p13 parity-even sector. They do not resolve the full canonical Zauner SIC problem or general stabilizer cyclicity. The new results are significant partial results, not a distinct O entry. Unformalized and not externally peer reviewed.

@@ -1,0 +1,58 @@
+========================================================================
+ROUND 439 STANDALONE ZERO-FLOAT PURE-INTEGER & S=10^40 VERIFIER
+Embedded payload SHA-256: 0989d9c7d633298aed68c82e64dbdee4b77e3629c2061a8cf1b784f52e7becd4
+========================================================================
+[Step 1] Theorem 1 & Theorem 2 Exact Z[zeta_p]/(Phi_p) Certification (Zero Floats):
+         p= 7: G_7^2==-7, 49/49 WH-expansion idents, det(lin)=1/3, sum(2cos)=2 (8 orbits), all 2401 entries of T_7^+ & T_7^- == 0 [EXACT]
+         p=13: G_13^2==+13, 169/169 WH-expansion idents, det(lin)=1/3, sum(2cos)=4 (28 orbits) [EXACT]
+         p=19: G_19^2==-19, 361/361 WH-expansion idents, det(lin)=1/3, sum(2cos)=6 (60 orbits) [EXACT]
+         p=31: G_31^2==-31, 961/961 WH-expansion idents, det(lin)=1/3, sum(2cos)=10 (160 orbits) [EXACT]
+[Step 1] V_0(19) (19x7) certified: ||U_Z^3-I||<=9.506000e-37, ||V0^H V0-I||<=7.383291e-32
+[Step 2] 24-dim D_3-adapted parity-even basis certified: ||B^T B-I||<=2.368470e-22, ||R_P B-B||<=1.393199e-22, ||D_3-alg||<=7.608140e-22
+[Step 2] Full 48-Dim Herm_1(V_0(19)) Zero-Cross-Term & Dual Syzygy Enclosure (S=10^40):
+         max|Im(Tr(D_k H_+))| <= 2.304925e-22, max|Re(Tr(D_k H_-))| <= 2.678580e-21
+         Cosine syzygy on 24x24 Q_k^-: all 576 entries enclose 0, max_width <= 5.131060e-20
+         Sine   syzygy on 25x25 Q_k^+: all 625 entries enclose 0, max_width <= 4.160970e-21
+[Step 3] Global Degree-4 Positivstellensatz on 24-Dim Parity-Even Sector (3,669 invariants):
+         ||U^T U - I_325||_inf <= 2.690000e-38, n_inv = 3669, n_triples = 3111
+         max|res_inv| <= 1.337725e-8, tau_abs <= 2.364836e-5
+         Shifted SOS Cholesky min_piv^2: G_A1(73x73)>=2.699516e-2, G_A2(36x36)>=2.656717e-2, G_E(108x108)>=2.711347e-2
+[Step 4] Theorem 3 Quantitative Non-Relaxed Parity-Odd Energy Obstruction (Full 48-Dim V_0(19)):
+         All 60 shifted C2_k Cholesky min_piv^2 >= 2.295377e-2
+         Global bounds: c0_max <= 37.830679, 2||c1||_max <= 881.718382, lam_max <= 3883.702371
+         All quantum states (R=sqrt(6/7)): K_state <= 3825.879802 -> ||X_-||_F^2 >= 8.254035e-5 > 8253/100000000
+         Sub-sqrt(3) locus (L<=sqrt(3)):   K_sqrt3 <= 488.422572 -> ||X_-||_F^2 >= 6.465497e-4 > 6464/10000000
+========================================================================
+ALL ROUND 439 THEOREMS & CERTIFICATES UNCONDITIONALLY VERIFIED (PASS).
+========================================================================
+ROUND 440 VERIFICATION (p=31, 24-dim C5-fixed sector, S=10^40, zero-float)
+Payload SHA-256: 428448c8ac45803349fd675dba366723cd86b5e8e132c44e215e5a7a6a002213
+[STEP 1 PASS] Z[zeta_31]/(Phi_31): G_31^2==-31, 961/961 WH-Fourier idents, 32x30=960 C5-orbits (q constant), sum(2cos)==2 [EXACT]
+[STEP 2 PASS] 24-dim C5-fixed V_0(31): ||UZ^3-I||<=9.980000e-38, ||UT^5-I||<=4.222203e-26, ||B^T B-I||<=1.562118e-18
+              Zero cross-terms: max|Im(even)|<=1.182195e-18, max|Re(odd)|<=7.461276e-19 | Parseval(31/30) & odd cosine syzygy(144/144) enclose 0 (max_w<=6.052843e-18)
+[STEP 3 PASS] Global deg-4 Positivstellensatz (1444/1444 R_J-invariants): max|res|<=1.043922e-9, tau_abs<=1.941137e-7
+              Shifted Cholesky min_piv^2: Q+(79x79)>=2.231999e-2, Q-(12x12)>=5.187768e-2
+[DOT FULL RESIDUAL PASS] 1820/1820 monomials, noninvariant <=8.286215e-15, total tau <=1.941139e-7, shifted pivots >= 2.231999e-2, 5.187768e-2
+[STEP 4 PASS] 64/64 C2_k Cholesky min_piv^2>=1.883861e-1 | c0_max<=102.893907, ||c1||_max<=578.981661, lam_ub=102.307589
+              All C5-states (R=sqrt(10/11)):  K_state<=747.938160 => ||rho_-||_F^2 >= 1.293879e-3 > 12937/10000000
+              Sub-sqrt(3) (R^2=12460/327701): K_sqrt3<=219.681555 => ||X_-||_F^2   >= 4.405203e-3 > 44051/10000000
+ALL ROUND 440 CHECKS PASSED UNCONDITIONALLY.
+ROUND 441 VERIFICATION (p=13, FULL 24-dim Herm_1(V_0(13)), S=10^40, zero-float)
+Payload SHA-256: cae2077de0364f9418563ed6d90c39ce64aa91e999b6834a2f57ebe3a2d01acf
+[STEP 1 PASS] Z[zeta_13]/(Phi_13): G_13^2==+13, 169/169 WH-Fourier idents, 28x6=168 WH-orbits, sum(2cos)==4 [EXACT]
+[STEP 2 PASS] Full 24-dim Herm_1(V_0(13)): ||UZ^3-I||<=5.000000e-38, ||V0^H V0-I||<=3.060090e-35, ||B^T B-I||<=3.867586e-31
+              Zero cross-terms: max|Im(even)|<=2.148571e-31, max|Re(odd)|<=1.555324e-31 | Parseval(13/6) & odd cosine syzygy(144/144) enclose 0 (max_w<=9.359767e-31)
+[STEP 3 PASS] Global deg-4 Positivstellensatz (ALL 1820/1820 mons: 532 inv + 1288 non-inv<=1.218709e-27): max|res|<=9.090531e-10, tau_abs<=8.485696e-8
+              Shifted Cholesky min_piv^2: Q++(34^2)>=2.505939e-2, Q+-(15^2)>=2.084763e-2, Q-+(21^2)>=2.060882e-2, Q--(21^2)>=2.015254e-2
+[STEP 4 PASS] 56/56 C2_k Cholesky min_piv^2>=7.651546e-2 | c0_max<=13.713629, ||c1||_max<=94.234391, lam_ub=66.252988
+              All states (R=sqrt(4/5)):       K_state<=151.001821 => ||rho_-||_F^2 >= 3.056509e-3 > 3055/1000000
+              Sub-sqrt(3) (R^2=1168/10985):   K_sqrt3<=51.485852 => ||X_-||_F^2   >= 8.964374e-3 > 8963/1000000
+ALL ROUND 441 CHECKS PASSED UNCONDITIONALLY.
+13 simultaneous torus 3 8 Z-fixed 5 T cycles [1, 4] parity fixed 1
+31 simultaneous torus 5 4 Z-fixed 11 T cycles [1, 5, 5] parity fixed 1
+p31 exact reflection orbit pair [(18, 24), (24, 18)] fixed dim=24 parity split=12+12
+exact q-preservation and group checks 4520
+441/verify_round441.py 0 0
+440/verify_round440_full.py 0 0
+440/verify_round440.py 0 0
+439/verify_round439.py 0 0

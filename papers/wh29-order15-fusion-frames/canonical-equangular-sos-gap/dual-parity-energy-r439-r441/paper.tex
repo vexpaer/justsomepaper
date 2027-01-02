@@ -1,0 +1,127 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Cyclotomic parity identities and non-relaxed odd-energy obstructions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Eq}{\mathcal E_{\mathrm{eq}}}
+\title{Cyclotomic parity identities and non-relaxed odd-energy obstructions on canonical Zauner sectors}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+For every prime $p\equiv1\pmod3$ we obtain an exact Clifford tensor identity whose parity-even sine and parity-odd cosine moments vanish on the canonical Zauner eigenspace. Consequently the common squared modulus of any genuine Weyl--Heisenberg equiangular trace-one Hermitian operator is determined by its parity-even block alone. This does not eliminate the odd coordinates themselves. Combining this identity with verified quartic Positivstellensatz certificates gives strictly positive odd Frobenius energy bounds at $p=13,19$ on the entire affine trace-one space, and at $p=31$ in the order-five invariant sector. The full parity-even variety at $p=13$ is empty. The bounds are rigorously certified on the stated spaces; the general SIC conjecture and stabilizer cyclicity remain open. This supplement consolidates Rounds 439--441, with full 1,820-coefficient residual audits for both 12-coordinate quartic certificates.
+\end{abstract}
+\section{Notation and a universal exact identity}
+Let $p\equiv1\pmod3$ be prime, $\zeta=e^{2\pi i/p}$, $m=(p-1)/3\equiv-3^{-1}$ in $\F_p$. Use the displacement convention
+\[
+ D_{a,b}|x\rangle=\zeta^{ab/2+bx}|x+a\rangle,\quad
+ D_{u,v}D_{a,b}=\zeta^{(va-ub)/2}D_{u+a,v+b},\quad
+ D_{a,b}^*=D_{-a,-b}.
+\]
+The order-three matrix $F_Z=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$ preserves $q(a,b)=a^2-ab+b^2$. Its trace-one Clifford representative is
+\[
+ U_Z=(\ell/G_p)M_Z,\quad (M_Z)_{x,y}=\zeta^{(x^2+2xy)/2},\quad
+ \ell=\left(\frac{3/2}{p}\right),\quad
+ G_p=\sum_x\left(\frac{x}{p}\right)\zeta^x.
+\]
+The Weyl covariance follows by direct substitution in this Fourier kernel. Since $F_Z$ has split eigenvalues of order three it is conjugate in $\mathrm{SL}_2(\F_p)$ to a diagonal multiplication matrix. Its Clifford representative is projectively conjugate to the corresponding permutation of computational basis labels. That permutation fixes only 0 and has trace 1; the Gauss sum calculation below gives $\Tr U_Z=1$, fixing the scalar exactly and showing $U_Z^3=I$. These standard Clifford facts follow from uniqueness up to phase in the irreducible Weyl representation (cf. \cite{appleby,bos}). Hence $P_0=(I+U_Z+U_Z^*)/3$ is an orthogonal projection of rank $r=(p+2)/3$. Let $U_P|x\rangle=|-x\rangle$ and define $B_{a,b}^{\pm}=P_0(D_{a,b}\pm D_{a,b}^*)P_0/2$.
+\begin{theorem}
+The exact identity on $\C^p\otimes\C^p$ is
+\[
+ (U_Z^*\otimes U_Z^*)\sum_{a,b}\zeta^{m q(a,b)}D_{a,b}\otimes D_{a,b}
+ =\sum_{a,b}\zeta^{-m q(a,b)}D_{a,b}\otimes D_{a,b}^*.
+\]
+For orbit representatives $k$ under $\langle F_Z,-I\rangle$ (size six on the nonzero vectors), on $V_0(p)^{\otimes2}$ it yields
+\[
+ \sum_k\sin(2\pi m q_k/p) B_k^+\otimes B_k^+=0,\qquad
+ \sum_k\cos(2\pi m q_k/p) B_k^-\otimes B_k^-=0,
+ \quad \sum_k\cos(2\pi m q_k/p)=\frac{p-1}{6}.
+\]
+\end{theorem}
+\begin{proof}
+Complete the square in $x$ to compute
+\[
+ \Tr(D_{u,v}^*M_Z)=
+ \sum_x\zeta^{(3x^2+4ux+u^2-uv)/2-vx}
+ =\ell G_p\zeta^{-q(u,v)/6}.
+\]
+Using the orthogonal Weyl basis, $U_Z=p^{-1}\sum_{u,v}\zeta^{-q(u,v)/6}D_{u,v}$. In its adjoint tensor square multiply by the left input sum. For output indices $(x_1,y_1),(x_2,y_2)$, put $X=x_1+x_2$, $Y=y_1+y_2$. The exponent of the sum over $(a,b)$ is
+\[
+ q(x_1-a,y_1-b)/6+q(x_2-a,y_2-b)/6-q(a,b)/3+(Ya-Xb)/2.
+\]
+Its quadratic part in $(a,b)$ cancels; its linear coefficients are $(-X+2Y)/3$ and $(-X-Y)/3$. The coefficient matrix has determinant $1/3\ne0$. Thus the character sum vanishes unless $(X,Y)=(0,0)$, when the coefficient is $\zeta^{q(x_1,y_1)/3}$. This proves the tensor identity.
+Compress by $P_0\otimes P_0$. As $P_0 U_Z^*=P_0$, expand $P_0D P_0=B^++B^-$. Pairing $k$ and $-k$ cancels cross terms. The remaining difference is the sum of an even tensor weighted by $2i\sin(2\pi m q/p)$ and an odd tensor weighted by $2\cos(2\pi m q/p)$; conjugation by $U_P\otimes I$ separates these two irreducible parity signs, so both vanish. The zero vector contributes zero. Projective covariance under $F_Z$ and parity gives the size-six orbit form. Finally $q$ splits over $\F_p$ since $-3$ is a square, with $2(p-1)$ nonzero zeros and $p-1$ solutions of each nonzero value. The nonzero-vector character sum is $p-1$, giving the cosine weight sum.
+\end{proof}
+\paragraph{Non-relaxed elimination.}
+For a Hermitian $X$ on $V_0$ of trace one, write $X=X_++X_-$ under parity, with $X_- $ traceless. $\Tr(D_kX_+)$ is real and $\Tr(D_kX_-)$ purely imaginary by conjugation by $U_P$. Thus $f_k=|\Tr(D_kX)|^2=f_k^++f_k^-$, with both summands nonnegative squares. Denote by $\Eq$ the genuine locus $f_k=\gamma$ for every nonzero Weyl orbit. Contracting the odd tensor identity with $X_-\otimes X_-$ gives
+\[
+ \gamma=\frac{6}{p-1}\sum_k\cos(2\pi m q_k/p)f_k^+,
+ \qquad f_k^+\le \gamma.
+\]
+Only the common value $\gamma$ is expressed via the even variables; this is not a solution for the odd coordinates. The same identity holds on any subgroup-fixed sector if its orbit representatives have equal multiplicity. The Parseval relation $\sum_{a,b\ne(0,0)}|\Tr(D_{a,b}H)|^2=p\Tr(H^2)-(\Tr H)^2$ follows from orthogonality of the Weyl basis.
+
+\section{Exact dimensions and group sectors}
+Conjugate the split Clifford torus to a diagonal multiplication torus, choosing a determinant-one eigenbasis. In $V_0$ there is the fixed label 0 and the $(p-1)/3$ sums of the three-element multiplicative orbits. Parity interchanges the nonzero orbits in pairs, so its eigenspaces on $V_0$ have dimensions $(r+1)/2,(r-1)/2$. The traceless Hermitian even and odd parts each have $(r^2-1)/2$ real coordinates. This proves the full $12+12$ split for $p=13$ and $24+24$ split for $p=19$, without interpreting interval closeness to orthonormality as an exact dimension assertion.
+
+At $p=31$, the additional order-five matrix $F_T=\left(\begin{smallmatrix}3&6\\25&9\end{smallmatrix}\right)$ commutes with $F_Z$ and acts on the diagonalized nonzero order-three orbit labels by multiplication by an element of order five (two five-cycles, together with 0). Its projective scalar is irrelevant for its adjoint action. Its five eigenspaces on $V_0$ have multiplicities $3,2,2,2,2$; parity exchanges the two five-cycles and fixes label 0, with positive/negative multiplicities $2,1$ in the first sector and $1,1$ in each other. Thus the order-five invariant traceless space has dimension $3^2+4\cdot2^2-1=24$, with $12+12$ even/odd split. This is strictly a sector, not the full 120-dimensional space.
+
+The reflection acts on Weyl labels as $S(a,b)=(b,a)$ and satisfies $SF_ZS=F_Z^{-1}$, $SF_TS=F_T^{-1}$; it normalizes the order-five action, not necessarily commutes on the unrestricted Hermitian space. It is an involution on the fixed sector and commutes there with parity. At $p=13$, $F_T=\left(\begin{smallmatrix}3&7\\6&10\end{smallmatrix}\right)$ has order four with square $-I$; on the parity-even space its adjoint action is an involution commuting with the reflection. Hence group projections followed by exact Gram--Schmidt produce the bases reconstructed in the interval verifiers. Nonzero normalization factors are verified by positive interval lower endpoints. Their dimensions exhaust the corresponding exact sector dimensions. The independent \texttt{group\_audit.py} checks the symplectic diagonalizers, 4,520 exact form-preservation checks, the projective orbit action and the $p=31$ reflection pair. For $p=19$ the exact D3 basis proof and coefficient system from R438 \cite{r438} are retained: all common payload keys, including selected basis indices, multipliers and Gram entries, agree byte-for-value.
+\section{Real polynomial certificates and quantitative energy}
+Let $x_+$ be the normalized coordinates of the even part about $I_r/r$ and $f_k^+=(c_k+v_k^Tx_+)^2$. In the order-five $p=31$ sector use the 32 orbits of size 30; in the full $p=13,19$ spaces use respectively 28 and 60 orbits of size six. Write $d_k=f_k^+-\gamma_+(x_+)$ with the exact cosine-weighted common value for $p=13,31$; for $p=19$ use the R438 differences $d_k=f_k^+-\overline f^+$ from the average. The exact identity above shows on a hypothetical genuine solution
+\[
+ d_k=-f_k^- \quad(p=13,31),\qquad
+ d_k=-f_k^-+\overline f^- \quad(p=19).
+\]
+The verified global degree-four identities have the form
+\[
+ 1+\sigma(x_+)=\sum_k d_k(x_+)m_k(x_+),\qquad \sigma\ge0,
+\]
+with quadratic multipliers. For $p=19$ the shifted Gram certificate in the D3 basis is the already audited R438 certificate; R439 reconstructs its coordinates and rechecks it with the exact same multiplier/Gram payload. At $p=13,31$ use the full monomial basis of degree at most two split into character blocks. In either case define the residual to be $r=1+\sum_\chi v_\chi^TQ_\chi v_\chi-\sum_k d_km_k$. Every monomial of degree at most four factors as two monomials of degree at most two, possibly in different character blocks. Thus $|r(x)|\le\tau\sum_\chi\|v_\chi(x)\|^2$ if $\tau$ bounds the sum of absolute residual coefficients. Strict positivity of every $Q_\chi-\tau I$ yields the exact nonnegative polynomial $\sigma=\sum v_\chi^TQ_\chi v_\chi-r$. No equality of near-zero interval coefficients to zero is assumed. In particular, at $p=31$ we independently expanded all 1,820 coefficients (not just the 1,444 invariants) and strengthened the residual bound to $1.94114\cdot10^{-7}$; at $p=13$ all 1,820 coefficients were already certified with $\tau<8.486\cdot10^{-8}$. All shifted Gram blocks remain strictly positive. The $p=13$ parity-even equiangular variety is empty, since a genuine even solution would give all $d_k=0$ in this identity.
+\begin{theorem}
+The following lower bounds hold for any genuine equiangular density operator on each stated space, and for any genuine trace-one Hermitian operator on that space with $L=p\sqrt\gamma\le\sqrt3$ (a normalization benchmark, not the SIC value):
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Space&States: $\|X_-\|_F^2>$&Sub-$\sqrt3$: $\|X_-\|_F^2>$\\
+\midrule
+$p=13$, full $24$-dimensional&$3055/10^6$&$8963/10^6$\\
+$p=19$, full $48$-dimensional&$8253/10^8$&$6464/10^7$\\
+$p=31$, order-five $24$-dimensional&$12937/10^7$&$44051/10^7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are necessary inequalities, not an existence or exclusion of the full equiangular variety.
+\end{theorem}
+\begin{proof}
+At $p=13,31$, $1\le-\sum f_k^-m_k\le K(R)\sum f_k^-$ if $\|x_+\|\le R$ and $K(R)$ bounds every absolute multiplier. At $p=19$ replace $-m_k$ by $\overline m-m_k$ and use the corresponding centered-multiplier upper bound. Parseval gives $\sum f_k^-=(p/o)\|X_-\|_F^2$, where $o=6,6,30$ respectively. Thus $\|X_-\|_F^2\ge o/(p K(R))$.
+
+For a state $R^2\le1-1/r$ by purity at most one. Under the benchmark $L\le\sqrt3$, Parseval yields $R^2\le(1+3(p^2-1)/p^2)/p-1/r$, giving respectively $1168/10985,3228/48013,12460/327701$. The exact interval Cholesky coefficient and norm bounds in the archive yield the following safely rounded upper bounds for $K(R)$:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$&$o$&state $K$ upper&benchmark $K$ upper\\
+\midrule
+13&6&151.002&51.486\\
+19&6&3826&488.423\\
+31&30&747.939&219.682\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking these finite decimals as exact rationals, direct cross multiplication gives the strict inequalities in the theorem. The certificates do not infer equiangularity of an operator from a relaxed SDP solution.
+\end{proof}
+\section{Scope and replay}
+The all-prime syzygies use elementary exact character sums; finite checks at $p=7,13,19,31$ are supplementary (the displayed proof is universal for split primes, not a finite extrapolation). Numerical interval runs are deterministic, with pure integer arithmetic at $S=10^{40}$ and checked rational payloads. At $p=19$ all common R438 payload fields coincide; at $p=31$ the independent full residual audit covers 1,820 monomials, maximum non-invariant absolute residual $<8.287\cdot10^{-15}$, total residual $<1.94114\cdot10^{-7}$. The lower bounds follow with the unchanged multiplier constants. The $p=13$ full residual audit includes all 1,288 non-invariant coefficients, whether or not their exact value is zero. The paper retains known SIC existence distinctions and does not claim a general physical rank-one obstruction, general cyclicity result, or Lean verification. Parent provisional E/89 unchanged. AI assistance supported symbolic exploration, rational certificate synthesis, and verification scripting.
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46, 052107 (2005).
+\bibitem{bos} L. Bos and S. Waldron, Equations for the overlaps of a SIC, \href{https://www.math.auckland.ac.nz/~waldron/Preprints/Overlaps/overlaps.html}{author preprint}.
+\bibitem{r438} X. Wang, Full parity-even Zauner sector at $p=19$, \href{https://github.com/vexpaer/justsomepaper/commit/c4cb45af9969a77133c6b368ea516435a01f8ff2}{pinned R438 proof and exact verification}, 2027.
+\end{thebibliography}
+\end{document}

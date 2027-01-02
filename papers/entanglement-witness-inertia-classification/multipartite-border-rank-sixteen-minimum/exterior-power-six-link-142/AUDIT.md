@@ -1,0 +1,9 @@
+# Exact certificate audit — January 2, 2027
+
+- 28 complete profiles at t=37,42,43, 13 single and 15 joint. The supplied exact logs record 12,391,175 single and 11,899,043,024 joint candidate checks. The 12 new canonical-source and stabilizer-reduced profiles account for 11,203,391,984 candidates, with zero residual individual pair tests. The remaining three joint profiles are inherited from freshly verified prior quotient programs.
+- In each chart, an exterior-power span of exact sampled first-target wedges certifies every full-rank second-target block whenever its dimension exceeds the kernel dimension of wedging with that block. The rank algorithm was independently checked against 73,650 determinant coordinates, 1,950 rank checks and 7,470 direct dimension-criterion comparisons.
+- Independent nesting enumeration of 7,828,354 downward six-cube families (including empty) confirms 239 canonical source orbits, 8,052,070 compatible B masks, 1,410,745 B stabilizer orbits, 1,286,001 compatible L masks and precisely the 11,203,391,984 candidate triples. These are orbit-reduced counts; no false assertion of billions of explicit matrix ranks.
+- Prime 1000037 independently verifies 390 direct single-target charts and 1,080 joint evaluations on 180 sampled admissible triples. The primary proof is exact modular nonzero-minor certification, not sampling inference.
+- The archive gives the exact source, input and output logs, independent orbit and wedge audits, coverage verifier, and reproducible replay. The constituent exhaustive runs and independent audits completed; a new full archive replay is not claimed.
+
+All eight-variable size-142 six-link tuples are settled. The total ledger is 103/111; eight tuples remain. No exact R16, Lean or external review claim. Universal interval 142≤R16≤145, provisional parent O/92 (21/25/18/15/8/5) unchanged after evidence review.

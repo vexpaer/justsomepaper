@@ -1,0 +1,55 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{3em}
+\title{Completion of the size-142 six-link family by exterior-power certificates}
+\author{Ximing Wang\\South China University of Technology}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three further complete eight-variable tuples, with minimum incidences $37,42,43$ and six active link variables, finish the entire six-link portion of the size-142 rank-sixteen deletion ledger. A common-chart exterior-power dimension certificate avoids enumerating individual joint rank tests whenever it proves all target pairs in a group simultaneously. Canonical source masks and target stabilizers give an independent exact orbit reduction. Twenty-eight size profiles are settled, bringing the ledger to 103 of 111. The universal minimum remains $142\le R_{16}\le145$.
+\end{abstract}
+\section{Two-target chart}
+Use the three-section reduction and the weighted two-target partial-jet lemma of the preceding supplements. A minimum-incidence variable $x$ with one absent link direction $y$ gives a downward family represented by
+\[
+ f_C(z)+x f_B(z)+y f_L(z),\qquad B,L\subseteq C,\quad |B|=t,\quad |C|+|L|=142-t.
+\]
+Here $z$ contains six base variables and $t\in\{37,42,43\}$. The allowed sizes obey $\max(t,142-t-64)\le |L|\le\lfloor(142-t)/2\rfloor$. The previous exact incidence floors and single-target rank matrices resolve thirteen profiles. Fifteen further profiles need the two-target chart. With all leading source rows full rank, let $V=K_C^*$ be the dual of the source column relation space, of dimension $r$. For each retained source point, its partial-move weight contributes linearly to each target row relation. Thus the first target's pairing is a matrix $A(\lambda)$ with $d$ rows in $V$, linear in the independent point weights $\lambda$. The second target pairing is $B'(\mu)$ with $e$ rows. Full stacked row rank $d+e$ in one common explicit chart is sufficient for a nonzero characteristic-zero first-jet minor, as established by the preceding weighted transfer. Row-relation bases are computed exactly by the incremental target elimination of those supplements.
+
+\section{Universal pairing by exterior-power dimension}
+Fix an explicit source chart and a finite list of allowed first-target weight vectors $\lambda_1,\ldots,\lambda_N$. Write $a_i$ for the exterior product of the $d$ rows of $A(\lambda_i)$, including zero if its rank is deficient. Let
+\[
+ W_A=\operatorname{span}\{a_1,\ldots,a_N\}\subseteq\bigwedge^d V.
+\]
+For a second-target pairing of full row rank $e$, its wedge $b\in\bigwedge^e V$ is nonzero and decomposable. The map $w\mapsto w\wedge b$ on $\bigwedge^d V$ has rank $\binom{r-e}{d}$: extend the $e$ generators of $b$ to a basis of $V$; a basis wedge containing any of those $e$ generators vanishes and all other images are independent. Hence
+\[
+ \boxed{\dim W_A>\binom rd-\binom{r-e}{d}}
+\]
+implies that at least one actual sampled $a_i$ has $a_i\wedge b\ne0$. This proves full stacked rank for \emph{every} full-rank second-target pairing of dimension $e$, with no need to match it individually to one chosen first-target weight vector. All calculations are within one source chart and one field; dimensions or samples from different charts are not combined. For $d=0$ the first target is vacuous; for $e=0$ individual first-target rank suffices. We use the exact quotient test as fallback whenever the dimension inequality is inconclusive. The existence certificate remains valid for zero weights, since these are legitimate specializations of independent polynomial parameters.
+
+We construct each exterior vector by iterated wedge multiplication in the coordinate basis, and incrementally eliminate its coordinates over the prime field $1000033$. The finite deterministic list uses point coordinate weights followed by explicitly seeded integer weights. Only successful exact rank bounds are used. A separate determinant implementation checked 73,650 coordinates, 1,950 rank comparisons and 7,470 dimension-criterion comparisons. No claim about finite-field probability is required.
+
+\section{Orbit reduction}
+The six base coordinates can be permuted simultaneously in the three masks without changing characteristic-zero generic rank. For each size profile choose one canonical $C$ from each orbit under $S_6$. In the compatible first-target masks $B\subseteq C$ choose one representative under the stabilizer of $C$; retain every labeled $L\subseteq C$. Every admissible triple is carried into the tested list by first permuting $C$ and then applying an element of its stabilizer to $B$ and $L$. The necessary degree floors and incidence inequalities are symmetric under these permutations. A certificate in the permuted chart proves the original generic minor without assuming any permutation symmetry of the chosen numerical sample points.
+
+The independent audit enumerates all 7,828,354 six-cube downward families including the empty one by nesting two five-cube ideals (rather than the recursive face-deletion generator). It independently checks the source-orbit union, stabilizer orders, compatible target counts, and target-stabilizer orbit counts in all twelve new profiles. In the 239 canonical source orbits there are 8,052,070 compatible first-target masks before stabilization, 1,410,745 after, and 1,286,001 compatible second-target masks. The product of the representative and labeled-target counts, summed over sources, is 11,203,391,984 candidate triples, all resolved by the exterior-power criterion with zero residual pair tests.
+
+\section{Exact scope}
+\[
+\begin{array}{rrrr}
+\toprule
+ t&\text{single target}&\text{joint target}&\text{total}\\
+\midrule
+37&6&6&12\\
+42&4&5&9\\
+43&3&4&7\\
+\midrule
+\text{total}&13&15&28\\
+\bottomrule
+\end{array}
+\]
+The preceding single-target and quotient programs supply the remaining three joint profiles at $t=37$ and all thirteen single profiles. Altogether the exact logs record 12,391,175 single-target tests and 11,899,043,024 candidate triples for the joint certificates (counts after the orbit reductions appropriate to each profile; not a count of individual matrix ranks). All profiles have zero unresolved compatible shapes. Independent prime $1000037$ direct full-chart tests comprise 390 single-target charts and 1,080 joint chart evaluations on 180 sampled admissible triples, at least one full chart per triple. The direct checks corroborate the exhaustive proof but do not replace it.
+
+This closes every size-142 eight-variable tuple having a six-variable minimum-incidence link. There are now 103 of 111 full tuples settled, eight remain, and the universal minimum remains $142\le R_{16}\le145$. No claim of the exact minimum, Lean verification, external peer review, or a distinct O-rated project. Parent provisional O/92 unchanged. AI-assisted research; exact, reproducible computational certificates.
+\end{document}

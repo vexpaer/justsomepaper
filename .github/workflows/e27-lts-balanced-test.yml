@@ -35,6 +35,7 @@ jobs:
           cp LTSBalancedReduction.lean CheckBalancedReduction.lean
           printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.main\n' >> CheckBalancedReduction.lean
           printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.stabilizerEntropy_zeroPadLeft\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.pauliExpectation_zeroPadLeft\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.sum_liftReg\n' >> CheckBalancedReduction.lean
+          printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadUnitary_isUnitary\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadLeft_cbState\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadLeft_localAction\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.left_transport\n' >> CheckBalancedReduction.lean
           lake env lean CheckBalancedReduction.lean | tee audit.txt
           python3 - <<'PY'
           import re

@@ -247,6 +247,140 @@ theorem stabilizerEntropy_zeroPadLeft {n m : ℕ} (ψ : State n m) :
   unfold stabilizerEntropy
   rw [stabilizerPurity_zeroPadLeft]
 
+noncomputable def zeroPadUnitary {n : ℕ} (U : LocalMatrix n) : LocalMatrix (n + 1) :=
+  fun a c =>
+    if ha : a.val < 2 ^ n then
+      if hc : c.val < 2 ^ n then U ⟨a.val, ha⟩ ⟨c.val, hc⟩ else 0
+    else if c.val < 2 ^ n then 0 else if a = c then 1 else 0
+
+theorem zeroPadUnitary_low {n : ℕ} (U : LocalMatrix n) (a c : Register n) :
+    zeroPadUnitary U (liftReg a) (liftReg c) = U a c := by
+  simp [zeroPadUnitary, liftReg, a.isLt, c.isLt]
+
+theorem zeroPadUnitary_crossHL {n : ℕ} (U : LocalMatrix n)
+    (a : Register (n + 1)) (c : Register n) (ha : 2 ^ n ≤ a.val) :
+    zeroPadUnitary U a (liftReg c) = 0 := by
+  simp [zeroPadUnitary, liftReg, not_lt_of_ge ha, c.isLt]
+
+theorem zeroPadUnitary_crossLH {n : ℕ} (U : LocalMatrix n)
+    (a : Register n) (c : Register (n + 1)) (hc : 2 ^ n ≤ c.val) :
+    zeroPadUnitary U (liftReg a) c = 0 := by
+  simp [zeroPadUnitary, liftReg, a.isLt, not_lt_of_ge hc]
+
+theorem zeroPadUnitary_isUnitary {n : ℕ} {U : LocalMatrix n}
+    (hU : IsLocalUnitary U) : IsLocalUnitary (zeroPadUnitary U) := by
+  classical
+  intro j k
+  by_cases hj : j.val < 2 ^ n <;> by_cases hk : k.val < 2 ^ n
+  · let j' : Register n := ⟨j.val, hj⟩
+    let k' : Register n := ⟨k.val, hk⟩
+    have ej : liftReg j' = j := Fin.ext rfl
+    have ek : liftReg k' = k := Fin.ext rfl
+    rw [← ej, ← ek]
+    have hsum := sum_liftReg (n := n)
+      (fun i : Register (n + 1) =>
+        conj (zeroPadUnitary U i (liftReg j')) * zeroPadUnitary U i (liftReg k'))
+      (by intro i hi; rw [zeroPadUnitary_crossHL U i j' hi]; simp)
+    rw [hsum]
+    simp only [zeroPadUnitary_low]
+    rw [hU j' k']
+    have eqv : liftReg j' = liftReg k' ↔ j' = k' := by
+      constructor
+      · intro h
+        apply Fin.ext
+        exact congrArg (fun x : Register (n + 1) => x.val) h
+      · intro h
+        rw [h]
+    simp only [eqv]
+  · have hne : j ≠ k := by
+      intro h
+      subst k
+      exact hk hj
+    simp only [hne, if_false]
+    apply Finset.sum_eq_zero
+    intro i _
+    by_cases hi : i.val < 2 ^ n <;> simp [zeroPadUnitary, hi, hj, hk]
+  · have hne : j ≠ k := by
+      intro h
+      subst k
+      exact hj hk
+    simp only [hne, if_false]
+    apply Finset.sum_eq_zero
+    intro i _
+    by_cases hi : i.val < 2 ^ n <;> simp [zeroPadUnitary, hi, hj, hk]
+  · have hcol (i : Register (n + 1)) (a : Register (n + 1))
+        (ha : ¬ a.val < 2 ^ n) :
+        zeroPadUnitary U i a = if i = a then 1 else 0 := by
+      by_cases hi : i.val < 2 ^ n
+      · have hne : i ≠ a := by intro h; exact ha (h ▸ hi)
+        simp [zeroPadUnitary, hi, ha, hne]
+      · simp [zeroPadUnitary, hi, ha]
+    simp_rw [hcol _ j hj, hcol _ k hk]
+    by_cases h : j = k
+    · subst k
+      simp [apply_ite]
+    · simp only [h, if_false]
+      apply Finset.sum_eq_zero
+      intro i _
+      by_cases hi : i = j
+      · subst i
+        simp [h]
+      · simp [hi]
+
+theorem zeroPadLeft_cbState {n m r : ℕ} (μ : Fin r → ℝ) (hr : r ≤ 2 ^ n) :
+    zeroPadLeft (cbState (nA := n) (nB := m) μ) =
+      cbState (nA := n + 1) (nB := m) μ := by
+  funext a b
+  by_cases ha : a.val < 2 ^ n
+  · simp [zeroPadLeft, cbState, ha]
+  · have hn : ¬ a.val < r := by omega
+    simp [zeroPadLeft, cbState, ha, hn]
+
+theorem zeroPadLeft_localAction {n m : ℕ} (U : LocalMatrix n) (V : LocalMatrix m)
+    (ψ : State n m) :
+    localAction (zeroPadUnitary U) V (zeroPadLeft ψ) =
+      zeroPadLeft (localAction U V ψ) := by
+  classical
+  funext a b
+  by_cases ha : a.val < 2 ^ n
+  · let a' : Register n := ⟨a.val, ha⟩
+    have ea : liftReg a' = a := Fin.ext rfl
+    rw [← ea, zeroPadLeft_low]
+    unfold localAction
+    rw [sum_liftReg (n := n) (fun c : Register (n + 1) =>
+      ∑ d : Register m, zeroPadUnitary U (liftReg a') c * V b d * zeroPadLeft ψ c d)
+      (by intro c hc
+          have hzero : ∀ d : Register m, zeroPadLeft ψ c d = 0 :=
+            fun d => zeroPadLeft_high ψ c d hc
+          simp [hzero])]
+    simp only [zeroPadUnitary_low, zeroPadLeft_low]
+  · rw [zeroPadLeft_high _ a b (Nat.le_of_not_gt ha)]
+    unfold localAction
+    apply Finset.sum_eq_zero
+    intro c _
+    apply Finset.sum_eq_zero
+    intro d _
+    by_cases hc : c.val < 2 ^ n
+    · simp [zeroPadUnitary, ha, hc]
+    · rw [zeroPadLeft_high _ c d (Nat.le_of_not_gt hc)]
+      simp
+
+
+theorem left_transport (nA nB r : ℕ) (_hnA : 1 ≤ nA) (_hnB : 1 ≤ nB)
+    (hrA : r ≤ 2 ^ nA) (_hrB : r ≤ 2 ^ nB) (μ : Fin r → ℝ)
+    (U : LocalMatrix nA) (V : LocalMatrix nB)
+    (hU : IsLocalUnitary U) (_hV : IsLocalUnitary V) :
+    ∃ W : LocalMatrix (nA + 1), IsLocalUnitary W ∧
+      stabilizerEntropy (cbState (nA := nA) (nB := nB) μ) =
+        stabilizerEntropy (cbState (nA := nA + 1) (nB := nB) μ) ∧
+      stabilizerEntropy (localAction U V
+        (cbState (nA := nA) (nB := nB) μ)) =
+        stabilizerEntropy (localAction W V (cbState μ)) := by
+  refine ⟨zeroPadUnitary U, zeroPadUnitary_isUnitary hU, ?_, ?_⟩
+  · rw [← zeroPadLeft_cbState μ hrA, stabilizerEntropy_zeroPadLeft]
+  · rw [← zeroPadLeft_cbState μ hrA, zeroPadLeft_localAction,
+      stabilizerEntropy_zeroPadLeft]
+
 /-- Single-qubit zero-ancilla transport on either register. No optimality
 hypothesis appears here. -/
 def H2 : Prop :=

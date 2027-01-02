@@ -1,0 +1,7 @@
+=== Round 447 Pure-Integer Interval Verifier (Complex 3D Split-Torus Obstructions) ===
+[PASS p=31] m=15, WH_cov=OK, dim=3, sum_w=4375, ||w||_1=9781, LDL^T(A_p) d_min>=3.1291, LDL^T(B_p) d_min>=9.7762, delta_1>=0.010019, delta_Herm>=0.003339, PSD_ruled_out L<=1.9287 (>sqrt(3)).
+[PASS p=43] m=21, WH_cov=OK, dim=3, sum_w=5455, ||w||_1=14827, LDL^T(A_p) d_min>=2.9451, LDL^T(B_p) d_min>=12.6197, delta_1>=0.006609, delta_Herm>=0.002203, PSD_ruled_out L<=1.9442 (>sqrt(3)).
+[PASS p=67] m=33, WH_cov=OK, dim=3, sum_w=7769, ||w||_1=20643, LDL^T(A_p) d_min>=1.8396, LDL^T(B_p) d_min>=4.2768, delta_1>=0.004795, delta_Herm>=0.001598, PSD_ruled_out L<=1.9672 (>sqrt(3)).
+[PASS p=79] m=39, WH_cov=OK, dim=3, sum_w=8951, ||w||_1=20687, LDL^T(A_p) d_min>=2.8390, LDL^T(B_p) d_min>=8.6886, delta_1>=0.004737, delta_Herm>=0.001579, PSD_ruled_out L<=1.9672 (>sqrt(3)).
+[ALL CHECKS PASSED] Unconditional arbitrary-rank PSD & complex rank-1 WH-SIC obstructions certified on V_0(p)^{C_{(p-1)/2}} for p in {31, 43, 67, 79}.
+R447_SHA256 = 87b500e155deb78aa255c564032f24a50d35d3fc68236daf99bbc62768417966

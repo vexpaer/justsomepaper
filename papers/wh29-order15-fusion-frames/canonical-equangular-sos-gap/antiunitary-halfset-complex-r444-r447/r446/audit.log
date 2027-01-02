@@ -1,0 +1,11 @@
+=== Round 446 Pure-Integer Exact Cyclotomic Verifier (All-Primes Half-Set Theorem) ===
+[PASS p= 7] e=1, m= 3, #half-sets=2, WH_cov=OK, 4 families exact on 192 displacements, minpolys=OK, U_DFT(M0<->-M0)=OK.
+[PASS p=13] e=2, m= 3, #half-sets=4, WH_cov=OK, 4 families exact on 672 displacements, minpolys=OK, U_DFT(M0<->-M0)=OK.
+[PASS p=19] e=1, m= 9, #half-sets=2, WH_cov=OK, 4 families exact on 1440 displacements, minpolys=OK, U_DFT(M0<->-M0)=OK.
+[PASS p=31] e=1, m=15, #half-sets=2, WH_cov=OK, 4 families exact on 3840 displacements, minpolys=OK, U_DFT(M0<->-M0)=OK.
+[PASS p=37] e=2, m= 9, #half-sets=4, WH_cov=OK, 4 families exact on 5472 displacements, minpolys=OK, U_DFT(M0<->-M0)=OK.
+[PASS CANONICAL p= 7] S=[[1, 3], [5, 2]], M0=[[3, 1], [6, 4]], B3_canon in Z[zeta_7]^{7x7} exact: Hermitian, V_0(7)-supported, A_M0-fixed, |Tr(rho D)|^2 = 1/9 on all 48 displacements.
+[PASS CANONICAL p=13] S=[[1, 2], [10, 8]], M0=[[2, 9], [4, 11]], B3_canon in Z[zeta_13]^{13x13} exact: Hermitian, V_0(13)-supported, A_M0-fixed, |Tr(rho D)|^2 = 1/9 on all 168 displacements.
+[PASS CANONICAL p=19] S=[[1, 5], [8, 3]], M0=[[5, 9], [10, 14]], B3_canon in Z[zeta_19]^{19x19} exact: Hermitian, V_0(19)-supported, A_M0-fixed, |Tr(rho D)|^2 = 1/9 on all 360 displacements.
+[ALL CHECKS PASSED] 5 primes (7,13,19,31,37), 11616 split-torus exact cyclotomic displacements + 3 canonical Zauner-basis exact cyclotomic bridges (7,13,19).
+R446_SHA256 = 817a29ea73016752f0172631e184e0dc1f80f40726f9bafed5d6bca02041bf8c

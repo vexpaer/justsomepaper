@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ESL}{\operatorname{ESL}}
+
+\title{\textbf{Universal Half-Set Stabilizer Construction of Exact Equiangular Operators on $V_0(p)^{C_m, \pm M_0}$ for All Primes $p \equiv 1 \pmod{6}$}}
+
+\author{Ximing Wang\thanks{South China University of Technology. Research development, algebraic discovery, and independent verification tooling were conducted with AI assistance; all finite-prime certificates are backed by the standalone pure-integer verifier \texttt{verify\_round446.py}. Verification status: \textbf{Unformalized} (no Lean~4 formalization or CI verification badge claimed).}}
+
+\date{January 2027 \quad (Round 446 --- Track 1 / G1-01)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rounds~442--445 established a sharp anti-unitary dichotomy on the Zauner eigenspace $V_0(p)$ at the isolated primes $p = 13$ and $p = 19$: while all Zauner-inverting anti-unitary involutions in $N_{\ESL_2(\F_p)}(\langle F_Z \rangle)$ have empty Hermitian equiangular varieties (Rounds~442 and~443, commits \texttt{3cf79a1c} and \texttt{b0491ed3}), the two Zauner-commuting anti-unitary involutions $M_0$ and $-M_0$ admit explicit cyclotomic equiangular witnesses in $\frac{1}{p}\Z[\zeta_p]^{p\times p}$ and $\frac{1}{3p}\Z[\zeta_p]^{p\times p}$ (Rounds~444 and~445). In this paper we lift these finite-prime witnesses to an \emph{unconditional all-primes structural theorem} valid for \emph{every} prime $p \equiv 1 \pmod 6$.
+
+Writing $p - 1 = 2^e m$ with $m$ odd ($3 \mid m$, $e \ge 1$), let $C_m \le \SL_2(\F_p)$ be the maximal odd-order split torus containing the Zauner subgroup $\langle F_Z \rangle$, and let $M_0, -M_0 \in N_{\ESL_2(\F_p)}(\langle F_Z \rangle)$ be the two Zauner-commuting anti-unitary involutions. For every $C_m$-invariant \emph{half-set} $S \subset \F_p^\times$ satisfying $S \sqcup (-S) = \F_p^\times$ and $C_m \cdot S = S$ (of which there are precisely $2^{2^{e-1}} \ge 2$ distinct choices), we construct four explicit real-symmetric rational-entry families $\rho_S^{(1,+)}, \rho_S^{(1,-)}, \rho_S^{(2)}, \rho_S^{(3)} \in \mathcal{E}(V_0(p))^{C_m, M_0}$ (and their Fourier-transform conjugates in $\mathcal{E}(V_0(p))^{C_m, -M_0}$):
+\begin{enumerate}
+  \item \textbf{Rank-$2$ families} $\rho_S^{(1,\pm)} \in \Z^{p\times p}$ with $|\Tr(\rho D_{a,b})|^2 = 1$ for all $p^2-1$ non-zero $(a,b)$, $\Tr(\rho^2) = p$, $L(\rho) = \sqrt{3(p+1)}$, and universal cubic minimal polynomial $\rho^3 - \rho^2 - \frac{p-1}{2}\rho = 0$;
+  \item \textbf{Rank-$3$ family ($\gamma = 1$)} $\rho_S^{(2)} \in \frac{1}{p}\Z^{p\times p}$ with $|\Tr(\rho D_{a,b})|^2 = 1$, $\Tr(\rho^2) = p$, and universal quartic minimal polynomial $p\rho^4 - p\rho^3 - \frac{p(p-1)}{2}\rho^2 + \frac{(p-1)^2}{2}\rho = 0$;
+  \item \textbf{Rank-$3$ family ($\gamma = 1/9$)} $\rho_S^{(3)} \in \frac{1}{3p}\Z^{p\times p}$ with $|\Tr(\rho D_{a,b})|^2 = \frac{1}{9}$, $\Tr(\rho^2) = \frac{p^2+8}{9p}$, $L(\rho) = \sqrt{\frac{p+1}{3}}$, and universal quartic minimal polynomial $3p\rho^4 - 3p\rho^3 - k(6k-7)\rho^2 + 2k^2\rho = 0$ ($k = \frac{p-1}{6}$).
+\end{enumerate}
+Consequently, $\mathcal{E}(V_0(p))^{C_m, M_0}$ and $\mathcal{E}(V_0(p))^{C_m, -M_0}$ are \emph{unconditionally non-empty} for every prime $p \equiv 1 \pmod 6$. Furthermore, on the $4$-parameter affine stabilizer-half-set slice $\mathcal{A}_S$ spanned by $|0\rangle\langle 0|$, $|+\rangle\langle +|$, and $|0\rangle\langle u_{\pm S}| + |u_{\pm S}\rangle\langle 0|$, we prove for \emph{every} odd prime $p \ge 5$ that these families (together with $S \leftrightarrow -S$) exhaust all equiangular operators in $\mathcal{A}_S$, and every such operator is strictly indefinite (hence no positive semidefinite or rank-$1$ WH-SIC exists in $\mathcal{A}_S$). All identities are independently certified in exact cyclotomic integer arithmetic $\Z[\zeta_p]$ across $p \in \{7, 13, 19, 31, 37\}$ ($11{,}616$ exact displacement inner products) plus canonical Zauner-basis conjugations for $p \in \{7, 13, 19\}$ unifying Rounds~444 and~445. This is a structural stabilizer result and does not settle general WH-SIC existence.
+\end{abstract}
+
+\section{Introduction and Context}
+Zauner's conjecture~\cite{Zauner1999} posits that in every finite dimension $d \ge 2$ there exists a Weyl--Heisenberg covariant symmetric informationally complete POVM (WH-SIC) generated by a fiducial vector $|\psi\rangle \in V_0(d)$ in the canonical order-$3$ Zauner eigenspace~\cite{Appleby2005,ScottGrassl2010}. Building on the Clifford stabilizer framework of Appleby~\cite{Appleby2005}, Scott--Grassl~\cite{ScottGrassl2010}, Appleby--Bengtsson--Dumitru--Flammia (ABDF)~\cite{ABDF2017}, Appleby--Flammia--Kopp (AFK)~\cite{AFK2025}, Bos--Waldron~\cite{BosWaldron}, Gurevich--Hadani~\cite{GurevichHadani}, Putinar~\cite{Putinar1993}, Doherty--Parrilo--Spedalieri (DPS)~\cite{DPS2004}, and the audited baselines merged into \texttt{vexpaer/justsomepaper} through commits \texttt{81f03d47}--\texttt{b0491ed3} (under \texttt{dot}'s audit governance), Rounds~442--445 analyzed the Hermitian equiangular variety
+\[
+  \mathcal{E}(V_0(p))^\tau := \Bigl\{ X \in \Herm_1(V_0(p)) : A_\tau X A_\tau^{-1} = X,\; \exists\,\gamma > 0 \text{ s.t.\ } |\Tr(X D_{a,b})|^2 = \gamma \;\forall (a,b) \neq (0,0) \Bigr\}
+\]
+for anti-unitary involutions $\tau \in N_{\ESL_2(\F_p)}(\langle F_Z \rangle)$ in prime dimensions $p = 13$ and $p = 19$. As in Rounds~442--445, for any unit-trace Hermitian operator $X \in \Herm_1(V_0(p))$ we write
+\[
+  L(X) := \sqrt{3(p+1)} \max_{(a,b) \neq (0,0)} \bigl|\Tr(X D_{a,b})\bigr|,
+\]
+so that positive semidefinite equiangular quantum states satisfy the canonical benchmark $L(\rho) \le \sqrt{3}$, with equality $L(\rho) = \sqrt{3}$ ($\gamma = \frac{1}{p+1}$) if and only if $\rho = |\psi\rangle\langle\psi|$ is a rank-$1$ WH-SIC projector.
+
+While Rounds~442 and~443 proved $\mathcal{E}(V_0(13))^\tau = \emptyset$ and $\mathcal{E}(V_0(19)^{C_3})^\tau = \emptyset$ for all Zauner-inverting anti-unitary involutions, Rounds~444 and~445 uncovered exact cyclotomic equiangular witnesses in $\mathcal{E}(V_0(13))^{\pm M_0}$ (rank~$3$, $\gamma = \frac{1}{9}$) and $\mathcal{E}(V_0(19)^{C_3})^{\pm M_0}$ (rank~$2$ with $\gamma = 1$ and rank~$3$ with $\gamma = \frac{1}{9}$). In this round we uncover the exact algebraic mechanism behind these witnesses and prove a universal all-primes theorem valid for every prime $p \equiv 1 \pmod 6$.
+
+\section{Split-Torus Metaplectic Setup for Primes $p \equiv 1 \pmod 6$}
+Let $p \equiv 1 \pmod 6$ be prime, $\zeta_p = e^{2\pi i / p}$, and $2^{-1} = \frac{p+1}{2} \in \F_p$. The Weyl--Heisenberg displacement operators $D_{a,b} = \zeta_p^{2^{-1}ab} X^a Z^b$ ($a,b \in \F_p$) act on the computational basis $\{|k\rangle\}_{k \in \F_p}$ by $D_{a,b}|k\rangle = \zeta_p^{2^{-1}ab + bk}|k+a\rangle$. Write $p - 1 = 2^e m$ with $m$ odd ($e \ge 1$, $3 \mid m$).
+
+We explicitly distinguish unitary metaplectic factors $F^{\mathrm{unit}} \in \SL_2(\F_p)$ ($\det = +1$) from induced anti-unitary symplectic matrices $M = F^{\mathrm{unit}} K \in \ESL_2(\F_p)$ ($\det = -1$), where $K = \mathrm{diag}(1,-1)$ represents entrywise complex conjugation $C$ ($C D_{a,b} C = D_{a,-b}$). The following proposition collects standard split-torus Clifford/Weil identities used as setup for our main theorems.
+
+\begin{proposition}[Split-Torus Realization and $U_{\mathrm{DFT}}$ Conjugacy]\label{prop:setup}
+Let $p \equiv 1 \pmod 6$ with $p - 1 = 2^e m$ ($m$ odd, $3 \mid m$), and let $C_m = \{\mathrm{diag}(t, t^{-1}) : t \in \F_p^\times,\; t^m = 1\} \le \SL_2(\F_p)$ be the unique diagonal split torus of order $m$ (which contains the diagonal Zauner element $F_Z^{\mathrm{diag}} = \mathrm{diag}(\lambda, \lambda^{-1})$ of order $3$, where $\lambda \in \F_p^\times$ satisfies $\lambda^3 = 1$, $\lambda \neq 1$). Then:
+\begin{enumerate}
+  \item Every $t \in C_m$ is a quadratic residue modulo $p$ ($\bigl(\frac{t}{p}\bigr) = +1$, since $t = (t^{(m+1)/2})^2$), so its metaplectic unitary is the unsigned permutation $U_{\mathrm{diag}(t,t^{-1})}|k\rangle = |tk\rangle$, satisfying $U_{\mathrm{diag}(t,t^{-1})} D_v U_{\mathrm{diag}(t,t^{-1})}^\dagger = D_{\mathrm{diag}(t,t^{-1}) v}$ and $\Tr(U_{\mathrm{diag}(\lambda,\lambda^{-1})}) = 1$.
+  \item The two Zauner-commuting anti-unitary involutions in $N_{\ESL_2(\F_p)}(\langle F_Z^{\mathrm{diag}} \rangle)$ are $M_0 = \mathrm{diag}(1,-1)$ (with unitary factor $F_{M_0}^{\mathrm{unit}} = I_2$, realized by $A_{M_0} = C$) and $-M_0 = \mathrm{diag}(-1,1)$ (with unitary factor $F_{-M_0}^{\mathrm{unit}} = -I_2$, realized by $A_{-M_0} = U_P C$, where $U_P|k\rangle = |-k\rangle$). Both satisfy $A_{\pm M_0}^2 = I_p$, exact WH covariance $A_{\pm M_0} D_v A_{\pm M_0}^{-1} = D_{\pm M_0 v}$, and commute with $U_{C_m}$.
+  \item The discrete Fourier transform $U_{\mathrm{DFT}} := \frac{1}{\sqrt{p}} W_{F_{\mathrm{DFT}}}$ for $F_{\mathrm{DFT}} = \bigl(\begin{smallmatrix}0 & -1\\ 1 & 0\end{smallmatrix}\bigr) \in \SL_2(\F_p)$ satisfies $U_{\mathrm{DFT}} U_{C_m} U_{\mathrm{DFT}}^\dagger = U_{C_m}^{-1}$ (hence preserves $V_0(p)^{C_m}$) and $F_{\mathrm{DFT}} M_0 F_{\mathrm{DFT}}^{-1} = -M_0$, mapping $\mathcal{E}(V_0(p))^{C_m, M_0}$ bijectively onto $\mathcal{E}(V_0(p))^{C_m, -M_0}$ while preserving rank, spectrum, and $L(X)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $m$ is odd, $t = t^{m+1} = (t^{(m+1)/2})^2$ is a square in $\F_p^\times$, so the Weil representation on the split torus acts without Legendre sign twist: $U_{\mathrm{diag}(t,t^{-1})}|k\rangle = |tk\rangle$. Direct computation on $(1,0)$ and $(0,1)$ gives $U_{\mathrm{diag}(t,t^{-1})} X U_{\mathrm{diag}(t,t^{-1})}^\dagger = X^t$ and $U_{\mathrm{diag}(t,t^{-1})} Z U_{\mathrm{diag}(t,t^{-1})}^\dagger = Z^{t^{-1}}$, and $k = 0$ is the unique fixed point of $k \mapsto \lambda k$, giving $\Tr(U_{\mathrm{diag}(\lambda,\lambda^{-1})}) = 1$. Items~(2) and~(3) follow immediately from $C X C = X$, $C Z C = Z^{-1}$, $U_P D_v U_P = D_{-v}$, and $U_{\mathrm{DFT}} X U_{\mathrm{DFT}}^\dagger = Z$, $U_{\mathrm{DFT}} Z U_{\mathrm{DFT}}^\dagger = X^{-1}$.
+\end{proof}
+
+\section{Universal Half-Set Stabilizer Construction for All Primes $p \equiv 1 \pmod 6$}
+Call a subset $S \subset \F_p^\times$ a \emph{half-set} if $S \sqcup (-S) = \F_p^\times$ (equivalently, $|S| = \frac{p-1}{2}$ and $S \cap (-S) = \emptyset$). For any half-set $S$, let
+\[
+  |0\rangle, \qquad |u_S\rangle := \frac{1}{\sqrt{(p-1)/2}} \sum_{k \in S} |k\rangle, \qquad |u_{-S}\rangle := \frac{1}{\sqrt{(p-1)/2}} \sum_{k \in -S} |k\rangle
+\]
+be the associated orthonormal $3$-frame in $\C^p$, and note that the $X$-stabilizer state $|+\rangle := \frac{1}{\sqrt{p}} \sum_{k \in \F_p} |k\rangle$ lies inside $W_S := \operatorname{span}_\R\{|0\rangle, |u_S\rangle, |u_{-S}\rangle\}$ via
+\[
+  |+\rangle = \frac{1}{\sqrt{p}}|0\rangle + \sqrt{\frac{p-1}{2p}}|u_S\rangle + \sqrt{\frac{p-1}{2p}}|u_{-S}\rangle.
+\]
+
+\begin{theorem}[Universal All-Primes Half-Set Equiangular Families]\label{thm:universal}
+Let $p \equiv 1 \pmod 6$ be prime, write $p - 1 = 2^e m$ with $m$ odd ($3 \mid m$, $e \ge 1$), and set $k := \frac{p-1}{6}$. Then:
+\begin{enumerate}
+  \item Because $-1 \notin C_m$, the $2^e$ cosets of $C_m$ in $\F_p^\times$ partition into $2^{e-1}$ antipodal pairs $\{g C_m, -g C_m\}$. Selecting one coset from each pair yields precisely $2^{2^{e-1}} \ge 2$ distinct $C_m$-invariant half-sets $S \subset \F_p^\times$ ($C_m \cdot S = S$, $S \sqcup (-S) = \F_p^\times$).
+  \item For every $C_m$-invariant half-set $S$, the four explicit real-symmetric operators supported on $W_S \subset V_0(p)^{C_m, M_0}$,
+  \begin{align*}
+    \rho_S^{(1,\pm)} &:= |0\rangle\langle 0| \pm \sum_{x \in S} \bigl(|0\rangle\langle x| + |x\rangle\langle 0|\bigr) \in \Z^{p\times p}, \\
+    \rho_S^{(2)} &:= -|0\rangle\langle 0| + 2|+\rangle\langle +| - \sum_{x \in S} \bigl(|0\rangle\langle x| + |x\rangle\langle 0|\bigr) \in \tfrac{1}{p}\Z^{p\times p}, \\
+    \rho_S^{(3)} &:= \frac{1}{3}\left(|0\rangle\langle 0| + 2|+\rangle\langle +| - \sum_{x \in S} \bigl(|0\rangle\langle x| + |x\rangle\langle 0|\bigr)\right) \in \tfrac{1}{3p}\Z^{p\times p},
+  \end{align*}
+  all lie in $\mathcal{E}(V_0(p))^{C_m, M_0}$ (and their $U_{\mathrm{DFT}}$-conjugates lie in $\mathcal{E}(V_0(p))^{C_m, -M_0}$), with exact invariants given in Table~\ref{tab:families}.
+\end{enumerate}
+In particular, $\mathcal{E}(V_0(p))^{C_m, M_0} \neq \emptyset$ and $\mathcal{E}(V_0(p))^{C_m, -M_0} \neq \emptyset$ for every prime $p \equiv 1 \pmod 6$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Family & Rank & $|\Tr(\rho D_v)|^2$ & $\Tr(\rho^2)$ & $L(\rho)$ & Signature & Exact Universal Minimal Polynomial \\
+\midrule
+$\rho_S^{(1,\pm)}$ & $2$ & $1$ & $p$ & $\sqrt{3(p+1)}$ & $(1,1,p-2)$ & $\rho^3 - \rho^2 - \frac{p-1}{2}\rho = 0$ \\[4pt]
+$\rho_S^{(2)}$ & $3$ & $1$ & $p$ & $\sqrt{3(p+1)}$ & $(2,1,p-3)$ & $p\rho^4 - p\rho^3 - \frac{p(p-1)}{2}\rho^2 + \frac{(p-1)^2}{2}\rho = 0$ \\[4pt]
+$\rho_S^{(3)}$ & $3$ & $\frac{1}{9}$ & $\frac{p^2+8}{9p}$ & $\sqrt{\frac{p+1}{3}}$ & $(2,1,p-3)$ & $3p\rho^4 - 3p\rho^3 - k(6k-7)\rho^2 + 2k^2\rho = 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact spectral and equiangularity invariants of the four universal half-set families for all primes $p = 6k + 1 \equiv 1 \pmod 6$. Signature lists $(n_+, n_-, n_0)$ eigenvalues.}
+\label{tab:families}
+\end{table}
+
+\begin{proof}
+Since $C_m$ has odd order $m$, $-1 \notin C_m$, so $g C_m \cap (-g C_m) = \emptyset$ for every $g \in \F_p^\times$; this proves~(1). For any $C_m$-invariant half-set $S$, each of $|0\rangle$, $|u_S\rangle$, $|u_{-S}\rangle$ is real and fixed by $U_{\mathrm{diag}(t,t^{-1})}|x\rangle = |tx\rangle$ for all $t \in C_m$, so every real-symmetric operator supported on $W_S$ is supported on $V_0(p)^{C_m}$ and fixed by $A_{M_0} = C$.
+
+To evaluate $\Tr(H D_{a,b})$ uniformly, let $r := \sqrt{(p-1)/2}$ and consider the affine family
+\[
+  H(\alpha, g) := \alpha |0\rangle\langle 0| + (1-\alpha)|+\rangle\langle +| + g\sum_{x \in S}\bigl(|0\rangle\langle x| + |x\rangle\langle 0|\bigr), \qquad \alpha, g \in \R.
+\]
+Clearly $H = H^\dagger$ and $\Tr(H) = \alpha + (1-\alpha) = 1$. For every non-zero $(a,b) \in \F_p^2 \setminus \{(0,0)\}$:
+\begin{itemize}
+  \item If $a = 0, b \neq 0$: $\langle 0|Z^b|0\rangle = 1$, $\langle +|Z^b|+\rangle = 0$, and $\langle 0|Z^b|x\rangle = 0$ for all $x \in S$, giving $\Tr(H D_{0,b}) = \alpha$.
+  \item If $a \neq 0, b = 0$: $\langle 0|X^a|0\rangle = 0$, $\langle +|X^a|+\rangle = 1$, and $\sum_{x \in S}(\langle 0|X^a|x\rangle + \langle x|X^a|0\rangle) = \mathbf{1}_{-a \in S} + \mathbf{1}_{a \in S} = 1$ (since $S \sqcup (-S) = \F_p^\times$), giving $\Tr(H D_{a,0}) = 1 - \alpha + g$.
+  \item If $a \neq 0, b \neq 0$: $\langle 0|D_{a,b}|0\rangle = 0$, $\langle +|D_{a,b}|+\rangle = 0$, and for $x \in S$, $\langle 0|D_{a,b}|x\rangle = \delta_{x,-a}\zeta_p^{-2^{-1}ab}$ while $\langle x|D_{a,b}|0\rangle = \delta_{x,a}\zeta_p^{2^{-1}ab}$. Because $S \sqcup (-S) = \F_p^\times$, exactly one term is non-zero, yielding $\Tr(H D_{a,b}) = g\,\zeta_p^{\pm 2^{-1}ab}$ (sign $+$ if $a \in S$, $-$ if $-a \in S$).
+\end{itemize}
+Setting $(\alpha, g) \in \{(1,1), (1,-1), (-1,-1), (\frac{1}{3}, -\frac{1}{3})\}$ gives $|\alpha| = |1-\alpha+g| = |g| \in \{1, \frac{1}{3}\}$, establishing exact equiangularity across all $p^2 - 1$ non-zero displacements.
+
+In the orthonormal $3$-frame $\{|0\rangle, |u_S\rangle, |u_{-S}\rangle\}$, $H(\alpha, g)$ acts as the $3 \times 3$ real symmetric matrix
+\[
+  M(\alpha, g) = \begin{pmatrix} \alpha & gr & 0 \\ gr & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} + (1-\alpha) \begin{pmatrix} \frac{1}{p} & \frac{r}{p} & \frac{r}{p} \\ \frac{r}{p} & \frac{r^2}{p} & \frac{r^2}{p} \\ \frac{r}{p} & \frac{r^2}{p} & \frac{r^2}{p} \end{pmatrix}, \qquad r^2 = \frac{p-1}{2}.
+\]
+For $(\alpha, g) = (1, \pm 1)$, $M(1, \pm 1) = \bigl(\begin{smallmatrix}1 & \pm r\\ \pm r & 0\end{smallmatrix}\bigr) \oplus (0)$, with characteristic polynomial $x(x^2 - x - \frac{p-1}{2})$, eigenvalues $\frac{1 \pm \sqrt{2p-1}}{2}$ and $0$, and $\Tr(M^2) = p$. For $(\alpha, g) = (-1, -1)$ ($\rho_S^{(2)}$), direct evaluation yields $\Tr(M) = 1$, $\Tr(M^2) = p$, $e_2(M) = -\frac{p-1}{2}$, and $\det(M) = -\frac{(p-1)^2}{2p} < 0$, giving $p\rho^4 - p\rho^3 - \frac{p(p-1)}{2}\rho^2 + \frac{(p-1)^2}{2}\rho = 0$ and signature $(2,1,p-3)$ (since $\Tr(M) = 1 > 0$ and $\det(M) < 0$). For $(\alpha, g) = (\frac{1}{3}, -\frac{1}{3})$ ($\rho_S^{(3)}$), direct evaluation yields $\Tr(M) = 1$, $\Tr(M^2) = \frac{p^2+8}{9p}$, $e_2(M) = -\frac{(p-1)(p-8)}{18p}$, and $\det(M) = -\frac{(p-1)^2}{54p} < 0$, giving $54p\rho^4 - 54p\rho^3 - 3(p-1)(p-8)\rho^2 + (p-1)^2\rho = 0$; substituting $p - 1 = 6k$ and dividing by $18$ yields $3p\rho^4 - 3p\rho^3 - k(6k-7)\rho^2 + 2k^2\rho = 0$ and signature $(2,1,p-3)$ for all $p \ge 5$.
+\end{proof}
+
+\section{Complete Classification and PSD Obstruction on the Affine Slice $\mathcal{A}_S$}
+Consider the $4$-parameter (trace-$1$, $3$-free-parameter) real affine slice associated to \emph{any} odd prime $p \ge 5$ and \emph{any} half-set $S \subset \F_p^\times$:
+\[
+  \mathcal{A}_S := \Bigl\{ \alpha|0\rangle\langle 0| + (1-\alpha)|+\rangle\langle +| + g\sum_{x \in S}(|0\rangle\langle x| + |x\rangle\langle 0|) + h\sum_{x \in -S}(|0\rangle\langle x| + |x\rangle\langle 0|) : \alpha, g, h \in \R \Bigr\}.
+\]
+
+\begin{theorem}[Exhaustive Classification and PSD/Rank-1 Obstruction on $\mathcal{A}_S$]\label{thm:classify}
+For every odd prime $p \ge 5$ and every half-set $S \subset \F_p^\times$ ($S \sqcup (-S) = \F_p^\times$), an operator $H \in \mathcal{A}_S$ is WH-equiangular ($|\Tr(H D_{a,b})|^2 = \gamma$ constant for all $(a,b) \neq (0,0)$) if and only if
+\[
+  H \in \bigl\{\rho_S^{(1,+)}, \rho_S^{(1,-)}, \rho_S^{(2)}, \rho_S^{(3)}, \rho_{-S}^{(1,+)}, \rho_{-S}^{(1,-)}, \rho_{-S}^{(2)}, \rho_{-S}^{(3)}\bigr\}.
+\]
+In particular, every equiangular operator in $\mathcal{A}_S$ is strictly indefinite; hence $\mathcal{A}_S$ contains \emph{no} positive semidefinite equiangular quantum state and \emph{no} rank-$1$ WH-SIC for any odd prime $p \ge 5$.
+\end{theorem}
+\begin{proof}
+For $H = H(\alpha, g, h) \in \mathcal{A}_S$, the exact displacement traces are $\Tr(H D_{0,b}) = \alpha$ ($b \neq 0$), $\Tr(H D_{a,0}) = 1 - \alpha + g + h$ ($a \neq 0$), and for $a \neq 0, b \neq 0$:
+\[
+  \Tr(H D_{a,b}) = \begin{cases} g\,\zeta_p^{2^{-1}ab} + h\,\zeta_p^{-2^{-1}ab} & \text{if } a \in S, \\ g\,\zeta_p^{-2^{-1}ab} + h\,\zeta_p^{2^{-1}ab} & \text{if } -a \in S. \end{cases}
+\]
+Thus $|\Tr(H D_{a,b})|^2 = g^2 + h^2 + 2gh\cos\!\bigl(\frac{2\pi ab}{p}\bigr)$ for all $a, b \in \F_p^\times$. Because $p \ge 5$, as $b$ ranges over $\{1, 2\} \subset \F_p^\times$ with $a = 1$, we have $\cos(2\pi/p) > \cos(4\pi/p)$. Hence constancy of $|\Tr(H D_{a,b})|^2$ on $\{a \neq 0, b \neq 0\}$ forces $gh = 0$.
+
+If $h = 0$, equiangularity across all $p^2 - 1$ non-zero displacements is equivalent to $|\alpha| = |1 - \alpha + g| = |g|$. Checking all four sign choices $(\alpha = \pm g,\; 1 - \alpha + g = \pm g)$ gives the unique four solutions $(\alpha, g) \in \{(1,1), (1,-1), (-1,-1), (\frac{1}{3}, -\frac{1}{3})\}$, corresponding to $\rho_S^{(1,+)}, \rho_S^{(1,-)}, \rho_S^{(2)}, \rho_S^{(3)}$. By symmetry, $g = 0$ yields the four solutions with $S$ replaced by $-S$. In the orthonormal $3$-frame $\{|0\rangle, |u_S\rangle, |u_{-S}\rangle\}$ (defined for every odd prime $p \ge 5$ and any half-set $S$ with $r = \sqrt{(p-1)/2}$), the restricted $3 \times 3$ matrix $M(\alpha, g)$ of $H(\alpha, g, 0)$ satisfies: for $(\alpha, g) = (1, \pm 1)$, $\det\bigl(\begin{smallmatrix}1 & \pm r\\ \pm r & 0\end{smallmatrix}\bigr) = -r^2 = -\frac{p-1}{2} < 0$; for $(\alpha, g) = (-1, -1)$, $\det M(-1, -1) = -\frac{(p-1)^2}{2p} < 0$ with $\Tr M = 1$; and for $(\alpha, g) = (\frac{1}{3}, -\frac{1}{3})$, $\det M(\frac{1}{3}, -\frac{1}{3}) = -\frac{(p-1)^2}{54p} < 0$ with $\Tr M = 1$ (and identically for $g = 0$ by swapping $S \leftrightarrow -S$). Hence every operator in these eight families has a strictly negative eigenvalue for all odd primes $p \ge 5$, so no positive semidefinite or rank-$1$ WH-SIC exists in $\mathcal{A}_S$.
+\end{proof}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:classify} obstructs positive semidefinite and rank-$1$ WH-SICs strictly inside the $4$-parameter affine slice $\mathcal{A}_S$ (where the $\{|u_S\rangle, |u_{-S}\rangle\}$ block is proportional to $|+\rangle\langle +|$). Outside $\mathcal{A}_S$, the full $3$-dimensional space $W_S$ can contain genuine rank-$1$ WH-SICs when $S = \mathrm{QR}_p$ (for example Scott--Grassl $7\text{a}$ at $p = 7$ and $19\text{e}$ at $p = 19$ in Round~445). Thus Theorem~\ref{thm:classify} is a sharp local slice obstruction and does not address general WH-SIC existence.
+\end{remark}
+
+\section{Exact Finite-Prime Verification and Canonical Zauner-Basis Unification}
+To provide an independent machine-checked audit trail bridging Theorem~\ref{thm:universal} to the canonical Zauner basis $F_Z = \bigl(\begin{smallmatrix}0 & p-1\\ 1 & p-1\end{smallmatrix}\bigr)$ of Rounds~442--445, the standalone pure-integer verifier \texttt{verify\_round446.py} certifies all claims in exact cyclotomic integer arithmetic $\Z[\zeta_p]$ (zero floating-point literals, zero \texttt{TrueDiv} operators, zero external libraries):
+
+\begin{theorem}[Machine-Checked Exact Cyclotomic Verification Across Five Primes]\label{thm:verify}
+In exact $\Z[\zeta_p]$ arithmetic (\texttt{verify\_round446.py}):
+\begin{enumerate}
+  \item For all five primes $p \in \{7, 13, 19, 31, 37\}$ (spanning $e \in \{1, 2\}$ and $p \equiv 1, 3 \pmod 4$), Proposition~\ref{prop:setup} (exact WH generator covariance on $(1,0)$ and $(0,1)$, $U_Z^3 = I_p$, $\Tr(U_Z) = 1$, $U_{\mathrm{DFT}}$ conjugacy $M_0 \leftrightarrow -M_0$) and Theorem~\ref{thm:universal} (all four families $\rho_S^{(1,\pm)}, \rho_S^{(2)}, \rho_S^{(3)}$ across all $p^2 - 1$ non-zero displacements, totaling $11{,}616$ exact cyclotomic inner products, exact purities, and exact universal minimal polynomials) hold identically.
+  \item For $p \in \{7, 13, 19\}$, explicit symplectic conjugations $S \in \SL_2(\F_p)$ map the split-torus witness $\rho_S^{(3)}$ into the canonical Zauner basis $F_Z = \bigl(\begin{smallmatrix}0 & p-1\\ 1 & p-1\end{smallmatrix}\bigr)$ with Zauner-commuting involution $M_0 = \bigl(\begin{smallmatrix}3 & 1\\ 6 & 4\end{smallmatrix}\bigr)$ ($p=7$), $M_0 = \bigl(\begin{smallmatrix}2 & 9\\ 4 & 11\end{smallmatrix}\bigr)$ ($p=13$, matching Round~444), and $M_0 = \bigl(\begin{smallmatrix}5 & 9\\ 10 & 14\end{smallmatrix}\bigr)$ ($p=19$, matching Round~445), certifying $3p\,\rho_{\mathrm{canon}} \in \Z[\zeta_p]^{p\times p}$ with exact $|\Tr(\rho_{\mathrm{canon}} D_{a,b})|^2 = \frac{1}{9}$ on all $p^2 - 1$ displacements.
+\end{enumerate}
+\end{theorem}
+
+\section{Independent Reproducibility and Audit Trail}
+The standalone verifier \texttt{verify\_round446.py} uses only Python~3 standard-library modules (\texttt{hashlib}, \texttt{sys}), passes an AST audit with \texttt{0} issues (zero floating-point literals, zero \texttt{TrueDiv} \texttt{/} operators, zero external libraries), and passes $3/3$ bit-identical standalone replays (including a standalone copy in \texttt{/tmp}) in $\approx 4.04$\,s per run with digest
+\[
+  \texttt{R446\_SHA256 = 817a29ea73016752f0172631e184e0dc1f80f40726f9bafed5d6bca02041bf8c}.
+\]
+
+\begin{thebibliography}{9}
+\bibitem{Zauner1999} G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, PhD thesis, Universit\"at Wien (1999); English trans.\ Int.\ J.\ Quantum Inf.\ \textbf{9} (2011), 445--507.
+\bibitem{Appleby2005} D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J.\ Math.\ Phys.\ \textbf{46} (2005), 052107.
+\bibitem{ScottGrassl2010} A.~J.~Scott and M.~Grassl, \emph{Symmetric informationally complete positive-operator-valued measures: A new computer study}, J.\ Math.\ Phys.\ \textbf{51} (2010), 042203.
+\bibitem{ABDF2017} M.~Appleby, I.~Bengtsson, I.~Dumitru, and S.~Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, J.\ Math.\ Phys.\ \textbf{58} (2017), 112201.
+\bibitem{AFK2025} M.~Appleby, S.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025).
+\bibitem{BosWaldron} L.~Bos and S.~Waldron, \emph{Some remarks on Heisenberg frames and sets of equiangular lines}, New Zealand J.\ Math.\ \textbf{36} (2007), 113--137.
+\bibitem{GurevichHadani} S.~Gurevich and R.~Hadani, \emph{The geometric Weil representation}, Selecta Math.\ \textbf{13} (2007), 465--481.
+\bibitem{Putinar1993} M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), 969--984.
+\bibitem{DPS2004} A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri, \emph{Complete family of separability criteria}, Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+\end{thebibliography}
+
+\end{document}

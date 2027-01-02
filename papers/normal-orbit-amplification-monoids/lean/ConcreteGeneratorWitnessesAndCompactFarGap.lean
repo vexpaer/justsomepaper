@@ -165,7 +165,8 @@ private lemma uhfEmbedSteps_stage_p20 {T : UHFTower} (n : ℕ) (x : UHFElement T
 
 /-- **Unconditional Concrete Generator Witness for Every `m₀ = 3q` (`q > 0`, `g > 0`)**:
 constructively builds explicit matrices `(A, B)` and unitary `K ∈ unitarySet (Fin ((3 * q) * g))`
-attaining `matOpNormSq (A - K * B * Kᴴ) = 27/13` with **zero `hgen` hypothesis**. -/\ntheorem unconditional_generator_witness_3q {q g : ℕ} (hq : 0 < q) (hg : 0 < g) :
+attaining `matOpNormSq (A - K * B * Kᴴ) = 27/13` with **zero `hgen` hypothesis**. -/
+theorem unconditional_generator_witness_3q {q g : ℕ} (hq : 0 < q) (hg : 0 < g) :
     haveI : Nonempty (Fin ((3 * q) * g)) := ⟨⟨0, Nat.mul_pos (Nat.mul_pos (by norm_num) hq) hg⟩⟩
     ∃ A B K : Matrix (Fin ((3 * q) * g)) (Fin ((3 * q) * g)) ℂ,
       K ∈ unitarySet (Fin ((3 * q) * g)) ∧
@@ -423,7 +424,8 @@ theorem physical_paperDeformedD_center_windowed_nonmember_gap
       (tWindowJoint MW MA CW (c_lead / 2) c0 Cg b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3))
     (hsplit_center :
       L + R_rem ≤
-      ((G * Gᴴ * ((paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 U₀)ᴴ *\n        paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 U₀ -
+      ((G * Gᴴ * ((paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 U₀)ᴴ *
+        paperDeformedD t b1 d1 e1 b2 d2 e2 b3 d3 e3 Y1 Y2 Y3 U₀ -
         ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ))).trace).re -
       ((W0 * ((paperUnperturbedD U₀)ᴴ * paperUnperturbedD U₀ -
         ((27 : ℂ) / 13) • (1 : Matrix (Fin 3 × n) (Fin 3 × n) ℂ))).trace).re)

@@ -75,7 +75,8 @@ open NormalOrbitMonoids.ExplicitDeformationOperators
 Spectral-Block Expansion of `paperDeformedD`
 -/
 
-/-- The unperturbed operator `𝔇_0(K) = (A₀ ⊗ I) + K (A₀ ⊗ I) Kᴴ` on `Fin 3 × n`. -/\nnoncomputable def paperUnperturbedD {n : Type*} [Fintype n] [DecidableEq n]
+/-- The unperturbed operator `𝔇_0(K) = (A₀ ⊗ I) + K (A₀ ⊗ I) Kᴴ` on `Fin 3 × n`. -/
+noncomputable def paperUnperturbedD {n : Type*} [Fintype n] [DecidableEq n]
     (K : Matrix (Fin 3 × n) (Fin 3 × n) ℂ) : Matrix (Fin 3 × n) (Fin 3 × n) ℂ :=
   FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ) -
     K * (-(FaithfulInstantiation.kron3 A0Ref (1 : Matrix n n ℂ))) * Kᴴ
@@ -84,8 +85,12 @@ private lemma frobNorm_mul_le_aux' {m : Type*} [Fintype m] [DecidableEq m]
     (A B : Matrix m m ℂ) : frobNorm (A * B) ≤ frobNorm A * frobNorm B :=
   WordConvolution.frobNorm_mul_le A B
 
+private lemma abs_re_trace_mul_le_frobNorm_aux {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℂ) : |((A * B).trace).re| ≤ frobNorm A * frobNorm B :=
+  WordConvolution.abs_re_trace_mul_le_frobNorm A B
+
 private lemma frobNorm_unitary_conj {m : Type*} [Fintype m] [DecidableEq m]
-    (K B : Matrix m m ℂ) (hK1 : Kᴴ * K = 1) (hK2 : K * Kᴴ = 1) :
+    (K B : Matrix m m ℂ) (hK1 : Kᴴ * K = 1) (_hK2 : K * Kᴴ = 1) :
     frobNorm (K * B * Kᴴ) = frobNorm B := by
   unfold frobNorm
   have hKadj : Kᴴ * (Kᴴ)ᴴ = 1 := by
@@ -257,7 +262,7 @@ theorem kron3_ERef_FRef_orthogonal_and_complete {n : Type*} [Fintype n] [Decidab
     rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, ERef_hermitian]
   have hF_idem : FRef * FRef = FRef := by
     unfold FRef
-    rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, ERef_idem]
+    simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, ERef_idem]
     abel
   have hEF : ERef * FRef = 0 := by
     unfold FRef
@@ -342,7 +347,7 @@ theorem geodesic_first_deriv_frob_bound {m : Type*} [Fintype m] [DecidableEq m]
     (A B Z U₀ : Matrix m m ℂ) (hU₀1 : U₀ᴴ * U₀ = 1) (hU₀2 : U₀ * U₀ᴴ = 1) :
     |((A * (Z * (U₀ * B * U₀ᴴ) - (U₀ * B * U₀ᴴ) * Z)).trace).re| ≤
       2 * frobNorm A * frobNorm B * frobNorm Z := by
-  have htr := WordConvolution.abs_re_trace_mul_le_frobNorm A (Z * (U₀ * B * U₀ᴴ) - (U₀ * B * U₀ᴴ) * Z)
+  have htr := abs_re_trace_mul_le_frobNorm_aux A (Z * (U₀ * B * U₀ᴴ) - (U₀ * B * U₀ᴴ) * Z)
   have hcomm := frobNorm_comm_le_two_mul Z (U₀ * B * U₀ᴴ)
   rw [frobNorm_unitary_conj U₀ B hU₀1 hU₀2] at hcomm
   have hA_nn : 0 ≤ frobNorm A := frobNorm_nonneg A
@@ -413,6 +418,7 @@ theorem physical_paperBlocks_frob_bounds {n : Type*} [Fintype n] [DecidableEq n]
     have h : -A0 = (-1 : ℂ) • A0 := by simp
     rw [h, frobNorm_smul, ← Complex.norm_def]
     simp
+  dsimp only [A0, At, Bt]
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [hA]; abel
   · rw [hB]; abel
@@ -555,40 +561,82 @@ theorem physical_paperDeformedD_pos_weight_matOpNormSq_lower_bound
 Nonmember Gap `27/13 + c' t⁴ / h`, & Unified Theorem 1 + Theorem 2 Bridge
 -/
 
+private lemma norm_trace_mul_le_frobNorm {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℂ) : ‖(A * B).trace‖ ≤ frobNorm A * frobNorm B := by
+  have hcs := hilbert_schmidt_cauchy_schwarz Aᴴ B
+  rw [Matrix.conjTranspose_conjTranspose, frobNormSq_conjTranspose] at hcs
+  have hsqrt := Real.sqrt_le_sqrt hcs
+  rw [Real.sqrt_mul (frobNormSq_nonneg A), ← Complex.norm_def] at hsqrt
+  exact hsqrt
+
 /-- Explicit `O(t⁵)` trace remainder bound for `t⁵ • evalWordSeriesMat Y fR` (`fR ∈ ℓ¹_R`,
-`1 ≤ M < R`) with arbitrary Hermitian/general test weight `W`. -/
+`M ≤ R`, `SpectralBoundedTriple Y M`) with arbitrary test weight `W`. -/
 theorem wordSeries_high_order_tail_O_t5 {n : Type*} [Fintype n] [DecidableEq n]
-    {M R : ℝ} (hM : 0 ≤ M) (hMR : M ≤ R) (t : ℝ)
+    {M R : ℝ} (hMR : M ≤ R) (t : ℝ)
     (W : Matrix n n ℂ) (Y : Fin 3 → Matrix n n ℂ)
-    (hY : ∀ i : Fin 3, frobNorm (Y i) ≤ M)
+    (hB : SpectralBoundedTriple Y M)
     (fR : Word3 → ℂ) (hfR : IsWordSeries R fR) :
     |((W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)).trace).re| ≤
-      frobNorm W * wordSeriesNorm R fR * |t| ^ 5 := by
-  have hsmul : W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR) =
-      ((t : ℂ) ^ 5) • (W * evalWordSeriesMat Y fR) := Matrix.mul_smul _ _ _
-  have hbound : frobNorm (evalWordSeriesMat Y fR) ≤ wordSeriesNorm R fR := by
-    have hsum := wordSeries_eval_tsum_le hM hMR Y hY fR hfR
-    exact hsum
-  have htr := WordConvolution.abs_re_trace_mul_le_frobNorm W (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)
-  have hf : frobNorm (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR) =
-      |t| ^ 5 * frobNorm (evalWordSeriesMat Y fR) := by
-    rw [frobNorm_smul, ← Complex.norm_def, norm_pow, Complex.norm_real, Real.norm_eq_abs]
-  rw [hf] at htr
-  have hW_nn : 0 ≤ frobNorm W := frobNorm_nonneg W
+      frobNorm W * (wordSeriesNorm R fR * Real.sqrt (Fintype.card n : ℝ)) * |t| ^ 5 := by
+  have hsmul : (W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)).trace =
+      ((t : ℂ) ^ 5) * (W * evalWordSeriesMat Y fR).trace := by
+    rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+  have hre : |((W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)).trace).re| ≤
+      |t| ^ 5 * ‖(W * evalWordSeriesMat Y fR).trace‖ := by
+    have h1 := Complex.abs_re_le_norm (W * (((t : ℂ) ^ 5) • evalWordSeriesMat Y fR)).trace
+    rw [hsmul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs] at h1
+    exact h1
+  have hentry := (wordSeries_mat_entry_summable Y M R hB hMR hfR).1
+  have hsum_frob := wordSeries_eval_summable Y M R hB hMR hfR
+  have htr_eq : (W * evalWordSeriesMat Y fR).trace =
+      ∑' w : Word3, (W * (fR w • evalWord Y w)).trace := by
+    have hsum_ij : ∀ i j : n, Summable (fun w : Word3 => W i j * (fR w • evalWord Y w) j i) :=
+      fun i j => (hentry j i).mul_left (W i j)
+    have hsum_i : ∀ i : n,
+        Summable (fun w : Word3 => ∑ j : n, W i j * (fR w • evalWord Y w) j i) := by
+      intro i
+      exact summable_sum fun j _ => hsum_ij i j
+    simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, evalWordSeriesMat, Matrix.of_apply]
+    calc
+      ∑ i : n, ∑ j : n, W i j * ∑' w : Word3, (fR w • evalWord Y w) j i
+          = ∑ i : n, ∑ j : n, ∑' w : Word3, W i j * (fR w • evalWord Y w) j i := by
+            refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+            exact (tsum_mul_left).symm
+      _ = ∑ i : n, ∑' w : Word3, ∑ j : n, W i j * (fR w • evalWord Y w) j i := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            exact (Summable.tsum_finsetSum fun j _ => hsum_ij i j).symm
+      _ = ∑' w : Word3, ∑ i : n, ∑ j : n, W i j * (fR w • evalWord Y w) j i :=
+            (Summable.tsum_finsetSum fun i _ => hsum_i i).symm
+  have hnorm_sum : Summable (fun w : Word3 => ‖(W * (fR w • evalWord Y w)).trace‖) := by
+    refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun w => ?_)
+      (hsum_frob.mul_left (frobNorm W))
+    exact norm_trace_mul_le_frobNorm W (fR w • evalWord Y w)
+  have htr_norm : ‖(W * evalWordSeriesMat Y fR).trace‖ ≤
+      frobNorm W * (wordSeriesNorm R fR * Real.sqrt (Fintype.card n : ℝ)) := by
+    rw [htr_eq]
+    calc
+      ‖∑' w : Word3, (W * (fR w • evalWord Y w)).trace‖
+          ≤ ∑' w : Word3, ‖(W * (fR w • evalWord Y w)).trace‖ :=
+            norm_tsum_le_tsum_norm hnorm_sum
+      _ ≤ ∑' w : Word3, frobNorm W * frobNorm (fR w • evalWord Y w) :=
+            Summable.tsum_le_tsum (fun w => norm_trace_mul_le_frobNorm W (fR w • evalWord Y w))
+              hnorm_sum (hsum_frob.mul_left (frobNorm W))
+      _ = frobNorm W * ∑' w : Word3, frobNorm (fR w • evalWord Y w) := tsum_mul_left
+      _ ≤ frobNorm W * (wordSeriesNorm R fR * Real.sqrt (Fintype.card n : ℝ)) :=
+            mul_le_mul_of_nonneg_left (wordSeries_eval_tsum_le Y M R hB hMR hfR)
+              (frobNorm_nonneg W)
   have ht5_nn : 0 ≤ |t| ^ 5 := by positivity
-  have hmul : frobNorm W * (|t| ^ 5 * frobNorm (evalWordSeriesMat Y fR)) ≤
-      frobNorm W * (|t| ^ 5 * wordSeriesNorm R fR) :=
-    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hbound ht5_nn) hW_nn
-  have hrew : frobNorm W * (|t| ^ 5 * wordSeriesNorm R fR) =
-      frobNorm W * wordSeriesNorm R fR * |t| ^ 5 := by ring
-  linarith only [htr, hmul, hrew]
+  have hmul := mul_le_mul_of_nonneg_left htr_norm ht5_nn
+  have hrew : |t| ^ 5 * (frobNorm W * (wordSeriesNorm R fR * Real.sqrt (Fintype.card n : ℝ))) =
+      frobNorm W * (wordSeriesNorm R fR * Real.sqrt (Fintype.card n : ℝ)) * |t| ^ 5 := by ring
+  linarith only [hre, hmul, hrew]
 
 /-- Explicit `O(t⁵)` remainder absorption into the `O(t⁴)` center lower bound:
 if `L ≥ c_lead * t⁴ * Dsq` and `|R_rem| ≤ C_5 * |t| ^ 5 * Dsq`, then for `|t| ≤ c_lead / (2 C_5)`,
 `L + R_rem ≥ (c_lead / 2) * t⁴ * Dsq`. -/
 theorem deformed_center_with_O_t5_remainder_lower_bound
     (L R_rem c_lead C_5 t Dsq : ℝ)
-    (hc_lead : 0 < c_lead) (hC5 : 0 < C_5) (hD_nn : 0 ≤ Dsq)
+    (_hc_lead : 0 < c_lead) (hC5 : 0 < C_5) (hD_nn : 0 ≤ Dsq)
     (hlead : c_lead * t ^ 4 * Dsq ≤ L)
     (hrem : |R_rem| ≤ C_5 * |t| ^ 5 * Dsq)
     (ht_le : |t| ≤ c_lead / (2 * C_5)) :

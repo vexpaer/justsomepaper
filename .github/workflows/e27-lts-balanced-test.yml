@@ -4,6 +4,8 @@ on:
     branches: ["dot/e27-lts-balanced-reduction"]
     paths:
       - "papers/e27-nonlocal-magic-constant/LTSBalancedReduction.lean"
+      - "papers/e27-nonlocal-magic-constant/E27Transport.lean"
+      - "papers/e27-nonlocal-magic-constant/OriginalReduction.lean"
       - ".github/workflows/e27-lts-balanced-test.yml"
 permissions:
   contents: read
@@ -38,6 +40,11 @@ jobs:
           printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadUnitary_isUnitary\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadLeft_cbState\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.zeroPadLeft_localAction\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.left_transport\n' >> CheckBalancedReduction.lean
           printf '\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.pauliExpectation_swapState\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.stabilizerEntropy_swapState\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.right_transport\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.transport_proved\n#print axioms OMA.R_computational_basis_optimality_for_nonlocal_stabilizer_renyi_p_0006_R2.balanced_suffices\n' >> CheckBalancedReduction.lean
           lake env lean CheckBalancedReduction.lean | tee audit.txt
+          lake env lean -o ".lake/build/lib/lean/OriginalReduction.olean" OriginalReduction.lean
+          if grep -En '^[[:space:]]*(axiom|opaque)[[:space:]]|\b(sorry|admit|native_decide)\b' E27Transport.lean; then exit 1; fi
+          cp E27Transport.lean CheckTransport.lean
+          printf '\n#print axioms OMA.E27ZeroAncillaTransport.main\n#print axioms OMA.E27ZeroAncillaTransport.original_from_H1\n' >> CheckTransport.lean
+          lake env lean CheckTransport.lean | tee -a audit.txt
           python3 - <<'PY'
           import re
           s = open("audit.txt").read()
